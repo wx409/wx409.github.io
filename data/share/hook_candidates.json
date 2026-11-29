@@ -17,21 +17,84 @@
   "note": "钩子必须是可核验事实；含禁词/隐私词的候选直接丢弃"
  },
  "counts": {
-  "candidates_raw": 56,
-  "kept": 32,
+  "candidates_raw": 59,
+  "kept": 34,
   "dropped": {
-   "与已发重复": 3,
+   "与已发重复": 4,
    "长度": 1,
    "池内重复": 20
   },
   "by_kind": {
+   "talk": 4,
    "corpus": 25,
-   "talk": 2,
    "acoustic": 3,
    "comment": 2
   }
  },
  "hooks": [
+  {
+   "hook": "我其实我其实因为每一场演出的时候我们都要去去到当",
+   "evidence": "现场 talk 转写 [B站-王晰的杂货铺]talk_重庆.segments.json @3065.7s：我其实我其实因为每一场演出的时候我们都要去去到当地的城市去拍照然后下午拍照好像跟我的这个随心团队的朋友也是一直在聊我觉得",
+   "small_words": [
+    "冲突标记",
+    "数字标记",
+    "自嘲口吻"
+   ],
+   "audience": "现场观众 / 泛路人",
+   "kind": "talk",
+   "t_abs_s": null,
+   "t_hms": "51:05",
+   "score_story": 3.5,
+   "score_evidence": 3.0,
+   "score_novelty": 2.0,
+   "score_total": 8.5,
+   "risk": [
+    "talk 为本地 ASR 转写，未人工校对（引用须标注）"
+   ],
+   "blocked": false,
+   "used_by": [],
+   "hook_id": "hook_08",
+   "review_status": "candidate",
+   "hook_markers": [
+    "冲突标记",
+    "自嘲口吻"
+   ],
+   "hook_marker_n": 2,
+   "why": "命中：冲突标记、数字标记、自嘲口吻",
+   "raw_noise": false,
+   "raw_noise_reasons": []
+  },
+  {
+   "hook": "谢谢谢谢大家其实大家都知道这个这个这个歌词是一件",
+   "evidence": "现场 talk 转写 [B站-王晰的杂货铺]talk_杭州.segments.json @812.2s：谢谢谢谢大家其实大家都知道这个这个这个歌词是一件特别这个有意思的事情然后前一段时间是就是这个对就是你参与了一个就是在20",
+   "small_words": [
+    "时间标记",
+    "冲突标记",
+    "数字标记"
+   ],
+   "audience": "现场观众 / 泛路人",
+   "kind": "talk",
+   "t_abs_s": null,
+   "t_hms": "13:32",
+   "score_story": 2.0,
+   "score_evidence": 3.0,
+   "score_novelty": 2.0,
+   "score_total": 7.0,
+   "risk": [
+    "talk 为本地 ASR 转写，未人工校对（引用须标注）"
+   ],
+   "blocked": false,
+   "used_by": [],
+   "hook_id": "hook_07",
+   "review_status": "candidate",
+   "hook_markers": [
+    "冲突标记"
+   ],
+   "hook_marker_n": 1,
+   "why": "命中：时间标记、冲突标记、数字标记",
+   "raw_noise": false,
+   "raw_noise_reasons": []
+  },
   {
    "hook": "没想到观众太热情 了，我一下手足无措了",
    "quote": "原以为只是一场很普通的录制，没想到观众太热情 了，我一下手足无措了,于是…",
@@ -53,7 +116,7 @@
    "risk": [],
    "blocked": false,
    "used_by": [],
-   "hook_id": "hook_17",
+   "hook_id": "hook_19",
    "review_status": "candidate",
    "hook_markers": [
     "冲突标记"
@@ -86,7 +149,7 @@
    "risk": [],
    "blocked": false,
    "used_by": [],
-   "hook_id": "hook_12",
+   "hook_id": "hook_14",
    "review_status": "candidate",
    "hook_markers": [
     "道具动作"
@@ -119,7 +182,7 @@
    "risk": [],
    "blocked": false,
    "used_by": [],
-   "hook_id": "hook_23",
+   "hook_id": "hook_25",
    "review_status": "candidate",
    "hook_markers": [
     "道具动作"
@@ -153,7 +216,7 @@
    "risk": [],
    "blocked": false,
    "used_by": [],
-   "hook_id": "hook_26",
+   "hook_id": "hook_28",
    "review_status": "candidate",
    "hook_markers": [
     "道具动作"
@@ -187,7 +250,7 @@
    "risk": [],
    "blocked": false,
    "used_by": [],
-   "hook_id": "hook_29",
+   "hook_id": "hook_31",
    "review_status": "candidate",
    "hook_markers": [
     "道具动作"
@@ -334,7 +397,7 @@
    "risk": [],
    "blocked": false,
    "used_by": [],
-   "hook_id": "hook_07",
+   "hook_id": "hook_09",
    "review_status": "candidate",
    "hook_markers": [],
    "hook_marker_n": 0,
@@ -363,7 +426,7 @@
    "risk": [],
    "blocked": false,
    "used_by": [],
-   "hook_id": "hook_08",
+   "hook_id": "hook_10",
    "review_status": "candidate",
    "hook_markers": [],
    "hook_marker_n": 0,
@@ -395,7 +458,7 @@
    "risk": [],
    "blocked": false,
    "used_by": [],
-   "hook_id": "hook_09",
+   "hook_id": "hook_11",
    "review_status": "candidate",
    "hook_markers": [],
    "hook_marker_n": 0,
@@ -426,7 +489,7 @@
    "risk": [],
    "blocked": false,
    "used_by": [],
-   "hook_id": "hook_14",
+   "hook_id": "hook_16",
    "review_status": "candidate",
    "hook_markers": [],
    "hook_marker_n": 0,
@@ -455,7 +518,7 @@
    "risk": [],
    "blocked": false,
    "used_by": [],
-   "hook_id": "hook_15",
+   "hook_id": "hook_17",
    "review_status": "candidate",
    "hook_markers": [],
    "hook_marker_n": 0,
@@ -486,7 +549,7 @@
    "risk": [],
    "blocked": false,
    "used_by": [],
-   "hook_id": "hook_16",
+   "hook_id": "hook_18",
    "review_status": "candidate",
    "hook_markers": [],
    "hook_marker_n": 0,
@@ -515,7 +578,7 @@
    "risk": [],
    "blocked": false,
    "used_by": [],
-   "hook_id": "hook_20",
+   "hook_id": "hook_22",
    "review_status": "candidate",
    "hook_markers": [],
    "hook_marker_n": 0,
@@ -628,7 +691,7 @@
    "risk": [],
    "blocked": false,
    "used_by": [],
-   "hook_id": "hook_24",
+   "hook_id": "hook_26",
    "review_status": "candidate",
    "hook_markers": [],
    "hook_marker_n": 0,
@@ -659,7 +722,7 @@
    "risk": [],
    "blocked": false,
    "used_by": [],
-   "hook_id": "hook_27",
+   "hook_id": "hook_29",
    "review_status": "candidate",
    "hook_markers": [],
    "hook_marker_n": 0,
@@ -688,7 +751,7 @@
    "risk": [],
    "blocked": false,
    "used_by": [],
-   "hook_id": "hook_28",
+   "hook_id": "hook_30",
    "review_status": "candidate",
    "hook_markers": [],
    "hook_marker_n": 0,
@@ -717,7 +780,7 @@
    "risk": [],
    "blocked": false,
    "used_by": [],
-   "hook_id": "hook_30",
+   "hook_id": "hook_32",
    "review_status": "candidate",
    "hook_markers": [],
    "hook_marker_n": 0,
@@ -749,7 +812,7 @@
    "risk": [],
    "blocked": false,
    "used_by": [],
-   "hook_id": "hook_18",
+   "hook_id": "hook_20",
    "review_status": "candidate",
    "hook_markers": [
     "冲突标记",
@@ -783,7 +846,7 @@
    "risk": [],
    "blocked": false,
    "used_by": [],
-   "hook_id": "hook_21",
+   "hook_id": "hook_23",
    "review_status": "candidate",
    "hook_markers": [
     "冲突标记",
@@ -818,7 +881,7 @@
    "risk": [],
    "blocked": false,
    "used_by": [],
-   "hook_id": "hook_10",
+   "hook_id": "hook_12",
    "review_status": "candidate",
    "hook_markers": [
     "道具动作"
@@ -849,7 +912,7 @@
    "risk": [],
    "blocked": false,
    "used_by": [],
-   "hook_id": "hook_11",
+   "hook_id": "hook_13",
    "review_status": "candidate",
    "hook_markers": [
     "道具动作"
@@ -883,7 +946,7 @@
    "risk": [],
    "blocked": false,
    "used_by": [],
-   "hook_id": "hook_13",
+   "hook_id": "hook_15",
    "review_status": "candidate",
    "hook_markers": [
     "自嘲口吻"
@@ -914,7 +977,7 @@
    "risk": [],
    "blocked": false,
    "used_by": [],
-   "hook_id": "hook_19",
+   "hook_id": "hook_21",
    "review_status": "candidate",
    "hook_markers": [
     "道具动作"
@@ -947,7 +1010,7 @@
    "risk": [],
    "blocked": false,
    "used_by": [],
-   "hook_id": "hook_22",
+   "hook_id": "hook_24",
    "review_status": "candidate",
    "hook_markers": [
     "道具动作"
@@ -978,7 +1041,7 @@
    "risk": [],
    "blocked": false,
    "used_by": [],
-   "hook_id": "hook_25",
+   "hook_id": "hook_27",
    "review_status": "candidate",
    "hook_markers": [
     "道具动作"
@@ -1009,7 +1072,7 @@
    "risk": [],
    "blocked": false,
    "used_by": [],
-   "hook_id": "hook_31",
+   "hook_id": "hook_33",
    "review_status": "candidate",
    "hook_markers": [
     "道具动作"

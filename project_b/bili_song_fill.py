@@ -39,7 +39,7 @@ AB = load("ab", str(ROOT / "project_b" / "bili_best_fetch.py"))
 AU = load("au", str(ROOT / "project_b" / "bili_up_audit.py"))
 AB.VIDEO_POLICY = "none"
 
-SPACES = ["438328208", "406225978", "399411353", "211704454", "417218821", "6742688"]
+SPACES = ["438328208", "406225978", "399411353", "211704454", "417218821", "6742688", "1599153503"]
 
 
 def norm(s):
@@ -55,6 +55,13 @@ def search(kw, h):
         t = re.sub(r"<[^>]+>", "", v.get("title") or "").strip()
         out.append({"bv": v.get("bvid"), "title": t, "up": v.get("author") or "B站"})
     return out
+
+
+def medley_parts(song):
+    """串烧/组曲：按分隔符拆出分曲名（用于组检索词 + 校验）。"""
+    import re as _re
+    parts = [_re.sub(r"[（(].*?[)）]", "", x).strip() for x in _re.split(r"[+＋&、/｜|]", str(song or ""))]
+    return [x for x in parts if len(x) >= 2]
 
 
 def title_date(text):
@@ -152,7 +159,7 @@ def main():
         # 空间扫描：把标题里带城市和曲名的视频收进候选
         cands = []
         for mid in SPACES:
-            vids = AU.space(AB.DL, h, mid, 2)
+            vids = AU.space(AB.DL, h, mid, 20)   # 全部页面（B站 每页 50，20 页=1000 条）
             print(f"  空间 {mid}: {len(vids)} 条", flush=True)
             for v in vids:
                 t = (v.get("title") or "")
@@ -187,12 +194,20 @@ def main():
         for (tour, d8, city), songs in sorted(by_show.items(), key=lambda kv: -len(kv[1])):
             for song in list(songs):
                 bv = None; up = None
-                for kw in (f"王晰 珍晰 {city} {song}", f"王晰 {song} {city}"):
+                parts = medley_parts(song)
+                q_song = " ".join(parts[:2]) if len(parts) >= 2 else song
+                for kw in (f"王晰 珍晰 {city} {q_song}", f"王晰 {q_song} {city}"):
                     res = search(kw, h)
                     time.sleep(2)
                     for r in res:
                         t = r["title"]
-                        if "王晰" not in t or norm(song) not in norm(t):
+                        if "王晰" not in t:
+                            continue
+                        if len(parts) >= 2:
+                            hits = sum(1 for p in parts if p and norm(p) in norm(t))
+                            if hits < 2:
+                                continue
+                        elif norm(song) not in norm(t):
                             continue
                         if city not in t and not args.relaxed:
                             continue

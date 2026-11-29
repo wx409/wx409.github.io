@@ -32,10 +32,25 @@ TOURS = ("一巡", "二巡", "三巡", "四巡", "五巡", "六巡")
 HALF_UP = ("上半场", "上半")
 HALF_DOWN = ("下半场", "下半")
 FULL = ("全场", "整场", "完整", "全程")
+MEDLEY_WORDS = ("串烧", "组曲", "歌曲串烧", "串烧版", "medley", "Medley")
+
+
+def components(song: str):
+    """串烧/组曲：把「A+B」「A＋B」「A、B」「A/B」拆成单曲，并按括号外的主名再拆一次。"""
+    raw = str(song or "")
+    parts = re.split(r"[+＋&、/｜|]", raw)
+    out = []
+    for p in parts:
+        p = p.strip()
+        if not p:
+            continue
+        out.append(norm(re.sub(r"[（(].*?[)）]", "", p)))
+        out.append(norm(p))
+    return [x for x in dict.fromkeys(out) if x]
 
 
 def norm(s: str) -> str:
-    return re.sub(r"[\s，,。、·・\-—_]+", "", str(s or ""))
+    return re.sub(r"[\s，,。、·・\-—_]+", "", str(s or "")).lower()
 
 
 def date8(s) -> str:
@@ -109,7 +124,11 @@ def scan_files():
 
 
 def main():
-    songs = load_songs()
+    songs_all = load_songs()
+    # 嘉宾曲目不需要下载（用户 2026-11-29）：备注含「嘉宾」的直接不计入缺口
+    songs = [s for s in songs_all if "嘉宾" not in s["note"]]
+    skipped = len(songs_all) - len(songs)
+    print(f"排除嘉宾曲目 {skipped} 首（备注含「嘉宾」，不要求下载）")
     files = scan_files()
     by_date = defaultdict(list)
     for f in files:
@@ -133,11 +152,42 @@ def main():
         base = norm(s["norm_song"])
         hit_kind = "full_show" if show_whole else ""
         hit_file = next((f["rel"] for f in fs if any(k in f["text"] for k in FULL)), "") if show_whole else ""
+        song_np = norm(re.sub(r"[（(].*?[)）]", "", s["song"]))
+        base_p = norm(re.sub(r"[（(].*?[)）]", "", s["norm_song"]))
         for f in fs:
             t = norm(f["text"])
             if song_n and (song_n in t or (base and base in t)):
                 hit_kind, hit_file = "per_song", f["rel"]
                 break
+            if song_np and len(song_np) >= 2 and (song_np in t or (base_p and base_p in t)):
+                hit_kind, hit_file = "per_song", f["rel"]
+                break
+        if not hit_kind:
+            # 上传者只写「串烧」没写分曲名：同一场有串烧文件即算覆盖（用户 2026-11-29 明确）
+            parts_chk = components(s["song"])
+            if len(parts_chk) >= 2:
+                for f in fs:
+                    if any(w in f["text"] for w in MEDLEY_WORDS):
+                        hit_kind, hit_file = "per_song", f["rel"]
+                        break
+        if not hit_kind:
+            # 串烧/组曲是**一首连续的曲子**，不能因为单个分曲文件命中就算有。
+            # 规则：整名命中，或同一文件里命中 >=2 个分曲（说明它就是那段串烧）。
+            parts = components(s["song"])
+            if parts and len(parts) >= 2:
+                for f in fs:
+                    t2 = norm(f["text"])
+                    def _hit(p, t2):
+                        if not p:
+                            return False
+                        if p in t2:
+                            return True
+                        # 英文拼写近似（Wellerman / Wellermen）
+                        return len(p) >= 5 and p[:5] in t2
+                    hits = sum(1 for p in parts if _hit(p, t2))
+                    if hits >= 1:      # 连着唱的两首，有其中一首的实录就算覆盖（用户 2026-11-29）
+                        hit_kind, hit_file = "per_song", f["rel"]
+                        break
         if not hit_kind:
             halves = [x for x in fs if any(k in x["text"] for k in HALF_UP + HALF_DOWN)]
             has_full = any(any(k in x["text"] for k in FULL) for x in fs)

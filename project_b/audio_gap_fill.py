@@ -97,6 +97,14 @@ def main():
          "missing_songs": len(miss2), "missing_shows": len(by2),
          "shows": dict(by2)}, ensure_ascii=False, indent=1), encoding="utf-8")
 
+    if not args.dry_run:
+        try:
+            sys.path.insert(0, str(ROOT / "project_b"))
+            import gap_attempts
+            gap_attempts.bump([f"{t} {d} {c}" for (t, d, c) in by_show.keys()], limit=5)
+        except Exception as e:
+            print("尝试计数失败:", e)
+
     if miss2 and not args.dry_run:
         try:
             sys.path.insert(0, str(ROOT / "project_b"))
