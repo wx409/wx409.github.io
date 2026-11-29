@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import json
+sys_path_ok = True
 import re
 import subprocess
 import sys
@@ -26,6 +27,7 @@ from pathlib import Path
 ROOT = Path(r"D:\wx409.github.io")
 sys.path.insert(0, str(ROOT / "project_b"))
 import importlib.util
+from xlsx_safe import save_xlsx  # noqa: E402
 
 
 def load(n, p):
@@ -46,22 +48,28 @@ def norm(s):
     return re.sub(r"[\s，,。、·・\-—_（）()《》「」【】]+", "", str(s or ""))
 
 
-def search(kw, h):
-    q = urllib.parse.quote(kw)
-    url = f"https://api.bilibili.com/x/web-interface/search/type?search_type=video&keyword={q}&order=click"
-    j = AB.get(url, h)
-    out = []
-    for v in ((j or {}).get("data") or {}).get("result") or []:
-        t = re.sub(r"<[^>]+>", "", v.get("title") or "").strip()
-        out.append({"bv": v.get("bvid"), "title": t, "up": v.get("author") or "B站"})
-    return out
-
-
 def medley_parts(song):
-    """串烧/组曲：按分隔符拆出分曲名（用于组检索词 + 校验）。"""
-    import re as _re
-    parts = [_re.sub(r"[（(].*?[)）]", "", x).strip() for x in _re.split(r"[+＋&、/｜|]", str(song or ""))]
+    """串烧/组曲：按分隔符拆出分曲名（组检索词 + 校验用）。"""
+    parts = [re.sub(r"[（(].*?[)）]", "", x).strip() for x in re.split(r"[+＋&、/｜|]", str(song or ""))]
     return [x for x in parts if len(x) >= 2]
+
+
+def search(kw, h, pages=3):
+    """B站 搜索按页取（每页 20 条），默认前 3 页——原来只取第 1 页会漏。"""
+    out = []
+    for pn in range(1, pages + 1):
+        q = urllib.parse.quote(kw)
+        url = (f"https://api.bilibili.com/x/web-interface/search/type?search_type=video"
+               f"&keyword={q}&order=click&page={pn}")
+        j = AB.get(url, h)
+        res = ((j or {}).get("data") or {}).get("result") or []
+        if not res:
+            break
+        for v in res:
+            tt = re.sub(r"<[^>]+>", "", v.get("title") or "").strip()
+            out.append({"bv": v.get("bvid"), "title": tt, "up": v.get("author") or "B站"})
+        time.sleep(1.5)
+    return out
 
 
 def title_date(text):
@@ -130,6 +138,19 @@ def mark_pending(pending, ws, idx):
     print(f"      标记待核 {n} 行", flush=True)
 
 
+def mark_clip(bv, dur, ws, idx):
+    """把极短片段在 Excel 备注里标成「仅片段，不作声学分析」。"""
+    if "备注" not in idx:
+        ws.cell(row=1, column=len(ws[1]) + 1, value="备注")
+        idx["备注"] = len(ws[1]) - 1
+    for row in ws.iter_rows(min_row=2):
+        raw = str(row[idx["原始路径"]].value or "")
+        if bv in raw:
+            row[idx["备注"]].value = f"仅片段({dur}s)，档案保留，不作声学分析"
+            return True
+    return False
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--by-queries", action="store_true")
@@ -139,6 +160,8 @@ def main():
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--relaxed", action="store_true", help="放宽：城市可不在标题，但必须通过日期核对")
     ap.add_argument("--tolerance", type=int, default=120, help="投稿时间容差天数")
+    ap.add_argument("--allow-clips", action="store_true",
+                    help="允许收 15-90 秒的极短片段（档案用，标注不作声学分析）")
     args = ap.parse_args()
 
     from openpyxl import load_workbook
@@ -213,8 +236,13 @@ def main():
                             continue
                         ok, why = verify_date(r["bv"], t, d8, h)
                         if not ok:
-                            print(f"      跳过（日期不符：{why}）：{t[:40]}", flush=True)
-                            continue
+                            # 标题无日期、但城市与巡演名都命中 → 作为「待核」收下（一巡很多多年后才上传）
+                            if "无日期线索" in why and city in t:
+                                print(f"      待核收下（{why}）：{t[:38]}", flush=True)
+                                PENDING[r["bv"]] = "城市+巡演名匹配，标题无日期"
+                            else:
+                                print(f"      跳过（日期不符：{why}）：{t[:40]}", flush=True)
+                                continue
                         print(f"      日期核对通过（{why}）：{t[:40]}", flush=True)
                         if why.startswith("投稿"):
                             PENDING[r["bv"]] = why
@@ -223,7 +251,20 @@ def main():
                         break
                 if not bv:
                     continue
+                q = AB.streams(bv, h)
+                dur = int(q.get("dur") or 0) if q else 0
+                if dur and dur < 15:
+                    print(f"      跳过（{dur}s 过短）", flush=True)
+                    continue
+                clip = bool(dur and dur < 90)
+                if clip and not args.allow_clips:
+                    print(f"      跳过（{dur}s 片段，未开 --allow-clips）", flush=True)
+                    continue
+                if clip:
+                    print(f"      极短片段 {dur}s：作档案保留，不作声学分析", flush=True)
                 if fetch_song(bv, up or owner_of(bv, h), song, tour, d8, city, h, ws, idx, args.dry_run):
+                    if clip and not args.dry_run:
+                        mark_clip(bv, dur, ws, idx)
                     done += 1
                     if not args.dry_run:
                         wb.save(AB.XLSX)

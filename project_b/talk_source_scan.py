@@ -53,8 +53,10 @@ def parse(text):
             tour = "四巡"
         elif "吾" in text:
             tour = "五巡"
-        elif "回" in text:
+        elif "沉响与长歌" in text or "「回」" in text:
             tour = "六巡"
+        elif "歌颂" in text:
+            tour = "二巡"
     city = ""
     for c in ("北京", "上海", "广州", "深圳", "杭州", "南京", "成都", "武汉", "西安", "重庆", "长沙",
               "苏州", "无锡", "宁波", "青岛", "天津", "厦门", "郑州", "沈阳", "哈尔滨", "海口", "珠海",

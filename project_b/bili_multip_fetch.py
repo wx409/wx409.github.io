@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import json
+sys_path_ok = True
 import re
 import subprocess
 import sys
@@ -24,6 +25,7 @@ from pathlib import Path
 ROOT = Path(r"D:\wx409.github.io")
 sys.path.insert(0, str(ROOT / "project_b"))
 import importlib.util
+from xlsx_safe import save_xlsx  # noqa: E402
 
 
 def load(n, p):

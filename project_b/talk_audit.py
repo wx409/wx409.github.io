@@ -22,7 +22,7 @@ DATA = ROOT / "data"
 AUD = Path(r"E:\wx\王晰巡演_最优音频")
 TALK_TXT = Path(r"E:\wx\论文素材_王晰作传\现场talk")
 TALK_SRC = Path(r"E:\wx\论文素材_王晰作传\音域分析\场次音频")
-TOURS = ("一巡", "二巡", "三巡", "四巡", "五巡", "六巡")
+TOURS = ("一巡", "二巡", "三巡", "四巡", "五巡", "六巡", "签唱会")
 SPACES = {"王晰的杂货铺": None}   # mid 运行时解析
 
 

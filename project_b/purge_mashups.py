@@ -14,10 +14,12 @@
 from __future__ import annotations
 
 import json
+sys_path_ok = True
 import re
 import shutil
 import sys
 from pathlib import Path
+from xlsx_safe import save_xlsx  # noqa: E402
 
 ROOT = Path(r"D:\wx409.github.io")
 sys.path.insert(0, str(ROOT / "project_b"))

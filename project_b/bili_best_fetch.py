@@ -26,18 +26,20 @@ from __future__ import annotations
 
 import argparse
 import json
+sys_path_ok = True
 import re
 import subprocess
 import sys
 import time
 import urllib.request
 from pathlib import Path
+from xlsx_safe import save_xlsx  # noqa: E402
 
 ROOT = Path(r"D:\wx409.github.io")
 DATA = ROOT / "data"
 XLSX = DATA / "最优音频清单.xlsx"
 AUD_ROOT = Path(r"E:\wx\王晰巡演_最优音频")
-VID_ROOT = Path(r"E:\wx\王晰巡演_视频源")
+VID_ROOT = Path(r"F:\wx_cold\王晰巡演_视频源")
 STAGE = ROOT / "temp" / "bili_best_stage"
 FFMPEG = Path(r"C:\Users\yezhe\AppData\Local\video-to-skill\tools\ffmpeg.exe")
 FFPROBE = Path(r"C:\Users\yezhe\AppData\Local\video-to-skill\tools\ffprobe.exe")
@@ -45,7 +47,7 @@ QCACHE = ROOT / "temp" / "best_quality_cache"
 for d in (STAGE, QCACHE):
     d.mkdir(parents=True, exist_ok=True)
 
-ALIAS = {"一巡": ("Cherish", "珍晰", "一巡"), "二巡": ("二巡",), "三巡": ("图景", "三巡"),
+ALIAS = {"一巡": ("Cherish", "珍晰", "一巡"), "二巡": ("二巡", "歌颂"), "三巡": ("图景", "三巡"),
          "四巡": ("肆益", "四巡"), "五巡": ("吾", "五巡"), "六巡": ("沉响与长歌", "「回」", "六巡")}
 CITIES = [c.strip() for c in """
 北京 上海 广州 深圳 杭州 南京 成都 武汉 西安 重庆 长沙 苏州 无锡 宁波 青岛 天津 厦门 郑州 沈阳 哈尔滨

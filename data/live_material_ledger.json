@@ -1,18 +1,18 @@
 {
  "schema": 1,
- "generated_at": "2026-11-29T09:14:44",
+ "generated_at": "2026-11-29T14:16:16",
  "as_of": "2026-11-12",
  "note": "候选来自轨迹素材池；已处理以现场层逐素材实测（archive_stage_tour）为准；失败/跳过同样落账",
  "summary": {
   "candidates": 8975,
   "songs": 265,
-  "processed_materials": 988,
+  "processed_materials": 1012,
   "processed_songs": 523,
   "gap_songs": 61,
   "coverage_pct": 197.4,
   "status": {
-   "已完成": 458,
-   "候选": 8464,
+   "已完成": 483,
+   "候选": 8439,
    "跳过-串烧需人工切分": 53
   }
  },
@@ -2336,17 +2336,20 @@
    "bv": "BV1w3Jx68EMV",
    "title": "【让她降落】 王晰「回」六巡重庆 大幕后的声音 大幕重新拉开 真真的让他降落在怀中 只有现场才有这样的情绪翻涌",
    "song": "让她降落",
-   "tour": "",
-   "city": "",
+   "tour": "其他演出",
+   "city": "重庆",
    "date": "2026-06-14",
    "kind": "其他",
    "fetched_at": "2026-06-14",
-   "audio": false,
-   "separated": false,
-   "has_f0": false,
-   "metrics": [],
-   "grade": "需人耳",
-   "status": "候选"
+   "audio": true,
+   "separated": true,
+   "has_f0": true,
+   "metrics": [
+    "低音",
+    "跨度"
+   ],
+   "grade": "实测",
+   "status": "已完成"
   },
   {
    "bv": "BV1uWJK6SEqQ",
@@ -3665,17 +3668,20 @@
    "bv": "BV1eb7s63E6h",
    "title": "王晰「一生守候」【4K直拍】20260613重庆",
    "song": "一生守候",
-   "tour": "",
-   "city": "",
-   "date": "2026-06-27",
+   "tour": "六巡",
+   "city": "重庆",
+   "date": "2026-06-13",
    "kind": "4K字幕",
    "fetched_at": "2026-06-27",
-   "audio": false,
-   "separated": false,
-   "has_f0": false,
-   "metrics": [],
-   "grade": "需人耳",
-   "status": "候选"
+   "audio": true,
+   "separated": true,
+   "has_f0": true,
+   "metrics": [
+    "低音",
+    "跨度"
+   ],
+   "grade": "实测",
+   "status": "已完成"
   },
   {
    "bv": "BV1Ze886xEUh",
@@ -5106,17 +5112,20 @@
    "bv": "BV1j6jB67EsP",
    "title": "王晰「花儿为什么这样红」【4K横版】20260613重庆",
    "song": "花儿为什么这样红",
-   "tour": "",
-   "city": "",
-   "date": "2026-06-19",
+   "tour": "六巡",
+   "city": "重庆",
+   "date": "2026-06-13",
    "kind": "4K字幕",
    "fetched_at": "2026-06-19",
-   "audio": false,
-   "separated": false,
-   "has_f0": false,
-   "metrics": [],
-   "grade": "需人耳",
-   "status": "候选"
+   "audio": true,
+   "separated": true,
+   "has_f0": true,
+   "metrics": [
+    "低音",
+    "跨度"
+   ],
+   "grade": "实测",
+   "status": "已完成"
   },
   {
    "bv": "BV1oKTq6EELz",
@@ -5138,17 +5147,19 @@
    "bv": "BV1pMNc6sEkA",
    "title": "【王晰】《花儿为什么这样红》4K字幕｜王晰『回』个人巡回音乐会 20260613 重庆施光南大剧院",
    "song": "花儿为什么这样红",
-   "tour": "",
-   "city": "",
-   "date": "2026-07-11",
+   "tour": "六巡",
+   "city": "重庆",
+   "date": "2026-06-13",
    "kind": "4K字幕",
    "fetched_at": "2026-07-11",
-   "audio": false,
-   "separated": false,
-   "has_f0": false,
-   "metrics": [],
-   "grade": "需人耳",
-   "status": "候选"
+   "audio": true,
+   "separated": true,
+   "has_f0": true,
+   "metrics": [
+    "低音"
+   ],
+   "grade": "实测",
+   "status": "已完成"
   },
   {
    "bv": "BV1mebV6bEYj",
@@ -5832,33 +5843,37 @@
    "bv": "BV164886wEnS",
    "title": "【王晰】Your Man @ 20260823 個巡『回』廣州站【4K】",
    "song": "Your Man",
-   "tour": "",
-   "city": "",
-   "date": "2026-08-24",
+   "tour": "六巡",
+   "city": "广州",
+   "date": "2026-08-23",
    "kind": "4K字幕",
    "fetched_at": "2026-08-24",
-   "audio": false,
-   "separated": false,
-   "has_f0": false,
-   "metrics": [],
-   "grade": "需人耳",
-   "status": "候选"
+   "audio": true,
+   "separated": true,
+   "has_f0": true,
+   "metrics": [
+    "低音"
+   ],
+   "grade": "实测",
+   "status": "已完成"
   },
   {
    "bv": "BV1G4hj6UEuE",
    "title": "【王晰】Your Man @ 20260823 個巡『回』廣州站【4K】",
    "song": "Your Man",
-   "tour": "",
-   "city": "",
-   "date": "2026-08-26",
+   "tour": "六巡",
+   "city": "广州",
+   "date": "2026-08-23",
    "kind": "4K字幕",
    "fetched_at": "2026-08-26",
-   "audio": false,
-   "separated": false,
-   "has_f0": false,
-   "metrics": [],
-   "grade": "需人耳",
-   "status": "候选"
+   "audio": true,
+   "separated": true,
+   "has_f0": true,
+   "metrics": [
+    "低音"
+   ],
+   "grade": "实测",
+   "status": "已完成"
   },
   {
    "bv": "BV1yw426rEUa",
@@ -5880,17 +5895,19 @@
    "bv": "BV1r8th6cEMb",
    "title": "两遍！《Your Man》实在被迷死了啊啊啊啊【王晰回个人巡回音乐会广州站】20260823",
    "song": "Your Man",
-   "tour": "",
-   "city": "",
-   "date": "2026-09-01",
+   "tour": "六巡",
+   "city": "广州",
+   "date": "2026-08-23",
    "kind": "其他",
    "fetched_at": "2026-09-01",
-   "audio": false,
-   "separated": false,
-   "has_f0": false,
-   "metrics": [],
-   "grade": "需人耳",
-   "status": "候选"
+   "audio": true,
+   "separated": true,
+   "has_f0": true,
+   "metrics": [
+    "低音"
+   ],
+   "grade": "实测",
+   "status": "已完成"
   },
   {
    "bv": "BV1gb411g7uC",
@@ -6365,17 +6382,20 @@
    "bv": "BV19bbL6zEGN",
    "title": "[CH/EN]王晰丨橄榄树丨六巡",
    "song": "橄榄树",
-   "tour": "",
+   "tour": "其他演出",
    "city": "",
    "date": "2026-09-05",
    "kind": "其他",
    "fetched_at": "2026-09-05",
-   "audio": false,
-   "separated": false,
-   "has_f0": false,
-   "metrics": [],
-   "grade": "需人耳",
-   "status": "候选"
+   "audio": true,
+   "separated": true,
+   "has_f0": true,
+   "metrics": [
+    "低音",
+    "跨度"
+   ],
+   "grade": "实测",
+   "status": "已完成"
   },
   {
    "bv": "BV1Ji4y1Z7To",
@@ -8388,17 +8408,20 @@
    "bv": "BV18WTz61E4g",
    "title": "[4K横屏]像雾像雨又像风丨王晰丨20260613「回」重庆",
    "song": "像雾像雨又像风",
-   "tour": "",
-   "city": "",
-   "date": "2026-07-02",
+   "tour": "六巡",
+   "city": "重庆",
+   "date": "2026-06-13",
    "kind": "4K字幕",
    "fetched_at": "2026-07-02",
-   "audio": false,
-   "separated": false,
-   "has_f0": false,
-   "metrics": [],
-   "grade": "需人耳",
-   "status": "候选"
+   "audio": true,
+   "separated": true,
+   "has_f0": true,
+   "metrics": [
+    "低音",
+    "跨度"
+   ],
+   "grade": "实测",
+   "status": "已完成"
   },
   {
    "bv": "BV1t9hL6gErx",
@@ -8842,49 +8865,58 @@
    "bv": "BV1K1L96KE7K",
    "title": "[4K竖屏]情网丨王晰丨20260613「回」重庆",
    "song": "情网",
-   "tour": "",
-   "city": "",
-   "date": "2026-06-17",
+   "tour": "六巡",
+   "city": "重庆",
+   "date": "2026-06-13",
    "kind": "4K字幕",
    "fetched_at": "2026-06-17",
-   "audio": false,
-   "separated": false,
-   "has_f0": false,
-   "metrics": [],
-   "grade": "需人耳",
-   "status": "候选"
+   "audio": true,
+   "separated": true,
+   "has_f0": true,
+   "metrics": [
+    "低音",
+    "跨度"
+   ],
+   "grade": "实测",
+   "status": "已完成"
   },
   {
    "bv": "BV15KhK6pEo5",
    "title": "[4K横屏]情网丨王晰丨260823六巡广州",
    "song": "情网",
-   "tour": "",
-   "city": "",
+   "tour": "其他演出",
+   "city": "广州",
    "date": "2026-08-24",
    "kind": "4K字幕",
    "fetched_at": "2026-08-24",
-   "audio": false,
-   "separated": false,
-   "has_f0": false,
-   "metrics": [],
-   "grade": "需人耳",
-   "status": "候选"
+   "audio": true,
+   "separated": true,
+   "has_f0": true,
+   "metrics": [
+    "低音",
+    "跨度"
+   ],
+   "grade": "实测",
+   "status": "已完成"
   },
   {
    "bv": "BV1hu4o6mEFv",
    "title": "【王晰】《情网》4K字幕｜生怕这一路是好梦一场 | 王晰『回』个人巡回音乐会 20260823 广州 广东艺术剧院",
    "song": "情网",
-   "tour": "",
-   "city": "",
-   "date": "2026-08-27",
+   "tour": "六巡",
+   "city": "广州",
+   "date": "2026-08-23",
    "kind": "4K字幕",
    "fetched_at": "2026-08-27",
-   "audio": false,
-   "separated": false,
-   "has_f0": false,
-   "metrics": [],
-   "grade": "需人耳",
-   "status": "候选"
+   "audio": true,
+   "separated": true,
+   "has_f0": true,
+   "metrics": [
+    "低音",
+    "跨度"
+   ],
+   "grade": "实测",
+   "status": "已完成"
   },
   {
    "bv": "BV1S6tV68EoF",
@@ -38931,17 +38963,20 @@
    "bv": "BV1Pv7N6iEvk",
    "title": "王晰「Close To You」【4K横版】20260613重庆",
    "song": "Close to You",
-   "tour": "",
-   "city": "",
-   "date": "2026-06-22",
+   "tour": "六巡",
+   "city": "重庆",
+   "date": "2026-06-13",
    "kind": "4K字幕",
    "fetched_at": "2026-06-22",
-   "audio": false,
-   "separated": false,
-   "has_f0": false,
-   "metrics": [],
-   "grade": "需人耳",
-   "status": "候选"
+   "audio": true,
+   "separated": true,
+   "has_f0": true,
+   "metrics": [
+    "低音",
+    "跨度"
+   ],
+   "grade": "实测",
+   "status": "已完成"
   },
   {
    "bv": "BV1Qs8h6HECi",
@@ -77591,17 +77626,20 @@
    "bv": "BV1hu4o6mEFv",
    "title": "【王晰】《情网》4K字幕｜生怕这一路是好梦一场 | 王晰『回』个人巡回音乐会 20260823 广州 广东艺术剧院",
    "song": "梦一场",
-   "tour": "",
-   "city": "",
-   "date": "2026-08-27",
+   "tour": "六巡",
+   "city": "广州",
+   "date": "2026-08-23",
    "kind": "4K字幕",
    "fetched_at": "2026-08-27",
-   "audio": false,
-   "separated": false,
-   "has_f0": false,
-   "metrics": [],
-   "grade": "需人耳",
-   "status": "候选"
+   "audio": true,
+   "separated": true,
+   "has_f0": true,
+   "metrics": [
+    "低音",
+    "跨度"
+   ],
+   "grade": "实测",
+   "status": "已完成"
   },
   {
    "bv": "BV1nt421T7Ht",
@@ -92710,33 +92748,38 @@
    "bv": "BV1qmJP6xEVB",
    "title": "[4K竖屏]女人花×水中花丨王晰丨20260613「回」重庆",
    "song": "女人花",
-   "tour": "",
-   "city": "",
-   "date": "2026-06-14",
+   "tour": "六巡",
+   "city": "重庆",
+   "date": "2026-06-13",
    "kind": "4K字幕",
    "fetched_at": "2026-06-14",
-   "audio": false,
-   "separated": false,
-   "has_f0": false,
-   "metrics": [],
-   "grade": "需人耳",
-   "status": "候选"
+   "audio": true,
+   "separated": true,
+   "has_f0": true,
+   "metrics": [
+    "低音"
+   ],
+   "grade": "实测",
+   "status": "已完成"
   },
   {
    "bv": "BV1yXjn6LECe",
    "title": "【王晰】《女人花》mix《水中花》4K字幕｜神级弦乐bridge 谁能将它片刻挽留｜王晰『回』个人巡回音乐会 20260613 重庆施光南大剧院",
    "song": "女人花",
-   "tour": "",
-   "city": "",
-   "date": "2026-06-21",
+   "tour": "六巡",
+   "city": "重庆",
+   "date": "2026-06-13",
    "kind": "4K字幕",
    "fetched_at": "2026-06-21",
-   "audio": false,
-   "separated": false,
-   "has_f0": false,
-   "metrics": [],
-   "grade": "需人耳",
-   "status": "候选"
+   "audio": true,
+   "separated": true,
+   "has_f0": true,
+   "metrics": [
+    "低音",
+    "跨度"
+   ],
+   "grade": "实测",
+   "status": "已完成"
   },
   {
    "bv": "BV1aY7w6gETW",
@@ -92812,17 +92855,20 @@
    "bv": "BV1mwtp67EzL",
    "title": "王晰「女人花·水中花」【4K横版】20260823广州",
    "song": "女人花",
-   "tour": "",
-   "city": "",
-   "date": "2026-08-30",
+   "tour": "六巡",
+   "city": "广州",
+   "date": "2026-08-23",
    "kind": "4K字幕",
    "fetched_at": "2026-08-30",
-   "audio": false,
-   "separated": false,
-   "has_f0": false,
-   "metrics": [],
-   "grade": "需人耳",
-   "status": "候选"
+   "audio": true,
+   "separated": true,
+   "has_f0": true,
+   "metrics": [
+    "低音",
+    "跨度"
+   ],
+   "grade": "实测",
+   "status": "已完成"
   },
   {
    "bv": "BV1L4411K7fo",
@@ -142248,17 +142294,20 @@
    "bv": "BV1hujV6aEUA",
    "title": "[4K竖屏]Yesterday Once More丨王晰丨20260613「回」重庆",
    "song": "Yesterday Once More",
-   "tour": "",
-   "city": "",
-   "date": "2026-06-16",
+   "tour": "六巡",
+   "city": "重庆",
+   "date": "2026-06-13",
    "kind": "4K字幕",
    "fetched_at": "2026-06-16",
-   "audio": false,
-   "separated": false,
-   "has_f0": false,
-   "metrics": [],
-   "grade": "需人耳",
-   "status": "候选"
+   "audio": true,
+   "separated": true,
+   "has_f0": true,
+   "metrics": [
+    "低音",
+    "跨度"
+   ],
+   "grade": "实测",
+   "status": "已完成"
   },
   {
    "bv": "BV1QELo6nEwi",
@@ -142298,17 +142347,19 @@
    "bv": "BV17ohN6tEaR",
    "title": "【王晰】Yesterday Once More @ 20260823 個巡『回』廣州站【4K】",
    "song": "Yesterday Once More",
-   "tour": "",
-   "city": "",
-   "date": "2026-08-25",
+   "tour": "六巡",
+   "city": "广州",
+   "date": "2026-08-23",
    "kind": "4K字幕",
    "fetched_at": "2026-08-25",
-   "audio": false,
-   "separated": false,
-   "has_f0": false,
-   "metrics": [],
-   "grade": "需人耳",
-   "status": "候选"
+   "audio": true,
+   "separated": true,
+   "has_f0": true,
+   "metrics": [
+    "低音"
+   ],
+   "grade": "实测",
+   "status": "已完成"
   },
   {
    "bv": "BV17Ejt6QE6N",
@@ -143574,33 +143625,38 @@
    "bv": "BV18x7N6kEYU",
    "title": "[4K竖屏]再见，我的爱人丨20260613丨王晰「回」重庆",
    "song": "再见我的爱人",
-   "tour": "",
-   "city": "",
-   "date": "2026-06-22",
+   "tour": "六巡",
+   "city": "重庆",
+   "date": "2026-06-13",
    "kind": "4K字幕",
    "fetched_at": "2026-06-22",
-   "audio": false,
-   "separated": false,
-   "has_f0": false,
-   "metrics": [],
-   "grade": "需人耳",
-   "status": "候选"
+   "audio": true,
+   "separated": true,
+   "has_f0": true,
+   "metrics": [
+    "低音"
+   ],
+   "grade": "实测",
+   "status": "已完成"
   },
   {
    "bv": "BV16Kj26kEBU",
    "title": "王晰「再见，我的爱人」【4K直拍】20260613重庆",
    "song": "再见我的爱人",
-   "tour": "",
-   "city": "",
-   "date": "2026-06-23",
+   "tour": "六巡",
+   "city": "重庆",
+   "date": "2026-06-13",
    "kind": "4K字幕",
    "fetched_at": "2026-06-23",
-   "audio": false,
-   "separated": false,
-   "has_f0": false,
-   "metrics": [],
-   "grade": "需人耳",
-   "status": "候选"
+   "audio": true,
+   "separated": true,
+   "has_f0": true,
+   "metrics": [
+    "低音",
+    "跨度"
+   ],
+   "grade": "实测",
+   "status": "已完成"
   },
   {
    "bv": "BV13eTi63Ero",
@@ -144351,17 +144407,20 @@
    "bv": "BV1zLKj6ZEAS",
    "title": "[4K竖屏]夜色丨王晰丨20260613「回」重庆",
    "song": "夜色",
-   "tour": "",
-   "city": "",
-   "date": "2026-07-17",
+   "tour": "六巡",
+   "city": "重庆",
+   "date": "2026-06-13",
    "kind": "4K字幕",
    "fetched_at": "2026-07-17",
-   "audio": false,
-   "separated": false,
-   "has_f0": false,
-   "metrics": [],
-   "grade": "需人耳",
-   "status": "候选"
+   "audio": true,
+   "separated": true,
+   "has_f0": true,
+   "metrics": [
+    "低音",
+    "跨度"
+   ],
+   "grade": "实测",
+   "status": "已完成"
   },
   {
    "bv": "BV1nvhK6aEKK",
@@ -144405,17 +144464,19 @@
    "bv": "BV1t9Yt61EHY",
    "title": "王晰「夜色」【4K横版】20260823广州",
    "song": "夜色",
-   "tour": "",
-   "city": "",
-   "date": "2026-09-09",
+   "tour": "六巡",
+   "city": "广州",
+   "date": "2026-08-23",
    "kind": "4K字幕",
    "fetched_at": "2026-09-09",
-   "audio": false,
-   "separated": false,
-   "has_f0": false,
-   "metrics": [],
-   "grade": "需人耳",
-   "status": "候选"
+   "audio": true,
+   "separated": true,
+   "has_f0": true,
+   "metrics": [
+    "低音"
+   ],
+   "grade": "实测",
+   "status": "已完成"
   },
   {
    "bv": "BV1RoY469E7z",
@@ -144805,17 +144866,20 @@
    "bv": "BV1ksTg6HENt",
    "title": "王晰「平凡又美好的晚上」【4K横版】20260613重庆",
    "song": "平凡又美好的晚上",
-   "tour": "",
-   "city": "",
-   "date": "2026-06-28",
+   "tour": "六巡",
+   "city": "重庆",
+   "date": "2026-06-13",
    "kind": "4K字幕",
    "fetched_at": "2026-06-28",
-   "audio": false,
-   "separated": false,
-   "has_f0": false,
-   "metrics": [],
-   "grade": "需人耳",
-   "status": "候选"
+   "audio": true,
+   "separated": true,
+   "has_f0": true,
+   "metrics": [
+    "低音",
+    "跨度"
+   ],
+   "grade": "实测",
+   "status": "已完成"
   },
   {
    "bv": "BV1ZLNh6cE5M",
@@ -144869,17 +144933,20 @@
    "bv": "BV1EktG6gEbY",
    "title": "王晰《平凡又美好的晚上》希望我们都幸福【王晰回个人巡回音乐会广州站】20260823",
    "song": "平凡又美好的晚上",
-   "tour": "",
-   "city": "",
-   "date": "2026-09-02",
+   "tour": "六巡",
+   "city": "广州",
+   "date": "2026-08-23",
    "kind": "其他",
    "fetched_at": "2026-09-02",
-   "audio": false,
-   "separated": false,
-   "has_f0": false,
-   "metrics": [],
-   "grade": "需人耳",
-   "status": "候选"
+   "audio": true,
+   "separated": true,
+   "has_f0": true,
+   "metrics": [
+    "低音",
+    "跨度"
+   ],
+   "grade": "实测",
+   "status": "已完成"
   },
   {
    "bv": "BV18hbs6cEBQ",

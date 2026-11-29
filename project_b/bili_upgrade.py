@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 import json
+sys_path_ok = True
 import re
 import shutil
 import sys
@@ -31,6 +32,7 @@ from pathlib import Path
 ROOT = Path(r"D:\wx409.github.io")
 sys.path.insert(0, str(ROOT / "project_b"))
 import importlib.util
+from xlsx_safe import save_xlsx  # noqa: E402
 
 
 def load(n, p):
@@ -71,6 +73,20 @@ def owner_of(bv, h):
         return "B站"
 
 
+
+def city_ok(title, city, d8):
+    """防串场：标题里有本城市 → 通过；有别的城市 → 拒绝；没城市但有本场日期 → 通过。"""
+    import re as _re
+    t = str(title or "")
+    if city and city in t:
+        return True
+    if any(c != city and c in t for c in ("北京","上海","广州","深圳","杭州","南京","成都","武汉","西安","重庆","长沙","苏州","无锡","宁波","青岛","天津","厦门","郑州","沈阳","哈尔滨","海口","珠海","佛山","太原","南宁","昆明","鄂尔多斯","合肥","济南","福州","南昌","贵阳","兰州")):
+        return False
+    if d8 and (d8 in t or f"{d8[:4]}.{d8[4:6]}.{d8[6:]}" in t):
+        return True
+    return False
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=20, help="本次最多升级几首")
@@ -97,8 +113,14 @@ def main():
         if not src.startswith("B站-"):
             continue
         note = str(r[idx["备注"]] or "") if "备注" in idx else ""
-        if "已归档" in note or "_superseded" in str(r[idx["目标路径"]] or ""):
-            continue                      # 已替换的旧版不参与比较，避免反复升级同一首
+        if note and ("已归档" in note or "已删除" in note):
+            continue
+        if "_superseded" in str(r[idx["目标路径"]] or ""):
+            continue
+        if "目标路径" in idx:
+            from pathlib import Path as _P
+            if not _P(str(r[idx["目标路径"]] or "")).exists():
+                continue                      # 文件已删除，跳过                      # 已替换的旧版不参与比较，避免反复升级同一首
         tour = str(r[idx["巡次"]] or "")
         d8 = re.sub(r"\D", "", str(r[idx["日期"]] or ""))[:8]
         city = str(r[idx["城市"]] or "")
@@ -141,6 +163,8 @@ def main():
                     continue
                 if cur.get("bv") and x["bv"] == cur["bv"]:
                     continue
+                if not city_ok(x["title"], city, d8):
+                    continue
                 q = AB.streams(x["bv"], h)
                 ak = q.get("a_kbps") or 0
                 kind = q.get("a_kind") or "aac"
@@ -159,23 +183,36 @@ def main():
             if upgrades >= args.limit:
                 break
             continue
-        # 下载新版
+        # 下载新版（先记录旧路径，稍后只在路径不同时才删旧）
         AB.fetch(best["bv"], owner_of(best["bv"], h), h, ws, idx)
         # 旧文件移到 _superseded
         old = Path(cur["path"]) if cur["path"] else None
+        new_row = None
+        for _r in ws.iter_rows(min_row=2):
+            if str(_r[idx["BV"]].value or "") == best["bv"] and str(_r[idx["目标路径"]].value or "") not in ("", str(old)):
+                new_row = Path(str(_r[idx["目标路径"]].value))
+                break
+        same_path = bool(old and new_row and old.resolve() == new_row.resolve())
+        if same_path:
+            print("     新文件覆盖了旧同名文件，跳过删除", flush=True)
+            wb.save(AB.XLSX)
+            upgrades += 1
+            if upgrades >= args.limit:
+                break
+            continue
         if old and old.exists():
-            dst_dir = SUP / tour / f"{d8}_{city}"
-            dst_dir.mkdir(parents=True, exist_ok=True)
+            # 政策（2026-11-29 用户要求）：确认有更高码率后，**直接删除**旧文件，不再占用 E 盘
             try:
-                shutil.move(str(old), str(dst_dir / old.name))
+                size_mb = round(old.stat().st_size / 1048576, 1)
+                old.unlink()
                 for r in ws.iter_rows(min_row=2):
                     if str(r[idx["目标路径"]].value or "") == str(old):
-                        r[idx["备注"]].value = f"已归档：被 {best['bv']} 替换"
+                        r[idx["备注"]].value = f"已删除（被 {best['bv']} {best['ak']}kbps 替换，原 {cur['kbps']:.0f}kbps）"
                         r[idx["码率kbps"]].value = None
                         break
-                print(f"     旧文件已归档: {old.name[:50]}", flush=True)
+                print(f"     旧文件已删除（释放 {size_mb} MB）: {old.name[:46]}", flush=True)
             except Exception as e:
-                print(f"     旧文件归档失败: {e}", flush=True)
+                print(f"     旧文件删除失败: {e}", flush=True)
         wb.save(AB.XLSX)
         upgrades += 1
         if upgrades >= args.limit:

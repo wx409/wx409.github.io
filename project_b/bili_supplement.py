@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import argparse
 import json
+sys_path_ok = True
 import re
 import sys
 import time
@@ -30,6 +31,7 @@ from pathlib import Path
 ROOT = Path(r"D:\wx409.github.io")
 sys.path.insert(0, str(ROOT / "project_b"))
 import importlib.util
+from xlsx_safe import save_xlsx  # noqa: E402
 
 
 def load(n, p):
@@ -42,7 +44,7 @@ def load(n, p):
 AB = load("ab", str(ROOT / "project_b" / "bili_best_fetch.py"))
 AB.VIDEO_POLICY = "none"
 
-TOURWORD = {"一巡": ("Cherish", "珍晰", "一巡"), "二巡": ("二巡",), "三巡": ("图景", "三巡"),
+TOURWORD = {"一巡": ("Cherish", "珍晰", "一巡"), "二巡": ("二巡", "歌颂"), "三巡": ("图景", "三巡"),
             "四巡": ("肆益", "四巡"), "五巡": ("吾", "五巡"), "六巡": ("沉响与长歌", "六巡", "「回」")}
 
 

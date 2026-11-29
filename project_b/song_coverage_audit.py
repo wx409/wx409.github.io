@@ -28,7 +28,7 @@ AUD_DIRS = [Path(r"E:\wx\王晰巡演_最优音频"),
             Path(r"E:\wx\王晰巡演_视频源"),
             Path(r"E:\wx\论文素材_王晰作传\现场录音-小卡带"),
             Path(r"E:\wx\论文素材_王晰作传\音域分析\场次音频")]
-TOURS = ("一巡", "二巡", "三巡", "四巡", "五巡", "六巡")
+TOURS = ("一巡", "二巡", "三巡", "四巡", "五巡", "六巡", "签唱会")
 HALF_UP = ("上半场", "上半")
 HALF_DOWN = ("下半场", "下半")
 FULL = ("全场", "整场", "完整", "全程")
@@ -94,7 +94,10 @@ def load_songs():
     out = []
     for r in rows[1:]:
         tour_raw = str(r[idx["巡次"]] or "")
-        tour = next((t for t in TOURS if tour_raw.startswith(t)), "")
+        if "签唱会" in tour_raw or "分享会" in tour_raw:
+            tour = "签唱会"
+        else:
+            tour = next((t for t in TOURS if tour_raw.startswith(t)), "")
         if not tour:
             continue
         out.append({

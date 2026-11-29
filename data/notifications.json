@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-11-29 09:00:24",
+ "updated_at": "2026-11-29 11:21:06",
  "items": [
   {
    "time": "2026-09-04 14:00:52",
@@ -9461,6 +9461,32 @@
    "content": "本轮新增：QQ 0 首 / 网易云 0 首 / 全网动态 1 条",
    "category": "汇总",
    "source": "auto_update"
+  },
+  {
+   "time": "2026-11-29 09:30:13",
+   "title": "小红书增速：1 条笔记在涨",
+   "content": "<p><b>@王晰</b>（+76.0/小时）<br>@王晰<br><a href='https://www.xiaohongshu.com/explore/6b005e5d000000002a01bc65?xsec_token=ABrU1CZr0pm55ZErjUfMj57fVogk5YDP4qaxLpUFdyNmw=&xsec_source=pc_search'>笔记</a></p>",
+   "category": "小红书监控",
+   "source": "xhs_watch"
+  },
+  {
+   "time": "2026-11-29 09:35:57",
+   "title": "ℹ 小红书登录态不可判定（非失效）",
+   "content": "本次未能判定小红书登录态（cookie 文件缺失 / 工具链加载失败 / 网络异常）。**未判定为失效**，请勿急于重置 cookie。",
+   "category": "通知"
+  },
+  {
+   "time": "2026-11-29 09:36:02",
+   "title": "热点雷达：命中 1 条（王晰相关）",
+   "content": "<p><b>微博 · 第42</b>：文吉儿声乐艺术特长生进文学院<br><span style='color:#666'>王晰声乐科班出身；青歌赛/金钟奖双冠。</span><br><a href='https://s.weibo.com/weibo?q=%E6%96%87%E5%90%89%E5%84%BF%E5%A3%B0%E4%B9%90%E8%89%BA%E6%9C%AF%E7%89%B9%E9%95%BF%E7%94%9F%E8%BF%9B%E6%96%87%E5%AD%A6%E9%99%A2'>查看热点</a></p><p style='color:#888'>规则：热词含「王晰」或桥接词（音乐剧/男低音/OST/央视/新疆/苏州…）；只提醒，不自动发。</p>",
+   "category": "热点雷达",
+   "source": "trend_watch"
+  },
+  {
+   "time": "2026-11-29 11:21:06",
+   "title": "⚠ 大屏数据超过 120 分钟未更新",
+   "content": "daemon 进程在（PID [25316]），但 dashboard_data.json 已 120.6 分钟未更新。可能正在全量采集（约 4 分钟）或卡住，请查看 （本机日志）。",
+   "category": "通知"
   }
  ]
 }
