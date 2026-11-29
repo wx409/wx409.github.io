@@ -1,6 +1,6 @@
 # B站 来源索引（按 BV）
 
-> 共 572 条；回原视频：`https://www.bilibili.com/video/<BV>`
+> 共 541 条；回原视频：`https://www.bilibili.com/video/<BV>`
 > 「视频文件」为空 = 当时只取了音频；需要视频时按 BV 重下即可（`bili_best_fetch.py --bv <BV> --video max`）
 
 | BV | 巡次 | 日期 | 城市 | 音轨级别 | UP | 视频文件 |
@@ -20,6 +20,8 @@
 | [BV18t411E7pA](https://www.bilibili.com/video/BV18t411E7pA) | 一巡 | 20190607 | 杭州 | A(B站分P 322kbps) | 流玢似雪 | 未下载 |
 | [BV1E4411K7h5](https://www.bilibili.com/video/BV1E4411K7h5) | 一巡 | 20190607 | 杭州 | A(B站 313kbps) | 开心不开心王晰说了算 | 未下载 |
 | [BV1f4411N7e6](https://www.bilibili.com/video/BV1f4411N7e6) | 一巡 | 20190607 | 杭州 | A(B站 311kbps) | 开心不开心王晰说了算 | 未下载 |
+| [BV1o4411A7C1](https://www.bilibili.com/video/BV1o4411A7C1) | 一巡 | 20190607 | 杭州 | A(B站 313kbps) | 补正 | 未下载 |
+| [BV164411T7Pr](https://www.bilibili.com/video/BV164411T7Pr) | 一巡 | 20190607 | 杭州 | A(B站 194kbps) | 补正 | 未下载 |
 | [BV1a4411578C](https://www.bilibili.com/video/BV1a4411578C) | 一巡 | 20190615 | 武汉 | A(B站 aac 330kbps / 视频5865kbps 1920x1080) | 紙月亮包糖 | 未下载 |
 | [BV1G441137Sj](https://www.bilibili.com/video/BV1G441137Sj) | 一巡 | 20190615 | 武汉 | A(B站 aac 329kbps / 视频5852kbps 1920x1080) | Emma莫莫 | 未下载 |
 | [BV1Et411n79Y](https://www.bilibili.com/video/BV1Et411n79Y) | 一巡 | 20190615 | 武汉 | A(B站 aac 329kbps / 视频5855kbps 1920x1080) | Emma莫莫 | 未下载 |
@@ -37,8 +39,6 @@
 | [BV1oS4y1F7Vz](https://www.bilibili.com/video/BV1oS4y1F7Vz) | 一巡 | 20190720 | 大连 | A(B站分P 107kbps) | up8 | 未下载 |
 | [BV1yt411E7Xq](https://www.bilibili.com/video/BV1yt411E7Xq) | 一巡 | 20190720 | 大连 | A(B站分P aac 132kbps) | 重遊往日時光 | 未下载 |
 | [BV1yt411E7Xq](https://www.bilibili.com/video/BV1yt411E7Xq) | 一巡 | 20190720 | 大连 | A(B站分P aac 132kbps) | 重遊往日時光 | 未下载 |
-| [BV1yt411E7Xq](https://www.bilibili.com/video/BV1yt411E7Xq) | 一巡 | 20190720 | 大连 | A(B站分P aac 132kbps) | 重遊往日時光 | 未下载 |
-| [BV1yt411E7Xq](https://www.bilibili.com/video/BV1yt411E7Xq) | 一巡 | 20190720 | 大连 | A(B站分P aac 132kbps) | 重遊往日時光 | 未下载 |
 | [BV1yt411E7Xq](https://www.bilibili.com/video/BV1yt411E7Xq) | 一巡 | 20190720 | 大连 | A(B站分P aac 97kbps) | 重遊往日時光 | 未下载 |
 | [BV1yt411E7Xq](https://www.bilibili.com/video/BV1yt411E7Xq) | 一巡 | 20190720 | 大连 | A(B站分P aac 98kbps) | 重遊往日時光 | 未下载 |
 | [BV1Pg4y187rj](https://www.bilibili.com/video/BV1Pg4y187rj) | 一巡 | 20190720 | 大连 | A(B站 311kbps) | 417218821 | 未下载 |
@@ -46,18 +46,15 @@
 | [BV1st411A7Gj](https://www.bilibili.com/video/BV1st411A7Gj) | 一巡 | 20190720 | 大连 | A(B站 315kbps) | 417218821 | 未下载 |
 | [BV1at411A7AT](https://www.bilibili.com/video/BV1at411A7AT) | 一巡 | 20190720 | 大连 | A(B站 311kbps) | 417218821 | 未下载 |
 | [BV1st411P7AP](https://www.bilibili.com/video/BV1st411P7AP) | 一巡 | 20190720 | 大连 | A(B站 313kbps) | 417218821 | 未下载 |
-| [BV1Mt411j7Nk](https://www.bilibili.com/video/BV1Mt411j7Nk) | 一巡 | 20190720 | 大连 | A(B站 310kbps) | 417218821 | 未下载 |
 | [BV177411v72Y](https://www.bilibili.com/video/BV177411v72Y) | 一巡 | 20190720 | 大连 | A(B站 311kbps) | 开心不开心王晰说了算 | 未下载 |
-| [BV1Tt411w7mt](https://www.bilibili.com/video/BV1Tt411w7mt) | 一巡 | 20190720 | 大连 | A(B站 315kbps) | 开心不开心王晰说了算 | 未下载 |
-| [BV1Pg4y187rj](https://www.bilibili.com/video/BV1Pg4y187rj) | 一巡 | 20190720 | 大连 | A(B站 311kbps) | 开心不开心王晰说了算 | 未下载 |
+| [BV1ft411E7DW](https://www.bilibili.com/video/BV1ft411E7DW) | 一巡 | 20190720 | 大连 | A(B站 103kbps) | 补正 | 未下载 |
+| [BV1kt411c7iM](https://www.bilibili.com/video/BV1kt411c7iM) | 一巡 | 20190720 | 大连 | A(B站 316kbps) | 补正 | 未下载 |
 | [BV1ot411F7w3](https://www.bilibili.com/video/BV1ot411F7w3) | 一巡 | 20190728 | 南京 | A(B站 aac 330kbps / 视频5819kbps 1920x1080) | Emma莫莫 | 未下载 |
 | [BV1HJ411W7Nk](https://www.bilibili.com/video/BV1HJ411W7Nk) | 一巡 | 20190728 | 南京 | A(B站 aac 128kbps / 视频3579kbps 1920x1080) | After18丨Elvis王晰 | 未下载 |
 | [BV18t411A7CJ](https://www.bilibili.com/video/BV18t411A7CJ) | 一巡 | 20190728 | 南京 | A(B站 aac 130kbps / 视频5825kbps 1440x1080) | 喵喵了个鱼鱼 | 未下载 |
 | [BV13t411w7jq](https://www.bilibili.com/video/BV13t411w7jq) | 一巡 | 20190728 | 南京 | A(B站分P 312kbps) | Liang老梁寻青原 | 未下载 |
 | [BV1dt411F7wt](https://www.bilibili.com/video/BV1dt411F7wt) | 一巡 | 20190728 | 南京 | A(B站分P 94kbps) | 觞越越 | 未下载 |
 | [BV1ht411K7pw](https://www.bilibili.com/video/BV1ht411K7pw) | 一巡 | 20190804 | 广州 | A(B站 aac 319kbps / 视频5835kbps 1920x1080) | ParadiseRanch | 未下载 |
-| [BV1Kt411M7qS](https://www.bilibili.com/video/BV1Kt411M7qS) | 一巡 | 20190804 |  | A(B站 aac 167kbps / 视频6064kbps 1920x1080) | DanyLesinad | 未下载 |
-| [BV1Y4411B7sN](https://www.bilibili.com/video/BV1Y4411B7sN) | 一巡 | 20190804 | 广州 | A(B站分P 104kbps) | After18丨Elvis王晰 | 未下载 |
 | [BV1Mt411j7Nk](https://www.bilibili.com/video/BV1Mt411j7Nk) | 一巡 | 20190804 | 广州 | A(B站 310kbps) | 开心不开心王晰说了算 | 未下载 |
 | [BV1LJ411x7pK](https://www.bilibili.com/video/BV1LJ411x7pK) | 一巡 | 20190804 | 广州 | A(B站 313kbps) | 开心不开心王晰说了算 | 未下载 |
 | [BV1zx411C7JA](https://www.bilibili.com/video/BV1zx411C7JA) | 一巡 | 20190804 | 广州 | A(B站 130kbps) | 糸色世世 | 未下载 |
@@ -71,11 +68,11 @@
 | [BV1Lb411q7ey](https://www.bilibili.com/video/BV1Lb411q7ey) | 一巡 | 20190804 | 广州 | A(B站 130kbps) | 姨母亲亲抱抱 | 未下载 |
 | [BV1et411K7Cn](https://www.bilibili.com/video/BV1et411K7Cn) | 一巡 | 20190804 | 广州 | A(B站 314kbps) | 开心不开心王晰说了算 | 未下载 |
 | [BV1w4411X7hM](https://www.bilibili.com/video/BV1w4411X7hM) | 一巡 | 20190804 | 广州 | A(B站 315kbps) | 开心不开心王晰说了算 | 未下载 |
+| [BV1oC4y1s7uV](https://www.bilibili.com/video/BV1oC4y1s7uV) | 一巡 | 20190804 | 广州 | A(B站 314kbps) | 高码率 | 未下载 |
 | [BV114411o781](https://www.bilibili.com/video/BV114411o781) | 一巡 | 20190816 | 北京 | A(B站 aac 319kbps / 视频5845kbps 1920x1080) | ParadiseRanch | 未下载 |
 | [BV1v4411R7KG](https://www.bilibili.com/video/BV1v4411R7KG) | 一巡 | 20190816 | 北京 | A(B站 aac 319kbps / 视频5819kbps 1080x1920) | ParadiseRanch | 未下载 |
 | [BV1t441167dS](https://www.bilibili.com/video/BV1t441167dS) | 一巡 | 20190816 | 北京 | A(B站 aac 319kbps / 视频5806kbps 1920x1080) | ParadiseRanch | 未下载 |
 | [BV12J411j7ie](https://www.bilibili.com/video/BV12J411j7ie) | 一巡 | 20190816 | 北京 | A(B站分P 128kbps) | After18丨Elvis王晰 | 未下载 |
-| [BV1x4411B7gb](https://www.bilibili.com/video/BV1x4411B7gb) | 一巡 | 20190816 | 北京 | A(B站分P 103kbps) | After18丨Elvis王晰 | 未下载 |
 | [BV1uK41137QX](https://www.bilibili.com/video/BV1uK41137QX) | 一巡 | 20190816 | 北京 | A(B站分P 254kbps) | huihui的huihui | 未下载 |
 | [BV1x741167qJ](https://www.bilibili.com/video/BV1x741167qJ) | 一巡 | 20190816 | 北京 | A(B站分P 130kbps) | 王夕嘻 | 未下载 |
 | [BV1Uz4y167hL](https://www.bilibili.com/video/BV1Uz4y167hL) | 一巡 | 20190816 | 北京 | A(B站分P 165kbps) | DanyLesinad | 未下载 |
@@ -113,10 +110,6 @@
 | [BV1u7411r7XJ](https://www.bilibili.com/video/BV1u7411r7XJ) | 一巡 | 20191201 | 佛山 | A(B站分P aac 257kbps) | huihui的huihui | 未下载 |
 | [BV1u7411r7XJ](https://www.bilibili.com/video/BV1u7411r7XJ) | 一巡 | 20191201 | 佛山 | A(B站分P aac 257kbps) | huihui的huihui | 未下载 |
 | [BV1u7411r7XJ](https://www.bilibili.com/video/BV1u7411r7XJ) | 一巡 | 20191201 | 佛山 | A(B站分P aac 257kbps) | huihui的huihui | 未下载 |
-| [BV1u7411r7XJ](https://www.bilibili.com/video/BV1u7411r7XJ) | 一巡 | 20191201 | 佛山 | A(B站分P aac 257kbps) | huihui的huihui | 未下载 |
-| [BV1u7411r7XJ](https://www.bilibili.com/video/BV1u7411r7XJ) | 一巡 | 20191201 | 佛山 | A(B站分P aac 257kbps) | huihui的huihui | 未下载 |
-| [BV1u7411r7XJ](https://www.bilibili.com/video/BV1u7411r7XJ) | 一巡 | 20191201 | 佛山 | A(B站分P aac 257kbps) | huihui的huihui | 未下载 |
-| [BV1u7411r7XJ](https://www.bilibili.com/video/BV1u7411r7XJ) | 一巡 | 20191201 | 佛山 | A(B站分P aac 257kbps) | huihui的huihui | 未下载 |
 | [BV1u7411r7XJ](https://www.bilibili.com/video/BV1u7411r7XJ) | 一巡 | 20191201 | 佛山 | A(B站分P aac 256kbps) | huihui的huihui | 未下载 |
 | [BV1u7411r7XJ](https://www.bilibili.com/video/BV1u7411r7XJ) | 一巡 | 20191201 | 佛山 | A(B站分P aac 257kbps) | huihui的huihui | 未下载 |
 | [BV1u7411r7XJ](https://www.bilibili.com/video/BV1u7411r7XJ) | 一巡 | 20191201 | 佛山 | A(B站分P aac 257kbps) | huihui的huihui | 未下载 |
@@ -127,6 +120,18 @@
 | [BV1u7411r7XJ](https://www.bilibili.com/video/BV1u7411r7XJ) | 一巡 | 20191201 | 佛山 | A(B站分P aac 257kbps) | huihui的huihui | 未下载 |
 | [BV1FJ411t7NT](https://www.bilibili.com/video/BV1FJ411t7NT) | 一巡 | 20191215 | 长沙 | A(B站 aac 256kbps / 视频5853kbps 1920x1080) | MOON丨TBC | 未下载 |
 | [BV12J41167cm](https://www.bilibili.com/video/BV12J41167cm) | 一巡 | 20191215 | 长沙 | A(B站 aac 130kbps / 视频5784kbps 1080x1904) | 王夕嘻 | 未下载 |
+| [BV1TJ41167Ma](https://www.bilibili.com/video/BV1TJ41167Ma) | 一巡 | 20191215 | 长沙 | A(B站分P aac 127kbps) | 肿么云 | 未下载 |
+| [BV1TJ41167Ma](https://www.bilibili.com/video/BV1TJ41167Ma) | 一巡 | 20191215 | 长沙 | A(B站分P aac 253kbps) | 肿么云 | 未下载 |
+| [BV1TJ41167Ma](https://www.bilibili.com/video/BV1TJ41167Ma) | 一巡 | 20191215 | 长沙 | A(B站分P aac 127kbps) | 肿么云 | 未下载 |
+| [BV1TJ41167Ma](https://www.bilibili.com/video/BV1TJ41167Ma) | 一巡 | 20191215 | 长沙 | A(B站分P aac 127kbps) | 肿么云 | 未下载 |
+| [BV1TJ41167Ma](https://www.bilibili.com/video/BV1TJ41167Ma) | 一巡 | 20191215 | 长沙 | A(B站分P aac 127kbps) | 肿么云 | 未下载 |
+| [BV1TJ41167Ma](https://www.bilibili.com/video/BV1TJ41167Ma) | 一巡 | 20191215 | 长沙 | A(B站分P aac 127kbps) | 肿么云 | 未下载 |
+| [BV1TJ41167Ma](https://www.bilibili.com/video/BV1TJ41167Ma) | 一巡 | 20191215 | 长沙 | A(B站分P aac 314kbps) | 肿么云 | 未下载 |
+| [BV1TJ41167Ma](https://www.bilibili.com/video/BV1TJ41167Ma) | 一巡 | 20191215 | 长沙 | A(B站分P aac 127kbps) | 肿么云 | 未下载 |
+| [BV1TJ41167Ma](https://www.bilibili.com/video/BV1TJ41167Ma) | 一巡 | 20191215 | 长沙 | A(B站分P aac 313kbps) | 肿么云 | 未下载 |
+| [BV1TJ41167Ma](https://www.bilibili.com/video/BV1TJ41167Ma) | 一巡 | 20191215 | 长沙 | A(B站分P aac 127kbps) | 肿么云 | 未下载 |
+| [BV1TJ41167Ma](https://www.bilibili.com/video/BV1TJ41167Ma) | 一巡 | 20191215 | 长沙 | A(B站分P aac 127kbps) | 肿么云 | 未下载 |
+| [BV1bJ411Y7BD](https://www.bilibili.com/video/BV1bJ411Y7BD) | 一巡 | 20191215 | 长沙 | A(B站 319kbps) | 将至(485389682) | 未下载 |
 | [BV1bJ411x7eQ](https://www.bilibili.com/video/BV1bJ411x7eQ) | 一巡 | 20191221 | 厦门 | A(B站 aac 111kbps / 视频3769kbps 1920x1080) | After18丨Elvis王晰 | 未下载 |
 | [BV1hJ411W7dS](https://www.bilibili.com/video/BV1hJ411W7dS) | 一巡 | 20191221 | 厦门 | A(B站 aac 102kbps / 视频3725kbps 1920x1080) | up8 | 未下载 |
 | [BV1WV411W7RQ](https://www.bilibili.com/video/BV1WV411W7RQ) | 一巡 | 20191221 | 厦门 | A(B站 aac 319kbps / 视频5251kbps 1920x1080) | 无尽藏Endless丨王晰 | 未下载 |
@@ -134,7 +139,6 @@
 | [BV17J411x7CS](https://www.bilibili.com/video/BV17J411x7CS) | 一巡 | 20191221 | 厦门 | A(B站分P aac 313kbps) | 开心不开心王晰说了算 | 未下载 |
 | [BV1T7411K7ap](https://www.bilibili.com/video/BV1T7411K7ap) | 一巡 | 20191221 | 厦门 | A(B站 313kbps) | 417218821 | 未下载 |
 | [BV1LJ411x7pK](https://www.bilibili.com/video/BV1LJ411x7pK) | 一巡 | 20191221 | 厦门 | A(B站 313kbps) | 417218821 | 未下载 |
-| [BV1T7411K7ap](https://www.bilibili.com/video/BV1T7411K7ap) | 一巡 | 20191221 | 厦门 | A(B站 313kbps) | 开心不开心王晰说了算 | 未下载 |
 | [BV1gJ411x75m](https://www.bilibili.com/video/BV1gJ411x75m) | 一巡 | 20191221 | 厦门 | A(B站 313kbps) | up8 | 未下载 |
 | [BV17J411x7CS](https://www.bilibili.com/video/BV17J411x7CS) | 一巡 | 20191221 | 厦门 | A(B站 313kbps) | up8 | 未下载 |
 | [BV1EJ411j7pW](https://www.bilibili.com/video/BV1EJ411j7pW) | 一巡 | 20200102 | 北京 | A(B站 aac 257kbps / 视频5822kbps 1920x1080) | ww嗡嗡 | 未下载 |
@@ -205,7 +209,6 @@
 | [BV11Y41147NG](https://www.bilibili.com/video/BV11Y41147NG) | 三巡 | 20220109 | 无锡 | A(B站 talk 130kbps) | 王晰的杂货铺 | 未下载 |
 | [BV125411Z7Yd](https://www.bilibili.com/video/BV125411Z7Yd) | 三巡 | 20220110 | 上海 | A(B站 talk 130kbps) | 王晰的杂货铺 | 未下载 |
 | [BV1CZ4y1278L](https://www.bilibili.com/video/BV1CZ4y1278L) | 三巡 | 20220409 | 北京 | A(B站 talk 130kbps) | 王晰的杂货铺 | 未下载 |
-| [BV1o34y1h7P8](https://www.bilibili.com/video/BV1o34y1h7P8) | 三巡 | 20220409 | 北京 | A(B站 aac 319kbps / 视频5249kbps 1920x1080) | 无尽藏Endless丨王晰 | 未下载 |
 | [BV1b3411w7Wp](https://www.bilibili.com/video/BV1b3411w7Wp) | 三巡 | 20220624 | 长沙 | A(B站 talk 206kbps) | 王晰的杂货铺 | 未下载 |
 | [BV1Ke4y1d7gX](https://www.bilibili.com/video/BV1Ke4y1d7gX) | 三巡 | 20220715 | 太原 | A(B站 talk 222kbps) | 王晰的杂货铺 | 未下载 |
 | [BV1XF411N7kN](https://www.bilibili.com/video/BV1XF411N7kN) | 三巡 | 20220717 | 鄂尔多斯 | A(B站 talk 206kbps) | 王晰的杂货铺 | 未下载 |
@@ -214,7 +217,6 @@
 | [BV1zc411T7zq](https://www.bilibili.com/video/BV1zc411T7zq) | 三巡 | 20230503 | 昆明 | A(B站 talk 214kbps) | 王晰的杂货铺 | 未下载 |
 | [BV1RM4y1q75f](https://www.bilibili.com/video/BV1RM4y1q75f) | 三巡 | 20230520 | 南宁 | A(B站 aac 204kbps / 视频5194kbps 1920x1080) | up7 | 未下载 |
 | [BV1vk4y1s7T1](https://www.bilibili.com/video/BV1vk4y1s7T1) | 三巡 | 20230520 | 南宁 | A(B站 aac 123kbps / 视频7752kbps 3840x2160) | up2 | 未下载 |
-| [BV1Jh4y1P7bT](https://www.bilibili.com/video/BV1Jh4y1P7bT) | 三巡 | 20230520 | 南宁 | A(B站 aac 243kbps / 视频1777kbps 1920x1080) | citysearch | 未下载 |
 | [BV1yM4y1q7b9](https://www.bilibili.com/video/BV1yM4y1q7b9) | 三巡 | 20230520 | 南宁 | A(B站 talk 118kbps) | 王晰的杂货铺 | 未下载 |
 | [BV1k14y127kC](https://www.bilibili.com/video/BV1k14y127kC) | 三巡 | 20230623 | 深圳 | A(B站 talk 190kbps) | 王晰的杂货铺 | 未下载 |
 | [BV1W44y1a7rG](https://www.bilibili.com/video/BV1W44y1a7rG) | 三巡 |  | 广州 | A(B站 aac 322kbps / 视频5254kbps 1920x1080) | up7 | 未下载 |
@@ -227,11 +229,8 @@
 | [BV1E64y1Z7JZ](https://www.bilibili.com/video/BV1E64y1Z7JZ) | 二巡 | 20201219 | 南宁 | A(B站 talk 322kbps) | 微甜抹茶猫 | 未下载 |
 | [BV1j84y1c7BG](https://www.bilibili.com/video/BV1j84y1c7BG) | 二巡 | 20210109 | 长沙 | A(B站 talk 194kbps) | 惊鸿茜影 | 未下载 |
 | [BV1Fp4y1h7Vn](https://www.bilibili.com/video/BV1Fp4y1h7Vn) | 二巡 | 20210307 | 上海 | A(B站 talk 255kbps) | 爱晰晰的cc | 未下载 |
-| [BV1Ur4y1h7CQ](https://www.bilibili.com/video/BV1Ur4y1h7CQ) | 二巡 | 20210307 | 上海 | A(B站 talk 130kbps) | 王晰的杂货铺 | 未下载 |
-| [BV1br4y1h7uW](https://www.bilibili.com/video/BV1br4y1h7uW) | 二巡 | 20210307 | 上海 | A(B站 talk 130kbps) | 王晰的杂货铺 | 未下载 |
 | [BV1i54y1a72t](https://www.bilibili.com/video/BV1i54y1a72t) | 二巡 | 20210308 | 上海 | A(B站 talk 194kbps) | hikaruyun | 未下载 |
 | [BV1YK4y1N7j8](https://www.bilibili.com/video/BV1YK4y1N7j8) | 二巡 | 20210327 | 宁波 | A(B站 talk 194kbps) | hikaruyun | 未下载 |
-| [BV1WP4y1P7os](https://www.bilibili.com/video/BV1WP4y1P7os) | 二巡 | 20210327 | 宁波 | A(B站 talk 130kbps) | 王晰的杂货铺 | 未下载 |
 | [BV1sh411U72A](https://www.bilibili.com/video/BV1sh411U72A) | 二巡 | 20210411 | 南京 | A(B站 aac 194kbps / 视频16289kbps 3840x2160) | up9 | 未下载 |
 | [BV1BS4y127GP](https://www.bilibili.com/video/BV1BS4y127GP) | 二巡 | 20210411 | 南京 | A(B站 talk 130kbps) | 王晰的杂货铺 | 未下载 |
 | [BV1oh411y7eS](https://www.bilibili.com/video/BV1oh411y7eS) | 二巡 |  | 北京 | A(B站 aac 319kbps / 视频9849kbps 4096x2160) | 无尽藏Endless丨王晰 | 未下载 |
@@ -243,24 +242,11 @@
 | [BV1H16eYrEKK](https://www.bilibili.com/video/BV1H16eYrEKK) | 五巡 | 20241229 | 南昌 | A(B站 aac 121kbps / 视频9319kbps 3840x2160) | up2 | 未下载 |
 | [BV13hc3eLEfs](https://www.bilibili.com/video/BV13hc3eLEfs) | 五巡 | 20241229 | 南昌 | A(B站 aac 232kbps / 视频10489kbps 2160x3840) | 一只小陆____ | 未下载 |
 | [BV1WXr2YEEd4](https://www.bilibili.com/video/BV1WXr2YEEd4) | 五巡 | 20241229 | 南昌 | A(B站 aac 231kbps / 视频30011kbps 3840x2160) | 望一处月 | 未下载 |
-| [BV18U6gYHEu3](https://www.bilibili.com/video/BV18U6gYHEu3) | 五巡 | 20241229 | 南昌 | A(B站分P aac 93kbps) | 是小十三三 | 未下载 |
 | [BV18U6gYHEu3](https://www.bilibili.com/video/BV18U6gYHEu3) | 五巡 | 20241229 | 南昌 | A(B站分P aac 91kbps) | 是小十三三 | 未下载 |
 | [BV18U6gYHEu3](https://www.bilibili.com/video/BV18U6gYHEu3) | 五巡 | 20241229 | 南昌 | A(B站分P aac 94kbps) | 是小十三三 | 未下载 |
-| [BV18U6gYHEu3](https://www.bilibili.com/video/BV18U6gYHEu3) | 五巡 | 20241229 | 南昌 | A(B站分P aac 94kbps) | 是小十三三 | 未下载 |
-| [BV18U6gYHEu3](https://www.bilibili.com/video/BV18U6gYHEu3) | 五巡 | 20241229 | 南昌 | A(B站分P aac 91kbps) | 是小十三三 | 未下载 |
 | [BV18U6gYHEu3](https://www.bilibili.com/video/BV18U6gYHEu3) | 五巡 | 20241229 | 南昌 | A(B站分P aac 97kbps) | 是小十三三 | 未下载 |
-| [BV18U6gYHEu3](https://www.bilibili.com/video/BV18U6gYHEu3) | 五巡 | 20241229 | 南昌 | A(B站分P aac 96kbps) | 是小十三三 | 未下载 |
-| [BV18U6gYHEu3](https://www.bilibili.com/video/BV18U6gYHEu3) | 五巡 | 20241229 | 南昌 | A(B站分P aac 101kbps) | 是小十三三 | 未下载 |
-| [BV18U6gYHEu3](https://www.bilibili.com/video/BV18U6gYHEu3) | 五巡 | 20241229 | 南昌 | A(B站分P aac 96kbps) | 是小十三三 | 未下载 |
 | [BV18U6gYHEu3](https://www.bilibili.com/video/BV18U6gYHEu3) | 五巡 | 20241229 | 南昌 | A(B站分P aac 90kbps) | 是小十三三 | 未下载 |
-| [BV18U6gYHEu3](https://www.bilibili.com/video/BV18U6gYHEu3) | 五巡 | 20241229 | 南昌 | A(B站分P aac 92kbps) | 是小十三三 | 未下载 |
 | [BV18U6gYHEu3](https://www.bilibili.com/video/BV18U6gYHEu3) | 五巡 | 20241229 | 南昌 | A(B站分P aac 100kbps) | 是小十三三 | 未下载 |
-| [BV18U6gYHEu3](https://www.bilibili.com/video/BV18U6gYHEu3) | 五巡 | 20241229 | 南昌 | A(B站分P aac 98kbps) | 是小十三三 | 未下载 |
-| [BV18U6gYHEu3](https://www.bilibili.com/video/BV18U6gYHEu3) | 五巡 | 20241229 | 南昌 | A(B站分P aac 100kbps) | 是小十三三 | 未下载 |
-| [BV18U6gYHEu3](https://www.bilibili.com/video/BV18U6gYHEu3) | 五巡 | 20241229 | 南昌 | A(B站分P aac 100kbps) | 是小十三三 | 未下载 |
-| [BV18U6gYHEu3](https://www.bilibili.com/video/BV18U6gYHEu3) | 五巡 | 20241229 | 南昌 | A(B站分P aac 107kbps) | 是小十三三 | 未下载 |
-| [BV18U6gYHEu3](https://www.bilibili.com/video/BV18U6gYHEu3) | 五巡 | 20241229 | 南昌 | A(B站分P aac 96kbps) | 是小十三三 | 未下载 |
-| [BV18U6gYHEu3](https://www.bilibili.com/video/BV18U6gYHEu3) | 五巡 | 20241229 | 南昌 | A(B站分P aac 92kbps) | 是小十三三 | 未下载 |
 | [BV18U6gYHEu3](https://www.bilibili.com/video/BV18U6gYHEu3) | 五巡 | 20241229 | 南昌 | A(B站分P 串烧) | 是小十三三 | 未下载 |
 | [BV1XXrpYcEGv](https://www.bilibili.com/video/BV1XXrpYcEGv) | 五巡 | 20241229 | 南昌 | A(B站 talk 110kbps) | 王晰的杂货铺 | 未下载 |
 | [BV15H6mYvEnk](https://www.bilibili.com/video/BV15H6mYvEnk) | 五巡 | 20241229 | 南昌 | A(B站 226kbps) | 風花_ハナ | 未下载 |
@@ -288,7 +274,6 @@
 | [BV1CjomYdE9b](https://www.bilibili.com/video/BV1CjomYdE9b) | 五巡 | 20250101 | 长沙 | A(B站分P aac 214kbps) | 乌鹊南飞_crow | 未下载 |
 | [BV1CjomYdE9b](https://www.bilibili.com/video/BV1CjomYdE9b) | 五巡 | 20250101 | 长沙 | A(B站分P aac 236kbps) | 乌鹊南飞_crow | 未下载 |
 | [BV1CjomYdE9b](https://www.bilibili.com/video/BV1CjomYdE9b) | 五巡 | 20250101 | 长沙 | A(B站分P aac 222kbps) | 乌鹊南飞_crow | 未下载 |
-| [BV1CjomYdE9b](https://www.bilibili.com/video/BV1CjomYdE9b) | 五巡 | 20250101 | 长沙 | A(B站分P aac 208kbps) | 乌鹊南飞_crow | 未下载 |
 | [BV1CjomYdE9b](https://www.bilibili.com/video/BV1CjomYdE9b) | 五巡 | 20250101 | 长沙 | A(B站分P aac 229kbps) | 乌鹊南飞_crow | 未下载 |
 | [BV1CjomYdE9b](https://www.bilibili.com/video/BV1CjomYdE9b) | 五巡 | 20250101 | 长沙 | A(B站分P aac 232kbps) | 乌鹊南飞_crow | 未下载 |
 | [BV1CjomYdE9b](https://www.bilibili.com/video/BV1CjomYdE9b) | 五巡 | 20250101 | 长沙 | A(B站分P aac 222kbps) | 乌鹊南飞_crow | 未下载 |
@@ -318,7 +303,6 @@
 | [BV1KCU3BYEnq](https://www.bilibili.com/video/BV1KCU3BYEnq) | 五巡 | 20251121 | 上海 | A(B站分P aac 186kbps) | 柒珏Sarah | 未下载 |
 | [BV1KCU3BYEnq](https://www.bilibili.com/video/BV1KCU3BYEnq) | 五巡 | 20251121 | 上海 | A(B站分P aac 188kbps) | 柒珏Sarah | 未下载 |
 | [BV1KCU3BYEnq](https://www.bilibili.com/video/BV1KCU3BYEnq) | 五巡 | 20251121 | 上海 | A(B站分P aac 181kbps) | 柒珏Sarah | 未下载 |
-| [BV1KCU3BYEnq](https://www.bilibili.com/video/BV1KCU3BYEnq) | 五巡 | 20251121 | 上海 | A(B站分P aac 183kbps) | 柒珏Sarah | 未下载 |
 | [BV1KCU3BYEnq](https://www.bilibili.com/video/BV1KCU3BYEnq) | 五巡 | 20251121 | 上海 | A(B站分P aac 189kbps) | 柒珏Sarah | 未下载 |
 | [BV1KCU3BYEnq](https://www.bilibili.com/video/BV1KCU3BYEnq) | 五巡 | 20251121 | 上海 | A(B站分P aac 194kbps) | 柒珏Sarah | 未下载 |
 | [BV1KCU3BYEnq](https://www.bilibili.com/video/BV1KCU3BYEnq) | 五巡 | 20251121 | 上海 | A(B站分P aac 182kbps) | 柒珏Sarah | 未下载 |
@@ -332,14 +316,12 @@
 | [BV1zU6hBHEY8](https://www.bilibili.com/video/BV1zU6hBHEY8) | 五巡 | 20260131 | 杭州 | A(B站分P aac 215kbps) | 望一处月 | 未下载 |
 | [BV1zU6hBHEY8](https://www.bilibili.com/video/BV1zU6hBHEY8) | 五巡 | 20260131 | 杭州 | A(B站分P aac 202kbps) | 望一处月 | 未下载 |
 | [BV1zU6hBHEY8](https://www.bilibili.com/video/BV1zU6hBHEY8) | 五巡 | 20260131 | 杭州 | A(B站分P aac 222kbps) | 望一处月 | 未下载 |
-| [BV1zU6hBHEY8](https://www.bilibili.com/video/BV1zU6hBHEY8) | 五巡 | 20260131 | 杭州 | A(B站分P aac 204kbps) | 望一处月 | 未下载 |
 | [BV1zU6hBHEY8](https://www.bilibili.com/video/BV1zU6hBHEY8) | 五巡 | 20260131 | 杭州 | A(B站分P aac 212kbps) | 望一处月 | 未下载 |
 | [BV1zU6hBHEY8](https://www.bilibili.com/video/BV1zU6hBHEY8) | 五巡 | 20260131 | 杭州 | A(B站分P aac 218kbps) | 望一处月 | 未下载 |
 | [BV1zU6hBHEY8](https://www.bilibili.com/video/BV1zU6hBHEY8) | 五巡 | 20260131 | 杭州 | A(B站分P aac 217kbps) | 望一处月 | 未下载 |
 | [BV1zU6hBHEY8](https://www.bilibili.com/video/BV1zU6hBHEY8) | 五巡 | 20260131 | 杭州 | A(B站分P aac 222kbps) | 望一处月 | 未下载 |
 | [BV1zU6hBHEY8](https://www.bilibili.com/video/BV1zU6hBHEY8) | 五巡 | 20260131 | 杭州 | A(B站分P aac 220kbps) | 望一处月 | 未下载 |
 | [BV1zU6hBHEY8](https://www.bilibili.com/video/BV1zU6hBHEY8) | 五巡 | 20260131 | 杭州 | A(B站分P aac 218kbps) | 望一处月 | 未下载 |
-| [BV1zU6hBHEY8](https://www.bilibili.com/video/BV1zU6hBHEY8) | 五巡 | 20260131 | 杭州 | A(B站分P aac 215kbps) | 望一处月 | 未下载 |
 | [BV1zU6hBHEY8](https://www.bilibili.com/video/BV1zU6hBHEY8) | 五巡 | 20260131 | 杭州 | A(B站分P aac 212kbps) | 望一处月 | 未下载 |
 | [BV1zU6hBHEY8](https://www.bilibili.com/video/BV1zU6hBHEY8) | 五巡 | 20260131 | 杭州 | A(B站分P aac 219kbps) | 望一处月 | 未下载 |
 | [BV1zU6hBHEY8](https://www.bilibili.com/video/BV1zU6hBHEY8) | 五巡 | 20260131 | 杭州 | A(B站分P aac 216kbps) | 望一处月 | 未下载 |
@@ -347,7 +329,6 @@
 | [BV1zU6hBHEY8](https://www.bilibili.com/video/BV1zU6hBHEY8) | 五巡 | 20260131 | 杭州 | A(B站分P aac 230kbps) | 望一处月 | 未下载 |
 | [BV1zU6hBHEY8](https://www.bilibili.com/video/BV1zU6hBHEY8) | 五巡 | 20260131 | 杭州 | A(B站分P aac 217kbps) | 望一处月 | 未下载 |
 | [BV1zU6hBHEY8](https://www.bilibili.com/video/BV1zU6hBHEY8) | 五巡 | 20260131 | 杭州 | A(B站分P aac 215kbps) | 望一处月 | 未下载 |
-| [BV1zU6hBHEY8](https://www.bilibili.com/video/BV1zU6hBHEY8) | 五巡 | 20260131 | 杭州 | A(B站分P aac 206kbps) | 望一处月 | 未下载 |
 | [BV1zU6hBHEY8](https://www.bilibili.com/video/BV1zU6hBHEY8) | 五巡 | 20260131 | 杭州 | A(B站分P aac 216kbps) | 望一处月 | 未下载 |
 | [BV1zU6hBHEY8](https://www.bilibili.com/video/BV1zU6hBHEY8) | 五巡 | 20260131 | 杭州 | A(B站分P aac 225kbps) | 望一处月 | 未下载 |
 | [BV1zU6hBHEY8](https://www.bilibili.com/video/BV1zU6hBHEY8) | 五巡 | 20260131 | 杭州 | A(B站分P aac 220kbps) | 望一处月 | 未下载 |
@@ -367,11 +348,8 @@
 | [BV1mkQTBtEAc](https://www.bilibili.com/video/BV1mkQTBtEAc) | 五巡 | 20260410 | 北京 | A(B站分P aac 220kbps) | 望一处月 | 未下载 |
 | [BV1mkQTBtEAc](https://www.bilibili.com/video/BV1mkQTBtEAc) | 五巡 | 20260410 | 北京 | A(B站分P aac 221kbps) | 望一处月 | 未下载 |
 | [BV1mkQTBtEAc](https://www.bilibili.com/video/BV1mkQTBtEAc) | 五巡 | 20260410 | 北京 | A(B站分P aac 217kbps) | 望一处月 | 未下载 |
-| [BV1mkQTBtEAc](https://www.bilibili.com/video/BV1mkQTBtEAc) | 五巡 | 20260410 | 北京 | A(B站分P aac 188kbps) | 望一处月 | 未下载 |
 | [BV1mkQTBtEAc](https://www.bilibili.com/video/BV1mkQTBtEAc) | 五巡 | 20260410 | 北京 | A(B站分P aac 216kbps) | 望一处月 | 未下载 |
-| [BV1mkQTBtEAc](https://www.bilibili.com/video/BV1mkQTBtEAc) | 五巡 | 20260410 | 北京 | A(B站分P aac 196kbps) | 望一处月 | 未下载 |
 | [BV1mkQTBtEAc](https://www.bilibili.com/video/BV1mkQTBtEAc) | 五巡 | 20260410 | 北京 | A(B站分P aac 225kbps) | 望一处月 | 未下载 |
-| [BV1mkQTBtEAc](https://www.bilibili.com/video/BV1mkQTBtEAc) | 五巡 | 20260410 | 北京 | A(B站分P aac 218kbps) | 望一处月 | 未下载 |
 | [BV1mkQTBtEAc](https://www.bilibili.com/video/BV1mkQTBtEAc) | 五巡 | 20260410 | 北京 | A(B站分P aac 213kbps) | 望一处月 | 未下载 |
 | [BV1mkQTBtEAc](https://www.bilibili.com/video/BV1mkQTBtEAc) | 五巡 | 20260410 | 北京 | A(B站分P aac 230kbps) | 望一处月 | 未下载 |
 | [BV1mkQTBtEAc](https://www.bilibili.com/video/BV1mkQTBtEAc) | 五巡 | 20260410 | 北京 | A(B站分P aac 197kbps) | 望一处月 | 未下载 |
@@ -380,9 +358,7 @@
 | [BV1mkQTBtEAc](https://www.bilibili.com/video/BV1mkQTBtEAc) | 五巡 | 20260410 | 北京 | A(B站分P aac 218kbps) | 望一处月 | 未下载 |
 | [BV1mkQTBtEAc](https://www.bilibili.com/video/BV1mkQTBtEAc) | 五巡 | 20260410 | 北京 | A(B站分P aac 177kbps) | 望一处月 | 未下载 |
 | [BV1mkQTBtEAc](https://www.bilibili.com/video/BV1mkQTBtEAc) | 五巡 | 20260410 | 北京 | A(B站分P aac 198kbps) | 望一处月 | 未下载 |
-| [BV1mkQTBtEAc](https://www.bilibili.com/video/BV1mkQTBtEAc) | 五巡 | 20260410 | 北京 | A(B站分P aac 188kbps) | 望一处月 | 未下载 |
 | [BV1mkQTBtEAc](https://www.bilibili.com/video/BV1mkQTBtEAc) | 五巡 | 20260410 | 北京 | A(B站分P aac 161kbps) | 望一处月 | 未下载 |
-| [BV1mkQTBtEAc](https://www.bilibili.com/video/BV1mkQTBtEAc) | 五巡 | 20260410 | 北京 | A(B站分P aac 177kbps) | 望一处月 | 未下载 |
 | [BV1mkQTBtEAc](https://www.bilibili.com/video/BV1mkQTBtEAc) | 五巡 | 20260410 | 北京 | A(B站分P aac 201kbps) | 望一处月 | 未下载 |
 | [BV1mkQTBtEAc](https://www.bilibili.com/video/BV1mkQTBtEAc) | 五巡 | 20260410 | 北京 | A(B站分P aac 217kbps) | 望一处月 | 未下载 |
 | [BV1mkQTBtEAc](https://www.bilibili.com/video/BV1mkQTBtEAc) | 五巡 | 20260410 | 北京 | A(B站分P aac 208kbps) | 望一处月 | 未下载 |
@@ -419,7 +395,6 @@
 | [BV14Vgb6pEPa](https://www.bilibili.com/video/BV14Vgb6pEPa) | 六巡 | 20260613 | 重庆 | A(B站 talk 173kbps) | 王晰的杂货铺 | 未下载 |
 | [BV1aNhP65E4A](https://www.bilibili.com/video/BV1aNhP65E4A) | 六巡 | 20260823 | 广州 | A(B站 talk 207kbps) | 王晰的杂货铺 | 未下载 |
 | [BV1mWpe6PESm](https://www.bilibili.com/video/BV1mWpe6PESm) | 六巡 | 20261009 | 北京 | A(B站 aac 107kbps / 视频20323kbps 3840x2160) | 不要总是哭唧唧 | 未下载 |
-| [BV1zPxw6BEjV](https://www.bilibili.com/video/BV1zPxw6BEjV) | 六巡 | 20261010 | 北京 | A(B站 aac 209kbps / 视频19673kbps 3840x2160) | citysearch | 未下载 |
 | [BV1Vz4y1w7df](https://www.bilibili.com/video/BV1Vz4y1w7df) | 四巡 | 20231112 | 北京 | A(B站 talk 116kbps) | 王晰的杂货铺 | 未下载 |
 | [BV1fp4y1Z7cC](https://www.bilibili.com/video/BV1fp4y1Z7cC) | 四巡 | 20231210 | 广州 | A(B站 aac 207kbps / 视频5190kbps 1920x1080) | up2 | 未下载 |
 | [BV1va4y1y7yJ](https://www.bilibili.com/video/BV1va4y1y7yJ) | 四巡 | 20231210 | 广州 | A(B站 talk 196kbps) | 王晰的杂货铺 | 未下载 |
@@ -444,8 +419,6 @@
 | [BV17e411Q7F2](https://www.bilibili.com/video/BV17e411Q7F2) | 四巡 |  | 北京 | A(B站 aac 140kbps / 视频5631kbps 1920x1080) | 珍X晰 | 未下载 |
 | [BV1Xb411E7EH](https://www.bilibili.com/video/BV1Xb411E7EH) | 未标注 | 20140705 |  | A(B站 aac 322kbps / 视频827kbps 640x480) | 唐唐AY3E | 未下载 |
 | [BV13b411E7eF](https://www.bilibili.com/video/BV13b411E7eF) | 未标注 | 20150214 |  | A(B站 aac 322kbps / 视频5842kbps 1440x1080) | 唐唐AY3E | 未下载 |
-| [BV1sb411j7st](https://www.bilibili.com/video/BV1sb411j7st) | 未标注 | 20190414 | 北京 | A(B站 aac 308kbps / 视频878kbps 640x480) | 不要总是哭唧唧 | 未下载 |
-| [BV1a14y1J7us](https://www.bilibili.com/video/BV1a14y1J7us) | 未标注 | 20190720 | 大连 | A(B站 aac 130kbps / 视频17496kbps 3840x2160) | HE音乐现场 | 未下载 |
 | [BV1j4411f7XQ](https://www.bilibili.com/video/BV1j4411f7XQ) | 未标注 | 20190816 | 北京 | A(B站 aac 315kbps / 视频5847kbps 1080x1920) | 翡翠森林的小羊 | 未下载 |
 | [BV1aE41167zS](https://www.bilibili.com/video/BV1aE41167zS) | 未标注 | 20191019 | 重庆 | A(B站 aac 99kbps / 视频5832kbps 1920x1080) | 灯芯游 | 未下载 |
 | [BV1xJ411y7KQ](https://www.bilibili.com/video/BV1xJ411y7KQ) | 未标注 | 20191201 | 佛山 | A(B站 aac 125kbps / 视频5790kbps 1920x1080)·档案 | 等圆满DIM | 未下载 |
@@ -509,7 +482,6 @@
 | [BV1m4411Z7Kk](https://www.bilibili.com/video/BV1m4411Z7Kk) | 未标注 |  | 北京 | A(B站 aac 98kbps / 视频4898kbps 1920x1080) | 别费劲了吧 | 未下载 |
 | [BV1E4411K7h5](https://www.bilibili.com/video/BV1E4411K7h5) | 未标注 |  | 杭州 | A(B站 aac 313kbps / 视频1948kbps 1280x720) | 开心不开心王晰说了算 | 未下载 |
 | [BV134411T7MB](https://www.bilibili.com/video/BV134411T7MB) | 未标注 |  | 杭州 | A(B站 aac 304kbps / 视频5832kbps 1920x1080) | 糖浆售卖铺 | 未下载 |
-| [BV1Ab411Y7Ky](https://www.bilibili.com/video/BV1Ab411Y7Ky) | 未标注 |  |  | A(B站 aac 130kbps / 视频1439kbps 1280x720) | 野蔷薇xyy | 未下载 |
 | [BV1E4411T7wN](https://www.bilibili.com/video/BV1E4411T7wN) | 未标注 |  | 杭州 | A(B站 aac 162kbps / 视频5819kbps 1920x1080) | 糖浆售卖铺 | 未下载 |
 | [BV1J4411N7zH](https://www.bilibili.com/video/BV1J4411N7zH) | 未标注 |  | 北京 | A(B站 aac 194kbps / 视频5834kbps 1920x1080) | 堆堆堆雪人 | 未下载 |
 | [BV1q4411x7YL](https://www.bilibili.com/video/BV1q4411x7YL) | 未标注 |  |  | A(B站 aac 130kbps / 视频2651kbps 1920x1080) | 阿甲哥哥 | 未下载 |
@@ -553,13 +525,6 @@
 | [BV1R5411b7bL](https://www.bilibili.com/video/BV1R5411b7bL) | 未标注 |  | 佛山 | A(B站 aac 314kbps / 视频1753kbps 1280x720) | 唯恐误佳期 | 未下载 |
 | [BV1F4411a7C1](https://www.bilibili.com/video/BV1F4411a7C1) | 未标注 |  | 广州 | A(B站 aac 308kbps / 视频5825kbps 1920x1080) | 糖寶 | 未下载 |
 | [BV1oE41167Mk](https://www.bilibili.com/video/BV1oE41167Mk) | 未标注 |  | 重庆 | A(B站 aac 314kbps / 视频5730kbps 1920x1080) | Clairana | 未下载 |
-| [BV1hK411N7XH](https://www.bilibili.com/video/BV1hK411N7XH) | 签唱会 | 20201017 | 北京 | A(B站分P aac 110kbps) | 湖边的豆豆 | 未下载 |
-| [BV1hK411N7XH](https://www.bilibili.com/video/BV1hK411N7XH) | 签唱会 | 20201017 | 北京 | A(B站分P aac 108kbps) | 湖边的豆豆 | 未下载 |
-| [BV1hK411N7XH](https://www.bilibili.com/video/BV1hK411N7XH) | 签唱会 | 20201017 | 北京 | A(B站分P aac 106kbps) | 湖边的豆豆 | 未下载 |
-| [BV1hK411N7XH](https://www.bilibili.com/video/BV1hK411N7XH) | 签唱会 | 20201017 | 北京 | A(B站分P aac 106kbps) | 湖边的豆豆 | 未下载 |
-| [BV1hK411N7XH](https://www.bilibili.com/video/BV1hK411N7XH) | 签唱会 | 20201017 | 北京 | A(B站分P aac 108kbps) | 湖边的豆豆 | 未下载 |
-| [BV1hK411N7XH](https://www.bilibili.com/video/BV1hK411N7XH) | 签唱会 | 20201017 | 北京 | A(B站分P aac 107kbps) | 湖边的豆豆 | 未下载 |
-| [BV1hK411N7XH](https://www.bilibili.com/video/BV1hK411N7XH) | 签唱会 | 20201017 | 北京 | A(B站分P aac 107kbps) | 湖边的豆豆 | 未下载 |
 | [BV1hK411N7XH](https://www.bilibili.com/video/BV1hK411N7XH) | 签唱会 | 20201017 | 北京 | A(B站分P aac 108kbps) | 湖边的豆豆 | 未下载 |
 | [BV1Zt4y1Y7Zf](https://www.bilibili.com/video/BV1Zt4y1Y7Zf) | 签唱会 | 20201017 | 北京 | A(B站分P aac 194kbps) | 乔沐暖阳 | 未下载 |
 | [BV17Z4y1V7Cz](https://www.bilibili.com/video/BV17Z4y1V7Cz) | 签唱会 | 20201017 | 北京 | A(B站 329kbps) | Taiyoucci | 未下载 |
@@ -568,7 +533,6 @@
 | [BV1Fv411C7WJ](https://www.bilibili.com/video/BV1Fv411C7WJ) | 签唱会 | 20201017 | 北京 | A(B站 329kbps) | Taiyoucci | 未下载 |
 | [BV1ut4y1e7n8](https://www.bilibili.com/video/BV1ut4y1e7n8) | 签唱会 | 20201017 | 北京 | A(B站 329kbps) | Taiyoucci | 未下载 |
 | [BV1Ha411A7o7](https://www.bilibili.com/video/BV1Ha411A7o7) | 签唱会 | 20201017 | 北京 | A(B站 329kbps) | Taiyoucci | 未下载 |
-| [BV1fP4y1c7Zh](https://www.bilibili.com/video/BV1fP4y1c7Zh) | 签唱会 | 20211127 | 杭州 | A(B站 talk 130kbps) | 王晰的杂货铺 | 未下载 |
 | [BV1uP4y1G7pM](https://www.bilibili.com/video/BV1uP4y1G7pM) | 签唱会 | 20211127 | 杭州 | A(B站分P aac 319kbps) | huihui的huihui | 未下载 |
 | [BV1uP4y1G7pM](https://www.bilibili.com/video/BV1uP4y1G7pM) | 签唱会 | 20211127 | 杭州 | A(B站分P aac 319kbps) | huihui的huihui | 未下载 |
 | [BV1uP4y1G7pM](https://www.bilibili.com/video/BV1uP4y1G7pM) | 签唱会 | 20211127 | 杭州 | A(B站分P aac 319kbps) | huihui的huihui | 未下载 |
@@ -576,4 +540,9 @@
 | [BV1uP4y1G7pM](https://www.bilibili.com/video/BV1uP4y1G7pM) | 签唱会 | 20211127 | 杭州 | A(B站分P aac 319kbps) | huihui的huihui | 未下载 |
 | [BV1kb4y177MQ](https://www.bilibili.com/video/BV1kb4y177MQ) | 签唱会 | 20211218 | 重庆 | A(B站 talk 130kbps) | 王晰的杂货铺 | 未下载 |
 | [BV1tN411w7ez](https://www.bilibili.com/video/BV1tN411w7ez) | 签唱会 | 20230409 | 上海 | A(B站 talk 132kbps) | 王晰的杂货铺 | 未下载 |
-| [BV1Ct411E7LH](https://www.bilibili.com/video/BV1Ct411E7LH) | 非巡演 |  | 大连 | A(B站 aac 131kbps / 视频5831kbps 1920x1080) | moodlovebreath_ | 未下载 |
+| [BV14eGdzDEv9](https://www.bilibili.com/video/BV14eGdzDEv9) | 签唱会 | 20250501 | 上海 | A(B站 172kbps) | Lykkepille | 未下载 |
+| [BV1QWVzzjEnM](https://www.bilibili.com/video/BV1QWVzzjEnM) | 签唱会 | 20250501 | 上海 | A(B站 112kbps) | 一只小陆____ | 未下载 |
+| [BV14etrzEELx](https://www.bilibili.com/video/BV14etrzEELx) | 签唱会 | 20250501 | 上海 | A(B站 118kbps) | 一只小陆____ | 未下载 |
+| [BV1fiVHz5EYM](https://www.bilibili.com/video/BV1fiVHz5EYM) | 签唱会 | 20250501 | 上海 | A(B站 112kbps) | 一只小陆____ | 未下载 |
+| [BV1YjYLzYEnC](https://www.bilibili.com/video/BV1YjYLzYEnC) | 签唱会 | 20250501 | 上海 | A(B站 120kbps) | 一只小陆____ | 未下载 |
+| [BV1ti7a6SEjg](https://www.bilibili.com/video/BV1ti7a6SEjg) | 签唱会 | 20250501 | 上海 | A(B站 115kbps) | 一只小陆____ | 未下载 |

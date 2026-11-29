@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "generated_at": "2026-11-29T00:00:03",
+ "generated_at": "2026-11-29T21:00:09",
  "how": "把想传播的条目 picked 改成 true，再跑 python -X utf8 project_b\\hook_miner.py --render-picked",
- "count": 5,
+ "count": 8,
  "picked_count": 3,
  "items": [
   {
@@ -17,6 +17,45 @@
    "evidence": "现场 talk 61:56（绝对 3716.1s）；原话「其实我在我2019年做自己的第一次巡演的时候…了解了一下这首歌的版权…哇好贵…后来加入到了东方…能够让我把这首歌唱给大家听」（原始材料\\我要你_声学与传播归因_v2.json#S2_copyright_story.verbatim[]）",
    "audience": "泛路人 / 内容二创 / 版权话题关注者",
    "score_total": 8.5,
+   "picked": false
+  },
+  {
+   "id": "hook_02",
+   "hook": "我其实我其实因为每一场演出的时候我们都要去去到当",
+   "small_words": [
+    "冲突标记",
+    "数字标记",
+    "自嘲口吻"
+   ],
+   "evidence": "现场 talk 转写 [B站-王晰的杂货铺]talk_重庆.segments.json @3065.7s：我其实我其实因为每一场演出的时候我们都要去去到当地的城市去拍照然后下午拍照好像跟我的这个随心团队的朋友也是一直在聊我觉得",
+   "audience": "现场观众 / 泛路人",
+   "score_total": 8.5,
+   "picked": false
+  },
+  {
+   "id": "hook_03",
+   "hook": "耳钉",
+   "small_words": [
+    "时间标记",
+    "冲突标记",
+    "数字标记"
+   ],
+   "evidence": "现场 talk 转写 [B站-柒珏Sarah]talk1上.segments.json @0.4s：耳钉啊其实说实话自从这个2011年金钟奖结束之后然后去到海上翁团就再也没有带过耳钉对是吗好谢谢你们喜欢就好好那我们今天",
+   "audience": "现场观众 / 泛路人",
+   "score_total": 8.0,
+   "picked": false
+  },
+  {
+   "id": "hook_04",
+   "hook": "谢谢谢谢大家其实大家都知道这个这个这个歌词是一件",
+   "small_words": [
+    "时间标记",
+    "冲突标记",
+    "数字标记"
+   ],
+   "evidence": "现场 talk 转写 [B站-王晰的杂货铺]talk_杭州.segments.json @812.2s：谢谢谢谢大家其实大家都知道这个这个这个歌词是一件特别这个有意思的事情然后前一段时间是就是这个对就是你参与了一个就是在20",
+   "audience": "现场观众 / 泛路人",
+   "score_total": 7.0,
    "picked": false
   },
   {
@@ -55,7 +94,7 @@
    "picked": true
   },
   {
-   "id": "hook_05",
+   "id": "hook_08",
    "hook": "一口气 15.1 秒不换气",
    "small_words": [
     "长声",

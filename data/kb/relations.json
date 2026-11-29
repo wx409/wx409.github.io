@@ -3003,14 +3003,14 @@
   "source_ref": "setlists.json"
  },
  {
-  "source": "song:直到时间尽头",
+  "source": "song:直到世界的尽头",
   "type": "performed_in",
   "target": "show:2019-12-21-厦门",
   "context": "第27首",
   "source_ref": "setlists.json"
  },
  {
-  "source": "song:日文歌片段",
+  "source": "song:恋人",
   "type": "performed_in",
   "target": "show:2019-12-21-厦门",
   "context": "第28首",
@@ -10959,6 +10959,13 @@
   "type": "part_of",
   "target": "tour:一巡",
   "context": "Cherish珍晰",
+  "source_ref": "cities.json"
+ },
+ {
+  "source": "show:2021-12-18-chongqing",
+  "type": "part_of",
+  "target": "tour:其他",
+  "context": "",
   "source_ref": "cities.json"
  },
  {

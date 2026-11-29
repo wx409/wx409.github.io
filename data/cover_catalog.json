@@ -1,6 +1,6 @@
 {
  "stat": {
-  "generated_at": "2026-11-29T17:14:24",
+  "generated_at": "2026-11-29T21:19:19",
   "songs_total": 292,
   "own_released": 52,
   "covers": 240,
@@ -8,13 +8,13 @@
   "covers_with_index_data": 25,
   "own_with_index_data": 46,
   "no_index_data": 221,
-  "shows": 64,
+  "shows": 65,
   "years": "2019–2026",
   "tiers": {
    "看家曲（≥10 场）": 53,
    "常演（5–9 场）": 36,
-   "偶演（2–4 场）": 34,
-   "一次性（1 场）": 169
+   "偶演（2–4 场）": 36,
+   "一次性（1 场）": 167
   },
   "medley": 13,
   "request": 2,
@@ -254,6 +254,74 @@
    "kind": "单曲"
   },
   {
+   "title": "分岔",
+   "times": 14,
+   "first": "2021-11-27",
+   "last": "2023-06-23",
+   "tours": [
+    "三巡",
+    "其他",
+    "签唱会"
+   ],
+   "cities": 14,
+   "own": true,
+   "own_album": "B面图景",
+   "indexed": true,
+   "has_index_data": false,
+   "kind": "单曲"
+  },
+  {
+   "title": "哑光",
+   "times": 14,
+   "first": "2021-11-27",
+   "last": "2023-06-23",
+   "tours": [
+    "三巡",
+    "其他",
+    "签唱会"
+   ],
+   "cities": 14,
+   "own": true,
+   "own_album": "B面图景",
+   "indexed": true,
+   "has_index_data": true,
+   "kind": "单曲"
+  },
+  {
+   "title": "惑许",
+   "times": 14,
+   "first": "2021-11-27",
+   "last": "2023-06-23",
+   "tours": [
+    "三巡",
+    "其他",
+    "签唱会"
+   ],
+   "cities": 14,
+   "own": true,
+   "own_album": "B面图景",
+   "indexed": true,
+   "has_index_data": true,
+   "kind": "单曲"
+  },
+  {
+   "title": "时空",
+   "times": 14,
+   "first": "2021-11-27",
+   "last": "2023-06-23",
+   "tours": [
+    "三巡",
+    "其他",
+    "签唱会"
+   ],
+   "cities": 14,
+   "own": true,
+   "own_album": "B面图景",
+   "indexed": true,
+   "has_index_data": true,
+   "kind": "单曲"
+  },
+  {
    "title": "雪地里寄不出的求救信",
    "times": 14,
    "first": "2020-10-07",
@@ -320,38 +388,6 @@
    "kind": "单曲"
   },
   {
-   "title": "分岔",
-   "times": 13,
-   "first": "2021-11-27",
-   "last": "2023-06-23",
-   "tours": [
-    "三巡",
-    "签唱会"
-   ],
-   "cities": 13,
-   "own": true,
-   "own_album": "B面图景",
-   "indexed": true,
-   "has_index_data": false,
-   "kind": "单曲"
-  },
-  {
-   "title": "哑光",
-   "times": 13,
-   "first": "2021-11-27",
-   "last": "2023-06-23",
-   "tours": [
-    "三巡",
-    "签唱会"
-   ],
-   "cities": 13,
-   "own": true,
-   "own_album": "B面图景",
-   "indexed": true,
-   "has_index_data": true,
-   "kind": "单曲"
-  },
-  {
    "title": "怂",
    "times": 13,
    "first": "2020-10-07",
@@ -365,38 +401,6 @@
    "own_album": "歌颂",
    "indexed": true,
    "has_index_data": false,
-   "kind": "单曲"
-  },
-  {
-   "title": "惑许",
-   "times": 13,
-   "first": "2021-11-27",
-   "last": "2023-06-23",
-   "tours": [
-    "三巡",
-    "签唱会"
-   ],
-   "cities": 13,
-   "own": true,
-   "own_album": "B面图景",
-   "indexed": true,
-   "has_index_data": true,
-   "kind": "单曲"
-  },
-  {
-   "title": "时空",
-   "times": 13,
-   "first": "2021-11-27",
-   "last": "2023-06-23",
-   "tours": [
-    "三巡",
-    "签唱会"
-   ],
-   "cities": 13,
-   "own": true,
-   "own_album": "B面图景",
-   "indexed": true,
-   "has_index_data": true,
    "kind": "单曲"
   },
   {
@@ -429,6 +433,22 @@
    "own_album": "",
    "indexed": true,
    "has_index_data": false,
+   "kind": "单曲"
+  },
+  {
+   "title": "玩笑",
+   "times": 13,
+   "first": "2021-12-04",
+   "last": "2023-06-23",
+   "tours": [
+    "三巡",
+    "其他"
+   ],
+   "cities": 13,
+   "own": true,
+   "own_album": "B面图景",
+   "indexed": true,
+   "has_index_data": true,
    "kind": "单曲"
   },
   {
@@ -539,21 +559,6 @@
    "own_album": "歌颂",
    "indexed": true,
    "has_index_data": false,
-   "kind": "单曲"
-  },
-  {
-   "title": "玩笑",
-   "times": 12,
-   "first": "2021-12-04",
-   "last": "2023-06-23",
-   "tours": [
-    "三巡"
-   ],
-   "cities": 12,
-   "own": true,
-   "own_album": "B面图景",
-   "indexed": true,
-   "has_index_data": true,
    "kind": "单曲"
   },
   {
@@ -1272,6 +1277,22 @@
    "kind": "串烧"
   },
   {
+   "title": "倒叙",
+   "times": 7,
+   "first": "2021-12-18",
+   "last": "2023-05-01",
+   "tours": [
+    "三巡",
+    "其他"
+   ],
+   "cities": 7,
+   "own": true,
+   "own_album": "B面图景",
+   "indexed": true,
+   "has_index_data": true,
+   "kind": "单曲"
+  },
+  {
    "title": "她来听我的演唱会",
    "times": 7,
    "first": "2019-08-04",
@@ -1298,21 +1319,6 @@
    "cities": 6,
    "own": false,
    "own_album": "",
-   "indexed": true,
-   "has_index_data": true,
-   "kind": "单曲"
-  },
-  {
-   "title": "倒叙",
-   "times": 6,
-   "first": "2022-01-10",
-   "last": "2023-05-01",
-   "tours": [
-    "三巡"
-   ],
-   "cities": 6,
-   "own": true,
-   "own_album": "B面图景",
    "indexed": true,
    "has_index_data": true,
    "kind": "单曲"
@@ -1348,6 +1354,22 @@
    "kind": "单曲"
   },
   {
+   "title": "知晓",
+   "times": 6,
+   "first": "2021-12-18",
+   "last": "2023-05-20",
+   "tours": [
+    "三巡",
+    "其他"
+   ],
+   "cities": 6,
+   "own": true,
+   "own_album": "B面图景",
+   "indexed": true,
+   "has_index_data": false,
+   "kind": "单曲"
+  },
+  {
    "title": "你",
    "times": 5,
    "first": "2020-10-17",
@@ -1374,21 +1396,6 @@
    "cities": 4,
    "own": false,
    "own_album": "",
-   "indexed": true,
-   "has_index_data": false,
-   "kind": "单曲"
-  },
-  {
-   "title": "知晓",
-   "times": 5,
-   "first": "2022-01-09",
-   "last": "2023-05-20",
-   "tours": [
-    "三巡"
-   ],
-   "cities": 5,
-   "own": true,
-   "own_album": "B面图景",
    "indexed": true,
    "has_index_data": false,
    "kind": "单曲"
@@ -1843,6 +1850,22 @@
    "kind": "单曲"
   },
   {
+   "title": "游离",
+   "times": 2,
+   "first": "2021-11-27",
+   "last": "2021-12-18",
+   "tours": [
+    "其他",
+    "签唱会"
+   ],
+   "cities": 2,
+   "own": true,
+   "own_album": "B面图景",
+   "indexed": true,
+   "has_index_data": true,
+   "kind": "单曲"
+  },
+  {
    "title": "漂洋过海来看你",
    "times": 2,
    "first": "2021-03-27",
@@ -1902,6 +1925,22 @@
    "own_album": "",
    "indexed": true,
    "has_index_data": false,
+   "kind": "单曲"
+  },
+  {
+   "title": "重庆野玫瑰",
+   "times": 2,
+   "first": "2019-10-19",
+   "last": "2021-12-18",
+   "tours": [
+    "一巡",
+    "其他"
+   ],
+   "cities": 1,
+   "own": true,
+   "own_album": "Low C的诱惑Ⅱ",
+   "indexed": true,
+   "has_index_data": true,
    "kind": "单曲"
   },
   {
@@ -3645,21 +3684,6 @@
    "kind": "单曲"
   },
   {
-   "title": "游离",
-   "times": 1,
-   "first": "2021-11-27",
-   "last": "2021-11-27",
-   "tours": [
-    "签唱会"
-   ],
-   "cities": 1,
-   "own": true,
-   "own_album": "B面图景",
-   "indexed": true,
-   "has_index_data": true,
-   "kind": "单曲"
-  },
-  {
    "title": "滚滚红尘",
    "times": 1,
    "first": "2020-11-21",
@@ -4287,21 +4311,6 @@
    "own_album": "",
    "indexed": true,
    "has_index_data": false,
-   "kind": "单曲"
-  },
-  {
-   "title": "重庆野玫瑰",
-   "times": 1,
-   "first": "2019-10-19",
-   "last": "2019-10-19",
-   "tours": [
-    "一巡"
-   ],
-   "cities": 1,
-   "own": true,
-   "own_album": "Low C的诱惑Ⅱ",
-   "indexed": true,
-   "has_index_data": true,
    "kind": "单曲"
   },
   {

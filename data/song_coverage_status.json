@@ -1,10 +1,10 @@
 {
  "summary": {
   "一巡": {
-   "per_song": 272,
+   "per_song": 279,
+   "none": 1,
    "full_show": 54,
-   "half_show": 13,
-   "none": 2
+   "half_show": 13
   },
   "二巡": {
    "per_song": 217,
@@ -23,42 +23,17 @@
    "full_show": 44
   },
   "六巡": {
-   "per_song": 32,
-   "full_show": 5
+   "per_song": 33,
+   "full_show": 4
   },
   "签唱会": {
-   "per_song": 23,
-   "half_show": 6,
-   "full_show": 1
+   "per_song": 36,
+   "half_show": 2
   }
  },
- "missing_count": 2,
- "suspect_count": 8,
+ "missing_count": 1,
+ "suspect_count": 2,
  "suspect": [
-  {
-   "tour": "一巡",
-   "date": "20190607",
-   "city": "杭州",
-   "song": "跟着你到天边"
-  },
-  {
-   "tour": "一巡",
-   "date": "20190607",
-   "city": "杭州",
-   "song": "再见我的爱（Goodbye My Love）"
-  },
-  {
-   "tour": "一巡",
-   "date": "20190607",
-   "city": "杭州",
-   "song": "葫芦娃"
-  },
-  {
-   "tour": "一巡",
-   "date": "20190607",
-   "city": "杭州",
-   "song": "小燕子"
-  },
   {
    "tour": "一巡",
    "date": "20190720",
@@ -70,36 +45,16 @@
    "date": "20190720",
    "city": "大连",
    "song": "晚风暖暖"
-  },
-  {
-   "tour": "一巡",
-   "date": "20190720",
-   "city": "大连",
-   "song": "再见我的爱（Goodbye My Love）"
-  },
-  {
-   "tour": "一巡",
-   "date": "20190720",
-   "city": "大连",
-   "song": "亲爱的中国，我的爱"
   }
  ],
  "missing": [
   {
    "tour": "一巡",
-   "date": "20190804",
-   "city": "广州",
+   "date": "20190607",
+   "city": "杭州",
    "song": "再见我的爱（Goodbye My Love）",
    "no": 7,
-   "note": "上半场结束曲；待核（分P仅1个，证据不足）"
-  },
-  {
-   "tour": "一巡",
-   "date": "20191215",
-   "city": "长沙",
-   "song": "再见我的爱（Goodbye My Love）",
-   "no": 7,
-   "note": "上半场结束曲"
+   "note": "上半场结束曲；待核（用户 2026-11-29：好像确实没唱）"
   }
  ]
 }
