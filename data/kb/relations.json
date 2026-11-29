@@ -5649,6 +5649,83 @@
   "source_ref": "setlists.json"
  },
  {
+  "source": "show:2021-12-18-chongqing",
+  "type": "in_city",
+  "target": "city:重庆",
+  "context": "2021-12-18",
+  "source_ref": "setlists.json"
+ },
+ {
+  "source": "show:2021-12-18-chongqing",
+  "type": "part_of",
+  "target": "tour:其他",
+  "context": "",
+  "source_ref": "setlists.json"
+ },
+ {
+  "source": "song:重庆野玫瑰",
+  "type": "performed_in",
+  "target": "show:2021-12-18-chongqing",
+  "context": "第0首",
+  "source_ref": "setlists.json"
+ },
+ {
+  "source": "song:惑许",
+  "type": "performed_in",
+  "target": "show:2021-12-18-chongqing",
+  "context": "第1首",
+  "source_ref": "setlists.json"
+ },
+ {
+  "source": "song:时空",
+  "type": "performed_in",
+  "target": "show:2021-12-18-chongqing",
+  "context": "第2首",
+  "source_ref": "setlists.json"
+ },
+ {
+  "source": "song:知晓",
+  "type": "performed_in",
+  "target": "show:2021-12-18-chongqing",
+  "context": "第3首",
+  "source_ref": "setlists.json"
+ },
+ {
+  "source": "song:倒叙",
+  "type": "performed_in",
+  "target": "show:2021-12-18-chongqing",
+  "context": "第4首",
+  "source_ref": "setlists.json"
+ },
+ {
+  "source": "song:哑光",
+  "type": "performed_in",
+  "target": "show:2021-12-18-chongqing",
+  "context": "第5首",
+  "source_ref": "setlists.json"
+ },
+ {
+  "source": "song:游离",
+  "type": "performed_in",
+  "target": "show:2021-12-18-chongqing",
+  "context": "第6首",
+  "source_ref": "setlists.json"
+ },
+ {
+  "source": "song:玩笑",
+  "type": "performed_in",
+  "target": "show:2021-12-18-chongqing",
+  "context": "第7首",
+  "source_ref": "setlists.json"
+ },
+ {
+  "source": "song:分岔",
+  "type": "performed_in",
+  "target": "show:2021-12-18-chongqing",
+  "context": "第8首",
+  "source_ref": "setlists.json"
+ },
+ {
   "source": "show:2022-01-09-无锡",
   "type": "held_at",
   "target": "venue:无锡大剧院歌剧厅",
