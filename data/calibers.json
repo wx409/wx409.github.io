@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-29 14:18",
+ "generated_at": "2026-11-29 17:15",
  "count": 77,
  "calibers": [
   {
@@ -37,7 +37,7 @@
   {
    "id": "entity_songs",
    "label": "关系图谱曲目",
-   "value": 436,
+   "value": 435,
    "scope": "至少有一条关系（现场/小酒馆/专辑）的曲目",
    "source": "entity_index.json",
    "note": "歌曲↔城市↔场馆↔逐字稿的聚合图谱节点数"
@@ -45,7 +45,7 @@
   {
    "id": "songs_meta",
    "label": "歌曲元数据条目",
-   "value": 714,
+   "value": 713,
    "scope": "含元信息（时长/专辑/发行等）的曲目",
    "source": "data/songs_meta.json",
    "note": ""
@@ -189,7 +189,7 @@
   {
    "id": "live_songs",
    "label": "有现场记录的曲目",
-   "value": 305,
+   "value": 304,
    "scope": "至少在一个场次歌单中出现过的曲目",
    "source": "entity_index.json",
    "note": ""
@@ -253,7 +253,7 @@
   {
    "id": "setlist_songs_unique",
    "label": "歌单唯一曲目（数据层归一名）",
-   "value": 293,
+   "value": 292,
    "scope": "长表去重后的曲目名",
    "source": "巡演歌单长表",
    "note": ""
@@ -438,14 +438,14 @@
    "id": "songs_shows_rows",
    "label": "歌曲×场次索引记录数",
    "value": 1254,
-   "scope": "全站 64 场歌单展开：293 首歌曲 × 场次",
+   "scope": "全站 64 场歌单展开：292 首歌曲 × 场次",
    "source": "data\\songs_shows_index.json",
    "note": "一场演出同一首歌只计 1 次；原「某歌在哪些演出唱过」289 条问答改形为此表"
   },
   {
    "id": "songs_shows_songs",
    "label": "歌曲×场次索引·歌曲数",
-   "value": 293,
+   "value": 292,
    "scope": "同表口径：出现在已收录歌单中的不同歌曲数",
    "source": "data\\songs_shows_index.json",
    "note": ""

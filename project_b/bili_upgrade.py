@@ -87,6 +87,32 @@ def city_ok(title, city, d8):
     return False
 
 
+def rename_to_song(ws, idx, bv, song, owner):
+    """把新下载的文件改名为 [B站-<UP>]<歌单曲名>.flac，避免因文件名不匹配导致覆盖统计下降。"""
+    from pathlib import Path as _P
+    import re as _re
+    for r in ws.iter_rows(min_row=2):
+        if str(r[idx["BV"]].value or "") != bv:
+            continue
+        p = _P(str(r[idx["目标路径"]].value or ""))
+        if not p.exists():
+            continue
+        safe = _re.sub(r'[\\/:*?"<>|]', "_", str(song))[:60]
+        safe_owner = _re.sub(r'[\\/:*?"<>|]', "_", str(owner))[:16]
+        new = p.with_name(f"[B站-{safe_owner}]{safe}.flac")
+        if new != p:
+            try:
+                if new.exists():
+                    new.unlink()
+                p.rename(new)
+                r[idx["文件名"]].value = new.name
+                r[idx["目标路径"]].value = str(new)
+            except Exception:
+                pass
+        return new
+    return None
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=20, help="本次最多升级几首")
@@ -184,44 +210,23 @@ def main():
                 break
             continue
         # 下载新版（先记录旧路径，稍后只在路径不同时才删旧）
-        AB.fetch(best["bv"], owner_of(best["bv"], h), h, ws, idx)
+        own = owner_of(best["bv"], h)
+        AB.fetch(best["bv"], own, h, ws, idx)
+        rename_to_song(ws, idx, best["bv"], song, own)
         # 旧文件移到 _superseded
-        old = Path(cur["path"]) if cur["path"] else None
-        new_row = None
-        for _r in ws.iter_rows(min_row=2):
-            if str(_r[idx["BV"]].value or "") == best["bv"] and str(_r[idx["目标路径"]].value or "") not in ("", str(old)):
-                new_row = Path(str(_r[idx["目标路径"]].value))
-                break
-        same_path = bool(old and new_row and old.resolve() == new_row.resolve())
-        if same_path:
-            print("     新文件覆盖了旧同名文件，跳过删除", flush=True)
-            wb.save(AB.XLSX)
-            upgrades += 1
-            if upgrades >= args.limit:
-                break
-            continue
-        if old and old.exists():
-            # 政策（2026-11-29 用户要求）：确认有更高码率后，**直接删除**旧文件，不再占用 E 盘
-            try:
-                size_mb = round(old.stat().st_size / 1048576, 1)
-                old.unlink()
-                for r in ws.iter_rows(min_row=2):
-                    if str(r[idx["目标路径"]].value or "") == str(old):
-                        r[idx["备注"]].value = f"已删除（被 {best['bv']} {best['ak']}kbps 替换，原 {cur['kbps']:.0f}kbps）"
-                        r[idx["码率kbps"]].value = None
-                        break
-                print(f"     旧文件已删除（释放 {size_mb} MB）: {old.name[:46]}", flush=True)
-            except Exception as e:
-                print(f"     旧文件删除失败: {e}", flush=True)
+        # 政策：升级只新增、不删除；低码率旧文件由 dedupe 统一淘汰（可回滚、不掉覆盖）
+        print("     （已新增高码率版本，旧文件待去重时淘汰）", flush=True)
         wb.save(AB.XLSX)
+
         upgrades += 1
         if upgrades >= args.limit:
             break
 
+    wb.save(AB.XLSX)
     (ROOT / "data" / "quality_upgrades.json").write_text(
         json.dumps({"time": datetime.now().strftime("%Y-%m-%d %H:%M"), "count": upgrades},
                    ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"\n升级 {upgrades} 首", flush=True)
+    print(f"\n升级(仅新增) {upgrades} 首", flush=True)
     return 0
 
 

@@ -46,7 +46,7 @@
 - [研究](https://wx409.github.io/research.html): 外部研究 + 数据证据——53 条可核验文献与本站数据证据、口径登记表
 - [参与](https://wx409.github.io/community.html): 访客参与入口——投稿、勘误与观感索引
 - [问答库](https://wx409.github.io/qa.html): 101 条有出处、有论证的问答（含 FAQPage JSON-LD），可直接引用——第 8 个公开页
-- [歌曲×场次索引](https://wx409.github.io/songs-shows.html): 全站 64 场歌单的「歌×场」索引（1254 条记录 / 293 首），机读版 data/songs_shows_index.json
+- [歌曲×场次索引](https://wx409.github.io/songs-shows.html): 全站 64 场歌单的「歌×场」索引（1254 条记录 / 292 首），机读版 data/songs_shows_index.json
 - [爵士 / Bossa Nova 曲目专区](https://wx409.github.io/jazz.html): 12 首爵士曲目的场次数/巡次分布/年份跨度（2019–2026 跨巡演延续）+ 低音区实测
 - [声音素材语料](https://wx409.github.io/research.html): 157 条音频/读诗/读信类素材的本地转写稿（171098 字 / 926.1 分钟），含主题/情感/人称分析；机读版 data/voice_corpus.json —— 注意：其中相当比例为「他朗读的文本」，不等于「他说的原话」
 - [全站搜索](https://wx409.github.io/search.html): 歌曲/城市/演出/小酒馆逐字稿/观演指南检索，支持 ?q= 直达
@@ -122,4 +122,4 @@
 - 重建命令（本地）：python project_b\build_kb_graph.py（幂等，数据层更新后重跑即可）+ python tools\build_kb_vectors.py（语义索引）
 
 ---
-（本文件计数由 `generate_llms.py` 从各 JSON manifest 自动派生，生成于 2026-11-29 14:01:40；请勿手改数字。）
+（本文件计数由 `generate_llms.py` 从各 JSON manifest 自动派生，生成于 2026-11-29 17:02:01；请勿手改数字。）

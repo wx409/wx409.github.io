@@ -1,24 +1,24 @@
 {
  "stat": {
-  "generated_at": "2026-11-29T14:16:32",
-  "songs_total": 293,
+  "generated_at": "2026-11-29T17:14:24",
+  "songs_total": 292,
   "own_released": 52,
-  "covers": 241,
-  "covers_with_index": 228,
+  "covers": 240,
+  "covers_with_index": 227,
   "covers_with_index_data": 25,
   "own_with_index_data": 46,
-  "no_index_data": 222,
+  "no_index_data": 221,
   "shows": 64,
   "years": "2019–2026",
   "tiers": {
    "看家曲（≥10 场）": 53,
    "常演（5–9 场）": 36,
-   "偶演（2–4 场）": 33,
-   "一次性（1 场）": 171
+   "偶演（2–4 场）": 34,
+   "一次性（1 场）": 169
   },
   "medley": 13,
   "request": 2,
-  "covers_zero_repeat": 156
+  "covers_zero_repeat": 154
  },
  "songs": [
   {
@@ -1736,6 +1736,21 @@
    "kind": "单曲"
   },
   {
+   "title": "恋人",
+   "times": 2,
+   "first": "2019-12-21",
+   "last": "2019-12-21",
+   "tours": [
+    "一巡"
+   ],
+   "cities": 1,
+   "own": false,
+   "own_album": "",
+   "indexed": true,
+   "has_index_data": false,
+   "kind": "单曲"
+  },
+  {
    "title": "慢慢喜欢你",
    "times": 2,
    "first": "2019-08-16",
@@ -3000,21 +3015,6 @@
    "kind": "单曲"
   },
   {
-   "title": "恋人",
-   "times": 1,
-   "first": "2019-12-21",
-   "last": "2019-12-21",
-   "tours": [
-    "一巡"
-   ],
-   "cities": 1,
-   "own": false,
-   "own_album": "",
-   "indexed": true,
-   "has_index_data": false,
-   "kind": "单曲"
-  },
-  {
    "title": "恋曲1990",
    "times": 1,
    "first": "2024-12-29",
@@ -3306,21 +3306,6 @@
    "last": "2023-06-23",
    "tours": [
     "三巡"
-   ],
-   "cities": 1,
-   "own": false,
-   "own_album": "",
-   "indexed": true,
-   "has_index_data": false,
-   "kind": "单曲"
-  },
-  {
-   "title": "日文歌片段",
-   "times": 1,
-   "first": "2019-12-21",
-   "last": "2019-12-21",
-   "tours": [
-    "一巡"
    ],
    "cities": 1,
    "own": false,
@@ -3870,7 +3855,7 @@
    "kind": "单曲"
   },
   {
-   "title": "直到时间尽头",
+   "title": "直到世界的尽头",
    "times": 1,
    "first": "2019-12-21",
    "last": "2019-12-21",

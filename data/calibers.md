@@ -1,6 +1,6 @@
 # 口径登记表（单一事实源 · 数字字典）
 
-> 生成时间：2026-11-29 14:18　｜　生成脚本：`project_b/build_calibers.py`（幂等，部署时自动重跑）
+> 生成时间：2026-11-29 17:15　｜　生成脚本：`project_b/build_calibers.py`（幂等，部署时自动重跑）
 >
 > **纪律**：任何页面/论文/宣传材料引用数字，必须同时给出本表 id 与范围。
 > 不同范围的数字**不是矛盾**，混用才是错误。场次数必须成对出现（全站 = 巡演 + 签唱会）。
@@ -11,8 +11,8 @@
 | `f0_files` | 逐帧 F0 文件数 | **2412** | 音域分析目录下全部 *_f0.csv（含专辑/场次/他人主导/沉响分段/staging） | `data/approach_all.json` |
 | `approach_window` | 极值音到达方式取窗 | **±0.5 半音 / ≥0.15s** | 音符块切分与极值音判定口径 | `project_b/analyze_approach_all.py` |
 | `tracked_links` | 追踪链接数 | **733** | 同一首歌的多个平台链接（一首歌可有多条链接） | `dashboard/dashboard_data.json` |
-| `entity_songs` | 关系图谱曲目 | **436** | 至少有一条关系（现场/小酒馆/专辑）的曲目 | `entity_index.json` |
-| `songs_meta` | 歌曲元数据条目 | **714** | 含元信息（时长/专辑/发行等）的曲目 | `data/songs_meta.json` |
+| `entity_songs` | 关系图谱曲目 | **435** | 至少有一条关系（现场/小酒馆/专辑）的曲目 | `entity_index.json` |
+| `songs_meta` | 歌曲元数据条目 | **713** | 含元信息（时长/专辑/发行等）的曲目 | `data/songs_meta.json` |
 | `song_archive` | 歌曲档案条目 | **748** | 档案库收录的全部曲目条目（含未追踪/无指数） | `data/song_archive.json` |
 | `credits_songs` | 署名/演职信息曲目 | **325** | 有公开演职/署名记录的曲目 | `data/credits_full.json` |
 | `stage_tet_intonation` | 现场音准偏差中位（TET，伪影） | **21.0** | 王晰主导巡演/签唱会现场素材（demucs 人声分离后 YIN 逐帧测音准偏差） | `data/archive_stage_tour.json` |
@@ -30,7 +30,7 @@
 | `shows_all` | 全站场次 | **64** | 六轮巡演 + 签唱会等非巡演演出 | `data/cities.json（长表派生）` |
 | `shows_setlists` | 有歌单记录的场次 | **64** | 长表中至少有 1 条曲目记录的场次 | `data/setlists.json` |
 | `cities` | 巡演城市数 | **22** | 去重城市 | `data/cities.json` |
-| `live_songs` | 有现场记录的曲目 | **305** | 至少在一个场次歌单中出现过的曲目 | `entity_index.json` |
+| `live_songs` | 有现场记录的曲目 | **304** | 至少在一个场次歌单中出现过的曲目 | `entity_index.json` |
 | `kb_facts` | 知识库事实条数 | **1745** | 结构化事实 | `data/kb/manifest.json` |
 | `kb_entities` | 知识库实体数 | **1713** | 人/歌/专辑/演出/城市等实体 | `data/kb/manifest.json` |
 | `kb_relations` | 知识库关系数 | **2355** | 实体间关系 | `data/kb/manifest.json` |
@@ -38,7 +38,7 @@
 | `qa_pairs` | 问答对数量 | **101** | 可引用问答（GEO 资产） | `data/qa_bank.json` |
 | `shows_tour` | 六轮巡演场次 | **59** | 一巡~六巡的巡演场次（不含签唱会） | `巡演歌单长表（单一事实源）` |
 | `setlist_rows` | 歌单曲目记录行 | **1254** | 长表曲目行（含串烧拆分行前的原始记录） | `巡演歌单长表` |
-| `setlist_songs_unique` | 歌单唯一曲目（数据层归一名） | **293** | 长表去重后的曲目名 | `巡演歌单长表` |
+| `setlist_songs_unique` | 歌单唯一曲目（数据层归一名） | **292** | 长表去重后的曲目名 | `巡演歌单长表` |
 | `index_days` | 指数数据覆盖天数 | **1364** | 站点图表所用指数长表的实际覆盖天数 | `E:\wx\wx_textmine_out\music_index_long.csv` |
 | `pairing_full_56` | 同曲配对（主口径·全量） | **73 组 / 中位 1.6 半音 / 39.7% 在 ±1 半音内** | 同一首歌 studio↔现场 的绝对半音差；**主口径＝全量、不做事后离群筛选** | `data/share/cards/card_pair_54.json#main_numbers` |
 | `pairing_excl_outliers_54` | 同曲配对（敏感性·剔除离群） | **71 组 / 1.6 / 40.8%** | 剔除两个约 12 半音的离群配对后的敏感性口径 | `data/share/cards/card_pair_54.json#main_numbers（第 4 项）` |
@@ -61,8 +61,8 @@
 | `dynamic_range_Ds2` | D#2 低音区动态范围（P95−P5） | **18.9** | 已过复核门槛的音级 D#2（）：pp -29.9 dBFS → mf -11.0 dBFS，n=75 次出现 / 32 曲 | `data\archive_dynamic_range.json#classes[]` |
 | `dynamic_range_E2` | E2 低音区动态范围（P95−P5） | **19.0** | 已过复核门槛的音级 E2（）：pp -32.4 dBFS → mf -13.4 dBFS，n=123 次出现 / 44 曲 | `data\archive_dynamic_range.json#classes[]` |
 | `analysis_queue_items` | 自动化分析管线队列条目数 | **2** | data/analysis_queue.json：新增分析对象（含横向对比候选歌手）的唯一入口 | `data\analysis_queue.json#items` |
-| `songs_shows_rows` | 歌曲×场次索引记录数 | **1254** | 全站 64 场歌单展开：293 首歌曲 × 场次 | `data\songs_shows_index.json` |
-| `songs_shows_songs` | 歌曲×场次索引·歌曲数 | **293** | 同表口径：出现在已收录歌单中的不同歌曲数 | `data\songs_shows_index.json` |
+| `songs_shows_rows` | 歌曲×场次索引记录数 | **1254** | 全站 64 场歌单展开：292 首歌曲 × 场次 | `data\songs_shows_index.json` |
+| `songs_shows_songs` | 歌曲×场次索引·歌曲数 | **292** | 同表口径：出现在已收录歌单中的不同歌曲数 | `data\songs_shows_index.json` |
 | `jazz_repertoire_songs` | 爵士/Bossa Nova 曲目线条目数 | **12** | 站内歌单中判定为爵士/Bossa Nova 的曲目数（依据：歌单备注 + 曲目风格归属） | `project_b\build_jazz_page.py` |
 | `weibo_all_posts` | 四源统一微博帖数 | **1722** | 工作室微博 + 百家号 + 本人微博（统一表，本地档案不进 git） | `E:\wx\私有工具\weibo_merged\weibo_all_posts.json` |
 | `weibo_personal_visible` | 本人微博当前可见帖数 | **33** | 王晰本人账号（1292815744）经 API 抓取到的全部可见帖 —— **实测确认已抓完**：末页无下一页游标、增量新增 0 条 | `E:\wx\私有工具\weibo_archive\index.json` |

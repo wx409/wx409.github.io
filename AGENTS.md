@@ -86,6 +86,17 @@
 | 私有全文库 | `E:\wx\私有\王晰全文库` | 679 文件 |
 | Cookie（严禁入 git） | `E:\wx\index_records\wb.txt` 等 | — |
 
+> **2026-11-29 存储变更（重大，先读这段）**
+> 本机存储结构做过一次大迁移，**完整记录见 `docs/存储迁移与清理_20261129.md`**（含全部改动、验证结果、回滚方法）。
+>
+> - 全部 `htdemucs`（demucs 人声分离产物，**1,862 个目录 / 135.83 GB**）已迁移至 **`F:\wx_htdemucs\`**（镜像 `E:\wx\` 相对路径），
+>   原位置改为**目录联接（junction）**。**路径不变、脚本无需修改**，读写照常；新写入自动落 F 盘。
+> - `E:\wx\王晰巡演_视频源`（26.32 GB）真实文件在 **`F:\wx_cold\王晰巡演_视频源\`**，E 盘原位置同样是**目录联接**。
+> - 因此 `E:\wx` 下这些目录是 `0 字节联接点`，**统计时不要当成真实占用**；
+>   但 Python 的 `os.walk` 会跟随 junction，扫描时会看到 F 盘内容（`disk_hygiene.py` 的体积预算虚高即由此而来）。
+> - **F 盘是依赖**：F 盘不可用时这些联接全部失效。已固化的测量结果不受影响
+>   （`分析结果_*\*_f0.csv`、`data\vocal_measurements.json` 都在原处），重跑 demucs 可重建。
+
 **采集命令**：微博本人 `weibo_proxy.py fetch`；工作室 `weibo_proxy_studio.py fetch --all`；
 小红书 `fetch_xhs_user.py`；抖音 `python -X utf8 project_b\douyin_sync.py`；
 快手 `python -X utf8 project_b\kuaishou_sync.py`（cookie：`E:\wx\index_records\kuaishou.txt`）。

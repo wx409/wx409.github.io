@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-11-29 14:16",
+ "generated_at": "2026-11-29 17:14",
  "layer": "王晰主导巡演现场",
  "policy": {
   "capability": "最低稳定音（音符≥0.2s、HNR≥5dB、强度≥中位−25dB）",
@@ -78833,7 +78833,7 @@
     "2019-06-07",
     "2020-01-02"
    ],
-   "songs_unique": 109,
+   "songs_unique": 108,
    "album": "重游往昔",
    "album_ym": "2017-11",
    "album_kind": "专辑",
@@ -78846,8 +78846,8 @@
    "album_songs_total": 8,
    "coverage_pct": 50.0,
    "originals_count": 17,
-   "originals_total": 109,
-   "originals_pct": 15.6,
+   "originals_total": 108,
+   "originals_pct": 15.7,
    "originals_list": [
     "Come to Me",
     "下沉",
@@ -78856,7 +78856,7 @@
     "亲爱的中国，我的爱",
     "军港之夜"
    ],
-   "covers_pct": 84.4,
+   "covers_pct": 84.3,
    "earlier_tour_songs": 0,
    "earlier_tour_share_pct": 0.0,
    "earlier_tour_originals": [],
@@ -81458,7 +81458,7 @@
  "show_blocks": [
   {
    "schema": 1,
-   "generated_at": "2026-11-29 14:16",
+   "generated_at": "2026-11-29 17:14",
    "show": {
     "name": "《沉响与长歌》演唱会 北京站",
     "date": "2026-10-09",
@@ -82772,7 +82772,7 @@
  ],
  "show_blocks_meta": {
   "count": 2,
-  "generated_at": "2026-11-29 14:16",
+  "generated_at": "2026-11-29 17:14",
   "caliber": "场次音频切分与歌手归属",
   "note": "双人场次块级数据；**不含极值音/音域主张**。重跑 生成巡演现场报告.py 后需重跑本项目 注入脚本。",
   "source": "data/show_blocks/*.json"
