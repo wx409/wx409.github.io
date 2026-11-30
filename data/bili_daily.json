@@ -1,11 +1,57 @@
 {
- "generated_at": "2026-11-29 10:10",
- "date": "2026-11-29",
- "new_count": 0,
- "measured_count": 0,
- "items": [],
+ "generated_at": "2026-11-30 12:16",
+ "date": "2026-11-30",
+ "new_count": 3,
+ "measured_count": 3,
+ "items": [
+  {
+   "bvid": "BV1Jkpm6bE1T",
+   "title": "王晰「酒歌」【4K直拍】20261010沉响与长歌·北京",
+   "song": true,
+   "measured": {
+    "low": {
+     "midi": 54.7,
+     "note": "G3",
+     "hz": 192.9
+    },
+    "span": 2.42,
+    "stability": 4.1
+   },
+   "quotes": []
+  },
+  {
+   "bvid": "BV1Mypv6zECb",
+   "title": "261009【王晰x傲日其愣】《沉响与长歌》演唱会北京场4K全程",
+   "song": true,
+   "measured": {
+    "low": {
+     "midi": 46.3,
+     "note": "A#2",
+     "hz": 118.6
+    },
+    "span": 2.9,
+    "stability": 4.4
+   },
+   "quotes": []
+  },
+  {
+   "bvid": "BV1pTJ26XE9D",
+   "title": "王晰「美酒加咖啡」【4K直拍】20261009沉响与长歌·北京",
+   "song": true,
+   "measured": {
+    "low": {
+     "midi": 43.0,
+     "note": "G2",
+     "hz": 97.9
+    },
+    "span": 2.78,
+    "stability": 5.4
+   },
+   "quotes": []
+  }
+ ],
  "fetch_ok": true,
- "fetch_at": "2026-11-29 09:55",
+ "fetch_at": "2026-11-30 12:10",
  "fetch_note": "部分来源失败 -> space:official:code=-799 请求过于频繁，请稍后再试",
  "excluded": []
 }
