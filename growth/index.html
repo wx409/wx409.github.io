@@ -27,6 +27,7 @@
  td:first-child,th:first-child { text-align:left; }
  .note { color:#777;font-size:13px;margin-top:14px; }
 </style>
+<link rel="alternate" type="application/atom+xml" title="王晰数字档案 Atom Feed" href="https://wx409.github.io/feed.xml">
 </head>
 <body>
 <div class="nav"><a href="index.html">首页</a><a href="acoustic-report.html">声学报告</a><a href="data-timeline.html">数据时间线</a><a href="voice.html">声线</a></div>
@@ -138,5 +139,7 @@ try { if (DATA.yearly && DATA.yearly.length) {
 } } catch(e) { console.error('yearly chart failed', e); }
 window.addEventListener('resize', ()=>echart.resize());
 </script>
+<script>window.__ANALYTICS__={site:"wx409"};</script>
+<script src="/assets/analytics.js" defer></script>
 </body>
 </html>
