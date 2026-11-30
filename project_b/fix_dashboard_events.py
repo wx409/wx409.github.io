@@ -96,7 +96,10 @@ def main():
                 shows.append((d0.isoformat(), city, name))
     except Exception as e:
         print("活动表读取失败:", e)
-    shows = sorted(set(shows))
+    _uniq = {}
+    for d0_, c0_, t0_ in shows:
+        _uniq[(d0_, c0_)] = t0_
+    shows = sorted((d0_, c0_, t0_) for (d0_, c0_), t0_ in _uniq.items())
 
     df = IX.load().dropna(subset=["current_index"])
     df["data_date"] = df["data_date"].dt.date
@@ -108,6 +111,25 @@ def main():
         day0 = date.fromisoformat(d)
         pre = df[(df["data_date"] >= day0 - timedelta(days=21)) & (df["data_date"] <= day0 - timedelta(days=7))]
         if pre.empty:
+            continue
+        # 数据密度门槛：基线窗口日均 ≥50 首，事件后首周至少 3 天有 ≥50 首
+        days_pre = pre["data_date"].nunique() or 1
+        if len(pre) / days_pre < 50:
+            print(f"  {d} {city}：基线数据不足（{len(pre)/days_pre:.0f} 首/天），登记占位")
+            fx.append({"date": d, "scene": city, "city": city, "city_tier": "",
+                       "content_type": "个人巡回", "venue_type": "个人巡回", "tour": tour,
+                       "total_uplift": None, "total_uplift_wk": None, "base_polluted": None,
+                       "setlist_uplift": None, "radiance_uplift": None, "daily_series": {},
+                       "top_songs": [], "songs": [], "pattern": "数据不足（指数稀疏，待补齐）", "live_url": ""})
+            added.append((d, city, None))
+            continue
+        post_days = 0
+        for k in range(1, 8):
+            dd2 = day0 + timedelta(days=k)
+            if (df["data_date"] == dd2).sum() >= 50:
+                post_days += 1
+        if post_days < 3:
+            print(f"  跳过 {d} {city}：事件后数据不足（仅 {post_days} 天 ≥50 首）")
             continue
         base_by_song = pre.groupby("canon")["current_index"].mean()
         series = {}
