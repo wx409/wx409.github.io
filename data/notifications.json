@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-11-30 20:06:02",
+ "updated_at": "2026-11-30 22:45:49",
  "items": [
   {
    "time": "2026-09-04 14:00:52",
@@ -9764,6 +9764,26 @@
    "content": "<p><b>微博 · 第11</b>：王子璇从后会友期变成后会无期<br><span style='color:#666'>王晰演唱/原唱《后会无期》；站内可查歌曲页与现场记录。</span><br><a href='https://s.weibo.com/weibo?q=%E7%8E%8B%E5%AD%90%E7%92%87%E4%BB%8E%E5%90%8E%E4%BC%9A%E5%8F%8B%E6%9C%9F%E5%8F%98%E6%88%90%E5%90%8E%E4%BC%9A%E6%97%A0%E6%9C%9F'>查看热点</a></p><p style='color:#888'>规则：热词含「王晰」或桥接词（音乐剧/男低音/OST/央视/新疆/苏州…）；只提醒，不自动发。</p>",
    "category": "热点雷达",
    "source": "trend_watch"
+  },
+  {
+   "time": "2026-11-30 22:00:06",
+   "title": "🔄 大屏 daemon 已被看门狗拉起",
+   "content": "检测到 daemon 不在运行，已用 pythonw 拉起（PID 51180）。此前 dashboard_data.json 距上次更新 25.8 分钟。",
+   "category": "通知"
+  },
+  {
+   "time": "2026-11-30 22:36:02",
+   "title": "热点雷达：命中 1 条（王晰相关）",
+   "content": "<p><b>抖音 · 第21</b>：黄景瑜生日快乐<br><span style='color:#666'>王晰演唱/原唱《生日快乐》；站内可查歌曲页与现场记录。</span><br><a href='https://www.douyin.com/search/%E9%BB%84%E6%99%AF%E7%91%9C%E7%94%9F%E6%97%A5%E5%BF%AB%E4%B9%90'>查看热点</a></p><p style='color:#888'>规则：热词含「王晰」或桥接词（音乐剧/男低音/OST/央视/新疆/苏州…）；只提醒，不自动发。</p>",
+   "category": "热点雷达",
+   "source": "trend_watch"
+  },
+  {
+   "time": "2026-11-30 22:45:49",
+   "title": "音频补全仍有缺口",
+   "content": "一到六巡还剩 1 首 / 1 场没有音频，详见 data/audio_gap_report.md",
+   "category": "运维告警",
+   "source": "audio_gap_fill"
   }
  ]
 }

@@ -273,7 +273,11 @@ function renderSong(idx) {{
       {{type:'value', name:'HNR (dB)', scale:true}},
       {{type:'value', name:'频率 (Hz)', scale:true}}
     ],
-    series: series
+    series: series.concat([{{
+      name:'Low C（65.4Hz）', type:'line', yAxisIndex:1,
+      data: span.map(()=>65.4), symbol:'none',
+      lineStyle:{{type:'dashed', width:1.5, color:'#999'}}, itemStyle:{{color:'#999'}}
+    }}])
   }}, true);
   const ly = (s.live_years && s.live_years.length) ? ('；唱过（含点歌/非巡演）：' + s.live_years.join('/')) : '';
   document.getElementById('meta').textContent = s.song + ' ｜ 共 ' + s.total + ' 次测量，覆盖 ' + s.years.length + ' 个年份' + ly;
@@ -321,7 +325,9 @@ try {{ if (DATA.yearly && DATA.yearly.length) {{
     series: [
       {{name:'HNR', type:'line', smooth:true, data: DATA.yearly.map(d=>d.hnr_db)}},
       {{name:'低音触达 F0 2%', type:'line', smooth:true, yAxisIndex:1, data: DATA.yearly.map(d=>d.praat_f0_p2)}},
-      {{name:'常用音区 F0 中位', type:'line', smooth:true, yAxisIndex:1, data: DATA.yearly.map(d=>d.praat_f0_median)}}
+      {{name:'常用音区 F0 中位', type:'line', smooth:true, yAxisIndex:1, data: DATA.yearly.map(d=>d.praat_f0_median)}},
+      {{name:'Low C（65.4Hz 参考）', type:'line', yAxisIndex:1, data: DATA.yearly.map(()=>65.4),
+        symbol:'none', lineStyle:{{type:'dashed', width:1.5, color:'#888'}}, itemStyle:{{color:'#888'}}}}
     ]
   }});
   window.addEventListener('resize', ()=>ec2.resize());

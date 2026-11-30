@@ -174,13 +174,16 @@ def main():
                     break
         # 4/5 整场/半场（只认时长）
         if not hit_kind:
-            dur_max = max([(f.get("dur") or 0) for f in fs], default=0)
+            # 点歌/串场/talk 只是片段，不能当作「整场/半场」覆盖全部曲目
+            SEG = ("点歌", "talk", "串场", "合影", "清唱")
+            fs_full = [f for f in fs if not any(k in f["text"].lower() for k in SEG)]
+            dur_max = max([(f.get("dur") or 0) for f in fs_full], default=0)
             if dur_max >= 2400:
                 hit_kind = "full_show"
-                hit_file = next((f["rel"] for f in fs if (f.get("dur") or 0) >= 2400), "")
+                hit_file = next((f["rel"] for f in fs_full if (f.get("dur") or 0) >= 2400), "")
             elif 1200 <= dur_max < 2400:
                 hit_kind = "half_show"
-                hit_file = next((f["rel"] for f in fs if (f.get("dur") or 0) >= 1200), "")
+                hit_file = next((f["rel"] for f in fs_full if (f.get("dur") or 0) >= 1200), "")
 
         detail.append({**s, "cover": hit_kind or "none", "file": hit_file})
 

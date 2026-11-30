@@ -64,7 +64,7 @@ FOOTER_GROUPS = [
               "index-by-song.html", "index-by-event.html", "index-by-question.html"]),
     ("场次故事", ["stories.html"]),
     ("来源与引用", ["press.html", "share/"]),
-    ("声学·内容", ["topic-vibrato.html", "voice.html", "skill.html", "stage.html", "live-materials.html", "academic.html", "qa.html",
+    ("声学·内容", ["growth.html", "topic-vibrato.html", "voice.html", "skill.html", "stage.html", "live-materials.html", "academic.html", "qa.html",
                     "jazz.html", "gallery.html", "city-guides.html", "culture/index.html",
                     # 演唱实测说明（2026-10-14 新增；文章版 + 可转发短句版。不进主导航）
                     "singing.html", "singing-social.html",
@@ -113,7 +113,7 @@ ROBOTS_INDEX = '<meta name="robots" content="index, follow">'
 # 底部索引的显示名（未列出的用文件名）
 LABELS = {
     "index.html": "首页", "works.html": "作品", "live.html": "现场",
-    "vocal.html": "声音数据", "history.html": "生涯", "research.html": "研究",
+    "growth.html": "同曲跨年成长线", "vocal.html": "声音数据", "history.html": "生涯", "research.html": "研究",
     "community.html": "参与", "voices.html": "听众之声",
     "qa.html": "问答库", "notifications.html": "自动通知", "about.html": "关于本站",
     "search.html": "🔎 查询与问答", "acoustic-report.html": "📊 声学全量报告", "dashboard/": "数据大屏", "map/": "巡演地图",
