@@ -1553,5 +1553,127 @@
    ""
   ]
  ],
- "total": 1559
+ "total": 1559,
+ "years": [
+  "2019",
+  "2020",
+  "2021",
+  "2022",
+  "2023",
+  "2024",
+  "2025",
+  "2026"
+ ],
+ "yearly": [
+  {
+   "year": "2014",
+   "n": 1,
+   "hnr_db": 13.79,
+   "praat_f0_p2": 92.8,
+   "praat_f0_median": 151.0,
+   "f1_med": 565.4,
+   "f2_med": 1794.5,
+   "jitter_local": 0.01,
+   "shimmer_local": 0.07
+  },
+  {
+   "year": "2015",
+   "n": 1,
+   "hnr_db": 9.81,
+   "praat_f0_p2": 77.4,
+   "praat_f0_median": 182.1,
+   "f1_med": 446.7,
+   "f2_med": 1697.9,
+   "jitter_local": 0.02,
+   "shimmer_local": 0.11
+  },
+  {
+   "year": "2019",
+   "n": 264,
+   "hnr_db": 9.23,
+   "praat_f0_p2": 75.4,
+   "praat_f0_median": 173.6,
+   "f1_med": 497.95,
+   "f2_med": 1530.4,
+   "jitter_local": 0.02,
+   "shimmer_local": 0.14
+  },
+  {
+   "year": "2020",
+   "n": 165,
+   "hnr_db": 10.72,
+   "praat_f0_p2": 75.3,
+   "praat_f0_median": 172.0,
+   "f1_med": 448.7,
+   "f2_med": 1509.2,
+   "jitter_local": 0.02,
+   "shimmer_local": 0.14
+  },
+  {
+   "year": "2021",
+   "n": 194,
+   "hnr_db": 10.76,
+   "praat_f0_p2": 79.0,
+   "praat_f0_median": 170.2,
+   "f1_med": 429.0,
+   "f2_med": 1586.55,
+   "jitter_local": 0.02,
+   "shimmer_local": 0.14
+  },
+  {
+   "year": "2022",
+   "n": 168,
+   "hnr_db": 10.12,
+   "praat_f0_p2": 73.15,
+   "praat_f0_median": 171.8,
+   "f1_med": 437.35,
+   "f2_med": 1575.1,
+   "jitter_local": 0.02,
+   "shimmer_local": 0.14
+  },
+  {
+   "year": "2023",
+   "n": 220,
+   "hnr_db": 9.56,
+   "praat_f0_p2": 74.25,
+   "praat_f0_median": 174.65,
+   "f1_med": 498.15,
+   "f2_med": 1554.35,
+   "jitter_local": 0.02,
+   "shimmer_local": 0.15
+  },
+  {
+   "year": "2024",
+   "n": 119,
+   "hnr_db": 10.29,
+   "praat_f0_p2": 73.2,
+   "praat_f0_median": 178.4,
+   "f1_med": 428.1,
+   "f2_med": 1555.6,
+   "jitter_local": 0.02,
+   "shimmer_local": 0.14
+  },
+  {
+   "year": "2025",
+   "n": 58,
+   "hnr_db": 7.88,
+   "praat_f0_p2": 68.9,
+   "praat_f0_median": 166.9,
+   "f1_med": 516.95,
+   "f2_med": 1599.65,
+   "jitter_local": 0.03,
+   "shimmer_local": 0.16
+  },
+  {
+   "year": "2026",
+   "n": 76,
+   "hnr_db": 9.03,
+   "praat_f0_p2": 73.65,
+   "praat_f0_median": 160.35,
+   "f1_med": 500.15,
+   "f2_med": 1542.5,
+   "jitter_local": 0.02,
+   "shimmer_local": 0.15
+  }
+ ]
 }

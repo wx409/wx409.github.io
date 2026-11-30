@@ -317,11 +317,13 @@ def main():
     songs, total = build(args.min_years)
     if not songs:
         print("没有满足条件的跨年曲"); return 1
+    yearly = build_yearly()
+    years_all = sorted({str(y["year"]) for s in songs for y in s["years"] if str(y["year"]).isdigit()})
     (DATA / "song_growth.json").write_text(
-        json.dumps({"songs": songs, "metrics": METRICS, "total": total}, ensure_ascii=False, indent=1),
+        json.dumps({"songs": songs, "metrics": METRICS, "total": total,
+                    "years": years_all, "yearly": yearly}, ensure_ascii=False, indent=1),
         encoding="utf-8")
     (DATA / "成长线_音质.md").write_text(render_md(songs), encoding="utf-8")
-    yearly = build_yearly()
     HTML.write_text(render_html(songs, total, yearly), encoding="utf-8")
     print(f"跨年曲 {len(songs)} 首（≥{args.min_years} 年）；数据源 {total} 条")
     print(f"写出 data/song_growth.json / data/成长线_音质.md / growth.html")
