@@ -72,12 +72,16 @@ def main():
         r["year"] = year(r)
         if "tier" not in r:
             r["tier"] = "studio"
+        if not r.get("tour"):
+            r["tour"] = "录音室"
+        if not r.get("city"):
+            r["city"] = ""
 
     md = ["# 王晰音质汇总（Praat 指标 · 分离人声轨）", "",
           f"数据量：现场 {len(live)} 条 + 录音室 {len(studio)} 条 = **{len(rows)} 条**", "",
           "> 口径：90 秒中段 → htdemucs 分离 → Praat（F0 55–500Hz、HNR-CC、jitter/shimmer local、Burg 共振峰）。",
           "> 中位数汇总；空值不计入。", ""]
-    md += table(rows, lambda r: r["tour"], "按巡次")
+    md += table(rows, lambda r: r.get("tour") or "录音室", "按巡次")
     md += table([r for r in rows if r.get("tier") != "studio"], lambda r: r["year"], "按年份（现场）")
     md += table(rows, lambda r: r.get("tier", "?"), "按素材等级")
     md += table([r for r in live], lambda r: str(r.get("src", ""))[:14], "按来源前缀（现场）")
