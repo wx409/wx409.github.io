@@ -1,9 +1,8 @@
 {
  "summary": {
   "一巡": {
-   "per_song": 308,
-   "full_show": 36,
-   "none": 1
+   "per_song": 309,
+   "full_show": 36
   },
   "二巡": {
    "per_song": 217,
@@ -19,8 +18,8 @@
    "half_show": 19
   },
   "五巡": {
-   "per_song": 116,
-   "full_show": 40
+   "per_song": 117,
+   "full_show": 39
   },
   "六巡": {
    "per_song": 33,
@@ -31,7 +30,7 @@
    "half_show": 2
   }
  },
- "missing_count": 1,
+ "missing_count": 0,
  "suspect_count": 3,
  "suspect": [
   {
@@ -53,14 +52,5 @@
    "song": "晚风暖暖"
   }
  ],
- "missing": [
-  {
-   "tour": "一巡",
-   "date": "20190804",
-   "city": "广州",
-   "song": "跟着你到天边",
-   "no": 4,
-   "note": "上半场固定"
-  }
- ]
+ "missing": []
 }
