@@ -256,7 +256,7 @@ function renderSong(idx) {{
     ],
     series: series
   }}, true);
-  document.getElementById('meta').textContent = s.song + ' ｜ 共 ' + s.total + ' 次测量，覆盖 ' + years.length + ' 个年份';
+  document.getElementById('meta').textContent = s.song + ' ｜ 共 ' + s.total + ' 次测量，覆盖 ' + s.years.length + ' 个年份';
   const keys = metrics.map(m=>m[0]);
   let html = '<tr><th>年份</th><th>次数</th>' + metrics.map(m=>'<th>'+m[1]+'</th>').join('') + '</tr>';
   for (const y of s.years) {{
@@ -287,7 +287,7 @@ if (DATA.songs.length) renderSong(bestI);
     '<br><span style="color:#999">空年份代表该年没有这首曲目的测量记录，不代表没唱；曲目列表里的「n」是该年的测量场次数。</span>';
 }})();
 // 年度概览图
-if (DATA.yearly && DATA.yearly.length) {{
+try {{ if (DATA.yearly && DATA.yearly.length) {{
   const ec2 = echarts.init(document.getElementById('allyears'));
   ec2.setOption({{
     tooltip: {{trigger:'axis'}},
@@ -302,7 +302,7 @@ if (DATA.yearly && DATA.yearly.length) {{
     ]
   }});
   window.addEventListener('resize', ()=>ec2.resize());
-}}
+}} }} catch(e) {{ console.error('yearly chart failed', e); }}
 window.addEventListener('resize', ()=>echart.resize());
 </script>
 </body>
