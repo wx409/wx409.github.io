@@ -131,6 +131,25 @@ def build(min_years: int):
     return out, len(rows)
 
 
+def build_yearly():
+    """所有测量按年份的汇总（不区分曲目），保证 2019–2026 每年都有数。"""
+    rows = load_rows()
+    from collections import defaultdict
+    by = defaultdict(list)
+    for r in rows:
+        y = r["_year"]
+        if y.isdigit():
+            by[y].append(r)
+    out = []
+    for y in sorted(by):
+        rs = by[y]
+        item = {"year": y, "n": len(rs)}
+        for key, _, _ in METRICS:
+            item[key] = med([x.get(key) for x in rs])
+        out.append(item)
+    return out
+
+
 def render_md(songs):
     lines = ["# 同曲跨年成长线（音质维度）", "",
              f"共 **{len(songs)}** 首跨年曲（≥3 个年份有测量）。数据由 `project_b/song_growth.py` 自动生成。",
@@ -146,9 +165,10 @@ def render_md(songs):
     return "\n".join(lines)
 
 
-def render_html(songs, total_rows):
-    data_json = json.dumps({"songs": songs, "metrics": METRICS, "total": total_rows},
-                           ensure_ascii=False)
+def render_html(songs, total_rows, yearly):
+    years_all = sorted({str(y["year"]) for s in songs for y in s["years"] if str(y["year"]).isdigit()})
+    data_json = json.dumps({"songs": songs, "metrics": METRICS, "total": total_rows,
+                            "years": years_all, "yearly": yearly}, ensure_ascii=False)
     return f"""<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -193,6 +213,12 @@ def render_html(songs, total_rows):
   </div>
 </div>
 
+<h2>全部曲目的年度概览（2019–2026）</h2>
+<div id="allyears" style="width:100%;height:320px;background:#fff;border:1px solid #eee;border-radius:10px"></div>
+<p class="note">这张图不挑曲目，把该年所有测量放在一起取中位数——所以每一年都有数，适合看「整体状态」；上面那张是单曲视角，空着的年份代表这一年没有这首曲目的测量。</p>
+
+<h2>年份覆盖</h2>
+<div id="yearcov" class="sub"></div>
 <h2>逐年明细</h2>
 <table id="tbl"></table>
 <p class="note">
@@ -208,21 +234,22 @@ const metrics = DATA.metrics;
 function renderSong(idx) {{
   document.querySelectorAll('#songlist div').forEach((d,i)=>d.classList.toggle('active', i===idx));
   const s = DATA.songs[idx];
-  const years = s.years.map(y=>y.year);
+  const span = DATA.years && DATA.years.length ? DATA.years : s.years.map(y=>y.year);
+  const map = {{}}; s.years.forEach(y=>map[y.year]=y);
   const series = metrics.slice(0,3).map((m,mi) => ({{
     name: m[1],
     type: 'line',
     smooth: true,
     symbolSize: 8,
     yAxisIndex: mi === 0 ? 0 : 1,
-    data: s.years.map(y=>y[m[0]]),
+    data: span.map(y=>map[y]?map[y][m[0]]:null),
     connectNulls: true
   }}));
   echart.setOption({{
     tooltip: {{trigger:'axis'}},
     legend: {{bottom:0, itemGap:18}},
     grid: {{left:60,right:60,top:40,bottom:56}},
-    xAxis: {{type:'category', data:years, name:'年份'}},
+    xAxis: {{type:'category', data:span, name:'年份'}},
     yAxis: [
       {{type:'value', name:'HNR (dB)', scale:true}},
       {{type:'value', name:'频率 (Hz)', scale:true}}
@@ -241,11 +268,41 @@ function renderSong(idx) {{
 const list = document.getElementById('songlist');
 DATA.songs.forEach((s,i)=>{{
   const d = document.createElement('div');
-  d.textContent = s.song + '（' + s.years.length + '年）';
+  const ys = s.years.map(y=>y.year);
+  d.textContent = s.song + '（' + ys.length + '年：' + ys[0] + '–' + ys[ys.length-1] + '）';
   d.onclick = ()=>renderSong(i);
   list.appendChild(d);
 }});
-if (DATA.songs.length) renderSong(0);
+// 默认选「年份最多」的那首，避免一进来就看到有缺口的曲线
+let bestI = 0, bestN = -1;
+DATA.songs.forEach((s,i)=>{{ if (s.years.length > bestN) {{ bestN = s.years.length; bestI = i; }} }});
+if (DATA.songs.length) renderSong(bestI);
+// 年份覆盖统计
+(function(){{
+  const cnt = {{}};
+  DATA.songs.forEach(s=>s.years.forEach(y=>{{cnt[y.year]=(cnt[y.year]||0)+1;}}));
+  const ys = DATA.years || Object.keys(cnt).sort();
+  document.getElementById('yearcov').innerHTML =
+    '各年份有测量记录的曲目数：' + ys.map(y=>y+' → '+(cnt[y]||0)+' 首').join('　｜　') +
+    '<br><span style="color:#999">空年份代表该年没有这首曲目的测量记录，不代表没唱；曲目列表里的「n」是该年的测量场次数。</span>';
+}})();
+// 年度概览图
+if (DATA.yearly && DATA.yearly.length) {{
+  const ec2 = echarts.init(document.getElementById('allyears'));
+  ec2.setOption({{
+    tooltip: {{trigger:'axis'}},
+    legend: {{bottom:0}},
+    grid: {{left:56,right:56,top:30,bottom:52}},
+    xAxis: {{type:'category', data: DATA.yearly.map(d=>d.year)}},
+    yAxis: [{{type:'value', name:'HNR (dB)', scale:true}}, {{type:'value', name:'Hz', scale:true}}],
+    series: [
+      {{name:'HNR', type:'line', smooth:true, data: DATA.yearly.map(d=>d.hnr_db)}},
+      {{name:'低音触达 F0 2%', type:'line', smooth:true, yAxisIndex:1, data: DATA.yearly.map(d=>d.praat_f0_p2)}},
+      {{name:'常用音区 F0 中位', type:'line', smooth:true, yAxisIndex:1, data: DATA.yearly.map(d=>d.praat_f0_median)}}
+    ]
+  }});
+  window.addEventListener('resize', ()=>ec2.resize());
+}}
 window.addEventListener('resize', ()=>echart.resize());
 </script>
 </body>
@@ -264,7 +321,8 @@ def main():
         json.dumps({"songs": songs, "metrics": METRICS, "total": total}, ensure_ascii=False, indent=1),
         encoding="utf-8")
     (DATA / "成长线_音质.md").write_text(render_md(songs), encoding="utf-8")
-    HTML.write_text(render_html(songs, total), encoding="utf-8")
+    yearly = build_yearly()
+    HTML.write_text(render_html(songs, total, yearly), encoding="utf-8")
     print(f"跨年曲 {len(songs)} 首（≥{args.min_years} 年）；数据源 {total} 条")
     print(f"写出 data/song_growth.json / data/成长线_音质.md / growth.html")
     return 0
