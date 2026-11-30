@@ -187,10 +187,25 @@ def live_years_map():
     return out
 
 
-def render_html(songs, total_rows, yearly):
+def lowc_rows():
+    """读 Low C 触达榜（若存在），返回前 15 行。"""
+    import json as _j
+    from pathlib import Path as _P
+    p = _P(r"D:\wx409.github.io\data\LowC触达榜.json")
+    if not p.exists():
+        return []
+    try:
+        d = _j.loads(p.read_text(encoding="utf-8"))
+        return (d.get("ranked") or [])[:15]
+    except Exception:
+        return []
+
+
+def render_html(songs, total_rows, yearly, lowc=None):
     years_all = sorted({str(y["year"]) for s in songs for y in s["years"] if str(y["year"]).isdigit()})
     data_json = json.dumps({"songs": songs, "metrics": METRICS, "total": total_rows,
-                            "years": years_all, "yearly": yearly}, ensure_ascii=False)
+                            "years": years_all, "yearly": yearly, "lowc": lowc or []},
+                           ensure_ascii=False)
     return f"""<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -234,6 +249,10 @@ def render_html(songs, total_rows, yearly):
     <div id="meta" class="sub" style="padding:4px 10px"></div>
   </div>
 </div>
+
+<h2>低音参考：Low C 触达榜</h2>
+<div id="lowctbl" class="sub"></div>
+<p class="note">按「最低可持续音」排序（连续发声 ≥0.30 秒、抖动 &lt;1 半音）。Low C = 65.4 Hz；低于它的行标红。</p>
 
 <h2>全部曲目的年度概览（2019–2026）</h2>
 <div id="allyears" style="width:100%;height:320px;background:#fff;border:1px solid #eee;border-radius:10px"></div>
@@ -316,6 +335,25 @@ if (DATA.songs.length) renderSong(bestI);
     '各年份有测量记录的曲目数：' + ys.map(y=>y+' → '+(cnt[y]||0)+' 首').join('　｜　') +
     '<br><span style="color:#999">空年份代表该年没有这首曲目的测量记录，不代表没唱；曲目列表里的「n」是该年的测量场次数。</span>';
 }})();
+// Low C 触达榜
+(function(){{
+  var host = document.getElementById('lowctbl');
+  if (!host || !DATA.lowc || !DATA.lowc.length) {{ if (host) host.textContent = '暂无数据'; return; }}
+  var h = '<table style="border-collapse:collapse;width:100%;font-size:13px;background:#fff">' +
+    '<tr>' + ['#','曲目','最低可持续音','时间戳','时长','来源'].map(function(x){{
+      return '<th style="border:1px solid #eee;padding:6px 8px;background:#faf7f7;text-align:left">'+x+'</th>';
+    }}).join('') + '</tr>';
+  DATA.lowc.forEach(function(r,i){{
+    var low = r.freq < 65.406;
+    h += '<tr>' + [i+1, r.song, r.freq+' Hz', fmt(r.ts), (r.dur||0).toFixed(2)+'s', r.source].map(function(v,j){{
+      return '<td style="border:1px solid #eee;padding:6px 8px;' + (low?'color:#c41e3a;font-weight:'+(j===2?700:400):'') + '">'+v+'</td>';
+    }}).join('') + '</tr>';
+  }});
+  h += '</table>';
+  host.innerHTML = h;
+  function fmt(t){{ if (t==null) return '—'; var m=Math.floor(t/60), s=(t%60).toFixed(2); return (m<10?'0':'')+m+':'+(s<10?'0':'')+s; }}
+}})();
+
 // 年度概览图
 try {{ if (DATA.yearly && DATA.yearly.length) {{
   const ec2 = echarts.init(document.getElementById('allyears'));
@@ -369,7 +407,7 @@ def main():
                     "years": years_all, "yearly": yearly}, ensure_ascii=False, indent=1),
         encoding="utf-8")
     (DATA / "成长线_音质.md").write_text(render_md(songs), encoding="utf-8")
-    HTML.write_text(render_html(songs, total, yearly), encoding="utf-8")
+    HTML.write_text(render_html(songs, total, yearly, lowc_rows()), encoding="utf-8")
     print(f"跨年曲 {len(songs)} 首（≥{args.min_years} 年）；数据源 {total} 条")
     print(f"写出 data/song_growth.json / data/成长线_音质.md / growth.html")
     return 0
