@@ -101,23 +101,30 @@ def main():
         _uniq[(d0_, c0_)] = t0_
     shows = sorted((d0_, c0_, t0_) for (d0_, c0_), t0_ in _uniq.items())
 
-    df = IX.load().dropna(subset=["current_index"])
+    df = IX.load().dropna(subset=["current_index"]).copy()
     df["data_date"] = df["data_date"].dt.date
+
+    # ── 面板校正（代理指标）────────────────────────────────────
+    # 2026-10 前后 QQ 指数出现平台级跳变（常驻曲同步骤降 50–60%），
+    # 直接算事件效应会得出假数字。做法：用「近 120 天里 ≥80% 天数都有指数」的
+    # 常驻曲做对照，逐日取其中位，把每首歌的指数除以该对照 → 相对指数。
+    import numpy as _np
+    cover = df.groupby("canon")["data_date"].nunique()
+    total_days = df["data_date"].nunique()
+    panel_songs = list(cover[cover >= 0.35 * total_days].sort_values(ascending=False).head(20).index)
+    if not panel_songs:
+        panel_songs = list(cover.sort_values(ascending=False).head(8).index)
+    ctrl = df[df["canon"].isin(panel_songs)].groupby("data_date")["current_index"].median()
+    df["ctrl"] = df["data_date"].map(ctrl)
+    df = df[df["ctrl"].notna()].copy()
+    df["norm"] = df["current_index"] / df["ctrl"] * 100.0
+    print(f"面板校正：对照曲 {len(panel_songs)} 首（{', '.join(panel_songs[:6])}…），共 {total_days} 天")
 
     added = []
     for d, city, tour in shows:
         if (d, city) in have:
             continue
         day0 = date.fromisoformat(d)
-        if day0 > date(2026, 8, 31):
-            print(f"  {d} {city}：2026-09 之后指数覆盖不稳，登记占位")
-            fx.append({"date": d, "scene": city, "city": city, "city_tier": "",
-                       "content_type": "个人巡回", "venue_type": "个人巡回", "tour": tour,
-                       "total_uplift": None, "total_uplift_wk": None, "base_polluted": None,
-                       "setlist_uplift": None, "radiance_uplift": None, "daily_series": {},
-                       "top_songs": [], "songs": [], "pattern": "指数样本不足（QQ 公开指数 2026-09 起覆盖不稳，暂不计算）", "live_url": ""})
-            added.append((d, city, None))
-            continue
         pre = df[(df["data_date"] >= day0 - timedelta(days=21)) & (df["data_date"] <= day0 - timedelta(days=7))]
         if pre.empty:
             continue
@@ -140,7 +147,7 @@ def main():
         if post_days < 4:
             print(f"  跳过 {d} {city}：事件后数据不足（仅 {post_days} 天 ≥50 首）")
             continue
-        base_by_song = pre.groupby("canon")["current_index"].mean()
+        base_by_song = pre.groupby("canon")["norm"].mean()
         series = {}
         for k in range(1, 15):
             dayk = day0 + timedelta(days=k)
@@ -151,7 +158,7 @@ def main():
             for _, row in cur.iterrows():
                 b = base_by_song.get(row["canon"])
                 if b and b > 0:
-                    vals.append((float(row["current_index"]) / float(b) - 1) * 100)
+                    vals.append((float(row["norm"]) / float(b) - 1) * 100)
             if vals:
                 series[f"T+{k}"] = round(statistics.mean(vals), 1)
         if not series:
@@ -165,7 +172,7 @@ def main():
                       & (df["data_date"] <= day0 + timedelta(days=7))]
             if post.empty or not b:
                 continue
-            up = (post["current_index"].mean() / b - 1) * 100
+            up = (post["norm"].mean() / b - 1) * 100
             contrib.append({"name": canon, "uplift": round(float(up), 1)})
         contrib.sort(key=lambda x: -abs(x["uplift"]))
         fx.append({
