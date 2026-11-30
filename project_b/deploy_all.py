@@ -240,29 +240,71 @@ def indexnow_targets() -> list[str]:
         return list(INDEXNOW_URLS)
 
 
+INDEXNOW_MARK = ROOT / "temp" / "indexnow_last_sha.txt"
+HUB_URLS = ("https://wx409.github.io/", "https://wx409.github.io/index.html",
+            "https://wx409.github.io/sitemap.xml", "https://wx409.github.io/feed.xml")
+
+
+def indexnow_changed_targets() -> list[str]:
+    """只提交**本次提交改动过的页面** + 四个枢纽页。
+
+    2026-12-01 改：旧实现每次部署把 sitemap 全量（244 条）逐条 GET，
+    一天十来次部署 = 每天提交 2000–4000 条，Bing 后台显示「Submitted 10 万+」，
+    但索引只有 88 页——重复提交稀释抓取预算。改为「变更集 + 枢纽页」。
+    """
+    import subprocess
+    urls = set(HUB_URLS)
+    last = ""
+    if INDEXNOW_MARK.exists():
+        last = INDEXNOW_MARK.read_text(encoding="utf-8").strip()
+    try:
+        head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True,
+                              text=True, encoding="utf-8").stdout.strip()
+        if last and head and last != head:
+            r = subprocess.run(["git", "diff", "--name-only", f"{last}..{head}"], cwd=ROOT,
+                               capture_output=True, text=True, encoding="utf-8")
+            for f in (r.stdout or "").splitlines():
+                f = f.strip()
+                if not f.endswith(".html"):
+                    continue
+                if f.startswith(("project_b/", "docs/", "tools/", "temp/")):
+                    continue
+                url = "https://wx409.github.io/" + f.replace("index.html", "")
+                urls.add(url)
+        if head:
+            INDEXNOW_MARK.parent.mkdir(parents=True, exist_ok=True)
+            INDEXNOW_MARK.write_text(head, encoding="utf-8")
+    except Exception as e:
+        print(f"[IndexNow] 变更集计算失败，退回全量: {str(e)[:80]}")
+        return indexnow_targets()
+    return sorted(urls)
+
+
 def notify_indexnow() -> bool:
-    """通过 IndexNow 通知搜索引擎即时抓取（成功返回 True，失败警告不阻塞）。"""
+    """通过 IndexNow **批量 POST** 通知（一次请求覆盖全部 URL）。"""
     if not INDEXNOW_KEY_FILE.exists():
         print("[IndexNow] key 文件缺失，跳过")
         return False
     key = INDEXNOW_KEY_FILE.read_text(encoding="utf-8").strip()
-    import urllib.request
-    urls = indexnow_targets()
-    ok = 0
-    for u in urls:
-        try:
-            from urllib.parse import quote as _q
-            _u = _q(u, safe=":/?#[]@!$&'()*+,;=%")
-            url = f"https://api.indexnow.org/indexnow?url={_u}&key={key}"
-            with urllib.request.urlopen(url, timeout=20) as resp:
-                if resp.status == 200:
-                    ok += 1
-                else:
-                    print(f"[IndexNow] {u} -> HTTP {resp.status}")
-        except Exception as e:
-            print(f"[IndexNow] {u} -> 失败: {str(e)[:80]}")
-    print(f"[IndexNow] 已通知 {ok}/{len(urls)} 个 URL")
-    return ok > 0
+    import json as _json
+    import urllib.request as _ur
+    urls = indexnow_changed_targets()
+    body = _json.dumps({
+        "host": "wx409.github.io",
+        "key": key,
+        "keyLocation": f"https://wx409.github.io/{INDEXNOW_KEY_FILE.name}",
+        "urlList": urls,
+    }).encode("utf-8")
+    req = _ur.Request("https://api.indexnow.org/indexnow", data=body,
+                      headers={"Content-Type": "application/json; charset=utf-8"}, method="POST")
+    try:
+        with _ur.urlopen(req, timeout=30) as resp:
+            ok = resp.status in (200, 202)
+        print(f"[IndexNow] 批量提交 {len(urls)} 条 -> {'已接收' if ok else '被拒'}")
+        return ok
+    except Exception as e:
+        print(f"[IndexNow] 批量提交失败: {str(e)[:100]}")
+        return False
 
 
 def run(script, desc: str, critical: bool, extra: list[str] | None = None) -> bool:
