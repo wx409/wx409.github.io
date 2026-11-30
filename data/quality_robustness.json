@@ -1,0 +1,53 @@
+[
+ {
+  "file": "vocals.wav",
+  "src": "D:\\wx409.github.io\\temp\\robust\\excerpt_start.wav",
+  "vocals": "C:\\Users\\yezhe\\AppData\\Local\\Temp\\demucs_5kdhn12g\\htdemucs\\excerpt_start\\vocals.wav",
+  "dur_s": 90.0,
+  "f0_median": 174.5,
+  "f0_min": 65.2,
+  "f0_max": 350.7,
+  "hnr_db": 6.59,
+  "cpp_db": 27.41,
+  "jitter_local": 0.02459,
+  "shimmer_local": 0.14297,
+  "f1_med": 433.4,
+  "f2_med": 1481.4,
+  "f3_med": 2858.1,
+  "rms_dbfs": -21.22
+ },
+ {
+  "file": "vocals.wav",
+  "src": "D:\\wx409.github.io\\temp\\robust\\excerpt_mid.wav",
+  "vocals": "C:\\Users\\yezhe\\AppData\\Local\\Temp\\demucs_5kdhn12g\\htdemucs\\excerpt_mid\\vocals.wav",
+  "dur_s": 90.0,
+  "f0_median": 172.2,
+  "f0_min": 65.3,
+  "f0_max": 349.3,
+  "hnr_db": 7.6,
+  "cpp_db": 38.71,
+  "jitter_local": 0.02443,
+  "shimmer_local": 0.15527,
+  "f1_med": 372.7,
+  "f2_med": 1238.9,
+  "f3_med": 2703.3,
+  "rms_dbfs": -17.52
+ },
+ {
+  "file": "vocals.wav",
+  "src": "D:\\wx409.github.io\\temp\\robust\\excerpt_end.wav",
+  "vocals": "C:\\Users\\yezhe\\AppData\\Local\\Temp\\demucs_5kdhn12g\\htdemucs\\excerpt_end\\vocals.wav",
+  "dur_s": 90.0,
+  "f0_median": 160.1,
+  "f0_min": 75.1,
+  "f0_max": 310.4,
+  "hnr_db": 9.38,
+  "cpp_db": 40.92,
+  "jitter_local": 0.02323,
+  "shimmer_local": 0.16631,
+  "f1_med": 369.2,
+  "f2_med": 1212.3,
+  "f3_med": 2721.2,
+  "rms_dbfs": -16.91
+ }
+]
