@@ -1062,7 +1062,8 @@ setTimeout(function(){
   var chartEl = document.getElementById('esChart');
   if (!picker || !chartEl) return;
   var fx = dashboardData.tour_song_effects || [];
-  var withDs = fx.filter(function(e){ return e && e.date; });
+  var _today = new Date().toISOString().slice(0,10);
+  var withDs = fx.filter(function(e){ return e && e.date && e.date <= _today; });  // 只看已开演
   if (!withDs.length) return;
   // 重点场次（最新 / 广州 / 重庆 / 最大爆点 / 最强单场）
   // 全部场次按日期倒序（不再写死 4 个日期；新演出自动进入）
