@@ -109,12 +109,21 @@ def main():
         if (d, city) in have:
             continue
         day0 = date.fromisoformat(d)
+        if day0 > date(2026, 8, 31):
+            print(f"  {d} {city}：2026-09 之后指数覆盖不稳，登记占位")
+            fx.append({"date": d, "scene": city, "city": city, "city_tier": "",
+                       "content_type": "个人巡回", "venue_type": "个人巡回", "tour": tour,
+                       "total_uplift": None, "total_uplift_wk": None, "base_polluted": None,
+                       "setlist_uplift": None, "radiance_uplift": None, "daily_series": {},
+                       "top_songs": [], "songs": [], "pattern": "指数样本不足（QQ 公开指数 2026-09 起覆盖不稳，暂不计算）", "live_url": ""})
+            added.append((d, city, None))
+            continue
         pre = df[(df["data_date"] >= day0 - timedelta(days=21)) & (df["data_date"] <= day0 - timedelta(days=7))]
         if pre.empty:
             continue
-        # 数据密度门槛：基线窗口日均 ≥50 首，事件后首周至少 3 天有 ≥50 首
+        # 数据密度门槛：基线窗口日均 ≥8 首（QQ 只给上榜曲出指数），事件后首周至少 4 天有 ≥6 首
         days_pre = pre["data_date"].nunique() or 1
-        if len(pre) / days_pre < 50:
+        if len(pre) / days_pre < 8:
             print(f"  {d} {city}：基线数据不足（{len(pre)/days_pre:.0f} 首/天），登记占位")
             fx.append({"date": d, "scene": city, "city": city, "city_tier": "",
                        "content_type": "个人巡回", "venue_type": "个人巡回", "tour": tour,
@@ -126,9 +135,9 @@ def main():
         post_days = 0
         for k in range(1, 8):
             dd2 = day0 + timedelta(days=k)
-            if (df["data_date"] == dd2).sum() >= 50:
+            if (df["data_date"] == dd2).sum() >= 6:
                 post_days += 1
-        if post_days < 3:
+        if post_days < 4:
             print(f"  跳过 {d} {city}：事件后数据不足（仅 {post_days} 天 ≥50 首）")
             continue
         base_by_song = pre.groupby("canon")["current_index"].mean()

@@ -126,8 +126,11 @@ def build(min_years: int):
             for key, _, _ in METRICS:
                 item[key] = med([g.get(key) for g in grp])
             rec["years"].append(item)
+        p2s = [y["praat_f0_p2"] for y in rec["years"] if isinstance(y.get("praat_f0_p2"), (int, float))]
+        rec["lowest_p2"] = min(p2s) if p2s else None
+        rec["is_low"] = bool(p2s and min(p2s) <= 82.0)
         out.append(rec)
-    out.sort(key=lambda x: (-len(x["years"]), -x["total"]))
+    out.sort(key=lambda x: (not x.get("is_low"), -len(x["years"]), -x["total"]))
     return out, len(rows)
 
 
@@ -221,7 +224,7 @@ def render_html(songs, total_rows, yearly):
 <body>
 <div class="nav"><a href="index.html">首页</a><a href="acoustic-report.html">声学报告</a><a href="data-timeline.html">数据时间线</a><a href="voice.html">声线</a></div>
 <h1>同曲跨年成长线</h1>
-<p class="sub">同一个曲目在不同年份的客观指标变化。数据来源：现场 {total_rows} 条测量（分离人声 + Praat 实测）。
+<p class="sub">同一个曲目在不同年份的客观指标变化（🔻 标记 = 现场唱到 E2 82Hz 以下的低音曲，用来对照 Low C 参考线）。数据来源：现场 {total_rows} 条测量（分离人声 + Praat 实测）。
 每次夜班登记新场次后，本页自动重新生成。</p>
 
 <div class="panel">
@@ -296,7 +299,7 @@ const list = document.getElementById('songlist');
 DATA.songs.forEach((s,i)=>{{
   const d = document.createElement('div');
   const ys = s.years.map(y=>y.year);
-  d.textContent = s.song + '（' + ys.length + '年：' + ys[0] + '–' + ys[ys.length-1] + '）';
+  d.textContent = (s.is_low ? '🔻 ' : '') + s.song + '（' + ys.length + '年：' + ys[0] + '–' + ys[ys.length-1] + '）';
   d.onclick = ()=>renderSong(i);
   list.appendChild(d);
 }});
@@ -341,7 +344,7 @@ window.addEventListener('resize', ()=>echart.resize());
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--min-years", type=int, default=3)
+    ap.add_argument("--min-years", type=int, default=2)
     args = ap.parse_args()
     songs, total = build(args.min_years)
     if not songs:
