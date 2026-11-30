@@ -165,6 +165,25 @@ def render_md(songs):
     return "\n".join(lines)
 
 
+def live_years_map():
+    """曲名 -> 实际唱过的年份（来自 songs_meta.live 的演出记录）。"""
+    try:
+        import json as _j
+        from pathlib import Path as _P
+        meta=_j.loads((_P(r"D:\wx409.github.io\data\songs_meta.json")).read_text(encoding="utf-8"))["songs"]
+    except Exception:
+        return {}
+    out={}
+    for k,v in meta.items():
+        name=v.get("name") or k
+        ys=set()
+        for x in (v.get("live") or []):
+            d=str(x.get("date") or "")
+            if len(d)>=4 and d[:4].isdigit(): ys.add(d[:4])
+        if ys: out[str(name)]=sorted(ys)
+    return out
+
+
 def render_html(songs, total_rows, yearly):
     years_all = sorted({str(y["year"]) for s in songs for y in s["years"] if str(y["year"]).isdigit()})
     data_json = json.dumps({"songs": songs, "metrics": METRICS, "total": total_rows,
@@ -256,9 +275,13 @@ function renderSong(idx) {{
     ],
     series: series
   }}, true);
-  document.getElementById('meta').textContent = s.song + ' ｜ 共 ' + s.total + ' 次测量，覆盖 ' + s.years.length + ' 个年份';
+  const ly = (s.live_years && s.live_years.length) ? ('；唱过（含点歌/非巡演）：' + s.live_years.join('/')) : '';
+  document.getElementById('meta').textContent = s.song + ' ｜ 共 ' + s.total + ' 次测量，覆盖 ' + s.years.length + ' 个年份' + ly;
   const keys = metrics.map(m=>m[0]);
   let html = '<tr><th>年份</th><th>次数</th>' + metrics.map(m=>'<th>'+m[1]+'</th>').join('') + '</tr>';
+  if (s.live_years && s.live_years.length) {{
+    html += '<tr><td><b>唱过</b></td><td colspan="' + (metrics.length + 1) + '" style="text-align:left;color:#c41e3a">' + s.live_years.join('、') + '（含点歌/非巡演；空白年份=当年未唱或没有音源）</td></tr>';
+  }}
   for (const y of s.years) {{
     html += '<tr><td>'+y.year+'</td><td>'+y.n+'</td>' + keys.map(k=>'<td>'+(y[k]===null?'—':y[k])+'</td>').join('') + '</tr>';
   }}
@@ -317,6 +340,19 @@ def main():
     songs, total = build(args.min_years)
     if not songs:
         print("没有满足条件的跨年曲"); return 1
+    ly = live_years_map()
+    # 文件层面的「唱过」证据（含点歌、非巡演）
+    perf = {}
+    try:
+        perf = json.loads((DATA / "song_performed_years.json").read_text(encoding="utf-8"))
+    except Exception:
+        perf = {}
+    for s_ in songs:
+        name = s_["song"]
+        cand = set(ly.get(name) or ly.get(re.sub(r"（.*?）", "", name)) or [])
+        pv = perf.get(name) or {}
+        cand |= set(pv.get("years") or [])
+        s_["live_years"] = sorted(cand)
     yearly = build_yearly()
     years_all = sorted({str(y["year"]) for s in songs for y in s["years"] if str(y["year"]).isdigit()})
     (DATA / "song_growth.json").write_text(
