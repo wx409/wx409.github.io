@@ -60,6 +60,22 @@ def is_talk(name: str) -> bool:
 
 
 def load_rows():
+    try:
+        from quality_filter import clean
+        kept, _ = clean(write_report=False)
+        rows = []
+        for r in kept:
+            song = norm_song(r.get("song") or Path(str(r.get("path") or "")).stem)
+            if not song or is_talk(song):
+                continue
+            d = str(r.get("date") or "")
+            r["_song"] = song
+            r["_year"] = d[:4] if len(d) >= 4 else "未标注"
+            r["_live"] = r.get("tier") in ("S", "B")
+            rows.append(r)
+        return rows
+    except Exception:
+        pass
     rows = []
     for name in ("quality_batch.jsonl", "quality_studio.jsonl"):
         p = DATA / name

@@ -102,7 +102,7 @@
   },
   {
    "song": "生日快乐歌",
-   "total": 7,
+   "total": 6,
    "years": [
     {
      "year": "2019",
@@ -128,14 +128,14 @@
     },
     {
      "year": "2023",
-     "n": 3,
-     "hnr_db": 9.08,
+     "n": 2,
+     "hnr_db": 10.48,
      "praat_f0_p2": 88.25,
      "praat_f0_median": 151.35,
-     "f1_med": 555.6,
-     "f2_med": 1518.8,
-     "jitter_local": 0.02,
-     "shimmer_local": 0.15
+     "f1_med": 488.2,
+     "f2_med": 1507.3,
+     "jitter_local": 0.01,
+     "shimmer_local": 0.14
     },
     {
      "year": "2026",
@@ -145,84 +145,6 @@
      "praat_f0_median": 172.3,
      "f1_med": 392.7,
      "f2_med": 1467.1,
-     "jitter_local": 0.02,
-     "shimmer_local": 0.14
-    }
-   ]
-  },
-  {
-   "song": "惑许",
-   "total": 16,
-   "years": [
-    {
-     "year": "2021",
-     "n": 3,
-     "hnr_db": 9.15,
-     "praat_f0_p2": 75.6,
-     "praat_f0_median": 185.1,
-     "f1_med": 419.0,
-     "f2_med": 1647.6,
-     "jitter_local": 0.02,
-     "shimmer_local": 0.18
-    },
-    {
-     "year": "2022",
-     "n": 7,
-     "hnr_db": 8.62,
-     "praat_f0_p2": 73.5,
-     "praat_f0_median": 181.8,
-     "f1_med": 385.0,
-     "f2_med": 1564.4,
-     "jitter_local": 0.02,
-     "shimmer_local": 0.16
-    },
-    {
-     "year": "2023",
-     "n": 4,
-     "hnr_db": 7.89,
-     "praat_f0_p2": 71.15,
-     "praat_f0_median": 182.45,
-     "f1_med": 432.9,
-     "f2_med": 1569.8,
-     "jitter_local": 0.03,
-     "shimmer_local": 0.17
-    }
-   ]
-  },
-  {
-   "song": "哭砂",
-   "total": 15,
-   "years": [
-    {
-     "year": "2019",
-     "n": 1,
-     "hnr_db": 9.24,
-     "praat_f0_p2": 96.5,
-     "praat_f0_median": 175.5,
-     "f1_med": 560.4,
-     "f2_med": 1474.8,
-     "jitter_local": 0.02,
-     "shimmer_local": 0.14
-    },
-    {
-     "year": "2020",
-     "n": 5,
-     "hnr_db": 10.22,
-     "praat_f0_p2": 78.5,
-     "praat_f0_median": 153.9,
-     "f1_med": 518.2,
-     "f2_med": 1528.4,
-     "jitter_local": 0.02,
-     "shimmer_local": 0.14
-    },
-    {
-     "year": "2021",
-     "n": 6,
-     "hnr_db": 9.64,
-     "praat_f0_p2": 76.0,
-     "praat_f0_median": 145.55,
-     "f1_med": 445.45,
-     "f2_med": 1602.35,
      "jitter_local": 0.02,
      "shimmer_local": 0.14
     }
@@ -264,6 +186,45 @@
      "f2_med": 1651.05,
      "jitter_local": 0.02,
      "shimmer_local": 0.15
+    }
+   ]
+  },
+  {
+   "song": "惑许",
+   "total": 15,
+   "years": [
+    {
+     "year": "2021",
+     "n": 3,
+     "hnr_db": 9.15,
+     "praat_f0_p2": 75.6,
+     "praat_f0_median": 185.1,
+     "f1_med": 419.0,
+     "f2_med": 1647.6,
+     "jitter_local": 0.02,
+     "shimmer_local": 0.18
+    },
+    {
+     "year": "2022",
+     "n": 7,
+     "hnr_db": 8.62,
+     "praat_f0_p2": 73.5,
+     "praat_f0_median": 181.8,
+     "f1_med": 385.0,
+     "f2_med": 1564.4,
+     "jitter_local": 0.02,
+     "shimmer_local": 0.16
+    },
+    {
+     "year": "2023",
+     "n": 4,
+     "hnr_db": 7.89,
+     "praat_f0_p2": 71.15,
+     "praat_f0_median": 182.45,
+     "f1_med": 432.9,
+     "f2_med": 1569.8,
+     "jitter_local": 0.03,
+     "shimmer_local": 0.17
     }
    ]
   },
@@ -498,6 +459,45 @@
      "f2_med": 1593.95,
      "jitter_local": 0.03,
      "shimmer_local": 0.16
+    }
+   ]
+  },
+  {
+   "song": "哭砂",
+   "total": 13,
+   "years": [
+    {
+     "year": "2019",
+     "n": 1,
+     "hnr_db": 9.24,
+     "praat_f0_p2": 96.5,
+     "praat_f0_median": 175.5,
+     "f1_med": 560.4,
+     "f2_med": 1474.8,
+     "jitter_local": 0.02,
+     "shimmer_local": 0.14
+    },
+    {
+     "year": "2020",
+     "n": 5,
+     "hnr_db": 10.22,
+     "praat_f0_p2": 78.5,
+     "praat_f0_median": 153.9,
+     "f1_med": 518.2,
+     "f2_med": 1528.4,
+     "jitter_local": 0.02,
+     "shimmer_local": 0.14
+    },
+    {
+     "year": "2021",
+     "n": 6,
+     "hnr_db": 9.64,
+     "praat_f0_p2": 76.0,
+     "praat_f0_median": 145.55,
+     "f1_med": 445.45,
+     "f2_med": 1602.35,
+     "jitter_local": 0.02,
+     "shimmer_local": 0.14
     }
    ]
   },
@@ -1205,7 +1205,7 @@
   },
   {
    "song": "在路上",
-   "total": 7,
+   "total": 6,
    "years": [
     {
      "year": "2024",
@@ -1244,7 +1244,7 @@
   },
   {
    "song": "鹅毛信",
-   "total": 7,
+   "total": 6,
    "years": [
     {
      "year": "2024",
@@ -1278,45 +1278,6 @@
      "f2_med": 1565.35,
      "jitter_local": 0.01,
      "shimmer_local": 0.11
-    }
-   ]
-  },
-  {
-   "song": "暗潮涌动",
-   "total": 7,
-   "years": [
-    {
-     "year": "2024",
-     "n": 1,
-     "hnr_db": 9.0,
-     "praat_f0_p2": 72.6,
-     "praat_f0_median": 205.7,
-     "f1_med": 483.5,
-     "f2_med": 1552.1,
-     "jitter_local": 0.02,
-     "shimmer_local": 0.14
-    },
-    {
-     "year": "2025",
-     "n": 1,
-     "hnr_db": 9.04,
-     "praat_f0_p2": 75.6,
-     "praat_f0_median": 231.0,
-     "f1_med": 466.4,
-     "f2_med": 1361.8,
-     "jitter_local": 0.02,
-     "shimmer_local": 0.14
-    },
-    {
-     "year": "2026",
-     "n": 2,
-     "hnr_db": 9.53,
-     "praat_f0_p2": 69.25,
-     "praat_f0_median": 193.4,
-     "f1_med": 463.85,
-     "f2_med": 1464.9,
-     "jitter_local": 0.03,
-     "shimmer_local": 0.14
     }
    ]
   },
@@ -1477,6 +1438,45 @@
    ]
   },
   {
+   "song": "暗潮涌动",
+   "total": 5,
+   "years": [
+    {
+     "year": "2024",
+     "n": 1,
+     "hnr_db": 9.0,
+     "praat_f0_p2": 72.6,
+     "praat_f0_median": 205.7,
+     "f1_med": 483.5,
+     "f2_med": 1552.1,
+     "jitter_local": 0.02,
+     "shimmer_local": 0.14
+    },
+    {
+     "year": "2025",
+     "n": 1,
+     "hnr_db": 9.04,
+     "praat_f0_p2": 75.6,
+     "praat_f0_median": 231.0,
+     "f1_med": 466.4,
+     "f2_med": 1361.8,
+     "jitter_local": 0.02,
+     "shimmer_local": 0.14
+    },
+    {
+     "year": "2026",
+     "n": 2,
+     "hnr_db": 9.53,
+     "praat_f0_p2": 69.25,
+     "praat_f0_median": 193.4,
+     "f1_med": 463.85,
+     "f2_med": 1464.9,
+     "jitter_local": 0.03,
+     "shimmer_local": 0.14
+    }
+   ]
+  },
+  {
    "song": "亲密爱人",
    "total": 3,
    "years": [
@@ -1553,5 +1553,5 @@
    ""
   ]
  ],
- "total": 1732
+ "total": 1559
 }

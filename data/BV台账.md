@@ -1,6 +1,6 @@
 # BV 线索台账
 
-> 生成 2026-11-30 03:40｜在用条目 571｜拉黑 12｜用户线索 25
+> 生成 2026-11-30 14:42｜在用条目 561｜拉黑 12｜用户线索 25
 
 ## 一、在用来源（点 BV 可回原视频）
 
@@ -25,6 +25,17 @@
 | [BV1f4411N7e6](https://www.bilibili.com/video/BV1f4411N7e6) |  | 一巡 20190607 杭州 | [B站-开心不开心王晰说了算]玛莲娜.flac | A(B站 311kbps) | 在用 |
 | [BV1o4411A7C1](https://www.bilibili.com/video/BV1o4411A7C1) |  | 一巡 20190607 杭州 | [B站-补正]跟着你到天边.flac | A(B站 313kbps) | 在用 |
 | [BV164411T7Pr](https://www.bilibili.com/video/BV164411T7Pr) |  | 一巡 20190607 杭州 | [B站-补正]串场_小燕子_葫芦娃_两只老虎.flac | A(B站 194kbps) | 在用 |
+| [BV1D4411K7qn](https://www.bilibili.com/video/BV1D4411K7qn?p=1) | 1 | 一巡 20190607 杭州 | [B站-机灵灵][串场二]你们都是最美的铁铁.flac | A(B站分P aac 158kbps) | 在用 |
+| [BV1D4411K7qn](https://www.bilibili.com/video/BV1D4411K7qn?p=2) | 2 | 一巡 20190607 杭州 | [B站-机灵灵][串场一]葫芦娃+两只老虎+小燕子.flac | A(B站分P aac 158kbps) | 在用 |
+| [BV1D4411K7qn](https://www.bilibili.com/video/BV1D4411K7qn?p=4) | 4 | 一巡 20190607 杭州 | [B站-机灵灵][串场四]去高考场上找你们的爱情吧.flac | A(B站分P aac 158kbps) | 在用 |
+| [BV1D4411K7qn](https://www.bilibili.com/video/BV1D4411K7qn?p=5) | 5 | 一巡 20190607 杭州 | [B站-机灵灵][串场五]巧儿好好演戏.flac | A(B站分P aac 158kbps) | 在用 |
+| [BV1D4411K7qn](https://www.bilibili.com/video/BV1D4411K7qn?p=6) | 6 | 一巡 20190607 杭州 | [B站-机灵灵][串场六]合影.flac | A(B站分P aac 158kbps) | 在用 |
+| [BV1D4411K7qn](https://www.bilibili.com/video/BV1D4411K7qn?p=7) | 7 | 一巡 20190607 杭州 | [B站-机灵灵]1.玛莲娜一小段.flac | A(B站分P aac 160kbps) | 在用 |
+| [BV1D4411K7qn](https://www.bilibili.com/video/BV1D4411K7qn?p=8) | 8 | 一巡 20190607 杭州 | [B站-机灵灵]2.跟着你到天边.flac | A(B站分P aac 158kbps) | 在用 |
+| [BV1D4411K7qn](https://www.bilibili.com/video/BV1D4411K7qn?p=9) | 9 | 一巡 20190607 杭州 | [B站-机灵灵]5.一生守候.flac | A(B站分P aac 158kbps) | 在用 |
+| [BV1D4411K7qn](https://www.bilibili.com/video/BV1D4411K7qn?p=11) | 11 | 一巡 20190607 杭州 | [B站-机灵灵]8.不要担心.flac | A(B站分P aac 158kbps) | 在用 |
+| [BV1D4411K7qn](https://www.bilibili.com/video/BV1D4411K7qn?p=12) | 12 | 一巡 20190607 杭州 | [B站-机灵灵]9.云一定知道.flac | A(B站分P aac 158kbps) | 在用 |
+| [BV1D4411K7qn](https://www.bilibili.com/video/BV1D4411K7qn?p=3) | 3 | 一巡 20190607 杭州 | [B站-机灵灵][串场三]内涵蔡尧警告.flac | B(微博直拍 158kbps) | 在用 |
 | [BV1a4411578C](https://www.bilibili.com/video/BV1a4411578C) |  | 一巡 20190615 武汉 | [B站-紙月亮包糖]【王晰】“Cherish_珍晰”晰哥个巡武汉站.flac | A(B站 aac 330kbps / 视频5 | 在用 |
 | [BV1G441137Sj](https://www.bilibili.com/video/BV1G441137Sj) |  | 一巡 20190615 武汉 | [B站-Emma莫莫]20190615_Cherish珍晰_王晰个人音乐会_武汉 | A(B站 aac 329kbps / 视频5 | 在用 |
 | [BV1Et411n79Y](https://www.bilibili.com/video/BV1Et411n79Y) |  | 一巡 20190615 武汉 | [B站-Emma莫莫]20190615_Cherish珍晰_王晰个人音乐会_武汉 | A(B站 aac 329kbps / 视频5 | 在用 |
@@ -38,7 +49,6 @@
 | [BV1n4411z7Mf](https://www.bilibili.com/video/BV1n4411z7Mf?p=4) | 4 | 一巡 20190615 武汉 | [B站-开心不开心王晰说了算]大哲你能不能教教你晰哥跳舞的Autumn Leav | A(B站分P 316kbps) | 在用 |
 | [BV1Q4411n7aM](https://www.bilibili.com/video/BV1Q4411n7aM?p=1) | 1 | 一巡 20190615 武汉 | [B站-雪兰沙漏]20190602 王晰《云一定知道》乐华十周年家族演唱会.fl | A(B站分P 50kbps) | 在用 |
 | [BV1a4411578C](https://www.bilibili.com/video/BV1a4411578C?p=5) | 5 | 一巡 20190615 武汉 | [B站-紙月亮包糖]《心动》.flac | A(B站分P 329kbps) | 在用 |
-| [BV1R4411V7KM](https://www.bilibili.com/video/BV1R4411V7KM?p=1) | 1 | 一巡 20190615 武汉 | [B站-tangfen12138]【王晰】【珍晰个人巡演】【翻唱】高音质完整版《 | A(B站分P 322kbps) | 在用 |
 | [BV1bt41177BG](https://www.bilibili.com/video/BV1bt41177BG?p=1) | 1 | 一巡 20190615 武汉 | [B站-ParadiseRanch]你不要担心.flac | A(B站分P 329kbps) | 待核 |
 | [BV1Tb411V7oa](https://www.bilibili.com/video/BV1Tb411V7oa?p=1) | 1 | 一巡 20190615 武汉 | [B站-ParadiseRanch]谁Focus（带水印）.flac | A(B站分P 319kbps) | 待核 |
 | [BV1kt411E718](https://www.bilibili.com/video/BV1kt411E718) |  | 一巡 20190720 大连 | [B站-流玢似雪]【王晰】20190720_珍晰音乐会大连场_《花样年华》.fl | A(B站 aac 322kbps / 视频5 | 在用 |
@@ -67,11 +77,6 @@
 | [BV1dt411F7wt](https://www.bilibili.com/video/BV1dt411F7wt?p=1) | 1 | 一巡 20190728 南京 | [B站-觞越越]Cherish珍晰   王晰7.28南京场 粉丝互动全程 清唱歌 | A(B站分P 94kbps) | 在用 |
 | https://m.weibo.cn/detail/4412504744622520 |  | 一巡 20190728 南京 | [微博工作室]点歌_南屏晚钟.flac | B(微博直拍 720p) | 在用 |
 | [BV1ht411K7pw](https://www.bilibili.com/video/BV1ht411K7pw) |  | 一巡 20190804 广州 | [B站-ParadiseRanch]【王晰】20190804“Cherish珍晰 | A(B站 aac 319kbps / 视频5 | 在用 |
-| [BV1T4411Q7gr](https://www.bilibili.com/video/BV1T4411Q7gr) |  | 一巡 20190804 广州 | [B站-tangfen12138]【王晰】【珍晰个人巡演广州场音乐会】《贝加尔湖 | A(B站 aac 322kbps / 视频5 | 在用 |
-| [BV1B4411Z7zi](https://www.bilibili.com/video/BV1B4411Z7zi) |  | 一巡 20190804 广州 | [B站-tangfen12138]【王晰】【珍晰个人巡演广州场音乐会】《谁》.f | A(B站 aac 322kbps / 视频5 | 在用 |
-| [BV1nt411K7fi](https://www.bilibili.com/video/BV1nt411K7fi) |  | 一巡 20190804 广州 | [B站-tangfen12138]【王晰】【珍晰个人巡演广州音乐会】返场合唱+《 | A(B站 aac 322kbps / 视频5 | 在用 |
-| [BV1et411T73o](https://www.bilibili.com/video/BV1et411T73o) |  | 一巡 20190804 广州 | [B站-tangfen12138]【王晰】【珍晰个人巡演广州场音乐会】《心动》心 | A(B站 aac 322kbps / 视频5 | 在用 |
-| [BV1V4411S7v8](https://www.bilibili.com/video/BV1V4411S7v8) |  | 一巡 20190804 广州 | [B站-tangfen12138]【王晰】【珍晰个人巡演广州场音乐会】《一生守候 | A(B站 aac 322kbps / 视频5 | 在用 |
 | [BV1B4411Z7zi](https://www.bilibili.com/video/BV1B4411Z7zi) |  | 一巡 20190804 广州 | [B站-14974283]【王晰】【珍晰个人巡演广州场音乐会】《谁》.flac | A(B站 322kbps) | 在用 |
 | [BV1V4411S7v8](https://www.bilibili.com/video/BV1V4411S7v8) |  | 一巡 20190804 广州 | [B站-14974283]【王晰】【珍晰个人巡演广州场音乐会】《一生守候》来听晰 | A(B站 322kbps) | 在用 |
 | [BV1T4411Q7gr](https://www.bilibili.com/video/BV1T4411Q7gr) |  | 一巡 20190804 广州 | [B站-14974283]【王晰】【珍晰个人巡演广州场音乐会】《贝加尔湖畔》听晰 | A(B站 322kbps) | 在用 |
@@ -140,8 +145,6 @@
 | [BV1u7411r7XJ](https://www.bilibili.com/video/BV1u7411r7XJ) |  | 一巡 20191201 佛山 | [B站-huihui的huihui]【20191201佛山】【CHERISH·珍 | A(B站 aac 257kbps / 视频5 | 在用 |
 | [BV1u7411r7XJ](https://www.bilibili.com/video/BV1u7411r7XJ?p=3) | 3 | 一巡 20191201 佛山 | [B站-huihui的huihui]《花样年华》.flac | A(B站分P aac 257kbps) | 在用 |
 | [BV1u7411r7XJ](https://www.bilibili.com/video/BV1u7411r7XJ?p=5) | 5 | 一巡 20191201 佛山 | [B站-huihui的huihui]《再见我的爱人》.flac | A(B站分P aac 257kbps) | 在用 |
-| [BV1u7411r7XJ](https://www.bilibili.com/video/BV1u7411r7XJ?p=7) | 7 | 一巡 20191201 佛山 | [B站-huihui的huihui]《幸福的意义》高杨.flac | A(B站分P aac 257kbps) | 在用 |
-| [BV1u7411r7XJ](https://www.bilibili.com/video/BV1u7411r7XJ?p=8) | 8 | 一巡 20191201 佛山 | [B站-huihui的huihui]《大海港》高杨.flac | A(B站分P aac 256kbps) | 在用 |
 | [BV1u7411r7XJ](https://www.bilibili.com/video/BV1u7411r7XJ?p=9) | 9 | 一巡 20191201 佛山 | [B站-huihui的huihui]终于拥有了原卡的《她真漂亮》.flac | A(B站分P aac 257kbps) | 在用 |
 | [BV1u7411r7XJ](https://www.bilibili.com/video/BV1u7411r7XJ?p=10) | 10 | 一巡 20191201 佛山 | [B站-huihui的huihui]《谁》.flac | A(B站分P aac 257kbps) | 在用 |
 | [BV1u7411r7XJ](https://www.bilibili.com/video/BV1u7411r7XJ?p=11) | 11 | 一巡 20191201 佛山 | [B站-huihui的huihui]《你不要担心》.flac | A(B站分P aac 257kbps) | 在用 |
@@ -159,10 +162,6 @@
 | [BV1TJ41167Ma](https://www.bilibili.com/video/BV1TJ41167Ma?p=10) | 10 | 一巡 20191215 长沙 | [B站-肿么云]晚风暖暖+打招呼talk.flac | A(B站分P aac 127kbps) | 在用 |
 | [BV1TJ41167Ma](https://www.bilibili.com/video/BV1TJ41167Ma?p=11) | 11 | 一巡 20191215 长沙 | [B站-肿么云]Your_man.flac | A(B站分P aac 127kbps) | 在用 |
 | [BV1TJ41167Ma](https://www.bilibili.com/video/BV1TJ41167Ma?p=12) | 12 | 一巡 20191215 长沙 | [B站-肿么云]Goodbye_my_love.flac | A(B站分P aac 314kbps) | 在用 |
-| [BV1TJ41167Ma](https://www.bilibili.com/video/BV1TJ41167Ma?p=14) | 14 | 一巡 20191215 长沙 | [B站-肿么云]笑之歌by廖佳琳.flac | A(B站分P aac 127kbps) | 在用 |
-| [BV1TJ41167Ma](https://www.bilibili.com/video/BV1TJ41167Ma?p=15) | 15 | 一巡 20191215 长沙 | [B站-肿么云]I_will_always_love_u_by_廖佳琳.flac | A(B站分P aac 313kbps) | 在用 |
-| [BV1TJ41167Ma](https://www.bilibili.com/video/BV1TJ41167Ma?p=16) | 16 | 一巡 20191215 长沙 | [B站-肿么云]盘它_by_廖佳琳.flac | A(B站分P aac 127kbps) | 在用 |
-| [BV1TJ41167Ma](https://www.bilibili.com/video/BV1TJ41167Ma?p=17) | 17 | 一巡 20191215 长沙 | [B站-肿么云]麋鹿王_by_石凯dd.flac | A(B站分P aac 127kbps) | 在用 |
 | [BV1bJ411Y7BD](https://www.bilibili.com/video/BV1bJ411Y7BD) |  | 一巡 20191215 长沙 | [B站-将至(485389682)]Your Man.flac | A(B站 319kbps) | 在用 |
 | [BV1bJ411x7eQ](https://www.bilibili.com/video/BV1bJ411x7eQ) |  | 一巡 20191221 厦门 | [B站-After18丨Elvis王晰]《YourMan》【超清4K】【王晰】【 | A(B站 aac 111kbps / 视频3 | 在用 |
 | [BV1hJ411W7dS](https://www.bilibili.com/video/BV1hJ411W7dS) |  | 一巡 20191221 厦门 | [B站-up8]《直到世界的尽头》《世界が终るまでは…》【王晰】【高清字幕】【C | A(B站 aac 102kbps / 视频3 | 在用 |
@@ -188,7 +187,6 @@
 | [BV1EJ41177mm](https://www.bilibili.com/video/BV1EJ41177mm?p=5) | 5 | 一巡 20200102 北京 | [B站-情也依依]5--跟着你走到天边.flac | A(B站分P aac 319kbps) | 在用 |
 | [BV1EJ41177mm](https://www.bilibili.com/video/BV1EJ41177mm?p=6) | 6 | 一巡 20200102 北京 | [B站-情也依依]6--晚风暖暖.flac | A(B站分P aac 319kbps) | 在用 |
 | [BV1EJ41177mm](https://www.bilibili.com/video/BV1EJ41177mm?p=7) | 7 | 一巡 20200102 北京 | [B站-情也依依]7--Your_Man.flac | A(B站分P aac 319kbps) | 在用 |
-| [BV1EJ41177mm](https://www.bilibili.com/video/BV1EJ41177mm?p=8) | 8 | 一巡 20200102 北京 | [B站-情也依依]8--音乐的三大要素+李彦锋串词.flac | A(B站分P aac 319kbps) | 在用 |
 | [BV1EJ41177mm](https://www.bilibili.com/video/BV1EJ41177mm?p=9) | 9 | 一巡 20200102 北京 | [B站-情也依依]9--简弘亦串词+深夜酒馆.flac | A(B站分P aac 319kbps) | 在用 |
 | [BV1EJ41177mm](https://www.bilibili.com/video/BV1EJ41177mm?p=10) | 10 | 一巡 20200102 北京 | [B站-情也依依]10--往日时光.flac | A(B站分P aac 319kbps) | 在用 |
 | [BV1EJ41177mm](https://www.bilibili.com/video/BV1EJ41177mm?p=11) | 11 | 一巡 20200102 北京 | [B站-情也依依]11--梅溪湖+乐华祝福.flac | A(B站分P aac 319kbps) | 在用 |
@@ -199,7 +197,6 @@
 | [BV1EJ41177mm](https://www.bilibili.com/video/BV1EJ41177mm?p=16) | 16 | 一巡 20200102 北京 | [B站-情也依依]17--她来听我的演唱会.flac | A(B站分P aac 319kbps) | 在用 |
 | [BV1EJ41177mm](https://www.bilibili.com/video/BV1EJ41177mm?p=17) | 17 | 一巡 20200102 北京 | [B站-情也依依]18--周艺轩串词.flac | A(B站分P aac 319kbps) | 在用 |
 | [BV1EJ41177mm](https://www.bilibili.com/video/BV1EJ41177mm?p=18) | 18 | 一巡 20200102 北京 | [B站-情也依依]19--小毛驴.flac | A(B站分P aac 319kbps) | 在用 |
-| [BV1EJ41177mm](https://www.bilibili.com/video/BV1EJ41177mm?p=19) | 19 | 一巡 20200102 北京 | [B站-情也依依]20--廖佳琳串词.flac | A(B站分P aac 319kbps) | 在用 |
 | [BV1EJ41177mm](https://www.bilibili.com/video/BV1EJ41177mm?p=20) | 20 | 一巡 20200102 北京 | [B站-情也依依]21--合影.flac | A(B站分P aac 320kbps) | 在用 |
 | [BV1EJ41177mm](https://www.bilibili.com/video/BV1EJ41177mm?p=21) | 21 | 一巡 20200102 北京 | [B站-情也依依]22--不能太往前了+你不要担心串词.flac | A(B站分P aac 319kbps) | 在用 |
 | [BV1EJ41177mm](https://www.bilibili.com/video/BV1EJ41177mm?p=22) | 22 | 一巡 20200102 北京 | [B站-情也依依]23--你不要担心.flac | A(B站分P aac 319kbps) | 在用 |
@@ -209,9 +206,6 @@
 | [BV1EJ41177mm](https://www.bilibili.com/video/BV1EJ41177mm?p=26) | 26 | 一巡 20200102 北京 | [B站-情也依依]27--珍晰个巡回顾视频+2020年安排.flac | A(B站分P aac 319kbps) | 在用 |
 | [BV1EJ41177mm](https://www.bilibili.com/video/BV1EJ41177mm?p=27) | 27 | 一巡 20200102 北京 | [B站-情也依依]28-友谊地久天长+乐队介绍.flac | A(B站分P aac 319kbps) | 在用 |
 | [BV1ng4y1X78f](https://www.bilibili.com/video/BV1ng4y1X78f) |  | 一巡 20231112 北京 | [B站-不要总是哭唧唧]王晰点歌part【心动】【4K字幕】梦回一巡的心动·肆益 | A(B站 aac 129kbps / 视频7 | 在用 |
-| [BV1L4411d7Wy](https://www.bilibili.com/video/BV1L4411d7Wy) |  | 一巡 None 北京 | [B站-屁屁屁屁桃啊]【王晰】珍晰个人巡演北京站_翟李朔天【大眼睛】高糊版(⊙v | A(B站 aac 94kbps / 视频58 | 在用 |
-| [BV1H4411f7aY](https://www.bilibili.com/video/BV1H4411f7aY) |  | 一巡 None 北京 | [B站-ロロ酱]8.16王晰北京“珍晰”音乐会_铁铁返场大合唱_我和我的祖国_全 | A(B站 aac 98kbps / 视频58 | 在用 |
-| [BV1R4411V7KM](https://www.bilibili.com/video/BV1R4411V7KM) |  | 一巡 None None | [B站-tangfen12138]【王晰】【珍晰个人巡演】【翻唱】《让她降落》c | A(B站 aac 322kbps / 视频1 | 待核 |
 | https://m.weibo.cn/detail/4430262441756541 |  | 一巡 None 工作室点歌 | [微博工作室]点歌_爱的代价.flac | B(微博直拍 720p) | 在用 |
 | [BV1fS4y1C72r](https://www.bilibili.com/video/BV1fS4y1C72r) |  | 三巡 20211204 广州 | [B站-王晰的杂货铺]talk_广州.flac | A(B站 talk 130kbps) | 在用 |
 | [BV1W44y1a7rG](https://www.bilibili.com/video/BV1W44y1a7rG) |  | 三巡 20211204 广州 | [B站-up7]王晰_《这世界那么多人》《暧昧》《叶子》《同类》三巡广州站_钢伴 | A(B站 aac 322kbps / 视频5 | 在用 |
@@ -452,7 +446,6 @@
 | [BV1j4411f7XQ](https://www.bilibili.com/video/BV1j4411f7XQ) |  | 未标注 20190816 北京 | [B站-翡翠森林的小羊]20190816_王晰北京音乐会_《我和我的祖国》.fl | A(B站 aac 315kbps / 视频5 | 在用 |
 | [BV1aE41167zS](https://www.bilibili.com/video/BV1aE41167zS) |  | 未标注 20191019 重庆 | [B站-灯芯游]【王晰】20191019个巡重庆站—贝加尔湖畔_谁_重游往昔_一 | A(B站 aac 99kbps / 视频58 | 在用 |
 | [BV1xJ411y7KQ](https://www.bilibili.com/video/BV1xJ411y7KQ) |  | 未标注 20191201 佛山 | [B站-等圆满DIM]【王晰_20191201佛山】City_of_stars高 | A(B站 aac 125kbps / 视频5 | 在用 |
-| [BV167411q7N2](https://www.bilibili.com/video/BV167411q7N2) |  | 未标注 20200101 北京 | [B站-After18丨Elvis王晰]《云一定知道》【4K字幕】【王晰】【凯旋 | A(B站 aac 108kbps / 视频5 | 在用 |
 | [BV1wm4y1x7JP](https://www.bilibili.com/video/BV1wm4y1x7JP) |  | 未标注 20201017 北京 | [B站-一只小陆____]【王晰】开一个20年签唱会的甜甜软软的王哥小罐头唱《C | A(B站 aac 235kbps / 视频1 | 在用 |
 | [BV1SK4y1J7yz](https://www.bilibili.com/video/BV1SK4y1J7yz) |  | 未标注 20210307 上海 | [B站-up9]20210307_王晰_上海东方艺术中心_音乐会_全场.flac | A(B站 aac 194kbps / 视频3 | 在用 |
 | [BV1Hm7a6GEtj](https://www.bilibili.com/video/BV1Hm7a6GEtj) |  | 未标注 20260613 重庆 | [B站-citysearch]王晰「像雾像雨又像风」【4K横版】20260613 | A(B站 aac 90kbps / 视频10 | 在用 |
@@ -482,8 +475,6 @@
 | [BV1cJ411K7mD](https://www.bilibili.com/video/BV1cJ411K7mD) |  | 未标注 None 北京 | [B站-开心不开心王晰说了算]玛莲娜_王晰_北京.flac | A(B站 aac 313kbps / 视频5 | 在用 |
 | [BV1m4411Z71w](https://www.bilibili.com/video/BV1m4411Z71w) |  | 未标注 None 北京 | [B站-肿么云]王晰个巡北京晚风暖暖+Your_man.flac | A(B站 aac 127kbps / 视频5 | 在用 |
 | [BV1N4411o7Ld](https://www.bilibili.com/video/BV1N4411o7Ld) |  | 未标注 None 北京 | [B站-开心不开心王晰说了算]记得要打二四拍不要打一三不然会很土的Your_Ma | A(B站 aac 315kbps / 视频3 | 在用 |
-| [BV1S4411Z77F](https://www.bilibili.com/video/BV1S4411Z77F) |  | 未标注 None 北京 | [B站-肿么云]王晰个巡北京嘉宾翟李朔天《在梵高的星空下》插曲.flac | A(B站 aac 172kbps / 视频5 | 在用 |
-| [BV1U4411Z7k3](https://www.bilibili.com/video/BV1U4411Z7k3) |  | 未标注 None 北京 | [B站-肿么云]王晰个巡北京嘉宾贾凡《一江水》.flac | A(B站 aac 127kbps / 视频5 | 在用 |
 | [BV1y4411Z7oH](https://www.bilibili.com/video/BV1y4411Z7oH) |  | 未标注 None 北京 | [B站-MorninggloryTian]王晰、翟李朔天、贾凡《夜来香》-王晰2 | A(B站 aac 103kbps / 视频5 | 在用 |
 | [BV1g4411f7Cj](https://www.bilibili.com/video/BV1g4411f7Cj) |  | 未标注 None 北京 | [B站-开心不开心王晰说了算]王晰_她来听我的演唱会_北京.flac | A(B站 aac 319kbps / 视频1 | 在用 |
 | [BV1Xt4y1C7UY](https://www.bilibili.com/video/BV1Xt4y1C7UY) |  | 未标注 None 北京 | [B站--将至-]【王晰】你不要担心_200102个巡北京收官场.flac | A(B站 aac 319kbps / 视频2 | 在用 |
@@ -513,7 +504,6 @@
 | [BV1E4411K7h5](https://www.bilibili.com/video/BV1E4411K7h5) |  | 未标注 None 杭州 | [B站-开心不开心王晰说了算]晚风暖暖_杭州_王晰.flac | A(B站 aac 313kbps / 视频1 | 在用 |
 | [BV134411T7MB](https://www.bilibili.com/video/BV134411T7MB) |  | 未标注 None 杭州 | [B站-糖浆售卖铺]【王晰】杭州_高清Focus_Your_Man_贝加尔湖畔_ | A(B站 aac 304kbps / 视频5 | 在用 |
 | [BV1E4411T7wN](https://www.bilibili.com/video/BV1E4411T7wN) |  | 未标注 None 杭州 | [B站-糖浆售卖铺]【王晰】杭州音乐会安可_我的太阳+ending_高清Focu | A(B站 aac 162kbps / 视频5 | 在用 |
-| [BV1J4411N7zH](https://www.bilibili.com/video/BV1J4411N7zH) |  | 未标注 None 北京 | [B站-堆堆堆雪人]“你眼里的蓝”系列-北京站，返场今夜无人入睡（两句高杨+主力 | A(B站 aac 194kbps / 视频5 | 在用 |
 | [BV1q4411x7YL](https://www.bilibili.com/video/BV1q4411x7YL) |  | 未标注 None None | [B站-阿甲哥哥]王晰_-《Autumn_Leaves》两位小姐姐反应视频.fl | A(B站 aac 130kbps / 视频2 | 在用 |
 | [BV1hJ411S7ku](https://www.bilibili.com/video/BV1hJ411S7ku) |  | 未标注 None 西安 | [B站-开心不开心王晰说了算]王晰_云一定知道_西安保利.flac | A(B站 aac 314kbps / 视频5 | 在用 |
 | [BV1d4411V78A](https://www.bilibili.com/video/BV1d4411V78A) |  | 未标注 None 武汉 | [B站-深歌爱喝橘子汽水]王晰个巡武汉场玛莲娜.flac | A(B站 aac 102kbps / 视频5 | 在用 |

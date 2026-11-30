@@ -58,9 +58,18 @@ def table(rows, group_key, title):
 
 
 def main():
-    live = load("quality_batch.jsonl")
-    studio = load("quality_studio.jsonl")
-    rows = live + studio
+    try:
+        from quality_filter import clean
+        kept, excluded = clean()
+        rows = kept
+        live = [r for r in rows if str(r.get("_file")) == "quality_batch.jsonl"]
+        studio = [r for r in rows if str(r.get("_file")) == "quality_studio.jsonl"]
+        print(f"清洗：保留 {len(kept)} 条，剔除 {len(excluded)} 条")
+    except Exception as e:
+        print("清洗层不可用，按原始数据处理:", e)
+        live = load("quality_batch.jsonl")
+        studio = load("quality_studio.jsonl")
+        rows = live + studio
     if not rows:
         print("还没有数据"); return 1
 

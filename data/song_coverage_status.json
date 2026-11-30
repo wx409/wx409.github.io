@@ -1,9 +1,8 @@
 {
  "summary": {
   "一巡": {
-   "per_song": 286,
-   "none": 1,
-   "full_show": 50,
+   "per_song": 284,
+   "full_show": 51,
    "half_show": 10
   },
   "二巡": {
@@ -31,9 +30,15 @@
    "half_show": 2
   }
  },
- "missing_count": 1,
- "suspect_count": 2,
+ "missing_count": 0,
+ "suspect_count": 3,
  "suspect": [
+  {
+   "tour": "一巡",
+   "date": "20190607",
+   "city": "杭州",
+   "song": "再见我的爱（Goodbye My Love）"
+  },
   {
    "tour": "一巡",
    "date": "20190720",
@@ -47,14 +52,5 @@
    "song": "晚风暖暖"
   }
  ],
- "missing": [
-  {
-   "tour": "一巡",
-   "date": "20190607",
-   "city": "杭州",
-   "song": "再见我的爱（Goodbye My Love）",
-   "no": 7,
-   "note": "上半场结束曲；待核（用户 2026-11-29：好像确实没唱）"
-  }
- ]
+ "missing": []
 }
