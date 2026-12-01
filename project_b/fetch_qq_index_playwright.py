@@ -1,0 +1,119 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""fetch_qq_index_playwright.py —— 用无头浏览器抓 QQ 音乐「音乐指数」实时页
+
+背景（2026-12-01 手机抓包 + 浏览器验证）：
+  · 指数页 = https://y.qq.com/m/client/music_index/index.html?mid=<songMid>&type=<songMid>
+  · 页面会自动请求 music.musicToplist.PlayToplist（GetPlayTopIndexChart / HasPlayTopData）
+  · 这些请求体是 **加密的（encoding=ag-1）**，无法直接重放；
+    因此改为「渲染页面 → 读文本」，拿页面展示的指数。
+  · 关键发现：**只有 QQ 音乐给出指数的歌才有数据**，未上榜曲显示「本歌曲暂不支持音乐指数」。
+    这不是接口问题，是数据本身不存在。
+
+用法：
+  python -X utf8 project_b/fetch_qq_index_playwright.py --limit 20
+输出：data/qq_index_live.json  {mid, song, index, rank, yesterday_index, ...}
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+from datetime import datetime
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(r"D:\wx409.github.io")
+OUT = ROOT / "data" / "qq_index_live.json"
+URL = "https://y.qq.com/m/client/music_index/index.html"
+UA = ("Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 "
+      "(KHTML, like Gecko) Version/16.0 Mobile/15E148 Safari/604.1")
+
+NUM = re.compile(r"^[\d,]+$")
+
+
+def parse(txt: str):
+    lines = [l.strip() for l in txt.splitlines() if l.strip()]
+    if any("暂不支持音乐指数" in l for l in lines):
+        return None
+    # 形如：243 / 音乐指数 / 21607 / 全站排名 / 297 / 昨日指数 ...
+    out = {}
+    def after(label, offset=-1):
+        for i, l in enumerate(lines):
+            if l == label and 0 <= i + offset < len(lines):
+                v = lines[i + offset].replace(",", "")
+                if NUM.match(v) or v.replace(".", "").replace("-", "").isdigit():
+                    return float(v)
+        return None
+    song = lines[3] if len(lines) > 3 else ""
+    out["song"] = song
+    out["index"] = after("音乐指数")
+    out["rank"] = after("全站排名")
+    out["yesterday_index"] = after("昨日指数")
+    out["yesterday_rank"] = after("昨日排名")
+    pct = None
+    for i, l in enumerate(lines):
+        if "较前一天" in l or "%" in l:
+            m = re.search(r"(-?\d+(?:\.\d+)?)%", l)
+            if m:
+                pct = float(m.group(1))
+                if i > 0:
+                    out["change_pct"] = pct
+                    break
+    out["raw"] = " | ".join(lines[:16])
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--only", default="", help="只抓曲名包含该字的歌")
+    ap.add_argument("--timeout", type=int, default=8000)
+    args = ap.parse_args()
+
+    meta = json.loads((ROOT / "data" / "songs_meta.json").read_text(encoding="utf-8"))["songs"]
+    seen, items = set(), []
+    for v in meta.values():
+        mid = (v.get("mid") or "").strip()
+        mid = re.sub(r"^L:", "", mid)
+        if not mid or mid in seen:
+            continue
+        name = v.get("name") or ""
+        if args.only and args.only not in name:
+            continue
+        seen.add(mid)
+        items.append((name, mid))
+    if args.limit:
+        items = items[: args.limit]
+    print(f"待抓曲目 {len(items)}")
+
+    results = []
+    with sync_playwright() as pw:
+        b = pw.chromium.launch(headless=True)
+        ctx = b.new_context(user_agent=UA, viewport={"width": 390, "height": 844}, locale="zh-CN")
+        page = ctx.new_page()
+        for i, (name, mid) in enumerate(items, 1):
+            try:
+                page.goto(f"{URL}?mid={mid}&type={mid}", wait_until="domcontentloaded", timeout=45000)
+                page.wait_for_timeout(args.timeout)
+                rec = parse(page.inner_text("body"))
+            except Exception as e:
+                rec = None
+                print(f"  [{i}] 失败 {name}: {str(e)[:60]}")
+            if rec:
+                rec.update({"mid": mid, "queried_name": name,
+                            "fetched_at": datetime.now().strftime("%Y-%m-%d %H:%M")})
+                results.append(rec)
+                print(f"  [{i}] ✓ {name} 指数 {rec.get('index')} 排名 {rec.get('rank')}")
+            else:
+                print(f"  [{i}] — {name} 无指数")
+        b.close()
+
+    OUT.write_text(json.dumps(results, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"\n有指数 {len(results)} 首 / 共 {len(items)} 首 → {OUT}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
