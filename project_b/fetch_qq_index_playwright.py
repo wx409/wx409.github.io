@@ -70,9 +70,21 @@ def main():
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--only", default="", help="只抓曲名包含该字的歌")
     ap.add_argument("--timeout", type=int, default=8000)
+    ap.add_argument("--from-raw", action="store_true", help="只抓最近 7 天有指数的歌")
+    ap.add_argument("--history", action="store_true", help="追加到 qq_index_live_history.jsonl")
     args = ap.parse_args()
 
     meta = json.loads((ROOT / "data" / "songs_meta.json").read_text(encoding="utf-8"))["songs"]
+    active = None
+    if args.from_raw:
+        import sys
+        sys.path.insert(0, str(ROOT / "project_b"))
+        import index_source as IX
+        df = IX.load().dropna(subset=["current_index"])
+        last = df["data_date"].max()
+        recent = df[df["data_date"] >= (last - __import__("datetime").timedelta(days=7))]
+        active = set(recent["canon"].astype(str))
+        print(f"最近 7 天有指数的曲目 {len(active)} 首（截止 {last.date()}）")
     seen, items = set(), []
     for v in meta.values():
         mid = (v.get("mid") or "").strip()
@@ -80,6 +92,8 @@ def main():
         if not mid or mid in seen:
             continue
         name = v.get("name") or ""
+        if active is not None and name not in active:
+            continue
         if args.only and args.only not in name:
             continue
         seen.add(mid)
@@ -111,6 +125,12 @@ def main():
         b.close()
 
     OUT.write_text(json.dumps(results, ensure_ascii=False, indent=1), encoding="utf-8")
+    if args.history:
+        hp = ROOT / "data" / "qq_index_live_history.jsonl"
+        with hp.open("a", encoding="utf-8") as f:
+            for r in results:
+                f.write(json.dumps(r, ensure_ascii=False) + "\n")
+        print(f"已追加 {len(results)} 条到 {hp.name}")
     print(f"\n有指数 {len(results)} 首 / 共 {len(items)} 首 → {OUT}")
     return 0
 

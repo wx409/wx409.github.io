@@ -189,6 +189,19 @@ def main():
     print(f"补算 {len(added)} 场：", added[:8])
 
     # event_study.json：补 timeline 占位（posts 空，页面不报错）
+    # 页面实际加载的是 dashboard_view.json（读不到才回退 dashboard_data.json）
+    for name in ("dashboard_view.json", "dashboard_lite.json"):
+        vp = DASH / name
+        if not vp.exists():
+            continue
+        try:
+            v = json.loads(vp.read_text(encoding="utf-8"))
+            v["tour_song_effects"] = fx
+            vp.write_text(json.dumps(v, ensure_ascii=False), encoding="utf-8")
+            print(f"{name} 已同步 tour_song_effects（{len(fx)} 条）")
+        except Exception as e:
+            print(f"{name} 同步失败: {str(e)[:80]}")
+
     es_path = DASH / "event_study.json"
     es = json.loads(es_path.read_text(encoding="utf-8")) if es_path.exists() else {"timeline": {}}
     tl = es.setdefault("timeline", {})
