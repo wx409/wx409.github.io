@@ -3284,7 +3284,7 @@ document.querySelectorAll('.ai-summary').forEach(function(el){
       return;
     }
     var html = '', aiLines = [];
-    tse.slice().sort(function(a,b){ return (a.date||'').localeCompare(b.date||''); }).reverse().forEach(function(e){
+    tse.slice().reverse().forEach(function(e){
       var tops = e.top_songs || [];
       var songs = (e.songs || []).slice().sort(function(a,b){ return (b.uplift||0)-(a.uplift||0); });
       html += '<details class="tse-scene" id="tour-scene-' + (e.date||'') + '">';
@@ -3587,8 +3587,7 @@ setTimeout(function(){
   var chartEl = document.getElementById('esChart');
   if (!picker || !chartEl) return;
   var fx = dashboardData.tour_song_effects || [];
-  var _today = new Date().toISOString().slice(0,10);
-  var withDs = fx.filter(function(e){ return e && e.date && e.date <= _today; });  // 只看已开演
+  var withDs = fx.filter(function(e){ return e && e.date; });
   if (!withDs.length) return;
   // 重点场次（最新 / 广州 / 重庆 / 最大爆点 / 最强单场）
   // 全部场次按日期倒序（不再写死 4 个日期；新演出自动进入）
