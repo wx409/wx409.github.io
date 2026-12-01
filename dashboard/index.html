@@ -758,7 +758,7 @@ document.querySelectorAll('.ai-summary').forEach(function(el){
       return;
     }
     var html = '', aiLines = [];
-    tse.slice().reverse().forEach(function(e){
+    tse.slice().sort(function(a,b){ return (a.date||'').localeCompare(b.date||''); }).reverse().forEach(function(e){
       var tops = e.top_songs || [];
       var songs = (e.songs || []).slice().sort(function(a,b){ return (b.uplift||0)-(a.uplift||0); });
       html += '<details class="tse-scene" id="tour-scene-' + (e.date||'') + '">';
