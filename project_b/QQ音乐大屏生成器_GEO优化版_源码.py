@@ -5057,6 +5057,10 @@ def build_dashboard_payload(df_all, df_stats, dims, song_info, registry_info, hi
     tour_fx = tour_uplift(df_all, song_info.get("tour_events", []))
     release_fx = release_performance(df_all, song_info.get("release_events", []))
     # 场次后歌曲级效应（长表为唯一输入：直接效应=歌单内，辐射带动=歌单外）
+    # 非巡演活动（音乐剧/晚会/商演）必须先并入 setlists，否则事件曲线只到巡演末场
+    _perf_early = load_performance_events(PERFORMANCE_EVENTS_XLSX)
+    if _perf_early:
+        setlists.update(_perf_early)
     tour_song_fx = tour_song_effects(df_all, setlists) if setlists else []
     for _e in tour_song_fx:
         if "·" in (_e.get("scene") or ""):
