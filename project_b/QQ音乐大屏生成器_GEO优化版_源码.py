@@ -1857,7 +1857,16 @@ def load_performance_events(path):
             song = str(row.get("演唱曲目", "") or "").strip()
             if not name or pd.isna(date):
                 continue
-            d = pd.to_datetime(date).strftime("%Y-%m-%d")
+            # 长表里有「2025年9月16日14:00」这类混合格式；逐行容错，不能让一行坏掉整张表
+            _s = str(date).strip()
+            _m = re.match(r"(\d{4})年(\d{1,2})月(\d{1,2})日", _s)
+            if _m:
+                d = "%04d-%02d-%02d" % (int(_m.group(1)), int(_m.group(2)), int(_m.group(3)))
+            else:
+                _d = pd.to_datetime(date, errors="coerce")
+                if pd.isna(_d):
+                    continue
+                d = _d.strftime("%Y-%m-%d")
             # 场次键用"演出名·城市"避免与巡演长表的 (日期, 城市) 键冲突
             scene = f"{name}·{city}" if city else name
             # 多首歌拆分：顿号/逗号/分号/斜杠 分隔（用户以"、""，"为主），逐首归一化
