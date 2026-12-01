@@ -73,6 +73,7 @@ def main():
     ap.add_argument("--only", default="", help="只抓曲名包含该字的歌")
     ap.add_argument("--timeout", type=int, default=8000)
     ap.add_argument("--from-raw", action="store_true", help="只抓最近 7 天有指数的歌")
+    ap.add_argument("--merge", action="store_true", help="与已有 qq_index_live.json 合并（按 mid 去重）")
     ap.add_argument("--history", action="store_true", help="追加到 qq_index_live_history.jsonl")
     args = ap.parse_args()
 
@@ -165,6 +166,11 @@ def main():
                 print(f"  [{i}] — {name} 无指数")
         b.close()
 
+    if args.merge and OUT.exists():
+        old = {r.get("mid"): r for r in json.loads(OUT.read_text(encoding="utf-8"))}
+        for r in results:
+            old[r.get("mid")] = r
+        results = list(old.values())
     OUT.write_text(json.dumps(results, ensure_ascii=False, indent=1), encoding="utf-8")
     if args.history:
         hp = ROOT / "data" / "qq_index_live_history.jsonl"
