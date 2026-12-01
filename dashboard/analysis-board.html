@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>王晰演出数据展板 | 带动分析 · 归因洞察</title>
-<meta name="description" content="王晰演出数据展板：84场活动歌曲带动全景、形态分层、年度趋势、爆点榜、六巡双路径、归因洞察。数据实时取自 dashboard_data.json。">
+<meta name="description" content="王晰演出数据展板：逐场活动歌曲带动全景、形态分层、年度趋势、爆点榜、六巡双路径、归因洞察。数据实时取自 dashboard_data.json。">
 <link rel="canonical" href="https://wx409.github.io/dashboard/analysis-board.html">
 <meta property="og:title" content="王晰演出数据展板">
 <meta property="og:description" content="带动分析 · 归因洞察 · 数据实时取自 dashboard_data.json">
@@ -82,7 +82,10 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
     <div class="box span6"><h3>年度趋势<span class="tag">平均涨幅线 + 正占比柱</span></h3><div id="c_year" class="chart"></div></div>
 
     <div class="box span5"><h3>单曲爆点 Top10<span class="tag">金色=歌单内 · 青色=辐射带动</span></h3><div id="c_top" class="chart"></div></div>
-    <div class="box span3"><h3>效应模式分布<span class="tag">84 场标签</span></h3><div id="c_pattern" class="chart"></div></div>
+    <div class="box span3" id="snapBox"><h3>今日指数快照（每日 19:30 自动抓取）<span class="tag">官方页面直读</span></h3>
+<div id="snapshot-table" style="font-size:13px;color:#cdd6e6">加载中…</div></div>
+
+<div class="box span3"><h3>效应模式分布<span class="tag" id="patternTag">—</span></h3><div id="c_pattern" class="chart"></div></div>
     <div class="box span4"><h3>广州城效应史<span class="tag">四巡→六巡：首次转正</span></h3><div id="c_gz" class="chart"></div></div>
 
     <div class="box span6"><h3>巡演城市效应<span class="tag">23 场个人巡回按城市</span></h3><div id="c_city" class="chart"></div></div>
@@ -106,7 +109,7 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
   </div>
 
   <div class="foot">
-    <span>数据来源：dashboard_data.json（演出后 7 日 vs 演出前 21~7 日基线）· 归因：活动表 199 行 + 四源微博 + 在线信源交叉</span>
+    <span>数据来源：dashboard_data.json（演出后 7 日 vs 演出前 21~7 日基线）· 归因：活动总表 + 四源微博 + 在线信源交叉</span>
     <span>王晰 GEO 资料站 · 2026-09 生成 · <a href="index.html" style="color:#5BC2E7">← 返回数据大屏</a></span>
   </div>
 </div>
@@ -156,6 +159,7 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
     var pos = pairs.filter(function(p){return p.up>0;}).length;
     var big = pairs.filter(function(p){return p.up>=20;}).length;
     document.getElementById('k1').textContent = fx.length;
+  if(document.getElementById('patternTag')) document.getElementById('patternTag').textContent = fx.length + ' 场标签';
     document.getElementById('k2').textContent = pairs.length;
     document.getElementById('k3').textContent = Math.round(pos/pairs.length*100)+'%';
     document.getElementById('k4').textContent = Math.round(big/pairs.length*100)+'%';
@@ -258,5 +262,23 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
 </script>
 <script>window.__ANALYTICS__={site:"wx409"};</script>
 <script src="/assets/analytics.js" defer></script>
+
+<script>
+(function(){
+  fetch('../data/qq_index_live.json?t='+Date.now()).then(function(r){return r.json();}).then(function(rows){
+    var host=document.getElementById('snapshot-table'); if(!host) return;
+    rows=(rows||[]).filter(function(x){return typeof x.index==='number';});
+    if(!rows.length){ host.innerHTML='<div style="color:#8c98b0">本轮无数据</div>'; return; }
+    var h='<table style="width:100%;border-collapse:collapse"><tr>'+
+      ['曲目','音乐指数','全站排名','昨日音乐指数','当前收听（人）'].map(function(x){return '<th style="text-align:right;color:#8c98b0;font-weight:600;padding:6px;border-bottom:1px solid #2a3358">'+x+'</th>';}).join('')+'</tr>';
+    rows.sort(function(a,b){return (a.rank||1e9)-(b.rank||1e9);}).forEach(function(r){
+      h+='<tr>'+[r.queried_name||r.song||'', r.index, r.rank||'—', r.yesterday_index||'—', (r.listeners_now!=null?r.listeners_now:(r.listeners_peak||'—'))].map(function(v,i){
+        return '<td style="text-align:right;padding:6px;border-bottom:1px solid #1c2342;'+(i===0?'text-align:left;color:#fff':'')+'">'+v+'</td>';
+      }).join('')+'</tr>';
+    });
+    host.innerHTML=h+'</table><div style="color:#8c98b0;font-size:12px;margin-top:8px">来源：QQ 音乐指数页（每日 19:30 抓取，仅收录有指数的曲目）。</div>';
+  }).catch(function(){ var h=document.getElementById('snapshot-table'); if(h) h.textContent='暂无数据'; });
+})();
+</script>
 </body>
 </html>

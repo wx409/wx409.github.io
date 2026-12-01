@@ -5046,6 +5046,16 @@ def build_dashboard_payload(df_all, df_stats, dims, song_info, registry_info, hi
             "best_rank": best_rank,
             "active_days": active_days,
             "profile": _profile,
+            # 官方「昨日音乐指数 / 昨日全站排名」：来自每日采集表的 昨日音乐指数 列（次日回填）
+            "yesterday_index": (round(float(g["yesterday_index"].dropna().iloc[-1]), 0)
+                                if "yesterday_index" in g.columns and g["yesterday_index"].notna().any() else None),
+            "yesterday_rank": (int(float(g["yesterday_rank"].dropna().iloc[-1]))
+                               if "yesterday_rank" in g.columns and g["yesterday_rank"].notna().any() else None),
+            # 同时收听人数峰值（每日采集的「当前收听人数」，取该曲历史最高）
+            "listeners_peak": (int(float(g["listeners"].dropna().max()))
+                               if "listeners" in g.columns and g["listeners"].notna().any() else None),
+            "listeners_peak_day": (str(g.loc[g["listeners"].idxmax(), "data_date"])[:10]
+                                   if "listeners" in g.columns and g["listeners"].notna().any() else None),
         }
         pts = [[d.strftime("%Y-%m-%d"), round(float(v), 0)]
                for d, v in zip(g["data_date"], g["current_index"]) if pd.notna(v)]

@@ -23,6 +23,19 @@ def main() -> int:
     rows = []
     if SNAP.exists():
         rows = json.loads(SNAP.read_text(encoding="utf-8"))
+    # 同时收听峰值（来自每日采集表的 listeners 列）
+    peak = {}
+    try:
+        import pandas as pd
+        from pathlib import Path as _P
+        raw = _P(r"E:\wx\index_records\raw_archive\raw_latest.xlsx")
+        df = pd.read_excel(raw, usecols=["song_name", "listeners", "data_date"])
+        df = df.dropna(subset=["listeners"])
+        for name, g in df.groupby("song_name"):
+            i = g["listeners"].idxmax()
+            peak[str(name)] = (int(g.loc[i, "listeners"]), str(g.loc[i, "data_date"])[:10])
+    except Exception as e:
+        print("收听峰值读取失败:", str(e)[:80])
     rows = [r for r in rows if isinstance(r.get("index"), (int, float))]
     rows.sort(key=lambda r: (r.get("rank") or 10**9))
     now = datetime.now().strftime("%Y-%m-%d %H:%M")
@@ -38,6 +51,7 @@ def main() -> int:
             f"<td class='n'>{int(r.get('index') or 0)}</td>"
             f"<td class='n'>{int(r.get('rank') or 0) if r.get('rank') else '—'}</td>"
             f"<td class='n'>{int(r.get('yesterday_index') or 0) if r.get('yesterday_index') else '—'}</td>"
+            f"<td class='n'>{peak.get(r.get('song') or r.get('queried_name'), ('—', ''))[0] if (r.get('song') or r.get('queried_name')) in peak else '—'}</td>"
             f"<td class='n {cls}'>{('+' if (chg or 0) > 0 else '')}{chg}%</td>" if chg is not None else "<td class='n'>—</td>"
         )
         body[-1] += "</tr>"
@@ -72,7 +86,7 @@ a{{color:#5bc2e7}}
 <p class="sub"><span class="badge">更新 {now}</span><span class="badge">有指数 {len(rows)} 首</span>
 每日 19:30 抓取，数据来自 QQ 音乐指数页（页面渲染后读取）。</p>
 <table>
-<thead><tr><th>#</th><th>曲目</th><th style="text-align:right">指数</th><th style="text-align:right">全站排名</th><th style="text-align:right">昨日指数</th><th style="text-align:right">较前日</th></tr></thead>
+<thead><tr><th>#</th><th>曲目</th><th style="text-align:right">指数</th><th style="text-align:right">全站排名</th><th style="text-align:right">昨日音乐指数</th><th style="text-align:right">同时收听峰值</th><th style="text-align:right">较前日</th></tr></thead>
 <tbody>{''.join(body) if body else '<tr><td colspan="6" style="color:#8c98b0">本轮无数据</td></tr>'}</tbody>
 </table>
 <p class="note">口径：只收录 QQ 音乐给出指数的曲目（未上榜曲目页面显示「本歌曲暂不支持音乐指数」，故无数据）。

@@ -61,6 +61,8 @@ def parse(txt: str):
                 if i > 0:
                     out["change_pct"] = pct
                     break
+    m = re.search(r"([\d,]+)\s*人正在听", txt)
+    out["listeners_now"] = int(m.group(1).replace(",", "")) if m else None
     out["raw"] = " | ".join(lines[:16])
     return out
 
@@ -109,6 +111,26 @@ def main():
             by_song.setdefault(nm, [])
             if mid not in by_song[nm]:
                 by_song[nm].append(mid)
+
+    # raw 里的 L: uid 就是 songmid —— 补进候选（本次修：黎明前的黑暗的 Live 版 mid 只在 raw 里）
+    try:
+        import sys as _sys
+        _sys.path.insert(0, str(ROOT / "project_b"))
+        import index_source as _IX
+        _df = _IX.load()
+        _df = _df[_df["uid"].astype(str).str.startswith("L:")]
+        for _, _r in _df.iterrows():
+            _mid = str(_r["uid"])[2:].strip()
+            _nm = str(_r["song_name"]).strip()
+            if not _mid or not _nm:
+                continue
+            by_song.setdefault(_nm, [])
+            if _mid not in by_song[_nm]:
+                by_song[_nm].append(_mid)
+        print(f"候选 mid 总数：{sum(len(v) for v in by_song.values())} 个（含 raw 补入）")
+    except Exception as _e:
+        print("raw 补 mid 失败:", str(_e)[:80])
+
     if args.limit:
         items = items[: args.limit]
     print(f"待抓曲目 {len(items)}")
@@ -121,7 +143,7 @@ def main():
         for i, (name, mid) in enumerate(items, 1):
             rec = None
             # 同曲可能有多个 mid（专辑版/现场版），逐个试到出指数为止
-            for attempt, m in enumerate([mid] + [x for x in by_song.get(name, []) if x != mid][:2]):
+            for attempt, m in enumerate([mid] + [x for x in by_song.get(name, []) if x != mid][:4]):
                 try:
                     page.goto(f"{URL}?mid={m}&type={m}", wait_until="domcontentloaded", timeout=45000)
                     page.wait_for_timeout(args.timeout)
