@@ -85,6 +85,7 @@ def main():
         recent = df[df["data_date"] >= (last - __import__("datetime").timedelta(days=7))]
         active = set(recent["canon"].astype(str))
         print(f"最近 7 天有指数的曲目 {len(active)} 首（截止 {last.date()}）")
+    EXCLUDE = re.compile(r"第\d+期|小酒馆|日木斤|收官福利|睡前故事|请回答")
     seen, items = set(), []
     for v in meta.values():
         mid = (v.get("mid") or "").strip()
@@ -92,12 +93,22 @@ def main():
         if not mid or mid in seen:
             continue
         name = v.get("name") or ""
+        if EXCLUDE.search(name):
+            continue
         if active is not None and name not in active:
             continue
         if args.only and args.only not in name:
             continue
         seen.add(mid)
         items.append((name, mid))
+    by_song = {}
+    for v in meta.values():
+        mid = re.sub(r"^L:", "", (v.get("mid") or "").strip())
+        nm = v.get("name") or ""
+        if mid and nm:
+            by_song.setdefault(nm, [])
+            if mid not in by_song[nm]:
+                by_song[nm].append(mid)
     if args.limit:
         items = items[: args.limit]
     print(f"待抓曲目 {len(items)}")
@@ -108,13 +119,21 @@ def main():
         ctx = b.new_context(user_agent=UA, viewport={"width": 390, "height": 844}, locale="zh-CN")
         page = ctx.new_page()
         for i, (name, mid) in enumerate(items, 1):
-            try:
-                page.goto(f"{URL}?mid={mid}&type={mid}", wait_until="domcontentloaded", timeout=45000)
-                page.wait_for_timeout(args.timeout)
-                rec = parse(page.inner_text("body"))
-            except Exception as e:
-                rec = None
-                print(f"  [{i}] 失败 {name}: {str(e)[:60]}")
+            rec = None
+            # 同曲可能有多个 mid（专辑版/现场版），逐个试到出指数为止
+            for attempt, m in enumerate([mid] + [x for x in by_song.get(name, []) if x != mid][:2]):
+                try:
+                    page.goto(f"{URL}?mid={m}&type={m}", wait_until="domcontentloaded", timeout=45000)
+                    page.wait_for_timeout(args.timeout)
+                    rec = parse(page.inner_text("body"))
+                except Exception as e:
+                    rec = None
+                    print(f"  [{i}] 失败 {name}: {str(e)[:50]}")
+                if rec:
+                    mid = m
+                    break
+                if attempt == 0 and len(by_song.get(name, [])) > 1:
+                    continue
             if rec:
                 rec.update({"mid": mid, "queried_name": name,
                             "fetched_at": datetime.now().strftime("%Y-%m-%d %H:%M")})
