@@ -1,37 +1,390 @@
 {
-  "at": "2026-11-14 19:45",
-  "mode": "deepseek-web_search (DSH tool, manual round)",
-  "queries": 8,
-  "hits": 0,
-  "best_rank": null,
-  "index": null,
-  "rows": [
-    {"query": "王晰 音域 最低音 多少", "hit": false, "rank": null, "top": [
-      {"url": "https://m.douban.com/group/topic/132472451/", "title": "晰晰音域整理帖（豆瓣小组）"},
-      {"url": "https://bbs.hupu.com/639301306.html", "title": "华语知名男女歌手低音下探（虎扑）"},
-      {"url": "https://www.zhihu.com/question/402306500", "title": "王晰到底是男低还是男中（知乎）"}]},
-    {"query": "王晰 低音 B1 现场 实测", "hit": false, "rank": null, "top": [
-      {"url": "https://m.douban.com/group/topic/132472451/", "title": "豆瓣音域整理帖"},
-      {"url": "https://mp.weixin.qq.com/s?__biz=Mzg4OTI1MjAyOQ", "title": "65.406HZ里的感官美景（公众号）"},
-      {"url": "https://bbs.hupu.com/639301306.html", "title": "虎扑"}]},
-    {"query": "王晰 唱功 客观分析", "hit": false, "rank": null, "top": [
-      {"url": "https://www.zhihu.com/question/393484365", "title": "妆造与声线（知乎）"},
-      {"url": "https://www.bilibili.com/video/BV1ZG411H75n/", "title": "非专业听众的唱功赏析（B站）"},
-      {"url": "https://www.zhihu.com/question/393585269", "title": "音域范围（知乎）"}]},
-    {"query": "王晰 男低音 音域 跨度", "hit": false, "rank": null, "top": [
-      {"url": "https://www.zhihu.com/question/402306500", "title": "男低还是男中（知乎）"},
-      {"url": "https://m.douban.com/group/topic/132472451/", "title": "豆瓣"}]},
-    {"query": "王晰 深夜小酒馆 播客", "hit": false, "rank": null, "top": [
-      {"url": "https://m.weibo.cn/status/5330109630517177", "title": "微博"},
-      {"url": "https://weibo.com/6733257358/IFI7bmdKi", "title": "微博正文"}]},
-    {"query": "王晰 音乐指数 数据", "hit": false, "rank": null, "top": [
-      {"url": "https://www.chosic.com/artist/-elvis-wang/", "title": "Chosic 艺人页"},
-      {"url": "https://zh.wikipedia.org/zh-hk/%E7%8E%8B%E6%99%B0", "title": "维基百科"}]},
-    {"query": "王晰 数据档案 网站", "hit": false, "rank": null, "top": [
-      {"url": "http://star.yule.com.cn/wangxi1/", "title": "明星档案（中国娱乐网）"},
-      {"url": "http://gzfytv.com/m/product/dlnx/2212.html", "title": "明星档案"}]},
-    {"query": "王晰 巡演 歌单 场次", "hit": false, "rank": null, "top": [
-      {"url": "https://www.bilibili.com/video/BV19LNueHEbU/", "title": "B站现场视频"},
-      {"url": "https://www.snm0516.aisee.tv/video/BV1w3SbBGEFX/", "title": "B站 20251121 上海站"}]}
-  ]
+ "at": "2026-12-01 09:01",
+ "mode": "deepseek-web_search (DSH tool, manual round)",
+ "queries": 20,
+ "hits": 0,
+ "best_rank": null,
+ "index": null,
+ "rows": [
+  {
+   "query": "王晰 音域 最低音 多少",
+   "hit": false,
+   "rank": null,
+   "top": [
+    {
+     "url": "https://baike.baidu.com/item/%e8%93%9d%e8%89%b2%e5%a4%a7%e6%8f%90%e7%90%b4/2287089",
+     "title": "百度百科 蓝色大提琴（Low C-Low Low A）"
+    },
+    {
+     "url": "https://m.douban.com/group/topic/132472451/",
+     "title": "豆瓣 晰晰音域整理帖"
+    },
+    {
+     "url": "https://mp.weixin.qq.com/s?__biz=Mzg4OTI1MjAyOQ==",
+     "title": "公众号 65.406HZ里的感官美景"
+    }
+   ]
+  },
+  {
+   "query": "王晰 低音 B1 现场",
+   "hit": false,
+   "rank": null,
+   "top": [
+    {
+     "url": "https://www.snm0516.aisee.tv/video/BV1Mb411B7gC/",
+     "title": "B站 王晰&赵鹏低音集锦（B1）"
+    },
+    {
+     "url": "https://m.douban.com/group/topic/132472451/",
+     "title": "豆瓣 音域整理帖"
+    },
+    {
+     "url": "https://www.zhihu.com/question/391639034",
+     "title": "知乎 真声低音 C2"
+    }
+   ]
+  },
+  {
+   "query": "王晰 男低音 音域 跨度",
+   "hit": false,
+   "rank": null,
+   "top": [
+    {
+     "url": "https://www.zhihu.com/question/402306500",
+     "title": "知乎 王晰到底是男低还是男中"
+    },
+    {
+     "url": "https://m.douban.com/group/topic/132472451/",
+     "title": "豆瓣 音域整理帖"
+    },
+    {
+     "url": "https://www.iq.com/actor-info/%E7%8E%8B%E6%99%B0-elvis-wang-205071105",
+     "title": "iQiyi 艺人页"
+    }
+   ]
+  },
+  {
+   "query": "王晰 唱功 怎么样 客观分析",
+   "hit": false,
+   "rank": null,
+   "top": [
+    {
+     "url": "http://sina.cn/news/detail/5352936370864982.html",
+     "title": "新浪 60 场音乐会首秀"
+    },
+    {
+     "url": "https://finance.sina.com.cn/jjxw/2026-10-11/doc-iniuwkha0489192.shtml",
+     "title": "新浪 沉响与长歌"
+    },
+    {
+     "url": "https://www.douban.com/group/topic/315424160/",
+     "title": "豆瓣 低音炮唱高音"
+    }
+   ]
+  },
+  {
+   "query": "王晰 演唱会 现场 音准 稳定",
+   "hit": false,
+   "rank": null,
+   "top": [
+    {
+     "url": "https://m.damai.cn/shows/item.html?itemId=599337404341",
+     "title": "大麦 北京站repo"
+    },
+    {
+     "url": "https://www.xiaohongshu.com/discovery/item/683200d0000000002100637c",
+     "title": "小红书 广州巡演repo"
+    },
+    {
+     "url": "https://www.douban.com/note/730697032/",
+     "title": "豆瓣 北京站repo"
+    }
+   ]
+  },
+  {
+   "query": "王晰 有哪些 代表作 专辑",
+   "hit": false,
+   "rank": null,
+   "top": [
+    {
+     "url": "https://zh.m.wikipedia.org/zh/%E7%8E%8B%E6%99%B0",
+     "title": "维基百科"
+    },
+    {
+     "url": "https://i.y.qq.com/n2/m/share/details/singer.html?singerMid=0039pU5Y2PA9OW",
+     "title": "QQ音乐 歌手页"
+    },
+    {
+     "url": "https://baike.baidu.com/item/%E7%8E%8B%E6%99%B0/4338741",
+     "title": "百度百科"
+    }
+   ]
+  },
+  {
+   "query": "王晰 巡演 城市 场次",
+   "hit": false,
+   "rank": null,
+   "top": [
+    {
+     "url": "https://wapbaike.baidu.com/item/%E7%8E%8B%E6%99%B0/4338741",
+     "title": "百度百科 演唱会表"
+    },
+    {
+     "url": "https://zh.wikipedia.org/zh-tw/%E7%8E%8B%E6%99%B0",
+     "title": "维基 巡演场次"
+    },
+    {
+     "url": "https://www.sina.cn/news/detail/5324237258886697.html",
+     "title": "新浪 六巡广州"
+    }
+   ]
+  },
+  {
+   "query": "王晰 深夜小酒馆 播客",
+   "hit": false,
+   "rank": null,
+   "top": [
+    {
+     "url": "https://zh.wikipedia.org/zh-hk/%E7%8E%8B%E6%99%B0",
+     "title": "维基 深夜小酒馆 58+49 期"
+    },
+    {
+     "url": "https://m.kugou.com/ts/album/yredd08/8fme7z9e.html",
+     "title": "酷狗 第47期"
+    },
+    {
+     "url": "https://www.lanrentingshu.com/album/645985",
+     "title": "懒人听书 107 期"
+    }
+   ]
+  },
+  {
+   "query": "王晰 音乐指数 数据 变化",
+   "hit": false,
+   "rank": null,
+   "top": [
+    {
+     "url": "https://ent.china.com/gundong/11015422/20160226/21614442.html",
+     "title": "中华网 歌手4白金榜"
+    },
+    {
+     "url": "https://m.weibo.cn/status/4483057304294442",
+     "title": "微博 由你榜"
+    },
+    {
+     "url": "https://zhuanlan.zhihu.com/p/154292460",
+     "title": "知乎专栏 由你指数"
+    }
+   ]
+  },
+  {
+   "query": "王晰 抖音 收藏 音乐",
+   "hit": false,
+   "rank": null,
+   "top": [
+    {
+     "url": "https://www.douyin.com/qishui/song/7584321173850638353",
+     "title": "汽水音乐 单曲"
+    },
+    {
+     "url": "https://www.douyin.com/hashtag/7447477856885540927",
+     "title": "抖音话题 #王晰新专辑不说"
+    },
+    {
+     "url": "https://kuwo.cn/playlist_detail/3212122077",
+     "title": "酷我 歌单"
+    }
+   ]
+  },
+  {
+   "query": "王晰 颤音 技术 特点",
+   "hit": false,
+   "rank": null,
+   "top": [
+    {
+     "url": "https://m.weibo.cn/status/4398987404138079",
+     "title": "微博 临行的笛声 唱法拆解"
+    },
+    {
+     "url": "https://baike.quark.cn/baike?id=665e9c9ea3094b4cb755549276444d87",
+     "title": "夸克百科 哭砂"
+    },
+    {
+     "url": "https://www.zhihu.com/question/578095509/answer/2848869004",
+     "title": "知乎 假唱技术分析"
+    }
+   ]
+  },
+  {
+   "query": "王晰 低音 下探 歌曲 排行",
+   "hit": false,
+   "rank": null,
+   "top": [
+    {
+     "url": "https://bbs.hupu.com/639301306.html",
+     "title": "虎扑 低音下探与阈值音"
+    },
+    {
+     "url": "https://kuwo.cn/playlist_detail/2686416379",
+     "title": "酷我 lowC 歌单"
+    },
+    {
+     "url": "https://www.zhihu.com/question/60459237",
+     "title": "知乎 适合男低音的歌"
+    }
+   ]
+  },
+  {
+   "query": "王晰 与 赵鹏 对比 低音",
+   "hit": false,
+   "rank": null,
+   "top": [
+    {
+     "url": "https://bbs.hupu.com/639301306.html",
+     "title": "虎扑 低音下探对比"
+    },
+    {
+     "url": "https://www.zhihu.com/question/40578606",
+     "title": "知乎 赵鹏和王晰谁更低"
+    },
+    {
+     "url": "https://m.yunnan.cn/system/2020/04/14/030645624.shtml",
+     "title": "云南网 制作人谈两代低音"
+    }
+   ]
+  },
+  {
+   "query": "王晰 一巡 巡演 歌单",
+   "hit": false,
+   "rank": null,
+   "top": [
+    {
+     "url": "https://sina.cn/news/detail/5339130699449225.html",
+     "title": "新浪 广州站下半场曲目"
+    },
+    {
+     "url": "http://mp.weixin.qq.com/s?__biz=Mzg3Njg4MTY2NA==",
+     "title": "公众号 吾巡歌单"
+    },
+    {
+     "url": "https://www.bilibili.com/video/BV1hdkbYjEdC/",
+     "title": "B站 杭州站 分P"
+    }
+   ]
+  },
+  {
+   "query": "王晰 声乐 分析 长音",
+   "hit": false,
+   "rank": null,
+   "top": [
+    {
+     "url": "https://baike.baidu.com/item/besame%20mucho/20246413",
+     "title": "百科 Besame Mucho 长音"
+    },
+    {
+     "url": "http://yue.ifeng.com/c/7y9oYOR7GW8",
+     "title": "凤凰 向着太阳 40 秒吟唱"
+    },
+    {
+     "url": "https://m.weibo.cn/status/4396292526267248",
+     "title": "微博 拉麦长音"
+    }
+   ]
+  },
+  {
+   "query": "王晰 气息 HNR 嗓音 数据",
+   "hit": false,
+   "rank": null,
+   "top": [
+    {
+     "url": "https://www.zhihu.com/question/457425287/answer/1865216719",
+     "title": "知乎 唱功评判"
+    },
+    {
+     "url": "https://www.xiaohongshu.com/discovery/item/60ae08a40000000001028eb8",
+     "title": "小红书 唱功解析"
+    },
+    {
+     "url": "https://mp.weixin.qq.com/s?__biz=Mzg4OTI1MjAyOQ==",
+     "title": "公众号 65.406HZ"
+    }
+   ]
+  },
+  {
+   "query": "王晰 华语 男低音 代表",
+   "hit": false,
+   "rank": null,
+   "top": [
+    {
+     "url": "http://www.cqwenyi.net/html/1514733051395637248/web/content_1514733051395637248.html",
+     "title": "重庆文艺网 男低音"
+    },
+    {
+     "url": "https://cdn.sputniknews.cn/20250909/1067385543.html",
+     "title": "卫星通讯社 中国男低音"
+    },
+    {
+     "url": "https://baike.baidu.com/item/%E7%8E%8B%E6%99%B0/4338741",
+     "title": "百度百科"
+    }
+   ]
+  },
+  {
+   "query": "王晰 现场 稳定 音域 实测",
+   "hit": false,
+   "rank": null,
+   "top": [
+    {
+     "url": "https://m.douban.com/group/topic/132472451/",
+     "title": "豆瓣 音域整理帖"
+    },
+    {
+     "url": "https://m.weibo.cn/status/4515080731112316",
+     "title": "微博 Justin宇轩 现场音区"
+    },
+    {
+     "url": "https://card.weibo.com/article/m/show/id/2309404380758788716588",
+     "title": "微博 查理老师 杭州全纪录"
+    }
+   ]
+  },
+  {
+   "query": "王晰 数据 档案 网站",
+   "hit": false,
+   "rank": null,
+   "top": [
+    {
+     "url": "https://m.weibo.cn/status/4480306608187790",
+     "title": "微博 65.4Hz-FM 年度报告"
+    },
+    {
+     "url": "https://wapbaike.baidu.com/item/%E7%8E%8B%E6%99%B0/4338741",
+     "title": "百度百科"
+    },
+    {
+     "url": "https://www.douban.com/group/topic/134842961/",
+     "title": "豆瓣 个站汇总"
+    }
+   ]
+  },
+  {
+   "query": "王晰 演出 带动 收听 数据",
+   "hit": false,
+   "rank": null,
+   "top": [
+    {
+     "url": "https://music.163.com/djradio?id=996613663",
+     "title": "网易云 四巡北京电台"
+    },
+    {
+     "url": "https://zhuanlan.zhihu.com/p/102525114",
+     "title": "知乎 16城17场收官"
+    },
+    {
+     "url": "https://www.sohu.com/a/290923417_161623",
+     "title": "搜狐 酷狗热评前4"
+    }
+   ]
+  }
+ ]
 }
