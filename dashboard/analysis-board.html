@@ -86,10 +86,10 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
 <div id="snapshot-table" style="font-size:13px;color:#cdd6e6">加载中…</div></div>
 
 <div class="box span3"><h3>效应模式分布<span class="tag" id="patternTag">—</span></h3><div id="c_pattern" class="chart"></div></div>
-    <div class="box span4"><h3>广州城效应史<span class="tag">四巡→六巡：首次转正</span></h3><div id="c_gz" class="chart"></div></div>
+    <div class="box span4"><h3>广州城效应史<span class="tag" id="gzTag">按巡次对比</span></h3><div id="c_gz" class="chart"></div></div>
 
-    <div class="box span6"><h3>巡演城市效应<span class="tag">23 场个人巡回按城市</span></h3><div id="c_city" class="chart"></div></div>
-    <div class="box span6"><h3>六巡双路径<span class="tag">重庆精准 vs 广州出圈</span></h3><div id="c_dual" class="chart"></div></div>
+    <div class="box span6"><h3>巡演城市效应<span class="tag" id="cityTag">按城市聚合</span></h3><div id="c_city" class="chart"></div></div>
+    <div class="box span6"><h3>六巡双路径<span class="tag">两场对比</span></h3><div id="c_dual" class="chart"></div></div>
   </div>
 
   <div class="insight" id="autoAnalysis" style="display:none">
@@ -160,6 +160,7 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
     var big = pairs.filter(function(p){return p.up>=20;}).length;
     document.getElementById('k1').textContent = fx.length;
   if(document.getElementById('patternTag')) document.getElementById('patternTag').textContent = fx.length + ' 场标签';
+  if(document.getElementById('cityTag')) document.getElementById('cityTag').textContent = new Set(fx.map(function(e){return e.city;}).filter(Boolean)).size + ' 城 / ' + fx.length + ' 场';
     document.getElementById('k2').textContent = pairs.length;
     document.getElementById('k3').textContent = Math.round(pos/pairs.length*100)+'%';
     document.getElementById('k4').textContent = Math.round(big/pairs.length*100)+'%';

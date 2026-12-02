@@ -88,7 +88,7 @@ a{{color:#5bc2e7}}
 <p class="sub"><span class="badge">更新 {now}</span><span class="badge">有指数 {len(rows)} 首</span>
 每日 19:30 抓取，数据来自 QQ 音乐指数页（页面渲染后读取）。</p>
 <table>
-<thead><tr><th>#</th><th>曲目</th><th style="text-align:right">指数</th><th style="text-align:right">全站排名</th><th style="text-align:right">昨日音乐指数</th><th style="text-align:right">同时收听峰值</th><th style="text-align:right">较前日</th></tr></thead>
+<thead><tr><th>#</th><th>曲目</th><th style="text-align:right">指数</th><th style="text-align:right">全站排名</th><th style="text-align:right">昨日音乐指数</th><th style="text-align:right">当前收听</th><th style="text-align:right">较前日</th></tr></thead>
 <tbody>{''.join(body) if body else '<tr><td colspan="6" style="color:#8c98b0">本轮无数据</td></tr>'}</tbody>
 </table>
 <p class="note">口径：只收录 QQ 音乐给出指数的曲目（未上榜曲目页面显示「本歌曲暂不支持音乐指数」，故无数据）。
