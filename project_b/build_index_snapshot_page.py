@@ -42,19 +42,21 @@ def main() -> int:
 
     body = []
     for i, r in enumerate(rows, 1):
-        chg = r.get("change_pct")
-        cls = "up" if (chg or 0) > 0 else ("down" if (chg or 0) < 0 else "")
+        song = r.get("song") or r.get("queried_name") or ""
+        idx = int(r.get("index") or 0)
+        rank = int(r.get("rank")) if r.get("rank") else "—"
+        yidx = int(r.get("yesterday_index")) if r.get("yesterday_index") else "—"
+        lsn = int(r.get("listeners_now")) if r.get("listeners_now") else "—"
         body.append(
             "<tr>"
             f"<td>{i}</td>"
-            f"<td class='s'>{r.get('song') or r.get('queried_name') or ''}</td>"
-            f"<td class='n'>{int(r.get('index') or 0)}</td>"
-            f"<td class='n'>{int(r.get('rank') or 0) if r.get('rank') else '—'}</td>"
-            f"<td class='n'>{int(r.get('yesterday_index') or 0) if r.get('yesterday_index') else '—'}</td>"
-            f"<td class='n'>{peak.get(r.get('song') or r.get('queried_name'), ('—', ''))[0] if (r.get('song') or r.get('queried_name')) in peak else '—'}</td>"
-            f"<td class='n {cls}'>{('+' if (chg or 0) > 0 else '')}{chg}%</td>" if chg is not None else "<td class='n'>—</td>"
+            f"<td class='s'>{song}</td>"
+            f"<td class='n'>{idx}</td>"
+            f"<td class='n'>{rank}</td>"
+            f"<td class='n'>{yidx}</td>"
+            f"<td class='n'>{lsn}</td>"
+            "</tr>"
         )
-        body[-1] += "</tr>"
 
     html = f"""<!DOCTYPE html>
 <html lang="zh-CN">
