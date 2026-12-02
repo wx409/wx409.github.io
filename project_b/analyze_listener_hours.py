@@ -51,6 +51,23 @@ def main() -> int:
                     "max": max(v), "median": statistics.median(v)}
                 for k, v in d.items()}
 
+    # 按曲目做 z 分数，消除“不同歌基数不同”的偏差
+    import math
+    per_song_hour = defaultdict(lambda: defaultdict(list))
+    for r in rows:
+        per_song_hour[r.get("song") or r["mid"]][int(r["hour"])].append(r["listeners"])
+    z_by_hour = defaultdict(list)
+    for song, hv in per_song_hour.items():
+        means = {h: statistics.mean(v) for h, v in hv.items()}
+        if len(means) < 3:
+            continue
+        mu = statistics.mean(means.values())
+        sd = statistics.pstdev(means.values()) or 1
+        for h, m in means.items():
+            z_by_hour[h].append((m - mu) / sd)
+    z_rank = sorted(((h, len(v), round(statistics.mean(v), 2)) for h, v in z_by_hour.items()),
+                    key=lambda x: -x[2])
+
     hours = agg(by_hour)
     halfs = agg(by_half)
     songs = agg(by_song)
@@ -61,6 +78,10 @@ def main() -> int:
              "## 半小时窗口排行（按均值）", "", "| 窗口 | 样本 | 均值 | 最高 |", "|---|---|---|---|"]
     for slot, v in best:
         lines.append(f"| {slot} | {v['n']} | {v['mean']} | {v['max']} |")
+    lines += ["", "## 按小时（跨曲目 z 分数校正，越高代表该时段相对该歌的常态更热）", "",
+              "| 小时 | 曲目数 | 平均 z |", "|---|---|---|"]
+    for h, n, z in z_rank:
+        lines.append(f"| {h:02d} | {n} | {z} |")
     lines += ["", "## 按小时", "", "| 小时 | 样本 | 均值 | 最高 |", "|---|---|---|---|"]
     for h in sorted(hours):
         v = hours[h]
