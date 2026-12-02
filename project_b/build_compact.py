@@ -876,50 +876,53 @@ def live_data_blocks() -> dict:
     from openpyxl import load_workbook
     DATA = Path(__file__).resolve().parent.parent / "data"
 
-    # ---------- 城市清单（活动表 + 长表） ----------
-    city_shows = {}   # city -> {"n":int, "first":str, "tours":set()}
+    # ---------- 城市清单（长表定巡次；活动表补非巡演） ----------
+    from collections import Counter
+    city = {}  # name -> {"act":n, "tours":Counter, "first":date}
+    tour_seen = set()
+    try:
+        wb = load_workbook(Path(r"E:\wx\index_records\历次巡演歌单\王晰巡演歌单长表_单一事实源.xlsx"), read_only=True, data_only=True)
+        ws = wb["合并长表"]
+        for r in ws.iter_rows(min_row=2, values_only=True):
+            date, c0, tour = str(r[1] or "")[:10], _norm_city(r[2]), str(r[0] or "").strip()
+            if not date or not c0 or (date, c0) in tour_seen:
+                continue
+            tour_seen.add((date, c0))
+            key = next((k for k in ("一巡", "二巡", "三巡", "四巡", "五巡", "六巡") if tour.startswith(k)), "")
+            rec = city.setdefault(c0, {"act": 0, "tours": Counter(), "first": date})
+            rec["first"] = min(rec["first"], date)
+            if key:
+                rec["tours"][key] += 1
+    except Exception:
+        pass
     try:
         wb = load_workbook(Path(r"E:\wx\index_records\王晰演出活动.xlsx"), read_only=True, data_only=True)
         ws = wb[wb.sheetnames[0]]
         for r in ws.iter_rows(min_row=2, values_only=True):
             if not r or len(r) < 4:
                 continue
-            when = r[2]
-            place = _norm_city(r[3])
-            if not place:
+            when, c0 = r[2], _norm_city(r[3])
+            d = when.date().isoformat() if hasattr(when, "date") else ""
+            if not c0 or not d or (d, c0) in tour_seen:
                 continue
-            d = when.date() if hasattr(when, "date") else None
-            if not d:
-                continue
-            rec = city_shows.setdefault(place, {"n": 0, "first": d.isoformat(), "tours": set()})
-            rec["n"] += 1
-            rec["first"] = min(rec["first"], d.isoformat())
+            rec = city.setdefault(c0, {"act": 0, "tours": Counter(), "first": d})
+            rec["act"] += 1
+            rec["first"] = min(rec["first"], d)
     except Exception:
         pass
-    try:
-        wb = load_workbook(Path(r"E:\wx\index_records\历次巡演歌单\王晰巡演歌单长表_单一事实源.xlsx"), read_only=True, data_only=True)
-        ws = wb["合并长表"]
-        seen = set()
-        for r in ws.iter_rows(min_row=2, values_only=True):
-            date, tour = str(r[1] or "")[:10], str(r[0] or "").strip()
-            city = _norm_city(r[2])
-            if not date or not city or (date, city) in seen:
-                continue
-            seen.add((date, city))
-            rec = city_shows.setdefault(city, {"n": 0, "first": date, "tours": set()})
-            rec["n"] += 1
-            rec["first"] = min(rec["first"], date)
-            if tour:
-                rec["tours"].add(tour.split("·")[0])
-    except Exception:
-        pass
-    cities_sorted = sorted(city_shows.items(), key=lambda kv: -kv[1]["n"])
-    show_total = sum(v["n"] for v in city_shows.values())
+    def tours_label(rec):
+        order = ["一巡", "二巡", "三巡", "四巡", "五巡", "六巡"]
+        parts = [f"{k}×{rec['tours'][k]}" for k in order if rec["tours"].get(k)]
+        if rec["act"]:
+            parts.append(f"非巡演×{rec['act']}")
+        return "；".join(parts) or "—"
+    cities_sorted = sorted(city.items(), key=lambda kv: -(sum(kv[1]["tours"].values()) + kv[1]["act"]))
+    show_total = sum(sum(v["tours"].values()) + v["act"] for v in city.values())
     crows = "".join(
-        f'<tr><td>{esc(c)}</td><td class="n">{v["n"]}</td><td class="n">{v["first"]}</td>'
-        f'<td class="n">{"、".join(sorted(v["tours"])) or "—"}</td></tr>'
+        f'<tr><td>{esc(c)}</td><td class="n">{sum(v["tours"].values()) + v["act"]}</td>'
+        f'<td class="n">{v["first"]}</td><td>{tours_label(v)}</td></tr>'
         for c, v in cities_sorted)
-    cities_html = ('<table>\n<tr><th>城市</th><th>场次</th><th>首次</th><th>巡次</th></tr>\n'
+    cities_html = ('<table>\n<tr><th>城市</th><th>场次</th><th>首次</th><th>巡次（场次数）</th></tr>\n'
                    + crows + '\n</table>') if crows else '<p class="sub">（城市清单待补）</p>'
 
     # ---------- 声学三层 + 同曲对照（读 vocal_measurements.json） ----------
@@ -1008,7 +1011,7 @@ def live_data_blocks() -> dict:
     else:
         sec3 = '<p class="sub">同曲跨层可比样本不足（差值 ≤2 半音的样本 <1 组）。单曲层面的对照请见 voice.html 的“同曲对照”专段。</p>'
 
-    return {"cities": cities_html, "city_count": len(city_shows), "shows": show_total,
+    return {"cities": cities_html, "city_count": len(city), "shows": show_total,
             "sec2": sec2, "sec3": sec3, "pairs": len(pairs)}
 
 
