@@ -90,13 +90,38 @@ def main() -> int:
     try:
         vm = json.loads((ROOT / "data" / "vocal_measurements.json").read_text(encoding="utf-8"))
         date = (vm.get("generated_at") or "")[:10]
+        rows = vm.get("rows") or []
+        prec = {r["song"] for r in rows if r.get("layer") == "precision"}
+        alb = {r["song"] for r in rows if r.get("layer") == "studio_album"}
+        allsongs = {r["song"] for r in rows if r.get("song")}
+        b1 = [r for r in rows if (r.get("metrics") or {}).get("low_note") == "B1"]
     except Exception:
         date = ""
     if date:
         t = re.sub(r"更新 \d{4}-\d{2}-\d{2}", f"更新 {date}", t)
         t = re.sub(r'"dateModified": "\d{4}-\d{2}-\d{2}"', f'"dateModified": "{date}"', t)
+        # 头部一句改为数据驱动（不再写死“43 首 / 72 曲”）
+        t = re.sub(r'<p class="sub">人声分离 F0 分析[^<]*</p>',
+                   f'<p class="sub">人声分离 F0 分析 · 低音主区 B1–D2（61.5–75.5Hz） · '
+                   f'精测 {len(prec)} 首 / 录音室 {len(alb)} 首 / 全部 {len(allsongs)} 首 · 更新 {date}</p>', t, count=1)
     VOICE.write_text(t, encoding="utf-8")
     print(f"  已写入动态块；更新日期 → {date}")
+
+    # 新数据日才发一次站内通知（避免每天刷屏）
+    try:
+        marker = ROOT / "temp" / "voice_last_notified.txt"
+        old = marker.read_text(encoding="utf-8").strip() if marker.exists() else ""
+        if date and date != old:
+            import subprocess as _sp
+            msg = (f"声学数据已刷新：精测 {len(prec)} 首 / 录音室 {len(alb)} 首 / 全部 {len(allsongs)} 首；"
+                   f"最低音达 B1 的记录 {len(b1)} 条；数据日期 {date}。")
+            _sp.run([PY, "-X", "utf8", str(ROOT / "project_b" / "notify.py"),
+                     "声学数据已更新", msg], cwd=str(ROOT), capture_output=True)
+            marker.parent.mkdir(parents=True, exist_ok=True)
+            marker.write_text(date, encoding="utf-8")
+            print("  已发站内通知")
+    except Exception as e:
+        print("  通知失败:", str(e)[:80])
     return 0
 
 

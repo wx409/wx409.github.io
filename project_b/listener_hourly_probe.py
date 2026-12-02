@@ -56,7 +56,7 @@ def main() -> int:
     ap.add_argument("--hours", type=float, default=48.0)
     ap.add_argument("--interval", type=int, default=30)
     ap.add_argument("--songs", type=int, default=8)
-    ap.add_argument("--timeout", type=int, default=2500)
+    ap.add_argument("--timeout", type=int, default=4000)
     args = ap.parse_args()
 
     items = songs_from_snapshot(args.songs)
@@ -80,6 +80,9 @@ def main() -> int:
                     page.goto(f"{URL}?mid={mid}&type={mid}", wait_until="domcontentloaded", timeout=45000)
                     page.wait_for_timeout(args.timeout)
                     n = parse_listeners(page.inner_text("body"))
+                    if n is None:  # 首次没读到，等一会儿再试一次（页面慢/渲染延迟）
+                        page.wait_for_timeout(2500)
+                        n = parse_listeners(page.inner_text("body"))
                 except Exception:
                     n = None
                 if n is not None:
