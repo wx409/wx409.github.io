@@ -15,6 +15,7 @@
 """
 from __future__ import annotations
 
+import json
 import re
 import subprocess
 import sys
@@ -85,8 +86,17 @@ def main() -> int:
     else:
         print("  voice.html 找不到插入点")
         return 1
+    # 同步页面上的「更新日期」与 JSON-LD 的 dateModified（之前是写死的 2026-09-11）
+    try:
+        vm = json.loads((ROOT / "data" / "vocal_measurements.json").read_text(encoding="utf-8"))
+        date = (vm.get("generated_at") or "")[:10]
+    except Exception:
+        date = ""
+    if date:
+        t = re.sub(r"更新 \d{4}-\d{2}-\d{2}", f"更新 {date}", t)
+        t = re.sub(r'"dateModified": "\d{4}-\d{2}-\d{2}"', f'"dateModified": "{date}"', t)
     VOICE.write_text(t, encoding="utf-8")
-    print("  已写入动态块")
+    print(f"  已写入动态块；更新日期 → {date}")
     return 0
 
 
