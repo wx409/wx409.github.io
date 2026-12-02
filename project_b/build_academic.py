@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 import html
 import json
+from datetime import datetime as _dt
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -195,7 +196,7 @@ def render_fan_section() -> str:
     rb = c.get("resolved_by") or {}
     return "\n".join([
         '    <h2 id="fan-essays">七、歌迷赏析（民间评论 · 曲目级文本分析）</h2>',
-        f'    <p class="sec-desc">共 <strong>{c.get("total")} 篇 / {c.get("total_chars")} 字</strong>（撰写于 2024-07，2026-09-11 整理入档），'
+        f'    <p class="sec-desc">共 <strong>{c.get("total")} 篇 / {c.get("total_chars")} 字</strong>（撰写于 2024-07，{esc(LIT_GENERATED)} 整理入档），'
         f'其中 <strong>{c.get("with_acoustic")} 篇</strong>可与本站声学实测（最低稳定音口径）逐曲互证。'
         '这批文本从听感与编配层面分析具体舞台版本（混响时值、音程跨度、胸腔共鸣、颤音、改编结构），'
         '与本站的逐帧 F0 实测构成「主观听感 × 客观读数」的对照样本。</p>',
@@ -270,7 +271,7 @@ def build(doc: dict) -> str:
     for s in doc.get("summary", []):
         parts.append(f"        <li>{s}</li>")
     parts.append("    </ul>")
-    parts.append(f'    <p class="meta">文献索引最后更新：{esc(doc.get("generated_at"))}（数据源 <code>data/literature.json</code>，由 <code>project_b/build_academic.py</code> 自动渲染）。</p>')
+    parts.append(f'    <p class="meta">文献索引数据日期：{esc(LIT_GENERATED)}　｜　页面重建：{PAGE_BUILT}（数据源 <code>data/literature.json</code>，由 <code>project_b/build_academic.py</code> 自动渲染）。</p>')
     parts.append("")
     parts.append('    <p style="margin-top: 40px; color: #999; font-size: 12px;">本页仅作学术索引，论文版权归原作者、期刊与数据库所有。如需引用请通过正规学术渠道获取原文。中文条目的摘要文字照录数据库公开著录页，未作改写。</p>')
     parts.append("<!-- 问答助手已统一到 /search.html（2026-09-20 合并） -->")
@@ -316,6 +317,15 @@ def render_authority_section() -> str:
         out.append(f'      <tr><td>{esc(it.get("kind"))}</td><td>{esc(who)}</td><td>{body}</td></tr>')
     out += ["    </table>", ""]
     return "\n".join(out)
+
+
+PAGE_BUILT = _dt.now().strftime("%Y-%m-%d")
+try:
+    import json as _json
+    from pathlib import Path as _P
+    LIT_GENERATED = str(_json.loads((_P(__file__).resolve().parent.parent / "data" / "literature.json").read_text(encoding="utf-8")).get("generated_at") or "")
+except Exception:
+    LIT_GENERATED = ""
 
 
 def main() -> None:
