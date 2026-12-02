@@ -2271,5 +2271,26 @@ else{
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
 })();
-</script></body>
+</script>
+<div class="chart-box" id="listenerNowBox" style="margin-bottom:14px;">
+  <h2 class="chart-title">🎧 高峰时段 · 当前收听人数</h2>
+  <p class="chart-insight">全天采样确定收听高峰时段后，在该时段抓一次「X 人正在听」，与大屏 23:58 的官方快照分开，避免被深夜值误导。</p>
+  <div id="listenerNow" style="font-size:13px;color:#cdd6e6">加载中…</div>
+</div>
+<script>
+(function(){
+  fetch('data/listener_now.json?t='+Date.now()).then(function(r){return r.json();}).then(function(d){
+    var host=document.getElementById('listenerNow'); if(!host) return;
+    var rows=(d.rows||[]).filter(function(x){return x.listeners!=null;});
+    if(!rows.length){ host.innerHTML='<div style="color:#8c98b0">暂无高峰采样数据</div>'; return; }
+    rows.sort(function(a,b){return b.listeners-a.listeners;});
+    var h='<div style="margin-bottom:6px">采样时刻 <b>'+(d.ts||'')+'</b> ｜ 合计 <b>'+Number(d.total||0).toLocaleString()+'</b> 人正在听</div>';
+    h+='<table style="width:100%;border-collapse:collapse"><tr>'+['曲目','当前收听'].map(function(x){
+      return '<th style="text-align:left;padding:6px;color:#8c98b0;border-bottom:1px solid #2a3358">'+x+'</th>';}).join('')+'</tr>';
+    rows.forEach(function(x){ h+='<tr><td style="padding:6px;border-bottom:1px solid #1c2342">'+(x.song||'')+'</td><td style="padding:6px;border-bottom:1px solid #1c2342">'+x.listeners+'</td></tr>'; });
+    host.innerHTML=h+'</table>';
+  }).catch(function(){ var h=document.getElementById('listenerNow'); if(h) h.textContent='暂无数据'; });
+})();
+</script>
+</body>
 </html>
