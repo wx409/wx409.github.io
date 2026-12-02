@@ -140,7 +140,7 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
         '<div><b style="color:#E0645C">最弱形态：</b>' + ana.morph_worst + '</div>' +
         '<div><b style="color:#5BC2E7">年度趋势：</b>' + (ana.year_trend || '—') + '</div>' +
         '<div><b style="color:#E0B64F">最大爆点：</b>' + ana.burst + '</div>' +
-        (ana.gz_curve ? '<div><b style="color:#6FBF8F">广州城效应史：</b>' + ana.gz_curve + '（首次转正）</div>' : '') +
+        (ana.gz_curve ? '<div><b style="color:#6FBF8F">广州按巡次曲线：</b>' + ana.gz_curve + '</div>' : '') +
         (ana.dual_2026 ? '<div><b style="color:#5BC2E7">六巡双路径：</b>' + ana.dual_2026 + '</div>' : '') +
         (latest.date ? '<div><b style="color:#F2D98D">最新场次：</b>' + (latest.date||'') + ' ' + (latest.city||'') + ' [' + (latest.type||'') + '] 全站 ' + fmt(latest.total) + ' · ' + (latest.pattern||'') + '</div>' : '') +
         '</div>';

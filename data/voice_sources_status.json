@@ -1,0 +1,38 @@
+{
+ "generated_at": "2026-12-02 08:05",
+ "sources": [
+  {
+   "file": "vocal_measurements.json",
+   "label": "逐曲测量总表",
+   "updated": "2026-12-02",
+   "note": ""
+  },
+  {
+   "file": "archive_vocal.json",
+   "label": "10/43 曲精测结论",
+   "updated": "2026-11-03",
+   "note": ""
+  },
+  {
+   "file": "archive_vocal_albums.json",
+   "label": "录音室全量实测",
+   "updated": "2026-11-19",
+   "note": ""
+  },
+  {
+   "file": "archive_dynamic_range.json",
+   "label": "低音区动态范围",
+   "updated": "2026-09-25",
+   "note": ""
+  },
+  {
+   "file": "quality_batch.jsonl",
+   "label": "巡演现场声学批次",
+   "updated": "2026-11-30",
+   "note": "1586 条"
+  }
+ ],
+ "stale": [
+  "低音区动态范围"
+ ]
+}
