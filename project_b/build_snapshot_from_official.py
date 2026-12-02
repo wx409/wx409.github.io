@@ -78,6 +78,20 @@ def main() -> int:
             "date": day,
             "source": "官方每日采集表（E:\\wx\\指数数据库）",
         })
+    # 历史同时收听峰值（raw_latest 的 listeners 列）
+    try:
+        import pandas as _pd
+        _raw = _pd.read_excel(Path(r"E:\wx\index_records\raw_archive\raw_latest.xlsx"),
+                              usecols=["song_name", "listeners", "data_date"]).dropna(subset=["listeners"])
+        _pk = {}
+        for _n, _g in _raw.groupby("song_name"):
+            _i = _g["listeners"].idxmax()
+            _pk[str(_n)] = (int(_g.loc[_i, "listeners"]), str(_g.loc[_i, "data_date"])[:10])
+        for x in rows:
+            if x["song"] in _pk:
+                x["listeners_peak"], x["listeners_peak_day"] = _pk[x["song"]]
+    except Exception as e:
+        print("收听峰值读取失败:", str(e)[:80])
     rows = [x for x in rows if x["index"] is not None]
     rows.sort(key=lambda x: x.get("rank") or 10**9)
     OUT.write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
