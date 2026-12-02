@@ -200,6 +200,38 @@ img{max-width:100%;height:auto;border-radius:10px;margin:12px 0;border:1px solid
 </style>
 </head>
 <body>
+<!-- VOICE_LIVE_START -->
+<div id="voiceLive" style="max-width:1100px;margin:14px auto 0;padding:14px 18px;border:1px solid #e8e8e8;border-radius:12px;background:#fff;font-size:14px;color:#333;line-height:1.8">
+  <div style="font-weight:700;margin-bottom:6px">实时汇总（随测量数据自动更新）</div>
+  <div id="voiceLiveBody" style="color:#666">加载中…</div>
+</div>
+<script>
+(function(){
+  fetch('data/vocal_measurements.json?t='+Date.now()).then(function(r){return r.json();}).then(function(d){
+    var rows=d.rows||[]; var host=document.getElementById('voiceLiveBody'); if(!host) return;
+    var songs={}; rows.forEach(function(x){ songs[x.song]=1; });
+    var b1=rows.filter(function(x){return (x.metrics||{}).low_note==='B1';});
+    var lows=rows.filter(function(x){var m=x.metrics||{}; return typeof m.low_hz==='number';})
+      .sort(function(a,b){return a.metrics.low_hz-b.metrics.low_hz;});
+    var seen={}; var top=[];
+    lows.forEach(function(x){ if(top.length<10 && !seen[x.song]){ seen[x.song]=1; top.push(x);} });
+    var h='<div>测量记录 <b>'+rows.length+'</b> 条 ｜ 覆盖曲目 <b>'+Object.keys(songs).length+'</b> 首 ｜ 最低音达 B1 的记录 <b>'+b1.length+'</b> 条</div>';
+    h+='<div style="margin-top:8px"><b>最低音 Top10（按读数）</b></div>';
+    h+='<table style="width:100%;border-collapse:collapse;margin-top:4px"><tr>'+
+       ['曲目','最低音','频率','版本'].map(function(t){return '<th style="text-align:left;color:#888;font-weight:600;border-bottom:1px solid #eee;padding:6px">'+t+'</th>';}).join('')+'</tr>';
+    top.forEach(function(x){
+      var m=x.metrics||{};
+      h+='<tr><td style="padding:6px;border-bottom:1px solid #f2f2f2">'+x.song+'</td>'+
+         '<td style="padding:6px;border-bottom:1px solid #f2f2f2">'+(m.low_note||'—')+'</td>'+
+         '<td style="padding:6px;border-bottom:1px solid #f2f2f2">'+(m.low_hz?m.low_hz+' Hz':'—')+'</td>'+
+         '<td style="padding:6px;border-bottom:1px solid #f2f2f2;color:#888">'+(x.version||'')+'</td></tr>';
+    });
+    h+='</table><div style="color:#999;font-size:12px;margin-top:8px">数据生成：'+(d.generated_at||'')+' ｜ 口径见页尾“方法与边界”</div>';
+    host.innerHTML=h;
+  }).catch(function(){ var h=document.getElementById('voiceLiveBody'); if(h) h.textContent='数据读取失败'; });
+})();
+</script>
+<!-- VOICE_LIVE_END -->
 <div id="voiceStatus" style="max-width:1100px;margin:14px auto 0;padding:10px 16px;border:1px solid #e5e5e5;border-radius:10px;background:#fafafa;font-size:12.5px;color:#666;line-height:1.8">数据源状态加载中…</div>
 <script>
 (function(){
