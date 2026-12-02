@@ -40,6 +40,70 @@ SITE = "https://wx409.github.io"
 UPDATED = "2026-09-13"
 
 
+def show_details_block() -> str:
+    """「四、演出详情与歌单」：从活动表 + 巡演长表动态生成（不再写死）"""
+    import datetime as _dt
+    from pathlib import Path
+    from openpyxl import load_workbook
+    today = _dt.date.today()
+    rows = []
+    # 活动表（含巡演之外的演出）
+    try:
+        wb = load_workbook(Path(r"E:\wx\index_records\王晰演出活动.xlsx"), read_only=True, data_only=True)
+        ws = wb[wb.sheetnames[0]]
+        for r in ws.iter_rows(min_row=2, values_only=True):
+            if not r or len(r) < 5:
+                continue
+            name, when, place, note = str(r[1] or "").strip(), r[2], str(r[3] or "").strip(), str(r[4] or "")
+            if not name or not when:
+                continue
+            d = when.date() if hasattr(when, "date") else None
+            if not d:
+                continue
+            rows.append({"name": name, "date": d, "city": place, "note": note, "kind": "活动"})
+    except Exception:
+        pass
+    # 巡演长表
+    try:
+        wb = load_workbook(Path(r"E:\wx\index_records\历次巡演歌单\王晰巡演歌单长表_单一事实源.xlsx"), read_only=True, data_only=True)
+        ws = wb["合并长表"]
+        seen = set()
+        for r in ws.iter_rows(min_row=2, values_only=True):
+            date, city, tour = str(r[1] or "")[:10], str(r[3] or "").strip(), str(r[0] or "").strip()
+            if not date or not city or (date, city) in seen:
+                continue
+            seen.add((date, city))
+            try:
+                d = _dt.date.fromisoformat(date)
+            except Exception:
+                continue
+            rows.append({"name": f"{tour}（{city}）", "date": d, "city": city, "note": "巡演场次", "kind": "巡演"})
+    except Exception:
+        pass
+    if not rows:
+        return "<p>暂无数据</p>"
+    rows.sort(key=lambda x: x["date"])
+    upcoming = [x for x in rows if x["date"] >= today]
+    past = [x for x in rows if x["date"] < today][-6:]
+    def one(x, with_note=True):
+        raw = (x["note"] or "").replace("\n", " ")
+        # 只取前两段，避免把整段备注塞进列表
+        parts = [s.strip() for s in re.split(r"[；;｜|]", raw) if s.strip()]
+        note = "；".join(parts[:2])[:70]
+        s = f'<li><strong>{esc(x["name"])}</strong> ｜ {x["date"].isoformat()} ｜ {esc(x["city"])}'
+        if with_note and note:
+            s += f' ｜ <span class="src">{esc(note)}</span>'
+        return s + "</li>"
+    h = ""
+    if upcoming:
+        h += '<h3 id="即将开演">已公布 · 即将开演</h3><ul>' + "".join(one(x) for x in upcoming[:8]) + "</ul>"
+    else:
+        h += '<h3 id="即将开演">已公布 · 即将开演</h3><p class="sub">暂无已公布的新场次（活动表里没有晚于今天的条目）。</p>'
+    if past:
+        h += "<h3>最近场次</h3><ul>" + "".join(one(x) for x in reversed(past)) + "</ul>"
+    h += '<p class="src">本段由「王晰演出活动.xlsx + 巡演歌单长表」生成；增删场次后重跑 build_compact.py 即更新。</p>'
+    return h
+
 def share_promo(single_quote: bool = False) -> str:
     """素材与引用引导条：**卡片数与卡名一律从 data/share/cards/ 派生**（禁手写）。
 
@@ -795,6 +859,8 @@ def build_live():
     ctable = ('<table>\n<tr><th>城市</th><th>场次</th><th>首次</th><th>巡次</th></tr>\n'
               + "\n".join(crows) + "\n</table>") if crows else '<p class="sub">（城市清单待补）</p>'
 
+    
+    SHOW_DETAILS = show_details_block()
     blocks = f"""<h1>王晰演唱会与现场记录</h1>
 <p class="sub">{SHOWS_TOUR} 场六轮个人巡回音乐会（全站含签唱会等共 {SHOWS_ALL} 场），覆盖 {N_CITY} 城 ｜ 更新 {UPDATED}</p>
 
@@ -827,17 +893,7 @@ def build_live():
 {_svl_table()}
 
 <h2>四、演出详情与歌单</h2>
-<h3 id="即将开演">已开票 · 即将开演</h3>
-<ul>
-<li><strong>《沉响与长歌》演唱会</strong> —— 王晰 × 傲日其愣
-    ｜ <strong>2026-10-09、10-10（两场）19:30</strong>
-    ｜ 北京天桥艺术中心·大剧场
-    ｜ <strong>已开票</strong>
-    ｜ 主办：中国东方演艺集团
-    <br><strong>票价</strong>：680 / 580 / 380 / 280 / 180 元
-    <br><strong>购票平台</strong>：天桥艺术中心 · 大麦 · 票星球 · 猫眼
-    <br><span class="src">来源：中国东方演艺集团官宣（微博）+ 豆瓣活动页 + 票务信息（用户提供，2026-09-17 核）。</span></li>
-</ul>
+{SHOW_DETAILS}
 <h3>历次巡演</h3>
 <ul>
 <li><a href="/live/">各城市场次独立页</a>：含歌单、亮点、视角矩阵与 FAQ。</li>
