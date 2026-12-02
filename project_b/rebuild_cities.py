@@ -44,6 +44,32 @@ def main() -> int:
                 merged[nk]["coord"] = v["coord"]
         else:
             merged[nk] = v
+    # 长表补 tour/theme（签唱会、新歌分享会等非巡演条目不再显示“其他「」”）
+    try:
+        from openpyxl import load_workbook
+        wb = load_workbook(Path(r"E:\wx\index_records\历次巡演歌单\王晰巡演歌单长表_单一事实源.xlsx"),
+                           read_only=True, data_only=True)
+        ws = wb["合并长表"]
+        meta = {}
+        for r in ws.iter_rows(min_row=2, values_only=True):
+            dstr, c, tour = str(r[1] or "")[:10], str(r[2] or "").split("（")[0].strip(), str(r[0] or "").strip()
+            if not dstr or not c or not tour:
+                continue
+            key = next((k for k in ("一巡", "二巡", "三巡", "四巡", "五巡", "六巡") if tour.startswith(k)), "")
+            label = key or tour
+            theme = tour.split("·", 1)[1].strip() if "·" in tour else ""
+            num = {"一巡": 1, "二巡": 2, "三巡": 3, "四巡": 4, "五巡": 5, "六巡": 6}.get(key, 0)
+            meta[(dstr, c)] = {"tour": label, "theme": theme, "tour_num": num}
+        for cname, cv in merged.items():
+            for s in cv.get("shows") or []:
+                m = meta.get((s.get("date"), cname))
+                if m:
+                    s["tour"] = m["tour"]
+                    s["theme"] = m["theme"]
+                    s["tour_num"] = m["tour_num"]
+    except Exception as e:
+        print("长表补 tour 失败:", str(e)[:80])
+
     show_count = sum(len(v.get("shows") or []) for v in merged.values())
     print(f"城市 {len(old)} → {len(merged)}｜场次 {d.get('show_count')} → {show_count}｜改名 {len(renamed)}")
     for o, n in renamed[:10]:
