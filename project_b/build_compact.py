@@ -35,6 +35,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "project_b"))
 
 from build_nav import render_nav, render_footer  # noqa: E402  导航单一事实源
+from lib.city_names import norm_city as _norm_city  # noqa: E402  城市名唯一实现
 
 SITE = "https://wx409.github.io"
 UPDATED = "2026-09-13"
@@ -842,31 +843,6 @@ def build_works():
 
 
 # ---------------------------------------------------------------- 页面 3：live
-
-def _load_city_aliases():
-    import json as _json
-    from pathlib import Path
-    p = Path(__file__).resolve().parent.parent / "data" / "city_aliases.json"
-    try:
-        d = _json.loads(p.read_text(encoding="utf-8"))
-        return d.get("aliases") or {}, set(d.get("non_city_keywords") or [])
-    except Exception:
-        return {}, set()
-
-
-def _norm_city(raw: str) -> str:
-    """城市名归一：去括号 → 查别名表 → 剔除场馆/非城市。"""
-    import re as _re
-    aliases, bad = _load_city_aliases()
-    s = str(raw or "").strip()
-    s = _re.sub(r"[（(].*?[）)]", "", s).strip()
-    if not s or s in ("—", "-", "nan"):
-        return ""
-    s = aliases.get(s, s)
-    if any(k in s for k in bad):
-        return ""
-    return s
-
 
 def live_data_blocks() -> dict:
     """live.html 一/二/三节的数据：城市清单、三层实测、同曲对照。全部现算，不读旧汇总。"""

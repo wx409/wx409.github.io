@@ -18,6 +18,9 @@ import json
 import subprocess
 import sys
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from lib.city_names import norm_city
 
 ROOT = Path(__file__).resolve().parent.parent
 CITIES = ROOT / "data" / "cities.json"
@@ -61,6 +64,13 @@ def main():
     cc["shows"].append(show)
     cities["show_count"] = sum(len(v.get("shows", [])) for v in cities["cities"].values())
     cities["city_count"] = len(cities["cities"])
+    # 写库前统一城市名（别名表）
+    fixed = {}
+    for k, v in (cities.get("cities") or {}).items():
+        nk = norm_city(k) or k
+        fixed[nk] = v
+    cities["cities"] = fixed
+    cities["city_count"] = len(fixed)
     CITIES.write_text(json.dumps(cities, ensure_ascii=False, indent=1), encoding="utf-8")
     print("[OK] 已写入 cities.json：%s %s %s（%s）" % (args.date, args.city, args.venue, args.tour))
     if args.cancelled:
