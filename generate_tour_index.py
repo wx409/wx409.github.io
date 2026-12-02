@@ -123,7 +123,8 @@ def build_sections(by_lun: dict, effects: dict, live_pages: dict) -> str:
             lp = live_pages.get(s["date"])
             venue = lp["venue"] if lp and lp["venue"] else "—"
             if lp:
-                detail = f'<td class="has-detail"><a href="live/{lp["filename"]}">完整实录 →</a></td>'
+                fn = lp["filename"]
+                detail = f'<td class="has-detail"><a href="/live/{fn}">完整实录 →</a></td>'
             else:
                 detail = '<td class="no-detail">详情页待补充</td>'
             rows.append(
