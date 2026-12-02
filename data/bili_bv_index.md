@@ -1,6 +1,6 @@
 # B站 来源索引（按 BV）
 
-> 共 705 条；回原视频：`https://www.bilibili.com/video/<BV>`
+> 共 706 条；回原视频：`https://www.bilibili.com/video/<BV>`
 > 「视频文件」为空 = 当时只取了音频；需要视频时按 BV 重下即可（`bili_best_fetch.py --bv <BV> --video max`）
 
 | BV | 巡次 | 日期 | 城市 | 音轨级别 | UP | 视频文件 |
@@ -659,6 +659,7 @@
 | [BV1VjzAYTEFo](https://www.bilibili.com/video/BV1VjzAYTEFo) | 四巡 | 20240916 | 武汉 | A(B站 aac 227kbps / 视频21539kbps 2160x3840) | 乌鹊南飞_crow | 未下载 |
 | [BV1kXtxe6EcW](https://www.bilibili.com/video/BV1kXtxe6EcW) | 四巡 | 20240916 | 武汉 | A(B站 talk 115kbps) | 王晰的杂货铺 | 未下载 |
 | [BV1EE411d7AP](https://www.bilibili.com/video/BV1EE411d7AP) | 未标注 | 20191012 | 南宁 | A(B站 aac 322kbps / 视频5827kbps 1080x1920) | 咩咩酱L-Y | 未下载 |
+| [BV1AE411d73k](https://www.bilibili.com/video/BV1AE411d73k) | 未标注 | 20191012 | 南宁 | A(B站 aac 322kbps / 视频5833kbps 1920x1080) | 咩咩酱L-Y | 未下载 |
 | []() | 未标注 | 20261009 | 北京 | A(整场/单曲) | 不要总是哭唧唧 | 未下载 |
 | []() | 未标注 | 20261010 | 北京 | A(整场/单曲) | citysearch | 未下载 |
 | [BV1cE411t7Zc](https://www.bilibili.com/video/BV1cE411t7Zc) | 未标注 |  | 广州 | A(B站 aac 314kbps / 视频4373kbps 1920x1080) | 开心不开心王晰说了算 | 未下载 |

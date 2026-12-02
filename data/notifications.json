@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-02 21:03:48",
+ "updated_at": "2026-12-03 00:11:57",
  "items": [
   {
    "time": "2026-09-04 14:00:52",
@@ -10196,6 +10196,39 @@
    "content": "本轮新增：QQ 0 首 / 网易云 0 首 / 全网动态 1 条",
    "category": "汇总",
    "source": "auto_update"
+  },
+  {
+   "time": "2026-12-02 22:00:06",
+   "title": "🔄 大屏 daemon 已被看门狗拉起",
+   "content": "检测到 daemon 不在运行，已用 pythonw 拉起（PID 44264）。此前 dashboard_data.json 距上次更新 0.5 分钟。",
+   "category": "通知"
+  },
+  {
+   "time": "2026-12-02 22:06:02",
+   "title": "热点雷达：命中 1 条（王晰相关）",
+   "content": "<p><b>微博 · 第34</b>：王一博新歌歌词是否越界<br><span style='color:#666'>王晰演唱/原唱《是否》；站内可查歌曲页与现场记录。</span><br><a href='https://s.weibo.com/weibo?q=%E7%8E%8B%E4%B8%80%E5%8D%9A%E6%96%B0%E6%AD%8C%E6%AD%8C%E8%AF%8D%E6%98%AF%E5%90%A6%E8%B6%8A%E7%95%8C'>查看热点</a></p><p style='color:#888'>规则：热词含「王晰」或桥接词（音乐剧/男低音/OST/央视/新疆/苏州…）；只提醒，不自动发。</p>",
+   "category": "热点雷达",
+   "source": "trend_watch"
+  },
+  {
+   "time": "2026-12-02 22:16:02",
+   "title": "热点雷达：命中 1 条（王晰相关）",
+   "content": "<p><b>微博 · 第5</b>：王一博新歌歌词是否越界<br><span style='color:#666'>王晰演唱/原唱《是否》；站内可查歌曲页与现场记录。</span><br><a href='https://s.weibo.com/weibo?q=%E7%8E%8B%E4%B8%80%E5%8D%9A%E6%96%B0%E6%AD%8C%E6%AD%8C%E8%AF%8D%E6%98%AF%E5%90%A6%E8%B6%8A%E7%95%8C'>查看热点</a></p><p style='color:#888'>规则：热词含「王晰」或桥接词（音乐剧/男低音/OST/央视/新疆/苏州…）；只提醒，不自动发。</p>",
+   "category": "热点雷达",
+   "source": "trend_watch"
+  },
+  {
+   "time": "2026-12-02 22:46:02",
+   "title": "热点雷达：命中 1 条（王晰相关）",
+   "content": "<p><b>微博 · 第7</b>：王一博新歌歌词是否越界<br><span style='color:#666'>王晰演唱/原唱《是否》；站内可查歌曲页与现场记录。</span><br><a href='https://s.weibo.com/weibo?q=%E7%8E%8B%E4%B8%80%E5%8D%9A%E6%96%B0%E6%AD%8C%E6%AD%8C%E8%AF%8D%E6%98%AF%E5%90%A6%E8%B6%8A%E7%95%8C'>查看热点</a></p><p style='color:#888'>规则：热词含「王晰」或桥接词（音乐剧/男低音/OST/央视/新疆/苏州…）；只提醒，不自动发。</p>",
+   "category": "热点雷达",
+   "source": "trend_watch"
+  },
+  {
+   "time": "2026-12-03 00:11:57",
+   "title": "指数缺日已自动补齐：2026-12-02",
+   "content": "原缺 2026-12-02；补录后长表末日期 2026-12-02（rc=1）",
+   "category": "通知"
   }
  ]
 }

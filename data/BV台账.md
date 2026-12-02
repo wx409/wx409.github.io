@@ -1,6 +1,6 @@
 # BV 线索台账
 
-> 生成 2026-12-01 22:51｜在用条目 612｜拉黑 12｜用户线索 25
+> 生成 2026-12-02 22:50｜在用条目 613｜拉黑 12｜用户线索 25
 
 ## 一、在用来源（点 BV 可回原视频）
 
@@ -579,6 +579,7 @@
 | [BV1VjzAYTEFo](https://www.bilibili.com/video/BV1VjzAYTEFo) |  | 四巡 20240916 武汉 | [B站-乌鹊南飞_crow]【自存】王晰“肆益”个人音乐会武汉站_240916. | A(B站 aac 227kbps / 视频2 | 在用 |
 | [BV1kXtxe6EcW](https://www.bilibili.com/video/BV1kXtxe6EcW) |  | 四巡 20240916 武汉 | [B站-王晰的杂货铺]talk_武汉.flac | A(B站 talk 115kbps) | 在用 |
 | [BV1EE411d7AP](https://www.bilibili.com/video/BV1EE411d7AP) |  | 未标注 20191012 南宁 | [B站-咩咩酱L-Y]晚风暖暖.flac | A(B站 aac 322kbps / 视频5 | 在用 |
+| [BV1AE411d73k](https://www.bilibili.com/video/BV1AE411d73k) |  | 未标注 20191012 南宁 | [B站-咩咩酱L-Y]王晰个巡20191012南宁场开场《让她降落》《玛莲娜》一 | A(B站 aac 322kbps / 视频5 | 在用 |
 | [BV1cE411t7Zc](https://www.bilibili.com/video/BV1cE411t7Zc) |  | 未标注 None 广州 | [B站-开心不开心王晰说了算]王晰可以不可以我不知道但是晰晰唱粤语苏的我肯定可以 | A(B站 aac 314kbps / 视频4 | 在用 |
 | [BV19LNueHEbU](https://www.bilibili.com/video/BV19LNueHEbU) |  | 未标注 None None | [B站-希望与兴旺]【王晰】原谅我一开始不知道眼睛该放哪里，但很快被你醉人声音唱 | A(B站 aac 200kbps / 视频9 | 在用 |
 | [BV1hJ411S7ku](https://www.bilibili.com/video/BV1hJ411S7ku) |  | 未标注 None 西安 | [B站-开心不开心王晰说了算]王晰_云一定知道_西安保利.flac | A(B站 aac 314kbps / 视频5 | 在用 |
