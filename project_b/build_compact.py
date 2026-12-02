@@ -38,7 +38,30 @@ from build_nav import render_nav, render_footer  # noqa: E402  导航单一事�
 from lib.city_names import norm_city as _norm_city  # noqa: E402  城市名唯一实现
 
 SITE = "https://wx409.github.io"
-UPDATED = "2026-09-13"
+def _data_updated() -> str:
+    """页面「更新」日期 = 关键数据文件里最新的 generated_at / mtime（不再写死）"""
+    import json as _json
+    from datetime import datetime as _dtm
+    from pathlib import Path as _P
+    root = _P(__file__).resolve().parent.parent
+    best = ""
+    for name in ("vocal_measurements.json", "archive_vocal_albums.json", "cities.json", "qq_index_live.json"):
+        p = root / "data" / name
+        if not p.exists():
+            continue
+        try:
+            d = _json.loads(p.read_text(encoding="utf-8"))
+            g = str(d.get("generated_at") or "")[:10]
+        except Exception:
+            g = ""
+        if not g:
+            g = _dtm.fromtimestamp(p.stat().st_mtime).strftime("%Y-%m-%d")
+        if g > best:
+            best = g
+    return best or _dtm.now().strftime("%Y-%m-%d")
+
+
+UPDATED = _data_updated()
 
 
 def show_details_block() -> str:
@@ -758,6 +781,20 @@ def _singles_block():
 
 def build_works():
     atr = ALBUMS.get("songs") or []
+    # 全部由数据现算（不再依赖旧口径变量）
+    import json as _json
+    from pathlib import Path as _P
+    _alb = ALBUMS.get("albums") or []
+    _eps = [a for a in _alb if int(a.get("n") or 0) <= 3]
+    N_ALBUM_ONLY = len(_alb) - len(_eps)
+    N_EP = len(_eps)
+    N_ALBUM_SONGS = len(atr)
+    _low = min(atr, key=lambda x: x.get("low_hz") or 9e9)
+    _high = max(atr, key=lambda x: x.get("high_hz") or 0)
+    N_LOW_NOTE, N_LOW_HZ = _low.get("low"), _low.get("low_hz")
+    N_LOW_SONG, N_LOW_ALBUM = _low.get("title"), _low.get("album")
+    N_HIGH_NOTE, N_HIGH_HZ = _high.get("high"), _high.get("high_hz")
+    N_HIGH_SONG = _high.get("title")
     meta = {a.get("name"): a for a in (ALBUM_META.get("albums") or [])}
 
     # 专辑概览
@@ -795,7 +832,7 @@ def build_works():
 <p class="sub">{N_ALBUM_ONLY} 张专辑 + {N_EP} 张 EP 共 {N_ALBUM_SONGS} 首曲目，全部完成声学实测 ｜ 更新 {UPDATED}</p>
 
 <div class="answer"><strong>一句话回答：</strong>截至 {UPDATED}，本站完成声学实测的王晰录音室作品为 {N_ALBUM_ONLY} 张专辑 + {N_EP} 张数字 EP 共 {N_ALBUM_SONGS} 首曲目；
-其中最低稳定音为 {N_LOW_NOTE}（{N_LOW_HZ}Hz，《{N_LOW_SONG}》，专辑《重游往昔》），最高稳定音为 {N_HIGH_NOTE}（{N_HIGH_HZ}Hz，《{N_HIGH_SONG}》，含伴唱/和声干扰风险，需听辨）。</div>
+其中最低稳定音为 {N_LOW_NOTE}（{N_LOW_HZ}Hz，《{N_LOW_SONG}》，专辑《{N_LOW_ALBUM}》），最高稳定音为 {N_HIGH_NOTE}（{N_HIGH_HZ}Hz，《{N_HIGH_SONG}》，含伴唱/和声干扰风险，需听辨）。</div>
 
 <h2>一、专辑概览（按实测最低音排序见下表）</h2>
 {alb_table}
@@ -835,7 +872,7 @@ def build_works():
     blocks += _singles_block()
     return page("works.html",
                 "王晰作品与声学实测 | 专辑/曲目逐曲稳定音与跨度",
-                f"王晰 {N_ALBUMS} 张录音室专辑 {N_ALBUM_SONGS} 首曲目逐曲实测：最低稳定音 {N_LOW_NOTE} {N_LOW_HZ}Hz，"
+                f"王晰 {N_ALBUM_ONLY + N_EP} 张录音室专辑/EP {N_ALBUM_SONGS} 首曲目逐曲实测：最低稳定音 {N_LOW_NOTE} {N_LOW_HZ}Hz，"
                 f"最高稳定音 {N_HIGH_NOTE} {N_HIGH_HZ}Hz；含跨度、音符内稳定性、颤音速率。",
                 "王晰,专辑,歌曲,音域,稳定音,作品目录",
                 "王晰作品与声学实测",

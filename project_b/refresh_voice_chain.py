@@ -104,6 +104,18 @@ def main() -> int:
         t = re.sub(r'<p class="sub">人声分离 F0 分析[^<]*</p>',
                    f'<p class="sub">人声分离 F0 分析 · 低音主区 B1–D2（61.5–75.5Hz） · '
                    f'精测 {len(prec)} 首 / 录音室 {len(alb)} 首 / 全部 {len(allsongs)} 首 · 更新 {date}</p>', t, count=1)
+    # 状态条（数据源更新时间）若被别的生成器覆盖，补回来
+    if "voiceStatus" not in t:
+        bar = ('<div id="voiceStatus" style="max-width:1100px;margin:14px auto 0;padding:10px 16px;'
+               'border:1px solid #e5e5e5;border-radius:10px;background:#fafafa;font-size:12.5px;color:#666">'
+               '数据源状态加载中…</div>\n<script>\n(function(){\n'
+               "fetch('data/voice_sources_status.json?t='+Date.now()).then(function(r){return r.json();}).then(function(d){\n"
+               "var el=document.getElementById('voiceStatus'); if(!el) return;\n"
+               "var rows=(d.sources||[]).map(function(s){return s.label+'：'+(s.updated||'—')+(s.note?('（'+s.note+'）'):'');}).join(' ｜ ');\n"
+               "el.innerHTML='<b>数据源更新时间</b>　'+rows;\n"
+               "}).catch(function(){});\n})();\n</script>\n")
+        if "<body>" in t:
+            t = t.replace("<body>", "<body>\n" + bar, 1)
     VOICE.write_text(t, encoding="utf-8")
     print(f"  已写入动态块；更新日期 → {date}")
 

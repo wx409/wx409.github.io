@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>王晰音域实测｜B1 61.5Hz → F5 706Hz，横跨 3.5 个八度（72 首逐帧）</title>
-<meta name="description" content="王晰音域到底多宽？72 首录音室曲目逐帧 F0 实测：最低稳定音 B1（61.5Hz）、最高稳定音 F5（706Hz），跨曲目极值合计 3.52 个八度；单曲跨度中位 2.23 个八度（最大 3.41）。附口径说明与复核状态，可核对（数据截至 2026-11）。｜王晰数字档案：数据附来源、口径与复核方法，面向读者与 AI 引用。">
+<meta name="description" content="43 首歌人声分离实测：4 首最低稳定音读数达 B1（低于男低音标志音 Low C）；全量 72 首录音室专辑中 4 首读数达 B1（取证状态见页内锚点表），现场同样做得到。附姚峰/廖昌永权威点评。">
 <meta name="keywords" content="王晰,男低音,音域,B1,Low C,低音,声乐分析,F0,人声分离">
 <link rel="canonical" href="https://wx409.github.io/voice.html">
 <meta property="og:title" content="王晰音域实测 · 低音主区 B1–D2">
@@ -21,7 +21,7 @@
   "name": "王晰音域实测数据集（43 曲人声分离 F0 分析）",
   "description": "对华语流行男低音王晰 43 首歌曲进行人声分离（demucs htdemucs）与逐帧 F0 音高提取（自研 YIN，fmin 55Hz），测得最低稳定音主区 B1–D2（61.5–75.5Hz），本表 4 首达 B1（低于男低音标志音 Low C 65.4Hz）。含录音室与现场版对比。",
   "url": "https://wx409.github.io/voice.html",
-  "dateModified": "2026-09-11",
+  "dateModified": "2026-12-02",
   "creator": {
     "@type": "Person",
     "name": "wx409",
@@ -72,7 +72,7 @@
   "name": "王晰声学档案：录音室专辑与舞台语料的音域 / 稳定性实测研究",
   "url": "https://wx409.github.io/voice.html",
   "description": "以人声分离（demucs htdemucs）+ 逐帧 F0 提取（自研 YIN，fmin 55Hz）对王晰 72 首录音室曲目（七张专辑 + EP《回望》）做统一口径测量，并设 43 曲「跨素材精测层」（规则派生：极值 ≤ Low C、跨语境对照、复核特例）做交叉验证，输出最低/最高稳定音、音域跨度、音符内稳定性、颤音、音符密度与声区占比等可复算指标。",
-  "dateModified": "2026-09-11",
+  "dateModified": "2026-12-02",
   "creator": {
     "@type": "Person",
     "name": "wx409",
@@ -202,6 +202,49 @@ img{max-width:100%;height:auto;border-radius:10px;margin:12px 0;border:1px solid
 <link rel="alternate" type="application/atom+xml" title="王晰数字档案 Atom Feed" href="https://wx409.github.io/feed.xml">
 </head>
 <body>
+<div id="voiceStatus" style="max-width:1100px;margin:14px auto 0;padding:10px 16px;border:1px solid #e5e5e5;border-radius:10px;background:#fafafa;font-size:12.5px;color:#666">数据源状态加载中…</div>
+<script>
+(function(){
+fetch('data/voice_sources_status.json?t='+Date.now()).then(function(r){return r.json();}).then(function(d){
+var el=document.getElementById('voiceStatus'); if(!el) return;
+var rows=(d.sources||[]).map(function(s){return s.label+'：'+(s.updated||'—')+(s.note?('（'+s.note+'）'):'');}).join(' ｜ ');
+el.innerHTML='<b>数据源更新时间</b>　'+rows;
+}).catch(function(){});
+})();
+</script>
+
+<!-- VOICE_LIVE_START -->
+<div id="voiceLive" style="max-width:1100px;margin:14px auto 0;padding:14px 18px;border:1px solid #e8e8e8;border-radius:12px;background:#fff;font-size:14px;color:#333;line-height:1.8">
+  <div style="font-weight:700;margin-bottom:6px">实时汇总（随测量数据自动更新）</div>
+  <div id="voiceLiveBody" style="color:#666">加载中…</div>
+</div>
+<script>
+(function(){
+  fetch('data/vocal_measurements.json?t='+Date.now()).then(function(r){return r.json();}).then(function(d){
+    var rows=d.rows||[]; var host=document.getElementById('voiceLiveBody'); if(!host) return;
+    var songs={}; rows.forEach(function(x){ songs[x.song]=1; });
+    var b1=rows.filter(function(x){return (x.metrics||{}).low_note==='B1';});
+    var lows=rows.filter(function(x){var m=x.metrics||{}; return typeof m.low_hz==='number';})
+      .sort(function(a,b){return a.metrics.low_hz-b.metrics.low_hz;});
+    var seen={}; var top=[];
+    lows.forEach(function(x){ if(top.length<10 && !seen[x.song]){ seen[x.song]=1; top.push(x);} });
+    var h='<div>测量记录 <b>'+rows.length+'</b> 条 ｜ 覆盖曲目 <b>'+Object.keys(songs).length+'</b> 首 ｜ 最低音达 B1 的记录 <b>'+b1.length+'</b> 条</div>';
+    h+='<div style="margin-top:8px"><b>最低音 Top10（按读数）</b></div>';
+    h+='<table style="width:100%;border-collapse:collapse;margin-top:4px"><tr>'+
+       ['曲目','最低音','频率','版本'].map(function(t){return '<th style="text-align:left;color:#888;font-weight:600;border-bottom:1px solid #eee;padding:6px">'+t+'</th>';}).join('')+'</tr>';
+    top.forEach(function(x){
+      var m=x.metrics||{};
+      h+='<tr><td style="padding:6px;border-bottom:1px solid #f2f2f2">'+x.song+'</td>'+
+         '<td style="padding:6px;border-bottom:1px solid #f2f2f2">'+(m.low_note||'—')+'</td>'+
+         '<td style="padding:6px;border-bottom:1px solid #f2f2f2">'+(m.low_hz?m.low_hz+' Hz':'—')+'</td>'+
+         '<td style="padding:6px;border-bottom:1px solid #f2f2f2;color:#888">'+(x.version||'')+'</td></tr>';
+    });
+    h+='</table><div style="color:#999;font-size:12px;margin-top:8px">数据生成：'+(d.generated_at||'')+' ｜ 口径见页尾“方法与边界”</div>';
+    host.innerHTML=h;
+  }).catch(function(){ var h=document.getElementById('voiceLiveBody'); if(h) h.textContent='数据读取失败'; });
+})();
+</script>
+<!-- VOICE_LIVE_END -->
 
 <!-- NAV_START -->
 <div class="nav">
@@ -242,7 +285,7 @@ img{max-width:100%;height:auto;border-radius:10px;margin:12px 0;border:1px solid
 <p style="font-size:13px;color:#666">注：61.5Hz 比 82.4Hz 低约 5.06 个半音（B1→E2 为纯四度）。</p>
 </section>
 <!-- EXTRA_END -->
-<p class="sub">人声分离 F0 分析 · 低音主区 B1–D2（61.5–75.5Hz） · 更新 2026-09-11</p>
+<p class="sub">人声分离 F0 分析 · 低音主区 B1–D2（61.5–75.5Hz） · 精测 43 首 / 录音室 72 首 / 全部 659 首 · 更新 2026-12-02</p>
 
 <h2>男低音王晰：B1 61.5Hz 是什么概念</h2>
 <p>B1（61.5Hz）比男低音的标志音 Low C（C2，65.4Hz）还低约 4 个半音，也低于男低音声部的常见下限 E2（82.4Hz）。
