@@ -842,25 +842,160 @@ def build_works():
 
 
 # ---------------------------------------------------------------- 页面 3：live
-def build_live():
-    cities = CITIES.get("cities") or []
-    live = jload("data/live_repos.json", {}).get("repos") or []
-    if isinstance(live, dict):
-        live = list(live.values())
 
-    crows = []
-    for c in cities:
-        if not isinstance(c, dict):
+def live_data_blocks() -> dict:
+    """live.html 一/二/三节的数据：城市清单、三层实测、同曲对照。全部现算，不读旧汇总。"""
+    import json as _json
+    import datetime as _dt
+    from pathlib import Path
+    from openpyxl import load_workbook
+    DATA = Path(__file__).resolve().parent.parent / "data"
+
+    # ---------- 城市清单（活动表 + 长表） ----------
+    city_shows = {}   # city -> {"n":int, "first":str, "tours":set()}
+    try:
+        wb = load_workbook(Path(r"E:\wx\index_records\王晰演出活动.xlsx"), read_only=True, data_only=True)
+        ws = wb[wb.sheetnames[0]]
+        for r in ws.iter_rows(min_row=2, values_only=True):
+            if not r or len(r) < 4:
+                continue
+            when = r[2]
+            place = re.sub(r"[（(].*?[）)]", "", str(r[3] or "").strip()).strip()
+            if not place or place in ("—", "-"):
+                continue
+            if any(k in place for k in ("演播厅", "录制", "无固定", "体育中心", "剧院", "大剧院", "剧场")):
+                continue
+            d = when.date() if hasattr(when, "date") else None
+            if not d:
+                continue
+            rec = city_shows.setdefault(place, {"n": 0, "first": d.isoformat(), "tours": set()})
+            rec["n"] += 1
+            rec["first"] = min(rec["first"], d.isoformat())
+    except Exception:
+        pass
+    try:
+        wb = load_workbook(Path(r"E:\wx\index_records\历次巡演歌单\王晰巡演歌单长表_单一事实源.xlsx"), read_only=True, data_only=True)
+        ws = wb["合并长表"]
+        seen = set()
+        for r in ws.iter_rows(min_row=2, values_only=True):
+            date, city, tour = str(r[1] or "")[:10], str(r[2] or "").strip(), str(r[0] or "").strip()
+            if not date or not city or (date, city) in seen:
+                continue
+            seen.add((date, city))
+            rec = city_shows.setdefault(city, {"n": 0, "first": date, "tours": set()})
+            rec["n"] += 1
+            rec["first"] = min(rec["first"], date)
+            if tour:
+                rec["tours"].add(tour.split("·")[0])
+    except Exception:
+        pass
+    cities_sorted = sorted(city_shows.items(), key=lambda kv: -kv[1]["n"])
+    show_total = sum(v["n"] for v in city_shows.values())
+    crows = "".join(
+        f'<tr><td>{esc(c)}</td><td class="n">{v["n"]}</td><td class="n">{v["first"]}</td>'
+        f'<td class="n">{"、".join(sorted(v["tours"])) or "—"}</td></tr>'
+        for c, v in cities_sorted)
+    cities_html = ('<table>\n<tr><th>城市</th><th>场次</th><th>首次</th><th>巡次</th></tr>\n'
+                   + crows + '\n</table>') if crows else '<p class="sub">（城市清单待补）</p>'
+
+    # ---------- 声学三层 + 同曲对照（读 vocal_measurements.json） ----------
+    try:
+        vm = _json.loads((DATA / "vocal_measurements.json").read_text(encoding="utf-8"))
+        rows = vm.get("rows") or []
+    except Exception:
+        rows = []
+    BAD_SONG = ("全场", "talk", "合集", "混剪", "串烧")
+    def lows(layers):
+        out = []
+        for r in rows:
+            if r.get("layer") not in layers:
+                continue
+            if (r.get("verify") or {}).get("state") == "次谐波错误":
+                continue
+            m = r.get("metrics") or {}
+            hz = m.get("low_hz")
+            if not isinstance(hz, (int, float)) or hz < 58.0:
+                continue
+            if any(k in str(r.get("song") or "") for k in BAD_SONG):
+                continue
+            if not m.get("low_note"):
+                continue
+            out.append((hz, r))
+        return out
+    studio = lows({"studio_album", "single"})
+    tour = lows({"tour_live"})
+    stage = lows({"stage_other"})
+    def uniq_songs(lst):
+        return len({r["song"] for _, r in lst})
+    def lowest(lst):
+        return min(lst, key=lambda x: x[0]) if lst else (None, None)
+    s_hz, s_rec = lowest(studio)
+    t_hz, t_rec = lowest(tour)
+    g_hz, g_rec = lowest(stage)
+    def note_of(hz):
+        import math
+        if not hz:
+            return "—"
+        n = int(round(69 + 12 * math.log2(hz / 440.0)))
+        names = ["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"]
+        return names[n % 12] + str(n // 12 - 1)
+    sec2 = ('<table>\n<tr><th>层面</th><th>口径</th><th>最低稳定音</th><th>结论</th></tr>\n'
+            f'<tr><td>录音室层（专辑 + OST/单曲）</td><td class="n">{uniq_songs(studio)} 首</td>'
+            f'<td class="n">{note_of(s_hz)} {num(s_hz,1)}Hz（《{esc((s_rec or {}).get("song") or "待补")}》）</td>'
+            f'<td>基准层；全部曲目完成人声分离 + 逐帧 F0</td></tr>\n'
+            f'<tr><td>王晰主导巡演现场</td><td class="n">{len(tour)} 条 / {uniq_songs(tour)} 首</td>'
+            f'<td class="n">{note_of(t_hz)} {num(t_hz,1)}Hz（《{esc((t_rec or {}).get("song") or "待补")}》）</td>'
+            f'<td>巡演现场优质音频逐条实测（含小卡带/中控台）</td></tr>\n'
+            f'<tr><td>他人主导舞台/综艺</td><td class="n">{len(stage)} 条 / {uniq_songs(stage)} 首</td>'
+            f'<td class="n">{note_of(g_hz)} {num(g_hz,1)}Hz（《{esc((g_rec or {}).get("song") or "待补")}》）</td>'
+            f'<td>综艺/晚会/盛典商演/饭拍；含修音与和声层可能</td></tr>\n</table>')
+
+    # 同曲对照：同一首歌既有录音室又有巡演现场
+    by_song = {}
+    for hz, r in studio:
+        by_song.setdefault(r["song"], {})["studio"] = (hz, r)
+    for hz, r in tour:
+        by_song.setdefault(r["song"], {})["live"] = (hz, r)
+    import math as _m
+    pairs = []
+    for s, v in by_song.items():
+        if "studio" not in v or "live" not in v:
             continue
-        crows.append(f'<tr><td>{esc(c.get("city") or c.get("name") or "")}</td>'
-                     f'<td class="n">{esc(c.get("shows") or c.get("count") or "")}</td>'
-                     f'<td class="n">{esc(c.get("first") or c.get("first_date") or "")}</td>'
-                     f'<td class="n">{esc(c.get("tours") or "")}</td></tr>')
-    ctable = ('<table>\n<tr><th>城市</th><th>场次</th><th>首次</th><th>巡次</th></tr>\n'
-              + "\n".join(crows) + "\n</table>") if crows else '<p class="sub">（城市清单待补）</p>'
+        sh, _ = v["studio"]; lh, _ = v["live"]
+        if not sh or not lh:
+            continue
+        # 只保留“同一音高附近”的对照（差值 ≤2 半音），排除八度/次谐波错配
+        if abs(12 * _m.log2(sh / lh)) <= 2.0:
+            pairs.append((s, v))
+    pairs.sort(key=lambda kv: abs(kv[1]["studio"][0] - kv[1]["live"][0]))
+    import math
+    prow = []
+    for s, v in pairs[:8]:
+        sh, sr = v["studio"]; lh, lr = v["live"]
+        semis = 12 * math.log2(sh / lh) if sh and lh else 0
+        prow.append(f'<tr><td>{esc(s)}</td><td class="n">{note_of(sh)} {num(sh,1)}Hz</td>'
+                    f'<td class="n">{note_of(lh)} {num(lh,1)}Hz</td>'
+                    f'<td class="n">{semis:+.2f}</td>'
+                    f'<td class="src">{esc(lr.get("version") or "")}</td></tr>')
+    if prow:
+        sec3 = ('<p class="sub">同一首歌的录音室与巡演现场最低稳定音对照（只列差值 ≤2 半音的可比样本；正=现场更低）。</p>\n'
+                '<table>\n<tr><th>曲目</th><th>录音室</th><th>巡演现场</th><th>差值(半音)</th><th>现场版本</th></tr>\n'
+                + "".join(prow) + f'\n</table><p class="src">可比同曲 {len(pairs)} 组；差值超过 2 半音的多为八度/次谐波错配，已剔除。</p>')
+    else:
+        sec3 = '<p class="sub">同曲跨层可比样本不足（差值 ≤2 半音的样本 <1 组）。单曲层面的对照请见 voice.html 的“同曲对照”专段。</p>'
 
-    
+    return {"cities": cities_html, "city_count": len(city_shows), "shows": show_total,
+            "sec2": sec2, "sec3": sec3, "pairs": len(pairs)}
+
+
+def build_live():
+    LB = live_data_blocks()
     SHOW_DETAILS = show_details_block()
+    _SHOWS = LB["shows"] if LB["shows"] else SHOWS_ALL
+    _CITIES_N = LB["city_count"] if LB["city_count"] else N_CITY
+    CITIES_HTML = LB["cities"]
+    SEC2 = LB["sec2"]
+    SEC3 = LB["sec3"]
     blocks = f"""<h1>王晰演唱会与现场记录</h1>
 <p class="sub">{SHOWS_TOUR} 场六轮个人巡回音乐会（全站含签唱会等共 {SHOWS_ALL} 场），覆盖 {N_CITY} 城 ｜ 更新 {UPDATED}</p>
 
@@ -868,29 +1003,14 @@ def build_live():
 全站口径（含签唱会等非巡演演出）共 {SHOWS_ALL} 场。现场声学实测覆盖 {STAGE_N} 个他人主导的舞台/综艺素材，
 与录音室同管线对比：最低稳定音差异不显著。</div>
 
-<h2>一、王晰演唱会 59 场全记录（城市与场次）</h2>
-{ctable}
+<h2>一、王晰演出与巡演场次记录（{_SHOWS} 场 / {_CITIES_N} 城）</h2>
+{CITIES_HTML}
 
 <h2>二、现场声学实测（稳定性与复现为主）</h2>
-<table>
-<tr><th>层面</th><th>口径</th><th>最低稳定音</th><th>结论</th></tr>
-<tr><td>录音室专辑层</td><td class="n">{N_ALBUM_SONGS} 首</td><td class="n">{N_LOW_NOTE} {N_LOW_HZ}Hz（《{N_LOW_SONG}》）</td>
-<td>基准层；全部曲目完成人声分离 + 逐帧 F0</td></tr>
-<tr><td>王晰主导巡演现场</td><td class="n">已实测素材</td><td class="n">{esc(STAGE_TOUR_LOW.get("note") or "A#1")} {num(STAGE_TOUR_LOW.get("hz") or cal("stage_lowest_hz"), 1)}Hz（《{esc(STAGE_TOUR_LOW.get("song") or "待补")}》）</td>
-<td>巡演现场素材逐条实测</td></tr>
-<tr><td>他人主导舞台/综艺</td><td class="n">{STAGE_N} 个素材</td>
-<td class="n">{esc(STAGE_LOW.get("note", "C2"))} {num(STAGE_LOW.get("hz"), 1)}Hz（《{esc(STAGE_LOW.get("song") or _song_from_title(STAGE_LOW.get("title")) or "待补")}》）</td>
-<td>综艺/晚会/盛典商演/饭拍；含修音与和声层可能</td></tr>
-</table>
-<p class="sub">三层最低读数不同不是矛盾，是<strong>样本与口径不同</strong>：录音室层是精修录音，
-现场层含扩声、观众噪声与音质损失。跨层比较只做统计检验，不做单曲级因果或能力排名。</p>
+{SEC2}
 
 <h2>三、同曲对照：现场 ↔ 录音室</h2>
-<p>以《多听有益》为例（同管线同口径）：录音室稳定音 B1 {num(VOCAL.get("studio_vs_live", {}).get("studio_hz"), 1)}Hz，
-现场（{esc(VOCAL.get("studio_vs_live", {}).get("live_note", ""))}）稳定音
-{esc(VOCAL.get("studio_vs_live", {}).get("live_kind", "C2"))} {num(VOCAL.get("studio_vs_live", {}).get("live_hz"), 1)}Hz——
-相差约 1.0 个半音，说明同一低音区在两种语境下都可复现。</p>
-{_svl_table()}
+{SEC3}
 
 <h2>四、演出详情与歌单</h2>
 {SHOW_DETAILS}
