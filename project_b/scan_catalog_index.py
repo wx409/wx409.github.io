@@ -95,7 +95,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--max", type=int, default=400, help="本轮最多扫描多少首（月度分批）")
-    ap.add_argument("--timeout", type=int, default=3000)
+    ap.add_argument("--timeout", type=int, default=6000)
     args = ap.parse_args()
 
     print("1) 汇总已知 mid 全集（songs_meta + raw L: uid + 官方日表）")
@@ -174,6 +174,26 @@ def main() -> int:
                 print(f"   已查 {i}/{len(items)}")
         b.close()
 
+    # 自检：官方日表里 15 首有指数的歌，本轮应至少命中 90%，否则判定本轮扫描无效（页面加载慢导致假阴性）
+    official = set()
+    try:
+        XLSX_DIR = Path(r"E:\wx\指数数据库\增补数据库2025.2.22-")
+        import re as _re
+        files = sorted([p for p in XLSX_DIR.glob("*.xlsx") if _re.match(r"^\d{4}\.\d{2}\.\d{2}\.xlsx$", p.name)])
+        if files:
+            import pandas as _pd
+            _df = _pd.read_excel(files[-1])
+            for _l in _df[_df["音乐指数"].notna()]["链接"].astype(str):
+                m = _re.search(r"mid=([0-9A-Za-z]+)", _l)
+                if m:
+                    official.add(m.group(1))
+    except Exception as e:
+        print("自检读取官方表失败:", str(e)[:60])
+    hit = sum(1 for m in official if (results.get(m) or {}).get("has_index"))
+    print(f"自检：官方表 {len(official)} 首有指数，本轮命中 {hit}")
+    if official and hit < len(official) * 0.9:
+        print("⚠ 命中率不足 90%，本轮扫描视为无效（多为超时假阴性），建议加大 --timeout 重跑")
+
     snap = []
     try:
         snap = json.loads((DATA / "qq_index_live.json").read_text(encoding="utf-8"))
@@ -193,6 +213,7 @@ def main() -> int:
         "generated_at": datetime.now().strftime("%Y-%m-%d %H:%M"),
         "cursor": (items[-1][0] if items else ""),
         "rows": merged,
+        "self_check": {"official": len(official), "hit": hit, "valid": bool(official and hit >= len(official) * 0.9)},
         "catalog_size": len(merged),
         "with_index": len(hits),
         "outside_snapshot": outside,

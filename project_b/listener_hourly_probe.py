@@ -57,6 +57,8 @@ def main() -> int:
     ap.add_argument("--interval", type=int, default=30)
     ap.add_argument("--songs", type=int, default=8)
     ap.add_argument("--timeout", type=int, default=4000)
+    ap.add_argument("--start-hour", type=int, default=21, help="只在此时段采样（指数/收听只在晚间公布）")
+    ap.add_argument("--end-hour", type=int, default=23)
     args = ap.parse_args()
 
     items = songs_from_snapshot(args.songs)
@@ -72,6 +74,9 @@ def main() -> int:
         ctx = b.new_context(user_agent=UA, viewport={"width": 390, "height": 844}, locale="zh-CN")
         page = ctx.new_page()
         while datetime.now() < end:
+            if not (args.start_hour <= datetime.now().hour <= args.end_hour):
+                time.sleep(300)
+                continue
             ts = datetime.now().strftime("%Y-%m-%d %H:%M")
             hour = int(datetime.now().strftime("%H"))
             got = 0
