@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-02 21:01",
+  "timestamp": "2026-12-02 21:02",
   "total": 307818,
   "success": 58856,
   "complete_rate": 19.1,
@@ -162606,7 +162606,7 @@
         44.6,
         43.3,
         40.1,
-        38.7,
+        42.1,
         31.8,
         33.8,
         31.9,
@@ -162959,21 +162959,18 @@
       "重庆野玫瑰",
       "哭砂",
       "南屏晚钟",
-      "晚风暖暖",
       "相思",
       "一生中最爱"
     ],
     "values": [
-      173.0,
-      138.7,
+      179.7,
+      137.7,
       118.0,
-      116.7,
       112.1,
-      111.1
+      111.0
     ],
     "spring": [
       true,
-      false,
       false,
       false,
       false,
@@ -170920,7 +170917,7 @@
   "daily_listen_overview": {
     "active_count": 12,
     "total_tracked": 733,
-    "concentration_top3": 69.5,
+    "concentration_top3": 71.6,
     "as_of": "2026-12-02",
     "too_small": false,
     "sample_tier": "normal",
@@ -170930,102 +170927,102 @@
     {
       "rank": 1,
       "song": "黎明前的黑暗",
-      "share_pct": 55.3,
-      "raw": 494.0,
-      "trend_pct": 62.0,
+      "share_pct": 58.8,
+      "raw": 504.0,
+      "trend_pct": 65.2,
       "trend_label": "up"
     },
     {
       "rank": 2,
       "song": "一生中最爱",
-      "share_pct": 7.2,
-      "raw": 64.0,
-      "trend_pct": 82.9,
+      "share_pct": 7.4,
+      "raw": 63.0,
+      "trend_pct": 80.0,
       "trend_label": "up"
     },
     {
       "rank": 3,
       "song": "山楂树",
-      "share_pct": 7.0,
-      "raw": 63.0,
-      "trend_pct": 173.9,
+      "share_pct": 5.5,
+      "raw": 47.0,
+      "trend_pct": 104.3,
       "trend_label": "up"
     },
     {
       "rank": 4,
       "song": "月弯弯",
-      "share_pct": 5.6,
-      "raw": 50.0,
-      "trend_pct": 78.6,
+      "share_pct": 5.3,
+      "raw": 45.0,
+      "trend_pct": 60.7,
       "trend_label": "up"
     },
     {
       "rank": 5,
-      "song": "她真漂亮",
-      "share_pct": 5.0,
-      "raw": 45.0,
-      "trend_pct": 66.7,
-      "trend_label": "up"
-    },
-    {
-      "rank": 6,
       "song": "在路上",
-      "share_pct": 3.8,
+      "share_pct": 4.0,
       "raw": 34.0,
       "trend_pct": 78.9,
       "trend_label": "up"
     },
     {
-      "rank": 7,
+      "rank": 6,
       "song": "谁",
-      "share_pct": 3.8,
-      "raw": 34.0,
-      "trend_pct": 30.8,
+      "share_pct": 3.9,
+      "raw": 33.0,
+      "trend_pct": 26.9,
+      "trend_label": "up"
+    },
+    {
+      "rank": 7,
+      "song": "Sound of Silence",
+      "share_pct": 3.2,
+      "raw": 27.0,
+      "trend_pct": 58.8,
       "trend_label": "up"
     },
     {
       "rank": 8,
-      "song": "Sound of Silence",
-      "share_pct": 3.6,
-      "raw": 32.0,
-      "trend_pct": 88.2,
-      "trend_label": "up"
+      "song": "她真漂亮",
+      "share_pct": 2.9,
+      "raw": 25.0,
+      "trend_pct": -7.4,
+      "trend_label": "down"
     },
     {
       "rank": 9,
       "song": "哭砂",
-      "share_pct": 3.0,
-      "raw": 27.0,
-      "trend_pct": 50.0,
+      "share_pct": 2.7,
+      "raw": 23.0,
+      "trend_pct": 27.8,
       "trend_label": "up"
     },
     {
       "rank": 10,
-      "song": "晚风暖暖",
-      "share_pct": 2.3,
-      "raw": 21.0,
-      "trend_pct": null,
-      "trend_label": "new"
+      "song": "火光",
+      "share_pct": 2.7,
+      "raw": 23.0,
+      "trend_pct": 155.6,
+      "trend_label": "up"
     },
     {
       "rank": 11,
-      "song": "火光",
-      "share_pct": 1.8,
-      "raw": 16.0,
-      "trend_pct": 77.8,
+      "song": "重庆野玫瑰",
+      "share_pct": 2.2,
+      "raw": 19.0,
+      "trend_pct": 72.7,
       "trend_label": "up"
     },
     {
       "rank": 12,
-      "song": "重庆野玫瑰",
+      "song": "晚风暖暖",
       "share_pct": 1.6,
       "raw": 14.0,
-      "trend_pct": 27.3,
-      "trend_label": "up"
+      "trend_pct": null,
+      "trend_label": "new"
     }
   ],
   "daily_new_today": [],
-  "last_update": "2026-12-02 21:01",
+  "last_update": "2026-12-02 21:02",
   "today_batches": 1367,
   "daily_new_records": 0,
   "recent_7days": [
@@ -171083,17 +171080,17 @@
   },
   "lineage": {
     "nonsong_filtered": {
-      "rows": 0,
+      "rows": 133,
       "pct": 0.0
     },
     "excel_files": {
-      "total": 5058,
-      "success": 5058,
+      "total": 5059,
+      "success": 5059,
       "failed": []
     },
     "link_registry": 10754,
     "intraday_merged": {
-      "before": 2134968,
+      "before": 2135568,
       "after": 318378
     },
     "index_calibration": {
@@ -171301,14 +171298,14 @@
         "peak_at": "2026-12-01 21:00"
       },
       {
+        "song": "重庆野玫瑰",
+        "peak": 19,
+        "peak_at": "2026-12-02 21:00"
+      },
+      {
         "song": "亲密爱人",
         "peak": 17,
         "peak_at": "2026-12-01 23:15"
-      },
-      {
-        "song": "重庆野玫瑰",
-        "peak": 14,
-        "peak_at": "2026-12-02 20:30"
       },
       {
         "song": "南屏晚钟",
@@ -171318,7 +171315,7 @@
     ]
   },
   "analysis": {
-    "generated_at": "2026-12-02 21:01",
+    "generated_at": "2026-12-02 21:02",
     "overview": "共 101 场活动 / 3237 个歌曲观测，正涨幅 1319（41%），显著带动≥20% 占 13%，平均 +0.4%、中位 -3.7%。",
     "morph_best": "歌舞剧·音乐剧（平均 +20.2%）",
     "morph_worst": "签唱会（平均 -17.5%）",
