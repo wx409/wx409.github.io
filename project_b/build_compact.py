@@ -843,6 +843,31 @@ def build_works():
 
 # ---------------------------------------------------------------- 页面 3：live
 
+def _load_city_aliases():
+    import json as _json
+    from pathlib import Path
+    p = Path(__file__).resolve().parent.parent / "data" / "city_aliases.json"
+    try:
+        d = _json.loads(p.read_text(encoding="utf-8"))
+        return d.get("aliases") or {}, set(d.get("non_city_keywords") or [])
+    except Exception:
+        return {}, set()
+
+
+def _norm_city(raw: str) -> str:
+    """城市名归一：去括号 → 查别名表 → 剔除场馆/非城市。"""
+    import re as _re
+    aliases, bad = _load_city_aliases()
+    s = str(raw or "").strip()
+    s = _re.sub(r"[（(].*?[）)]", "", s).strip()
+    if not s or s in ("—", "-", "nan"):
+        return ""
+    s = aliases.get(s, s)
+    if any(k in s for k in bad):
+        return ""
+    return s
+
+
 def live_data_blocks() -> dict:
     """live.html 一/二/三节的数据：城市清单、三层实测、同曲对照。全部现算，不读旧汇总。"""
     import json as _json
@@ -860,10 +885,8 @@ def live_data_blocks() -> dict:
             if not r or len(r) < 4:
                 continue
             when = r[2]
-            place = re.sub(r"[（(].*?[）)]", "", str(r[3] or "").strip()).strip()
-            if not place or place in ("—", "-"):
-                continue
-            if any(k in place for k in ("演播厅", "录制", "无固定", "体育中心", "剧院", "大剧院", "剧场")):
+            place = _norm_city(r[3])
+            if not place:
                 continue
             d = when.date() if hasattr(when, "date") else None
             if not d:
@@ -878,7 +901,8 @@ def live_data_blocks() -> dict:
         ws = wb["合并长表"]
         seen = set()
         for r in ws.iter_rows(min_row=2, values_only=True):
-            date, city, tour = str(r[1] or "")[:10], str(r[2] or "").strip(), str(r[0] or "").strip()
+            date, tour = str(r[1] or "")[:10], str(r[0] or "").strip()
+            city = _norm_city(r[2])
             if not date or not city or (date, city) in seen:
                 continue
             seen.add((date, city))
