@@ -55,10 +55,22 @@ def main() -> int:
     if XLSX is None:
         print("目录里没有日期命名的官方表")
         return 1
+    tables = sorted([f for f in XLSX_DIR.glob("*.xlsx") if re.match(r"^\d{4}\.\d{2}\.\d{2}\.xlsx$", f.name)])
     df = pd.read_excel(XLSX)
     df = df[df["音乐指数"].notna()].copy()
+    stale_days = 0
+    # 回退：最新表若是空的（采集器当天还没落表/指数未发布），往前找最近的有效表，最多 3 天
+    while df.empty and stale_days < 3:
+        tables = [x for x in tables if x.name != XLSX.name]
+        if not tables:
+            break
+        XLSX = tables[-1]
+        stale_days += 1
+        df = pd.read_excel(XLSX)
+        df = df[df["音乐指数"].notna()].copy()
+        print(f"回退到 {XLSX.name}（有指数 {len(df)} 行）")
     if df.empty:
-        print("官方表里没有带指数的行")
+        print("最近 3 天的官方表都没有带指数的行")
         return 1
 
     day = XLSX.stem.replace(".", "-")
@@ -76,6 +88,7 @@ def main() -> int:
             "yesterday_rank": num(r.get("昨日全站排名")),
             "listeners_now": num(r.get("当前收听人数")),
             "date": day,
+            "stale_days": stale_days,
             "source": "官方每日采集表（E:\\wx\\指数数据库）",
         })
     # 历史同时收听峰值（raw_latest 的 listeners 列）
@@ -100,6 +113,15 @@ def main() -> int:
         for x in rows:
             f.write(json.dumps(x, ensure_ascii=False) + "\n")
 
+    if stale_days:
+        try:
+            import subprocess, sys as _s
+            _s.run([sys.executable, "-X", "utf8", str(ROOT / "project_b" / "notify.py"),
+                    "指数快照：今日官方表尚未落表",
+                    f"最新有效表为 {day}（{len(rows)} 首有指数），已回退 {stale_days} 天。通常采集器 23:55 落表、00:10 补抓后恢复正常。"],
+                   cwd=str(ROOT), capture_output=True)
+        except Exception:
+            pass
     print(f"官方表 {len(df)} 行有指数 → 写出 {len(rows)} 首（日期 {day}）")
     for x in rows[:10]:
         print(f"  {x['song'][:16]:18} 指数 {int(x['index']):>5} 排名 {int(x['rank']) if x['rank'] else '—':>6} "
