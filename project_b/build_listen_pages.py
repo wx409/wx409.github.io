@@ -11,6 +11,7 @@ from __future__ import annotations
 import html
 import json
 from pathlib import Path
+from listen_extras import build_extra
 
 ROOT = Path(r"D:\wx409.github.io")
 OUT = ROOT / "listen"
@@ -86,6 +87,7 @@ def page(s):
         "video": {"@type": "VideoObject", "name": f"《{song}》", "embedUrl": f"https://player.bilibili.com/player.html?bvid={bv}"},
     }
 
+    extra = build_extra(song)
     return f"""<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -106,6 +108,7 @@ def page(s):
 <p class="note">{html.escape(s['note'])} 若嵌入被拦，请
 <a href="https://www.bilibili.com/video/{bv}" target="_blank" rel="noopener">直接在 B站 打开</a>。</p>
 {alt_html}
+{extra}
 {vocal_html}
 <p class="nfc">📱 这张 NFC 卡片贴到手机，会打开本页。内容随时更新，链接不变。</p>
 <p><a href="/">← 返回王晰数字档案</a> · <a href="/quotes.html">可引用金句</a> · <a href="/vocal.html">音域实测</a></p>
