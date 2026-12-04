@@ -87,6 +87,8 @@ def main() -> int:
             "yesterday_index": num(r.get("昨日音乐指数")),
             "yesterday_rank": num(r.get("昨日全站排名")),
             "listeners_now": num(r.get("当前收听人数")),
+            "history": (str(r.get("历史成绩")).replace("\n", "；").strip()
+                        if pd.notna(r.get("历史成绩")) else ""),
             "date": day,
             "stale_days": stale_days,
             "source": "官方每日采集表（E:\\wx\\指数数据库）",
