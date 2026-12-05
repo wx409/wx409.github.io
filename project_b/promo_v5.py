@@ -32,6 +32,17 @@ PY = __import__("sys").executable
 W, H = 1080, 1920
 
 
+
+def ensure_char_frames():
+    """角色 PNG 序列若不存在，从 char_alpha.mov 自动生成（省 160MB 常驻空间）。"""
+    frames = TMP / "char_frames"
+    if frames.exists() and any(frames.glob("*.png")):
+        return frames
+    frames.mkdir(parents=True, exist_ok=True)
+    run(["ffmpeg", "-y", "-i", str(BASE / "char_alpha.mov"),
+         "-vf", "crop=632:822:224:545,scale=540:-2,fps=12", "-frames:v", "96", str(frames / "%03d.png")])
+    return frames
+
 def run(cmd):
     r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="ignore")
     if r.returncode:
@@ -104,6 +115,7 @@ def tavern_seg(name, d, caption, vo_files, cap_y=830):
 
 
 def main():
+    ensure_char_frames()
     # 配音
     h = tts("先听这一句。王晰，多听有益。", TMP / "v5_h.mp3")
     c1 = tts("录音室版，最低 B1。", TMP / "v5_c1.mp3")
