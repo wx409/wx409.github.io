@@ -99,6 +99,9 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
     <div class="box span5"><h3>单曲爆点 Top10<span class="tag">金色=歌单内 · 青色=辐射带动</span></h3><div id="c_top" class="chart"></div></div>
     <div class="box span12" id="snapBox" style="margin-bottom:14px"><h3>今日指数快照 <span class="tag" id="snapDate">官方日表</span><span class="tag" style="margin-left:6px">每日 23:58</span></h3>
 <div id="snapshot-table" class="snap-wrap">加载中…</div></div>
+<div class="box span12" id="extBox" style="margin-bottom:14px"><h3>官方数据雷达 <span class="tag" id="extDate">—</span></h3>
+<div id="extStats" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;font-size:13px;color:#cdd6e6">加载中…</div></div>
+
 
 <div class="box span3"><h3>效应模式分布<span class="tag" id="patternTag">—</span></h3><div id="c_pattern" class="chart"></div></div>
     <div class="box span4"><h3>广州按巡次曲线<span class="tag" id="gzTag">按巡次对比</span></h3><div id="c_gz" class="chart"></div></div>
@@ -283,10 +286,11 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
     rows.sort(function(a,b){return (a.rank||1e9)-(b.rank||1e9);});
     var date=(rows[0].date||'');
     var dEl=document.getElementById('snapDate'); if(dEl) dEl.textContent='官方日表 '+date;
-    var total=rows.reduce(function(s,x){return s+(x.listeners_now||0);},0);
+    var terms=0;
+    rows.forEach(function(x){ var m=(x.history||'').match(/历史在榜\s*(\d+)\s*期/g)||[]; m.forEach(function(s){ terms+=parseInt(s.replace(/\D/g,''),10)||0; }); });
     var h='<div class="snap-head">';
-    h+='<div class="snap-kpi">有指数曲目<b>'+rows.length+'</b></div>';
-    h+='<div class="snap-kpi">当前收听合计<b>'+n(total)+'</b> 人</div>';
+    h+='<div class="snap-kpi">今日有指数<b>'+rows.length+'</b> 首</div>';
+    h+='<div class="snap-kpi">历史在榜合计<b>'+terms+'</b> 期</div>';
     h+='<div class="snap-kpi">最高指数<b>'+n(Math.max.apply(null,rows.map(function(x){return x.index||0;})))+'</b></div>';
     h+='<div style="color:#8c98b0;font-size:12px">数据日期 '+date+' ｜ 来源：QQ 音乐官方采集表（每日 23:58 读取）</div></div>';
     h+='<table class="snap-table"><thead><tr>'+['曲目','音乐指数','全站排名','昨日音乐指数','当前收听'].map(function(x){return '<th>'+x+'</th>';}).join('')+'</tr></thead><tbody>';
@@ -330,6 +334,26 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
     var at=document.getElementById('attrTime'); if(at) at.textContent='数据截至 '+(d.timestamp||d.last_update||'');
     var gd=document.getElementById('genDate'); if(gd) gd.textContent=(d.timestamp||d.last_update||'');
   }).catch(function(){});
+})();
+</script>
+
+<script>
+(function(){
+  function n(v){ return (v===null||v===undefined)?'—':Number(v).toLocaleString(); }
+  fetch('../data/external_stats.json?t='+Date.now()).then(function(r){return r.json();}).then(function(d){
+    var host=document.getElementById('extStats'); if(!host) return;
+    var w=d.weibo||{}, b=d.bili||{}, q=d.qq||{};
+    var vids=(b.videos||[]).map(function(v){
+      return '<div style="color:#8c98b0;font-size:12px;margin-top:4px">'+ (v.title||'').slice(0,26) +' · 播放 '+n(v.view)+' · 弹幕 '+n(v.danmaku)+'</div>';
+    }).join('');
+    var h='';
+    h+='<div class="snap-kpi">微博粉丝<b>'+n(w.followers)+'</b><div style="color:#8c98b0;font-size:11.5px">关注 '+n(w.following)+' · 微博 '+n(w.posts)+'</div></div>';
+    h+='<div class="snap-kpi">B站粉丝<b>'+n(b.followers)+'</b><div style="color:#8c98b0;font-size:11.5px">官方账号</div></div>';
+    h+='<div class="snap-kpi">QQ音乐历史最高<b>第 '+n(q.best_rank)+' 位</b><div style="color:#8c98b0;font-size:11.5px">在榜合计 '+n(q.terms)+' 期</div></div>';
+    h+='<div style="grid-column:1/-1;color:#8c98b0;font-size:12px">B站官方最近投稿（播放/弹幕）'+vids+'</div>';
+    host.innerHTML=h;
+    var el=document.getElementById('extDate'); if(el) el.textContent=(d.generated_at||'');
+  }).catch(function(){ var h=document.getElementById('extStats'); if(h) h.textContent='暂无数据'; });
 })();
 </script>
 </body>
