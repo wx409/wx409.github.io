@@ -365,6 +365,8 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
     }
     host.innerHTML=h;
     var el=document.getElementById('extDate'); if(el) el.textContent=(d.generated_at||'');
-  }).catch(function(){ var h=document.getElementById('extStats'); if(h) h.textContent='暂无数据'; });</script>
+  }).catch(function(){ var h=document.getElementById('extStats'); if(h) h.textContent='暂无数据'; });
+})();
+</script>
 </body>
 </html>
