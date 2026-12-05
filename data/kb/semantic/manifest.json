@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-05 00:14:37",
+ "generated_at": "2026-12-05 14:01:28",
  "model": "BAAI/bge-small-zh-v1.5",
  "dim": 512,
  "quant": "int8 scale=127",
- "doc_count": 5799,
+ "doc_count": 5798,
  "topk": 8,
- "size_bytes": 2969088,
+ "size_bytes": 2968576,
  "types": {
   "album": 9,
   "city": 22,
@@ -16,7 +16,7 @@
   "person": 2,
   "qa": 101,
   "quote": 7,
-  "relation": 2240,
+  "relation": 2239,
   "show": 70,
   "song": 726,
   "tavern": 106,

@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-05T00:27:38",
+ "generated_at": "2026-12-05T14:15:39",
  "stat": {
-  "generated_at": "2026-12-05T00:27:38",
+  "generated_at": "2026-12-05T14:15:38",
   "songs_total": 292,
   "own_released": 52,
   "covers": 240,
@@ -168,30 +168,48 @@
   "rows": [
    {
     "song": "让她降落",
-    "versions": 22,
+    "versions": 24,
     "low_median": 91.8,
-    "low_iqr": 9.1,
+    "low_iqr": 9.3,
     "low_range": 35.2,
     "high_median": 670.9,
-    "low_cv": 0.0895
+    "low_cv": 0.087
    },
    {
     "song": "Your Man",
-    "versions": 18,
-    "low_median": 90.5,
-    "low_iqr": 2.8,
+    "versions": 22,
+    "low_median": 90.8,
+    "low_iqr": 2.9,
     "low_range": 51.0,
-    "high_median": 861.2,
-    "low_cv": 0.1743
+    "high_median": 857.1,
+    "low_cv": 0.1635
    },
    {
     "song": "花儿为什么这样红",
-    "versions": 15,
+    "versions": 16,
     "low_median": 73.0,
-    "low_iqr": 1.0,
+    "low_iqr": 0.8,
     "low_range": 23.1,
-    "high_median": 631.1,
-    "low_cv": 0.0702
+    "high_median": 655.5,
+    "low_cv": 0.0681
+   },
+   {
+    "song": "像雾像雨又像风",
+    "versions": 16,
+    "low_median": 86.6,
+    "low_iqr": 23.4,
+    "low_range": 37.5,
+    "high_median": 353.5,
+    "low_cv": 0.1426
+   },
+   {
+    "song": "一生守候",
+    "versions": 15,
+    "low_median": 78.4,
+    "low_iqr": 14.3,
+    "low_range": 33.3,
+    "high_median": 814.8,
+    "low_cv": 0.115
    },
    {
     "song": "雪地里寄不出的求救信",
@@ -203,49 +221,49 @@
     "low_cv": 0.1772
    },
    {
-    "song": "像雾像雨又像风",
-    "versions": 14,
-    "low_median": 84.8,
-    "low_iqr": 25.9,
-    "low_range": 37.5,
-    "high_median": 326.2,
-    "low_cv": 0.1497
-   },
-   {
-    "song": "一生守候",
-    "versions": 13,
-    "low_median": 78.2,
-    "low_iqr": 17.2,
-    "low_range": 33.3,
-    "high_median": 394.8,
-    "low_cv": 0.1215
-   },
-   {
     "song": "心动",
-    "versions": 10,
+    "versions": 12,
     "low_median": 99.0,
-    "low_iqr": 15.7,
+    "low_iqr": 17.7,
     "low_range": 54.8,
-    "high_median": 379.0,
-    "low_cv": 0.17
+    "high_median": 420.0,
+    "low_cv": 0.1686
    },
    {
     "song": "女人花",
-    "versions": 10,
-    "low_median": 78.9,
-    "low_iqr": 6.9,
+    "versions": 11,
+    "low_median": 78.3,
+    "low_iqr": 5.9,
     "low_range": 44.2,
-    "high_median": 601.1,
-    "low_cv": 0.1359
+    "high_median": 612.4,
+    "low_cv": 0.1316
+   },
+   {
+    "song": "情网",
+    "versions": 11,
+    "low_median": 78.0,
+    "low_iqr": 32.6,
+    "low_range": 37.6,
+    "high_median": 695.5,
+    "low_cv": 0.1797
    },
    {
     "song": "再见我的爱人",
-    "versions": 9,
-    "low_median": 82.4,
-    "low_iqr": 21.5,
+    "versions": 10,
+    "low_median": 79.7,
+    "low_iqr": 20.4,
     "low_range": 24.8,
-    "high_median": 706.4,
-    "low_cv": 0.1203
+    "high_median": 711.2,
+    "low_cv": 0.1207
+   },
+   {
+    "song": "月半弯",
+    "versions": 10,
+    "low_median": 98.8,
+    "low_iqr": 25.5,
+    "low_range": 33.3,
+    "high_median": 648.6,
+    "low_cv": 0.1364
    },
    {
     "song": "哭砂",
@@ -257,15 +275,6 @@
     "low_cv": 0.1529
    },
    {
-    "song": "月半弯",
-    "versions": 9,
-    "low_median": 98.9,
-    "low_iqr": 24.3,
-    "low_range": 33.3,
-    "high_median": 503.7,
-    "low_cv": 0.1306
-   },
-   {
     "song": "夜色",
     "versions": 9,
     "low_median": 110.9,
@@ -275,13 +284,22 @@
     "low_cv": 0.1833
    },
    {
-    "song": "情网",
+    "song": "平凡又美好的晚上",
     "versions": 9,
-    "low_median": 105.9,
-    "low_iqr": 32.9,
-    "low_range": 34.8,
-    "high_median": 621.6,
-    "low_cv": 0.1698
+    "low_median": 80.9,
+    "low_iqr": 3.0,
+    "low_range": 5.4,
+    "high_median": 518.4,
+    "low_cv": 0.0222
+   },
+   {
+    "song": "橄榄树",
+    "versions": 8,
+    "low_median": 101.2,
+    "low_iqr": 19.8,
+    "low_range": 39.9,
+    "high_median": 901.7,
+    "low_cv": 0.169
    },
    {
     "song": "亲爱的中国，我的爱",
@@ -320,13 +338,13 @@
     "low_cv": 0.0636
    },
    {
-    "song": "橄榄树",
+    "song": "Close to You",
     "versions": 7,
-    "low_median": 102.0,
-    "low_iqr": 8.6,
-    "low_range": 38.7,
-    "high_median": 881.1,
-    "low_cv": 0.134
+    "low_median": 77.3,
+    "low_iqr": 8.1,
+    "low_range": 9.7,
+    "high_median": 879.1,
+    "low_cv": 0.0517
    },
    {
     "song": "茕茕",
@@ -363,24 +381,6 @@
     "low_range": 22.2,
     "high_median": 373.0,
     "low_cv": 0.0793
-   },
-   {
-    "song": "Close to You",
-    "versions": 6,
-    "low_median": 78.5,
-    "low_iqr": 8.5,
-    "low_range": 9.7,
-    "high_median": 880.1,
-    "low_cv": 0.0555
-   },
-   {
-    "song": "平凡又美好的晚上",
-    "versions": 6,
-    "low_median": 80.8,
-    "low_iqr": 0.6,
-    "low_range": 5.1,
-    "high_median": 519.4,
-    "low_cv": 0.0191
    },
    {
     "song": "南屏晚钟",
@@ -435,6 +435,15 @@
     "low_range": 46.4,
     "high_median": 725.8,
     "low_cv": 0.2214
+   },
+   {
+    "song": "Autumn Leaves",
+    "versions": 5,
+    "low_median": 73.0,
+    "low_iqr": 5.6,
+    "low_range": 16.0,
+    "high_median": 556.9,
+    "low_cv": 0.0757
    },
    {
     "song": "Yesterday Once More",
@@ -516,15 +525,6 @@
     "low_range": 21.3,
     "high_median": 395.3,
     "low_cv": 0.1181
-   },
-   {
-    "song": "美酒加咖啡",
-    "versions": 4,
-    "low_median": 110.8,
-    "low_iqr": 33.2,
-    "low_range": 56.3,
-    "high_median": 355.9,
-    "low_cv": 0.1988
    }
   ],
   "low_cv_median": 0.1234,
@@ -534,11 +534,11 @@
   "own_live_low_median": 88.1,
   "cover_live_low_median": 86.7,
   "own_n": 51,
-  "cover_n": 473,
+  "cover_n": 474,
   "female_origin_covers": {
    "橄榄树": {
     "orig": "齐豫",
-    "live_low_median": 102.0
+    "live_low_median": 101.2
    },
    "心动": {
     "orig": "陈洁仪",
@@ -562,7 +562,7 @@
    },
    "月半弯": {
     "orig": "陈坤/张学友（男）",
-    "live_low_median": 98.9
+    "live_low_median": 98.8
    },
    "再见我的爱（Goodbye My Love）": {
     "orig": "邓丽君",
