@@ -46,6 +46,8 @@ HOST = "wx409.github.io"
 SITE = f"https://{HOST}"
 ENDPOINT = "https://api.indexnow.org/indexnow"
 MAX_PER_REQUEST = 10000  # 协议上限
+MAX_PER_RUN = 40         # 每次最多提交：把预算留给真正更新的页
+STATE = ROOT / "temp" / "indexnow_state.json"   # url -> 内容 sha1（已提交状态）
 
 
 def sitemap_urls() -> list[str]:
@@ -79,6 +81,56 @@ def changed_urls() -> list[str]:
     except Exception:
         pass
     return sorted(hubs)
+
+
+def _url_to_file(u: str) -> Path | None:
+    """把站点 URL 映射到本地文件，用于内容哈希。"""
+    from urllib.parse import unquote
+    path = unquote(u.split(HOST, 1)[-1]).split("?")[0].split("#")[0]
+    if path in ("", "/"):
+        path = "/index.html"
+    f = ROOT / path.lstrip("/")
+    if f.is_dir():
+        f = f / "index.html"
+    return f if f.exists() else None
+
+
+def _file_hash(f: Path) -> str:
+    import hashlib
+    return hashlib.sha256(f.read_bytes()).hexdigest()[:16]
+
+
+def filter_unsubmitted(urls: list[str]) -> tuple[list[str], int]:
+    """只保留内容自上次提交后发生变化的 URL；返回 (待提交, 跳过数)。"""
+    try:
+        state = json.loads(STATE.read_text(encoding="utf-8")) if STATE.exists() else {}
+    except Exception:
+        state = {}
+    keep, skipped = [], 0
+    for u in urls:
+        f = _url_to_file(u)
+        if not f:
+            keep.append(u)   # 本地找不到（如 feed.xml）就照旧提交
+            continue
+        h = _file_hash(f)
+        if state.get(u) == h:
+            skipped += 1
+            continue
+        keep.append(u)
+    return keep, skipped
+
+
+def save_state(urls: list[str]) -> None:
+    try:
+        state = json.loads(STATE.read_text(encoding="utf-8")) if STATE.exists() else {}
+    except Exception:
+        state = {}
+    for u in urls:
+        f = _url_to_file(u)
+        if f:
+            state[u] = _file_hash(f)
+    STATE.parent.mkdir(parents=True, exist_ok=True)
+    STATE.write_text(json.dumps(state, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
 def _enc(u: str) -> str:
@@ -153,6 +205,12 @@ def main() -> int:
 
     print(f"[IndexNow] 目标 {len(urls)} 条（来源：{source}"
           f"{'，过滤 ' + args.only if args.only else ''}）")
+    if not args.all and not args.file:
+        urls, skipped = filter_unsubmitted(urls)
+        print(f"[IndexNow] 去重：跳过未变化 {skipped} 条，剩 {len(urls)} 条")
+        if len(urls) > MAX_PER_RUN:
+            print(f"[IndexNow] 限量：本次只提交前 {MAX_PER_RUN} 条（其余留待下次）")
+            urls = urls[:MAX_PER_RUN]
     if args.dry_run:
         for u in urls[:10]:
             print("   ", u)
@@ -169,7 +227,10 @@ def main() -> int:
         if not ok:
             failed.extend(chunk)
 
-    print(f"[IndexNow] 完成：成功 {len(urls) - len(failed)}/{len(urls)}")
+    ok_urls = [u for u in urls if u not in failed]
+    if ok_urls:
+        save_state(ok_urls)
+    print(f"[IndexNow] 完成：成功 {len(ok_urls)}/{len(urls)}（已记录内容哈希，下次未变不再重提）")
     return 0 if not failed else 1
 
 

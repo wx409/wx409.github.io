@@ -202,3 +202,17 @@
 2. **巡演场次** → 查 `王晰巡演歌单长表_单一事实源.xlsx`，目录 `<巡次>\<YYYYMMDD>_<城市>\`
 3. 两个表都查不到 → 保持 `未标注/`，并在 `data/未知归位报告.json` 记录，不猜
 4. 外部证据优先级：长表/活动表 > B站投稿日（±60 天）> 文件名日期 > 曲目唯一匹配
+
+## 14. llms.txt 与 IndexNow 的硬规则（2026-12-05）
+
+1. **llms.txt 禁止手写数字**：由 `E:\wx\论文素材_王晰作传\基线口径\generate_llms.py` 从
+   `data/calibers.json`（SSOT）派生；calibers 由 `build_calibers.py` 从数据计算。改数字 = 改数据源，不是改文本。
+2. **场次口径**：`shows_tour`(59) 与 `shows_all`(64 = 巡演 59 + 签唱会 5) 必须成对出现；
+   另有 1 场新歌分享会（2021-12-18 重庆）单独计数，不并入全站。**禁止**再用「65 场」当对外全站口径。
+3. **指数覆盖天数**：按 `E:\wx\wx_textmine_out\music_index_long.csv` 唯一日期派生（当前 1370，2022-12-31 至 2026-12-04）。
+   若对外采用其他数字（如 1353），必须在 `calibers.json` 的 note 里写清剔除规则与来源，禁止口头改数。
+4. **IndexNow 只提交变更页 + 枢纽页**，`--all` 仅限首次接入/结构大修；
+   每次提交前按页面内容 sha256 去重（`temp/indexnow_state.json`），单次上限 40 条。
+5. **Bing Sitemaps 栏只放根 sitemap.xml**；任何单个 HTML 页面不得作为 sitemap 提交。
+6. 每次改完都要跑一次 dry-run 确认目标条数，再提交。
+
