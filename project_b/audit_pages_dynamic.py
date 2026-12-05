@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import re
 from datetime import datetime
+from urllib.parse import unquote
 from pathlib import Path
 
 import pandas as pd
@@ -35,7 +36,7 @@ def url_to_file(u: str) -> Path | None:
     u = str(u).strip()
     if not u.startswith("http"):
         return None
-    path = u.split("wx409.github.io", 1)[-1].split("?")[0].split("#")[0]
+    path = unquote(u.split("wx409.github.io", 1)[-1]).split("?")[0].split("#")[0]
     if path in ("", "/"):
         path = "/index.html"
     local = ROOT / path.lstrip("/")
