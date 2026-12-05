@@ -2849,8 +2849,6 @@ h2.chart-title{font-size:15px;font-weight:600}
 .trend-share-label{font-size:11px;color:#8b92b9;width:42px;text-align:right;font-variant-numeric:tabular-nums;}
 .daily-trend-card{background:rgba(0,210,255,0.03);border:1px solid rgba(0,210,255,0.10);border-radius:10px;padding:14px 18px;margin-bottom:16px;}
 .daily-trend-header{font-size:13px;color:#00d2ff;font-weight:600;margin-bottom:10px;}
-.daily-duo{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;align-items:start;}
-@media(max-width:760px){.daily-duo{grid-template-columns:1fr;}}
 .daily-trend-list{display:flex;flex-wrap:wrap;gap:10px 24px;}
 .trend-badge{font-size:11px;padding:2px 6px;border-radius:4px;font-variant-numeric:tabular-nums;}
 .pulse-badge{font-size:11px;padding:2px 6px;border-radius:4px;font-variant-numeric:tabular-nums;}
@@ -3087,20 +3085,13 @@ __GEO_SUMMARY__
       </span>
     </div>
   </div>
-  <div class="daily-duo">
   <div class="daily-trend-card" id="dailyTrendCard">
     <div class="daily-trend-header">今日收听份额（全量 · 含🆕新上榜）</div>
     <div class="daily-trend-list" id="dailyTrendList"></div>
     <div id="dailySampleCtx" style="display:none;color:#8b96ad;font-size:12px;margin:4px 0 2px"></div><div id="dailySampleTag" style="display:none;color:#e0b95a;font-size:12px;margin:2px 0 6px"></div><div class="daily-trend-empty" id="dailyTrendEmpty" style="display:none;color:#5a6b8c;padding:12px;font-size:12px;text-align:center;">今日活跃歌曲样本过小（&lt;10 首），份额结构无统计意义，暂不展示。</div>
   </div>
-  <div class="daily-trend-card" id="indexRankCard">
-    <div class="daily-trend-header">今日指数排行（官方日表 · 含无收听数据曲目）</div>
-    <div class="daily-trend-list" id="indexRankList" style="display:block;font-size:13px;color:#cdd6e6">加载中…</div>
-    <div style="color:#8b96ad;font-size:12px;margin-top:8px" id="indexRankMeta"></div>
-  </div>
-  </div>
   <div class="daily-trend-card" id="monthlyCard" style="margin-top:14px;">
-    <div class="daily-trend-header">📅 当月榜单 · <span id="monthLabel">--</span>（新上榜排行 / 日均指数 Top / 收听峰值 Top）<span style="font-weight:400;color:#8b96ad;font-size:12px;margin-left:8px">口径：音乐指数当日值（官方次日以「昨日音乐指数」回填）· 收听峰值为晚间批次</span></div>
+    <div class="daily-trend-header">📅 当月榜单 · <span id="monthLabel">--</span>（新上榜排行 / 日均指数 Top / 收听峰值 Top）</div>
     <div id="monthlyBody" style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:10px 2px;"></div>
   </div>
   <div class="micro-trend-box" id="microTrendBox">
@@ -4815,33 +4806,7 @@ else{
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
 })();
-</script>
-<script>
-// 今日指数排行：指数与收听是两列；收听未公布（null）也照样上榜
-(function(){
-  function fmt(v){ return (v===null||v===undefined)?'—':Number(v).toLocaleString(); }
-  fetch('../data/qq_index_live.json?t='+Date.now()).then(function(r){return r.json();}).then(function(rows){
-    var host=document.getElementById('indexRankList'); if(!host) return;
-    rows=(rows||[]).filter(function(x){return x && typeof x.index==='number';});
-    if(!rows.length){ host.innerHTML='<div style="color:#8b96ad">暂无数据</div>'; return; }
-    rows.sort(function(a,b){return (b.index||0)-(a.index||0);});
-    var h='<div style="display:grid;grid-template-columns:20px minmax(0,1fr) 64px 80px 48px;gap:8px;color:#8b96ad;font-size:11px;padding:2px 0 4px;border-bottom:1px solid rgba(255,255,255,.12)"><span>#</span><span>曲目</span><span style="text-align:right">指数</span><span style="text-align:right">全站排名</span><span style="text-align:right">收听</span></div>';
-    rows.forEach(function(r,i){
-      var noListen=(r.listeners_now==null);
-      h+='<div style="display:grid;grid-template-columns:20px minmax(0,1fr) 64px 80px 48px;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.06)">'
-       + '<span style="color:#5a6b8c">'+(i+1)+'</span>'
-       + '<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+r.song+(noListen?' <span title="该曲有指数但官方未公布当前收听人数" style="color:#e0b95a;font-size:10.5px;border:1px solid rgba(224,185,90,.4);border-radius:3px;padding:0 3px">无收听</span>':'')+'</span>'
-       + '<span style="text-align:right;color:#e0b95a">'+fmt(r.index)+'</span>'
-       + '<span style="text-align:right;color:#8b96ad;font-size:12px">'+(r.rank?fmt(r.rank):'—')+'</span>'
-       + '<span style="text-align:right">'+fmt(r.listeners_now)+'</span></div>';
-    });
-    host.innerHTML=h;
-    var m=document.getElementById('indexRankMeta');
-    if(m) m.textContent='数据日期 '+(rows[0].date||'')+' ｜ 每日 23:58 读取官方采集表 ｜ 指数与收听是两列，收听未公布时显示「—」';
-  }).catch(function(){ var h=document.getElementById('indexRankList'); if(h) h.textContent='暂无数据'; });
-})();
-</script>
-</body>
+</script></body>
 </html>
 """
 
