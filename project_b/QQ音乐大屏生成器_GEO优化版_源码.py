@@ -4829,7 +4829,7 @@ else{
       var noListen=(r.listeners_now==null);
       h+='<div style="display:grid;grid-template-columns:20px minmax(0,1fr) 64px 80px 48px;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.06)">'
        + '<span style="color:#5a6b8c">'+(i+1)+'</span>'
-       + '<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+r.song+(noListen?' <span title="该曲有指数但官方未公布当前收听人数" style="color:#e0b95a;font-size:10.5px;border:1px solid rgba(224,185,90,.4);border-radius:3px;padding:0 3px">无收听</span>':'')+'</span>'
+       + '<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+r.song+(noListen?' <span title="该曲有指数，但官方未公布当前收听人数" style="color:#8b96ad;font-size:10.5px;border:1px solid rgba(139,150,173,.35);border-radius:3px;padding:0 3px">无收听数据</span>':'')+'</span>'
        + '<span style="text-align:right;color:#e0b95a">'+fmt(r.index)+'</span>'
        + '<span style="text-align:right;color:#8b96ad;font-size:12px">'+(r.rank?fmt(r.rank):'—')+'</span>'
        + '<span style="text-align:right">'+fmt(r.listeners_now)+'</span></div>';
