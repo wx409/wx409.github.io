@@ -342,19 +342,29 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
   function n(v){ return (v===null||v===undefined)?'—':Number(v).toLocaleString(); }
   fetch('../data/external_stats.json?t='+Date.now()).then(function(r){return r.json();}).then(function(d){
     var host=document.getElementById('extStats'); if(!host) return;
+    function n(v){ return (v===null||v===undefined)?'—':Number(v).toLocaleString(); }
     var w=d.weibo||{}, b=d.bili||{}, q=d.qq||{};
-    var vids=(b.videos||[]).map(function(v){
-      return '<div style="color:#8c98b0;font-size:12px;margin-top:4px">'+ (v.title||'').slice(0,26) +' · 播放 '+n(v.view)+' · 弹幕 '+n(v.danmaku)+'</div>';
-    }).join('');
     var h='';
     h+='<div class="snap-kpi">微博粉丝<b>'+n(w.followers)+'</b><div style="color:#8c98b0;font-size:11.5px">关注 '+n(w.following)+' · 微博 '+n(w.posts)+'</div></div>';
     h+='<div class="snap-kpi">B站粉丝<b>'+n(b.followers)+'</b><div style="color:#8c98b0;font-size:11.5px">官方账号</div></div>';
     h+='<div class="snap-kpi">QQ音乐历史最高<b>第 '+n(q.best_rank)+' 位</b><div style="color:#8c98b0;font-size:11.5px">在榜合计 '+n(q.terms)+' 期</div></div>';
-    h+='<div style="grid-column:1/-1;color:#8c98b0;font-size:12px">B站官方最近投稿（播放/弹幕）'+vids+'</div>';
+    if((q.best1||[]).length){
+      h+='<div class="snap-kpi">拿过第 1 的歌<b>'+q.best1.map(function(x){return x[0]+'<span style="color:#8c98b0;font-size:11.5px">（'+x[1].join('/')+'）</span>';}).join('、')+'</b></div>';
+    }
+    if((q.top||[]).length){
+      h+='<div style="grid-column:1/-1"><div style="color:#8c98b0;font-size:12px;margin-bottom:4px">今日指数 Top（发行年）</div>'+
+        q.top.map(function(x){return '<span style="display:inline-block;margin:0 12px 4px 0">'+x.song+' <b style="color:#e0b95a">'+n(x.index)+'</b><span style="color:#8c98b0">（'+(x.year||'单曲')+'）</span></span>';}).join('')+'</div>';
+    }
+    if((q.long_tail||[]).length){
+      h+='<div style="grid-column:1/-1"><div style="color:#8c98b0;font-size:12px;margin-bottom:4px">长尾曲目（在榜 ≥20 期）</div>'+
+        q.long_tail.slice(0,6).map(function(x){return '<span style="display:inline-block;margin:0 12px 4px 0">'+x.song+' <b>'+x.terms+'</b> 期</span>';}).join('')+'</div>';
+    }
+    var lp=(w.latest_posts||[])[0];
+    if(lp){
+      h+='<div style="grid-column:1/-1;color:#8c98b0;font-size:12px">最新微博（'+ (lp.created||'').slice(4,10) +'）：'+ (lp.text||'').slice(0,40) +'… 转 '+n(lp.reposts)+' / 评 '+n(lp.comments)+' / 赞 '+n(lp.likes)+'</div>';
+    }
     host.innerHTML=h;
     var el=document.getElementById('extDate'); if(el) el.textContent=(d.generated_at||'');
-  }).catch(function(){ var h=document.getElementById('extStats'); if(h) h.textContent='暂无数据'; });
-})();
-</script>
+  }).catch(function(){ var h=document.getElementById('extStats'); if(h) h.textContent='暂无数据'; });</script>
 </body>
 </html>
