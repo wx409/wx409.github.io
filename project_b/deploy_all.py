@@ -182,9 +182,8 @@ COMMIT_MSG = "自动部署: 数据更新 ({ts})"
 # IndexNow：部署后通知 Bing/Yandex 即时抓取（key 为公开验证文件，协议要求公开）
 INDEXNOW_KEY_FILE = ROOT / "e3f1a2b4c5d6e7f8a9b0c1d2e3f4a5b6.txt"
 INDEXNOW_URLS = [
-    # 枢纽页：其中 sitemap.xml 会让引擎顺藤摸瓜覆盖全部详情页
+    # 枢纽页：只提交页面 URL；sitemap.xml 只放 Bing Sitemaps，不走 IndexNow
     "https://wx409.github.io/",
-    "https://wx409.github.io/sitemap.xml",
     "https://wx409.github.io/feed.xml",
     "https://wx409.github.io/entity_index.json",
     # 对外主入口（精简版 7 页，2026-09-13 瘦身 2.0）
@@ -243,7 +242,7 @@ def indexnow_targets() -> list[str]:
 
 INDEXNOW_MARK = ROOT / "temp" / "indexnow_last_sha.txt"
 HUB_URLS = ("https://wx409.github.io/", "https://wx409.github.io/index.html",
-            "https://wx409.github.io/sitemap.xml", "https://wx409.github.io/feed.xml")
+            "https://wx409.github.io/feed.xml")
 
 
 def indexnow_changed_targets() -> list[str]:

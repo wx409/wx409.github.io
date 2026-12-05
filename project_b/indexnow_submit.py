@@ -5,11 +5,14 @@
 与 deploy_all.py 里逐条 GET 的老实现相比，本脚本走官方推荐的 **POST 批量接口**：
     POST https://api.indexnow.org/indexnow
     {"host": "...", "key": "...", "keyLocation": "https://.../<key>.txt", "urlList": [...]}
-协议单次最多 10,000 条 URL，本机 sitemap 约 250 条 → 一次请求搞定。
+
+默认只提交 **本次 git 变更页 + 枢纽页**，不提交 sitemap 全量。
+`--all` 只在首次接入或站点结构大修时使用；每日全量重提会稀释 Bing 抓取预算。
 
 用法（工作目录 = D:\\wx409.github.io）：
     python -X utf8 project_b\\indexnow_submit.py --dry-run   # 只看会提交哪些
-    python -X utf8 project_b\\indexnow_submit.py             # 真提交
+    python -X utf8 project_b\\indexnow_submit.py             # 真提交（变更页+枢纽）
+    python -X utf8 project_b\\indexnow_submit.py --all       # 全量（慎用）
     python -X utf8 project_b\\indexnow_submit.py --only tavern/ep
     python -X utf8 project_b\\indexnow_submit.py --file urls.txt
 
@@ -23,6 +26,7 @@ import argparse
 import json
 import random
 import re
+import subprocess
 import sys
 import time
 import urllib.error
@@ -48,6 +52,33 @@ def sitemap_urls() -> list[str]:
     xml = SITEMAP.read_text(encoding="utf-8")
     urls = [u.strip() for u in re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", xml)]
     return sorted(dict.fromkeys(urls))
+
+
+def changed_urls() -> list[str]:
+    """只取最近一次提交改过的页面 + 枢纽页；默认不碰 sitemap 全量。"""
+    hubs = {"https://wx409.github.io/", "https://wx409.github.io/index.html",
+            "https://wx409.github.io/feed.xml"}
+    try:
+        r = subprocess.run(["git", "diff", "--name-only", "HEAD~1", "HEAD"],
+                           cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
+        files = [x.strip() for x in (r.stdout or "").splitlines() if x.strip()]
+        r2 = subprocess.run(["git", "status", "--porcelain"], cwd=ROOT,
+                            capture_output=True, text=True, encoding="utf-8")
+        for line in (r2.stdout or "").splitlines():
+            if len(line) > 3:
+                files.append(line[3:].strip())
+        for f in files:
+            if not f.endswith(".html") or f.startswith(("project_b/", "docs/", "tools/", "temp/")):
+                continue
+            if f == "index.html":
+                hubs.add("https://wx409.github.io/")
+            elif f == "dashboard/index.html":
+                hubs.add("https://wx409.github.io/dashboard/")
+            else:
+                hubs.add("https://wx409.github.io/" + f.replace("index.html", ""))
+    except Exception:
+        pass
+    return sorted(hubs)
 
 
 def _enc(u: str) -> str:
@@ -92,14 +123,22 @@ def post_batch(urls: list[str], key: str, key_location: str, retries: int = 3) -
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="IndexNow 批量提交（读 sitemap 单一事实源）")
+    ap = argparse.ArgumentParser(description="IndexNow 批量提交（默认变更页 + 枢纽页）")
     ap.add_argument("--dry-run", action="store_true", help="只打印目标，不提交")
+    ap.add_argument("--all", action="store_true", help="提交 sitemap 全量（慎用）")
     ap.add_argument("--only", default="", help="只提交 URL 含该子串的条目，如 tavern/ep")
     ap.add_argument("--file", default="", help="改用指定 URL 清单（每行一个）")
     args = ap.parse_args()
 
-    urls = ([ln.strip() for ln in Path(args.file).read_text(encoding="utf-8").splitlines() if ln.strip()]
-            if args.file else sitemap_urls())
+    if args.file:
+        urls = [ln.strip() for ln in Path(args.file).read_text(encoding="utf-8").splitlines() if ln.strip()]
+        source = args.file
+    elif args.all:
+        urls = sitemap_urls()
+        source = "sitemap.xml（--all）"
+    else:
+        urls = changed_urls()
+        source = "本次变更页 + 枢纽页"
     if args.only:
         urls = [u for u in urls if args.only in u]
     if not urls:
@@ -112,7 +151,7 @@ def main() -> int:
     key = KEY_FILE.read_text(encoding="utf-8").strip()
     key_location = f"{SITE}/{KEY_FILE.name}"
 
-    print(f"[IndexNow] 目标 {len(urls)} 条（来源：{'sitemap.xml' if not args.file else args.file}"
+    print(f"[IndexNow] 目标 {len(urls)} 条（来源：{source}"
           f"{'，过滤 ' + args.only if args.only else ''}）")
     if args.dry_run:
         for u in urls[:10]:
