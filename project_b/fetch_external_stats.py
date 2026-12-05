@@ -1,16 +1,22 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""fetch_external_stats.py —— 抓「王晰」的外部官方实时数据（微博/B站/QQ音乐）
+"""fetch_external_stats.py —— 抓「王晰」外部官方实时数据，并留存历史档案
 
-输出 data/external_stats.json，供 analysis-board 的「官方数据雷达」面板读取：
-  weibo: 粉丝数 / 关注 / 微博数（官方账号 uid 1292815744）
-  bili : 官方账号粉丝数（mid 3493257487059302）+ 最近 3 条官方投稿的播放/弹幕/点赞
-  qq   : 当日有指数曲目数、历史在榜期数合计、历史最高排名
+产出：
+  data/external_stats.json                        看板面板用（最新一次）
+  E:\\wx\\index_records\\外部数据档案\\daily\\YYYY-MM-DD.json   每日完整快照
+  E:\\wx\\index_records\\外部数据档案\\daily\\YYYY-MM-DD.csv    当日逐曲明细
+  E:\\wx\\index_records\\外部数据档案\\README.md                档案说明
 
-体积小、每天都可跑；失败项留空并记 error，不伪造数字。
+抓取口径：
+  微博  uid=1292815744（官方账号）：粉丝/关注/微博数 + 最近 3 条微博互动
+  B站   mid=3493257487059302（王晰Elvis）：粉丝 + 官方投稿最近 3 条播放/弹幕/点赞
+  QQ音乐 官方日表快照：当日有指数曲目、排名、历史成绩（榜单/在榜期数/最高排名），
+         并用 albums.json 关联专辑与发行年月，识别「长尾曲目」
 """
 from __future__ import annotations
 
+import csv
 import json
 import re
 import urllib.request
@@ -20,6 +26,7 @@ from pathlib import Path
 ROOT = Path(r"D:\wx409.github.io")
 DATA = ROOT / "data"
 OUT = DATA / "external_stats.json"
+ARCH = Path(r"E:\wx\index_records\外部数据档案")
 COOKIE = Path(r"E:\wx\私有工具\realtime_cookies\weibo_cookie.json")
 BILI_SUMMARY = Path(r"E:\wx\论文素材_王晰作传\B站\官方空间\bilibili_summary.json")
 WEIBO_UID = "1292815744"
@@ -35,23 +42,40 @@ def get_json(url: str, headers: dict) -> dict:
         return {"_err": str(e)[:120]}
 
 
-def weibo() -> dict:
-    if not COOKIE.exists():
+def weibo(cookie: str) -> dict:
+    if not cookie:
         return {"error": "无 cookie"}
-    cookie = json.loads(COOKIE.read_text(encoding="utf-8")).get("cookie", "")
-    d = get_json(f"https://weibo.com/ajax/profile/info?uid={WEIBO_UID}",
-                 {"User-Agent": UA, "Referer": "https://weibo.com/", "Cookie": cookie})
+    h = {"User-Agent": UA, "Referer": "https://weibo.com/", "Cookie": cookie}
+    d = get_json(f"https://weibo.com/ajax/profile/info?uid={WEIBO_UID}", h)
     u = ((d.get("data") or {}).get("user") or {})
+    out = {"followers": u.get("followers_count"), "following": u.get("friends_count"),
+           "posts": u.get("statuses_count"), "name": u.get("screen_name")}
     if not u:
-        return {"error": d.get("_err") or "接口无数据"}
-    return {"name": u.get("screen_name"), "followers": u.get("followers_count"),
-            "following": u.get("friends_count"), "posts": u.get("statuses_count")}
+        out["error"] = d.get("_err") or "接口无数据"
+        return out
+    # 最近微博
+    m = get_json(f"https://weibo.com/ajax/statuses/mymblog?uid={WEIBO_UID}&page=1&feature=0", h)
+    posts = []
+    for it in ((m.get("data") or {}).get("list") or [])[:3]:
+        posts.append({
+            "text": re.sub(r"<[^>]+>", "", str(it.get("text_raw") or it.get("text") or ""))[:80],
+            "created": it.get("created_at"),
+            "reposts": it.get("reposts_count"), "comments": it.get("comments_count"),
+            "likes": it.get("attitudes_count"),
+        })
+    out["latest_posts"] = posts
+    return out
 
 
 def bili() -> dict:
-    d = get_json(f"https://api.bilibili.com/x/relation/stat?vmid={BILI_MID}",
-                 {"User-Agent": UA, "Referer": "https://www.bilibili.com"})
+    h = {"User-Agent": UA, "Referer": "https://www.bilibili.com"}
+    d = get_json(f"https://api.bilibili.com/x/relation/stat?vmid={BILI_MID}", h)
     out = {"followers": (d.get("data") or {}).get("follower")}
+    info = get_json(f"https://api.bilibili.com/x/space/acc/info?mid={BILI_MID}", h)
+    if (info.get("data") or {}):
+        out["name"] = info["data"].get("name")
+        out["level"] = info["data"].get("level")
+        out["sign"] = str(info["data"].get("sign") or "")[:60]
     videos = []
     try:
         s = json.loads(BILI_SUMMARY.read_text(encoding="utf-8"))
@@ -61,8 +85,7 @@ def bili() -> dict:
             bv = v.get("bvid")
             if not bv:
                 continue
-            j = get_json(f"https://api.bilibili.com/x/web-interface/view?bvid={bv}",
-                         {"User-Agent": UA, "Referer": "https://www.bilibili.com"})
+            j = get_json(f"https://api.bilibili.com/x/web-interface/view?bvid={bv}", h)
             st = (j.get("data") or {}).get("stat") or {}
             videos.append({"bvid": bv, "title": v.get("title"), "date": v.get("pubdate"),
                            "view": st.get("view"), "danmaku": st.get("danmaku"), "like": st.get("like")})
@@ -77,26 +100,102 @@ def qq() -> dict:
     if not p.exists():
         return {"error": "无快照"}
     rows = [r for r in json.loads(p.read_text(encoding="utf-8")) if isinstance(r.get("index"), (int, float))]
-    total_terms = 0
-    best_rank = None
+
+    # 发行信息
+    rel = {}
+    try:
+        alb = json.loads((DATA / "albums.json").read_text(encoding="utf-8"))
+        for a in alb.get("albums") or []:
+            for s in a.get("songs") or []:
+                rel[str(s.get("title") or "").strip()] = {"album": a.get("name"), "release": a.get("release")}
+    except Exception:
+        pass
+
+    songs = []
     for r in rows:
-        h = str(r.get("history") or "")
-        for m in re.finditer(r"历史在榜\s*(\d+)\s*期", h):
-            total_terms += int(m.group(1))
-        for m in re.finditer(r"最高排名\s*(\d+)", h):
-            n = int(m.group(1))
-            best_rank = n if best_rank is None else min(best_rank, n)
-    return {"songs": len(rows), "terms": total_terms, "best_rank": best_rank,
-            "date": rows[0].get("date") if rows else None}
+        name = str(r.get("song") or "").strip()
+        hist = str(r.get("history") or "")
+        boards = []
+        for seg in re.split(r"[；;]", hist):
+            m = re.search(r"([^\s；;]+)\s*历史在榜\s*(\d+)\s*期\s*最高排名\s*(\d+)", seg)
+            if m:
+                boards.append({"board": m.group(1), "terms": int(m.group(2)), "best": int(m.group(3))})
+            else:
+                m2 = re.search(r"([^\s；;]+)\s*当期排名\s*(\d+)", seg)
+                if m2:
+                    boards.append({"board": m2.group(1), "terms": 0, "best": int(m2.group(2))})
+        terms = sum(b["terms"] for b in boards)
+        best = min([b["best"] for b in boards], default=None)
+        info = rel.get(name) or {}
+        year = (str(info.get("release") or "")[:4] or None)
+        songs.append({
+            "song": name, "index": r.get("index"), "rank": r.get("rank"),
+            "album": info.get("album"), "release": info.get("release"), "year": year,
+            "boards": boards, "terms": terms, "best_rank": best,
+            "long_tail": terms >= 20,
+        })
+    songs.sort(key=lambda x: x.get("index") or 0, reverse=True)
+    top = [{"song": s["song"], "index": s["index"], "rank": s["rank"], "year": s["year"], "album": s["album"]} for s in songs[:5]]
+    best1 = [s for s in songs if s["best_rank"] == 1]
+    long_tail = sorted([s for s in songs if s["long_tail"]], key=lambda x: -x["terms"])
+    return {"date": rows[0].get("date") if rows else None, "songs": len(rows),
+            "terms": sum(s["terms"] for s in songs),
+            "best_rank": min([s["best_rank"] for s in songs if s["best_rank"]], default=None),
+            "top": top, "best1": [(s["song"], [b["board"] for b in s["boards"] if b["best"] == 1]) for s in best1],
+            "long_tail": [{"song": s["song"], "terms": s["terms"], "year": s["year"], "album": s["album"]} for s in long_tail],
+            "detail": songs}
+
+
+def archive(stats: dict) -> None:
+    day = datetime.now().strftime("%Y-%m-%d")
+    (ARCH / "daily").mkdir(parents=True, exist_ok=True)
+    (ARCH / "daily" / f"{day}.json").write_text(json.dumps(stats, ensure_ascii=False, indent=1), encoding="utf-8")
+    # 逐曲 CSV
+    with (ARCH / "daily" / f"{day}.csv").open("w", encoding="utf-8-sig", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["date", "song", "index", "rank", "album", "release_year", "terms", "best_rank", "long_tail"])
+        for s in (stats.get("qq") or {}).get("detail") or []:
+            w.writerow([day, s["song"], s["index"], s["rank"], s.get("album") or "", s.get("year") or "",
+                        s["terms"], s.get("best_rank") or "", "Y" if s["long_tail"] else ""])
+    # 指标序列（追历史用）
+    hist_csv = ARCH / "metrics_history.csv"
+    new = not hist_csv.exists()
+    with hist_csv.open("a", encoding="utf-8-sig", newline="") as f:
+        w = csv.writer(f)
+        if new:
+            w.writerow(["date", "weibo_followers", "weibo_posts", "bili_followers", "qq_songs", "qq_terms", "qq_best_rank"])
+        w.writerow([day, (stats.get("weibo") or {}).get("followers"), (stats.get("weibo") or {}).get("posts"),
+                    (stats.get("bili") or {}).get("followers"), (stats.get("qq") or {}).get("songs"),
+                    (stats.get("qq") or {}).get("terms"), (stats.get("qq") or {}).get("best_rank")])
+    if not (ARCH / "README.md").exists():
+        (ARCH / "README.md").write_text(
+            "# 王晰 · 外部数据档案\n\n"
+            "- `daily/YYYY-MM-DD.json`：当天微博/B站/QQ音乐指数与历史成绩完整快照\n"
+            "- `daily/YYYY-MM-DD.csv`：当天逐曲明细（指数/排名/专辑/发行年/在榜期数/最高排名/长尾）\n"
+            "- `metrics_history.csv`：按日追加的核心指标序列（粉丝、在榜期数等）\n\n"
+            "抓取脚本：`D:\\wx409.github.io\\project_b\\fetch_external_stats.py`（每日 00:15 任务）\n"
+            "cookie：微博 `E:\\wx\\私有工具\\realtime_cookies\\weibo_cookie.json`；过期时脚本会在 `weibo.error` 记录，需重新登录微博导出。\n",
+            encoding="utf-8")
 
 
 def main() -> int:
+    cookie = ""
+    if COOKIE.exists():
+        try:
+            cookie = json.loads(COOKIE.read_text(encoding="utf-8")).get("cookie", "")
+        except Exception:
+            cookie = ""
     stats = {"generated_at": datetime.now().strftime("%Y-%m-%d %H:%M"),
-             "weibo": weibo(), "bili": bili(), "qq": qq()}
+             "weibo": weibo(cookie), "bili": bili(), "qq": qq()}
     OUT.write_text(json.dumps(stats, ensure_ascii=False, indent=1), encoding="utf-8")
-    w = stats["weibo"]; b = stats["bili"]; q = stats["qq"]
-    print(f"微博 粉丝 {w.get('followers')} ｜ B站 粉丝 {b.get('followers')} ｜ "
-          f"QQ 在榜 {q.get('songs')} 首，历史在榜 {q.get('terms')} 期，最高第 {q.get('best_rank')}")
+    archive(stats)
+    w, b, q = stats["weibo"], stats["bili"], stats["qq"]
+    print(f"微博 粉丝 {w.get('followers')}（{w.get('error','OK')}）｜B站 粉丝 {b.get('followers')}｜"
+          f"QQ 在榜 {q.get('songs')} 首 / 历史 {q.get('terms')} 期 / 最高第 {q.get('best_rank')}")
+    if q.get("best1"):
+        print("  历史第 1：", "、".join(f"{s}（{'/'.join(bd)}）" for s, bd in q["best1"]))
+    if q.get("long_tail"):
+        print("  长尾：", "、".join(f"{x['song']}({x['terms']}期)" for x in q["long_tail"][:5]))
     return 0
 
 
