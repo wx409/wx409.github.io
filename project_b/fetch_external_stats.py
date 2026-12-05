@@ -188,6 +188,18 @@ def main() -> int:
     stats = {"generated_at": datetime.now().strftime("%Y-%m-%d %H:%M"),
              "weibo": weibo(cookie), "bili": bili(), "qq": qq()}
     OUT.write_text(json.dumps(stats, ensure_ascii=False, indent=1), encoding="utf-8")
+    # cookie 过期/接口失败 → 站内通知（不静默）
+    w = stats.get("weibo") or {}
+    if w.get("error") or (w.get("followers") in (None, 0)):
+        try:
+            import subprocess, sys as _s
+            _s.run([_s.executable, "-X", "utf8", str(ROOT / "project_b" / "notify.py"),
+                    "微博数据抓取失败（cookie 可能过期）",
+                    "请重新登录 weibo.com 导出 cookie 覆盖 E:\\wx\\私有工具\\realtime_cookies\\weibo_cookie.json（格式 {\"cookie\": \"...\"}）。"
+                    "本次 external_stats 已跳过微博字段，其余数据照常。"],
+                   cwd=str(ROOT), capture_output=True)
+        except Exception:
+            pass
     archive(stats)
     w, b, q = stats["weibo"], stats["bili"], stats["qq"]
     print(f"微博 粉丝 {w.get('followers')}（{w.get('error','OK')}）｜B站 粉丝 {b.get('followers')}｜"
