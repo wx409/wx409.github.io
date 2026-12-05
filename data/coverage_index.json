@@ -1,6 +1,6 @@
 {
  "stat": {
-  "generated_at": "2026-12-05T17:13:55",
+  "generated_at": "2026-12-05T21:09:28",
   "shows_total": 65,
   "covered": 64,
   "missing": 1,
@@ -9,7 +9,7 @@
   "L3_中": 0,
   "L4_弱": 0,
   "measured_shows_hint": "L1/L2 可视为已定位到具体场次",
-  "files_scanned": 9292,
+  "files_scanned": 7180,
   "measured_shows_site": 63,
   "shows_with_claimable_site": 62,
   "bv_mapped": 250
@@ -53,7 +53,7 @@
      "detail": "BV164411T7Pr"
     }
    ],
-   "n_evidence": 13
+   "n_evidence": 11
   },
   {
    "date": "2019-06-15",
@@ -93,7 +93,7 @@
      "detail": "未标巡武汉20190615_BV15i4y1b7oo_f0.csv"
     }
    ],
-   "n_evidence": 12
+   "n_evidence": 10
   },
   {
    "date": "2019-07-20",
@@ -133,7 +133,7 @@
      "detail": "一巡20190720_BV1Rt411A7Bx_f0.csv"
     }
    ],
-   "n_evidence": 12
+   "n_evidence": 10
   },
   {
    "date": "2019-07-28",
@@ -173,7 +173,7 @@
      "detail": "一巡南京20190728_BV1Lt411u7qq_f0.csv"
     }
    ],
-   "n_evidence": 15
+   "n_evidence": 10
   },
   {
    "date": "2019-08-04",
@@ -213,7 +213,7 @@
      "detail": "未标巡广州20190804_BV1xt411M7vj_f0.csv"
     }
    ],
-   "n_evidence": 12
+   "n_evidence": 10
   },
   {
    "date": "2019-08-16",
@@ -230,20 +230,10 @@
     {
      "level": 1,
      "src": "路径日期",
-     "detail": "input_ascii.wav"
-    },
-    {
-     "level": 1,
-     "src": "路径日期",
-     "detail": "vocals.wav"
-    },
-    {
-     "level": 1,
-     "src": "路径日期",
      "detail": "一巡北京20190816__BV1F4411f7my_p1.m4a"
     }
    ],
-   "n_evidence": 4
+   "n_evidence": 2
   },
   {
    "date": "2019-09-08",
@@ -283,7 +273,7 @@
      "detail": "一巡深圳20190908_BV1SJ411c7jD_f0.csv"
     }
    ],
-   "n_evidence": 12
+   "n_evidence": 10
   },
   {
    "date": "2019-10-12",
@@ -323,7 +313,7 @@
      "detail": "未知20191012_BV1ME411Z7YE_f0.csv"
     }
    ],
-   "n_evidence": 12
+   "n_evidence": 10
   },
   {
    "date": "2019-10-19",
@@ -363,7 +353,7 @@
      "detail": "重庆20191019_BV1RE411y79N｜重庆野玫瑰"
     }
    ],
-   "n_evidence": 64
+   "n_evidence": 52
   },
   {
    "date": "2019-11-03",
@@ -403,7 +393,7 @@
      "detail": "上海20191103_BV1FE411B7je_f0.csv"
     }
    ],
-   "n_evidence": 12
+   "n_evidence": 10
   },
   {
    "date": "2019-11-16",
@@ -443,7 +433,7 @@
      "detail": "海口20191116_BV1GJ411m7Bv｜南海姑娘"
     }
    ],
-   "n_evidence": 36
+   "n_evidence": 30
   },
   {
    "date": "2019-11-29",
@@ -483,7 +473,7 @@
      "detail": "珠海20191129_BV1FJ411v79w_f0.csv"
     }
    ],
-   "n_evidence": 12
+   "n_evidence": 10
   },
   {
    "date": "2019-12-01",
@@ -523,7 +513,7 @@
      "detail": "佛山20191201_BV1CJ411z7xC｜月亮代表我的心"
     }
    ],
-   "n_evidence": 49
+   "n_evidence": 41
   },
   {
    "date": "2019-12-15",
@@ -563,7 +553,7 @@
      "detail": "长沙20191215_BV12J411V7nH.wav"
     }
    ],
-   "n_evidence": 26
+   "n_evidence": 22
   },
   {
    "date": "2019-12-21",
@@ -603,7 +593,7 @@
      "detail": "一巡厦门20191221_p14_山楂2｜山楂2"
     }
    ],
-   "n_evidence": 379
+   "n_evidence": 278
   },
   {
    "date": "2019-12-28",
@@ -643,7 +633,7 @@
      "detail": "太原20191228_BV1jq4y1x76d_f0.csv"
     }
    ],
-   "n_evidence": 12
+   "n_evidence": 10
   },
   {
    "date": "2020-01-02",
@@ -683,7 +673,7 @@
      "detail": "一巡北京收官20200102_p5_跟着你到天边｜跟着你到天边"
     }
    ],
-   "n_evidence": 303
+   "n_evidence": 220
   },
   {
    "date": "2020-10-07",
@@ -723,7 +713,7 @@
      "detail": "【王晰】20201007杭州签唱会 现场live__P02_《云一定知道》｜《云一定知道》"
     }
    ],
-   "n_evidence": 66
+   "n_evidence": 50
   },
   {
    "date": "2020-10-17",
@@ -763,7 +753,7 @@
      "detail": "北京20201017_BV1dy4y1b7j7.wav"
     }
    ],
-   "n_evidence": 24
+   "n_evidence": 20
   },
   {
    "date": "2020-11-14",
@@ -799,11 +789,11 @@
     },
     {
      "level": 1,
-     "src": "路径日期",
-     "detail": "input_ascii.wav"
+     "src": "BV命中",
+     "detail": "BV1kz4y1y7iD"
     }
    ],
-   "n_evidence": 16
+   "n_evidence": 12
   },
   {
    "date": "2020-11-21",
@@ -843,7 +833,7 @@
      "detail": "二巡佛山20201121_BV17A411x7fH｜全场"
     }
    ],
-   "n_evidence": 222
+   "n_evidence": 185
   },
   {
    "date": "2020-11-29",
@@ -883,7 +873,7 @@
      "detail": "BV1sK4y1f7n2"
     }
    ],
-   "n_evidence": 64
+   "n_evidence": 58
   },
   {
    "date": "2020-12-05",
@@ -923,7 +913,7 @@
      "detail": "BV1LZ4y1g7tY｜雪地里寄不出的求救信｜广州20201205"
     }
    ],
-   "n_evidence": 76
+   "n_evidence": 62
   },
   {
    "date": "2020-12-19",
@@ -959,11 +949,11 @@
     },
     {
      "level": 1,
-     "src": "路径日期",
-     "detail": "input_ascii.wav"
+     "src": "BV命中",
+     "detail": "BV153411877D"
     }
    ],
-   "n_evidence": 16
+   "n_evidence": 12
   },
   {
    "date": "2021-01-09",
@@ -1003,7 +993,7 @@
      "detail": "长沙20210109_BV1dCy8YcEKo.wav"
     }
    ],
-   "n_evidence": 28
+   "n_evidence": 22
   },
   {
    "date": "2021-01-10",
@@ -1043,7 +1033,7 @@
      "detail": "武汉20210110_BV1hS4y197kb｜等一等昨天"
     }
    ],
-   "n_evidence": 48
+   "n_evidence": 40
   },
   {
    "date": "2021-03-07",
@@ -1083,7 +1073,7 @@
      "detail": "上海20210307_BV1Gr421F7at.wav"
     }
    ],
-   "n_evidence": 12
+   "n_evidence": 10
   },
   {
    "date": "2021-03-08",
@@ -1123,7 +1113,7 @@
      "detail": "上海20210308_BV1Eh4y1872Y｜哭砂"
     }
    ],
-   "n_evidence": 64
+   "n_evidence": 54
   },
   {
    "date": "2021-03-27",
@@ -1163,7 +1153,7 @@
      "detail": "二巡宁波20210327_BV1Ey4y147Nc.wav"
     }
    ],
-   "n_evidence": 24
+   "n_evidence": 20
   },
   {
    "date": "2021-04-11",
@@ -1203,7 +1193,7 @@
      "detail": "20210411 王晰二巡南京收官站全场__BV__P01_20210411 王晰二巡南京收官站上半场｜20210411 王晰二巡南京收官站上半场"
     }
    ],
-   "n_evidence": 100
+   "n_evidence": 69
   },
   {
    "date": "2021-11-27",
@@ -1243,7 +1233,7 @@
      "detail": "王晰B面图景杭州签售自录存档 20211127___P03_哑光｜哑光"
     }
    ],
-   "n_evidence": 116
+   "n_evidence": 90
   },
   {
    "date": "2021-12-04",
@@ -1283,7 +1273,7 @@
      "detail": "广州20211204_BV1Sr4y1W7Qj｜悬念"
     }
    ],
-   "n_evidence": 47
+   "n_evidence": 40
   },
   {
    "date": "2022-01-09",
@@ -1323,7 +1313,7 @@
      "detail": "BV166sN6mEvJ｜独角戏｜四巡无锡20220109"
     }
    ],
-   "n_evidence": 73
+   "n_evidence": 61
   },
   {
    "date": "2022-01-10",
@@ -1363,7 +1353,7 @@
      "detail": "三巡上海20220110_p04_王晰三巡上海站 20220110 p04 唠嗑1｜王晰三巡上海站 20220110 p04 唠嗑1"
     }
    ],
-   "n_evidence": 174
+   "n_evidence": 143
   },
   {
    "date": "2022-04-09",
@@ -1403,7 +1393,7 @@
      "detail": "未知20220409_BV1WY4y1H7c7｜哑光"
     }
    ],
-   "n_evidence": 60
+   "n_evidence": 50
   },
   {
    "date": "2022-06-24",
@@ -1443,7 +1433,7 @@
      "detail": "三巡长沙20220624_p04_王晰三巡0624长沙全场（自存） p04 但凡能…脱｜王晰三巡0624长沙全场（自存） p04 但凡能…脱"
     }
    ],
-   "n_evidence": 69
+   "n_evidence": 56
   },
   {
    "date": "2022-07-15",
@@ -1483,7 +1473,7 @@
      "detail": "三巡太原20220715_BV1bN4y1T7wR_f0.csv"
     }
    ],
-   "n_evidence": 12
+   "n_evidence": 10
   },
   {
    "date": "2022-07-17",
@@ -1523,7 +1513,7 @@
      "detail": "未知20220717_BV19r4y1j7Xj｜惑许"
     }
    ],
-   "n_evidence": 38
+   "n_evidence": 32
   },
   {
    "date": "2022-09-17",
@@ -1563,7 +1553,7 @@
      "detail": "武汉20220917_BV1m8UKY4E4C｜倒叙"
     }
    ],
-   "n_evidence": 233
+   "n_evidence": 185
   },
   {
    "date": "2023-04-09",
@@ -1603,7 +1593,7 @@
      "detail": "签唱会上海20230409_王晰【小河】【竖版】《X自选集》生日签唱会上海2023.4.9｜王晰【小河】【竖版】《X自选集》生日签唱会上海2023.4.9"
     }
    ],
-   "n_evidence": 47
+   "n_evidence": 39
   },
   {
    "date": "2023-05-01",
@@ -1643,7 +1633,7 @@
      "detail": "BV1xa4y1G7Rj"
     }
    ],
-   "n_evidence": 17
+   "n_evidence": 15
   },
   {
    "date": "2023-05-03",
@@ -1698,7 +1688,7 @@
      "detail": "BV1Yh4y1x72g"
     }
    ],
-   "n_evidence": 29
+   "n_evidence": 25
   },
   {
    "date": "2023-06-23",
@@ -1738,7 +1728,7 @@
      "detail": "三巡深圳20230623_BV1QP411v7KR｜静止了的夜晚"
     }
    ],
-   "n_evidence": 37
+   "n_evidence": 31
   },
   {
    "date": "2023-11-12",
@@ -1778,7 +1768,7 @@
      "detail": "BV1rw411W7z6｜心动｜北京20231112"
     }
    ],
-   "n_evidence": 87
+   "n_evidence": 81
   },
   {
    "date": "2023-12-10",
@@ -1818,7 +1808,7 @@
      "detail": "广州20231210_BV1jb4y157LR｜Crystal Store"
     }
    ],
-   "n_evidence": 49
+   "n_evidence": 41
   },
   {
    "date": "2023-12-31",
@@ -1858,7 +1848,7 @@
      "detail": "四巡上海20231231_v05｜v05"
     }
    ],
-   "n_evidence": 208
+   "n_evidence": 166
   },
   {
    "date": "2024-01-27",
@@ -1898,7 +1888,7 @@
      "detail": "BV1qy421a7FR"
     }
    ],
-   "n_evidence": 25
+   "n_evidence": 21
   },
   {
    "date": "2024-03-30",
@@ -1938,7 +1928,7 @@
      "detail": "BV17m421n7Pe｜Love Me Tender｜重庆20240330"
     }
    ],
-   "n_evidence": 73
+   "n_evidence": 61
   },
   {
    "date": "2024-04-06",
@@ -1978,7 +1968,7 @@
      "detail": "四巡上海生日20240406_p1_多听有益｜多听有益"
     }
    ],
-   "n_evidence": 374
+   "n_evidence": 273
   },
   {
    "date": "2024-05-25",
@@ -2018,7 +2008,7 @@
      "detail": "杭州20240525_BV1hn4y1o7w6｜我曾用心爱着你"
     }
    ],
-   "n_evidence": 37
+   "n_evidence": 31
   },
   {
    "date": "2024-08-16",
@@ -2058,7 +2048,7 @@
      "detail": "北京20240816_BV1u2p9eDE1c｜黄昏放牛"
     }
    ],
-   "n_evidence": 41
+   "n_evidence": 33
   },
   {
    "date": "2024-09-16",
@@ -2098,7 +2088,7 @@
      "detail": "武汉20240916_BV1WrtheWEKx｜明月千里寄相思"
     }
    ],
-   "n_evidence": 43
+   "n_evidence": 36
   },
   {
    "date": "2024-12-21",
@@ -2138,7 +2128,7 @@
      "detail": "BV1e3nqzAERf｜勿扰｜杭州20241221"
     }
    ],
-   "n_evidence": 150
+   "n_evidence": 134
   },
   {
    "date": "2024-12-29",
@@ -2178,7 +2168,7 @@
      "detail": "BV1QK6GYZE3g"
     }
    ],
-   "n_evidence": 27
+   "n_evidence": 23
   },
   {
    "date": "2025-01-01",
@@ -2218,7 +2208,7 @@
      "detail": "BV1C7rDYZEzo｜原来你也在这里｜长沙20250101"
     }
    ],
-   "n_evidence": 97
+   "n_evidence": 81
   },
   {
    "date": "2025-04-05",
@@ -2258,7 +2248,7 @@
      "detail": "北京20250405_BV1ipdcYGEUf｜情歌"
     }
    ],
-   "n_evidence": 53
+   "n_evidence": 43
   },
   {
    "date": "2025-05-01",
@@ -2298,7 +2288,7 @@
      "detail": "上海20250501_BV1Tr5KzSEMT｜祝我们随遇而安"
     }
    ],
-   "n_evidence": 49
+   "n_evidence": 40
   },
   {
    "date": "2025-05-24",
@@ -2338,7 +2328,7 @@
      "detail": "广州｜五巡·王晰吾个人巡回音乐会"
     }
    ],
-   "n_evidence": 61
+   "n_evidence": 51
   },
   {
    "date": "2025-11-21",
@@ -2378,7 +2368,7 @@
      "detail": "上海20251121_BV1NwUnBpEmo｜好久不见"
     }
    ],
-   "n_evidence": 124
+   "n_evidence": 84
   },
   {
    "date": "2026-01-31",
@@ -2418,7 +2408,7 @@
      "detail": "杭州｜五巡·王晰吾个人巡回音乐会"
     }
    ],
-   "n_evidence": 63
+   "n_evidence": 53
   },
   {
    "date": "2026-04-10",
@@ -2458,7 +2448,7 @@
      "detail": "BV1t39DBxEdU｜给电影人的情书｜北京20260410"
     }
    ],
-   "n_evidence": 76
+   "n_evidence": 64
   },
   {
    "date": "2026-06-13",
@@ -2498,7 +2488,7 @@
      "detail": "BV1J5Jc6HELB｜女人花｜重庆20260613"
     }
    ],
-   "n_evidence": 638
+   "n_evidence": 517
   },
   {
    "date": "2026-08-23",
@@ -2538,7 +2528,7 @@
      "detail": "BV1nvhK6aEKK｜爱你｜广州20260823"
     }
    ],
-   "n_evidence": 1589
+   "n_evidence": 1372
   }
  ],
  "missing": [
