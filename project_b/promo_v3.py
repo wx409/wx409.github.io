@@ -61,6 +61,18 @@ def main():
     i2 = tts("王晰，多听有益。", TMP / "v3_i2.mp3")
     o1 = tts("这一段的低音，是唱出来的。", TMP / "v3_o1.mp3")
     o2 = tts("去 QQ 音乐搜多听有益，收藏一下。", TMP / "v3_o2.mp3")
+    # 复盘：更像人话的品鉴（45s 后回到小酒馆）
+    r_lines = [
+        "说实话，我第一次听也以为是修音。",
+        "后来翻到现场版，C2，六十五点二赫兹。",
+        "低音没塌，只是没那么夸张。",
+        "他唱的其实不是旋律，是底下垫着的那层东西。",
+    ]
+    r_paths = [TMP / f"v3_r{i}.mp3" for i in range(len(r_lines))]
+    r_durs = [tts(x, p) for x, p in zip(r_lines, r_paths)]
+    review_d = sum(r_durs) + 0.55 * len(r_durs) + 0.5
+    end_tts = tts("记得点赞关注，我们下期见。", TMP / "v3_end.mp3")
+    end_d = max(3.0, dur(end_tts) + 0.9)
     hook_d = 1.8
     intro_d = i1 + i2 + 1.2
     outro_d = o1 + o2 + 1.4
@@ -106,22 +118,42 @@ def main():
          "-c:v", "libx264", "-crf", "20", "-pix_fmt", "yuv420p", "-r", "30",
          "-c:a", "aac", "-ar", "48000", "-ac", "2", "-b:a", "192k", str(s4)])
 
-    # 5 固定片尾卡（圆环文字 + 圈内鲸鱼娘 + 点赞关注 + QQ音乐 CTA）
+    # 4.5 复盘段：回到小酒馆，鲸鱼娘讲人话
+    s4b = TMP / "v3_4b.mp4"
+    vf4b = ("[1:v]scale=1000:-2,crop=1000:562[vid];[2:v]format=rgba[ch];"
+            "[0:v][vid]overlay=40:90[base];[base][ch]overlay=330:930,"
+            "drawtext=fontfile='C\\:/Windows/Fonts/msyhbd.ttc':text='复盘 · 现场版 C2 65.2Hz':fontcolor=0xFFD166:"
+            "fontsize=36:x=(w-text_w)/2:y=830:box=1:boxcolor=black@0.6:boxborderw=10,vignette=PI/5[outv]")
+    r_ins = []
+    for x in r_paths:
+        r_ins += ["-i", str(x)]
+    run(["ffmpeg", "-y", "-loop", "1", "-t", f"{review_d:.2f}", "-i", str(BG),
+         "-stream_loop", "-1", "-t", f"{review_d:.2f}", "-i", str(SRC),
+         "-framerate", "12", "-stream_loop", "-1", "-t", f"{review_d:.2f}", "-i", str(CHAR)]
+        + r_ins + [
+         "-filter_complex",
+         vf4b + ";" + "".join(f"[{i+3}:a]" for i in range(len(r_paths)))
+         + f"concat=n={len(r_paths)}:v=0:a=1,adelay=200|200,apad,atrim=0:{review_d:.2f}[aud]",
+         "-map", "[outv]", "-map", "[aud]",
+         "-c:v", "libx264", "-crf", "19", "-pix_fmt", "yuv420p", "-r", "30",
+         "-c:a", "aac", "-ar", "48000", "-ac", "2", str(s4b)])
+
+    # 5 固定片尾卡（只收尾 3 秒）
     s5 = TMP / "v3_5.mp4"
     subprocess.run([PY, "-X", "utf8", str(Path(__file__).resolve().parent / "make_outro_card.py")], check=True)
     card_img = TMP / "outro_card.png"
-    run(["ffmpeg", "-y", "-loop", "1", "-t", f"{outro_d:.2f}", "-i", str(card_img),
-         "-i", str(TMP / "v3_o1.mp3"), "-i", str(TMP / "v3_o2.mp3"),
-         "-filter_complex", "[1:a][2:a]concat=n=2:v=0:a=1,adelay=200|200,apad,atrim=0:" + f"{outro_d:.2f}" + "[aud]",
+    run(["ffmpeg", "-y", "-loop", "1", "-t", f"{end_d:.2f}", "-i", str(card_img),
+         "-i", str(TMP / "v3_end.mp3"),
+         "-filter_complex", "[1:a]adelay=200|200,apad,atrim=0:" + f"{end_d:.2f}" + "[aud]",
          "-map", "0:v", "-map", "[aud]",
          "-c:v", "libx264", "-crf", "19", "-pix_fmt", "yuv420p", "-r", "30",
          "-c:a", "aac", "-ar", "48000", "-ac", "2", str(s5)])
 
     # 6 用 concat filter 拼（关键：不用 -c copy）
     out = BASE / "推广_鲸鱼娘_原片同步版.mp4"
-    run(["ffmpeg", "-y", "-i", str(s1), "-i", str(s2), "-i", str(s3), "-i", str(s4), "-i", str(s5),
+    run(["ffmpeg", "-y", "-i", str(s1), "-i", str(s2), "-i", str(s3), "-i", str(s4), "-i", str(s4b), "-i", str(s5),
          "-filter_complex",
-         "[0:v][0:a][1:v][1:a][2:v][2:a][3:v][3:a][4:v][4:a]concat=n=5:v=1:a=1[v][a]",
+         "[0:v][0:a][1:v][1:a][2:v][2:a][3:v][3:a][4:v][4:a][5:v][5:a]concat=n=6:v=1:a=1[v][a]",
          "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-crf", "20", "-pix_fmt", "yuv420p",
          "-r", "30", "-c:a", "aac", "-ar", "48000", "-ac", "2", "-b:a", "192k", str(out)])
     print("成片 →", out, "| 时长", round(dur(out), 2), "s")
