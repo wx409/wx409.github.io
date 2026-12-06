@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-06 19:22",
+  "timestamp": "2026-12-06 20:31",
   "total": 310218,
   "success": 58906,
   "complete_rate": 19.0,
@@ -162785,7 +162785,7 @@
         35.3,
         35.8,
         34.0,
-        34.2,
+        44.6,
         34.1,
         34.2,
         32.1,
@@ -163140,7 +163140,7 @@
     "values": [
       165.8,
       136.3,
-      127.0,
+      128.5,
       116.9,
       113.2
     ],
@@ -171081,9 +171081,9 @@
     }
   ],
   "daily_listen_overview": {
-    "active_count": 7,
+    "active_count": 8,
     "total_tracked": 733,
-    "concentration_top3": 78.0,
+    "concentration_top3": 78.9,
     "as_of": "2026-12-06",
     "too_small": true,
     "sample_tier": "small",
@@ -171093,62 +171093,70 @@
     {
       "rank": 1,
       "song": "黎明前的黑暗",
-      "share_pct": 61.6,
-      "raw": 536.0,
-      "trend_pct": 88.7,
+      "share_pct": 60.9,
+      "raw": 525.0,
+      "trend_pct": 84.9,
       "trend_label": "up"
     },
     {
       "rank": 2,
       "song": "一生中最爱",
-      "share_pct": 9.5,
-      "raw": 83.0,
-      "trend_pct": 137.1,
+      "share_pct": 11.0,
+      "raw": 95.0,
+      "trend_pct": 171.4,
       "trend_label": "up"
     },
     {
       "rank": 3,
-      "song": "她真漂亮",
-      "share_pct": 6.9,
+      "song": "山楂树",
+      "share_pct": 7.0,
       "raw": 60.0,
-      "trend_pct": 140.0,
+      "trend_pct": 130.8,
       "trend_label": "up"
     },
     {
       "rank": 4,
-      "song": "山楂树",
-      "share_pct": 6.4,
-      "raw": 56.0,
-      "trend_pct": 115.4,
+      "song": "月弯弯",
+      "share_pct": 6.1,
+      "raw": 53.0,
+      "trend_pct": 35.9,
       "trend_label": "up"
     },
     {
       "rank": 5,
-      "song": "在路上",
-      "share_pct": 6.2,
-      "raw": 54.0,
-      "trend_pct": 92.9,
+      "song": "Sound of Silence",
+      "share_pct": 4.4,
+      "raw": 38.0,
+      "trend_pct": 90.0,
       "trend_label": "up"
     },
     {
       "rank": 6,
-      "song": "月弯弯",
-      "share_pct": 5.6,
-      "raw": 49.0,
-      "trend_pct": 25.6,
+      "song": "她真漂亮",
+      "share_pct": 4.1,
+      "raw": 35.0,
+      "trend_pct": 40.0,
       "trend_label": "up"
     },
     {
       "rank": 7,
-      "song": "Sound of Silence",
-      "share_pct": 3.7,
-      "raw": 32.0,
-      "trend_pct": 60.0,
+      "song": "在路上",
+      "share_pct": 3.9,
+      "raw": 34.0,
+      "trend_pct": 21.4,
+      "trend_label": "up"
+    },
+    {
+      "rank": 8,
+      "song": "火光",
+      "share_pct": 2.6,
+      "raw": 22.0,
+      "trend_pct": 175.0,
       "trend_label": "up"
     }
   ],
   "daily_new_today": [],
-  "last_update": "2026-12-06 19:22",
+  "last_update": "2026-12-06 20:31",
   "today_batches": 1371,
   "daily_new_records": 0,
   "recent_7days": [
@@ -171210,13 +171218,13 @@
       "pct": 0.0
     },
     "excel_files": {
-      "total": 5137,
-      "success": 5137,
+      "total": 5138,
+      "success": 5138,
       "failed": []
     },
     "link_registry": 10754,
     "intraday_merged": {
-      "before": 2187168,
+      "before": 2187768,
       "after": 320778
     },
     "index_calibration": {
@@ -171469,7 +171477,7 @@
     ]
   },
   "analysis": {
-    "generated_at": "2026-12-06 19:22",
+    "generated_at": "2026-12-06 20:31",
     "overview": "共 101 场活动 / 3237 个歌曲观测，正涨幅 1319（41%），显著带动≥20% 占 13%，平均 +0.4%、中位 -3.7%。",
     "morph_best": "歌舞剧·音乐剧（平均 +20.2%）",
     "morph_worst": "签唱会（平均 -17.5%）",
