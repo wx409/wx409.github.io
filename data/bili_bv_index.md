@@ -1,6 +1,6 @@
 # B站 来源索引（按 BV）
 
-> 共 706 条；回原视频：`https://www.bilibili.com/video/<BV>`
+> 共 709 条；回原视频：`https://www.bilibili.com/video/<BV>`
 > 「视频文件」为空 = 当时只取了音频；需要视频时按 BV 重下即可（`bili_best_fetch.py --bv <BV> --video max`）
 
 | BV | 巡次 | 日期 | 城市 | 音轨级别 | UP | 视频文件 |
@@ -371,6 +371,7 @@
 | [BV1ng4y1X78f](https://www.bilibili.com/video/BV1ng4y1X78f) | 一巡 | 20231112 | 北京 | A(B站 aac 129kbps / 视频7284kbps 3840x2160) | 不要总是哭唧唧 | 未下载 |
 | [BV154411G7Kg](https://www.bilibili.com/video/BV154411G7Kg) | 一巡 |  | 武汉 | A(B站 aac 319kbps / 视频5826kbps 1920x1080) | Spindrift丨风折麦浪 | 未下载 |
 | [BV1fS4y1C72r](https://www.bilibili.com/video/BV1fS4y1C72r) | 三巡 | 20211204 | 广州 | A(B站 talk 130kbps) | 王晰的杂货铺 | 未下载 |
+| [BV1Kr4y1X7zQ](https://www.bilibili.com/video/BV1Kr4y1X7zQ) | 三巡 | 20211204 | 广州 | A(B站 aac 322kbps / 视频789kbps 852x480) | up7 | 未下载 |
 | [BV11Y41147NG](https://www.bilibili.com/video/BV11Y41147NG) | 三巡 | 20220109 | 无锡 | A(B站 talk 130kbps) | 王晰的杂货铺 | 未下载 |
 | [BV1rZ4y1S7uc](https://www.bilibili.com/video/BV1rZ4y1S7uc) | 三巡 | 20220109 | 无锡 | A(B站 313kbps) | 不要总是哭唧唧 | 未下载 |
 | [BV125411Z7Yd](https://www.bilibili.com/video/BV125411Z7Yd) | 三巡 | 20220110 | 上海 | A(B站 talk 130kbps) | 王晰的杂货铺 | 未下载 |
@@ -422,6 +423,7 @@
 | [BV1BS4y127GP](https://www.bilibili.com/video/BV1BS4y127GP) | 二巡 | 20210411 | 南京 | A(B站 talk 130kbps) | 王晰的杂货铺 | 未下载 |
 | []() | 二巡 | 20210411 | 南京 | A(整场/单曲) | up9 | 未下载 |
 | []() | 二巡 | 20210411 | 南京 | A(整场/单曲) | up9 | 未下载 |
+| [BV15h411S7mg](https://www.bilibili.com/video/BV15h411S7mg) | 二巡 |  |  | A(B站 aac 132kbps / 视频617kbps 852x480) | up8 | 未下载 |
 | [BV1hwCMYdEZh](https://www.bilibili.com/video/BV1hwCMYdEZh) | 五巡 | 20241221 | 杭州 | A(B站 aac 114kbps / 视频5001kbps 3840x2160) | up2 | 未下载 |
 | [BV1jpCVYmEuZ](https://www.bilibili.com/video/BV1jpCVYmEuZ) | 五巡 | 20241221 | 杭州 | A(B站 aac 117kbps / 视频5684kbps 3840x2160) | up2 | 未下载 |
 | [BV1oAeK6PEG2](https://www.bilibili.com/video/BV1oAeK6PEG2) | 五巡 | 20241221 | 杭州 | A(B站 aac 100kbps / 视频1507kbps 1920x1080) | citysearch | 未下载 |
@@ -430,6 +432,7 @@
 | [BV16FCjYFE1d](https://www.bilibili.com/video/BV16FCjYFE1d) | 五巡 | 20241221 | 杭州 | A(B站 aac 251kbps / 视频29961kbps 2160x3840) | 風花_ハナ | 未下载 |
 | [BV16dryYBE8v](https://www.bilibili.com/video/BV16dryYBE8v) | 五巡 | 20241221 | 杭州 | A(B站 192kbps) | 王晰的杂货铺 | 未下载 |
 | [BV1a9kbYmErn](https://www.bilibili.com/video/BV1a9kbYmErn) | 五巡 | 20241221 | 杭州 | A(B站 119kbps) | 不要总是哭唧唧 | 未下载 |
+| [BV1vvkRYdEgh](https://www.bilibili.com/video/BV1vvkRYdEgh) | 五巡 | 20241221 | 杭州 | A(B站 aac 113kbps / 视频210kbps 852x480) | up3 | 未下载 |
 | [BV1H16eYrEKK](https://www.bilibili.com/video/BV1H16eYrEKK) | 五巡 | 20241229 | 南昌 | A(B站 aac 121kbps / 视频9319kbps 3840x2160) | up2 | 未下载 |
 | [BV13hc3eLEfs](https://www.bilibili.com/video/BV13hc3eLEfs) | 五巡 | 20241229 | 南昌 | A(B站 aac 232kbps / 视频10489kbps 2160x3840) | 一只小陆____ | 未下载 |
 | [BV1WXr2YEEd4](https://www.bilibili.com/video/BV1WXr2YEEd4) | 五巡 | 20241229 | 南昌 | A(B站 aac 231kbps / 视频30011kbps 3840x2160) | 望一处月 | 未下载 |
