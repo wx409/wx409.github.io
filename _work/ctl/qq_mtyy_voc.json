@@ -1,0 +1,29 @@
+{
+  "file": "D:\\wx409.github.io\\_work\\ctl\\qq_mtyy_vocals16.wav",
+  "decoder": "viterbi",
+  "frames": 24659,
+  "duration_s": 246.6,
+  "n_touches": 1,
+  "touches": [
+    {
+      "t_start": 205.3,
+      "dur_s": 0.33,
+      "min_hz": 60.7,
+      "median_hz": 61.9,
+      "pre_f0": null,
+      "post_f0": null,
+      "jump_in_semi": null,
+      "jump_out_semi": null,
+      "chain_in": 0,
+      "chain_out": 0,
+      "hi_run_in": 0,
+      "hi_run_out": 0,
+      "connected_in": false,
+      "connected_out": false,
+      "connected_in_tight": false,
+      "connected_out_tight": false,
+      "verdict": "孤立（疑伴奏/误检）",
+      "verdict_tight": "未过收紧（无150Hz停留或链短）"
+    }
+  ]
+}
