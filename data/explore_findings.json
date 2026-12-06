@@ -81,7 +81,7 @@
     "巡演中位": [
      4.79,
      4.97,
-     4.82,
+     4.8,
      4.79,
      4.89,
      4.92
@@ -178,7 +178,7 @@
    "question": "这份档案的素材基础有多大、从哪来？",
    "finding": "479 个采集批次、3408 个音频文件、107.35 GB、1817 个逐曲分析产物",
    "numbers": {
-    "generated_at": "2026-12-06T00:19:17",
+    "generated_at": "2026-12-06T09:08:59",
     "since": "2026-12-06",
     "batches": 479,
     "files": 3408,
@@ -197,17 +197,17 @@
   {
    "cat": "方法·证据强度",
    "question": "现场层的证据强度分布",
-   "finding": "可主张 843 条（音符级 HNR≥5dB+谐波列/人耳）；低信噪告警 536 条；待复核 160 条",
+   "finding": "可主张 861 条（音符级 HNR≥5dB+谐波列/人耳）；低信噪告警 539 条；待复核 166 条",
    "numbers": {
-    "谐波列通过": 769,
-    "待复核（谐波列待判）": 160,
+    "谐波列通过": 787,
+    "待复核（谐波列待判）": 166,
     "人耳确认": 74,
     "人耳否决（非王晰）": 25,
     "不可复核（缺混音/时间）": 7,
     "未复核": 2,
     "谐波列通过（HNR 异常，疑分离失败）": 2
    },
-   "n": 1039,
+   "n": 1063,
    "caliber": "行级 review_status",
    "confidence": "A 高"
   },
@@ -236,23 +236,23 @@
   {
    "cat": "生涯·曲目",
    "question": "他唱过多少首歌、巡演覆盖如何",
-   "finding": "选曲 None 首；场次覆盖：有素材 64/65、已定位 64、站点层 63",
+   "finding": "选曲 None 首；场次覆盖：有素材 65/65、已定位 65、站点层 64",
    "numbers": {
-    "generated_at": "2026-12-06T09:08:45",
+    "generated_at": "2026-12-06T14:08:30",
     "shows_total": 65,
-    "covered": 64,
-    "missing": 1,
-    "L1_精确": 63,
+    "covered": 65,
+    "missing": 0,
+    "L1_精确": 64,
     "L2_强": 1,
     "L3_中": 0,
     "L4_弱": 0,
     "measured_shows_hint": "L1/L2 可视为已定位到具体场次",
-    "files_scanned": 7179,
-    "measured_shows_site": 63,
-    "shows_with_claimable_site": 62,
-    "bv_mapped": 250
+    "files_scanned": 7303,
+    "measured_shows_site": 64,
+    "shows_with_claimable_site": 63,
+    "bv_mapped": 267
    },
-   "n": 64,
+   "n": 65,
    "caliber": "多源匹配（L1–L4 证据级）",
    "confidence": "B 中"
   }

@@ -1,18 +1,18 @@
 {
  "stat": {
-  "generated_at": "2026-12-06T09:08:45",
+  "generated_at": "2026-12-06T14:08:30",
   "shows_total": 65,
-  "covered": 64,
-  "missing": 1,
-  "L1_精确": 63,
+  "covered": 65,
+  "missing": 0,
+  "L1_精确": 64,
   "L2_强": 1,
   "L3_中": 0,
   "L4_弱": 0,
   "measured_shows_hint": "L1/L2 可视为已定位到具体场次",
-  "files_scanned": 7179,
-  "measured_shows_site": 63,
-  "shows_with_claimable_site": 62,
-  "bv_mapped": 250
+  "files_scanned": 7303,
+  "measured_shows_site": 64,
+  "shows_with_claimable_site": 63,
+  "bv_mapped": 267
  },
  "shows": [
   {
@@ -1258,6 +1258,11 @@
      "detail": "BV1p341147Aw｜分岔｜未知20211204"
     },
     {
+     "level": 2,
+     "src": "来源台账",
+     "detail": "BV1k34y1X7pw｜Close to You｜广州20211204"
+    },
+    {
      "level": 1,
      "src": "站点实测",
      "detail": "切片1_MoonRiver_BV1SQ4y1e7Dg｜You Needed Me"
@@ -1265,15 +1270,50 @@
     {
      "level": 1,
      "src": "站点实测",
-     "detail": "切片3_YouNeededMe｜You Needed Me"
+     "detail": "广州20211204_BV1k34y1X7pw｜Close to You"
+    }
+   ],
+   "n_evidence": 52
+  },
+  {
+   "date": "2021-12-18",
+   "city": "重庆",
+   "tour": "其他",
+   "songs": 9,
+   "level": 1,
+   "evidence": [
+    {
+     "level": 2,
+     "src": "来源台账",
+     "detail": "BV1Za411z7Bk｜知晓｜重庆20211218"
     },
     {
      "level": 1,
      "src": "站点实测",
-     "detail": "广州20211204_BV1Sr4y1W7Qj｜悬念"
+     "detail": "重庆20211218_BV1Za411z7Bk｜知晓"
+    },
+    {
+     "level": 1,
+     "src": "BV命中",
+     "detail": "BV1Za411z7Bk"
+    },
+    {
+     "level": 1,
+     "src": "路径日期",
+     "detail": "重庆20211218_BV1Za411z7Bk.wav"
+    },
+    {
+     "level": 1,
+     "src": "BV命中",
+     "detail": "BV1Za411z7Bk"
+    },
+    {
+     "level": 1,
+     "src": "路径日期",
+     "detail": "重庆20211218_BV1Za411z7Bk_f0.csv"
     }
    ],
-   "n_evidence": 40
+   "n_evidence": 12
   },
   {
    "date": "2022-01-09",
@@ -1313,7 +1353,7 @@
      "detail": "BV166sN6mEvJ｜独角戏｜四巡无锡20220109"
     }
    ],
-   "n_evidence": 61
+   "n_evidence": 73
   },
   {
    "date": "2022-01-10",
@@ -1338,6 +1378,11 @@
      "detail": "BV1AZ4y1D7Cz｜莫斯科郊外的晚上｜未知20220110"
     },
     {
+     "level": 2,
+     "src": "来源台账",
+     "detail": "BV1nS4y1j7ZL｜Close to You｜上海20220110"
+    },
+    {
      "level": 1,
      "src": "站点实测",
      "detail": "三巡上海20220110_p01_王晰三巡上海站 20220110 p01 送别｜王晰三巡上海站 20220110 p01 送别"
@@ -1346,14 +1391,9 @@
      "level": 1,
      "src": "站点实测",
      "detail": "三巡上海20220110_p09_王晰三巡上海站 20220110 p09 You needed me｜王晰三巡上海站 20220110 p09 You needed me"
-    },
-    {
-     "level": 1,
-     "src": "站点实测",
-     "detail": "三巡上海20220110_p04_王晰三巡上海站 20220110 p04 唠嗑1｜王晰三巡上海站 20220110 p04 唠嗑1"
     }
    ],
-   "n_evidence": 143
+   "n_evidence": 155
   },
   {
    "date": "2022-04-09",
@@ -1388,12 +1428,12 @@
      "detail": "BV1WY4y1H7c7｜哑光｜未知20220409"
     },
     {
-     "level": 1,
-     "src": "站点实测",
-     "detail": "未知20220409_BV1WY4y1H7c7｜哑光"
+     "level": 2,
+     "src": "来源台账",
+     "detail": "BV1uY4y1h7D6｜Close to You｜北京20220409"
     }
    ],
-   "n_evidence": 50
+   "n_evidence": 62
   },
   {
    "date": "2022-06-24",
@@ -1609,31 +1649,31 @@
     },
     {
      "level": 2,
-     "src": "shows_tour表",
-     "detail": "郑州｜三巡·王晰2021-2022“图景”"
+     "src": "来源台账",
+     "detail": "BV14T411h7Ti｜Close to You｜三巡郑州站】20230501"
     },
     {
-     "level": 1,
-     "src": "站点实测",
-     "detail": "郑州20230501_BV1xa4y1G7Rj｜再回首"
+     "level": 2,
+     "src": "来源台账",
+     "detail": "BV19z4y1Y7Wh｜袖手旁观｜郑州20230501"
     },
     {
-     "level": 1,
-     "src": "BV命中",
-     "detail": "BV1xa4y1G7Rj"
+     "level": 2,
+     "src": "来源台账",
+     "detail": "BV15k4y177fL｜你的样子｜郑州20230501"
     },
     {
-     "level": 1,
-     "src": "路径日期",
-     "detail": "郑州20230501_BV1xa4y1G7Rj.wav"
+     "level": 2,
+     "src": "来源台账",
+     "detail": "BV1Mc411N7k4｜你的样子｜郑州20230501"
     },
     {
-     "level": 1,
-     "src": "BV命中",
-     "detail": "BV1xa4y1G7Rj"
+     "level": 2,
+     "src": "来源台账",
+     "detail": "BV1Qh411F7JQ｜袖手旁观｜郑州20230501"
     }
    ],
-   "n_evidence": 15
+   "n_evidence": 75
   },
   {
    "date": "2023-05-03",
@@ -1669,6 +1709,16 @@
     },
     {
      "level": 2,
+     "src": "来源台账",
+     "detail": "BV1RL411B7Th｜Close to You｜南宁20230520"
+    },
+    {
+     "level": 2,
+     "src": "来源台账",
+     "detail": "BV1iL411B72L｜Close to You｜南宁20230520"
+    },
+    {
+     "level": 2,
      "src": "shows_tour表",
      "detail": "南宁｜三巡·王晰2021-2022“图景”"
     },
@@ -1676,19 +1726,9 @@
      "level": 1,
      "src": "站点实测",
      "detail": "南宁20230520_BV1Yh4y1x72g｜我要你"
-    },
-    {
-     "level": 1,
-     "src": "站点实测",
-     "detail": "南宁20230520_BV1LeY7eJE3y｜白鸽"
-    },
-    {
-     "level": 1,
-     "src": "BV命中",
-     "detail": "BV1Yh4y1x72g"
     }
    ],
-   "n_evidence": 25
+   "n_evidence": 49
   },
   {
    "date": "2023-06-23",
@@ -1848,7 +1888,7 @@
      "detail": "四巡上海20231231_v05｜v05"
     }
    ],
-   "n_evidence": 166
+   "n_evidence": 169
   },
   {
    "date": "2024-01-27",
@@ -2488,7 +2528,7 @@
      "detail": "BV1J5Jc6HELB｜女人花｜重庆20260613"
     }
    ],
-   "n_evidence": 517
+   "n_evidence": 529
   },
   {
    "date": "2026-08-23",
@@ -2528,15 +2568,8 @@
      "detail": "BV1nvhK6aEKK｜爱你｜广州20260823"
     }
    ],
-   "n_evidence": 1372
+   "n_evidence": 1420
   }
  ],
- "missing": [
-  {
-   "date": "2021-12-18",
-   "city": "重庆",
-   "tour": "其他",
-   "songs": 9
-  }
- ]
+ "missing": []
 }

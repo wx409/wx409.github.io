@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-06T09:09:01",
+ "generated_at": "2026-12-06T14:08:45",
  "stat": {
-  "generated_at": "2026-12-06T09:09:00",
+  "generated_at": "2026-12-06T14:08:45",
   "songs_total": 292,
   "own_released": 52,
   "covers": 240,
@@ -164,16 +164,16 @@
   ]
  },
  "multi_version": {
-  "songs_with_3plus": 85,
+  "songs_with_3plus": 88,
   "rows": [
    {
     "song": "让她降落",
-    "versions": 24,
-    "low_median": 91.8,
-    "low_iqr": 9.3,
-    "low_range": 35.2,
+    "versions": 26,
+    "low_median": 91.4,
+    "low_iqr": 8.1,
+    "low_range": 56.7,
     "high_median": 670.9,
-    "low_cv": 0.087
+    "low_cv": 0.1289
    },
    {
     "song": "Your Man",
@@ -183,6 +183,15 @@
     "low_range": 51.0,
     "high_median": 857.1,
     "low_cv": 0.1635
+   },
+   {
+    "song": "一生守候",
+    "versions": 16,
+    "low_median": 79.3,
+    "low_iqr": 13.7,
+    "low_range": 33.3,
+    "high_median": 669.1,
+    "low_cv": 0.1135
    },
    {
     "song": "花儿为什么这样红",
@@ -203,15 +212,6 @@
     "low_cv": 0.1426
    },
    {
-    "song": "一生守候",
-    "versions": 15,
-    "low_median": 78.4,
-    "low_iqr": 14.3,
-    "low_range": 33.3,
-    "high_median": 814.8,
-    "low_cv": 0.115
-   },
-   {
     "song": "雪地里寄不出的求救信",
     "versions": 15,
     "low_median": 127.0,
@@ -219,6 +219,24 @@
     "low_range": 91.9,
     "high_median": 665.5,
     "low_cv": 0.1772
+   },
+   {
+    "song": "Close to You",
+    "versions": 14,
+    "low_median": 80.5,
+    "low_iqr": 9.0,
+    "low_range": 11.2,
+    "high_median": 823.6,
+    "low_cv": 0.0546
+   },
+   {
+    "song": "女人花",
+    "versions": 13,
+    "low_median": 78.0,
+    "low_iqr": 4.0,
+    "low_range": 47.3,
+    "high_median": 612.4,
+    "low_cv": 0.1344
    },
    {
     "song": "心动",
@@ -230,22 +248,13 @@
     "low_cv": 0.1686
    },
    {
-    "song": "女人花",
-    "versions": 11,
-    "low_median": 78.3,
-    "low_iqr": 5.9,
-    "low_range": 44.2,
-    "high_median": 612.4,
-    "low_cv": 0.1316
-   },
-   {
     "song": "情网",
-    "versions": 11,
-    "low_median": 78.0,
-    "low_iqr": 32.6,
+    "versions": 12,
+    "low_median": 77.8,
+    "low_iqr": 32.8,
     "low_range": 37.6,
     "high_median": 695.5,
-    "low_cv": 0.1797
+    "low_cv": 0.1807
    },
    {
     "song": "再见我的爱人",
@@ -266,6 +275,15 @@
     "low_cv": 0.1364
    },
    {
+    "song": "平凡又美好的晚上",
+    "versions": 10,
+    "low_median": 80.9,
+    "low_iqr": 2.6,
+    "low_range": 5.4,
+    "high_median": 519.4,
+    "low_cv": 0.0224
+   },
+   {
     "song": "哭砂",
     "versions": 9,
     "low_median": 80.7,
@@ -282,15 +300,6 @@
     "low_range": 53.7,
     "high_median": 493.6,
     "low_cv": 0.1833
-   },
-   {
-    "song": "平凡又美好的晚上",
-    "versions": 9,
-    "low_median": 80.9,
-    "low_iqr": 3.0,
-    "low_range": 5.4,
-    "high_median": 518.4,
-    "low_cv": 0.0222
    },
    {
     "song": "橄榄树",
@@ -336,15 +345,6 @@
     "low_range": 15.0,
     "high_median": 591.0,
     "low_cv": 0.0636
-   },
-   {
-    "song": "Close to You",
-    "versions": 7,
-    "low_median": 77.3,
-    "low_iqr": 8.1,
-    "low_range": 9.7,
-    "high_median": 879.1,
-    "low_cv": 0.0517
    },
    {
     "song": "茕茕",
@@ -428,6 +428,15 @@
     "low_cv": 0.1318
    },
    {
+    "song": "袖手旁观",
+    "versions": 5,
+    "low_median": 112.2,
+    "low_iqr": 26.3,
+    "low_range": 30.8,
+    "high_median": 517.5,
+    "low_cv": 0.1354
+   },
+   {
     "song": "多听有益",
     "versions": 5,
     "low_median": 74.9,
@@ -473,6 +482,15 @@
     "low_cv": 0.1059
    },
    {
+    "song": "四季歌",
+    "versions": 5,
+    "low_median": 99.4,
+    "low_iqr": 14.0,
+    "low_range": 30.0,
+    "high_median": 324.2,
+    "low_cv": 0.1295
+   },
+   {
     "song": "【王晰】新专辑《不说》签唱会4K全程 @上海艺海剧院 2025.5.1",
     "versions": 5,
     "low_median": 80.5,
@@ -507,31 +525,13 @@
     "low_range": 16.1,
     "high_median": 587.3,
     "low_cv": 0.0745
-   },
-   {
-    "song": "友谊地久天长",
-    "versions": 4,
-    "low_median": 105.4,
-    "low_iqr": 9.1,
-    "low_range": 25.6,
-    "high_median": 523.2,
-    "low_cv": 0.0991
-   },
-   {
-    "song": "后会无期",
-    "versions": 4,
-    "low_median": 72.6,
-    "low_iqr": 5.3,
-    "low_range": 21.3,
-    "high_median": 395.3,
-    "low_cv": 0.1181
    }
   ],
-  "low_cv_median": 0.1234,
+  "low_cv_median": 0.129,
   "note": "low_cv＝最低稳定音的版本间变异系数；越小＝各场越一致"
  },
  "register_adapt": {
-  "own_live_low_median": 88.1,
+  "own_live_low_median": 88.8,
   "cover_live_low_median": 86.7,
   "own_n": 51,
   "cover_n": 474,
@@ -554,7 +554,7 @@
    },
    "让她降落": {
     "orig": "张惠妹",
-    "live_low_median": 91.8
+    "live_low_median": 91.4
    },
    "亲密爱人": {
     "orig": "梅艳芳",

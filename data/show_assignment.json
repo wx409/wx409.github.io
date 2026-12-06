@@ -1,17 +1,18 @@
 {
  "summary": {
-  "generated_at": "2026-12-06T09:08:45",
-  "rows": 1039,
+  "generated_at": "2026-12-06T14:08:29",
+  "rows": 1063,
   "levels": {
-   "L1": 486,
+   "L1": 502,
    "L6": 26,
-   "L3": 64,
-   "未认领": 460,
+   "L3": 70,
+   "L2": 1,
+   "未认领": 461,
    "L5": 1,
    "L4": 2
   },
-  "shows_with_material": 63,
-  "shows_with_claimable": 62,
+  "shows_with_material": 64,
+  "shows_with_claimable": 63,
   "shows_total": 65
  },
  "per_show": {
@@ -124,48 +125,48 @@
    "claimable": 1
   },
   "2022-01-10": {
-   "n": 27,
-   "claimable": 23
+   "n": 28,
+   "claimable": 24
   },
   "2022-06-24": {
-   "n": 11,
-   "claimable": 4
+   "n": 12,
+   "claimable": 5
   },
   "2022-09-17": {
    "n": 21,
    "claimable": 18
   },
-  "2021-12-04": {
-   "n": 6,
+  "2022-01-09": {
+   "n": 7,
+   "claimable": 6
+  },
+  "2023-05-01": {
+   "n": 10,
    "claimable": 5
+  },
+  "2021-12-04": {
+   "n": 7,
+   "claimable": 6
   },
   "2023-06-23": {
    "n": 6,
    "claimable": 5
   },
   "2023-05-20": {
-   "n": 3,
-   "claimable": 3
+   "n": 5,
+   "claimable": 5
   },
   "2022-07-17": {
    "n": 3,
    "claimable": 2
   },
   "2022-04-09": {
-   "n": 6,
-   "claimable": 5
-  },
-  "2023-05-01": {
-   "n": 3,
-   "claimable": 1
+   "n": 7,
+   "claimable": 6
   },
   "2022-07-15": {
    "n": 2,
    "claimable": 1
-  },
-  "2022-01-09": {
-   "n": 6,
-   "claimable": 6
   },
   "2023-11-12": {
    "n": 6,
@@ -236,12 +237,12 @@
    "claimable": 3
   },
   "2026-06-13": {
-   "n": 56,
-   "claimable": 46
+   "n": 58,
+   "claimable": 47
   },
   "2026-08-23": {
-   "n": 78,
-   "claimable": 71
+   "n": 84,
+   "claimable": 76
   },
   "2021-11-27": {
    "n": 11,
@@ -260,6 +261,10 @@
    "claimable": 5
   },
   "2019-08-16": {
+   "n": 1,
+   "claimable": 1
+  },
+  "2021-12-18": {
    "n": 1,
    "claimable": 1
   },
@@ -2094,6 +2099,18 @@
    "why": "日期直配"
   },
   {
+   "tag": "未知20220109_BV1k3411e7NC",
+   "song": "Moon River",
+   "tour": "三巡",
+   "city": "无锡",
+   "date": "2022-01-09",
+   "review_status": "待复核（谐波列待判）",
+   "claimable": false,
+   "show_date": "2022-01-09",
+   "level": 1,
+   "why": "日期直配"
+  },
+  {
    "tag": "三巡长沙20220624_p02_王晰三巡0624长沙全场（自存） p02 哑光 惑许 达尔文 车站",
    "song": "王晰三巡0624长沙全场（自存） p02 哑光 惑许 达尔文 车站",
    "tour": "三巡",
@@ -2104,6 +2121,18 @@
    "show_date": "2022-06-24",
    "level": 1,
    "why": "日期直配"
+  },
+  {
+   "tag": "三巡郑州站】20230501_BV14T411h7Ti",
+   "song": "Close to You",
+   "tour": "三巡",
+   "city": "郑州站】",
+   "date": "2023-05-01",
+   "review_status": "谐波列通过",
+   "claimable": true,
+   "show_date": "2023-05-01",
+   "level": 2,
+   "why": "BV映射 BV14T411h7Ti"
   },
   {
    "tag": "切片1_MoonRiver_BV1SQ4y1e7Dg",
@@ -2126,6 +2155,18 @@
    "review_status": "待复核（谐波列待判）",
    "claimable": false,
    "show_date": "2022-06-24",
+   "level": 1,
+   "why": "日期直配"
+  },
+  {
+   "tag": "广州20211204_BV1k34y1X7pw",
+   "song": "Close to You",
+   "tour": "三巡",
+   "city": "广州",
+   "date": "2021-12-04",
+   "review_status": "谐波列通过",
+   "claimable": true,
+   "show_date": "2021-12-04",
    "level": 1,
    "why": "日期直配"
   },
@@ -2406,6 +2447,18 @@
    "why": "日期直配"
   },
   {
+   "tag": "南宁20230520_BV1RL411B7Th",
+   "song": "Close to You",
+   "tour": "三巡",
+   "city": "南宁",
+   "date": "2023-05-20",
+   "review_status": "谐波列通过",
+   "claimable": true,
+   "show_date": "2023-05-20",
+   "level": 1,
+   "why": "日期直配"
+  },
+  {
    "tag": "未知20220409_BV1WY4y1H7c7",
    "song": "哑光",
    "tour": "三巡",
@@ -2426,6 +2479,42 @@
    "review_status": "谐波列通过",
    "claimable": true,
    "show_date": "2022-09-17",
+   "level": 1,
+   "why": "日期直配"
+  },
+  {
+   "tag": "北京20220409_BV1uY4y1h7D6",
+   "song": "Close to You",
+   "tour": "三巡",
+   "city": "北京",
+   "date": "2022-04-09",
+   "review_status": "谐波列通过",
+   "claimable": true,
+   "show_date": "2022-04-09",
+   "level": 1,
+   "why": "日期直配"
+  },
+  {
+   "tag": "南宁20230520_BV1iL411B72L",
+   "song": "Close to You",
+   "tour": "三巡",
+   "city": "南宁",
+   "date": "2023-05-20",
+   "review_status": "谐波列通过",
+   "claimable": true,
+   "show_date": "2023-05-20",
+   "level": 1,
+   "why": "日期直配"
+  },
+  {
+   "tag": "上海20220110_BV1nS4y1j7ZL",
+   "song": "Close to You",
+   "tour": "三巡",
+   "city": "上海",
+   "date": "2022-01-10",
+   "review_status": "谐波列通过",
+   "claimable": true,
+   "show_date": "2022-01-10",
    "level": 1,
    "why": "日期直配"
   },
@@ -2610,6 +2699,18 @@
    "why": "日期直配"
   },
   {
+   "tag": "郑州20230501_BV15k4y177fL",
+   "song": "你的样子",
+   "tour": "三巡",
+   "city": "郑州",
+   "date": "2023-05-01",
+   "review_status": "谐波列通过",
+   "claimable": true,
+   "show_date": "2023-05-01",
+   "level": 1,
+   "why": "日期直配"
+  },
+  {
    "tag": "【王晰三巡·图景】20220917 武汉全程____P04_突然想爱你 眼泪",
    "song": "突然想爱你 眼泪",
    "tour": "三巡",
@@ -2618,6 +2719,18 @@
    "review_status": "谐波列通过",
    "claimable": true,
    "show_date": "2022-09-17",
+   "level": 1,
+   "why": "日期直配"
+  },
+  {
+   "tag": "郑州20230501_BV1Mc411N7k4",
+   "song": "你的样子",
+   "tour": "三巡",
+   "city": "郑州",
+   "date": "2023-05-01",
+   "review_status": "谐波列通过",
+   "claimable": true,
+   "show_date": "2023-05-01",
    "level": 1,
    "why": "日期直配"
   },
@@ -2850,6 +2963,18 @@
    "why": "日期直配"
   },
   {
+   "tag": "郑州20230501_BV1Qh411F7JQ",
+   "song": "袖手旁观",
+   "tour": "三巡",
+   "city": "郑州",
+   "date": "2023-05-01",
+   "review_status": "待复核（谐波列待判）",
+   "claimable": false,
+   "show_date": "2023-05-01",
+   "level": 1,
+   "why": "日期直配"
+  },
+  {
    "tag": "北京20220409_BV1c3411n782",
    "song": "爱你",
    "tour": "三巡",
@@ -2894,6 +3019,18 @@
    "review_status": "谐波列通过",
    "claimable": true,
    "show_date": "2022-01-10",
+   "level": 1,
+   "why": "日期直配"
+  },
+  {
+   "tag": "郑州20230501_BV19z4y1Y7Wh",
+   "song": "袖手旁观",
+   "tour": "三巡",
+   "city": "郑州",
+   "date": "2023-05-01",
+   "review_status": "谐波列通过",
+   "claimable": true,
+   "show_date": "2023-05-01",
    "level": 1,
    "why": "日期直配"
   },
@@ -4806,6 +4943,18 @@
    "why": "日期直配"
   },
   {
+   "tag": "广州20260823_BV1aw886EEW3",
+   "song": "女人花",
+   "tour": "六巡",
+   "city": "广州",
+   "date": "2026-08-23",
+   "review_status": "谐波列通过",
+   "claimable": true,
+   "show_date": "2026-08-23",
+   "level": 1,
+   "why": "日期直配"
+  },
+  {
    "tag": "广州20260823_BV1GUhK6XEuQ",
    "song": "女人花",
    "tour": "六巡",
@@ -5142,6 +5291,18 @@
    "why": "日期直配"
   },
   {
+   "tag": "广州20260823_BV18kYv6TEgc",
+   "song": "女人花",
+   "tour": "六巡",
+   "city": "广州",
+   "date": "2026-08-23",
+   "review_status": "谐波列通过",
+   "claimable": true,
+   "show_date": "2026-08-23",
+   "level": 1,
+   "why": "日期直配"
+  },
+  {
    "tag": "广州20260823_BV1mwtp67EzL",
    "song": "女人花",
    "tour": "六巡",
@@ -5286,6 +5447,18 @@
    "why": "日期直配"
   },
   {
+   "tag": "广州20260823_BV18ZYa6bE3e",
+   "song": "Close to You",
+   "tour": "六巡",
+   "city": "广州",
+   "date": "2026-08-23",
+   "review_status": "待复核（谐波列待判）",
+   "claimable": false,
+   "show_date": "2026-08-23",
+   "level": 1,
+   "why": "日期直配"
+  },
+  {
    "tag": "王晰「回×重庆」20260613 回溯之巡 重逢__P15_女人花mix水中花",
    "song": "女人花mix水中花",
    "tour": "六巡",
@@ -5306,6 +5479,18 @@
    "review_status": "谐波列通过",
    "claimable": true,
    "show_date": "2026-06-13",
+   "level": 1,
+   "why": "日期直配"
+  },
+  {
+   "tag": "广州20260823_BV1TG886rExJ",
+   "song": "平凡又美好的晚上",
+   "tour": "六巡",
+   "city": "广州",
+   "date": "2026-08-23",
+   "review_status": "谐波列通过",
+   "claimable": true,
+   "show_date": "2026-08-23",
    "level": 1,
    "why": "日期直配"
   },
@@ -5786,6 +5971,18 @@
    "review_status": "谐波列通过",
    "claimable": true,
    "show_date": "2026-08-23",
+   "level": 1,
+   "why": "日期直配"
+  },
+  {
+   "tag": "重庆20260613_BV11sLR6BEd5",
+   "song": "一生守候",
+   "tour": "六巡",
+   "city": "重庆",
+   "date": "2026-06-13",
+   "review_status": "谐波列通过",
+   "claimable": true,
+   "show_date": "2026-06-13",
    "level": 1,
    "why": "日期直配"
   },
@@ -6556,6 +6753,30 @@
    "show_date": null,
    "level": 0,
    "why": ""
+  },
+  {
+   "tag": "重庆20260615_BV1GCJu6eEE8",
+   "song": "让她降落",
+   "tour": "其他演出",
+   "city": "重庆",
+   "date": "2026-06-15",
+   "review_status": "待复核（谐波列待判）",
+   "claimable": false,
+   "show_date": "2026-06-13",
+   "level": 3,
+   "why": "歌单指纹（曲目在歌单且±7天）"
+  },
+  {
+   "tag": "广州20260824_BV1PxhK6BEeu",
+   "song": "让她降落",
+   "tour": "其他演出",
+   "city": "广州",
+   "date": "2026-08-24",
+   "review_status": "谐波列通过",
+   "claimable": true,
+   "show_date": "2026-08-23",
+   "level": 3,
+   "why": "歌单指纹（曲目在歌单且±7天）"
   },
   {
    "tag": "未知20200527_BV1Kk4y1r7Fy",
@@ -8058,6 +8279,18 @@
    "why": ""
   },
   {
+   "tag": "广州20260824_BV14phK66EwT",
+   "song": "情网",
+   "tour": "其他演出",
+   "city": "广州",
+   "date": "2026-08-24",
+   "review_status": "谐波列通过",
+   "claimable": true,
+   "show_date": "2026-08-23",
+   "level": 3,
+   "why": "歌单指纹（曲目在歌单且±7天）"
+  },
+  {
    "tag": "【王晰】二巡歌颂 201129北京场 全场 更新__P03_3. 茕茕 +talk  （对不起，我手癌）",
    "song": "3. 茕茕 +talk  （对不起，我手癌）",
    "tour": "其他演出",
@@ -9414,6 +9647,18 @@
    "why": ""
   },
   {
+   "tag": "郑州20230504_BV1WP411m7Zn",
+   "song": "袖手旁观",
+   "tour": "其他演出",
+   "city": "郑州",
+   "date": "2023-05-04",
+   "review_status": "待复核（谐波列待判）",
+   "claimable": false,
+   "show_date": "2023-05-01",
+   "level": 3,
+   "why": "歌单指纹（曲目在歌单且±7天）"
+  },
+  {
    "tag": "未知20200101_BV1XJ411b7yd",
    "song": "新不了情",
    "tour": "其他演出",
@@ -10122,6 +10367,18 @@
    "why": ""
   },
   {
+   "tag": "郑州20230504_BV1ng4y1j7FD",
+   "song": "你的样子",
+   "tour": "其他演出",
+   "city": "郑州",
+   "date": "2023-05-04",
+   "review_status": "待复核（谐波列待判）",
+   "claimable": false,
+   "show_date": "2023-05-01",
+   "level": 3,
+   "why": "歌单指纹（曲目在歌单且±7天）"
+  },
+  {
    "tag": "二巡上海2021_全程_p41_你",
    "song": "你",
    "tour": "其他演出",
@@ -10674,6 +10931,18 @@
    "why": ""
   },
   {
+   "tag": "未知20191230_BV16J41187wD",
+   "song": "玛莲娜",
+   "tour": "其他演出",
+   "city": "",
+   "date": "2019-12-30",
+   "review_status": "谐波列通过",
+   "claimable": true,
+   "show_date": null,
+   "level": 0,
+   "why": ""
+  },
+  {
    "tag": "02_Moon River",
    "song": "Moon River",
    "tour": "其他演出",
@@ -11094,6 +11363,18 @@
    "why": ""
   },
   {
+   "tag": "长沙20220625_BV1AL4y1P7fB",
+   "song": "四季歌",
+   "tour": "其他演出",
+   "city": "长沙",
+   "date": "2022-06-25",
+   "review_status": "谐波列通过",
+   "claimable": true,
+   "show_date": "2022-06-24",
+   "level": 3,
+   "why": "歌单指纹（曲目在歌单且±7天）"
+  },
+  {
    "tag": "11猫模狗样",
    "song": "",
    "tour": "其他演出",
@@ -11368,6 +11649,18 @@
    "show_date": null,
    "level": 0,
    "why": ""
+  },
+  {
+   "tag": "重庆20211218_BV1Za411z7Bk",
+   "song": "知晓",
+   "tour": "其他",
+   "city": "重庆",
+   "date": "2021-12-18",
+   "review_status": "谐波列通过",
+   "claimable": true,
+   "show_date": "2021-12-18",
+   "level": 1,
+   "why": "日期直配"
   },
   {
    "tag": "北京20231115_BV1SG411S7cD",
