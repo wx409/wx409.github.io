@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-07 09:00:59",
+ "updated_at": "2026-12-07 17:00:30",
  "items": [
   {
    "time": "2026-09-04 14:00:52",
@@ -10917,6 +10917,87 @@
   },
   {
    "time": "2026-12-07 09:00:59",
+   "title": "⚠️ 自动更新失败：deploy_all 出错",
+   "content": "详情见 logs/ 目录",
+   "category": "通知"
+  },
+  {
+   "time": "2026-12-07 10:31:02",
+   "title": "⚠ 大屏数据超过 120 分钟未更新",
+   "content": "daemon 进程在（PID [5640]），但 dashboard_data.json 已 120.6 分钟未更新。可能正在全量采集（约 4 分钟）或卡住，请查看 （本机日志）。",
+   "category": "通知"
+  },
+  {
+   "time": "2026-12-07 11:01:02",
+   "title": "⚠ 大屏数据超过 120 分钟未更新",
+   "content": "daemon 进程在（PID [5640]），但 dashboard_data.json 已 150.6 分钟未更新。可能正在全量采集（约 4 分钟）或卡住，请查看 （本机日志）。",
+   "category": "通知"
+  },
+  {
+   "time": "2026-12-07 12:11:18",
+   "title": "今日新入库已补跑",
+   "content": "采集 rc=0，入库 rc=0，页面 rc=0（2026-12-07）",
+   "category": "今日更新",
+   "source": "today_watchdog"
+  },
+  {
+   "time": "2026-12-07 14:00:26",
+   "title": "📣 史上最全音源男低音歌手 [王晰] - 知乎",
+   "content": "2020年2月9日&ensp;&#0183;&ensp;成为 张靓颖，王铮亮同门师弟的王晰 在2017年年初 在确定总制作人人选 万家铭及唱片A&amp;R 王海涛 后 “少城时代”为王 …阅读更多\n链接：https://zhuanlan.zhihu.com/p/105874838",
+   "category": "全网动态",
+   "source": "Bing聚合",
+   "url": "https://zhuanlan.zhihu.com/p/105874838"
+  },
+  {
+   "time": "2026-12-07 14:00:26",
+   "title": "自动更新聚合完成",
+   "content": "本轮新增：QQ 0 首 / 网易云 0 首 / 全网动态 1 条",
+   "category": "汇总",
+   "source": "auto_update"
+  },
+  {
+   "time": "2026-12-07 14:00:35",
+   "title": "⚠️ 自动更新失败：deploy_all 出错",
+   "content": "详情见 logs/ 目录",
+   "category": "通知"
+  },
+  {
+   "time": "2026-12-07 15:21:02",
+   "title": "⚠ 大屏数据超过 120 分钟未更新",
+   "content": "daemon 进程在（PID [5640]），但 dashboard_data.json 已 126.7 分钟未更新。可能正在全量采集（约 4 分钟）或卡住，请查看 （本机日志）。",
+   "category": "通知"
+  },
+  {
+   "time": "2026-12-07 16:01:02",
+   "title": "⚠ 大屏数据超过 120 分钟未更新",
+   "content": "daemon 进程在（PID [5640]），但 dashboard_data.json 已 166.7 分钟未更新。可能正在全量采集（约 4 分钟）或卡住，请查看 （本机日志）。",
+   "category": "通知"
+  },
+  {
+   "time": "2026-12-07 17:00:28",
+   "title": "📣 王晰 Xi Wang (豆瓣)",
+   "content": "中国男低音流行歌手，中国音乐家协会会员。 毕业于辽宁艺术职业学院流行演唱专业，后就读于沈阳音乐学院。 2007年，参加湖南卫 …阅读更多\n链接：https://www.douban.com/personage/27492697/",
+   "category": "全网动态",
+   "source": "Bing聚合",
+   "url": "https://www.douban.com/personage/27492697/"
+  },
+  {
+   "time": "2026-12-07 17:00:28",
+   "title": "📣 王晰-上海交通大学机械与动力工程学院",
+   "content": "2023年4月12日&ensp;&#0183;&ensp;IEEE Transactions on Instrumentation and Measurement, 2025. (Accepted) 15. 王晰，任明俊，肖高博，陈明汉，付 …阅读更多\n链接：https://me.sjtu.edu.cn/teacher_directory2/wangxi.html",
+   "category": "全网动态",
+   "source": "Bing聚合",
+   "url": "https://me.sjtu.edu.cn/teacher_directory2/wangxi.html"
+  },
+  {
+   "time": "2026-12-07 17:00:28",
+   "title": "自动更新聚合完成",
+   "content": "本轮新增：QQ 0 首 / 网易云 0 首 / 全网动态 2 条",
+   "category": "汇总",
+   "source": "auto_update"
+  },
+  {
+   "time": "2026-12-07 17:00:30",
    "title": "⚠️ 自动更新失败：deploy_all 出错",
    "content": "详情见 logs/ 目录",
    "category": "通知"
