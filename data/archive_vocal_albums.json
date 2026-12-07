@@ -1,6 +1,7 @@
 {
  "generated_at": "2026-11-19 20:08",
  "source": "录音室专辑实测（QQ音乐 320k → demucs → YIN）",
+ "mapping_note": "X自选集 曲名映射以 docs/X自选集_曲名映射_20261207.md 与 project_b/studio_measure_crepe.py 的 ALBUM_MAP 为准。本表 songs[34..42] 是测量档案：songs[34] 多听有益 是独立下载文件，不是 09 位置；09 位置应为 想游泳的星（本表未测）。",
  "method": {
   "separation": "demucs htdemucs（--two-stems=vocals，GPU，本地缓存模型）",
   "f0": "自研 numpy YIN（fmin=55.0 fmax=1100.0 frame=2048 hop=512 sr=22050）",
