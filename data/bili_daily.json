@@ -1,11 +1,27 @@
 {
- "generated_at": "2026-12-07 12:11",
- "date": "2026-12-07",
- "new_count": 0,
- "measured_count": 0,
- "items": [],
+ "generated_at": "2026-12-08 12:13",
+ "date": "2026-12-08",
+ "new_count": 1,
+ "measured_count": 1,
+ "items": [
+  {
+   "bvid": "BV14ukQzjE3t",
+   "title": "【王晰】点歌：《好久不见》4K字幕 | 王晰『吾』个人巡回音乐会 20251121 上海 北外滩友邦大剧院",
+   "song": true,
+   "measured": {
+    "low": {
+     "midi": 40.4,
+     "note": "E2",
+     "hz": 84.1
+    },
+    "span": 1.41,
+    "stability": 7.1
+   },
+   "quotes": []
+  }
+ ],
  "fetch_ok": true,
- "fetch_at": "2026-12-07 12:10",
- "fetch_note": "",
+ "fetch_at": "2026-12-08 12:10",
+ "fetch_note": "部分来源失败 -> space:official:code=-799 请求过于频繁，请稍后再试",
  "excluded": []
 }
