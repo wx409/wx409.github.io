@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-08 09:00:47",
+ "updated_at": "2026-12-08 17:00:36",
  "items": [
   {
    "time": "2026-09-04 14:00:52",
@@ -11088,6 +11088,133 @@
   },
   {
    "time": "2026-12-08 09:00:47",
+   "title": "⚠️ 自动更新失败：deploy_all 出错",
+   "content": "详情见 logs/ 目录",
+   "category": "通知"
+  },
+  {
+   "time": "2026-12-08 09:45:02",
+   "title": "⚠ 微博 cookie 需要更新",
+   "content": "微博登录态：失效。请F12 → Network → 复制请求头 Cookie → 粘进 wb.txt / xhs.txt → 跑 tools\\sync_weibo_cookie.py 或 tools\\sync_xhs_cookie.py",
+   "category": "通知"
+  },
+  {
+   "time": "2026-12-08 10:31:02",
+   "title": "⚠ 大屏数据超过 120 分钟未更新",
+   "content": "daemon 进程在（PID [55332]），但 dashboard_data.json 已 122.1 分钟未更新。可能正在全量采集（约 4 分钟）或卡住，请查看 （本机日志）。",
+   "category": "通知"
+  },
+  {
+   "time": "2026-12-08 11:01:02",
+   "title": "⚠ 大屏数据超过 120 分钟未更新",
+   "content": "daemon 进程在（PID [55332]），但 dashboard_data.json 已 152.1 分钟未更新。可能正在全量采集（约 4 分钟）或卡住，请查看 （本机日志）。",
+   "category": "通知"
+  },
+  {
+   "time": "2026-12-08 12:13:20",
+   "title": "今日新入库已补跑",
+   "content": "采集 rc=0，入库 rc=0，页面 rc=0（2026-12-08）",
+   "category": "今日更新",
+   "source": "today_watchdog"
+  },
+  {
+   "time": "2026-12-08 14:00:24",
+   "title": "📣 王晰 (中國內地流行樂男低音歌手):早年經歷,演藝經歷,個人 ...",
+   "content": "2026年7月5日&ensp;&#0183;&ensp;王晰，1985年4月9日出生於遼寧省營口市，中國內地流行樂男低音歌手，中國人民解放軍 海軍政治部文工團 青年歌唱 …\n链接：https://www.newton.com.tw/wiki/%E7%8E%8B%E6%99%B0",
+   "category": "全网动态",
+   "source": "Bing聚合",
+   "url": "https://www.newton.com.tw/wiki/%E7%8E%8B%E6%99%B0"
+  },
+  {
+   "time": "2026-12-08 14:00:24",
+   "title": "📣 王晰 - 知乎",
+   "content": "2017年11月27日&ensp;&#0183;&ensp;王晰，1985年4月9日出生于辽宁省营口市，中国内地流行乐男低音歌手，毕业于辽宁艺术职业学院流行演唱专业， …\n链接：https://www.zhihu.com/topic/20039893/intro",
+   "category": "全网动态",
+   "source": "Bing聚合",
+   "url": "https://www.zhihu.com/topic/20039893/intro"
+  },
+  {
+   "time": "2026-12-08 14:00:24",
+   "title": "📣 王晰删博背后：耗费月余准备电影插曲，赴京前突遭换角真相",
+   "content": "2026年2月23日&ensp;&#0183;&ensp;据内部人士透露，王晰原本演唱的插曲因后期剧情大幅删减而被整体废弃，汪苏泷的《猎物》则是为新增的谍战追踪 …\n链接：https://www.sohu.com/a/989185764_121695994",
+   "category": "全网动态",
+   "source": "Bing聚合",
+   "url": "https://www.sohu.com/a/989185764_121695994"
+  },
+  {
+   "time": "2026-12-08 14:00:24",
+   "title": "📣 王晰的抖音 - 抖音",
+   "content": "2026年11月18日&ensp;&#0183;&ensp;《花儿为什么这样红》舞台直拍#王晰#直拍现场 #演唱会直拍 #花儿为什么这样红 1.1万 《让她降落》舞台直拍#演 …\n链接：https://www.douyin.com/user/MS4wLjABAAAA6ORM3-ViSSI9SXozDl3OTaLLTHf-gm0ew9PgHRHr1ZA",
+   "category": "全网动态",
+   "source": "Bing聚合",
+   "url": "https://www.douyin.com/user/MS4wLjABAAAA6ORM3-ViSSI9SXozDl3OTaLLTHf-gm0ew9PgHRHr1ZA"
+  },
+  {
+   "time": "2026-12-08 14:00:24",
+   "title": "📣 王晰超话-微博超话社区",
+   "content": "具体领取条件及实物见图，支持预约。\n链接：https://weibo.com/p/100808a425cb81fcda647a9556adf6206b3417/super_index",
+   "category": "全网动态",
+   "source": "Bing聚合",
+   "url": "https://weibo.com/p/100808a425cb81fcda647a9556adf6206b3417/super_index"
+  },
+  {
+   "time": "2026-12-08 14:00:24",
+   "title": "自动更新聚合完成",
+   "content": "本轮新增：QQ 0 首 / 网易云 0 首 / 全网动态 5 条",
+   "category": "汇总",
+   "source": "auto_update"
+  },
+  {
+   "time": "2026-12-08 14:00:28",
+   "title": "⚠️ 自动更新失败：deploy_all 出错",
+   "content": "详情见 logs/ 目录",
+   "category": "通知"
+  },
+  {
+   "time": "2026-12-08 15:21:02",
+   "title": "⚠ 大屏数据超过 120 分钟未更新",
+   "content": "daemon 进程在（PID [55332]），但 dashboard_data.json 已 127.8 分钟未更新。可能正在全量采集（约 4 分钟）或卡住，请查看 （本机日志）。",
+   "category": "通知"
+  },
+  {
+   "time": "2026-12-08 16:01:02",
+   "title": "⚠ 大屏数据超过 120 分钟未更新",
+   "content": "daemon 进程在（PID [55332]），但 dashboard_data.json 已 167.8 分钟未更新。可能正在全量采集（约 4 分钟）或卡住，请查看 （本机日志）。",
+   "category": "通知"
+  },
+  {
+   "time": "2026-12-08 17:00:34",
+   "title": "📣 王晰真的是男低音么？ - 知乎",
+   "content": "2020年4月26日&ensp;&#0183;&ensp;首先，《歌手》修音的程度之严重我就不想说什么了； 其次，本人其实不大喜欢王晰的演唱（请注意不是声音是演 …\n链接：https://www.zhihu.com/question/40568290",
+   "category": "全网动态",
+   "source": "Bing聚合",
+   "url": "https://www.zhihu.com/question/40568290"
+  },
+  {
+   "time": "2026-12-08 17:00:34",
+   "title": "📣 王晰｜男低音歌手 &#183; 音域实测与数字档案（最低稳定音 B1 ...",
+   "content": "1 天前&ensp;&#0183;&ensp;一句话认识王晰： 王晰，华语流行乐坛的男低音（Bass-baritone）歌手。 姚峰的公开评价是「作为 Bass-baritone 的话，在中 …\n链接：https://wx409.github.io/",
+   "category": "全网动态",
+   "source": "Bing聚合",
+   "url": "https://wx409.github.io/"
+  },
+  {
+   "time": "2026-12-08 17:00:34",
+   "title": "📣 金宴竹 - 百度百科",
+   "content": "业余爱好包括油画与旅行，丈夫为歌手王晰。 其演艺经历涵盖电视剧、话剧及舞台剧领域，2011年参演电视剧《天下盐商》饰演苏扬 …\n链接：https://baike.baidu.com/item/%E9%87%91%E5%AE%B4%E7%AB%B9/7197880",
+   "category": "全网动态",
+   "source": "Bing聚合",
+   "url": "https://baike.baidu.com/item/%E9%87%91%E5%AE%B4%E7%AB%B9/7197880"
+  },
+  {
+   "time": "2026-12-08 17:00:34",
+   "title": "自动更新聚合完成",
+   "content": "本轮新增：QQ 0 首 / 网易云 0 首 / 全网动态 3 条",
+   "category": "汇总",
+   "source": "auto_update"
+  },
+  {
+   "time": "2026-12-08 17:00:36",
    "title": "⚠️ 自动更新失败：deploy_all 出错",
    "content": "详情见 logs/ 目录",
    "category": "通知"

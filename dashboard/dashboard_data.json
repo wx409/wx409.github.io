@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-08 13:10",
+  "timestamp": "2026-12-08 18:07",
   "total": 311418,
   "success": 58926,
   "complete_rate": 18.9,
@@ -184,7 +184,7 @@
     35.1,
     21.8,
     11.2,
-    2.7
+    2.8
   ],
   "listener_labels": [
     "2025-01",
@@ -158569,8 +158569,8 @@
     ],
     "values": [
       167.2,
-      131.2,
-      124.0,
+      138.8,
+      129.1,
       118.9,
       116.3
     ],
@@ -166502,107 +166502,77 @@
     }
   ],
   "daily_listen_overview": {
-    "active_count": 10,
+    "active_count": 7,
     "total_tracked": 733,
-    "concentration_top3": 75.2,
-    "as_of": "2026-12-07",
-    "too_small": false,
-    "sample_tier": "normal",
+    "concentration_top3": 77.3,
+    "as_of": "2026-12-08",
+    "too_small": true,
+    "sample_tier": "small",
     "recent7_median_n": 12.0
   },
   "daily_listen_trend": [
     {
       "rank": 1,
       "song": "黎明前的黑暗",
-      "share_pct": 60.1,
-      "raw": 252.0,
-      "trend_pct": -6.7,
-      "trend_label": "down"
+      "share_pct": 60.5,
+      "raw": 580.0,
+      "trend_pct": 130.2,
+      "trend_label": "up"
     },
     {
       "rank": 2,
-      "song": "山楂树",
-      "share_pct": 7.6,
-      "raw": 32.0,
-      "trend_pct": 33.3,
+      "song": "一生中最爱",
+      "share_pct": 8.9,
+      "raw": 85.0,
+      "trend_pct": 174.2,
       "trend_label": "up"
     },
     {
       "rank": 3,
-      "song": "一生中最爱",
-      "share_pct": 7.4,
-      "raw": 31.0,
-      "trend_pct": -22.5,
-      "trend_label": "down"
+      "song": "山楂树",
+      "share_pct": 7.9,
+      "raw": 76.0,
+      "trend_pct": 137.5,
+      "trend_label": "up"
     },
     {
       "rank": 4,
-      "song": "月弯弯",
-      "share_pct": 6.9,
-      "raw": 29.0,
-      "trend_pct": -12.1,
-      "trend_label": "down"
+      "song": "在路上",
+      "share_pct": 6.4,
+      "raw": 61.0,
+      "trend_pct": 306.7,
+      "trend_label": "up"
     },
     {
       "rank": 5,
-      "song": "在路上",
-      "share_pct": 3.6,
-      "raw": 15.0,
-      "trend_pct": -54.5,
-      "trend_label": "down"
+      "song": "Sound of Silence",
+      "share_pct": 5.7,
+      "raw": 55.0,
+      "trend_pct": 292.9,
+      "trend_label": "up"
     },
     {
       "rank": 6,
-      "song": "哭砂",
-      "share_pct": 3.3,
-      "raw": 14.0,
-      "trend_pct": 27.3,
+      "song": "月弯弯",
+      "share_pct": 5.5,
+      "raw": 53.0,
+      "trend_pct": 82.8,
       "trend_label": "up"
     },
     {
       "rank": 7,
-      "song": "Sound of Silence",
-      "share_pct": 3.3,
-      "raw": 14.0,
-      "trend_pct": 16.7,
+      "song": "哭砂",
+      "share_pct": 5.1,
+      "raw": 49.0,
+      "trend_pct": 250.0,
       "trend_label": "up"
-    },
-    {
-      "rank": 8,
-      "song": "神魂颠倒",
-      "share_pct": 2.9,
-      "raw": 12.0,
-      "trend_pct": null,
-      "trend_label": "new"
-    },
-    {
-      "rank": 9,
-      "song": "亲密爱人",
-      "share_pct": 2.6,
-      "raw": 11.0,
-      "trend_pct": -38.9,
-      "trend_label": "down"
-    },
-    {
-      "rank": 10,
-      "song": "相思",
-      "share_pct": 2.1,
-      "raw": 9.0,
-      "trend_pct": null,
-      "trend_label": "new"
     }
   ],
   "daily_new_today": [],
-  "last_update": "2026-12-08 13:10",
+  "last_update": "2026-12-08 18:07",
   "today_batches": 1373,
   "daily_new_records": 0,
   "recent_7days": [
-    {
-      "date": "2026-12-01",
-      "avg_index": 330.6,
-      "total_songs": 600,
-      "complete": true
-    },
     {
       "date": "2026-12-02",
       "avg_index": 339.9,
@@ -166638,24 +166608,16 @@
       "avg_index": 397.0,
       "total_songs": 600,
       "complete": true
-    }
-  ],
-  "latest_anomaly": {
-    "song": "亲密爱人",
-    "type": "🔥 指数突增",
-    "metric": "指数",
-    "change_pct": 0.333,
-    "desc": "指数较7日均值 +33.3%"
-  },
-  "daily_anomalies": [
+    },
     {
-      "song": "亲密爱人",
-      "type": "🔥 指数突增",
-      "metric": "指数",
-      "change_pct": 0.333,
-      "desc": "指数较7日均值 +33.3%"
+      "date": "2026-12-08",
+      "avg_index": null,
+      "total_songs": 600,
+      "complete": true
     }
   ],
+  "latest_anomaly": null,
+  "daily_anomalies": [],
   "chart_summaries": {
     "sankey": "作品成长生态流转分析（近60日窗口）：14 首作品在上升期、稳定期、经典沉淀期之间健康流转，其中 9 首沉淀为经典，经典沉淀期占比最高，说明作品具有长尾生命力，无衰退迹象。",
     "weekend_premium": "听众时间偏好洞察：专辑类作品周末溢价 1.15，高于 OST/单曲的 0.94，表明专辑具有周末沉浸式聆听特质，而非通勤背景音属性。",
@@ -166669,13 +166631,13 @@
       "pct": 0.0
     },
     "excel_files": {
-      "total": 5169,
-      "success": 5169,
+      "total": 5170,
+      "success": 5170,
       "failed": []
     },
     "link_registry": 10754,
     "intraday_merged": {
-      "before": 2207568,
+      "before": 2208168,
       "after": 321978
     },
     "index_calibration": {
@@ -166929,7 +166891,7 @@
     ]
   },
   "analysis": {
-    "generated_at": "2026-12-08 13:10",
+    "generated_at": "2026-12-08 18:07",
     "overview": "共 101 场活动 / 3237 个歌曲观测，正涨幅 1319（41%），显著带动≥20% 占 13%，平均 +0.4%、中位 -3.7%。",
     "morph_best": "歌舞剧·音乐剧（平均 +20.2%）",
     "morph_worst": "签唱会（平均 -17.5%）",
@@ -166948,9 +166910,9 @@
     "dual_2026": "重庆精准型 全站+4.2%；广州出圈型 全站+13.2%",
     "insights": [
       {
-        "title": "最近 7 天：追踪曲目池 +20.1%",
-        "text": "从 2026-12-01 的 330.6 到 2026-12-07 的 397.0，最近一个完整观测日平均指数变化；样本为追踪曲目池，非全站。",
-        "evidence": "数据：data/recent_7days（avg_index）；变化 +20.1%",
+        "title": "最近 7 天：追踪曲目池 +16.8%",
+        "text": "从 2026-12-02 的 339.9 到 2026-12-07 的 397.0，最近一个完整观测日平均指数变化；样本为追踪曲目池，非全站。",
+        "evidence": "数据：data/recent_7days（avg_index）；变化 +16.8%",
         "drill": "2026-12-07"
       },
       {

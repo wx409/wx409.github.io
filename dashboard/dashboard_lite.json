@@ -1,6 +1,6 @@
 {
- "timestamp": "2026-12-08 13:10",
- "last_update": "2026-12-08 13:10",
+ "timestamp": "2026-12-08 18:07",
+ "last_update": "2026-12-08 18:07",
  "date_range": "2023-01-01 ~ 2026-12-08",
  "total": 311418,
  "complete_rate": 18.9,
@@ -208,7 +208,7 @@
   35.1,
   21.8,
   11.2,
-  2.7
+  2.8
  ],
  "top_songs": [
   {
@@ -276,100 +276,62 @@
   {
    "rank": 1,
    "song": "黎明前的黑暗",
-   "share_pct": 60.1,
-   "raw": 252.0,
-   "trend_pct": -6.7,
-   "trend_label": "down"
+   "share_pct": 60.5,
+   "raw": 580.0,
+   "trend_pct": 130.2,
+   "trend_label": "up"
   },
   {
    "rank": 2,
-   "song": "山楂树",
-   "share_pct": 7.6,
-   "raw": 32.0,
-   "trend_pct": 33.3,
+   "song": "一生中最爱",
+   "share_pct": 8.9,
+   "raw": 85.0,
+   "trend_pct": 174.2,
    "trend_label": "up"
   },
   {
    "rank": 3,
-   "song": "一生中最爱",
-   "share_pct": 7.4,
-   "raw": 31.0,
-   "trend_pct": -22.5,
-   "trend_label": "down"
+   "song": "山楂树",
+   "share_pct": 7.9,
+   "raw": 76.0,
+   "trend_pct": 137.5,
+   "trend_label": "up"
   },
   {
    "rank": 4,
-   "song": "月弯弯",
-   "share_pct": 6.9,
-   "raw": 29.0,
-   "trend_pct": -12.1,
-   "trend_label": "down"
+   "song": "在路上",
+   "share_pct": 6.4,
+   "raw": 61.0,
+   "trend_pct": 306.7,
+   "trend_label": "up"
   },
   {
    "rank": 5,
-   "song": "在路上",
-   "share_pct": 3.6,
-   "raw": 15.0,
-   "trend_pct": -54.5,
-   "trend_label": "down"
+   "song": "Sound of Silence",
+   "share_pct": 5.7,
+   "raw": 55.0,
+   "trend_pct": 292.9,
+   "trend_label": "up"
   },
   {
    "rank": 6,
-   "song": "哭砂",
-   "share_pct": 3.3,
-   "raw": 14.0,
-   "trend_pct": 27.3,
+   "song": "月弯弯",
+   "share_pct": 5.5,
+   "raw": 53.0,
+   "trend_pct": 82.8,
    "trend_label": "up"
   },
   {
    "rank": 7,
-   "song": "Sound of Silence",
-   "share_pct": 3.3,
-   "raw": 14.0,
-   "trend_pct": 16.7,
+   "song": "哭砂",
+   "share_pct": 5.1,
+   "raw": 49.0,
+   "trend_pct": 250.0,
    "trend_label": "up"
-  },
-  {
-   "rank": 8,
-   "song": "神魂颠倒",
-   "share_pct": 2.9,
-   "raw": 12.0,
-   "trend_pct": null,
-   "trend_label": "new"
-  },
-  {
-   "rank": 9,
-   "song": "亲密爱人",
-   "share_pct": 2.6,
-   "raw": 11.0,
-   "trend_pct": -38.9,
-   "trend_label": "down"
-  },
-  {
-   "rank": 10,
-   "song": "相思",
-   "share_pct": 2.1,
-   "raw": 9.0,
-   "trend_pct": null,
-   "trend_label": "new"
   }
  ],
- "daily_anomalies": [
-  {
-   "song": "亲密爱人",
-   "type": "🔥 指数突增",
-   "metric": "指数",
-   "change_pct": 0.333,
-   "desc": "指数较7日均值 +33.3%"
-  }
- ],
- "latest_anomaly": {
-  "song": "亲密爱人",
-  "type": "🔥 指数突增",
-  "metric": "指数",
-  "change_pct": 0.333,
-  "desc": "指数较7日均值 +33.3%"
- },
+ "daily_anomalies": [],
+ "latest_anomaly": null,
  "weekend_workday": [
   311.0,
   328.0
@@ -8928,12 +8890,6 @@
  ],
  "recent_7days": [
   {
-   "date": "2026-12-01",
-   "avg_index": 330.6,
-   "total_songs": 600,
-   "complete": true
-  },
-  {
    "date": "2026-12-02",
    "avg_index": 339.9,
    "total_songs": 600,
@@ -8966,6 +8922,12 @@
   {
    "date": "2026-12-07",
    "avg_index": 397.0,
+   "total_songs": 600,
+   "complete": true
+  },
+  {
+   "date": "2026-12-08",
+   "avg_index": null,
    "total_songs": 600,
    "complete": true
   }
