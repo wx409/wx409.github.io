@@ -1,23 +1,23 @@
 {
- "generated_at": "2026-12-09T00:05:04",
- "expect_last": "2026-12-08",
+ "generated_at": "2026-12-10T00:05:04",
+ "expect_last": "2026-12-09",
  "gaps_before": 66,
  "handled": 1,
  "findable": [
-  "2026-12-08"
+  "2026-12-09"
  ],
  "missing_no_source": [],
  "rebuild": {
-  "rc": 0,
+  "rc": 1,
   "tail": [
-   "   gap: 2025-03-25 -> 2025-03-27",
-   "   gap: 2025-04-11 -> 2025-04-13",
-   "输出: E:\\wx\\wx_textmine_out\\music_index_long.csv"
+   "[bad] 2026.10.13_0815_quick.xlsx [Errno 22] Invalid argument",
+   "[bad] 2026.10.13_0825_quick.xlsx [Errno 22] Invalid argument",
+   "[indexvs] done files_ok=2184"
   ]
  },
- "gaps_after": 65,
+ "error": "Traceback (most recent call last):\n  File \"E:\\wx\\wx_textmine\\00_build_matrix.py\", line 246, in <module>\n    main()\n  File \"E:\\wx\\wx_textmine\\00_build_matrix.py\", line 210, in main\n    with open(out_path, \"w\", encoding=\"utf-8-sig\", newline=\"\") as f:\nOSError: [Errno 22] Invalid argument: 'E:\\\\wx\\\\wx_textmine_out\\\\music_index_long.csv'\n",
+ "gaps_after": 66,
  "remaining_recent": [
-  "2026-01-15",
   "2026-01-18",
   "2026-01-19",
   "2026-01-25",
@@ -26,6 +26,7 @@
   "2026-03-02",
   "2026-04-09",
   "2026-06-29",
-  "2026-07-05"
+  "2026-07-05",
+  "2026-12-09"
  ]
 }
