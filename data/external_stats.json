@@ -1,79 +1,51 @@
 {
- "generated_at": "2026-12-09 00:15",
+ "generated_at": "2026-12-10 00:15",
  "weibo": {
-  "followers": null,
-  "following": null,
-  "posts": null,
-  "name": null,
-  "error": "Expecting value: line 2 column 3 (char 3)"
+  "error": "无 cookie"
  },
  "bili": {
-  "followers": 27920,
-  "videos": [
-   {
-    "bvid": "BV1uT421D7ro",
-    "title": "《哈尔滨一九四四》暗夜曲《夜》录音棚花絮",
-    "date": "2024-05-13",
-    "view": 15472,
-    "danmaku": 115,
-    "like": 1076
-   },
-   {
-    "bvid": "BV12u4y1L7m4",
-    "title": "四巡首演·北京站纪录片",
-    "date": "2023-11-18",
-    "view": 15222,
-    "danmaku": 209,
-    "like": 873
-   },
-   {
-    "bvid": "BV1yc411X7PQ",
-    "title": "四巡《甩啦甩啦》直拍",
-    "date": "2023-11-13",
-    "view": 49256,
-    "danmaku": 87,
-    "like": 762
-   }
-  ]
+  "followers": 27923,
+  "error": "[Errno 22] Invalid argument",
+  "videos": []
  },
  "qq": {
-  "date": "2026-12-08",
-  "songs": 10,
-  "terms": 173,
+  "date": "2026-12-09",
+  "songs": 11,
+  "terms": 157,
   "best_rank": 1,
   "top": [
    {
     "song": "黎明前的黑暗",
-    "index": 2252.0,
-    "rank": null,
+    "index": 2265.0,
+    "rank": 5171.0,
     "year": null,
     "album": null
    },
    {
     "song": "山楂树",
-    "index": 347.0,
-    "rank": 14317.0,
+    "index": 324.0,
+    "rank": 14581.0,
     "year": null,
     "album": null
    },
    {
     "song": "一生中最爱",
-    "index": 282.0,
-    "rank": null,
+    "index": 273.0,
+    "rank": 15348.0,
     "year": null,
     "album": null
    },
    {
     "song": "月弯弯",
-    "index": 170.0,
-    "rank": 19029.0,
+    "index": 210.0,
+    "rank": 16573.0,
     "year": null,
     "album": null
    },
    {
     "song": "在路上",
-    "index": 168.0,
-    "rank": 21355.0,
+    "index": 174.0,
+    "rank": 18246.0,
     "year": "2024",
     "album": "不说"
    }
@@ -83,8 +55,8 @@
     "黎明前的黑暗",
     [
      "飙升榜",
-     "流行指数榜",
-     "综艺新歌榜"
+     "综艺新歌榜",
+     "流行指数榜"
     ]
    ]
   ],
@@ -100,19 +72,13 @@
     "terms": 40,
     "year": null,
     "album": null
-   },
-   {
-    "song": "神魂颠倒",
-    "terms": 21,
-    "year": null,
-    "album": null
    }
   ],
   "detail": [
    {
     "song": "黎明前的黑暗",
-    "index": 2252.0,
-    "rank": null,
+    "index": 2265.0,
+    "rank": 5171.0,
     "album": null,
     "release": null,
     "year": null,
@@ -125,11 +91,6 @@
      {
       "board": "飙升榜",
       "terms": 16,
-      "best": 1
-     },
-     {
-      "board": "流行指数榜",
-      "terms": 18,
       "best": 1
      },
      {
@@ -146,6 +107,11 @@
       "board": "听歌识曲榜",
       "terms": 3,
       "best": 15
+     },
+     {
+      "board": "流行指数榜",
+      "terms": 18,
+      "best": 1
      }
     ],
     "terms": 74,
@@ -154,8 +120,8 @@
    },
    {
     "song": "山楂树",
-    "index": 347.0,
-    "rank": 14317.0,
+    "index": 324.0,
+    "rank": 14581.0,
     "album": null,
     "release": null,
     "year": null,
@@ -172,8 +138,8 @@
    },
    {
     "song": "一生中最爱",
-    "index": 282.0,
-    "rank": null,
+    "index": 273.0,
+    "rank": 15348.0,
     "album": null,
     "release": null,
     "year": null,
@@ -195,8 +161,8 @@
    },
    {
     "song": "月弯弯",
-    "index": 170.0,
-    "rank": 19029.0,
+    "index": 210.0,
+    "rank": 16573.0,
     "album": null,
     "release": null,
     "year": null,
@@ -213,21 +179,21 @@
    },
    {
     "song": "在路上",
-    "index": 168.0,
-    "rank": 21355.0,
+    "index": 174.0,
+    "rank": 18246.0,
     "album": "不说",
     "release": "2024-12",
     "year": "2024",
     "boards": [
      {
-      "board": "当期排名63",
-      "terms": 4,
-      "best": 53
-     },
-     {
       "board": "当期排名68",
       "terms": 4,
       "best": 31
+     },
+     {
+      "board": "当期排名63",
+      "terms": 4,
+      "best": 53
      }
     ],
     "terms": 8,
@@ -235,18 +201,31 @@
     "long_tail": false
    },
    {
-    "song": "哭砂",
-    "index": 153.0,
-    "rank": 17937.0,
+    "song": "Sound of Silence",
+    "index": 147.0,
+    "rank": 18027.0,
     "album": null,
     "release": null,
     "year": null,
     "boards": [
      {
-      "board": "热歌榜",
-      "terms": 1,
-      "best": 161
-     },
+      "board": "流行指数榜",
+      "terms": 7,
+      "best": 31
+     }
+    ],
+    "terms": 7,
+    "best_rank": 31,
+    "long_tail": false
+   },
+   {
+    "song": "哭砂",
+    "index": 124.0,
+    "rank": 18476.0,
+    "album": null,
+    "release": null,
+    "year": null,
+    "boards": [
      {
       "board": "新歌榜",
       "terms": 23,
@@ -268,6 +247,11 @@
       "best": 18
      },
      {
+      "board": "热歌榜",
+      "terms": 1,
+      "best": 161
+     },
+     {
       "board": "当期排名52",
       "terms": 6,
       "best": 9
@@ -278,27 +262,9 @@
     "long_tail": true
    },
    {
-    "song": "Sound of Silence",
-    "index": 153.0,
-    "rank": 20187.0,
-    "album": null,
-    "release": null,
-    "year": null,
-    "boards": [
-     {
-      "board": "流行指数榜",
-      "terms": 7,
-      "best": 31
-     }
-    ],
-    "terms": 7,
-    "best_rank": 31,
-    "long_tail": false
-   },
-   {
     "song": "亲密爱人",
-    "index": 133.0,
-    "rank": 21408.0,
+    "index": 119.0,
+    "rank": 19488.0,
     "album": null,
     "release": null,
     "year": null,
@@ -308,42 +274,21 @@
     "long_tail": false
    },
    {
-    "song": "神魂颠倒",
-    "index": 121.0,
-    "rank": 18776.0,
-    "album": null,
-    "release": null,
-    "year": null,
-    "boards": [
-     {
-      "board": "当期排名97",
-      "terms": 11,
-      "best": 5
-     },
-     {
-      "board": "热歌榜",
-      "terms": 1,
-      "best": 257
-     },
-     {
-      "board": "流行指数榜",
-      "terms": 6,
-      "best": 22
-     },
-     {
-      "board": "飙升榜",
-      "terms": 3,
-      "best": 10
-     }
-    ],
-    "terms": 21,
-    "best_rank": 5,
-    "long_tail": true
+    "song": "南屏晚钟",
+    "index": 118.0,
+    "rank": 23248.0,
+    "album": "Low C的诱惑",
+    "release": "2014",
+    "year": "2014",
+    "boards": [],
+    "terms": 0,
+    "best_rank": null,
+    "long_tail": false
    },
    {
     "song": "她真漂亮",
-    "index": 117.0,
-    "rank": 19669.0,
+    "index": 110.0,
+    "rank": null,
     "album": null,
     "release": null,
     "year": null,
@@ -356,6 +301,24 @@
     ],
     "terms": 7,
     "best_rank": 75,
+    "long_tail": false
+   },
+   {
+    "song": "谁",
+    "index": 106.0,
+    "rank": 23215.0,
+    "album": null,
+    "release": null,
+    "year": null,
+    "boards": [
+     {
+      "board": "流行指数榜",
+      "terms": 5,
+      "best": 42
+     }
+    ],
+    "terms": 5,
+    "best_rank": 42,
     "long_tail": false
    }
   ]
