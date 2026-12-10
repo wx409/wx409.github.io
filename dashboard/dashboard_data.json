@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-10 18:26",
+  "timestamp": "2026-12-10 18:40",
   "total": 312618,
   "success": 58948,
   "complete_rate": 18.9,
@@ -184,7 +184,7 @@
     35.1,
     21.8,
     11.2,
-    3.4
+    3.5
   ],
   "listener_labels": [
     "2025-01",
@@ -158769,15 +158769,15 @@
   "second_spring": {
     "names": [
       "重庆野玫瑰",
-      "一生中最爱",
       "哭砂",
+      "一生中最爱",
       "相思",
       "南屏晚钟"
     ],
     "values": [
       170.1,
-      135.3,
-      133.6,
+      138.1,
+      133.5,
       123.8,
       115.4
     ],
@@ -166650,9 +166650,9 @@
     }
   ],
   "daily_listen_overview": {
-    "active_count": 6,
+    "active_count": 8,
     "total_tracked": 733,
-    "concentration_top3": 80.8,
+    "concentration_top3": 76.5,
     "as_of": "2026-12-10",
     "too_small": true,
     "sample_tier": "small",
@@ -166662,54 +166662,70 @@
     {
       "rank": 1,
       "song": "黎明前的黑暗",
-      "share_pct": 62.6,
-      "raw": 605.0,
-      "trend_pct": 142.0,
+      "share_pct": 61.5,
+      "raw": 622.0,
+      "trend_pct": 148.8,
       "trend_label": "up"
     },
     {
       "rank": 2,
       "song": "一生中最爱",
-      "share_pct": 10.8,
-      "raw": 104.0,
-      "trend_pct": 372.7,
+      "share_pct": 8.9,
+      "raw": 90.0,
+      "trend_pct": 309.1,
       "trend_label": "up"
     },
     {
       "rank": 3,
       "song": "山楂树",
-      "share_pct": 7.4,
-      "raw": 72.0,
-      "trend_pct": 157.1,
+      "share_pct": 6.0,
+      "raw": 61.0,
+      "trend_pct": 117.9,
       "trend_label": "up"
     },
     {
       "rank": 4,
       "song": "月弯弯",
-      "share_pct": 7.1,
-      "raw": 69.0,
-      "trend_pct": 86.5,
+      "share_pct": 5.9,
+      "raw": 60.0,
+      "trend_pct": 62.2,
       "trend_label": "up"
     },
     {
       "rank": 5,
       "song": "在路上",
-      "share_pct": 6.7,
-      "raw": 65.0,
-      "trend_pct": 160.0,
+      "share_pct": 5.3,
+      "raw": 54.0,
+      "trend_pct": 116.0,
       "trend_label": "up"
     },
     {
       "rank": 6,
       "song": "她真漂亮",
-      "share_pct": 5.4,
-      "raw": 52.0,
-      "trend_pct": 173.7,
+      "share_pct": 4.8,
+      "raw": 49.0,
+      "trend_pct": 157.9,
+      "trend_label": "up"
+    },
+    {
+      "rank": 7,
+      "song": "谁",
+      "share_pct": 3.9,
+      "raw": 39.0,
+      "trend_pct": 116.7,
+      "trend_label": "up"
+    },
+    {
+      "rank": 8,
+      "song": "哭砂",
+      "share_pct": 3.6,
+      "raw": 36.0,
+      "trend_pct": 176.9,
       "trend_label": "up"
     }
   ],
   "daily_new_today": [],
-  "last_update": "2026-12-10 18:26",
+  "last_update": "2026-12-10 18:40",
   "today_batches": 1376,
   "daily_new_records": 0,
   "recent_7days": [
@@ -166771,13 +166787,13 @@
       "pct": 0.0
     },
     "excel_files": {
-      "total": 5210,
-      "success": 5210,
+      "total": 5211,
+      "success": 5211,
       "failed": []
     },
     "link_registry": 10754,
     "intraday_merged": {
-      "before": 2232168,
+      "before": 2232768,
       "after": 323178
     },
     "index_calibration": {
@@ -167020,8 +167036,8 @@
       },
       {
         "song": "谁",
-        "peak": 37,
-        "peak_at": "2026-12-01 21:30"
+        "peak": 39,
+        "peak_at": "2026-12-10 18:39"
       },
       {
         "song": "亲密爱人",
@@ -167051,7 +167067,7 @@
     ]
   },
   "analysis": {
-    "generated_at": "2026-12-10 18:26",
+    "generated_at": "2026-12-10 18:40",
     "overview": "共 101 场活动 / 3237 个歌曲观测，正涨幅 1319（41%），显著带动≥20% 占 13%，平均 +0.4%、中位 -3.7%。",
     "morph_best": "歌舞剧·音乐剧（平均 +20.2%）",
     "morph_worst": "签唱会（平均 -17.5%）",
