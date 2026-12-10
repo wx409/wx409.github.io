@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-10 21:01",
+  "timestamp": "2026-12-10 21:31",
   "total": 312618,
   "success": 58948,
   "complete_rate": 18.9,
@@ -158796,8 +158796,8 @@
     ],
     "values": [
       170.1,
-      135.1,
-      129.9,
+      136.1,
+      130.8,
       123.8,
       115.4
     ],
@@ -166670,90 +166670,98 @@
     }
   ],
   "daily_listen_overview": {
-    "active_count": 9,
+    "active_count": 10,
     "total_tracked": 733,
-    "concentration_top3": 74.8,
+    "concentration_top3": 72.1,
     "as_of": "2026-12-10",
-    "too_small": true,
-    "sample_tier": "small",
+    "too_small": false,
+    "sample_tier": "normal",
     "recent7_median_n": 11.0
   },
   "daily_listen_trend": [
     {
       "rank": 1,
       "song": "黎明前的黑暗",
-      "share_pct": 61.0,
-      "raw": 494.0,
-      "trend_pct": 97.6,
+      "share_pct": 58.0,
+      "raw": 501.0,
+      "trend_pct": 100.4,
       "trend_label": "up"
     },
     {
       "rank": 2,
       "song": "一生中最爱",
-      "share_pct": 7.7,
-      "raw": 62.0,
-      "trend_pct": 181.8,
+      "share_pct": 8.0,
+      "raw": 69.0,
+      "trend_pct": 213.6,
       "trend_label": "up"
     },
     {
       "rank": 3,
-      "song": "她真漂亮",
-      "share_pct": 6.2,
-      "raw": 50.0,
-      "trend_pct": 163.2,
+      "song": "山楂树",
+      "share_pct": 6.1,
+      "raw": 53.0,
+      "trend_pct": 89.3,
       "trend_label": "up"
     },
     {
       "rank": 4,
-      "song": "山楂树",
-      "share_pct": 6.2,
-      "raw": 50.0,
-      "trend_pct": 78.6,
+      "song": "月弯弯",
+      "share_pct": 6.0,
+      "raw": 52.0,
+      "trend_pct": 40.5,
       "trend_label": "up"
     },
     {
       "rank": 5,
-      "song": "月弯弯",
-      "share_pct": 5.2,
-      "raw": 42.0,
-      "trend_pct": 13.5,
+      "song": "她真漂亮",
+      "share_pct": 4.6,
+      "raw": 40.0,
+      "trend_pct": 110.5,
       "trend_label": "up"
     },
     {
       "rank": 6,
       "song": "在路上",
-      "share_pct": 5.1,
-      "raw": 41.0,
-      "trend_pct": 64.0,
+      "share_pct": 4.5,
+      "raw": 39.0,
+      "trend_pct": 56.0,
       "trend_label": "up"
     },
     {
       "rank": 7,
       "song": "谁",
-      "share_pct": 3.2,
-      "raw": 26.0,
-      "trend_pct": 44.4,
+      "share_pct": 3.5,
+      "raw": 30.0,
+      "trend_pct": 66.7,
       "trend_label": "up"
     },
     {
       "rank": 8,
-      "song": "哭砂",
-      "share_pct": 3.0,
-      "raw": 24.0,
-      "trend_pct": 84.6,
-      "trend_label": "up"
+      "song": "神魂颠倒",
+      "share_pct": 3.4,
+      "raw": 29.0,
+      "trend_pct": null,
+      "trend_label": "new"
     },
     {
       "rank": 9,
+      "song": "哭砂",
+      "share_pct": 3.2,
+      "raw": 28.0,
+      "trend_pct": 115.4,
+      "trend_label": "up"
+    },
+    {
+      "rank": 10,
       "song": "亲密爱人",
-      "share_pct": 2.6,
-      "raw": 21.0,
-      "trend_pct": 31.2,
+      "share_pct": 2.7,
+      "raw": 23.0,
+      "trend_pct": 43.8,
       "trend_label": "up"
     }
   ],
   "daily_new_today": [],
-  "last_update": "2026-12-10 21:01",
+  "last_update": "2026-12-10 21:31",
   "today_batches": 1376,
   "daily_new_records": 0,
   "recent_7days": [
@@ -166815,13 +166823,13 @@
       "pct": 0.0
     },
     "excel_files": {
-      "total": 5216,
-      "success": 5216,
+      "total": 5217,
+      "success": 5217,
       "failed": []
     },
     "link_registry": 10754,
     "intraday_merged": {
-      "before": 2235768,
+      "before": 2236368,
       "after": 323178
     },
     "index_calibration": {
@@ -167079,8 +167087,8 @@
       },
       {
         "song": "神魂颠倒",
-        "peak": 28,
-        "peak_at": "2026-12-07 21:01"
+        "peak": 29,
+        "peak_at": "2026-12-10 21:30"
       },
       {
         "song": "一生守候",
@@ -167095,7 +167103,7 @@
     ]
   },
   "analysis": {
-    "generated_at": "2026-12-10 21:01",
+    "generated_at": "2026-12-10 21:31",
     "overview": "共 102 场活动 / 3237 个歌曲观测，正涨幅 1319（41%），显著带动≥20% 占 13%，平均 +0.4%、中位 -3.7%。",
     "morph_best": "歌舞剧·音乐剧（平均 +20.2%）",
     "morph_worst": "签唱会（平均 -17.5%）",
