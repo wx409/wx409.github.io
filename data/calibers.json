@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-10 00:20",
-  "count": 64,
+  "generated_at": "2026-12-11 00:21",
+  "count": 77,
   "calibers": [
     {
       "id": "tracked_songs",
@@ -259,6 +259,14 @@
       "note": ""
     },
     {
+      "id": "index_days",
+      "label": "指数数据覆盖天数",
+      "value": 1376,
+      "scope": "站点图表所用指数长表的实际覆盖天数",
+      "source": "E:\\wx\\wx_textmine_out\\music_index_long.csv",
+      "note": "已发布长表唯一日期；2022-12-31 至 2026-12-10；原始库文件覆盖 1271 天（少算补充来源 11 天）"
+    },
+    {
       "id": "pairing_full_56",
       "label": "同曲配对（主口径·全量）",
       "value": "73 组 / 中位 1.6 半音 / 39.7% 在 ±1 半音内",
@@ -313,6 +321,22 @@
       "scope": "两晚点歌中**王晰独唱**的 4 首，测量源只能是工作室微博视频（中控台直出）；观众侧素材仅 corroboration_only，不进主读数；缺工作室版本则 missing_studio_source 并剔除，不得顶替",
       "source": "data/song_source_of_record.json",
       "note": "亲密爱人←5353266315265746#video2；哭砂←5353266315265746#video1；南屏晚钟←5353988652270759#video1；一生中最爱←5353988652270759#video2"
+    },
+    {
+      "id": "stage_measured_versions",
+      "label": "现场实测版本数",
+      "value": 16,
+      "scope": "B站音轨人声分离后实测的现场演唱版本（一巡/二巡/六巡的同一首歌多场次）",
+      "source": "音域分析\\轨迹\\让她降落_四版实测.json",
+      "note": "口径纪律：现场实测按场次入台账，**不并入录音室主口径**；与 recording_studio_vocal_songs 不同范围，禁止相加或混用"
+    },
+    {
+      "id": "stage_measured_shows",
+      "label": "现场实测场次数",
+      "value": 5,
+      "scope": "上述现场版本覆盖的实际演出场次（同场多源只算一场）",
+      "source": "音域分析\\轨迹\\让她降落_四版实测.json",
+      "note": "同场多源仅作一致性互证，不计入场次"
     },
     {
       "id": "stage_low_reviewed",
@@ -435,6 +459,14 @@
       "note": "非声学判定；只统计已收录进歌单的场次"
     },
     {
+      "id": "weibo_all_posts",
+      "label": "四源统一微博帖数",
+      "value": 1722,
+      "scope": "工作室微博 + 百家号 + 本人微博（统一表，本地档案不进 git）",
+      "source": "E:\\wx\\私有工具\\weibo_merged\\weibo_all_posts.json",
+      "note": "注意：其 source=本人微博 那批仅 2024-12 之后；2014-2018 由微博书承载"
+    },
+    {
       "id": "weibo_personal_visible",
       "label": "本人微博当前可见帖数",
       "value": 33,
@@ -449,6 +481,38 @@
       "scope": "王晰工作室（7215995153）2019-08-08 ~ 2026-09-04 逐条归档",
       "source": "E:\\wx\\私有工具\\weibo_archive_studio\\index.json",
       "note": "API total 2225，差 19 条属增量（2019-08 ~ 2026-09-04 区间已全）"
+    },
+    {
+      "id": "weibo_book_posts",
+      "label": "微博书 OCR 基准帖数",
+      "value": 770,
+      "scope": "微博书（3 册）OCR 帖 —— 2014-2018 本人原话的主干来源",
+      "source": "E:\\wx\\私有工具\\weibo_merged\\weibo_book_posts.json",
+      "note": "⚠️ 其 date 字段是从页面页脚推的月桶，做年代统计须改用 corpus 文件名日期"
+    },
+    {
+      "id": "shaocheng_wangxi_posts",
+      "label": "少城时代官博·王晰相关帖数",
+      "value": 172,
+      "scope": "少城时代（UID 1629398873）2016-08-12 ~ 2021-03-11 的王晰相关帖，含转发",
+      "source": "E:\\wx\\私有工具\\weibo_merged\\shaocheng_posts_wangxi.json",
+      "note": "来源：searchProfile 定向搜索（非全量时间线）；含转发是刻意的——本人微博半年可见会丢转发可见性"
+    },
+    {
+      "id": "shaocheng_union_posts",
+      "label": "少城时代官博·23词搜索并集（含其他艺人）",
+      "value": 1563,
+      "scope": "同账号 23 个关键词并集（多艺人厂牌号：张靓颖/王铮亮/赵露思…）",
+      "source": "E:\\wx\\私有工具\\weibo_merged\\shaocheng_posts.json",
+      "note": "**不可当王晰语料用**（王晰相关仅 172 条）；王晰子集见 shaocheng_wangxi_posts"
+    },
+    {
+      "id": "baijiahao_articles",
+      "label": "王晰百家号帖数",
+      "value": 625,
+      "scope": "百家号（另一账号，非本人微博）：2019-10-28 12:55 ~ 2026-09-10 19:00",
+      "source": "E:\\wx\\私有工具\\weibo_baijiahao_archive\\baijiahao_archive.json",
+      "note": "2026-09-14 补齐 8~9 月（619→625）；语料目录 wx_textmine_corpus\\百家号 同步为同等条数"
     },
     {
       "id": "radio_episodes_archived",
@@ -499,18 +563,58 @@
       "note": ""
     },
     {
+      "id": "textmine_corpus",
+      "label": "文本挖掘语料条数",
+      "value": 5155,
+      "scope": "wx_textmine 管线的 corpus.jsonl 条数，来自 6 个来源",
+      "source": "E:\\wx\\wx_textmine_out\\corpus.jsonl",
+      "note": "来源分布：studio_weibo 3070、baijiahao 894、wx_weibo 837、shaocheng_weibo 172、voice_media 156、baike 26"
+    },
+    {
+      "id": "textmine_events",
+      "label": "文本挖掘抽取事件数",
+      "value": 3610,
+      "scope": "从语料抽取的带日期事件（LLM 抽取，未经人工复核）",
+      "source": "E:\\wx\\wx_textmine_out\\master_timeline.json",
+      "note": "**不得直接当站内事实引用**；站内精选时间轴另计（data/timeline.json）"
+    },
+    {
+      "id": "event_effects_edges",
+      "label": "事件×歌曲 效应边数",
+      "value": 32668,
+      "scope": "事件前后窗口的指数变化（baseline/post/effect_pct/spike_z/significant）",
+      "source": "E:\\wx\\wx_textmine_out\\event_effects.json",
+      "note": "口径注意：该项目文档旧值记为 19698，2026-09-15 管线重跑后为现值；引用时须与「84场×2960观测」区分，不可混用"
+    },
+    {
+      "id": "media_library_files",
+      "label": "声音素材库已下载媒体文件数",
+      "value": 157,
+      "scope": "本地留存的音频/视频文件数（跨 20 个条目，19 个条目已下载）",
+      "source": "E:\\wx\\声音素材库\\manifest\\media_manifest.json",
+      "note": "**媒体原件不入 git、不公开**；下载器见 project_b\\download_media.py 等"
+    },
+    {
+      "id": "media_library_pending",
+      "label": "声音素材库待采条目数",
+      "value": 1,
+      "scope": "因平台限制未下载的条目（荔枝 63 集 / QQ音乐城市漫行 / 三体单曲 / 好梦时刻 等）",
+      "source": "E:\\wx\\声音素材库\\manifest\\media_manifest.json",
+      "note": "原因逐条记在 blocked_reason；需人工浏览器协助"
+    },
+    {
       "id": "listeners_peak_daily",
       "label": "收听峰值覆盖（曲目×日）",
-      "value": 1382,
-      "scope": "1159 个批次文件 / 78 天（E:\\wx\\指数vs）",
+      "value": 2003,
+      "scope": "2049 个批次文件 / 136 天（E:\\wx\\指数vs）",
       "source": "project_b/QQ音乐大屏生成器_GEO优化版_源码.py → dashboard_data.json",
       "note": "每日取当天全部批次的最大收听，并记录峰值出现时间（peak_at）；实测 18 点占 69%、18 点后合计 96%，其余 4% 出现在上午 8–13 点"
     },
     {
       "id": "long_table_listeners",
       "label": "指数长表·收听列（曲目×日）",
-      "value": 1887,
-      "scope": "134 天 / 40 首（music_index_long.csv 的 listeners 列）",
+      "value": 1905,
+      "scope": "136 天 / 40 首（music_index_long.csv 的 listeners 列）",
       "source": "E:\\wx\\wx_textmine\\00_build_matrix.py",
       "note": "quick 批次取当日最高收听，日期用文件名当天（不回退）；index 列是昨日音乐指数（full 文件，日期回退一天），两列互补不互相覆盖"
     }
