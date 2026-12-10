@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-10 20:31",
+  "timestamp": "2026-12-10 21:01",
   "total": 312618,
   "success": 58948,
   "complete_rate": 18.9,
@@ -142967,7 +142967,7 @@
       "依据缓释型为主、半衰期1.0—1.6天的规律，把宣发与物料投放集中在演出后1—3天；对歌舞剧·音乐剧等单点触发型占比93.8%的场次，提前布置单点爆发后的承接内容。"
     ],
     "data_quality_note": "基于102场记录（94场含逐日衰减数据），政府活动（1场）单独列示、不参与形态均值；综艺(n=2)样本<3，其形态均值标注「样本不足」；音乐节、签唱会、拼盘演唱会样本量较小(n=3—7)，均值参考需谨慎；Top10中歌单内为空的场次，溢出比与歌单内一列留空不填0。",
-    "generated_at": "2026-12-06 23:18:02"
+    "generated_at": "2026-12-10 20:32:27"
   },
   "batch_count": 1317,
   "date_range": "2023-01-01 ~ 2026-12-10",
@@ -158796,8 +158796,8 @@
     ],
     "values": [
       170.1,
-      134.8,
-      131.3,
+      135.1,
+      129.9,
       123.8,
       115.4
     ],
@@ -166672,7 +166672,7 @@
   "daily_listen_overview": {
     "active_count": 9,
     "total_tracked": 733,
-    "concentration_top3": 75.6,
+    "concentration_top3": 74.8,
     "as_of": "2026-12-10",
     "too_small": true,
     "sample_tier": "small",
@@ -166682,78 +166682,78 @@
     {
       "rank": 1,
       "song": "黎明前的黑暗",
-      "share_pct": 59.8,
-      "raw": 485.0,
-      "trend_pct": 94.0,
+      "share_pct": 61.0,
+      "raw": 494.0,
+      "trend_pct": 97.6,
       "trend_label": "up"
     },
     {
       "rank": 2,
       "song": "一生中最爱",
-      "share_pct": 9.0,
-      "raw": 73.0,
-      "trend_pct": 231.8,
+      "share_pct": 7.7,
+      "raw": 62.0,
+      "trend_pct": 181.8,
       "trend_label": "up"
     },
     {
       "rank": 3,
-      "song": "山楂树",
-      "share_pct": 6.8,
-      "raw": 55.0,
-      "trend_pct": 96.4,
+      "song": "她真漂亮",
+      "share_pct": 6.2,
+      "raw": 50.0,
+      "trend_pct": 163.2,
       "trend_label": "up"
     },
     {
       "rank": 4,
-      "song": "她真漂亮",
-      "share_pct": 5.2,
-      "raw": 42.0,
-      "trend_pct": 121.1,
+      "song": "山楂树",
+      "share_pct": 6.2,
+      "raw": 50.0,
+      "trend_pct": 78.6,
       "trend_label": "up"
     },
     {
       "rank": 5,
       "song": "月弯弯",
-      "share_pct": 4.7,
-      "raw": 38.0,
-      "trend_pct": 2.7,
-      "trend_label": "flat"
+      "share_pct": 5.2,
+      "raw": 42.0,
+      "trend_pct": 13.5,
+      "trend_label": "up"
     },
     {
       "rank": 6,
-      "song": "谁",
-      "share_pct": 4.3,
-      "raw": 35.0,
-      "trend_pct": 94.4,
+      "song": "在路上",
+      "share_pct": 5.1,
+      "raw": 41.0,
+      "trend_pct": 64.0,
       "trend_label": "up"
     },
     {
       "rank": 7,
-      "song": "在路上",
-      "share_pct": 4.1,
-      "raw": 33.0,
-      "trend_pct": 32.0,
+      "song": "谁",
+      "share_pct": 3.2,
+      "raw": 26.0,
+      "trend_pct": 44.4,
       "trend_label": "up"
     },
     {
       "rank": 8,
-      "song": "亲密爱人",
-      "share_pct": 3.3,
-      "raw": 27.0,
-      "trend_pct": 68.8,
+      "song": "哭砂",
+      "share_pct": 3.0,
+      "raw": 24.0,
+      "trend_pct": 84.6,
       "trend_label": "up"
     },
     {
       "rank": 9,
-      "song": "哭砂",
-      "share_pct": 2.8,
-      "raw": 23.0,
-      "trend_pct": 76.9,
+      "song": "亲密爱人",
+      "share_pct": 2.6,
+      "raw": 21.0,
+      "trend_pct": 31.2,
       "trend_label": "up"
     }
   ],
   "daily_new_today": [],
-  "last_update": "2026-12-10 20:31",
+  "last_update": "2026-12-10 21:01",
   "today_batches": 1376,
   "daily_new_records": 0,
   "recent_7days": [
@@ -166815,13 +166815,13 @@
       "pct": 0.0
     },
     "excel_files": {
-      "total": 5215,
-      "success": 5215,
+      "total": 5216,
+      "success": 5216,
       "failed": []
     },
     "link_registry": 10754,
     "intraday_merged": {
-      "before": 2235168,
+      "before": 2235768,
       "after": 323178
     },
     "index_calibration": {
@@ -167095,7 +167095,7 @@
     ]
   },
   "analysis": {
-    "generated_at": "2026-12-10 20:31",
+    "generated_at": "2026-12-10 21:01",
     "overview": "共 102 场活动 / 3237 个歌曲观测，正涨幅 1319（41%），显著带动≥20% 占 13%，平均 +0.4%、中位 -3.7%。",
     "morph_best": "歌舞剧·音乐剧（平均 +20.2%）",
     "morph_worst": "签唱会（平均 -17.5%）",
