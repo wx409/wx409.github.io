@@ -124,12 +124,18 @@ def main() -> int:
         _src = re.search(r"来源[:：]\s*([^；;｜]{2,40})", _note)
         if _src:
             _status = "长表登记（来源：%s）" % _src.group(1).strip()
-        rows.append({"date": d.strftime("%Y-%m-%d"),
-                     "title": str(r.get("演出名称") or "").strip(),
-                     "city": str(r.get("地点") or "").strip(),
-                     "note": _note,
-                     "songs": split_songs(r.get("演唱曲目")),
-                     "source": "百科版", "status": _status})
+        _cancelled = bool(re.search(r"延期|取消", _note))
+        if _cancelled:
+            _status += "｜" + ("已延期" if "延期" in _note else "已取消")
+        _row = {"date": d.strftime("%Y-%m-%d"),
+                "title": str(r.get("演出名称") or "").strip(),
+                "city": str(r.get("地点") or "").strip(),
+                "note": _note,
+                "songs": split_songs(r.get("演唱曲目")),
+                "source": "百科版", "status": _status}
+        if _cancelled:
+            _row["cancelled"] = True
+        rows.append(_row)
     # ② 微博核对版
     df2 = pd.read_excel(B, sheet_name=0)
     for _, r in df2.iterrows():

@@ -107,7 +107,8 @@ def show_details_block() -> str:
     if not rows:
         return "<p>暂无数据</p>"
     rows.sort(key=lambda x: x["date"])
-    upcoming = [x for x in rows if x["date"] >= today]
+    postponed = [x for x in rows if x["date"] >= today and any(k in (x["note"] or "") for k in ("延期", "取消"))]
+    upcoming = [x for x in rows if x["date"] >= today and x not in postponed]
     past = [x for x in rows if x["date"] < today][-6:]
     def one(x, with_note=True):
         raw = (x["note"] or "").replace("\n", " ")
@@ -123,6 +124,12 @@ def show_details_block() -> str:
         h += '<h3 id="即将开演">已公布 · 即将开演</h3><ul>' + "".join(one(x) for x in upcoming[:8]) + "</ul>"
     else:
         h += '<h3 id="即将开演">已公布 · 即将开演</h3><p class="sub">暂无已公布的新场次（活动表里没有晚于今天的条目）。</p>'
+    if postponed:
+        h += '<h3 id="延期公告">延期 / 取消公告</h3><ul>'
+        for x in postponed:
+            h += (f'<li><strong>{esc(x["name"])}</strong> ｜ 原定 {x["date"].isoformat()} ｜ {esc(x["city"])}'
+                  f' ｜ <span class="src">已延期，票款与补偿见官方公告</span></li>')
+        h += "</ul>"
     if past:
         h += "<h3>最近场次</h3><ul>" + "".join(one(x) for x in reversed(past)) + "</ul>"
     h += '<p class="src">本段由「王晰演出活动.xlsx + 巡演歌单长表」生成；增删场次后重跑 build_compact.py 即更新。</p>'

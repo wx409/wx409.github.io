@@ -28,6 +28,8 @@ def main():
         ds = str(r.get("date") or "")[:10]
         if not ds or ds < today or r.get("cancelled"):
             continue
+        if any(k in str(r.get("status") or "") for k in ("延期", "取消")):
+            continue
         title = str(r.get("title") or "").strip()
         city = str(r.get("city") or "").strip()
         key = (ds, title, city)
