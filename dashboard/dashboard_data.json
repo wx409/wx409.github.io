@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-11 21:31",
+  "timestamp": "2026-12-11 22:01",
   "total": 313218,
   "success": 58960,
   "complete_rate": 18.8,
@@ -166808,7 +166808,7 @@
     }
   ],
   "daily_new_today": [],
-  "last_update": "2026-12-11 21:31",
+  "last_update": "2026-12-11 22:01",
   "today_batches": 1376,
   "daily_new_records": 0,
   "recent_7days": [
@@ -166866,7 +166866,7 @@
   },
   "lineage": {
     "nonsong_filtered": {
-      "rows": 133,
+      "rows": 0,
       "pct": 0.0
     },
     "excel_files": {
@@ -166908,6 +166908,18 @@
   },
   "insights": [
     {
+      "title": "指数又动了：2026-12-10 池中位 nan",
+      "text": "结论：2026-12-10 的追踪池中位 nan 点<br>数字：较前一日 192 点，变化 +nan；有值曲目 9 首（前一日 10）<br>为什么：单日中位变化超过 ±10 点，说明当天的收听结构有整体位移，不是个别曲目<br>弱｜文案：2026-12-10 这天，整个池子一起动了<br>证据：music_index_long.csv（2026-12-10 vs 2026-12-09，n=8）",
+      "evidence": "",
+      "drill": null
+    },
+    {
+      "title": "昨天不在榜、今天出现：1 首",
+      "text": "结论：2026-12-10 新出现 1 首有值曲目<br>数字：神魂颠倒<br>为什么：新出现的曲目通常来自一次演唱、一条视频或一次平台推荐，值得回查来源<br>弱｜文案：这几首，昨天还没有指数<br>证据：music_index_long.csv（当日新增曲目集合）",
+      "evidence": "",
+      "drill": null
+    },
+    {
       "title": "上一场演出的指数峰值在 T+10",
       "text": "结论：2023-10-29 场次峰值 T+10（292.8 点）<br>数字：total_uplift 10.4｜窗口 14 天<br>为什么：峰值若落在 T+8 以后，说明传播不是当晚爆发，而是延迟扩散<br>能｜文案：这场演出，八天后才到顶<br>证据：dashboard_data.json#tour_song_effects[].daily_series",
       "evidence": "",
@@ -166921,7 +166933,7 @@
     }
   ],
   "insight_meta": {
-    "generated_at": "2026-12-10T22:00:03",
+    "generated_at": "2026-12-11T22:00:04",
     "data_as_of": "2026-12-10"
   },
   "monthly": {
@@ -167132,7 +167144,7 @@
     ]
   },
   "analysis": {
-    "generated_at": "2026-12-11 21:31",
+    "generated_at": "2026-12-11 22:01",
     "overview": "共 102 场活动 / 3237 个歌曲观测，正涨幅 1319（41%），显著带动≥20% 占 13%，平均 +0.4%、中位 -3.7%。",
     "morph_best": "歌舞剧·音乐剧（平均 +20.2%）",
     "morph_worst": "签唱会（平均 -17.5%）",
