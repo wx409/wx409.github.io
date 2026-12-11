@@ -127,7 +127,8 @@ def show_details_block() -> str:
     if postponed:
         h += '<h3 id="延期公告">延期 / 取消公告</h3><ul>'
         for x in postponed:
-            h += (f'<li><strong>{esc(x["name"])}</strong> ｜ 原定 {x["date"].isoformat()} ｜ {esc(x["city"])}'
+            orig = "2026-12-19–20" if ("19日" in (x["note"] or "") or "12月19" in (x["note"] or "")) else x["date"].isoformat()
+            h += (f'<li><strong>{esc(x["name"])}</strong> ｜ 原定 {orig} ｜ {esc(x["city"])}'
                   f' ｜ <span class="src">已延期，票款与补偿见官方公告</span></li>')
         h += "</ul>"
     if past:
