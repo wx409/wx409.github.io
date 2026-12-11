@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-11 17:00:34",
+ "updated_at": "2026-12-11 21:00:37",
  "items": [
   {
    "time": "2026-09-04 14:00:52",
@@ -12033,6 +12033,38 @@
   },
   {
    "time": "2026-12-11 17:00:34",
+   "title": "⚠️ 自动更新失败：deploy_all 出错",
+   "content": "详情见 logs/ 目录",
+   "category": "通知"
+  },
+  {
+   "time": "2026-12-11 17:01:02",
+   "title": "⚠ 大屏数据超过 120 分钟未更新",
+   "content": "daemon 进程在（PID [22968]），但 dashboard_data.json 已 228.2 分钟未更新。可能正在全量采集（约 4 分钟）或卡住，请查看 （本机日志）。",
+   "category": "通知"
+  },
+  {
+   "time": "2026-12-11 18:01:02",
+   "title": "⚠ 大屏数据超过 120 分钟未更新",
+   "content": "daemon 进程在（PID [22968]），但 dashboard_data.json 已 288.2 分钟未更新。可能正在全量采集（约 4 分钟）或卡住，请查看 （本机日志）。",
+   "category": "通知"
+  },
+  {
+   "time": "2026-12-11 18:26:03",
+   "title": "热点雷达：命中 1 条（王晰相关）",
+   "content": "<p><b>抖音 · 第26</b>：新疆三文鱼这回鲜到眼前了<br><span style='color:#666'>《草原之夜》故事发生地可克达拉在新疆伊犁。</span><br><a href='https://www.douyin.com/search/%E6%96%B0%E7%96%86%E4%B8%89%E6%96%87%E9%B1%BC%E8%BF%99%E5%9B%9E%E9%B2%9C%E5%88%B0%E7%9C%BC%E5%89%8D%E4%BA%86'>查看热点</a></p><p style='color:#888'>规则：热词含「王晰」或桥接词（音乐剧/男低音/OST/央视/新疆/苏州…）；只提醒，不自动发。</p>",
+   "category": "热点雷达",
+   "source": "trend_watch"
+  },
+  {
+   "time": "2026-12-11 19:46:03",
+   "title": "热点雷达：命中 1 条（王晰相关）",
+   "content": "<p><b>抖音 · 第33</b>：新疆三文鱼这回鲜到眼前了<br><span style='color:#666'>《草原之夜》故事发生地可克达拉在新疆伊犁。</span><br><a href='https://www.douyin.com/search/%E6%96%B0%E7%96%86%E4%B8%89%E6%96%87%E9%B1%BC%E8%BF%99%E5%9B%9E%E9%B2%9C%E5%88%B0%E7%9C%BC%E5%89%8D%E4%BA%86'>查看热点</a></p><p style='color:#888'>规则：热词含「王晰」或桥接词（音乐剧/男低音/OST/央视/新疆/苏州…）；只提醒，不自动发。</p>",
+   "category": "热点雷达",
+   "source": "trend_watch"
+  },
+  {
+   "time": "2026-12-11 21:00:37",
    "title": "⚠️ 自动更新失败：deploy_all 出错",
    "content": "详情见 logs/ 目录",
    "category": "通知"
