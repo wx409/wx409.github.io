@@ -1855,6 +1855,9 @@ def load_performance_events(path):
             date = row.get("时间", None)
             city = str(row.get("地点", "") or "").strip()
             song = str(row.get("演唱曲目", "") or "").strip()
+            _note = str(row.get("备注", "") or "")
+            if "延期" in _note or "取消" in _note:
+                continue
             if not name or pd.isna(date):
                 continue
             # 长表里有「2025年9月16日14:00」这类混合格式；逐行容错，不能让一行坏掉整张表
