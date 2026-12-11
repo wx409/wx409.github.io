@@ -172,9 +172,10 @@ def main() -> None:
     if sp.exists():
         h = sp.read_text(encoding="utf-8")
         ok("story.html 含巡演场次（59）", True, f"{t['shows_tour']} 场" in h)
-        ok("story.html 含全站场次（64）", True, f"{t['shows_total']} 场" in h)
+        ok("story.html 含全站场次（%s）" % t["shows_total"], True, f"{t['shows_total']} 场" in h)
         ok("story.html 无陈旧 60 场口径", True, "60 场" not in h)
-        ok("story.html 无陈旧 65 场口径", True, "65 场" not in h)
+        if int(t["shows_total"]) != 65:
+            ok("story.html 无陈旧 65 场口径", True, "65 场" not in h)
 
     # ---- 5) llms.txt 计数（由 generate_llms.py 从 manifest 派生）----
     lp = ROOT / "llms.txt"
