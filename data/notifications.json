@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-12 17:00:50",
+ "updated_at": "2026-12-12 21:00:39",
  "items": [
   {
    "time": "2026-09-04 14:00:52",
@@ -12513,6 +12513,31 @@
   },
   {
    "time": "2026-12-12 17:00:50",
+   "title": "⚠️ 自动更新失败：deploy_all 出错",
+   "content": "详情见 logs/ 目录",
+   "category": "通知"
+  },
+  {
+   "time": "2026-12-12 17:01:02",
+   "title": "⚠ 大屏数据超过 120 分钟未更新",
+   "content": "daemon 进程在（PID [21024]），但 dashboard_data.json 已 227.6 分钟未更新。可能正在全量采集（约 4 分钟）或卡住，请查看 （本机日志）。",
+   "category": "通知"
+  },
+  {
+   "time": "2026-12-12 17:26:03",
+   "title": "热点雷达：命中 1 条（王晰相关）",
+   "content": "<p><b>微博 · 第37</b>：湖南卫视跨年晚会阵容<br><span style='color:#666'>王晰晚会记录见时间轴；2026-11-16 CMG媒体之夜深圳。</span><br><a href='https://s.weibo.com/weibo?q=%E6%B9%96%E5%8D%97%E5%8D%AB%E8%A7%86%E8%B7%A8%E5%B9%B4%E6%99%9A%E4%BC%9A%E9%98%B5%E5%AE%B9'>查看热点</a></p><p style='color:#888'>规则：热词含「王晰」或桥接词（音乐剧/男低音/OST/央视/新疆/苏州…）；只提醒，不自动发。</p>",
+   "category": "热点雷达",
+   "source": "trend_watch"
+  },
+  {
+   "time": "2026-12-12 18:01:02",
+   "title": "⚠ 大屏数据超过 120 分钟未更新",
+   "content": "daemon 进程在（PID [21024]），但 dashboard_data.json 已 287.6 分钟未更新。可能正在全量采集（约 4 分钟）或卡住，请查看 （本机日志）。",
+   "category": "通知"
+  },
+  {
+   "time": "2026-12-12 21:00:39",
    "title": "⚠️ 自动更新失败：deploy_all 出错",
    "content": "详情见 logs/ 目录",
    "category": "通知"
