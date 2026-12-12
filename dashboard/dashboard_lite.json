@@ -1,6 +1,6 @@
 {
- "timestamp": "2026-12-12 13:10",
- "last_update": "2026-12-12 13:10",
+ "timestamp": "2026-12-12 18:06",
+ "last_update": "2026-12-12 18:06",
  "date_range": "2023-01-01 ~ 2026-12-12",
  "total": 313818,
  "complete_rate": 18.8,
@@ -264,106 +264,42 @@
   {
    "rank": 1,
    "song": "黎明前的黑暗",
-   "share_pct": 56.0,
-   "raw": 267.0,
-   "trend_pct": -11.0,
-   "trend_label": "down"
+   "share_pct": 66.6,
+   "raw": 509.0,
+   "trend_pct": 90.6,
+   "trend_label": "up"
   },
   {
    "rank": 2,
-   "song": "月弯弯",
-   "share_pct": 6.7,
-   "raw": 32.0,
-   "trend_pct": 28.0,
+   "song": "一生中最爱",
+   "share_pct": 12.8,
+   "raw": 98.0,
+   "trend_pct": 276.9,
    "trend_label": "up"
   },
   {
    "rank": 3,
    "song": "山楂树",
-   "share_pct": 5.7,
-   "raw": 27.0,
-   "trend_pct": -6.9,
-   "trend_label": "down"
+   "share_pct": 7.9,
+   "raw": 60.0,
+   "trend_pct": 122.2,
+   "trend_label": "up"
   },
   {
    "rank": 4,
-   "song": "一生中最爱",
-   "share_pct": 5.5,
-   "raw": 26.0,
-   "trend_pct": 4.0,
-   "trend_label": "flat"
+   "song": "月弯弯",
+   "share_pct": 7.5,
+   "raw": 57.0,
+   "trend_pct": 78.1,
+   "trend_label": "up"
   },
   {
    "rank": 5,
    "song": "在路上",
-   "share_pct": 4.4,
-   "raw": 21.0,
-   "trend_pct": -25.0,
-   "trend_label": "down"
-  },
-  {
-   "rank": 6,
-   "song": "她真漂亮",
-   "share_pct": 4.0,
-   "raw": 19.0,
-   "trend_pct": 26.7,
+   "share_pct": 5.2,
+   "raw": 40.0,
+   "trend_pct": 90.5,
    "trend_label": "up"
-  },
-  {
-   "rank": 7,
-   "song": "Sound of Silence",
-   "share_pct": 3.6,
-   "raw": 17.0,
-   "trend_pct": -34.6,
-   "trend_label": "down"
-  },
-  {
-   "rank": 8,
-   "song": "谁",
-   "share_pct": 3.6,
-   "raw": 17.0,
-   "trend_pct": -19.0,
-   "trend_label": "down"
-  },
-  {
-   "rank": 9,
-   "song": "神魂颠倒",
-   "share_pct": 3.1,
-   "raw": 15.0,
-   "trend_pct": 15.4,
-   "trend_label": "up"
-  },
-  {
-   "rank": 10,
-   "song": "火光",
-   "share_pct": 2.3,
-   "raw": 11.0,
-   "trend_pct": null,
-   "trend_label": "new"
-  },
-  {
-   "rank": 11,
-   "song": "哭砂",
-   "share_pct": 1.9,
-   "raw": 9.0,
-   "trend_pct": -10.0,
-   "trend_label": "down"
-  },
-  {
-   "rank": 12,
-   "song": "亲密爱人",
-   "share_pct": 1.7,
-   "raw": 8.0,
-   "trend_pct": -61.9,
-   "trend_label": "down"
-  },
-  {
-   "rank": 13,
-   "song": "相思",
-   "share_pct": 1.7,
-   "raw": 8.0,
-   "trend_pct": null,
-   "trend_label": "new"
   }
  ],
  "daily_anomalies": [],
@@ -8926,12 +8862,6 @@
  ],
  "recent_7days": [
   {
-   "date": "2026-12-05",
-   "avg_index": 361.0,
-   "total_songs": 600,
-   "complete": true
-  },
-  {
    "date": "2026-12-06",
    "avg_index": 391.5,
    "total_songs": 600,
@@ -8964,6 +8894,12 @@
   {
    "date": "2026-12-11",
    "avg_index": 320.7,
+   "total_songs": 600,
+   "complete": true
+  },
+  {
+   "date": "2026-12-12",
+   "avg_index": null,
    "total_songs": 600,
    "complete": true
   }
