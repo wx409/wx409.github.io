@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-12 21:00:39",
+ "updated_at": "2026-12-13 00:10:35",
  "items": [
   {
    "time": "2026-09-04 14:00:52",
@@ -12538,6 +12538,46 @@
   },
   {
    "time": "2026-12-12 21:00:39",
+   "title": "⚠️ 自动更新失败：deploy_all 出错",
+   "content": "详情见 logs/ 目录",
+   "category": "通知"
+  },
+  {
+   "time": "2026-12-12 21:56:02",
+   "title": "热点雷达：命中 1 条（王晰相关）",
+   "content": "<p><b>抖音 · 第22</b>：马嘉祺24岁生日快乐<br><span style='color:#666'>王晰演唱/原唱《生日快乐》；站内可查歌曲页与现场记录。</span><br><a href='https://www.douyin.com/search/%E9%A9%AC%E5%98%89%E7%A5%BA24%E5%B2%81%E7%94%9F%E6%97%A5%E5%BF%AB%E4%B9%90'>查看热点</a></p><p style='color:#888'>规则：热词含「王晰」或桥接词（音乐剧/男低音/OST/央视/新疆/苏州…）；只提醒，不自动发。</p>",
+   "category": "热点雷达",
+   "source": "trend_watch"
+  },
+  {
+   "time": "2026-12-12 22:00:06",
+   "title": "🔄 大屏 daemon 已被看门狗拉起",
+   "content": "检测到 daemon 不在运行，已用 pythonw 拉起（PID 48000）。此前 dashboard_data.json 距上次更新 26.1 分钟。",
+   "category": "通知"
+  },
+  {
+   "time": "2026-12-12 23:20:02",
+   "title": "声学数据已更新",
+   "content": "声学数据已刷新：精测 43 首 / 录音室 72 首 / 全部 663 首；最低音达 B1 的记录 25 条；数据日期 2026-12-12。",
+   "category": "通知"
+  },
+  {
+   "time": "2026-12-13 00:10:11",
+   "title": "📣 王晰超话-微博超话社区",
+   "content": "具体领取条件及实物见图，支持预约。\n链接：https://weibo.com/p/100808a425cb81fcda647a9556adf6206b3417/super_index",
+   "category": "全网动态",
+   "source": "Bing聚合",
+   "url": "https://weibo.com/p/100808a425cb81fcda647a9556adf6206b3417/super_index"
+  },
+  {
+   "time": "2026-12-13 00:10:11",
+   "title": "自动更新聚合完成",
+   "content": "本轮新增：QQ 0 首 / 网易云 0 首 / 全网动态 1 条",
+   "category": "汇总",
+   "source": "auto_update"
+  },
+  {
+   "time": "2026-12-13 00:10:35",
    "title": "⚠️ 自动更新失败：deploy_all 出错",
    "content": "详情见 logs/ 目录",
    "category": "通知"
