@@ -120,7 +120,8 @@ h3{{color:#444;margin:18px 0 8px;}}
 <p style="color:#666;font-size:14px;">2019-2026 全站 <strong>{len(setlists)}</strong> 场有歌单演出（巡演 59 + 签唱 5 + 其他 2），共 <strong>{total_songs}</strong> 首曲目（含现场备注）。数据来源：data/setlists.json（长表 + extra_setlists）。</p>
 <div class="tour-nav">{"" .join(nav)}</div>
 {newline.join(sections)}
-<p class="footnote">曲目与顺序以 data/setlists.json（长表 + extra_setlists）为准；备注含现场验证信息。生成时间 {esc(data["generated_at"])}。</p>
+<p class="footnote">曲目与顺序以 data/setlists.json（长表 + extra_setlists）为准；备注含现场验证信息。
+场次为本站合并口径；线上大屏仅覆盖官宣窗口，故不含 2019-04-14 等早期场次。生成时间 {esc(data["generated_at"])}。</p>
 </body>
 </html>
 """

@@ -1,0 +1,37 @@
+# A/B/C 三链差异审计
+
+> 2026-12-13 17:10｜只报 bug / pending 需人工看；coverage / granularity 是已知差异
+
+## 总账
+
+| 链 | 关键规模 |
+|---|---|
+| A | detail_songs 19 / song_index 1059 / unique mid 1059 / activity 216 行 208 日期 / long 1263 行 65 场 |
+| B | songs_meta 713 / activity 470 行 384 日期 / setlists 66 场 1271 行 / songs_shows 66 场 1271 行 |
+| C | songs 726 / facts 1744 / relations 2371 |
+
+## bug（必须修）
+
+- 无
+
+## pending（待人工判）
+
+- **tour_title_unresolved**：179｜巡演标题无法映射到 xlsx mid；见 song_registry.tour_songs
+- **songs_meta_no_mid**：313｜名字有、mid 无；不能进 per-mid 统计
+- **peak_mismatch**：39｜songs_meta 已停显；尚未 per-mid 重算
+- **catalog_scan**：1｜公开指数页只 1/735；不能据此选 canonical
+- **base_name_review**：60｜尾部括号/组合曲/节目名；人工核
+
+## coverage（可接受）
+
+- activity_rows：A=216 / B=470｜A 只读王晰演出活动.xlsx；B 合并百科版 + 微博核对版
+- activity_dates：A=208 / B=384｜同上；B 日期池更大
+- setlist_rows：A=1263 / B=1271｜B = 长表 + extra_setlists（2019-04-14 等）
+- setlist_shows：A=65 / B=66｜B 合并口径 66；A 长表 65（不含 extra）
+- performance_events：A=72 / B=470｜A 的 performance_events 只是大屏近期窗口，不是全量活动表
+
+## granularity（可接受，但页面必须标来源）
+
+- identity：A=1059 个 mid / B=713 个名字 / C=726 个 song 实体｜A 按 mid；B/C 按名字，天然多对一
+- curated_detail：A=detail_songs=19 / B=songs_meta=713 / C=｜大屏 detail_songs 是精选；B 是全量名字表
+- duo_case：A=002KU peak=0；003k peak=23459 / B=songs_meta 002KU peak=null / peak_original=23459 / C=｜同名多 mid 的峰值被名字层重挂；不能反向证明 A 错

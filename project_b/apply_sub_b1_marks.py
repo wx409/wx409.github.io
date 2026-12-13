@@ -30,7 +30,8 @@ def load(p: Path, default=None):
 
 
 def save(p: Path, obj) -> None:
-    p.write_text(json.dumps(obj, ensure_ascii=False, indent=2), encoding="utf-8")
+    # 这三个文件原有格式是 indent=1；保持格式，避免自动部署产生几十万行格式化 diff
+    p.write_text(json.dumps(obj, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
 def bv_of(tag: str) -> str:

@@ -59,7 +59,8 @@ def split_songs(s) -> list[str]:
     out = []
     for p in parts:
         p = p.strip()
-        if 2 <= len(p) <= 24 and not re.search(r"^\d+$", p):
+        # 2026-12-13：单字歌名（谁/夜/盲/你/怂）也是合法曲目，不能按 len>=2 过滤
+        if 1 <= len(p) <= 24 and not re.search(r"^\d+$", p):
             out.append(canon(p))
     return sorted(set(out))
 

@@ -259,7 +259,7 @@ def collect() -> list[dict]:
     add("setlist_shows", "有歌单的场次（新名，替代 shows_total）", _count(st, "show_count"),
         "六轮巡演 59 + 签唱会 5 + 其他 2（2021-12-18 重庆新歌分享会、2019-04-14 忆声有你生日见面会）",
         "data/setlists.json",
-        "**66**；与 activity_dates=384 严格分开，永不合用")
+        "**66**；与 activity_dates=384 严格分开，永不合用；线上大屏只覆盖官宣窗口，不含 2019-04-14 等早期场次")
     try:
         _am = _load("data/activity_master.json") or {}
         _adates = len({r.get("date") for r in (_am.get("rows") or []) if r.get("date")})

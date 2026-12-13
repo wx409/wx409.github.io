@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13 11:33",
+  "generated_at": "2026-12-13 17:10",
   "count": 86,
   "calibers": [
     {
@@ -125,7 +125,7 @@
     {
       "id": "stage_claimable",
       "label": "现场层可主张素材",
-      "value": 883,
+      "value": 900,
       "scope": "过复核门槛（人耳确认/谐波列通过/双引擎一致）的现场素材条数",
       "source": "data/archive_stage_tour.json → summary.n_claimable",
       "note": "行级字段 review_status 已落库（人耳确认/谐波列通过/双引擎一致/待复核/不可复核/人耳否决）；「不可复核（缺混音/时间）」为永久状态，已从能力主张中排除"
@@ -184,7 +184,7 @@
       "value": 66,
       "scope": "六轮巡演 59 + 签唱会 5 + 其他 2（2021-12-18 重庆新歌分享会、2019-04-14 忆声有你生日见面会）",
       "source": "data/setlists.json",
-      "note": "**66**；与 activity_dates=384 严格分开，永不合用"
+      "note": "**66**；与 activity_dates=384 严格分开，永不合用；线上大屏只覆盖官宣窗口，不含 2019-04-14 等早期场次"
     },
     {
       "id": "activity_dates",
@@ -357,7 +357,7 @@
     {
       "id": "stage_low_reviewed",
       "label": "巡演现场低音读数·谐波列复核通过条数",
-      "value": 817,
+      "value": 833,
       "scope": "archive_stage_tour.json 中复核状态为「谐波列复核通过」的素材条数",
       "source": "data\\archive_stage_tour.json",
       "note": "判据：原始混音 1f0–8f0 谐波列完整性 + 同场同刻多源一致；工具 音域分析\\轨迹\\低音复核_谐波列.py（判定表与纪要留在该目录，不上站点）"
@@ -677,8 +677,8 @@
     {
       "id": "listeners_peak_daily",
       "label": "收听峰值覆盖（曲目×日）",
-      "value": 2022,
-      "scope": "2086 个批次文件 / 139 天（E:\\wx\\指数vs）",
+      "value": 2026,
+      "scope": "2090 个批次文件 / 139 天（E:\\wx\\指数vs）",
       "source": "project_b/QQ音乐大屏生成器_GEO优化版_源码.py → dashboard_data.json",
       "note": "每日取当天全部批次的最大收听，并记录峰值出现时间（peak_at）；实测 18 点占 69%、18 点后合计 96%，其余 4% 出现在上午 8–13 点"
     },

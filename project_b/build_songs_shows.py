@@ -148,7 +148,8 @@ def build_html(doc):
 <table><tr><th>巡次</th><th>场次数</th></tr>
 {tour_rows}
 </table>
-<p class="src">{esc(doc["scope"])}。「签唱会」为专辑签唱活动，非巡演场次。</p>
+<p class="src">{esc(doc["scope"])}。「签唱会」为专辑签唱活动，非巡演场次。<br>
+场次口径为本站合并口径（长表 + 补充场次）；线上大屏仅覆盖官宣窗口，故不含 2019-04-14 等早期场次。</p>
 
 <h2>二、歌曲 × 场次全表（按演唱场次数排序）</h2>
 <table>

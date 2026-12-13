@@ -1,0 +1,117 @@
+{
+  "generated_at": "2026-12-13 17:10",
+  "summary": {
+    "A": {
+      "detail_songs": 19,
+      "song_index": 1059,
+      "unique_uids": 1059,
+      "performance_events": 72,
+      "activity_rows": 216,
+      "activity_dates": 208,
+      "long_rows": 1263,
+      "long_shows": 65
+    },
+    "B": {
+      "songs_meta": 713,
+      "activity_events": 470,
+      "activity_dates": 384,
+      "setlist_shows": 66,
+      "setlist_rows": 1271,
+      "songs_shows_shows": 66,
+      "songs_shows_rows": 1271,
+      "songs_meta_peak": {
+        "ok": 50,
+        "mismatch": 39,
+        "null": 180,
+        "unverifiable": 444
+      },
+      "tour_unresolved": null
+    },
+    "C": {
+      "kb_songs": 726,
+      "kb_facts": 1744,
+      "kb_relations": 2371
+    }
+  },
+  "coverage": [
+    {
+      "key": "activity_rows",
+      "A": 216,
+      "B": 470,
+      "why": "A 只读王晰演出活动.xlsx；B 合并百科版 + 微博核对版"
+    },
+    {
+      "key": "activity_dates",
+      "A": 208,
+      "B": 384,
+      "why": "同上；B 日期池更大"
+    },
+    {
+      "key": "setlist_rows",
+      "A": 1263,
+      "B": 1271,
+      "why": "B = 长表 + extra_setlists（2019-04-14 等）"
+    },
+    {
+      "key": "setlist_shows",
+      "A": 65,
+      "B": 66,
+      "why": "B 合并口径 66；A 长表 65（不含 extra）"
+    },
+    {
+      "key": "performance_events",
+      "A": 72,
+      "B": 470,
+      "why": "A 的 performance_events 只是大屏近期窗口，不是全量活动表"
+    }
+  ],
+  "granularity": [
+    {
+      "key": "identity",
+      "A": "1059 个 mid",
+      "B": "713 个名字",
+      "C": "726 个 song 实体",
+      "why": "A 按 mid；B/C 按名字，天然多对一"
+    },
+    {
+      "key": "curated_detail",
+      "A": "detail_songs=19",
+      "B": "songs_meta=713",
+      "why": "大屏 detail_songs 是精选；B 是全量名字表"
+    },
+    {
+      "key": "duo_case",
+      "A": "002KU peak=0；003k peak=23459",
+      "B": "songs_meta 002KU peak=null / peak_original=23459",
+      "why": "同名多 mid 的峰值被名字层重挂；不能反向证明 A 错"
+    }
+  ],
+  "bugs": [],
+  "pending": [
+    {
+      "kind": "tour_title_unresolved",
+      "count": 179,
+      "detail": "巡演标题无法映射到 xlsx mid；见 song_registry.tour_songs"
+    },
+    {
+      "kind": "songs_meta_no_mid",
+      "count": 313,
+      "detail": "名字有、mid 无；不能进 per-mid 统计"
+    },
+    {
+      "kind": "peak_mismatch",
+      "count": 39,
+      "detail": "songs_meta 已停显；尚未 per-mid 重算"
+    },
+    {
+      "kind": "catalog_scan",
+      "count": 1,
+      "detail": "公开指数页只 1/735；不能据此选 canonical"
+    },
+    {
+      "kind": "base_name_review",
+      "count": 60,
+      "detail": "尾部括号/组合曲/节目名；人工核"
+    }
+  ]
+}

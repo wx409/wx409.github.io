@@ -283,7 +283,7 @@ def build_page(st: dict, jsonld: str) -> str:
         '<h2>🧭 巡演足迹</h2><p class="story-intro">六轮巡演，从 2019 到 2026——每轮的规模都在这里。'
         f'（口径：六轮巡演合计 {st["tour_shows"]} 场；另有签唱会等非巡演演出 '
         f'{st["total_shows"] - st["tour_shows"]} 场，全站合计 {st["total_shows"]} 场、{st["total_cities"]} 城、'
-        f'{st["total_songs"]} 首有现场记录的歌）</p>'
+        f'{st["total_songs"]} 首有现场记录的歌。线上大屏仅覆盖官宣窗口，故不含 2019-04-14 等早期场次。）</p>'
         '<table><tr><th>轮次</th><th>主题</th><th>城市</th><th>场次</th></tr>'
         + "".join(rows) + "</table></section>"
     )
