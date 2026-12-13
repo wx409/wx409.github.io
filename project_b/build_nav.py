@@ -55,7 +55,7 @@ NAV_ITEMS = [
 FOOTER_GROUPS = [
     ("主入口", ["index.html", "works.html", "live.html", "vocal.html",
                 "history.html", "research.html", "community.html"]),
-    ("核心内容", ["live-reviews.html", "discography.html", "songs.html", "dongyan.html", "timeline.html",
+    ("核心内容", ["live-reviews.html", "discography.html", "songs.html", "works-registry.html", "dongyan.html", "timeline.html",
                   "data-timeline.html", "story.html", "story-hui-guangzhou-2026.html",
                   "why.html", "today.html", "notifications.html"]),
     ("数据", ["dashboard/", "dashboard/index-snapshot.html", "map/", "live/", "live/setlists.html", "data/music-index.html",
@@ -97,7 +97,7 @@ SKIP = {"404.html", "kb-semantic.html", "social_wall.html", "archive-index.html"
 ARCHIVE_PAGES = {
     "discography.html", "songs.html", "live-reviews.html", "live/setlists.html",
     "stage.html", "map/index.html", "city-guides.html", "voice.html", "skill.html",
-    "timeline.html", "data-timeline.html", "story.html", "jazz.html",
+    "timeline.html", "data-timeline.html", "story.html", "jazz.html", "works-registry.html",
     "dongyan.html",
     "culture/index.html", "academic.html", "dashboard/index.html",
     "acoustic-report.html",
@@ -127,7 +127,7 @@ LABELS = {
     # 完整档案页显示名（底部索引直连用）
     "live-reviews.html": "现场实录", "discography.html": "作品百科",
     "dongyan.html": "东演合作专区",
-    "songs.html": "歌曲库", "timeline.html": "生涯时间轴",
+    "songs.html": "歌曲库", "works-registry.html": "🧭 作品版本入口", "timeline.html": "生涯时间轴",
     "data-timeline.html": "数据时间线", "story.html": "数据故事",
     "voice.html": "音域实测", "skill.html": "唱功实测",
     "stage.html": "现场音域实测", "academic.html": "学术研究",

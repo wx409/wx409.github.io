@@ -1,6 +1,6 @@
 # A/B/C 三链差异审计
 
-> 2026-12-13 21:09｜只报 bug / pending 需人工看；coverage / granularity 是已知差异
+> 2026-12-13 23:18｜只报 bug / pending 需人工看；coverage / granularity 是已知差异
 
 ## 总账
 

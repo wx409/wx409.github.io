@@ -838,6 +838,7 @@ def build_works():
 
     blocks = f"""<h1>他发布了什么作品</h1>
 <p class="sub">{N_ALBUM_ONLY} 张专辑 + {N_EP} 张 EP 共 {N_ALBUM_SONGS} 首曲目，全部完成声学实测 ｜ 更新 {UPDATED}</p>
+<p class="sub"><a href="/works-registry.html">🧭 按作品查版本入口（preferred 版本 + 来源行）→</a></p>
 
 <div class="answer"><strong>一句话回答：</strong>截至 {UPDATED}，本站完成声学实测的王晰录音室作品为 {N_ALBUM_ONLY} 张专辑 + {N_EP} 张数字 EP 共 {N_ALBUM_SONGS} 首曲目；
 其中最低稳定音为 {N_LOW_NOTE}（{N_LOW_HZ}Hz，《{N_LOW_SONG}》，专辑《{N_LOW_ALBUM}》），最高稳定音为 {N_HIGH_NOTE}（{N_HIGH_HZ}Hz，《{N_HIGH_SONG}》，含伴唱/和声干扰风险，需听辨）。</div>

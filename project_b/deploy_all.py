@@ -59,6 +59,7 @@ STEPS = [
     (ROOT / "tools" / "build_qa_page.py", "问答库静态页 qa.html（实质问答 + FAQPage；需 build_kb_graph 先跑）", True),
     (ROOT / "project_b" / "build_songs_meta.py", "歌曲元数据 data/songs_meta.json", True),
     (ROOT / "project_b" / "build_songs_page.py", "歌曲库页 songs.html", True),
+    (ROOT / "project_b" / "build_works_registry_page.py", "作品版本入口 works-registry.html（preferred + per-mid 峰值）", False),
     (ROOT / "project_b" / "build_jazz_page.py", "爵士/Bossa Nova 曲目专区 jazz.html（读 setlists + 专辑实测）", False),
     (ROOT / "project_b" / "inject_essay_quotes.py", "歌迷赏析摘录注入（首页听众说 + 巡演页；数据 data/essay_quotes.json）", False),
     (ROOT / "project_b" / "build_setlists_page.py", "歌单索引页 live/setlists.html", True),
