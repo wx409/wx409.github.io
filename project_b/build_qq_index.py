@@ -63,7 +63,11 @@ def main():
         if rec:
             v["latest"] = rec["latest"]
             v["mean30"] = rec["mean30"]
-            v["peak"] = rec["peak"]
+            # 2026-12-13：songs_meta 的 peak 已有审计；mismatch/unverifiable 不得被名字级聚合覆盖
+            if v.get("peak_audit") in ("mismatch", "unverifiable"):
+                v["peak_candidate"] = rec["peak"]
+            else:
+                v["peak"] = rec["peak"]
             v["index_days"] = rec["days"]
             filled += 1
     meta_path.write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
