@@ -1877,14 +1877,13 @@ def load_performance_events(path):
             songs = set()
             for p in parts:
                 p = p.strip().strip("。.，、,;； ")
-                # 2026-12-13：单字歌名（谁/夜/盲/你/怂）也是合法曲目
-                if len(p) >= 1:
+                if len(p) >= 2:
                     songs.add(norm_name(p))
             # 组合曲目拆分（如"女人花+水中花"，仅用于匹配）
             merged = set()
             for s in songs:
                 if "+" in s:
-                    merged.update(p.strip() for p in s.split("+") if len(p.strip()) >= 1)
+                    merged.update(p.strip() for p in s.split("+") if len(p.strip()) >= 2)
                 else:
                     merged.add(s)
             events[(d, scene)] = {"tour": name, "songs": merged, "city": _clean_city(row.get("地点"))}
