@@ -10,7 +10,11 @@
 用法：
   python project_b/build_kb_graph.py           # 全量重建（幂等）+ 问答库扩充
   python project_b/build_kb_graph.py --no-qa   # 跳过 qa_bank 扩充
+  python project_b/build_kb_graph.py --force   # 允许写入「比现有更少」的结果（危险）
 设计：docs/知识库设计_第一性原理.md
+
+守卫（2026-12-13）：写入前比较现有 entities/facts/relations 与拟写入值；
+任一拟写入值小于现有值且未加 --force，拒绝写入并退出码 1。
 """
 import argparse, io, json, re, sys
 from datetime import datetime
@@ -87,7 +91,7 @@ class KB:
                                "context": context, "source_ref": ref})
 
 
-def build():
+def build(force: bool = False):
     if sys.stdout and getattr(sys.stdout, "buffer", None):
         try:
             sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
@@ -285,6 +289,27 @@ def build():
         kb.fact("person:wangxi", "member_of", org, vf, vt, "timeline.json", 0.95)
         kb.rel("person:wangxi", "belongs_to", "org:%s" % org, "%s→%s" % (vf, vt or "至今"), "timeline.json")
 
+    # ---- 写入守卫：防止「全量重建」把已固化的 KB 回退（2026-12-13）----
+    old_e = (load(OUT / "entities.json", {}) or {}).get("entity_count")
+    old_f = len(load(OUT / "facts.json", []) or [])
+    old_r = len(load(OUT / "relations.json", []) or [])
+    new_e, new_f, new_r = len(kb.entities), len(kb.facts), len(kb.relations)
+    regress = []
+    if old_e and new_e < old_e:
+        regress.append(f"entities {old_e} -> {new_e}")
+    if old_f and new_f < old_f:
+        regress.append(f"facts {old_f} -> {new_f}")
+    if old_r and new_r < old_r:
+        regress.append(f"relations {old_r} -> {new_r}")
+    if regress and not force:
+        print("[GUARD] 拒绝写入：拟写入结果小于现有 KB（防止回退）")
+        for x in regress:
+            print("  -", x)
+        print("  如确认要回退，重跑并加 --force")
+        raise SystemExit(1)
+    if regress and force:
+        print("[GUARD] --force：允许回退", "；".join(regress))
+
     save("entities.json", {"generated_at": datetime.now().strftime("%Y-%m-%d %H:%M"),
                            "entity_count": len(kb.entities), "entities": kb.entities})
     save("facts.json", kb.facts)
@@ -399,7 +424,8 @@ def expand_qa(kb):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--no-qa", action="store_true")
+    ap.add_argument("--force", action="store_true", help="允许写入比现有更少的 KB（危险）")
     a = ap.parse_args()
-    kb = build()
+    kb = build(force=a.force)
     if not a.no_qa:
         expand_qa(kb)

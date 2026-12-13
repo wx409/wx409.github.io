@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13 10:33",
+  "generated_at": "2026-12-13 11:33",
   "count": 86,
   "calibers": [
     {
@@ -365,10 +365,10 @@
     {
       "id": "stage_lowest_hz",
       "label": "巡演现场最低稳定音（现行）",
-      "value": 57.8,
+      "value": 61.0,
       "scope": "王晰主导巡演现场·过复核门槛的最低稳定音（Hz）",
       "source": "data\\archive_stage_tour.json",
-      "note": "出处：游离｜杭州 2021-11-27｜复核 谐波列复核通过；与 recording_studio_vocal_songs 不同范围，禁止混用"
+      "note": "出处：哑光｜杭州 2021-11-27｜复核 谐波列复核通过；与 recording_studio_vocal_songs 不同范围，禁止混用"
     },
     {
       "id": "reach_多听有益",
@@ -453,7 +453,7 @@
     {
       "id": "songs_shows_rows",
       "label": "歌曲×场次索引记录数",
-      "value": 1270,
+      "value": 1271,
       "scope": "全站 66 场歌单展开：295 首歌曲 × 场次",
       "source": "data\\songs_shows_index.json",
       "note": "一场演出同一首歌只计 1 次；原「某歌在哪些演出唱过」289 条问答改形为此表"

@@ -16,6 +16,10 @@
 用法：
   python -X utf8 project_b/build_live_versions.py              # 生成 json + md
   python -X utf8 project_b/build_live_versions.py --min 3      # 只保留 ≥3 个版本的曲目
+  python -X utf8 project_b/build_live_versions.py --force      # 允许版本数增加（危险）
+
+守卫（2026-12-13）：写入前比较现有 counts.versions 与拟写入值；
+拟写入值更大且未加 --force，拒绝写入并退出码 1（防止 102 策展版被 160 生成版覆盖）。
 """
 from __future__ import annotations
 
@@ -76,6 +80,7 @@ def state_of(row):
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--min", type=int, default=3)
+    ap.add_argument("--force", action="store_true", help="允许版本数增加（危险）")
     args = ap.parse_args()
 
     tour = json.loads(SRC.read_text(encoding="utf-8"))
@@ -157,6 +162,20 @@ def main() -> None:
         "counts": {"songs": len(songs), "versions": sum(s["n_versions"] for s in songs)},
         "songs": songs,
     }
+    # ---- 写入守卫：防止策展版被更大规模的生成版覆盖（2026-12-13）----
+    old_n = 0
+    try:
+        old_n = int((json.loads(OUT.read_text(encoding="utf-8")).get("counts") or {}).get("versions") or 0)
+    except Exception:
+        old_n = 0
+    new_n = int(doc["counts"]["versions"])
+    if old_n and new_n > old_n and not args.force:
+        print(f"[GUARD] 拒绝写入：版本数 {old_n} -> {new_n}（可能把策展版扩成源表全量）")
+        print("  如确认要扩版，重跑并加 --force")
+        sys.exit(1)
+    if old_n and new_n > old_n and args.force:
+        print(f"[GUARD] --force：允许版本数 {old_n} -> {new_n}")
+
     OUT.write_text(json.dumps(doc, ensure_ascii=False, indent=1), encoding="utf-8")
 
     # 人读版

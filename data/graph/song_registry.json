@@ -1,6 +1,6 @@
 {
   "schema": "song-registry/v1",
-  "generated_at": "2026-12-13 10:40:35",
+  "generated_at": "2026-12-13 11:31:39",
   "discipline": [
     "mid 是 version 的身份，base_name 是 work 的身份；不用名字合并版本。",
     "canonical_mid 只在单版本时自动填；多版本留空等人工判。",
@@ -19,7 +19,7 @@
       "id": "songs_meta",
       "label": "站点歌曲元数据（按名字聚合）",
       "rows": 713,
-      "sha256": "e2ea770e8c281034",
+      "sha256": "b97fef37d8b77867",
       "as_of": "2026-12-07",
       "note": "400 条有 mid（299 唯一），313 条无 mid；只作对照"
     },
@@ -43,7 +43,7 @@
       "id": "songs_shows_index",
       "label": "歌曲×场次索引",
       "rows": 1263,
-      "sha256": "ae15506f96a10285",
+      "sha256": "9f70b31963f211eb",
       "as_of": "2026-12-12",
       "note": "295 个标题 / 66 场；标题层，不是 mid 层"
     },
@@ -51,7 +51,7 @@
       "id": "vocal_measurements",
       "label": "声学测量统一长表",
       "rows": 1352,
-      "sha256": "35b3ff5f8812f1da",
+      "sha256": "99470a6abe244aee",
       "as_of": "2026-12-12",
       "note": "五层合计 1352 行 / 663 首；录音室 72 行"
     },
@@ -59,7 +59,7 @@
       "id": "coverage_index",
       "label": "场次覆盖与证据级别",
       "rows": 65,
-      "sha256": "177b0f67c32798f9",
+      "sha256": "ec08e78caa9d8280",
       "as_of": "2026-12-12",
       "note": "shows_total=65；L1 64 / L2 1"
     }
@@ -8521,7 +8521,7 @@
       "preferred_reason": "单版本",
       "preferred_warning": "",
       "tour_title_count": 1,
-      "tour_occurrences": 17,
+      "tour_occurrences": 18,
       "measured_rows": 7,
       "source_id": "xlsx_tracking"
     },
@@ -39204,6 +39204,18 @@
     },
     {
       "tour_song_id": "tour:008",
+      "title": "谁",
+      "canon": "谁",
+      "show_count": 18,
+      "candidate_mids": [
+        "003CZT4V0twz41"
+      ],
+      "mapping_status": "single",
+      "work_id": "work:谁",
+      "note": ""
+    },
+    {
+      "tour_song_id": "tour:009",
       "title": "亲爱的中国，我的爱",
       "canon": "亲爱的中国，我的爱",
       "show_count": 17,
@@ -39219,7 +39231,7 @@
       "note": ""
     },
     {
-      "tour_song_id": "tour:009",
+      "tour_song_id": "tour:010",
       "title": "你不要担心",
       "canon": "你不要担心",
       "show_count": 17,
@@ -39231,7 +39243,7 @@
       "note": ""
     },
     {
-      "tour_song_id": "tour:010",
+      "tour_song_id": "tour:011",
       "title": "再见我的爱（Goodbye My Love）",
       "canon": "再见我的爱（Goodbye My Love）",
       "show_count": 17,
@@ -39241,7 +39253,7 @@
       "note": ""
     },
     {
-      "tour_song_id": "tour:011",
+      "tour_song_id": "tour:012",
       "title": "我的太阳",
       "canon": "我的太阳",
       "show_count": 17,
@@ -39251,7 +39263,7 @@
       "note": ""
     },
     {
-      "tour_song_id": "tour:012",
+      "tour_song_id": "tour:013",
       "title": "花样年华",
       "canon": "花样年华",
       "show_count": 17,
@@ -39261,18 +39273,6 @@
       ],
       "mapping_status": "multi",
       "work_id": "work:花样年华",
-      "note": ""
-    },
-    {
-      "tour_song_id": "tour:013",
-      "title": "谁",
-      "canon": "谁",
-      "show_count": 17,
-      "candidate_mids": [
-        "003CZT4V0twz41"
-      ],
-      "mapping_status": "single",
-      "work_id": "work:谁",
       "note": ""
     },
     {

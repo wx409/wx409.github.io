@@ -1,6 +1,6 @@
 # Phase 0 歌曲版本账本 · 摘要
 
-> 生成：2026-12-13 10:40:35｜脚本：`project_b/build_song_registry.py`｜机读：`data/graph/song_registry.json`
+> 生成：2026-12-13 11:31:39｜脚本：`project_b/build_song_registry.py`｜机读：`data/graph/song_registry.json`
 > 原则：mid 是版本身份，base_name 是作品身份；多版本不自动选 canonical。
 
 ## 〇、三句话
