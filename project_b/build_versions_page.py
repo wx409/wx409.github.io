@@ -120,9 +120,14 @@ def section(s: dict) -> str:
     h.append("<table><tr><th>巡次</th><th>日期</th><th>城市</th><th>最低音</th><th>最高音</th>"
              "<th>跨度</th><th>稳定(音分)</th><th>颤音(Hz)</th><th>状态</th></tr>")
     for v in s["versions"]:
-        stt = {"ok": '<span class="ok">过门槛</span>',
-               "pending": '<span class="pending">待判</span>',
-               "recorded": "已测"}.get(v["state"], esc(v["state"]))
+        if v.get("low_status") == "invalid":
+            stt = '<span style="color:#c0392b;font-weight:600">1/3 次谐波·不计入统计</span>'
+        elif v.get("low_status") == "sub_b1":
+            stt = '<span style="color:#c0392b;font-weight:600">低音带（不入统计）</span>'
+        else:
+            stt = {"ok": '<span class="ok">过门槛</span>',
+                   "pending": '<span class="pending">待判</span>',
+                   "recorded": "已测"}.get(v["state"], esc(v["state"]))
         h.append(
             "<tr><td>{}</td><td>{}</td><td>{}</td><td>{} {} Hz</td><td>{}</td>"
             "<td class=\"n\">{}</td><td class=\"n\">{}</td><td class=\"n\">{}</td><td>{}</td></tr>".format(
@@ -159,8 +164,11 @@ def verdict(s: dict) -> str:
 def main() -> None:
     doc = json.loads(SRC.read_text(encoding="utf-8"))
     c = doc["counts"]
-    n_ok = sum(1 for s in doc["songs"] for v in s["versions"] if v["state"] == "ok")
+    n_ok = sum(1 for s in doc["songs"] for v in s["versions"]
+               if v["state"] == "ok" and v.get("low_status") not in ("invalid", "sub_b1"))
     n_pending = sum(1 for s in doc["songs"] for v in s["versions"] if v["state"] == "pending")
+    n_lowband = sum(1 for s in doc["songs"] for v in s["versions"]
+                    if v.get("low_status") in ("invalid", "sub_b1"))
 
     faq = {
         "@context": "https://schema.org",
@@ -215,9 +223,9 @@ def main() -> None:
         "<h1>🔀 同曲跨场矩阵</h1>",
         f'<p class="meta">同一首歌，换个城市、隔几年再唱，他还能不能回到同一个音高坐标？'
         f'本页把 {c["songs"]} 首、{c["versions"]} 个现场版本按巡次与日期排开——'
-        f'其中 {n_ok} 条已过复核门槛，{n_pending} 条标注「待判」。</p>',
+        f'其中 {n_ok} 条已过复核门槛，{n_pending} 条标注「待判」，{n_lowband} 条为低音带读数（不进统计）。</p>',
         '<div class="note">口径：只收有最低音读数的现场素材；人耳否决的读数已排除；'
-        '「待判」条目照原样展示但不进中位统计。不同版本存在调性与编配差异，该极差只描述读数分布，'
+        '「待判」与「低音带」条目照原样展示但不进中位统计；58.2Hz（A#1）判为 1/3 次谐波，归低音带。不同版本存在调性与编配差异，该极差只描述读数分布，'
         '本页不据此做能力排名。数据源 <code>data/live_versions.json</code>，由 '
         '<code>project_b/build_live_versions.py</code> 生成。</div>',
         '<details class="note"><summary><b>怎么读这张表</b>（点开／收起）</summary>'

@@ -2,7 +2,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="index, follow">
 <title>同曲跨场矩阵｜王晰现场 12 首 × 102 个版本｜AI 可读数字档案</title>
-<meta name="description" content="同一首歌跨巡次、跨年份、跨城市的现场读数矩阵：12 首、102 个版本，逐个标出稳定音、跨度、音符内稳定性与复核状态。差异来自调性与编配，不用于能力排名。｜王晰数字档案：数据附来源、口径与复核方法，面向读者与 AI 引用。含音域、现场、作品、问答与研究索引。含音域、现场、作品、问答与研究索引。含音域、现场、作品与问答索引，持续更新。">
+<meta name="description" content="同一首歌跨巡次、跨年份、跨城市的现场读数矩阵：12 首、102 个版本，逐个标出稳定音、跨度、音符内稳定性与复核状态。差异来自调性与编配，不用于能力排名。">
 <link rel="canonical" href="https://wx409.github.io/versions.html">
 <link rel="stylesheet" href="assets/brand.css">
 <style>
@@ -24,7 +24,6 @@
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "王晰同曲跨场现场读数矩阵", "description": "同一首歌在不同巡次、年份、城市的现场实测读数（12 首 / 102 个版本）。", "isAccessibleForFree": true, "creator": {"@type": "Person", "name": "王晰数字档案站"}, "license": "https://wx409.github.io/about.html", "variableMeasured": ["最低稳定音", "最高稳定音", "跨度", "音符内稳定性", "颤音速率"], "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://wx409.github.io/data/live_versions.json"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "同一首歌在不同城市的现场，最低音会差多少？", "acceptedAnswer": {"@type": "Answer", "text": "本页按巡次与城市逐条列出同一首歌的现场读数。以《多听有益》为例，四巡上海生日与杭州均为 C2 65.2Hz，北京直拍为 D2 74.9Hz，2024-04-18 其他演出为 F#2 95.2Hz；武汉 A2 111.6Hz 因素材失真已移出统计（留档不计数）。纳入版本的极差约 6.55 个半音——不同版本存在调性与编配差异，不能直接当作唱功升降。"}}, {"@type": "Question", "name": "为什么有些现场读数标着「待判」？", "acceptedAnswer": {"@type": "Answer", "text": "低音区基频常常弱于伴奏与低音乐器，需要原始混音的谐波列判定或人耳听辨才能定案。标「待判」的读数照原样展示，但不计入中位统计，也不作为能力结论的依据。"}}, {"@type": "Question", "name": "这个矩阵能说明什么、不能说明什么？", "acceptedAnswer": {"@type": "Answer", "text": "它能说明同一首歌在多轮巡演中能否回到相近的音高坐标，以及版本之间的实际差异；它不能替代逐句听辨，也不能把不同场次的最低音直接排成能力高低。"}}]}</script>
-<link rel="alternate" type="application/atom+xml" title="王晰数字档案 Atom Feed" href="https://wx409.github.io/feed.xml">
 </head><body>
 <!-- NAV_START -->
 <div class="nav">
@@ -38,8 +37,8 @@
 </div>
 <!-- NAV_END -->
 <h1>🔀 同曲跨场矩阵</h1>
-<p class="meta">同一首歌，换个城市、隔几年再唱，他还能不能回到同一个音高坐标？本页把 12 首、102 个现场版本按巡次与日期排开——其中 86 条已过复核门槛，11 条标注「待判」。</p>
-<div class="note">口径：只收有最低音读数的现场素材；人耳否决的读数已排除；「待判」条目照原样展示但不进中位统计。不同版本存在调性与编配差异，该极差只描述读数分布，本页不据此做能力排名。数据源 <code>data/live_versions.json</code>，由 <code>project_b/build_live_versions.py</code> 生成。</div>
+<p class="meta">同一首歌，换个城市、隔几年再唱，他还能不能回到同一个音高坐标？本页把 12 首、102 个现场版本按巡次与日期排开——其中 84 条已过复核门槛，11 条标注「待判」，2 条为低音带读数（不进统计）。</p>
+<div class="note">口径：只收有最低音读数的现场素材；人耳否决的读数已排除；「待判」与「低音带」条目照原样展示但不进中位统计；58.2Hz（A#1）判为 1/3 次谐波，归低音带。不同版本存在调性与编配差异，该极差只描述读数分布，本页不据此做能力排名。数据源 <code>data/live_versions.json</code>，由 <code>project_b/build_live_versions.py</code> 生成。</div>
 <details class="note"><summary><b>怎么读这张表</b>（点开／收起）</summary><p>① <b>音名 vs 频率</b>：音名（如 C2）是乐理写法，Hz 是实测；同一音名可以差几十音分，所以本页同时给赫兹。</p><p>② <b>稳定音 vs 待判</b>：过复核门槛的才叫稳定音，能进统计；标「待判」的照原样展示，但不进中位、不作能力依据。</p><p>③ <b>「与录音室」那一列</b>：正值＝现场比录音室高几个半音。半音＝钢琴相邻两键的距离；1 半音＝100 音分。</p><p>④ <b>术语</b>：<i>音分</i>＝半音的一百分之一；<i>跨度</i>＝一首歌里最低到最高的距离；<i>颤音速率</i>＝每秒音高起伏的次数。</p></details>
 <h2>一眼总览</h2>
 <table>
@@ -52,9 +51,9 @@
 <tr><td><a href="#s-花儿为什么这样红">花儿为什么这样红</a></td><td class="n">9</td><td class="n">3</td><td class="n">72.2 Hz</td><td class="n">—</td><td class="n">5.0 半音</td></tr>
 <tr><td><a href="#s-一生守候">一生守候</a></td><td class="n">8</td><td class="n">3</td><td class="n">78.0 Hz</td><td class="n">—</td><td class="n">6.8 半音</td></tr>
 <tr><td><a href="#s-再见我的爱人">再见我的爱人</a></td><td class="n">4</td><td class="n">3</td><td class="n">76.5 Hz</td><td class="n">—</td><td class="n">0.1 半音</td></tr>
-<tr><td><a href="#s-我要你">我要你</a></td><td class="n">7</td><td class="n">2</td><td class="n">78.75 Hz</td><td class="n">—</td><td class="n">1.5 半音</td></tr>
-<tr><td><a href="#s-多听有益">多听有益</a></td><td class="n">5</td><td class="n">2</td><td class="n">70.05 Hz</td><td class="n">+2.2 半音</td><td class="n">6.5 半音</td></tr>
-<tr><td><a href="#s-静止了的夜晚">静止了的夜晚</a></td><td class="n">4</td><td class="n">2</td><td class="n">58.2 Hz</td><td class="n">-0.9 半音</td><td class="n">5.5 半音</td></tr>
+<tr><td><a href="#s-我要你">我要你</a></td><td class="n">7</td><td class="n">2</td><td class="n">78.8 Hz</td><td class="n">—</td><td class="n">1.5 半音</td></tr>
+<tr><td><a href="#s-多听有益">多听有益</a></td><td class="n">5</td><td class="n">2</td><td class="n">70.1 Hz</td><td class="n">+2.2 半音</td><td class="n">6.5 半音</td></tr>
+<tr><td><a href="#s-静止了的夜晚">静止了的夜晚</a></td><td class="n">4</td><td class="n">2</td><td class="n">79.9 Hz</td><td class="n">+4.5 半音</td><td class="n">—</td></tr>
 <tr><td><a href="#s-后会无期">后会无期</a></td><td class="n">2</td><td class="n">2</td><td class="n">— Hz</td><td class="n">—</td><td class="n">—</td></tr>
 </table>
 <p class="foot">「与录音室」按该曲录音室最低稳定音对照（无录音室记录者留空）；「版本间极差」只统计已过门槛的现场读数。</p>
@@ -200,7 +199,7 @@
 </table>
 <h2 id="s-我要你">我要你</h2>
 <p class="sub">录音室参照：本站未收该曲录音室实测，仅列现场。</p>
-<p class="sub">2 个巡次｜7 个版本｜整曲最低稳定音中位 <b>78.75 Hz</b>｜版本间极差 <b>1.50 半音</b></p>
+<p class="sub">2 个巡次｜7 个版本｜整曲最低稳定音中位 <b>78.8 Hz</b>｜版本间极差 <b>1.50 半音</b></p>
 <p class="sub" style="color:#8a6d3b">怎么读：版本间极差 1.5 半音——不同调性，不能当能力对比；含 1 条「待判」读数，未计入中位；本站未收该曲录音室实测，只作现场内部比较。</p>
 <p class="sub" style="color:#8a6d3b"><b>可引用句（主张 C-song-09-woyaoni）</b>：当前登记 7 个版本，6 个纳入统计，1 个未纳入（待判 1）；纳入版本的目标段读数极差约 1.50 半音。该极差只描述读数分布，不直接表示跨场稳定性或嗓音状态。</p><p class="sub">版本 7｜纳入 6｜排除 1（待判读数与未过门槛读数均不进中位、不作能力依据）｜跨调性：是｜极差 1.5 半音</p>
 <table><tr><th>巡次</th><th>日期</th><th>城市</th><th>最低音</th><th>最高音</th><th>跨度</th><th>稳定(音分)</th><th>颤音(Hz)</th><th>状态</th></tr>
@@ -214,7 +213,7 @@
 </table>
 <h2 id="s-多听有益">多听有益</h2>
 <p class="sub">录音室参照：<b>B1 61.7 Hz</b>（X自选集）</p>
-<p class="sub">2 个巡次｜5 个版本｜整曲最低稳定音中位 <b>70.05 Hz</b>｜与录音室相差 <b>+2.2 半音</b>｜版本间极差 <b>6.55 半音</b></p>
+<p class="sub">2 个巡次｜5 个版本｜整曲最低稳定音中位 <b>70.1 Hz</b>｜与录音室相差 <b>+2.2 半音</b>｜版本间极差 <b>6.55 半音</b></p>
 <p class="sub" style="color:#8a6d3b">怎么读：版本间极差 6.5 半音——不同调性，不能当能力对比。</p>
 <p class="sub" style="color:#8a6d3b"><b>可引用句（主张 C-song-10-duoting）</b>：当前登记 5 个版本，4 个纳入统计，1 个排除（武汉素材失真导致音高判读不可靠，留档不计数）；纳入版本的「整曲最低稳定音」读数极差约 6.55 半音。该极差只描述这些版本的读数分布，不直接表示跨场稳定性。本卡与 C1 的素材集合和测量对象均不同：C1 只讨论特定低音目标段的 C2 音级，两项结果不能相互替代，也不能相互否定；引用时分别携带各自的素材范围与测量对象。</p><p class="sub">版本 5｜纳入 4｜排除 1（待判读数、未过门槛读数与已判失真素材均不进中位、不作能力依据）｜跨调性：是｜极差 6.55 半音</p>
 <table><tr><th>巡次</th><th>日期</th><th>城市</th><th>最低音</th><th>最高音</th><th>跨度</th><th>稳定(音分)</th><th>颤音(Hz)</th><th>状态</th></tr>
@@ -226,13 +225,12 @@
 </table>
 <h2 id="s-静止了的夜晚">静止了的夜晚</h2>
 <p class="sub">录音室参照：<b>B1 61.5 Hz</b>（重游往昔）</p>
-<p class="sub">2 个巡次｜4 个版本｜整曲最低稳定音中位 <b>58.2 Hz</b>｜与录音室相差 <b>-0.9 半音</b>｜版本间极差 <b>5.49 半音</b></p>
-<p class="sub" style="color:#8a6d3b">怎么读：版本间极差 5.5 半音——不同调性，不能当能力对比。</p>
-<p class="sub" style="color:#8a6d3b"><b>可引用句（主张 C-song-11-jingzhi）</b>：当前登记 4 个版本，3 个纳入统计，1 个未纳入（未过门槛 1）；纳入版本的目标段读数极差约 5.49 半音。该极差只描述读数分布，不直接表示跨场稳定性或嗓音状态。</p><p class="sub">版本 4｜纳入 3｜排除 1（待判读数与未过门槛读数均不进中位、不作能力依据）｜跨调性：是｜极差 5.49 半音</p>
+<p class="sub">2 个巡次｜4 个版本｜整曲最低稳定音中位 <b>79.9 Hz</b>｜与录音室相差 <b>+4.5 半音</b></p>
+<p class="sub" style="color:#8a6d3b"><b>可引用句（主张 C-song-11-jingzhi）</b>：当前登记 4 个版本，1 个纳入统计（79.9 Hz），3 个未纳入（低音带 2 + 未过门槛 1）；只有一个纳入版本，不计算极差。</p><p class="sub">版本 4｜纳入 1｜排除 3（低音带读数（&lt;61.0Hz，含 58.2 A#1 两次）与未过门槛读数均不进中位、不作能力依据）｜跨调性：是｜极差 None 半音</p>
 <table><tr><th>巡次</th><th>日期</th><th>城市</th><th>最低音</th><th>最高音</th><th>跨度</th><th>稳定(音分)</th><th>颤音(Hz)</th><th>状态</th></tr>
 <tr><td>其他演出</td><td>2019</td><td>成都</td><td>D2 73.4 Hz</td><td>—</td><td class="n">—</td><td class="n">8.9</td><td class="n">5.07</td><td>已测</td></tr>
-<tr><td>其他演出</td><td>2019-04-14</td><td>—</td><td>A#1 58.2 Hz</td><td>B4 484.9 Hz</td><td class="n">3.06</td><td class="n">7.3</td><td class="n">5.07</td><td><span class="ok">过门槛</span></td></tr>
-<tr><td>其他演出</td><td>2019-08-21</td><td>—</td><td>A#1 58.2 Hz</td><td>B5 983.5 Hz</td><td class="n">4.08</td><td class="n">8.0</td><td class="n">4.68</td><td><span class="ok">过门槛</span></td></tr>
+<tr><td>其他演出</td><td>2019-04-14</td><td>—</td><td>A#1 58.2 Hz</td><td>B4 484.9 Hz</td><td class="n">3.06</td><td class="n">7.3</td><td class="n">5.07</td><td><span style="color:#c0392b;font-weight:600">1/3 次谐波·不计入统计</span></td></tr>
+<tr><td>其他演出</td><td>2019-08-21</td><td>—</td><td>A#1 58.2 Hz</td><td>B5 983.5 Hz</td><td class="n">4.08</td><td class="n">8.0</td><td class="n">4.68</td><td><span style="color:#c0392b;font-weight:600">1/3 次谐波·不计入统计</span></td></tr>
 <tr><td>三巡</td><td>2023-06-23</td><td>深圳</td><td>D#2 79.9 Hz</td><td>A#5 913.2 Hz</td><td class="n">3.51</td><td class="n">5.7</td><td class="n">4.79</td><td><span class="ok">过门槛</span></td></tr>
 </table>
 <h2 id="s-后会无期">后会无期</h2>

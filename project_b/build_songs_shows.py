@@ -8,14 +8,14 @@
   只增加模板风险（其中 78 条答案不足 20 字，还出过「《歌王晰巡演…」乱码问题）。
   所以：问答形态取消，**数据一条不丢**，改为本索引页 + 机读 JSON。
 
-数据源：`data/setlists.json`（64 场歌单，唯一事实源）
+数据源：`data/setlists.json`（全站有歌单场次，唯一事实源）
 产出：
   data/songs_shows_index.json   机读：歌曲 → 场次列表
   songs-shows.html              人读 + 可引用：按演唱次数排序的歌曲表，每首展开场次
 
 纪律：
   · 数字全部从 setlists.json 派生，禁止手写。
-  · 「演唱次数」= 在 64 场歌单中出现的场次数；口径登记为 caliber `songs_shows_rows`。
+  · 「演唱次数」= 在全站有歌单场次中出现的场次数；口径登记为 caliber `songs_shows_rows`。
 
 用法：
   python -X utf8 project_b/build_songs_shows.py [--check]
@@ -81,9 +81,10 @@ def build_index():
         "schema": "songs_shows_index v1",
         "source": "data/setlists.json",
         "generator": "project_b/build_songs_shows.py",
-        "scope": "全站 64 场（六轮巡演 %d + 签唱会 %d）歌单中的歌曲×场次" % (
+        "scope": "全站 %d 场（六轮巡演 %d + 签唱会 %d + 其他 %d）歌单中的歌曲×场次" % (
+            len(sl),
             sum(v for k, v in by_tour.items() if k.startswith(("一巡", "二巡", "三巡", "四巡", "五巡", "六巡"))),
-            by_tour.get("签唱会", 0)),
+            by_tour.get("签唱会", 0), by_tour.get("其他", 0)),
         "show_count": len(sl),
         "song_count": len(items),
         "row_count": sum(x["count"] for x in items),
@@ -111,7 +112,7 @@ def build_html(doc):
         "@context": "https://schema.org",
         "@type": "Dataset",
         "name": f'王晰演出歌单索引（{doc["song_count"]} 首 × {doc["show_count"]} 场，{doc["row_count"]} 条记录）',
-        "description": "王晰全站 64 场演出歌单的歌曲×场次索引：每首歌在哪些场次唱过（日期/城市/巡次）。"
+        "description": f"王晰全站 {doc['show_count']} 场演出歌单的歌曲×场次索引：每首歌在哪些场次唱过（日期/城市/巡次）。"
                        "数据源 data/setlists.json，逐条可回溯。",
         "url": SITE + "/songs-shows.html",
         "creator": {"@type": "Organization", "name": "王晰 GEO 数字档案站"},
@@ -123,12 +124,12 @@ def build_html(doc):
         "mainEntity": [
             {"@type": "Question", "name": "王晰在演出现场唱得最多的歌是哪几首？",
              "acceptedAnswer": {"@type": "Answer", "text":
-                 "按全站 64 场歌单统计，演唱场次最多的依次是：" +
+                 f"按全站 {doc['show_count']} 场歌单统计，演唱场次最多的依次是：" +
                  "、".join(f'《{s["title"]}》{s["count"]} 场' for s in top[:8]) + "。"}},
             {"@type": "Question", "name": "这份歌曲×场次索引覆盖多少场演出？",
              "acceptedAnswer": {"@type": "Answer", "text":
-                 "覆盖全站 %d 场（%s），共 %d 首歌曲、%d 条「歌曲×场次」记录。数据源为 data/setlists.json。"
-                 % (doc["show_count"], doc["scope"], doc["song_count"], doc["row_count"])}},
+                 "覆盖%s，共 %d 首歌曲、%d 条「歌曲×场次」记录。数据源为 data/setlists.json。"
+                 % (doc["scope"], doc["song_count"], doc["row_count"])}},
             {"@type": "Question", "name": "某首歌具体在哪几场唱过，怎么看？",
              "acceptedAnswer": {"@type": "Answer", "text":
                  "见本页表格每首歌的「场次」列（日期/城市/巡次）；机读版见 data/songs_shows_index.json，"
@@ -154,7 +155,7 @@ def build_html(doc):
 <tr><th>#</th><th>歌曲</th><th>场次数</th><th>场次（日期 城市/巡次）</th></tr>
 {chr(10).join(rows)}
 </table>
-<p class="src">口径：一场演出同一首歌只计 1 次；「场次数」= 该曲在 64 场歌单中出现的场次数。
+<p class="src">口径：一场演出同一首歌只计 1 次；「场次数」= 该曲在全站 {doc["show_count"]} 场歌单中出现的场次数。
 机读数据见 <a href="/data/songs_shows_index.json">data/songs_shows_index.json</a>。</p>
 '''
     return ("<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"UTF-8\">\n"

@@ -1,6 +1,6 @@
 {
  "generated_at": "2026-12-07 00:11",
- "entity_count": 1714,
+ "entity_count": 1715,
  "entities": {
   "album:B面图景": {
    "type": "album",
@@ -15877,6 +15877,16 @@
     "confidence": "高"
    },
    "src": "voice_corpus.json"
+  },
+  "show:2019-04-14-北京": {
+   "type": "show",
+   "name": "2019-04-14 北京 北京（忆声有你生日见面会）",
+   "aliases": [],
+   "attrs": {
+    "venue": "待补",
+    "tour": "其他",
+    "theme": "忆声有你"
+   }
   }
  }
 }

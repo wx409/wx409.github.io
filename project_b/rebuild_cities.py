@@ -70,6 +70,39 @@ def main() -> int:
     except Exception as e:
         print("长表补 tour 失败:", str(e)[:80])
 
+    # 长表之外、但有公开歌单的非巡演场次（2019-04-14 等）
+    extra_path = ROOT / "data" / "extra_setlists.json"
+    if extra_path.exists():
+        try:
+            extra = json.loads(extra_path.read_text(encoding="utf-8")).get("shows") or {}
+        except Exception as e:
+            print("extra_setlists 读取失败:", str(e)[:60])
+            extra = {}
+        added = 0
+        for dstr, rec in extra.items():
+            city = norm_city(rec.get("city") or "") or rec.get("city") or ""
+            if not city:
+                continue
+            node = merged.setdefault(city, {"coord": None, "shows": []})
+            node.setdefault("shows", [])
+            if any(s.get("date") == dstr for s in node["shows"]):
+                continue
+            node["shows"].append({
+                "date": dstr,
+                "scene": rec.get("scene") or city,
+                "note": "extra_setlists.json",
+                "tour": rec.get("tour") or "其他",
+                "tour_num": 0,
+                "theme": rec.get("theme") or "",
+                "venue": rec.get("venue") or None,
+                "live_url": None,
+                "cancelled": False,
+                "has_data": False,
+            })
+            added += 1
+        if added:
+            print(f"额外场次补入城市: {added}")
+
     show_count = sum(len(v.get("shows") or []) for v in merged.values())
     print(f"城市 {len(old)} → {len(merged)}｜场次 {d.get('show_count')} → {show_count}｜改名 {len(renamed)}")
     for o, n in renamed[:10]:

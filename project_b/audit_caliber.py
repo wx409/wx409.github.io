@@ -46,20 +46,45 @@ def info(label: str, value) -> None:
 
 
 def truth_from_setlist(path: str) -> dict:
-    """从长表派生真值：全站场次 / 巡演场次 / 签唱会等非巡演场次 / 城市数"""
-    import pandas as pd
+    """真值：有歌单场次（66）+ 曲目行（长表）+ 城市数。
 
+    2026-12-13 裁定后，场次口径以 `data/setlists.json` 为准（含长表之外的
+    2019-04-14 等 extra 场次）；长表只用于 `songs_rows` 交叉核对。
+    """
+    import pandas as pd
+    from generate_tour_index import _clean_city
+
+    songs_rows = None
+    try:
+        df = pd.read_excel(path, sheet_name="合并长表")
+        df = df[df["曲目"].notna() & (df["曲目"].astype(str).str.strip() != "")].copy()
+        songs_rows = int(len(df))
+    except Exception:
+        songs_rows = None
+
+    try:
+        st = json.loads((ROOT / "data" / "setlists.json").read_text(encoding="utf-8"))
+        shows = st.get("setlists") or {}
+        tour = sum(1 for v in shows.values() if TOUR_RE.match(str(v.get("tour", ""))))
+        cities = {_clean_city(v.get("city", "")) for v in shows.values()}
+        cities.discard("")
+        return {
+            "shows_total": int(len(shows)),
+            "shows_tour": int(tour),
+            "shows_other": int(len(shows) - tour),
+            "cities": len(cities),
+            "songs_rows": songs_rows,
+        }
+    except Exception:
+        pass
+
+    # 回退：长表（旧口径，仅当 setlists.json 不可读）
     df = pd.read_excel(path, sheet_name="合并长表")
     df = df[df["曲目"].notna() & (df["曲目"].astype(str).str.strip() != "")].copy()
-    # 日期归一化（str/Timestamp 混排会把一场拆成两组）
     df["日期"] = pd.to_datetime(df["日期"]).dt.strftime("%Y-%m-%d")
     shows = df.groupby(["日期", "场次", "巡次"]).size().reset_index(name="n")
     tours = shows["巡次"].astype(str).str.extract(TOUR_RE)[0]
     tour_mask = tours.notna()
-    # 城市归一化：必须复用站点同一口径（generate_tour_index._clean_city），
-    # 否则「北京收官」「上海（返场）」会被算成两个城市 → 城市数虚增。
-    from generate_tour_index import _clean_city
-
     cities = {_clean_city(s) for s in shows["场次"].astype(str)}
     cities.discard("")
     return {

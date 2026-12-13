@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-13 00:21",
-  "count": 77,
+  "generated_at": "2026-12-13 10:33",
+  "count": 86,
   "calibers": [
     {
       "id": "tracked_songs",
@@ -80,7 +80,7 @@
       "value": 16,
       "scope": "中国东方演艺集团合作项目：歌舞剧《草原之夜——来自可克达拉的歌谣》（14 场）＋ 双人演唱会《沉响与长歌》（2 场）",
       "source": "data/activity_master.json（草原之夜行数）＋ data/show_setlists/*（沉响场次文件数）",
-      "note": "★ **不得与「巡演 59／全站 64」混加**：64 = 个人巡演 59 + 签唱会 5 属个人巡演口径；东演场次为**院团合作场次**，引用须写「东演合作 16 场（草原之夜 14 + 沉响与长歌 2）」。东演场次**不进** data/songs_shows_index.json（该表是巡演曲目×场次派生源，混入会污染巡演统计与 map/22 城）；两场演出与歌单差异只在 stage=dongyan 的 dongyan.html「东演合作专区」呈现。"
+      "note": "★ **不得与「巡演 59／全站 66」混加**：66 = 个人巡演 59 + 签唱会 5 + 其他 2 属个人歌单口径；东演场次为**院团合作场次**，引用须写「东演合作 16 场（草原之夜 14 + 沉响与长歌 2）」。东演场次**不进** data/songs_shows_index.json（该表是巡演曲目×场次派生源，混入会污染巡演统计与 map/22 城）；两场演出与歌单差异只在 stage=dongyan 的 dongyan.html「东演合作专区」呈现。"
     },
     {
       "id": "topic_card_numbers",
@@ -164,19 +164,35 @@
     },
     {
       "id": "shows_all",
-      "label": "全站场次",
-      "value": 65,
-      "scope": "六轮巡演 + 签唱会等非巡演演出",
+      "label": "全站场次（旧名）",
+      "value": 66,
+      "scope": "六轮巡演 + 签唱会 + 其他有歌单演出",
       "source": "data/cities.json（长表派生）",
-      "note": "对外表述'全站'时用此数，必须同时给出 shows_tour"
+      "note": "**2026-12-13 裁定：66 = 59 巡演 + 5 签唱 + 2 其他**；新名用 setlist_shows"
     },
     {
       "id": "shows_setlists",
       "label": "有歌单记录的场次",
-      "value": 65,
-      "scope": "长表中至少有 1 条曲目记录的场次",
+      "value": 66,
+      "scope": "至少有 1 条曲目记录的场次",
       "source": "data/setlists.json",
-      "note": "与全站场次应一致"
+      "note": "**66 = 59+5+2**；与 setlist_shows 同义"
+    },
+    {
+      "id": "setlist_shows",
+      "label": "有歌单的场次（新名，替代 shows_total）",
+      "value": 66,
+      "scope": "六轮巡演 59 + 签唱会 5 + 其他 2（2021-12-18 重庆新歌分享会、2019-04-14 忆声有你生日见面会）",
+      "source": "data/setlists.json",
+      "note": "**66**；与 activity_dates=384 严格分开，永不合用"
+    },
+    {
+      "id": "activity_dates",
+      "label": "全部公开活动日期",
+      "value": 384,
+      "scope": "activity_master 的去重日期数（含综艺/晚会/宣传等，不等于有歌单场次）",
+      "source": "data/activity_master.json",
+      "note": "**384**；与 setlist_shows=66 严格分开，永不合用"
     },
     {
       "id": "cities",
@@ -205,7 +221,7 @@
     {
       "id": "kb_entities",
       "label": "知识库实体数",
-      "value": 1714,
+      "value": 1715,
       "scope": "人/歌/专辑/演出/城市等实体",
       "source": "data/kb/manifest.json",
       "note": ""
@@ -213,7 +229,7 @@
     {
       "id": "kb_relations",
       "label": "知识库关系数",
-      "value": 2369,
+      "value": 2371,
       "scope": "实体间关系",
       "source": "data/kb/manifest.json",
       "note": ""
@@ -240,7 +256,7 @@
       "value": 59,
       "scope": "一巡~六巡的巡演场次（不含签唱会）",
       "source": "巡演歌单长表（单一事实源）",
-      "note": "与 shows_all 成对出现：全站 64 = 巡演 59 + 签唱会等 5"
+      "note": "与 setlist_shows 成对出现：全站 66 = 巡演 59 + 签唱会 5 + 其他 2"
     },
     {
       "id": "setlist_rows",
@@ -437,18 +453,74 @@
     {
       "id": "songs_shows_rows",
       "label": "歌曲×场次索引记录数",
-      "value": 1263,
-      "scope": "全站 65 场歌单展开：292 首歌曲 × 场次",
+      "value": 1270,
+      "scope": "全站 66 场歌单展开：295 首歌曲 × 场次",
       "source": "data\\songs_shows_index.json",
       "note": "一场演出同一首歌只计 1 次；原「某歌在哪些演出唱过」289 条问答改形为此表"
     },
     {
       "id": "songs_shows_songs",
       "label": "歌曲×场次索引·歌曲数",
-      "value": 292,
+      "value": 295,
       "scope": "同表口径：出现在已收录歌单中的不同歌曲数",
       "source": "data\\songs_shows_index.json",
       "note": ""
+    },
+    {
+      "id": "song_work_versions",
+      "label": "歌曲版本数（mid）",
+      "value": 733,
+      "scope": "xlsx 全表，一个 mid 一条（含 8 条已下架）",
+      "source": "data/graph/song_registry.json",
+      "note": "**733**；不是 713/748/659；与 work 数、追踪链接数不可混用"
+    },
+    {
+      "id": "song_on_shelf",
+      "label": "在架歌曲版本数",
+      "value": 636,
+      "scope": "xlsx 状态=在用",
+      "source": "data/graph/song_registry.json",
+      "note": "**636**；可播/有指数页均不等于在架"
+    },
+    {
+      "id": "song_withdrawn",
+      "label": "已下架歌曲版本数",
+      "value": 8,
+      "scope": "xlsx 状态=已下架（曲库无此曲）",
+      "source": "data/graph/song_registry.json",
+      "note": "**8**"
+    },
+    {
+      "id": "song_honored",
+      "label": "有荣誉标记的版本数",
+      "value": 69,
+      "scope": "xlsx 荣誉 非空",
+      "source": "data/graph/song_registry.json",
+      "note": "**69**"
+    },
+    {
+      "id": "program_count",
+      "label": "声音节目数",
+      "value": 89,
+      "scope": "xlsx 状态=播客（小酒馆 64 + 城市漫行 25）",
+      "source": "data/graph/song_registry.json",
+      "note": "**89**；不是 songs_meta 的 214"
+    },
+    {
+      "id": "song_tour_songs",
+      "label": "歌曲×场次索引·标题数",
+      "value": 295,
+      "scope": "全站有歌单场次的曲目标题数；含 2019-04-14 新增 3 首",
+      "source": "data/songs_shows_index.json",
+      "note": "**295**；旧 292 已作废（2019-04-14 新增《至少还有你》《船歌》《野百合也有春天》）"
+    },
+    {
+      "id": "song_variant_groups",
+      "label": "同名多 mid 组",
+      "value": 161,
+      "scope": "xlsx 基名对应 >1 mid 的组数",
+      "source": "data/graph/song_registry.json",
+      "note": "**161**（在架 159）；不是 52"
     },
     {
       "id": "jazz_repertoire_songs",
@@ -605,8 +677,8 @@
     {
       "id": "listeners_peak_daily",
       "label": "收听峰值覆盖（曲目×日）",
-      "value": 2021,
-      "scope": "2083 个批次文件 / 138 天（E:\\wx\\指数vs）",
+      "value": 2022,
+      "scope": "2086 个批次文件 / 139 天（E:\\wx\\指数vs）",
       "source": "project_b/QQ音乐大屏生成器_GEO优化版_源码.py → dashboard_data.json",
       "note": "每日取当天全部批次的最大收听，并记录峰值出现时间（peak_at）；实测 18 点占 69%、18 点后合计 96%，其余 4% 出现在上午 8–13 点"
     },

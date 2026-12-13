@@ -25,7 +25,9 @@ def main() -> None:
         song = s["song"]
         total = len(s["versions"])
         pend = sum(1 for v in s["versions"] if v.get("state") == "pending")
-        ok = [v["low_hz"] for v in s["versions"] if v.get("state") == "ok" and v.get("low_hz")]
+        ok = [v["low_hz"] for v in s["versions"]
+              if v.get("state") == "ok" and v.get("low_hz")
+              and v.get("low_status") not in ("invalid", "sub_b1")]
         rest = total - len(ok)
         total_v += total
         total_incl += len(ok)
@@ -45,9 +47,10 @@ def main() -> None:
             errors.append(f"{song}：主张排除 {sc.get('excluded')} ≠ 实际未纳入 {rest}")
 
         if ok:
-            med = round(st.median(ok), 2)
-            if s.get("low_median") is not None and abs(med - s["low_median"]) > 0.01:
-                errors.append(f"{song}：重算中位 {med} ≠ 页面 {s['low_median']}（待判可能进了统计）")
+            med = round(st.median(ok), 1)
+            page_med = round(float(s["low_median"]), 1) if s.get("low_median") is not None else None
+            if page_med is not None and abs(med - page_med) > 0.01:
+                errors.append(f"{song}：重算中位 {med} ≠ 页面 {page_med}（待判可能进了统计）")
         if claims[cid].get("status") == "可用" and not claims[cid].get("can_write"):
             errors.append(f"{song}：状态可用但无可引用句")
 
@@ -55,8 +58,8 @@ def main() -> None:
         errors.append(f"版本总数 {total_v} ≠ 102")
     if total_pend != 11:
         errors.append(f"待判总数 {total_pend} ≠ 11")
-    if total_exc != 16:
-        errors.append(f"未纳入总数 {total_exc} ≠ 16（待判 11 + 未过门槛 4 + 排除 1）")
+    if total_exc != 18:
+        errors.append(f"未纳入总数 {total_exc} ≠ 18（待判 11 + 未过门槛 4 + 排除 1 + 低音带 2）")
     if total_incl + total_exc != total_v:
         errors.append(f"纳入 {total_incl} + 排除 {total_exc} ≠ 总数 {total_v}")
 

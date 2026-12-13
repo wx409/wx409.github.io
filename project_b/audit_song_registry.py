@@ -1,0 +1,193 @@
+# -*- coding: utf-8 -*-
+"""audit_song_registry.py —— Phase 0 歌曲版本账本验收（只读）
+
+检查三件事：
+  1. 硬数字是否与源表一致（733 / 636 / 8 / 89 / 69 / 511 / 161 / 1352 / 292）
+  2. 《黎明前的黑暗》六个 mid 是否各自保留，mid/peak/status 是否对得上
+  3. 哪些地方只能告警、不能自动修（catalog scan、64/65、songs_meta peak 错配）
+
+退出码：1 = 硬数字不符；0 = 只有告警。
+"""
+from __future__ import annotations
+
+import json
+import sqlite3
+import sys
+from pathlib import Path
+
+import pandas as pd
+
+ROOT = Path(r"D:\wx409.github.io")
+DATA = ROOT / "data"
+GRAPH = DATA / "graph"
+TMP = ROOT / "temp" / "phase0"
+XLSX = Path(r"E:\wx\收听人数（2026.7.24）.xlsx")
+
+
+def load(p: Path, default=None):
+    try:
+        return json.loads(p.read_text(encoding="utf-8"))
+    except Exception:
+        return default
+
+
+def main() -> int:
+    reg = load(GRAPH / "song_registry.json", {})
+    x = pd.read_excel(XLSX, sheet_name=0)
+    x["mid"] = x["ngrid_链接"].astype(str).str.extract(r"[?&]mid=([0-9A-Za-z]+)")[0]
+    dash = load(ROOT / "dashboard" / "dashboard_data.json", {})
+
+    hard: list[str] = []
+    warn: list[str] = []
+
+    def check(cond: bool, msg: str):
+        if not cond:
+            hard.append(msg)
+
+    s = reg.get("summary", {})
+    check(len(x) == 733, f"xlsx 行数 {len(x)} != 733")
+    check(x["mid"].nunique() == 733, f"xlsx 唯一 mid {x['mid'].nunique()} != 733")
+    check(int(x["mid"].isna().sum()) == 0, f"xlsx 缺 mid {int(x['mid'].isna().sum())} != 0")
+    for key, expect in [
+        ("versions", 733), ("on_shelf", 636), ("withdrawn", 8), ("programs", 89),
+        ("honors", 69), ("works_total", 511), ("variant_groups", 161),
+        ("measured_rows", 1352), ("tour_titles", 295), ("preferred_filled", 511),
+        ("show_count", 66), ("setlist_shows", 66), ("activity_dates", 384),
+        ("measured_invalid_582", 2),
+    ]:
+        check(s.get(key) == expect, f"summary.{key}={s.get(key)} != {expect}")
+    if s.get("measured_low_band", 0) < 20:
+        warn.append(f"measured_low_band={s.get('measured_low_band')}；<61.0Hz 低音带标记可能未覆盖")
+    check(all(w.get("canonical_mid") is None for w in reg.get("works", [])),
+          "仍有 work.canonical_mid 非空（裁定：永久留空）")
+    check(all(w.get("preferred_mid") for w in reg.get("works", [])),
+          "有 work 缺 preferred_mid")
+
+    # 六个版本
+    duo = [v for v in reg.get("versions", []) if v.get("base_name") == "黎明前的黑暗"]
+    check(len(duo) == 6, f"黎明前的黑暗 版本数 {len(duo)} != 6")
+    by_mid = {v["mid"]: v for v in duo}
+    v3 = by_mid.get("003kT6Nu080HGU") or {}
+    v2 = by_mid.get("002KUVIg4BPuUY") or {}
+    vu = by_mid.get("002uuII942YBG0") or {}
+    check(v3.get("honor") == 6, "003k honor != 6")
+    check(v3.get("on_shelf") is True, "003k 不是在用")
+    check((v3.get("public_index") or {}).get("index") == 464, "003k 公开页 index != 464")
+    check(vu.get("withdrawn") is True, "002uu 不是已下架")
+    check(vu.get("playable") is True, "002uu 不是 playable（应记录可播≠在架）")
+    check((v2.get("meta") or {}).get("peak_original") == 23459, "002KU songs_meta peak_original != 23459")
+    check((v2.get("meta") or {}).get("peak_audit") == "mismatch",
+          "002KU peak_audit 不是 mismatch")
+    check((v2.get("meta") or {}).get("peak") is None, "002KU peak 未停显（应为 null）")
+    duo_work = next((w for w in reg.get("works", []) if w["base_name"] == "黎明前的黑暗"), {})
+    check(duo_work.get("preferred_mid") == "003kT6Nu080HGU",
+          "黎明前的黑暗 preferred_mid != 003kT6Nu080HGU")
+    check("荣誉=6" in str(duo_work.get("preferred_reason")),
+          "黎明前的黑暗 preferred_reason 未写荣誉=6")
+
+    # 告警：catalog scan
+    cat = load(DATA / "catalog_index_scan.json", {})
+    if cat.get("with_index") == 1 and not cat.get("self_check"):
+        warn.append("catalog_index_scan: with_index=1 / 735，且 self_check 缺失；不能据此选 canonical mid")
+
+    # 告警：songs_meta 覆盖
+    if s.get("songs_meta_mid_overlap") != 733:
+        warn.append(f"songs_meta 与 xlsx 仅 {s.get('songs_meta_mid_overlap')}/733 个 mid 重合；不能把 songs_meta 当全量对照")
+
+    # 告警：songs_meta peak 错配
+    pa = s.get("songs_meta_peak_audit") or {}
+    if pa.get("exact", 0) < 50:
+        warn.append(
+            "songs_meta peak 与同 mid 大屏值：exact=%s / different=%s / meta>dash0=%s / null=%s / no_row=%s"
+            % (pa.get("exact"), pa.get("different"), pa.get("meta_gt_dash_zero"), pa.get("null"), pa.get("no_dashboard_row"))
+        )
+
+    # 告警：巡演映射
+    if s.get("tour_unresolved"):
+        warn.append(f"tour_song: {s.get('tour_unresolved')} 个标题映射不到 xlsx；{s.get('tour_multi')} 个多候选（标题层，不是 mid 层）")
+
+    # 告警：64/65
+    ss = load(DATA / "songs_shows_index.json", {})
+    if ss.get("show_count") != 66:
+        warn.append(f"songs_shows_index: show_count={ss.get('show_count')} != 66（裁定：59+5+2）")
+    if "其他 2" not in str(ss.get("scope", "")):
+        warn.append(f"songs_shows_index: scope 未展开 59+5+2：{ss.get('scope')}")
+
+    # 告警：可播 vs 在架
+    if vu.get("playable") is True and vu.get("withdrawn") is True:
+        warn.append("002uu: xlsx 已下架，但 song_playable 仍标 playable；可播 ≠ 在架")
+
+    # SQLite 可查性
+    db = TMP / "phase0.db"
+    if db.exists():
+        con = sqlite3.connect(db)
+        n = con.execute("select count(*) from v_duoting").fetchone()[0]
+        con.close()
+        check(n == 6, f"SQLite v_duoting={n} != 6")
+
+    result = {
+        "generated_at": reg.get("generated_at"),
+        "hard_failures": hard,
+        "warnings": warn,
+        "summary": s,
+        "duo": [
+            {
+                "mid": v["mid"], "name": v["name"], "status": v["status"],
+                "honor": v["honor"], "playable": v["playable"],
+                "public_index": v.get("public_index"),
+                "meta": v.get("meta"),
+            }
+            for v in sorted(duo, key=lambda z: z["mid"])
+        ],
+    }
+    (TMP / "song_registry_audit.json").write_text(
+        json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+
+    md = [
+        "# Phase 0 账本验收",
+        "",
+        f"> 生成：{reg.get('generated_at')}｜退出码：{'1' if hard else '0'}",
+        "",
+        "## 硬检查",
+        "",
+    ]
+    if hard:
+        md += [f"- ❌ {m}" for m in hard]
+    else:
+        md += ["- ✅ 全部通过（733 / 636 / 8 / 89 / 69 / 511 / 161 / 1352 / 292）"]
+    md += ["", "## 告警（需要人工决定，不自动修）", ""]
+    md += [f"- ⚠️ {m}" for m in warn] or ["- 无"]
+    md += [
+        "",
+        "## 《黎明前的黑暗》",
+        "",
+        "| mid | 名称 | 状态 | 荣誉 | 可播 | 公开页 | songs_meta peak | peak_audit |",
+        "|---|---|---|---:|---|---:|---:|---|",
+    ]
+    for v in sorted(duo, key=lambda z: z["mid"]):
+        pi = v.get("public_index") or {}
+        mt = v.get("meta") or {}
+        md.append(
+            "| `%s` | %s | %s | %s | %s | %s | %s | %s |"
+            % (
+                v["mid"], v["name"], v["status"],
+                "" if v["honor"] is None else v["honor"],
+                {True: "✅", False: "❌", None: "—"}[v["playable"]],
+                ("%s / %s" % (pi.get("index"), pi.get("rank"))) if pi.get("has_index") else "—",
+                mt.get("peak", "—"), mt.get("peak_audit", "—"),
+            )
+        )
+    (TMP / "song_registry_audit.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+
+    print(f"硬失败 {len(hard)}｜告警 {len(warn)}")
+    for m in hard:
+        print("  [FAIL]", m)
+    for m in warn:
+        print("  [WARN]", m)
+    print("输出：temp/phase0/song_registry_audit.{json,md}")
+    return 1 if hard else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

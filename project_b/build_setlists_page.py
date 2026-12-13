@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""生成 59 场巡演歌单索引页 live/setlists.html —— 数据全部来自 data/setlists.json，零写死。
+"""生成全站有歌单场次索引页 live/setlists.html —— 数据全部来自 data/setlists.json，零写死。
 
 用法：python project_b/build_setlists_page.py
 """
@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "setlists.json"
 OUT = ROOT / "live" / "setlists.html"
 SITE = "https://wx409.github.io"
+TOURS = ["一巡", "二巡", "三巡", "四巡", "五巡", "六巡", "签唱会", "其他"]
 
 
 def esc(s) -> str:
@@ -32,13 +33,13 @@ def build_page(data: dict) -> str:
 
     # 顶部导航（锚点）
     nav = []
-    for tour in ["一巡", "二巡", "三巡", "四巡", "五巡", "六巡"]:
+    for tour in TOURS:
         if tour in by_tour:
             nav.append(f'<a href="#tour-{tour}">{tour}（{len(by_tour[tour])}场）</a>')
 
     # 主体
     sections = []
-    for tour in ["一巡", "二巡", "三巡", "四巡", "五巡", "六巡"]:
+    for tour in TOURS:
         items = by_tour.get(tour, [])
         if not items:
             continue
@@ -63,8 +64,8 @@ def build_page(data: dict) -> str:
     ld = {
         "@context": "https://schema.org",
         "@type": "CollectionPage",
-        "name": "王晰六轮巡演全部歌单（59场）",
-        "description": f"王晰 2019-2026 六轮巡演 {len(setlists)} 场演出完整歌单，共 {total_songs} 首曲目，含现场备注。",
+        "name": f"王晰全站有歌单场次（{len(setlists)}场）",
+        "description": f"王晰 2019-2026 全站 {len(setlists)} 场有歌单演出（巡演 59 + 签唱 5 + 其他 2），共 {total_songs} 首曲目，含现场备注。",
         "url": f"{SITE}/live/setlists.html",
         "isPartOf": {"@type": "WebSite", "name": "王晰 GEO 资料站", "url": SITE},
     }
@@ -75,10 +76,10 @@ def build_page(data: dict) -> str:
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>六轮巡演全部歌单（{len(setlists)}场 · {total_songs}首）| 王晰</title>
-<meta name="description" content="王晰 2019-2026 六轮巡演 {len(setlists)} 场演出完整歌单，共 {total_songs} 首曲目，每场含曲目顺序、现场备注与场馆。">
+<title>全站有歌单场次（{len(setlists)}场 · {total_songs}首）| 王晰</title>
+<meta name="description" content="王晰 2019-2026 全站 {len(setlists)} 场有歌单演出（巡演 59 + 签唱 5 + 其他 2），共 {total_songs} 首曲目，每场含曲目顺序、现场备注与场馆。">
 <link rel="canonical" href="{SITE}/live/setlists.html">
-<meta property="og:title" content="王晰六轮巡演全部歌单（{len(setlists)}场）">
+<meta property="og:title" content="王晰全站有歌单场次（{len(setlists)}场）">
 <meta property="og:description" content="{len(setlists)} 场演出 · {total_songs} 首曲目 · 含现场备注。">
 <meta property="og:url" content="{SITE}/live/setlists.html">
 <meta property="og:type" content="website">
@@ -115,11 +116,11 @@ h3{{color:#444;margin:18px 0 8px;}}
 <a href="/map/">🗺️ 巡演地图</a>
 <a href="/search.html">🔍 全站搜索</a>
 </div>
-<h1>🎵 六轮巡演全部歌单</h1>
-<p style="color:#666;font-size:14px;">2019-2026 六轮巡演 <strong>{len(setlists)}</strong> 场演出完整歌单，共 <strong>{total_songs}</strong> 首曲目（含现场备注）。数据来源：巡演歌单长表（单一事实源）。</p>
+<h1>🎵 全站有歌单场次</h1>
+<p style="color:#666;font-size:14px;">2019-2026 全站 <strong>{len(setlists)}</strong> 场有歌单演出（巡演 59 + 签唱 5 + 其他 2），共 <strong>{total_songs}</strong> 首曲目（含现场备注）。数据来源：data/setlists.json（长表 + extra_setlists）。</p>
 <div class="tour-nav">{"" .join(nav)}</div>
 {newline.join(sections)}
-<p class="footnote">曲目与顺序以巡演歌单长表（单一事实源）为准；备注含现场验证信息。生成时间 {esc(data["generated_at"])}。</p>
+<p class="footnote">曲目与顺序以 data/setlists.json（长表 + extra_setlists）为准；备注含现场验证信息。生成时间 {esc(data["generated_at"])}。</p>
 </body>
 </html>
 """

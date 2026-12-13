@@ -1,6 +1,6 @@
 # 口径登记表（单一事实源 · 数字字典）
 
-> 生成时间：2026-12-13 00:21　｜　生成脚本：`project_b/build_calibers.py`（幂等，部署时自动重跑）
+> 生成时间：2026-12-13 10:33　｜　生成脚本：`project_b/build_calibers.py`（幂等，部署时自动重跑）
 >
 > **纪律**：任何页面/论文/宣传材料引用数字，必须同时给出本表 id 与范围。
 > 不同范围的数字**不是矛盾**，混用才是错误。场次数必须成对出现（全站 = 巡演 + 签唱会）。
@@ -27,13 +27,15 @@
 | `feedback_song_mentions` | 观众反馈·曲目提及榜口径 | **两栏：setlist_confirmed / mentioned_unverified（提及≠演唱）** | 各场次观众反馈分析产物（temp/audience_analysis/*.json）的 song_top 字段 | `project_b/analyze_audience_comments.py` |
 | `playable_songs` | 可试听曲目 | **117** | 站内提供试听入口的曲目 | `data/playable_songs.json` |
 | `netease_songs` | 网易云曲库曲目 | **129** | 网易云音乐侧可核验曲目 | `data/netease_catalog.json` |
-| `shows_all` | 全站场次 | **65** | 六轮巡演 + 签唱会等非巡演演出 | `data/cities.json（长表派生）` |
-| `shows_setlists` | 有歌单记录的场次 | **65** | 长表中至少有 1 条曲目记录的场次 | `data/setlists.json` |
+| `shows_all` | 全站场次（旧名） | **66** | 六轮巡演 + 签唱会 + 其他有歌单演出 | `data/cities.json（长表派生）` |
+| `shows_setlists` | 有歌单记录的场次 | **66** | 至少有 1 条曲目记录的场次 | `data/setlists.json` |
+| `setlist_shows` | 有歌单的场次（新名，替代 shows_total） | **66** | 六轮巡演 59 + 签唱会 5 + 其他 2（2021-12-18 重庆新歌分享会、2019-04-14 忆声有你生日见面会） | `data/setlists.json` |
+| `activity_dates` | 全部公开活动日期 | **384** | activity_master 的去重日期数（含综艺/晚会/宣传等，不等于有歌单场次） | `data/activity_master.json` |
 | `cities` | 巡演城市数 | **22** | 去重城市 | `data/cities.json` |
 | `live_songs` | 有现场记录的曲目 | **304** | 至少在一个场次歌单中出现过的曲目 | `entity_index.json` |
 | `kb_facts` | 知识库事实条数 | **1744** | 结构化事实 | `data/kb/manifest.json` |
-| `kb_entities` | 知识库实体数 | **1714** | 人/歌/专辑/演出/城市等实体 | `data/kb/manifest.json` |
-| `kb_relations` | 知识库关系数 | **2369** | 实体间关系 | `data/kb/manifest.json` |
+| `kb_entities` | 知识库实体数 | **1715** | 人/歌/专辑/演出/城市等实体 | `data/kb/manifest.json` |
+| `kb_relations` | 知识库关系数 | **2371** | 实体间关系 | `data/kb/manifest.json` |
 | `semantic_docs` | 语义索引文档数 | **5799** | 可语义检索的文档块 | `data/kb/semantic/manifest.json` |
 | `qa_pairs` | 问答对数量 | **101** | 可引用问答（GEO 资产） | `data/qa_bank.json` |
 | `shows_tour` | 六轮巡演场次 | **59** | 一巡~六巡的巡演场次（不含签唱会） | `巡演歌单长表（单一事实源）` |
@@ -61,8 +63,15 @@
 | `dynamic_range_Ds2` | D#2 低音区动态范围（P95−P5） | **18.9** | 已过复核门槛的音级 D#2（）：pp -29.9 dBFS → mf -11.0 dBFS，n=75 次出现 / 32 曲 | `data\archive_dynamic_range.json#classes[]` |
 | `dynamic_range_E2` | E2 低音区动态范围（P95−P5） | **19.0** | 已过复核门槛的音级 E2（）：pp -32.4 dBFS → mf -13.4 dBFS，n=123 次出现 / 44 曲 | `data\archive_dynamic_range.json#classes[]` |
 | `analysis_queue_items` | 自动化分析管线队列条目数 | **2** | data/analysis_queue.json：新增分析对象（含横向对比候选歌手）的唯一入口 | `data\analysis_queue.json#items` |
-| `songs_shows_rows` | 歌曲×场次索引记录数 | **1263** | 全站 65 场歌单展开：292 首歌曲 × 场次 | `data\songs_shows_index.json` |
-| `songs_shows_songs` | 歌曲×场次索引·歌曲数 | **292** | 同表口径：出现在已收录歌单中的不同歌曲数 | `data\songs_shows_index.json` |
+| `songs_shows_rows` | 歌曲×场次索引记录数 | **1270** | 全站 66 场歌单展开：295 首歌曲 × 场次 | `data\songs_shows_index.json` |
+| `songs_shows_songs` | 歌曲×场次索引·歌曲数 | **295** | 同表口径：出现在已收录歌单中的不同歌曲数 | `data\songs_shows_index.json` |
+| `song_work_versions` | 歌曲版本数（mid） | **733** | xlsx 全表，一个 mid 一条（含 8 条已下架） | `data/graph/song_registry.json` |
+| `song_on_shelf` | 在架歌曲版本数 | **636** | xlsx 状态=在用 | `data/graph/song_registry.json` |
+| `song_withdrawn` | 已下架歌曲版本数 | **8** | xlsx 状态=已下架（曲库无此曲） | `data/graph/song_registry.json` |
+| `song_honored` | 有荣誉标记的版本数 | **69** | xlsx 荣誉 非空 | `data/graph/song_registry.json` |
+| `program_count` | 声音节目数 | **89** | xlsx 状态=播客（小酒馆 64 + 城市漫行 25） | `data/graph/song_registry.json` |
+| `song_tour_songs` | 歌曲×场次索引·标题数 | **295** | 全站有歌单场次的曲目标题数；含 2019-04-14 新增 3 首 | `data/songs_shows_index.json` |
+| `song_variant_groups` | 同名多 mid 组 | **161** | xlsx 基名对应 >1 mid 的组数 | `data/graph/song_registry.json` |
 | `jazz_repertoire_songs` | 爵士/Bossa Nova 曲目线条目数 | **12** | 站内歌单中判定为爵士/Bossa Nova 的曲目数（依据：歌单备注 + 曲目风格归属） | `project_b\build_jazz_page.py` |
 | `weibo_all_posts` | 四源统一微博帖数 | **1722** | 工作室微博 + 百家号 + 本人微博（统一表，本地档案不进 git） | `E:\wx\私有工具\weibo_merged\weibo_all_posts.json` |
 | `weibo_personal_visible` | 本人微博当前可见帖数 | **33** | 王晰本人账号（1292815744）经 API 抓取到的全部可见帖 —— **实测确认已抓完**：末页无下一页游标、增量新增 0 条 | `E:\wx\私有工具\weibo_archive\index.json` |
@@ -82,12 +91,12 @@
 | `event_effects_edges` | 事件×歌曲 效应边数 | **32668** | 事件前后窗口的指数变化（baseline/post/effect_pct/spike_z/significant） | `E:\wx\wx_textmine_out\event_effects.json` |
 | `media_library_files` | 声音素材库已下载媒体文件数 | **157** | 本地留存的音频/视频文件数（跨 20 个条目，19 个条目已下载） | `E:\wx\声音素材库\manifest\media_manifest.json` |
 | `media_library_pending` | 声音素材库待采条目数 | **1** | 因平台限制未下载的条目（荔枝 63 集 / QQ音乐城市漫行 / 三体单曲 / 好梦时刻 等） | `E:\wx\声音素材库\manifest\media_manifest.json` |
-| `listeners_peak_daily` | 收听峰值覆盖（曲目×日） | **2021** | 2083 个批次文件 / 138 天（E:\wx\指数vs） | `project_b/QQ音乐大屏生成器_GEO优化版_源码.py → dashboard_data.json` |
+| `listeners_peak_daily` | 收听峰值覆盖（曲目×日） | **2022** | 2086 个批次文件 / 139 天（E:\wx\指数vs） | `project_b/QQ音乐大屏生成器_GEO优化版_源码.py → dashboard_data.json` |
 | `long_table_listeners` | 指数长表·收听列（曲目×日） | **1921** | 138 天 / 40 首（music_index_long.csv 的 listeners 列） | `E:\wx\wx_textmine\00_build_matrix.py` |
 
 ## 常见误用
 
 - ❌ 把 `song_archive`(748) 当作'追踪曲目'——追踪曲目是 `tracked_songs`（见上方登记值）。
 - ❌ 把 `tracked_links` 与 `tracked_songs` 混为一谈——前者是链接单位。
-- ❌ 用'60 场'或'65 场'描述巡演——正确是 `shows_tour`(59) 或 `shows_all`(64)。
+- ❌ 用'60 场'或'65 场'描述巡演——正确是 `shows_tour`(59) 或 `setlist_shows`(66 = 59+5+2)。
 - ❌ 跨平台比曲目数（QQ 池 vs 网易云）——平台口径不同，不可相加或相减。

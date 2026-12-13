@@ -135,10 +135,42 @@ def main() -> None:
     out = {k: v for k, v in meta.items() if v["name"]}
     out = dict(sorted(out.items(), key=lambda kv: kv[1]["name"]))
 
+    # 4.5 peak 审计（2026-12-13 裁定）：错配立即停显；原值保留在 peak_original
+    dash_idx = {x.get("uid"): x for x in (dash.get("song_index") or []) if isinstance(x, dict)}
+    peak_counts = {"ok": 0, "mismatch": 0, "null": 0, "unverifiable": 0}
+    for rec in out.values():
+        raw = rec.get("peak_original", rec.get("peak"))
+        mid = str(rec.get("mid") or "").strip()
+        mid = mid[2:] if mid[:2] in ("L:", "N:") else mid
+        if not mid:
+            audit = "unverifiable"
+        else:
+            row = dash_idx.get(f"L:{mid}")
+            dp = (row or {}).get("peak")
+            if row is None:
+                audit = "unverifiable"
+            elif raw is None or dp is None:
+                audit = "null"
+            elif abs(float(raw) - float(dp)) < 1e-6:
+                audit = "ok"
+            else:
+                audit = "mismatch"
+        rec["peak_original"] = raw
+        rec["peak"] = raw if audit == "ok" else None
+        rec["peak_audit"] = audit
+        rec["peak_display"] = audit == "ok"
+        rec["peak_scope"] = "name_level"
+        peak_counts[audit] += 1
+
     import datetime
     result = {
         "generated_at": datetime.datetime.now().strftime("%Y-%m-%d %H:%M"),
         "song_count": len(out),
+        "peak_audit_summary": {
+            "rule": "ok 保留；mismatch 立即停显；null 保持 null；unverifiable 停显",
+            "counts": peak_counts,
+            "note": "原值在 peak_original；peak 已置 null 的不得直接引用",
+        },
         "songs": out,
     }
     OUT.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")

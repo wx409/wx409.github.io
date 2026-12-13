@@ -140,6 +140,28 @@ def main():
             "songs": songs,
         }
 
+    # 4.5 合并「长表之外、但有公开歌单」的非巡演场次（2019-04-14 等）
+    extra_path = ROOT / "data" / "extra_setlists.json"
+    if extra_path.exists():
+        try:
+            extra = json.loads(extra_path.read_text(encoding="utf-8")).get("shows") or {}
+        except Exception as e:
+            print(f"  [skip] extra_setlists.json: {e}")
+            extra = {}
+        for date, rec in extra.items():
+            if date in setlists:
+                have = {s.get("title") for s in setlists[date].get("songs") or []}
+                for s in rec.get("songs") or []:
+                    if s.get("title") not in have:
+                        setlists[date]["songs"].append(s)
+                setlists[date]["songs"].sort(key=lambda x: x.get("order") or 0)
+                for k in ("venue", "theme", "source"):
+                    if not setlists[date].get(k) and rec.get(k):
+                        setlists[date][k] = rec[k]
+            else:
+                setlists[date] = rec
+        print(f"额外场次合并: {len(extra)}")
+
     out = {
         "generated_at": datetime.now().strftime("%Y-%m-%d %H:%M"),
         "show_count": len(setlists),

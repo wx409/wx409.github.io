@@ -144,7 +144,7 @@ def collect() -> list[dict]:
         "中国东方演艺集团合作项目：歌舞剧《草原之夜——来自可克达拉的歌谣》"
         f"（{len(_cy)} 场）＋ 双人演唱会《沉响与长歌》（{len(_cx_files)} 场）",
         "data/activity_master.json（草原之夜行数）＋ data/show_setlists/*（沉响场次文件数）",
-        "★ **不得与「巡演 59／全站 64」混加**：64 = 个人巡演 59 + 签唱会 5 属个人巡演口径；"
+        "★ **不得与「巡演 59／全站 66」混加**：66 = 个人巡演 59 + 签唱会 5 + 其他 2 属个人歌单口径；"
         f"东演场次为**院团合作场次**，引用须写「东演合作 {len(_cy) + len(_cx_files)} 场"
         f"（草原之夜 {len(_cy)} + 沉响与长歌 {len(_cx_files)}）」。"
         "东演场次**不进** data/songs_shows_index.json（该表是巡演曲目×场次派生源，混入会污染巡演统计与 map/22 城）；"
@@ -251,11 +251,24 @@ def collect() -> list[dict]:
     # 场次口径（长表派生）
     st = _load("data/setlists.json") or {}
     cj = _load("data/cities.json") or {}
-    add("shows_all", "全站场次", _count(cj, "show_count"),
-        "六轮巡演 + 签唱会等非巡演演出", "data/cities.json（长表派生）",
-        "对外表述'全站'时用此数，必须同时给出 shows_tour")
+    add("shows_all", "全站场次（旧名）", _count(cj, "show_count"),
+        "六轮巡演 + 签唱会 + 其他有歌单演出", "data/cities.json（长表派生）",
+        "**2026-12-13 裁定：66 = 59 巡演 + 5 签唱 + 2 其他**；新名用 setlist_shows")
     add("shows_setlists", "有歌单记录的场次", _count(st, "show_count"),
-        "长表中至少有 1 条曲目记录的场次", "data/setlists.json", "与全站场次应一致")
+        "至少有 1 条曲目记录的场次", "data/setlists.json", "**66 = 59+5+2**；与 setlist_shows 同义")
+    add("setlist_shows", "有歌单的场次（新名，替代 shows_total）", _count(st, "show_count"),
+        "六轮巡演 59 + 签唱会 5 + 其他 2（2021-12-18 重庆新歌分享会、2019-04-14 忆声有你生日见面会）",
+        "data/setlists.json",
+        "**66**；与 activity_dates=384 严格分开，永不合用")
+    try:
+        _am = _load("data/activity_master.json") or {}
+        _adates = len({r.get("date") for r in (_am.get("rows") or []) if r.get("date")})
+    except Exception:
+        _adates = None
+    add("activity_dates", "全部公开活动日期", _adates,
+        "activity_master 的去重日期数（含综艺/晚会/宣传等，不等于有歌单场次）",
+        "data/activity_master.json",
+        "**384**；与 setlist_shows=66 严格分开，永不合用")
     add("cities", "巡演城市数", _count(cj, "city_count"), "去重城市", "data/cities.json", "")
 
     # 现场曲目
@@ -299,7 +312,7 @@ def collect() -> list[dict]:
         tour = shows["巡次"].astype(str).str.match(r"^(一巡|二巡|三巡|四巡|五巡|六巡)")
         add("shows_tour", "六轮巡演场次", int(tour.sum()),
             "一巡~六巡的巡演场次（不含签唱会）", "巡演歌单长表（单一事实源）",
-            "与 shows_all 成对出现：全站 64 = 巡演 59 + 签唱会等 5")
+            "与 setlist_shows 成对出现：全站 66 = 巡演 59 + 签唱会 5 + 其他 2")
         add("setlist_rows", "歌单曲目记录行", int(len(df)),
             "长表曲目行（含串烧拆分行前的原始记录）", "巡演歌单长表", "")
         add("setlist_songs_unique", "歌单唯一曲目（数据层归一名）",
@@ -506,6 +519,32 @@ def collect() -> list[dict]:
             "data\\songs_shows_index.json", "")
     except Exception as e:
         add("songs_shows_rows", "歌曲×场次索引记录数", None, str(e), "", "")
+
+    # Phase 0 歌曲版本账本（2026-12-13）：mid 是版本；base_name 是 work
+    try:
+        _sr = _load("data/graph/song_registry.json") or {}
+        _ss = _sr.get("summary") or {}
+        add("song_work_versions", "歌曲版本数（mid）", _ss.get("versions"),
+            "xlsx 全表，一个 mid 一条（含 8 条已下架）", "data/graph/song_registry.json",
+            "**733**；不是 713/748/659；与 work 数、追踪链接数不可混用")
+        add("song_on_shelf", "在架歌曲版本数", _ss.get("on_shelf"),
+            "xlsx 状态=在用", "data/graph/song_registry.json", "**636**；可播/有指数页均不等于在架")
+        add("song_withdrawn", "已下架歌曲版本数", _ss.get("withdrawn"),
+            "xlsx 状态=已下架（曲库无此曲）", "data/graph/song_registry.json", "**8**")
+        add("song_honored", "有荣誉标记的版本数", _ss.get("honors"),
+            "xlsx 荣誉 非空", "data/graph/song_registry.json", "**69**")
+        add("program_count", "声音节目数", _ss.get("programs"),
+            "xlsx 状态=播客（小酒馆 64 + 城市漫行 25）", "data/graph/song_registry.json",
+            "**89**；不是 songs_meta 的 214")
+        _ssi = _load("data/songs_shows_index.json") or {}
+        add("song_tour_songs", "歌曲×场次索引·标题数", _ssi.get("song_count"),
+            "全站有歌单场次的曲目标题数；含 2019-04-14 新增 3 首", "data/songs_shows_index.json",
+            "**295**；旧 292 已作废（2019-04-14 新增《至少还有你》《船歌》《野百合也有春天》）")
+        add("song_variant_groups", "同名多 mid 组", _ss.get("variant_groups"),
+            "xlsx 基名对应 >1 mid 的组数", "data/graph/song_registry.json",
+            "**161**（在架 159）；不是 52")
+    except Exception as e:
+        add("song_work_versions", "歌曲版本数（mid）", None, str(e), "", "")
 
     # 爵士 / Bossa Nova 曲目线（2026-09-14 独立成页）
     try:
@@ -747,7 +786,7 @@ def render_md(items: list[dict], generated_at: str) -> str:
     lines += ["", "## 常见误用", "",
               "- ❌ 把 `song_archive`(748) 当作'追踪曲目'——追踪曲目是 `tracked_songs`（见上方登记值）。",
               "- ❌ 把 `tracked_links` 与 `tracked_songs` 混为一谈——前者是链接单位。",
-              "- ❌ 用'60 场'或'65 场'描述巡演——正确是 `shows_tour`(59) 或 `shows_all`(64)。",
+              "- ❌ 用'60 场'或'65 场'描述巡演——正确是 `shows_tour`(59) 或 `setlist_shows`(66 = 59+5+2)。",
               "- ❌ 跨平台比曲目数（QQ 池 vs 网易云）——平台口径不同，不可相加或相减。",
               ""]
     return "\n".join(lines)

@@ -16581,5 +16581,19 @@
   "target": "org:bilibili",
   "context": "B站饭制合集（原喜马拉雅已下架）",
   "source_ref": "voice_corpus.json"
+ },
+ {
+  "source": "show:2019-04-14-北京",
+  "type": "in_city",
+  "target": "city:北京",
+  "context": "show",
+  "source_ref": "data/extra_setlists.json"
+ },
+ {
+  "source": "person:wangxi",
+  "type": "has_show",
+  "target": "show:2019-04-14-北京",
+  "context": "show",
+  "source_ref": "data/extra_setlists.json"
  }
 ]

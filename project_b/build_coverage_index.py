@@ -193,7 +193,7 @@ def main() -> int:
         print(f"  {t}: {a}/{b}（有素材 {c}）")
     print("\n仍无任何线索：", "、".join(f'{m["city"]}{m["date"][5:]}' for m in miss))
     print("→ data/coverage_index.json")
-    assert stat["shows_total"] == 64
+    assert stat["shows_total"] == 66  # 59 巡演 + 5 签唱 + 2 其他（2026-12-13 裁定）
     return 0
 
 

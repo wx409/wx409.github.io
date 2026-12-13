@@ -108,7 +108,9 @@ def main() -> None:
             "stability_cents": r.get("stability_cents"),
             "vibrato_hz": r.get("vibrato_hz"),
             "state": stt,
-                "excluded_reason": (_ex.get("reason") if _ex else None),
+            "low_status": r.get("low_status"),
+            "low_status_reason": r.get("low_status_reason"),
+            "excluded_reason": (_ex.get("reason") if _ex else None),
             "verify": str(r.get("verify_channel") or r.get("a3_final_note") or ""),
         })
 
@@ -120,13 +122,15 @@ def main() -> None:
     songs = []
     for name in chosen:
         vs = sorted(groups[name], key=lambda v: (str(v["date"]), v["tour"]))
-        ok_low = [v["low_hz"] for v in vs if v["state"] == "ok"]
+        ok_low = [v["low_hz"] for v in vs if v["state"] == "ok"
+                  and v.get("low_status") not in ("invalid", "sub_b1")]
         stu = studio.get(name)
         tours = sorted({v["tour"] for v in vs if v["tour"]})
         item = {
             "song": name,
             "studio": stu,
             "n_versions": len(vs),
+            "n_valid_versions": len(ok_low),
             "tours": tours,
             "n_tours": len(tours),
             "low_min": min(ok_low) if ok_low else None,
