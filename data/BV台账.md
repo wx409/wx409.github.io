@@ -1,6 +1,6 @@
 # BV 线索台账
 
-> 生成 2026-12-12 23:11｜在用条目 616｜拉黑 12｜用户线索 25
+> 生成 2026-12-13 23:05｜在用条目 617｜拉黑 12｜用户线索 25
 
 ## 一、在用来源（点 BV 可回原视频）
 
@@ -185,6 +185,7 @@
 | [BV1j4411f7XQ](https://www.bilibili.com/video/BV1j4411f7XQ) |  | 一巡 20190816 北京 | [B站-翡翠森林的小羊]20190816_王晰北京音乐会_《我和我的祖国》.fl | A(B站 aac 315kbps / 视频5 | 在用 |
 | [BV1kJ411N7wP](https://www.bilibili.com/video/BV1kJ411N7wP) |  | 一巡 20190908 深圳 | [B站-大晓啊你好]【王晰】晚风暖暖–2019珍晰个巡深圳站-饭拍–结尾有彩蛋. | A(B站 aac 98kbps / 视频58 | 在用 |
 | [BV1oJ411S7kP](https://www.bilibili.com/video/BV1oJ411S7kP) |  | 一巡 20190908 深圳 | [B站-up8]《O_sole_mio》（_我的太阳）【超清】【王晰】【Cher | A(B站 aac 109kbps / 视频8 | 在用 |
+| [BV1f44y1P7Qr](https://www.bilibili.com/video/BV1f44y1P7Qr) |  | 一巡 20190908 深圳 | [B站-up8]王晰《一生守候》【4K字幕】【Cherish珍晰个人巡回音乐会深 | A(B站 aac 106kbps / 视频5 | 在用 |
 | [BV11341117Pa](https://www.bilibili.com/video/BV11341117Pa) |  | 一巡 20191012 南宁 | [B站-努比睡不醒]王晰_《山歌好比春江水》点歌_“Cherish珍晰”个人巡回 | A(B站 aac 329kbps / 视频5 | 在用 |
 | [BV1eE411d7dP](https://www.bilibili.com/video/BV1eE411d7dP) |  | 一巡 20191012 南宁 | [B站-梦边闲人]王晰“珍晰”个巡南宁站饭拍全程（大概？）.flac | A(B站 aac 227kbps / 视频5 | 在用 |
 | [BV1sE411d7Tc](https://www.bilibili.com/video/BV1sE411d7Tc) |  | 一巡 20191012 南宁 | [B站-水性羊翠花]【王晰_珍晰南宁场】一生守候，在线索命.flac | A(B站 aac 130kbps / 视频1 | 在用 |
@@ -343,7 +344,6 @@
 | [BV1rX4y1s7Fa](https://www.bilibili.com/video/BV1rX4y1s7Fa) |  | 三巡 None 深圳 | [B站-王晰Elvis]点歌_点歌.flac | A(B站 118kbps) | 在用 |
 | [BV1LW4y1y7Yd](https://www.bilibili.com/video/BV1LW4y1y7Yd) |  | 三巡 None 太原 | [B站-微甜抹茶猫]点歌_王晰三巡太原.flac | A(B站 130kbps) | 在用 |
 | [BV1UT5czqE7X](https://www.bilibili.com/video/BV1UT5czqE7X) |  | 二巡 20201017 北京 | [B站-一只小陆____]【王晰】《等一等昨天》_『歌颂』音乐大碟签唱会北京站_ | A(B站 aac 224kbps / 视频1 | 在用 |
-| [BV11p4y167NV](https://www.bilibili.com/video/BV11p4y167NV) |  | 二巡 20201114 杭州 | [B站-up9]2020.11.14王晰二巡首场杭州站全场完整版.flac | A(B站 aac 194kbps / 视频4 | 在用 |
 | [BV1VK411V7Sc](https://www.bilibili.com/video/BV1VK411V7Sc) |  | 二巡 20201114 杭州 | [B站-原来这是腹肌啊]talk_杭州.flac | A(B站 talk 174kbps) | 在用 |
 | [BV1s5411V7sa](https://www.bilibili.com/video/BV1s5411V7sa) |  | 二巡 20201121 佛山 | [B站-死得快不投胎]talk_佛山.flac | A(B站 talk 257kbps) | 在用 |
 | [BV1Za411c7Sc](https://www.bilibili.com/video/BV1Za411c7Sc) |  | 二巡 20201121 佛山 | [B站-王晰的小电台]点歌_滚滚红尘.flac | A(B站 319kbps) | 在用 |
@@ -360,6 +360,7 @@
 | [BV1YK4y1N7j8](https://www.bilibili.com/video/BV1YK4y1N7j8) |  | 二巡 20210327 宁波 | [B站-hikaruyun]talk_宁波.flac | A(B站 talk 194kbps) | 在用 |
 | [BV1sh411U72A](https://www.bilibili.com/video/BV1sh411U72A) |  | 二巡 20210411 南京 | [B站-up9]20210411_王晰二巡南京收官站全场.flac | A(B站 aac 194kbps / 视频1 | 在用 |
 | [BV1BS4y127GP](https://www.bilibili.com/video/BV1BS4y127GP) |  | 二巡 20210411 南京 | [B站-王晰的杂货铺]talk_南京.flac | A(B站 talk 130kbps) | 在用 |
+| [BV11p4y167NV](https://www.bilibili.com/video/BV11p4y167NV) |  | 二巡 None 杭州 | [B站-up9]2020.11.14王晰二巡首场杭州站全场完整版.flac | A(B站 aac 194kbps / 视频7 | 在用 |
 | [BV15h411S7mg](https://www.bilibili.com/video/BV15h411S7mg) |  | 二巡 None None | [B站-up8]王晰_《花儿为什么这样红》【4K字幕】【Eulogize歌颂个人 | A(B站 aac 132kbps / 视频6 | 在用 |
 | [BV1hwCMYdEZh](https://www.bilibili.com/video/BV1hwCMYdEZh) |  | 五巡 20241221 杭州 | [B站-up2]王晰五巡“吾”杭州首场上半场.flac | A(B站 aac 114kbps / 视频5 | 在用 |
 | [BV1jpCVYmEuZ](https://www.bilibili.com/video/BV1jpCVYmEuZ) |  | 五巡 20241221 杭州 | [B站-up2]王晰五巡“吾”杭州首场下半场.flac | A(B站 aac 117kbps / 视频5 | 在用 |

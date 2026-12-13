@@ -1,6 +1,6 @@
 # B站 来源索引（按 BV）
 
-> 共 709 条；回原视频：`https://www.bilibili.com/video/<BV>`
+> 共 710 条；回原视频：`https://www.bilibili.com/video/<BV>`
 > 「视频文件」为空 = 当时只取了音频；需要视频时按 BV 重下即可（`bili_best_fetch.py --bv <BV> --video max`）
 
 | BV | 巡次 | 日期 | 城市 | 音轨级别 | UP | 视频文件 |
@@ -188,6 +188,7 @@
 | [BV1oJ411S7kP](https://www.bilibili.com/video/BV1oJ411S7kP) | 一巡 | 20190908 | 深圳 | A(B站 aac 109kbps / 视频874kbps 852x480) | up8 | 未下载 |
 | []() | 一巡 | 20190908 | 深圳 | A(整场/单曲) | up8 | 未下载 |
 | []() | 一巡 | 20190908 | 深圳 | A(整场/单曲) | up8 | 未下载 |
+| [BV1f44y1P7Qr](https://www.bilibili.com/video/BV1f44y1P7Qr) | 一巡 | 20190908 | 深圳 | A(B站 aac 106kbps / 视频525kbps 852x480) | up8 | 未下载 |
 | [BV11341117Pa](https://www.bilibili.com/video/BV11341117Pa) | 一巡 | 20191012 | 南宁 | A(B站 aac 329kbps / 视频5265kbps 1920x1080) | 努比睡不醒 | 未下载 |
 | [BV1eE411d7dP](https://www.bilibili.com/video/BV1eE411d7dP) | 一巡 | 20191012 | 南宁 | A(B站 aac 227kbps / 视频5831kbps 1808x1008) | 梦边闲人 | 未下载 |
 | [BV1sE411d7Tc](https://www.bilibili.com/video/BV1sE411d7Tc) | 一巡 | 20191012 | 南宁 | A(B站 aac 130kbps / 视频1691kbps 1920x1080) | 水性羊翠花 | 未下载 |
@@ -402,7 +403,6 @@
 | [BV1rX4y1s7Fa](https://www.bilibili.com/video/BV1rX4y1s7Fa) | 三巡 |  | 深圳 | A(B站 118kbps) | 王晰Elvis | 未下载 |
 | [BV1LW4y1y7Yd](https://www.bilibili.com/video/BV1LW4y1y7Yd) | 三巡 |  | 太原 | A(B站 130kbps) | 微甜抹茶猫 | 未下载 |
 | [BV1UT5czqE7X](https://www.bilibili.com/video/BV1UT5czqE7X) | 二巡 | 20201017 | 北京 | A(B站 aac 224kbps / 视频10198kbps 2160x3840) | 一只小陆____ | 未下载 |
-| [BV11p4y167NV](https://www.bilibili.com/video/BV11p4y167NV) | 二巡 | 20201114 | 杭州 | A(B站 aac 194kbps / 视频4949kbps 1920x1080) | up9 | 未下载 |
 | [BV1VK411V7Sc](https://www.bilibili.com/video/BV1VK411V7Sc) | 二巡 | 20201114 | 杭州 | A(B站 talk 174kbps) | 原来这是腹肌啊 | 未下载 |
 | [BV1s5411V7sa](https://www.bilibili.com/video/BV1s5411V7sa) | 二巡 | 20201121 | 佛山 | A(B站 talk 257kbps) | 死得快不投胎 | 未下载 |
 | [BV1Za411c7Sc](https://www.bilibili.com/video/BV1Za411c7Sc) | 二巡 | 20201121 | 佛山 | A(B站 319kbps) | 王晰的小电台 | 未下载 |
@@ -423,6 +423,7 @@
 | [BV1BS4y127GP](https://www.bilibili.com/video/BV1BS4y127GP) | 二巡 | 20210411 | 南京 | A(B站 talk 130kbps) | 王晰的杂货铺 | 未下载 |
 | []() | 二巡 | 20210411 | 南京 | A(整场/单曲) | up9 | 未下载 |
 | []() | 二巡 | 20210411 | 南京 | A(整场/单曲) | up9 | 未下载 |
+| [BV11p4y167NV](https://www.bilibili.com/video/BV11p4y167NV) | 二巡 |  | 杭州 | A(B站 aac 194kbps / 视频775kbps 852x480) | up9 | 未下载 |
 | [BV15h411S7mg](https://www.bilibili.com/video/BV15h411S7mg) | 二巡 |  |  | A(B站 aac 132kbps / 视频617kbps 852x480) | up8 | 未下载 |
 | [BV1hwCMYdEZh](https://www.bilibili.com/video/BV1hwCMYdEZh) | 五巡 | 20241221 | 杭州 | A(B站 aac 114kbps / 视频5001kbps 3840x2160) | up2 | 未下载 |
 | [BV1jpCVYmEuZ](https://www.bilibili.com/video/BV1jpCVYmEuZ) | 五巡 | 20241221 | 杭州 | A(B站 aac 117kbps / 视频5684kbps 3840x2160) | up2 | 未下载 |

@@ -1,16 +1,15 @@
 {
- "generated_at": "2026-12-12T09:10:03",
+ "generated_at": "2026-12-13T09:10:02",
  "source": "E:\\wx\\wx_textmine_out\\music_index_long.csv",
  "caliber": "已发布长表 music_index_long.csv（date,song,index）",
  "first_date": "2022-12-31",
- "last_date": "2026-12-11",
- "expect_last": "2026-12-11",
- "coverage_days": 1377,
- "rows": 47038,
+ "last_date": "2026-12-12",
+ "expect_last": "2026-12-12",
+ "coverage_days": 1378,
+ "rows": 47050,
  "missing_total": 65,
  "missing_recent": [],
  "missing_last_year": [
-  "2025-12-11",
   "2025-12-12",
   "2025-12-13",
   "2026-01-15",
@@ -27,9 +26,9 @@
  "missing_ranges_recent": [],
  "missing_ranges_year": [
   {
-   "from": "2025-12-11",
+   "from": "2025-12-12",
    "to": "2025-12-13",
-   "days": 3
+   "days": 2
   },
   {
    "from": "2026-01-15",
@@ -77,10 +76,10 @@
    "days": 1
   }
  ],
- "streak_no_gap_days": 159,
+ "streak_no_gap_days": 160,
  "status": "gap",
  "pending_final": [],
  "pending_final_batch": [],
  "pending_final_note": "这些日期只有白天/傍晚的中间批，**等当日最终批（23:56 那批）**，不算缺日",
- "headline": "⚠ 缺日 65 天（最近：—）｜覆盖 1377 天｜最后数据 2026-12-11"
+ "headline": "⚠ 缺日 65 天（最近：—）｜覆盖 1378 天｜最后数据 2026-12-12"
 }
