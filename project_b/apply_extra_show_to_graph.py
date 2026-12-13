@@ -28,8 +28,8 @@ def load(p: Path, default=None):
         return default
 
 
-def save(p: Path, obj) -> None:
-    p.write_text(json.dumps(obj, ensure_ascii=False, indent=2), encoding="utf-8")
+def save(p: Path, obj, indent: int = 2) -> None:
+    p.write_text(json.dumps(obj, ensure_ascii=False, indent=indent), encoding="utf-8")
 
 
 def main() -> int:
@@ -64,7 +64,8 @@ def main() -> int:
             })
             live.sort(key=lambda x: x.get("date") or "")
             added_live += 1
-    save(ENTITY_INDEX, ei)
+    if added_live:
+        save(ENTITY_INDEX, ei)
     print(f"entity_index: 补 live 关系 {added_live} 条")
 
     # ---------- KB ----------
@@ -119,9 +120,12 @@ def main() -> int:
         by["show"] = int(by.get("show") or 0) + added_ent
         man["entities_by_type"] = by
         man["generated_at"] = "2026-12-13 10:35"
-    save(KB / "entities.json", ents)
-    save(KB / "relations.json", rels)
-    save(KB / "manifest.json", man)
+    if added_ent or added_rel:
+        save(KB / "entities.json", ents, indent=1)
+        save(KB / "relations.json", rels, indent=1)
+        save(KB / "manifest.json", man, indent=1)
+    else:
+        print("KB: 无变化，不写")
     print(f"KB: 新增 show 实体 {added_ent} / in_city 关系 {added_rel}；"
           f"entities={ents.get('entity_count')} relations={len(rels)}")
     return 0
