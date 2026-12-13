@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-13 17:00:37",
+ "updated_at": "2026-12-13 21:00:41",
  "items": [
   {
    "time": "2026-09-04 14:00:52",
@@ -12769,6 +12769,52 @@
   },
   {
    "time": "2026-12-13 17:00:37",
+   "title": "⚠️ 自动更新失败：deploy_all 出错",
+   "content": "详情见 logs/ 目录",
+   "category": "通知"
+  },
+  {
+   "time": "2026-12-13 17:01:02",
+   "title": "⚠ 大屏数据超过 120 分钟未更新",
+   "content": "daemon 进程在（PID [13664]），但 dashboard_data.json 已 227.6 分钟未更新。可能正在全量采集（约 4 分钟）或卡住，请查看 （本机日志）。",
+   "category": "通知"
+  },
+  {
+   "time": "2026-12-13 18:01:02",
+   "title": "⚠ 大屏数据超过 120 分钟未更新",
+   "content": "daemon 进程在（PID [13664]），但 dashboard_data.json 已 287.6 分钟未更新。可能正在全量采集（约 4 分钟）或卡住，请查看 （本机日志）。",
+   "category": "通知"
+  },
+  {
+   "time": "2026-12-13 18:06:03",
+   "title": "热点雷达：命中 1 条（王晰相关）",
+   "content": "<p><b>B站 · 第25</b>：央视调查职业外卖差评黑产<br><span style='color:#666'>王晰多次登央视舞台；2026-11-16 CMG媒体之夜与李佳薇合唱亚太歌曲串烧。</span><br><a href='https://search.bilibili.com/all?keyword=%E5%A4%AE%E8%A7%86%E8%B0%83%E6%9F%A5%E8%81%8C%E4%B8%9A%E5%A4%96%E5%8D%96%E5%B7%AE%E8%AF%84%E9%BB%91%E4%BA%A7'>查看热点</a></p><p style='color:#888'>规则：热词含「王晰」或桥接词（音乐剧/男低音/OST/央视/新疆/苏州…）；只提醒，不自动发。</p>",
+   "category": "热点雷达",
+   "source": "trend_watch"
+  },
+  {
+   "time": "2026-12-13 18:36:02",
+   "title": "热点雷达：命中 1 条（王晰相关）",
+   "content": "<p><b>B站 · 第3</b>：世界第一棉仓为什么是新疆<br><span style='color:#666'>《草原之夜》故事发生地可克达拉在新疆伊犁。</span><br><a href='https://search.bilibili.com/all?keyword=%E4%B8%96%E7%95%8C%E7%AC%AC%E4%B8%80%E6%A3%89%E4%BB%93%E4%B8%BA%E4%BB%80%E4%B9%88%E6%98%AF%E6%96%B0%E7%96%86'>查看热点</a></p><p style='color:#888'>规则：热词含「王晰」或桥接词（音乐剧/男低音/OST/央视/新疆/苏州…）；只提醒，不自动发。</p>",
+   "category": "热点雷达",
+   "source": "trend_watch"
+  },
+  {
+   "time": "2026-12-13 19:26:02",
+   "title": "热点雷达：命中 1 条（王晰相关）",
+   "content": "<p><b>B站 · 第3</b>：世界第一棉仓为什么是新疆<br><span style='color:#666'>《草原之夜》故事发生地可克达拉在新疆伊犁。</span><br><a href='https://search.bilibili.com/all?keyword=%E4%B8%96%E7%95%8C%E7%AC%AC%E4%B8%80%E6%A3%89%E4%BB%93%E4%B8%BA%E4%BB%80%E4%B9%88%E6%98%AF%E6%96%B0%E7%96%86'>查看热点</a></p><p style='color:#888'>规则：热词含「王晰」或桥接词（音乐剧/男低音/OST/央视/新疆/苏州…）；只提醒，不自动发。</p>",
+   "category": "热点雷达",
+   "source": "trend_watch"
+  },
+  {
+   "time": "2026-12-13 20:46:02",
+   "title": "热点雷达：命中 1 条（王晰相关）",
+   "content": "<p><b>B站 · 第12</b>：蔡依林林俊杰修炼爱情官方Live<br><span style='color:#666'>王晰演唱/原唱《爱情》；站内可查歌曲页与现场记录。</span><br><a href='https://search.bilibili.com/all?keyword=%E8%94%A1%E4%BE%9D%E6%9E%97%E6%9E%97%E4%BF%8A%E6%9D%B0%E4%BF%AE%E7%82%BC%E7%88%B1%E6%83%85%E5%AE%98%E6%96%B9Live'>查看热点</a></p><p style='color:#888'>规则：热词含「王晰」或桥接词（音乐剧/男低音/OST/央视/新疆/苏州…）；只提醒，不自动发。</p>",
+   "category": "热点雷达",
+   "source": "trend_watch"
+  },
+  {
+   "time": "2026-12-13 21:00:41",
    "title": "⚠️ 自动更新失败：deploy_all 出错",
    "content": "详情见 logs/ 目录",
    "category": "通知"
