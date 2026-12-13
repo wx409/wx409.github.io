@@ -295,26 +295,35 @@ def main() -> int:
 
         if is_program:
             p = parse_program(name, status)
+            series = (p["series"] if p else "") or (
+                "小酒馆" if "小酒馆" in status else
+                "城市漫行" if "城市漫行" in status else "其他"
+            )
+            ep = p["episode_no"] if p else 0
+            part = p["part_no"] if p else 0
             if p:
-                pid = f"program:{p['series']}:{p['episode_no']:02d}:{p['part_no']:02d}"
-                program_ids[pid] += 1
-                if program_ids[pid] > 1:
-                    pid = f"{pid}-{program_ids[pid]}"
-                v["program_id"] = pid
-                program_rows.append(
-                    {
-                        "program_id": pid,
-                        "mid": mid,
-                        "title": name,
-                        "series": p["series"],
-                        "episode_no": p["episode_no"],
-                        "part_no": p["part_no"],
-                        "sub_series": p["sub_series"],
-                        "episode_title": p["episode_title"],
-                        "status": status,
-                        "source_id": "xlsx_tracking",
-                    }
-                )
+                pid = f"program:{series}:{ep:02d}:{part:02d}"
+            else:
+                # 非「第N期」类节目（营业预告/福利/有声书）：用 mid 保证唯一
+                pid = f"program:{series}:other:{mid}"
+            program_ids[pid] += 1
+            if program_ids[pid] > 1:
+                pid = f"{pid}-{program_ids[pid]}"
+            v["program_id"] = pid
+            program_rows.append(
+                {
+                    "program_id": pid,
+                    "mid": mid,
+                    "title": name,
+                    "series": series,
+                    "episode_no": ep,
+                    "part_no": part,
+                    "sub_series": p["sub_series"] if p else "",
+                    "episode_title": p["episode_title"] if p else name,
+                    "status": status,
+                    "source_id": "xlsx_tracking",
+                }
+            )
 
         versions.append(v)
         work_versions[v["work_id"]].append(v)
@@ -679,7 +688,7 @@ def main() -> int:
         f"巡演 {len(tour_songs)} 个标题中 {summary['tour_unresolved']} 个映射不到 xlsx；{summary['tour_multi']} 个对应多个 mid；tour_song 是标题层，不是 mid 层。",
         "66 场 = 六轮巡演 59 + 签唱会 5 + 其他 2（2019-04-14 忆声有你生日见面会、2021-12-18 重庆新歌分享会）；activity_dates=384 独立。",
         "002uuII942YBG0 在 xlsx 已下架，但 song_playable 仍标 playable：可播 ≠ 在架。",
-        "songs_meta 含“第”214 条，但干净节目是 89 条（xlsx 状态=播客）；214 含空格重复与非节目条目。",
+        "songs_meta 含“第”214 条，但干净节目是 138 条（xlsx 状态=播客；原有 89 + 49 条(节目)状态修正）；214 含空格重复与非节目条目。",
         "歌曲编号 654 行为空、39 行 live、4 行 '-'，不能当 version_kind 主字段。",
         "xlsx 曲名干净，但 URL 列含 qq.com（全表 1466 次）；‘0 命中’只对曲名列成立。",
         "songs_meta 与 xlsx 重合的 297 个 mid 中，只有 44 个 peak 与大屏同 mid 完全一致；21 个不同、15 个 meta>0 而大屏=0、136 个 null、81 个大屏无行。peak 不能当 per-mid 指标。",
@@ -840,7 +849,7 @@ def main() -> int:
         "",
         "## 〇、三句话",
         "",
-        "- **版本账**：733 个 mid，161 个基名有多个版本；89 个声音节目单独成表。",
+        "- **版本账**：733 个 mid，161 个基名有多个版本；138 个声音节目单独成表。",
         "- **入口账**：每个 work 都有 `preferred_mid` + 理由；`canonical_mid` 永久留空。",
         f"- **现场账**：{len(tour_songs)} 个巡演标题，只有 {sum(1 for t in tour_songs if t['mapping_status'] != 'unresolved')} 个能映射到 xlsx；{len(tour_unresolved)} 个待解。",
         "- **数字账**：`songs_meta` 的 peak 只有 44/297 与同 mid 大屏一致；不能当 per-mid 指标。",

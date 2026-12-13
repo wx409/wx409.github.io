@@ -1,11 +1,11 @@
 # Phase 0 歌曲版本账本 · 摘要
 
-> 生成：2026-12-13 17:04:42｜脚本：`project_b/build_song_registry.py`｜机读：`data/graph/song_registry.json`
+> 生成：2026-12-13 21:08:44｜脚本：`project_b/build_song_registry.py`｜机读：`data/graph/song_registry.json`
 > 原则：mid 是版本身份，base_name 是作品身份；多版本不自动选 canonical。
 
 ## 〇、三句话
 
-- **版本账**：733 个 mid，161 个基名有多个版本；89 个声音节目单独成表。
+- **版本账**：733 个 mid，161 个基名有多个版本；138 个声音节目单独成表。
 - **入口账**：每个 work 都有 `preferred_mid` + 理由；`canonical_mid` 永久留空。
 - **现场账**：295 个巡演标题，只有 116 个能映射到 xlsx；179 个待解。
 - **数字账**：`songs_meta` 的 peak 只有 44/297 与同 mid 大屏一致；不能当 per-mid 指标。
@@ -17,13 +17,13 @@
 | `xlsx_rows` | 733 |
 | `xlsx_unique_mids` | 733 |
 | `versions` | 733 |
-| `on_shelf` | 636 |
+| `on_shelf` | 587 |
 | `withdrawn` | 8 |
-| `programs` | 89 |
+| `programs` | 138 |
 | `honors` | 69 |
 | `works_total` | 511 |
-| `song_works` | 422 |
-| `program_works` | 89 |
+| `song_works` | 373 |
+| `program_works` | 138 |
 | `variant_groups` | 161 |
 | `variant_groups_on_shelf` | 159 |
 | `preferred_filled` | 511 |
@@ -110,7 +110,7 @@
 - 巡演 295 个标题中 179 个映射不到 xlsx；66 个对应多个 mid；tour_song 是标题层，不是 mid 层。
 - 66 场 = 六轮巡演 59 + 签唱会 5 + 其他 2（2019-04-14 忆声有你生日见面会、2021-12-18 重庆新歌分享会）；activity_dates=384 独立。
 - 002uuII942YBG0 在 xlsx 已下架，但 song_playable 仍标 playable：可播 ≠ 在架。
-- songs_meta 含“第”214 条，但干净节目是 89 条（xlsx 状态=播客）；214 含空格重复与非节目条目。
+- songs_meta 含“第”214 条，但干净节目是 138 条（xlsx 状态=播客；原有 89 + 49 条(节目)状态修正）；214 含空格重复与非节目条目。
 - 歌曲编号 654 行为空、39 行 live、4 行 '-'，不能当 version_kind 主字段。
 - xlsx 曲名干净，但 URL 列含 qq.com（全表 1466 次）；‘0 命中’只对曲名列成立。
 - songs_meta 与 xlsx 重合的 297 个 mid 中，只有 44 个 peak 与大屏同 mid 完全一致；21 个不同、15 个 meta>0 而大屏=0、136 个 null、81 个大屏无行。peak 不能当 per-mid 指标。

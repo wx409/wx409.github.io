@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13 17:10",
+  "generated_at": "2026-12-13 21:07",
   "count": 86,
   "calibers": [
     {
@@ -477,7 +477,7 @@
     {
       "id": "song_on_shelf",
       "label": "在架歌曲版本数",
-      "value": 636,
+      "value": 587,
       "scope": "xlsx 状态=在用",
       "source": "data/graph/song_registry.json",
       "note": "**636**；可播/有指数页均不等于在架"
@@ -501,7 +501,7 @@
     {
       "id": "program_count",
       "label": "声音节目数",
-      "value": 89,
+      "value": 138,
       "scope": "xlsx 状态=播客（小酒馆 64 + 城市漫行 25）",
       "source": "data/graph/song_registry.json",
       "note": "**89**；不是 songs_meta 的 214"
@@ -677,8 +677,8 @@
     {
       "id": "listeners_peak_daily",
       "label": "收听峰值覆盖（曲目×日）",
-      "value": 2026,
-      "scope": "2090 个批次文件 / 139 天（E:\\wx\\指数vs）",
+      "value": 2031,
+      "scope": "2099 个批次文件 / 139 天（E:\\wx\\指数vs）",
       "source": "project_b/QQ音乐大屏生成器_GEO优化版_源码.py → dashboard_data.json",
       "note": "每日取当天全部批次的最大收听，并记录峰值出现时间（peak_at）；实测 18 点占 69%、18 点后合计 96%，其余 4% 出现在上午 8–13 点"
     },

@@ -49,8 +49,9 @@ def main() -> int:
     check(x["mid"].nunique() == 733, f"xlsx 唯一 mid {x['mid'].nunique()} != 733")
     check(int(x["mid"].isna().sum()) == 0, f"xlsx 缺 mid {int(x['mid'].isna().sum())} != 0")
     for key, expect in [
-        ("versions", 733), ("on_shelf", 636), ("withdrawn", 8), ("programs", 89),
-        ("honors", 69), ("works_total", 511), ("variant_groups", 161),
+        ("versions", 733), ("on_shelf", 587), ("withdrawn", 8), ("programs", 138),
+        ("honors", 69), ("works_total", 511), ("song_works", 373), ("program_works", 138),
+        ("variant_groups", 161),
         ("measured_rows", 1352), ("tour_titles", 295), ("preferred_filled", 511),
         ("show_count", 66), ("setlist_shows", 66), ("activity_dates", 384),
         ("measured_invalid_582", 2),

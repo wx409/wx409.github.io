@@ -46,7 +46,8 @@ def parse_activity():
                 continue
             if len(p) >= 2:
                 old.add(p)
-            new.add(p)
+            if len(p) >= 2 or p in {"夜", "盲", "你", "怂", "谁"}:
+                new.add(p)
         rows.append({"date": d, "title": name, "city": str(r.get("地点", "") or ""),
                      "old": old, "new": new})
     return rows

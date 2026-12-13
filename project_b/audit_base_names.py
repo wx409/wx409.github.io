@@ -24,7 +24,14 @@ TAIL = re.compile(r"\s*[（(\[【][^）)\]】]{0,40}[）)\]】]\s*$")
 
 
 def strip_tail(s: str) -> str:
-    return TAIL.sub("", str(s or "").strip()).strip()
+    # 去掉**所有**尾部括号组，而不是只去一层：
+    # 「因为爱情 (CCTV现场) (Live)」应得「因为爱情」，不是「因为爱情 (CCTV现场)」
+    out = str(s or "").strip()
+    prev = None
+    while prev != out:
+        prev = out
+        out = TAIL.sub("", out).strip()
+    return out
 
 
 def main() -> int:

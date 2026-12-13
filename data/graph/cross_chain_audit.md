@@ -1,6 +1,6 @@
 # A/B/C 三链差异审计
 
-> 2026-12-13 17:10｜只报 bug / pending 需人工看；coverage / granularity 是已知差异
+> 2026-12-13 21:09｜只报 bug / pending 需人工看；coverage / granularity 是已知差异
 
 ## 总账
 
@@ -20,7 +20,7 @@
 - **songs_meta_no_mid**：313｜名字有、mid 无；不能进 per-mid 统计
 - **peak_mismatch**：39｜songs_meta 已停显；尚未 per-mid 重算
 - **catalog_scan**：1｜公开指数页只 1/735；不能据此选 canonical
-- **base_name_review**：60｜尾部括号/组合曲/节目名；人工核
+- **base_name_review**：9｜尾部括号/组合曲/节目名；人工核
 
 ## coverage（可接受）
 

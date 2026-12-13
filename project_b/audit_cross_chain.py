@@ -41,6 +41,7 @@ def main() -> int:
     b_reg = jload(DATA / "graph" / "song_registry.json", {}) or {}
     b_base = jload(DATA / "graph" / "base_name_audit.json", {}) or {}
     b_single = jload(DATA / "graph" / "single_char_regression.json", {}) or {}
+    b_prog = jload(DATA / "graph" / "program_status_audit.json", {}) or {}
     c_kb = jload(DATA / "kb" / "manifest.json", {}) or {}
 
     # ---- A 侧（直接从 Excel 读数，避免只用 dashboard 输出） ----
@@ -117,6 +118,9 @@ def main() -> int:
                 single_missing.append(it.get("base"))
     if single_missing:
         bugs.append({"kind": "single_char_missing_in_B", "detail": sorted(set(single_missing))})
+    if int(b_prog.get("bugs") or 0):
+        bugs.append({"kind": "program_status", "count": int(b_prog.get("bugs") or 0),
+                     "detail": "名称像节目但状态不是播客；见 data/graph/program_status_audit.md"})
 
     pending = [
         {"kind": "tour_title_unresolved", "count": int((b_reg.get("summary") or {}).get("tour_unresolved") or 0),
