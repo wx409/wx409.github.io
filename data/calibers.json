@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14 21:17",
+  "generated_at": "2026-12-15 00:21",
   "count": 93,
   "calibers": [
     {
@@ -37,7 +37,7 @@
     {
       "id": "entity_songs",
       "label": "关系图谱曲目",
-      "value": 435,
+      "value": 426,
       "scope": "至少有一条关系（现场/小酒馆/专辑）的曲目",
       "source": "entity_index.json",
       "note": "歌曲↔城市↔场馆↔逐字稿的聚合图谱节点数"
@@ -165,7 +165,7 @@
     {
       "id": "shows_all",
       "label": "全站场次（旧名）",
-      "value": 66,
+      "value": 65,
       "scope": "六轮巡演 + 签唱会 + 其他有歌单演出",
       "source": "data/cities.json（长表派生）",
       "note": "**2026-12-13 裁定：66 = 59 巡演 + 5 签唱 + 2 其他**；新名用 setlist_shows"
@@ -205,7 +205,7 @@
     {
       "id": "live_songs",
       "label": "有现场记录的曲目",
-      "value": 304,
+      "value": 296,
       "scope": "至少在一个场次歌单中出现过的曲目",
       "source": "entity_index.json",
       "note": ""
@@ -277,10 +277,10 @@
     {
       "id": "index_days",
       "label": "指数数据覆盖天数",
-      "value": 1379,
+      "value": 1380,
       "scope": "站点图表所用指数长表的实际覆盖天数",
       "source": "E:\\wx\\wx_textmine_out\\music_index_long.csv",
-      "note": "已发布长表唯一日期；2022-12-31 至 2026-12-13；原始库文件覆盖 1271 天（少算补充来源 11 天）"
+      "note": "已发布长表唯一日期；2022-12-31 至 2026-12-14；原始库文件覆盖 1271 天（少算补充来源 11 天）"
     },
     {
       "id": "pairing_full_56",
@@ -733,16 +733,16 @@
     {
       "id": "listeners_peak_daily",
       "label": "收听峰值覆盖（曲目×日）",
-      "value": 2036,
-      "scope": "2116 个批次文件 / 140 天（E:\\wx\\指数vs）",
+      "value": 2037,
+      "scope": "2117 个批次文件 / 140 天（E:\\wx\\指数vs）",
       "source": "project_b/QQ音乐大屏生成器_GEO优化版_源码.py → dashboard_data.json",
       "note": "每日取当天全部批次的最大收听，并记录峰值出现时间（peak_at）；实测 18 点占 69%、18 点后合计 96%，其余 4% 出现在上午 8–13 点"
     },
     {
       "id": "long_table_listeners",
       "label": "指数长表·收听列（曲目×日）",
-      "value": 1930,
-      "scope": "139 天 / 40 首（music_index_long.csv 的 listeners 列）",
+      "value": 1936,
+      "scope": "140 天 / 40 首（music_index_long.csv 的 listeners 列）",
       "source": "E:\\wx\\wx_textmine\\00_build_matrix.py",
       "note": "quick 批次取当日最高收听，日期用文件名当天（不回退）；index 列是昨日音乐指数（full 文件，日期回退一天），两列互补不互相覆盖"
     }
