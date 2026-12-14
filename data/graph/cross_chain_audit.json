@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14 18:40",
+  "generated_at": "2026-12-14 20:40",
   "summary": {
     "A": {
       "detail_songs": 19,
@@ -8,7 +8,7 @@
       "performance_events": 72,
       "activity_rows": 216,
       "activity_dates": 208,
-      "long_rows": 1263,
+      "long_rows": 1255,
       "long_shows": 65
     },
     "B": {
@@ -16,17 +16,18 @@
       "activity_events": 470,
       "activity_dates": 384,
       "setlist_shows": 66,
-      "setlist_rows": 1271,
+      "setlist_rows": 1263,
       "songs_shows_shows": 66,
-      "songs_shows_rows": 1271,
-      "songs_shows_work_id_single": 279,
+      "songs_shows_rows": 1263,
+      "songs_shows_work_id_single": 271,
       "songs_shows_work_id_multi": 3,
       "songs_shows_work_id_medley": 13,
       "songs_shows_work_id_unresolved": 0,
-      "tour_work_single": 279,
+      "tour_work_single": 271,
       "tour_work_multi": 3,
       "tour_work_medley": 13,
       "tour_work_unresolved": 0,
+      "archive_not_in_tour": 149,
       "songs_meta_peak": {
         "ok": 50,
         "mismatch": 39,
@@ -55,8 +56,8 @@
     },
     {
       "key": "setlist_rows",
-      "A": 1263,
-      "B": 1271,
+      "A": 1255,
+      "B": 1263,
       "why": "B = 长表 + extra_setlists（2019-04-14 等）"
     },
     {
@@ -74,8 +75,14 @@
     {
       "key": "tour_mid_missing",
       "A": 0,
-      "B": 179,
-      "why": "179 个巡演标题无 xlsx mid（archive/live_only）；work 层 0 待解"
+      "B": 171,
+      "why": "171 个巡演标题无 xlsx mid（archive/live_only）；work 层 0 待解"
+    },
+    {
+      "key": "archive_not_in_tour",
+      "A": 0,
+      "B": 149,
+      "why": "song_archive 有记录但未进任何歌单；暂不展示"
     }
   ],
   "granularity": [

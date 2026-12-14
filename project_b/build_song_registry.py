@@ -766,7 +766,7 @@ def main() -> int:
         "song_works_archive": sum(1 for w in works if w.get("source_id") == "song_archive"),
         "song_works_live_only": sum(1 for w in works if w.get("source_id") == "live_only"),
         "archive_only_full": len(archive_by_norm) - len(xlsx_song_norms),
-        "archive_only_unused": len(archive_by_norm) - len(xlsx_song_norms) - archive_added,
+        "archive_not_in_tour": len(archive_by_norm) - len(xlsx_song_norms) - archive_added,
         "program_works": sum(1 for w in works if w["kind"] == "program"),
         "material_works": sum(1 for w in works if w["kind"] == "material"),
         "variant_groups": len(groups),
@@ -982,7 +982,8 @@ def main() -> int:
         "## 〇、三句话",
         "",
         f"- **版本账**：733 个 mid，161 个基名有多个版本；138 个声音节目、12 条宣传物料单独隔离；"
-        f"work 699 = 549 歌（361 指数追踪 + {archive_added} 巡演档案 + {live_added} 仅现场）+ 138 节目 + 12 物料。",
+        f"work {len(works)} = {sum(1 for w in works if w['kind'] == 'song')} 歌"
+        f"（361 指数追踪 + {archive_added} 巡演档案 + {live_added} 仅现场）+ 138 节目 + 12 物料。",
         "- **入口账**：每个 work 都有 `preferred_mid` + 理由；`canonical_mid` 永久留空。",
         f"- **现场账**：{len(tour_songs)} 个巡演标题，{sum(1 for t in tour_songs if t['mapping_status'] != 'unresolved')} 个有 xlsx mid；"
         f"mid 层 {len(tour_unresolved)} 个无 mid（archive/live_only），work 层 {summary['tour_work_unresolved']} 个待解。",
@@ -997,7 +998,7 @@ def main() -> int:
         "xlsx_rows", "xlsx_unique_mids", "versions", "on_shelf", "withdrawn", "programs", "materials",
         "song_on_shelf", "song_withdrawn", "material_on_shelf", "material_withdrawn", "honors",
         "works_total", "song_works", "song_works_tracked", "song_works_archive", "song_works_live_only",
-        "archive_only_full", "archive_only_unused",
+        "archive_only_full", "archive_not_in_tour",
         "program_works", "material_works", "variant_groups", "variant_groups_on_shelf",
         "preferred_filled", "preferred_multi", "preferred_honored", "preferred_indexed",
         "preferred_default", "preferred_warnings",

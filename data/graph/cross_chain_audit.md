@@ -1,13 +1,13 @@
 # A/B/C 三链差异审计
 
-> 2026-12-14 18:40｜只报 bug / pending 需人工看；coverage / granularity 是已知差异
+> 2026-12-14 20:40｜只报 bug / pending 需人工看；coverage / granularity 是已知差异
 
 ## 总账
 
 | 链 | 关键规模 |
 |---|---|
-| A | detail_songs 19 / song_index 1059 / unique mid 1059 / activity 216 行 208 日期 / long 1263 行 65 场 |
-| B | songs_meta 713 / activity 470 行 384 日期 / setlists 66 场 1271 行 / songs_shows 66 场 1271 行 |
+| A | detail_songs 19 / song_index 1059 / unique mid 1059 / activity 216 行 208 日期 / long 1255 行 65 场 |
+| B | songs_meta 713 / activity 470 行 384 日期 / setlists 66 场 1263 行 / songs_shows 66 场 1263 行 |
 | C | songs 726 / facts 1744 / relations 2371 |
 
 ## bug（必须修）
@@ -25,10 +25,11 @@
 
 - activity_rows：A=216 / B=470｜A 只读王晰演出活动.xlsx；B 合并百科版 + 微博核对版
 - activity_dates：A=208 / B=384｜同上；B 日期池更大
-- setlist_rows：A=1263 / B=1271｜B = 长表 + extra_setlists（2019-04-14 等）
+- setlist_rows：A=1255 / B=1263｜B = 长表 + extra_setlists（2019-04-14 等）
 - setlist_shows：A=65 / B=66｜B 合并口径 66；A 长表 65（不含 extra）
 - performance_events：A=72 / B=470｜A 的 performance_events 只是大屏近期窗口，不是全量活动表
-- tour_mid_missing：A=0 / B=179｜179 个巡演标题无 xlsx mid（archive/live_only）；work 层 0 待解
+- tour_mid_missing：A=0 / B=171｜171 个巡演标题无 xlsx mid（archive/live_only）；work 层 0 待解
+- archive_not_in_tour：A=0 / B=149｜song_archive 有记录但未进任何歌单；暂不展示
 
 ## granularity（可接受，但页面必须标来源）
 

@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-14 18:38",
-  "count": 92,
+  "generated_at": "2026-12-14 20:38",
+  "count": 93,
   "calibers": [
     {
       "id": "tracked_songs",
@@ -53,7 +53,7 @@
     {
       "id": "song_archive",
       "label": "歌曲档案条目",
-      "value": 748,
+      "value": 737,
       "scope": "档案库收录的全部曲目条目（含未追踪/无指数）",
       "source": "data/song_archive.json",
       "note": "站内最大口径，用于'作品总量'类表述"
@@ -261,7 +261,7 @@
     {
       "id": "setlist_rows",
       "label": "歌单曲目记录行",
-      "value": 1263,
+      "value": 1255,
       "scope": "长表曲目行（含串烧拆分行前的原始记录）",
       "source": "巡演歌单长表",
       "note": ""
@@ -269,7 +269,7 @@
     {
       "id": "setlist_songs_unique",
       "label": "歌单唯一曲目（数据层归一名）",
-      "value": 292,
+      "value": 284,
       "scope": "长表去重后的曲目名",
       "source": "巡演歌单长表",
       "note": ""
@@ -453,15 +453,15 @@
     {
       "id": "songs_shows_rows",
       "label": "歌曲×场次索引记录数",
-      "value": 1271,
-      "scope": "全站 66 场歌单展开：295 首歌曲 × 场次",
+      "value": 1263,
+      "scope": "全站 66 场歌单展开：287 首歌曲 × 场次",
       "source": "data\\songs_shows_index.json",
       "note": "一场演出同一首歌只计 1 次；原「某歌在哪些演出唱过」289 条问答改形为此表"
     },
     {
       "id": "songs_shows_songs",
       "label": "歌曲×场次索引·歌曲数",
-      "value": 295,
+      "value": 287,
       "scope": "同表口径：出现在已收录歌单中的不同歌曲数",
       "source": "data\\songs_shows_index.json",
       "note": ""
@@ -493,10 +493,10 @@
     {
       "id": "song_works",
       "label": "歌曲作品数（全集）",
-      "value": 549,
+      "value": 541,
       "scope": "xlsx ∪ 巡演引用的 song_archive ∪ live_only",
       "source": "data/graph/song_registry.json",
-      "note": "**549**；= 361 指数追踪 + 183 巡演档案 + 5 仅现场；另有 138 节目 + 12 物料 = 699 work"
+      "note": "**541**；= 361 指数追踪 + 176 巡演档案 + 4 仅现场；另有 138 节目 + 12 物料 = 691 work"
     },
     {
       "id": "song_works_tracked",
@@ -509,26 +509,34 @@
     {
       "id": "song_works_archive",
       "label": "巡演档案补入歌曲作品数",
-      "value": 183,
+      "value": 176,
       "scope": "song_archive 中巡演标题实际引用的作品",
       "source": "data/graph/song_registry.json",
-      "note": "**183**（164 精确 + 19 串烧拆段）；未把 336 条档案-only 全部并入"
+      "note": "**176**；不含笔记/占位符"
     },
     {
       "id": "song_works_live_only",
       "label": "仅现场/无 mid 歌曲作品数",
-      "value": 5,
+      "value": 4,
       "scope": "巡演标题无 xlsx/archive 记录，建 live_only work",
       "source": "data/graph/song_registry.json",
-      "note": "**5**（4 首单曲 + 1 个串烧段）"
+      "note": "**4**（3 首单曲 + 1 个串烧段）"
     },
     {
       "id": "archive_only_full",
       "label": "song_archive 中 xlsx 之外的作品数",
-      "value": 336,
+      "value": 325,
       "scope": "song_archive 唯一名 − xlsx 歌曲 work",
       "source": "data/graph/song_registry.json",
-      "note": "**336**；其中 183 已并入，153 条未进巡演、暂未展示"
+      "note": "**325**；其中 176 已并入"
+    },
+    {
+      "id": "archive_not_in_tour",
+      "label": "archive 有记录但未进巡演的作品数",
+      "value": 149,
+      "scope": "song_archive 中未出现在任何歌单的作品",
+      "source": "data/graph/song_registry.json",
+      "note": "**149**；暂不展示"
     },
     {
       "id": "material_count",
@@ -557,7 +565,7 @@
     {
       "id": "song_tour_songs",
       "label": "歌曲×场次索引·标题数",
-      "value": 295,
+      "value": 287,
       "scope": "全站有歌单场次的曲目标题数；含 2019-04-14 新增 3 首",
       "source": "data/songs_shows_index.json",
       "note": "**295**；旧 292 已作废（2019-04-14 新增《至少还有你》《船歌》《野百合也有春天》）"
@@ -725,8 +733,8 @@
     {
       "id": "listeners_peak_daily",
       "label": "收听峰值覆盖（曲目×日）",
-      "value": 2035,
-      "scope": "2110 个批次文件 / 140 天（E:\\wx\\指数vs）",
+      "value": 2036,
+      "scope": "2115 个批次文件 / 140 天（E:\\wx\\指数vs）",
       "source": "project_b/QQ音乐大屏生成器_GEO优化版_源码.py → dashboard_data.json",
       "note": "每日取当天全部批次的最大收听，并记录峰值出现时间（peak_at）；实测 18 点占 69%、18 点后合计 96%，其余 4% 出现在上午 8–13 点"
     },

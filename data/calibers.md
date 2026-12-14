@@ -1,6 +1,6 @@
 # 口径登记表（单一事实源 · 数字字典）
 
-> 生成时间：2026-12-14 18:38　｜　生成脚本：`project_b/build_calibers.py`（幂等，部署时自动重跑）
+> 生成时间：2026-12-14 20:38　｜　生成脚本：`project_b/build_calibers.py`（幂等，部署时自动重跑）
 >
 > **纪律**：任何页面/论文/宣传材料引用数字，必须同时给出本表 id 与范围。
 > 不同范围的数字**不是矛盾**，混用才是错误。场次数必须成对出现（全站 = 巡演 + 签唱会）。
@@ -13,7 +13,7 @@
 | `tracked_links` | 追踪链接数 | **733** | 同一首歌的多个平台链接（一首歌可有多条链接） | `dashboard/dashboard_data.json` |
 | `entity_songs` | 关系图谱曲目 | **435** | 至少有一条关系（现场/小酒馆/专辑）的曲目 | `entity_index.json` |
 | `songs_meta` | 歌曲元数据条目 | **713** | 含元信息（时长/专辑/发行等）的曲目 | `data/songs_meta.json` |
-| `song_archive` | 歌曲档案条目 | **748** | 档案库收录的全部曲目条目（含未追踪/无指数） | `data/song_archive.json` |
+| `song_archive` | 歌曲档案条目 | **737** | 档案库收录的全部曲目条目（含未追踪/无指数） | `data/song_archive.json` |
 | `credits_songs` | 署名/演职信息曲目 | **325** | 有公开演职/署名记录的曲目 | `data/credits_full.json` |
 | `stage_tet_intonation` | 现场音准偏差中位（TET，伪影） | **21.1** | 王晰主导巡演/签唱会现场素材（demucs 人声分离后 YIN 逐帧测音准偏差） | `data/archive_stage_tour.json` |
 | `dongyan_show_count` | 东演合作场次（分列） | **16** | 中国东方演艺集团合作项目：歌舞剧《草原之夜——来自可克达拉的歌谣》（14 场）＋ 双人演唱会《沉响与长歌》（2 场） | `data/activity_master.json（草原之夜行数）＋ data/show_setlists/*（沉响场次文件数）` |
@@ -39,8 +39,8 @@
 | `semantic_docs` | 语义索引文档数 | **5799** | 可语义检索的文档块 | `data/kb/semantic/manifest.json` |
 | `qa_pairs` | 问答对数量 | **101** | 可引用问答（GEO 资产） | `data/qa_bank.json` |
 | `shows_tour` | 六轮巡演场次 | **59** | 一巡~六巡的巡演场次（不含签唱会） | `巡演歌单长表（单一事实源）` |
-| `setlist_rows` | 歌单曲目记录行 | **1263** | 长表曲目行（含串烧拆分行前的原始记录） | `巡演歌单长表` |
-| `setlist_songs_unique` | 歌单唯一曲目（数据层归一名） | **292** | 长表去重后的曲目名 | `巡演歌单长表` |
+| `setlist_rows` | 歌单曲目记录行 | **1255** | 长表曲目行（含串烧拆分行前的原始记录） | `巡演歌单长表` |
+| `setlist_songs_unique` | 歌单唯一曲目（数据层归一名） | **284** | 长表去重后的曲目名 | `巡演歌单长表` |
 | `index_days` | 指数数据覆盖天数 | **1379** | 站点图表所用指数长表的实际覆盖天数 | `E:\wx\wx_textmine_out\music_index_long.csv` |
 | `pairing_full_56` | 同曲配对（主口径·全量） | **73 组 / 中位 1.6 半音 / 39.7% 在 ±1 半音内** | 同一首歌 studio↔现场 的绝对半音差；**主口径＝全量、不做事后离群筛选** | `data/share/cards/card_pair_54.json#main_numbers` |
 | `pairing_excl_outliers_54` | 同曲配对（敏感性·剔除离群） | **71 组 / 1.6 / 40.8%** | 剔除两个约 12 半音的离群配对后的敏感性口径 | `data/share/cards/card_pair_54.json#main_numbers（第 4 项）` |
@@ -63,20 +63,21 @@
 | `dynamic_range_Ds2` | D#2 低音区动态范围（P95−P5） | **18.9** | 已过复核门槛的音级 D#2（）：pp -29.9 dBFS → mf -11.0 dBFS，n=75 次出现 / 32 曲 | `data\archive_dynamic_range.json#classes[]` |
 | `dynamic_range_E2` | E2 低音区动态范围（P95−P5） | **19.0** | 已过复核门槛的音级 E2（）：pp -32.4 dBFS → mf -13.4 dBFS，n=123 次出现 / 44 曲 | `data\archive_dynamic_range.json#classes[]` |
 | `analysis_queue_items` | 自动化分析管线队列条目数 | **2** | data/analysis_queue.json：新增分析对象（含横向对比候选歌手）的唯一入口 | `data\analysis_queue.json#items` |
-| `songs_shows_rows` | 歌曲×场次索引记录数 | **1271** | 全站 66 场歌单展开：295 首歌曲 × 场次 | `data\songs_shows_index.json` |
-| `songs_shows_songs` | 歌曲×场次索引·歌曲数 | **295** | 同表口径：出现在已收录歌单中的不同歌曲数 | `data\songs_shows_index.json` |
+| `songs_shows_rows` | 歌曲×场次索引记录数 | **1263** | 全站 66 场歌单展开：287 首歌曲 × 场次 | `data\songs_shows_index.json` |
+| `songs_shows_songs` | 歌曲×场次索引·歌曲数 | **287** | 同表口径：出现在已收录歌单中的不同歌曲数 | `data\songs_shows_index.json` |
 | `song_work_versions` | 歌曲版本数（mid） | **733** | xlsx 全表，一个 mid 一条（含 8 条已下架） | `data/graph/song_registry.json` |
 | `song_on_shelf` | 在架歌曲版本数 | **576** | xlsx 状态=在用（不含节目/宣传物料） | `data/graph/song_registry.json` |
 | `song_withdrawn` | 已下架歌曲版本数 | **7** | xlsx 已下架（不含节目/宣传物料） | `data/graph/song_registry.json` |
-| `song_works` | 歌曲作品数（全集） | **549** | xlsx ∪ 巡演引用的 song_archive ∪ live_only | `data/graph/song_registry.json` |
+| `song_works` | 歌曲作品数（全集） | **541** | xlsx ∪ 巡演引用的 song_archive ∪ live_only | `data/graph/song_registry.json` |
 | `song_works_tracked` | 有指数追踪的歌曲作品数 | **361** | song_registry source=xlsx_tracking | `data/graph/song_registry.json` |
-| `song_works_archive` | 巡演档案补入歌曲作品数 | **183** | song_archive 中巡演标题实际引用的作品 | `data/graph/song_registry.json` |
-| `song_works_live_only` | 仅现场/无 mid 歌曲作品数 | **5** | 巡演标题无 xlsx/archive 记录，建 live_only work | `data/graph/song_registry.json` |
-| `archive_only_full` | song_archive 中 xlsx 之外的作品数 | **336** | song_archive 唯一名 − xlsx 歌曲 work | `data/graph/song_registry.json` |
+| `song_works_archive` | 巡演档案补入歌曲作品数 | **176** | song_archive 中巡演标题实际引用的作品 | `data/graph/song_registry.json` |
+| `song_works_live_only` | 仅现场/无 mid 歌曲作品数 | **4** | 巡演标题无 xlsx/archive 记录，建 live_only work | `data/graph/song_registry.json` |
+| `archive_only_full` | song_archive 中 xlsx 之外的作品数 | **325** | song_archive 唯一名 − xlsx 歌曲 work | `data/graph/song_registry.json` |
+| `archive_not_in_tour` | archive 有记录但未进巡演的作品数 | **149** | song_archive 中未出现在任何歌单的作品 | `data/graph/song_registry.json` |
 | `material_count` | 宣传物料数 | **12** | xlsx 状态=宣传物料 | `data/graph/song_registry.json` |
 | `song_honored` | 有荣誉标记的版本数 | **69** | xlsx 荣誉 非空 | `data/graph/song_registry.json` |
 | `program_count` | 声音节目数 | **138** | xlsx 状态=播客（小酒馆 106 + 城市漫行 26 + 其他 6） | `data/graph/song_registry.json` |
-| `song_tour_songs` | 歌曲×场次索引·标题数 | **295** | 全站有歌单场次的曲目标题数；含 2019-04-14 新增 3 首 | `data/songs_shows_index.json` |
+| `song_tour_songs` | 歌曲×场次索引·标题数 | **287** | 全站有歌单场次的曲目标题数；含 2019-04-14 新增 3 首 | `data/songs_shows_index.json` |
 | `song_variant_groups` | 同名多 mid 组 | **161** | xlsx 基名对应 >1 mid 的组数 | `data/graph/song_registry.json` |
 | `jazz_repertoire_songs` | 爵士/Bossa Nova 曲目线条目数 | **12** | 站内歌单中判定为爵士/Bossa Nova 的曲目数（依据：歌单备注 + 曲目风格归属） | `project_b\build_jazz_page.py` |
 | `weibo_all_posts` | 四源统一微博帖数 | **1722** | 工作室微博 + 百家号 + 本人微博（统一表，本地档案不进 git） | `E:\wx\私有工具\weibo_merged\weibo_all_posts.json` |
@@ -97,7 +98,7 @@
 | `event_effects_edges` | 事件×歌曲 效应边数 | **32668** | 事件前后窗口的指数变化（baseline/post/effect_pct/spike_z/significant） | `E:\wx\wx_textmine_out\event_effects.json` |
 | `media_library_files` | 声音素材库已下载媒体文件数 | **157** | 本地留存的音频/视频文件数（跨 20 个条目，19 个条目已下载） | `E:\wx\声音素材库\manifest\media_manifest.json` |
 | `media_library_pending` | 声音素材库待采条目数 | **1** | 因平台限制未下载的条目（荔枝 63 集 / QQ音乐城市漫行 / 三体单曲 / 好梦时刻 等） | `E:\wx\声音素材库\manifest\media_manifest.json` |
-| `listeners_peak_daily` | 收听峰值覆盖（曲目×日） | **2035** | 2110 个批次文件 / 140 天（E:\wx\指数vs） | `project_b/QQ音乐大屏生成器_GEO优化版_源码.py → dashboard_data.json` |
+| `listeners_peak_daily` | 收听峰值覆盖（曲目×日） | **2036** | 2115 个批次文件 / 140 天（E:\wx\指数vs） | `project_b/QQ音乐大屏生成器_GEO优化版_源码.py → dashboard_data.json` |
 | `long_table_listeners` | 指数长表·收听列（曲目×日） | **1930** | 139 天 / 40 首（music_index_long.csv 的 listeners 列） | `E:\wx\wx_textmine\00_build_matrix.py` |
 
 ## 常见误用

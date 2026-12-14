@@ -82,6 +82,7 @@ def main() -> int:
               "tour_work_multi": (b_reg.get("summary") or {}).get("tour_work_multi"),
               "tour_work_medley": (b_reg.get("summary") or {}).get("tour_work_medley"),
               "tour_work_unresolved": (b_reg.get("summary") or {}).get("tour_work_unresolved"),
+              "archive_not_in_tour": (b_reg.get("summary") or {}).get("archive_not_in_tour"),
               "songs_meta_peak": (b_meta.get("peak_audit_summary") or {}).get("counts")},
         "C": {"kb_songs": c_songs, "kb_facts": c_kb.get("facts"), "kb_relations": c_kb.get("relations")},
     }
@@ -97,8 +98,10 @@ def main() -> int:
          "why": "B 合并口径 66；A 长表 65（不含 extra）"},
         {"key": "performance_events", "A": a_perf, "B": b_act_n,
          "why": "A 的 performance_events 只是大屏近期窗口，不是全量活动表"},
-        {"key": "tour_mid_missing", "A": 0, "B": 179,
-         "why": "179 个巡演标题无 xlsx mid（archive/live_only）；work 层 0 待解"},
+        {"key": "tour_mid_missing", "A": 0, "B": 171,
+         "why": "171 个巡演标题无 xlsx mid（archive/live_only）；work 层 0 待解"},
+        {"key": "archive_not_in_tour", "A": 0, "B": (b_reg.get("summary") or {}).get("archive_not_in_tour"),
+         "why": "song_archive 有记录但未进任何歌单；暂不展示"},
     ]
     granularity = [
         {"key": "identity", "A": f"{a_uids} 个 mid", "B": f"{b_names} 个名字",

@@ -4,9 +4,9 @@
  "generator": "project_b/build_songs_shows.py",
  "scope": "全站 66 场（六轮巡演 59 + 签唱会 5 + 其他 2）歌单中的歌曲×场次",
  "show_count": 66,
- "song_count": 295,
- "row_count": 1271,
- "work_id_single": 279,
+ "song_count": 287,
+ "row_count": 1263,
+ "work_id_single": 271,
  "work_id_multi": 3,
  "work_id_medley": 13,
  "work_id_unresolved": 0,
@@ -14136,167 +14136,6 @@
    ]
   },
   {
-   "title": "注：3月8日为加场，开票即秒空",
-   "count": 1,
-   "shows": [
-    {
-     "date": "2021-03-08",
-     "city": "上海",
-     "tour": "二巡",
-     "theme": "2020-2021 个人巡回",
-     "venue": "上海东方艺术中心",
-     "order": 22,
-     "note": "场次备注"
-    }
-   ],
-   "work_id": "work:注：3月8日为加场，开票即秒空",
-   "work_ids": [
-    "work:注：3月8日为加场，开票即秒空"
-   ],
-   "work_match": "single",
-   "work_candidates": [
-    "work:注：3月8日为加场，开票即秒空"
-   ]
-  },
-  {
-   "title": "注：北京站完整点歌单资料有限，以上为核心固定曲目",
-   "count": 1,
-   "shows": [
-    {
-     "date": "2020-11-29",
-     "city": "北京",
-     "tour": "二巡",
-     "theme": "2020-2021 个人巡回",
-     "venue": "北京展览馆剧场（北展剧场）",
-     "order": 19,
-     "note": "资料备注"
-    }
-   ],
-   "work_id": "work:注：北京站完整点歌单资料有限，以上为核心固定曲目",
-   "work_ids": [
-    "work:注：北京站完整点歌单资料有限，以上为核心固定曲目"
-   ],
-   "work_match": "single",
-   "work_candidates": [
-    "work:注：北京站完整点歌单资料有限，以上为核心固定曲目"
-   ]
-  },
-  {
-   "title": "注：南京站为二巡收官场，恰逢王晰生日前后，有生日彩蛋和纪念品赠送",
-   "count": 1,
-   "shows": [
-    {
-     "date": "2021-04-11",
-     "city": "南京",
-     "tour": "二巡",
-     "theme": "2020-2021 个人巡回",
-     "venue": "南京保利大剧院",
-     "order": 24,
-     "note": "场次备注"
-    }
-   ],
-   "work_id": "work:注：南京站为二巡收官场，恰逢王晰生日前后，有生日彩蛋和纪念品赠送",
-   "work_ids": [
-    "work:注：南京站为二巡收官场，恰逢王晰生日前后，有生日彩蛋和纪念品赠送"
-   ],
-   "work_match": "single",
-   "work_candidates": [
-    "work:注：南京站为二巡收官场，恰逢王晰生日前后，有生日彩蛋和纪念品赠送"
-   ]
-  },
-  {
-   "title": "注：南宁站恰逢鼓手大为生日，全场合唱生日歌",
-   "count": 1,
-   "shows": [
-    {
-     "date": "2020-12-19",
-     "city": "南宁",
-     "tour": "二巡",
-     "theme": "2020-2021 个人巡回",
-     "venue": "广西文化艺术中心",
-     "order": 21,
-     "note": "场次备注"
-    }
-   ],
-   "work_id": "work:注：南宁站恰逢鼓手大为生日，全场合唱生日歌",
-   "work_ids": [
-    "work:注：南宁站恰逢鼓手大为生日，全场合唱生日歌"
-   ],
-   "work_match": "single",
-   "work_candidates": [
-    "work:注：南宁站恰逢鼓手大为生日，全场合唱生日歌"
-   ]
-  },
-  {
-   "title": "注：宁波站场馆为宁波文化广场大剧院，是二巡倒数第二站",
-   "count": 1,
-   "shows": [
-    {
-     "date": "2021-03-27",
-     "city": "宁波",
-     "tour": "二巡",
-     "theme": "2020-2021 个人巡回",
-     "venue": "宁波文化广场大剧院",
-     "order": 23,
-     "note": "场次备注"
-    }
-   ],
-   "work_id": "work:注：宁波站场馆为宁波文化广场大剧院，是二巡倒数第二站",
-   "work_ids": [
-    "work:注：宁波站场馆为宁波文化广场大剧院，是二巡倒数第二站"
-   ],
-   "work_match": "single",
-   "work_candidates": [
-    "work:注：宁波站场馆为宁波文化广场大剧院，是二巡倒数第二站"
-   ]
-  },
-  {
-   "title": "注：武汉站是二巡官方完整披露歌单的场次，可作为二巡标准歌单参考",
-   "count": 1,
-   "shows": [
-    {
-     "date": "2021-01-10",
-     "city": "武汉",
-     "tour": "二巡",
-     "theme": "2020-2021 个人巡回",
-     "venue": "武汉琴台大剧院",
-     "order": 21,
-     "note": "场次备注"
-    }
-   ],
-   "work_id": "work:注：武汉站是二巡官方完整披露歌单的场次，可作为二巡标准歌单参考",
-   "work_ids": [
-    "work:注：武汉站是二巡官方完整披露歌单的场次，可作为二巡标准歌单参考"
-   ],
-   "work_match": "single",
-   "work_candidates": [
-    "work:注：武汉站是二巡官方完整披露歌单的场次，可作为二巡标准歌单参考"
-   ]
-  },
-  {
-   "title": "注：长沙站在长沙音乐厅举办，声场极佳，被粉丝评价为\"录音综合素质最好的一场\"",
-   "count": 1,
-   "shows": [
-    {
-     "date": "2021-01-09",
-     "city": "长沙",
-     "tour": "二巡",
-     "theme": "2020-2021 个人巡回",
-     "venue": "长沙音乐厅",
-     "order": 19,
-     "note": "场次备注"
-    }
-   ],
-   "work_id": "work:注：长沙站在长沙音乐厅举办，声场极佳，被粉丝评价为\"录音综合素质最好的一场\"",
-   "work_ids": [
-    "work:注：长沙站在长沙音乐厅举办，声场极佳，被粉丝评价为\"录音综合素质最好的一场\""
-   ],
-   "work_match": "single",
-   "work_candidates": [
-    "work:注：长沙站在长沙音乐厅举办，声场极佳，被粉丝评价为\"录音综合素质最好的一场\""
-   ]
-  },
-  {
    "title": "流着泪说分手",
    "count": 1,
    "shows": [
@@ -15287,29 +15126,6 @@
    "work_match": "single",
    "work_candidates": [
     "work:路过人间"
-   ]
-  },
-  {
-   "title": "轮换：加入Crystal Store于猫模狗样前；点歌环节《读你》",
-   "count": 1,
-   "shows": [
-    {
-     "date": "2023-12-10",
-     "city": "广州",
-     "tour": "四巡",
-     "theme": "肆益",
-     "venue": "广东艺术剧院",
-     "order": 0,
-     "note": "本场第总结首；"
-    }
-   ],
-   "work_id": "work:轮换：加入Crystal Store于猫模狗样前；点歌环节《读你》",
-   "work_ids": [
-    "work:轮换：加入Crystal Store于猫模狗样前；点歌环节《读你》"
-   ],
-   "work_match": "single",
-   "work_candidates": [
-    "work:轮换：加入Crystal Store于猫模狗样前；点歌环节《读你》"
    ]
   },
   {
