@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-14 20:32",
+  "timestamp": "2026-12-14 21:02",
   "total": 315018,
   "success": 58996,
   "complete_rate": 18.7,
@@ -158528,7 +158528,7 @@
     ],
     "values": [
       177.1,
-      131.2,
+      129.3,
       126.5,
       119.8,
       110.0
@@ -166407,7 +166407,7 @@
   "daily_listen_overview": {
     "active_count": 5,
     "total_tracked": 733,
-    "concentration_top3": 89.8,
+    "concentration_top3": 87.8,
     "as_of": "2026-12-14",
     "too_small": true,
     "sample_tier": "small",
@@ -166417,46 +166417,46 @@
     {
       "rank": 1,
       "song": "黎明前的黑暗",
-      "share_pct": 68.7,
-      "raw": 496.0,
-      "trend_pct": 131.8,
+      "share_pct": 68.4,
+      "raw": 460.0,
+      "trend_pct": 115.0,
       "trend_label": "up"
     },
     {
       "rank": 2,
       "song": "一生中最爱",
-      "share_pct": 12.6,
-      "raw": 91.0,
-      "trend_pct": 122.0,
+      "share_pct": 11.3,
+      "raw": 76.0,
+      "trend_pct": 85.4,
       "trend_label": "up"
     },
     {
       "rank": 3,
-      "song": "山楂树",
-      "share_pct": 8.4,
-      "raw": 61.0,
-      "trend_pct": 134.6,
+      "song": "月弯弯",
+      "share_pct": 8.2,
+      "raw": 55.0,
+      "trend_pct": 223.5,
       "trend_label": "up"
     },
     {
       "rank": 4,
-      "song": "月弯弯",
-      "share_pct": 6.5,
-      "raw": 47.0,
-      "trend_pct": 176.5,
+      "song": "山楂树",
+      "share_pct": 7.3,
+      "raw": 49.0,
+      "trend_pct": 88.5,
       "trend_label": "up"
     },
     {
       "rank": 5,
       "song": "在路上",
-      "share_pct": 3.7,
-      "raw": 27.0,
-      "trend_pct": 0.0,
-      "trend_label": "flat"
+      "share_pct": 4.9,
+      "raw": 33.0,
+      "trend_pct": 22.2,
+      "trend_label": "up"
     }
   ],
   "daily_new_today": [],
-  "last_update": "2026-12-14 20:32",
+  "last_update": "2026-12-14 21:02",
   "today_batches": 1379,
   "daily_new_records": 0,
   "recent_7days": [
@@ -166518,13 +166518,13 @@
       "pct": 0.0
     },
     "excel_files": {
-      "total": 5295,
-      "success": 5295,
+      "total": 5296,
+      "success": 5296,
       "failed": []
     },
     "link_registry": 10754,
     "intraday_merged": {
-      "before": 2283168,
+      "before": 2283768,
       "after": 325578
     },
     "index_calibration": {
@@ -166805,7 +166805,7 @@
     ]
   },
   "analysis": {
-    "generated_at": "2026-12-14 20:32",
+    "generated_at": "2026-12-14 21:02",
     "overview": "共 101 场活动 / 3237 个歌曲观测，正涨幅 1319（41%），显著带动≥20% 占 13%，平均 +0.4%、中位 -3.7%。",
     "morph_best": "歌舞剧·音乐剧（平均 +20.2%）",
     "morph_worst": "签唱会（平均 -17.5%）",
