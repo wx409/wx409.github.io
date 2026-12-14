@@ -74,5 +74,10 @@ analysis/citeprobe/probe.log
 data/corpus/*.db-journal
 data/corpus/transcripts/
 
+# 本地演示/音频素材：防止 deploy_all 的敏感文件检查被误拦
+_work/ctl/*.mp3
+_work/ctl/*.wav
+_work/ctl/*.flac
+
 
 docs/
