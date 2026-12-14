@@ -74,8 +74,10 @@ def main() -> int:
         "B": {"songs_meta": b_names, "activity_events": b_act_n, "activity_dates": b_act_dates,
               "setlist_shows": b_set_n, "setlist_rows": b_set_rows,
               "songs_shows_shows": b_ss_n, "songs_shows_rows": b_ss_rows,
-              "songs_meta_peak": (b_meta.get("peak_audit_summary") or {}).get("counts"),
-              "tour_unresolved": (b_single.get("tour_unresolved") if isinstance(b_single, dict) else None)},
+              "songs_shows_work_id_single": b_ss.get("work_id_single"),
+              "songs_shows_work_id_multi": b_ss.get("work_id_multi"),
+              "songs_shows_work_id_unresolved": b_ss.get("work_id_unresolved"),
+              "songs_meta_peak": (b_meta.get("peak_audit_summary") or {}).get("counts")},
         "C": {"kb_songs": c_songs, "kb_facts": c_kb.get("facts"), "kb_relations": c_kb.get("relations")},
     }
 
@@ -127,6 +129,8 @@ def main() -> int:
          "detail": "巡演标题无法映射到 xlsx mid；见 song_registry.tour_songs"},
         {"kind": "songs_meta_no_mid", "count": int((b_reg.get("summary") or {}).get("songs_meta_no_mid") or 0),
          "detail": "名字有、mid 无；不能进 per-mid 统计"},
+        {"kind": "songs_shows_work_id_unresolved", "count": int(b_ss.get("work_id_unresolved") or 0),
+         "detail": "巡演标题未映射到 work_id；版本入口暂时连不到全部现场"},
         {"kind": "peak_mismatch", "count": int(((b_meta.get("peak_audit_summary") or {}).get("counts") or {}).get("mismatch") or 0),
          "detail": "songs_meta 已停显；尚未 per-mid 重算"},
         {"kind": "catalog_scan", "count": 1,

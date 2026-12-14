@@ -1,11 +1,11 @@
 # Phase 0 歌曲版本账本 · 摘要
 
-> 生成：2026-12-13 21:08:44｜脚本：`project_b/build_song_registry.py`｜机读：`data/graph/song_registry.json`
+> 生成：2026-12-14 08:13:14｜脚本：`project_b/build_song_registry.py`｜机读：`data/graph/song_registry.json`
 > 原则：mid 是版本身份，base_name 是作品身份；多版本不自动选 canonical。
 
 ## 〇、三句话
 
-- **版本账**：733 个 mid，161 个基名有多个版本；138 个声音节目单独成表。
+- **版本账**：733 个 mid，161 个基名有多个版本；138 个声音节目、12 条宣传物料单独隔离。
 - **入口账**：每个 work 都有 `preferred_mid` + 理由；`canonical_mid` 永久留空。
 - **现场账**：295 个巡演标题，只有 116 个能映射到 xlsx；179 个待解。
 - **数字账**：`songs_meta` 的 peak 只有 44/297 与同 mid 大屏一致；不能当 per-mid 指标。
@@ -20,10 +20,16 @@
 | `on_shelf` | 587 |
 | `withdrawn` | 8 |
 | `programs` | 138 |
+| `materials` | 12 |
+| `song_on_shelf` | 576 |
+| `song_withdrawn` | 7 |
+| `material_on_shelf` | 11 |
+| `material_withdrawn` | 1 |
 | `honors` | 69 |
 | `works_total` | 511 |
-| `song_works` | 373 |
+| `song_works` | 361 |
 | `program_works` | 138 |
+| `material_works` | 12 |
 | `variant_groups` | 161 |
 | `variant_groups_on_shelf` | 159 |
 | `preferred_filled` | 511 |
@@ -37,8 +43,8 @@
 | `tour_single` | 50 |
 | `tour_multi` | 66 |
 | `tour_unresolved` | 179 |
-| `measured_rows` | 1352 |
-| `measured_songs` | 663 |
+| `measured_rows` | 1375 |
+| `measured_songs` | 664 |
 | `measured_blank_song_rows` | 42 |
 | `measured_studio_rows` | 72 |
 | `measured_low_band` | 22 |
@@ -101,7 +107,7 @@
 | songs_meta 无 mid | 313 |
 | songs_meta 不在 xlsx 基名 | 510 |
 | xlsx 基名不在 songs_meta | 314 |
-| 测量行映射不到 work | 423 首 |
+| 测量行映射不到 work | 424 首 |
 
 ## 六、必须记住的口径
 

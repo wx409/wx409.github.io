@@ -1,11 +1,14 @@
 {
- "schema": "songs_shows_index v1",
+ "schema": "songs_shows_index v2",
  "source": "data/setlists.json",
  "generator": "project_b/build_songs_shows.py",
  "scope": "全站 66 场（六轮巡演 59 + 签唱会 5 + 其他 2）歌单中的歌曲×场次",
  "show_count": 66,
  "song_count": 295,
  "row_count": 1271,
+ "work_id_single": 113,
+ "work_id_multi": 3,
+ "work_id_unresolved": 179,
  "by_tour": {
   "一巡": 17,
   "二巡": 11,
@@ -201,6 +204,11 @@
      "order": 17,
      "note": "网友总结：同一首歌现场唱了多遍，区分版次"
     }
+   ],
+   "work_id": "work:YourMan",
+   "work_match": "single",
+   "work_candidates": [
+    "work:YourMan"
    ]
   },
   {
@@ -387,6 +395,11 @@
      "order": 9,
      "note": "安可/点歌; 六巡固定"
     }
+   ],
+   "work_id": "work:一生守候",
+   "work_match": "single",
+   "work_candidates": [
+    "work:一生守候"
    ]
   },
   {
@@ -573,6 +586,11 @@
      "order": 8,
      "note": "一巡/四巡经典; 六巡固定"
     }
+   ],
+   "work_id": "work:心动",
+   "work_match": "single",
+   "work_candidates": [
+    "work:心动"
    ]
   },
   {
@@ -759,6 +777,11 @@
      "order": 10,
      "note": "一巡珍晰开场曲"
     }
+   ],
+   "work_id": "work:让她降落",
+   "work_match": "single",
+   "work_candidates": [
+    "work:让她降落"
    ]
   },
   {
@@ -927,6 +950,12 @@
      "order": 1,
      "note": "签唱会"
     }
+   ],
+   "work_id": null,
+   "work_match": "multi",
+   "work_candidates": [
+    "work:云一定知道",
+    "work:云一定知道-Live"
    ]
   },
   {
@@ -1095,6 +1124,11 @@
      "order": 5,
      "note": "上半场固定"
     }
+   ],
+   "work_id": "work:晚风暖暖",
+   "work_match": "single",
+   "work_candidates": [
+    "work:晚风暖暖"
    ]
   },
   {
@@ -1263,6 +1297,11 @@
      "order": 2,
      "note": "上半场固定"
     }
+   ],
+   "work_id": "work:玛莲娜",
+   "work_match": "single",
+   "work_candidates": [
+    "work:玛莲娜"
    ]
   },
   {
@@ -1431,6 +1470,11 @@
      "order": 20,
      "note": "注：本场repo有观众提到没听到《谁》，存疑"
     }
+   ],
+   "work_id": "work:谁",
+   "work_match": "single",
+   "work_candidates": [
+    "work:谁"
    ]
   },
   {
@@ -1590,6 +1634,12 @@
      "order": 22,
      "note": "献礼歌曲"
     }
+   ],
+   "work_id": null,
+   "work_match": "multi",
+   "work_candidates": [
+    "work:亲爱的中国我的爱",
+    "work:亲爱的中国，我的爱"
    ]
   },
   {
@@ -1749,6 +1799,11 @@
      "order": 19,
      "note": "固定曲目"
     }
+   ],
+   "work_id": "work:你不要担心",
+   "work_match": "single",
+   "work_candidates": [
+    "work:你不要担心"
    ]
   },
   {
@@ -1908,7 +1963,10 @@
      "order": 7,
      "note": "上半场结束曲"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "我的太阳",
@@ -2067,7 +2125,10 @@
      "order": 25,
      "note": "安可曲，巡演最终场"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "花样年华",
@@ -2226,6 +2287,11 @@
      "order": 3,
      "note": "上半场固定"
     }
+   ],
+   "work_id": "work:花样年华",
+   "work_match": "single",
+   "work_candidates": [
+    "work:花样年华"
    ]
   },
   {
@@ -2385,6 +2451,11 @@
      "order": 14,
      "note": "抒情改编版"
     }
+   ],
+   "work_id": "work:贝加尔湖畔",
+   "work_match": "single",
+   "work_candidates": [
+    "work:贝加尔湖畔"
    ]
   },
   {
@@ -2544,6 +2615,11 @@
      "order": 4,
      "note": "上半场固定"
     }
+   ],
+   "work_id": "work:跟着你到天边",
+   "work_match": "single",
+   "work_candidates": [
+    "work:跟着你到天边"
    ]
   },
   {
@@ -2676,6 +2752,11 @@
      "order": 12,
      "note": "五专《B面图景》"
     }
+   ],
+   "work_id": "work:分岔",
+   "work_match": "single",
+   "work_candidates": [
+    "work:分岔"
    ]
   },
   {
@@ -2808,6 +2889,11 @@
      "order": 5,
      "note": "五专《B面图景》"
     }
+   ],
+   "work_id": "work:哑光",
+   "work_match": "single",
+   "work_candidates": [
+    "work:哑光"
    ]
   },
   {
@@ -2940,6 +3026,11 @@
      "order": 6,
      "note": "五专《B面图景》"
     }
+   ],
+   "work_id": "work:惑许",
+   "work_match": "single",
+   "work_candidates": [
+    "work:惑许"
    ]
   },
   {
@@ -3072,6 +3163,11 @@
      "order": 13,
      "note": "五专《B面图景》"
     }
+   ],
+   "work_id": "work:时空",
+   "work_match": "single",
+   "work_candidates": [
+    "work:时空"
    ]
   },
   {
@@ -3204,6 +3300,11 @@
      "order": 6,
      "note": "签唱会"
     }
+   ],
+   "work_id": "work:雪地里寄不出的求救信",
+   "work_match": "single",
+   "work_candidates": [
+    "work:雪地里寄不出的求救信"
    ]
   },
   {
@@ -3327,6 +3428,12 @@
      "order": 11,
      "note": "我是歌手封神曲; 一巡/四巡固定"
     }
+   ],
+   "work_id": null,
+   "work_match": "multi",
+   "work_candidates": [
+    "work:Besame Mucho",
+    "work:Bésame Mucho"
    ]
   },
   {
@@ -3450,7 +3557,10 @@
      "order": 5,
      "note": "三巡图景回归"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "像雾像雨又像风",
@@ -3573,6 +3683,11 @@
      "order": 3,
      "note": "六巡固定"
     }
+   ],
+   "work_id": "work:像雾像雨又像风",
+   "work_match": "single",
+   "work_candidates": [
+    "work:像雾像雨又像风"
    ]
   },
   {
@@ -3696,6 +3811,11 @@
      "order": 7,
      "note": "《歌颂》专辑曲目"
     }
+   ],
+   "work_id": "work:怂",
+   "work_match": "single",
+   "work_candidates": [
+    "work:怂"
    ]
   },
   {
@@ -3819,6 +3939,11 @@
      "order": 6,
      "note": "六巡回归"
     }
+   ],
+   "work_id": "work:月半弯",
+   "work_match": "single",
+   "work_candidates": [
+    "work:月半弯"
    ]
   },
   {
@@ -3942,7 +4067,10 @@
      "order": 2,
      "note": "广州限定新增曲(重庆站无); 五巡金曲回归"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "玩笑",
@@ -4065,6 +4193,11 @@
      "order": 14,
      "note": "五专《B面图景》"
     }
+   ],
+   "work_id": "work:玩笑",
+   "work_match": "single",
+   "work_candidates": [
+    "work:玩笑"
    ]
   },
   {
@@ -4188,6 +4321,11 @@
      "order": 1,
      "note": "开场曲"
     }
+   ],
+   "work_id": "work:花儿为什么这样红",
+   "work_match": "single",
+   "work_candidates": [
+    "work:花儿为什么这样红"
    ]
   },
   {
@@ -4302,7 +4440,10 @@
      "order": 2,
      "note": "上半场固定"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "Moon River",
@@ -4416,7 +4557,10 @@
      "order": 2,
      "note": ""
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "哭砂",
@@ -4530,6 +4674,11 @@
      "order": 6,
      "note": "本场第6首；四巡经典曲目回归·收官特别编排；"
     }
+   ],
+   "work_id": "work:哭砂",
+   "work_match": "single",
+   "work_candidates": [
+    "work:哭砂"
    ]
   },
   {
@@ -4644,6 +4793,11 @@
      "order": 17,
      "note": "专辑同名主打曲，收官场特别演绎"
     }
+   ],
+   "work_id": "work:歌颂",
+   "work_match": "single",
+   "work_candidates": [
+    "work:歌颂"
    ]
   },
   {
@@ -4758,6 +4912,11 @@
      "order": 17,
      "note": "收尾曲"
     }
+   ],
+   "work_id": "work:爱你",
+   "work_match": "single",
+   "work_candidates": [
+    "work:爱你"
    ]
   },
   {
@@ -4872,6 +5031,11 @@
      "order": 18,
      "note": "收尾曲"
     }
+   ],
+   "work_id": "work:王牌就是我",
+   "work_match": "single",
+   "work_candidates": [
+    "work:王牌就是我"
    ]
   },
   {
@@ -4986,6 +5150,11 @@
      "order": 9,
      "note": "串烧"
     }
+   ],
+   "work_id": "work:突然想爱你+眼泪",
+   "work_match": "single",
+   "work_candidates": [
+    "work:突然想爱你+眼泪"
    ]
   },
   {
@@ -5100,7 +5269,10 @@
      "order": 16,
      "note": "钢伴串烧"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "送别",
@@ -5214,6 +5386,11 @@
      "order": 1,
      "note": "开场曲"
     }
+   ],
+   "work_id": "work:送别",
+   "work_match": "single",
+   "work_candidates": [
+    "work:送别"
    ]
   },
   {
@@ -5319,6 +5496,11 @@
      "order": 3,
      "note": "签唱会；点歌:被遗忘的时光/我们的歌/乌苏里船歌/一路上有你"
     }
+   ],
+   "work_id": "work:Come to Me",
+   "work_match": "single",
+   "work_candidates": [
+    "work:Come to Me"
    ]
   },
   {
@@ -5424,6 +5606,11 @@
      "order": 15,
      "note": "下半场固定"
     }
+   ],
+   "work_id": "work:Dear friend",
+   "work_match": "single",
+   "work_candidates": [
+    "work:Dear friend"
    ]
   },
   {
@@ -5529,7 +5716,10 @@
      "order": 11,
      "note": ""
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "云一定知道+如果云知道",
@@ -5634,7 +5824,10 @@
      "order": 11,
      "note": "串烧"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "别离的预感",
@@ -5739,6 +5932,11 @@
      "order": 6,
      "note": "上半场固定"
     }
+   ],
+   "work_id": "work:别离的预感",
+   "work_match": "single",
+   "work_candidates": [
+    "work:别离的预感"
    ]
   },
   {
@@ -5844,7 +6042,10 @@
      "order": 4,
      "note": "上半场固定"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "后会无期",
@@ -5949,7 +6150,10 @@
      "order": 5,
      "note": "上半场固定"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "时光漫旅+慢慢地+从前慢+慢慢喜欢你",
@@ -6054,7 +6258,10 @@
      "order": 13,
      "note": "慢系列串烧"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "爱情",
@@ -6159,6 +6366,11 @@
      "order": 12,
      "note": "钢琴伴奏版，已确认"
     }
+   ],
+   "work_id": "work:爱情",
+   "work_match": "single",
+   "work_candidates": [
+    "work:爱情"
    ]
   },
   {
@@ -6264,6 +6476,11 @@
      "order": 3,
      "note": "《歌颂》专辑曲目，南京站为最庄重肃穆版本，追思词曲作者万家铭"
     }
+   ],
+   "work_id": "work:茕茕",
+   "work_match": "single",
+   "work_candidates": [
+    "work:茕茕"
    ]
   },
   {
@@ -6369,6 +6586,11 @@
      "order": 16,
      "note": "下半场固定"
     }
+   ],
+   "work_id": "work:追幸福的人",
+   "work_match": "single",
+   "work_candidates": [
+    "work:追幸福的人"
    ]
   },
   {
@@ -6474,7 +6696,10 @@
      "order": 10,
      "note": "下半场开场"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "高级动物",
@@ -6579,7 +6804,10 @@
      "order": 10,
      "note": "下半场开始"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "友谊地久天长",
@@ -6675,6 +6903,11 @@
      "order": 7,
      "note": "本场第7首；已确认；"
     }
+   ],
+   "work_id": "work:友谊地久天长",
+   "work_match": "single",
+   "work_candidates": [
+    "work:友谊地久天长"
    ]
   },
   {
@@ -6771,6 +7004,11 @@
      "order": 5,
      "note": "本场第5首；已确认；"
     }
+   ],
+   "work_id": "work:小河",
+   "work_match": "single",
+   "work_candidates": [
+    "work:小河"
    ]
   },
   {
@@ -6867,6 +7105,11 @@
      "order": 11,
      "note": "本场第11首；已确认；"
     }
+   ],
+   "work_id": "work:猫模狗样",
+   "work_match": "single",
+   "work_candidates": [
+    "work:猫模狗样"
    ]
   },
   {
@@ -6954,6 +7197,11 @@
      "order": 9,
      "note": "本场第9首；OST，已确认；"
     }
+   ],
+   "work_id": "work:也许",
+   "work_match": "single",
+   "work_candidates": [
+    "work:也许"
    ]
   },
   {
@@ -7041,7 +7289,10 @@
      "order": 10,
      "note": "本场第10首；OST，已确认；"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "嘎达梅林+海然海然",
@@ -7128,7 +7379,10 @@
      "order": 1,
      "note": "本场第1首；开场，已确认；"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "在路上",
@@ -7215,6 +7469,11 @@
      "order": 10,
      "note": "本场第10首；专辑《不说》；"
     }
+   ],
+   "work_id": "work:在路上",
+   "work_match": "single",
+   "work_candidates": [
+    "work:在路上"
    ]
   },
   {
@@ -7302,6 +7561,11 @@
      "order": 17,
      "note": "本场第17首；已确认（收官曲）；"
     }
+   ],
+   "work_id": "work:崇拜",
+   "work_match": "single",
+   "work_candidates": [
+    "work:崇拜"
    ]
   },
   {
@@ -7389,6 +7653,11 @@
      "order": 4,
      "note": "本场第4首；待确认；"
     }
+   ],
+   "work_id": "work:微醺23点08分",
+   "work_match": "single",
+   "work_candidates": [
+    "work:微醺23点08分"
    ]
   },
   {
@@ -7476,6 +7745,11 @@
      "order": 15,
      "note": "五专《B面图景》"
     }
+   ],
+   "work_id": "work:悬念",
+   "work_match": "single",
+   "work_candidates": [
+    "work:悬念"
    ]
   },
   {
@@ -7563,6 +7837,11 @@
      "order": 12,
      "note": "本场第12首；专辑《不说》；"
     }
+   ],
+   "work_id": "work:无尽的夜里",
+   "work_match": "single",
+   "work_candidates": [
+    "work:无尽的夜里"
    ]
   },
   {
@@ -7650,6 +7929,11 @@
      "order": 13,
      "note": "本场第13首；专辑《不说》；"
     }
+   ],
+   "work_id": "work:明白",
+   "work_match": "single",
+   "work_candidates": [
+    "work:明白"
    ]
   },
   {
@@ -7737,6 +8021,11 @@
      "order": 6,
      "note": "本场第6首；已确认；"
     }
+   ],
+   "work_id": "work:永不失联的爱",
+   "work_match": "single",
+   "work_candidates": [
+    "work:永不失联的爱"
    ]
   },
   {
@@ -7824,7 +8113,10 @@
      "order": 13,
      "note": "本场第13首；已确认；"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "矜持＋难以抗拒你容颜+为你我受冷风吹+爱的箴言",
@@ -7911,7 +8203,10 @@
      "order": 8,
      "note": "本场第8首；钢琴联弹/钢琴组曲，已确认；"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "祝我们随遇而安",
@@ -7998,6 +8293,11 @@
      "order": 16,
      "note": "本场第16首；专辑《不说》安可曲；"
     }
+   ],
+   "work_id": "work:祝我们随遇而安",
+   "work_match": "single",
+   "work_candidates": [
+    "work:祝我们随遇而安"
    ]
   },
   {
@@ -8085,7 +8385,10 @@
      "order": 4,
      "note": "串烧"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "迷雾",
@@ -8172,6 +8475,11 @@
      "order": 3,
      "note": "本场第3首；OST，待确认；"
     }
+   ],
+   "work_id": "work:迷雾",
+   "work_match": "single",
+   "work_candidates": [
+    "work:迷雾"
    ]
   },
   {
@@ -8259,7 +8567,10 @@
      "order": 2,
      "note": "本场第2首；待确认；"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "雷美替胺",
@@ -8346,6 +8657,11 @@
      "order": 15,
      "note": "本场第15首；专辑《不说》；"
     }
+   ],
+   "work_id": "work:雷美替胺",
+   "work_match": "single",
+   "work_candidates": [
+    "work:雷美替胺"
    ]
   },
   {
@@ -8433,6 +8749,11 @@
      "order": 14,
      "note": "本场第14首；专辑《不说》；"
     }
+   ],
+   "work_id": "work:鹅毛信",
+   "work_match": "single",
+   "work_candidates": [
+    "work:鹅毛信"
    ]
   },
   {
@@ -8511,7 +8832,10 @@
      "order": 3,
      "note": "本场第3首；"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "住口",
@@ -8589,6 +8913,11 @@
      "order": 9,
      "note": "本场第9首；专辑《不说》；"
     }
+   ],
+   "work_id": "work:住口",
+   "work_match": "single",
+   "work_candidates": [
+    "work:住口"
    ]
   },
   {
@@ -8667,6 +8996,11 @@
      "order": 11,
      "note": "本场第11首；专辑《不说》；"
     }
+   ],
+   "work_id": "work:勿扰",
+   "work_match": "single",
+   "work_candidates": [
+    "work:勿扰"
    ]
   },
   {
@@ -8745,7 +9079,10 @@
      "order": 5,
      "note": "本场第5首；"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "我很好",
@@ -8823,7 +9160,10 @@
      "order": 7,
      "note": "本场第7首；"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "我真的受伤了+遗憾+从前的我+萱草花",
@@ -8901,7 +9241,10 @@
      "order": 8,
      "note": "本场第8首；钢伴串烧；"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "暗潮涌动",
@@ -8979,6 +9322,11 @@
      "order": 2,
      "note": "本场第2首；"
     }
+   ],
+   "work_id": "work:暗潮涌动",
+   "work_match": "single",
+   "work_candidates": [
+    "work:暗潮涌动"
    ]
   },
   {
@@ -9057,7 +9405,10 @@
      "order": 4,
      "note": "本场第4首；"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "钟爱一生",
@@ -9135,7 +9486,10 @@
      "order": 20,
      "note": "本场第20首；收尾曲·收官承诺；"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "Westway+Wellerman",
@@ -9204,6 +9558,11 @@
      "order": 1,
      "note": "本场第1首；开场史诗感双曲；"
     }
+   ],
+   "work_id": "work:Westway+Wellerman",
+   "work_match": "single",
+   "work_candidates": [
+    "work:Westway+Wellerman"
    ]
   },
   {
@@ -9273,6 +9632,11 @@
      "order": 15,
      "note": "2023重启后保留曲目"
     }
+   ],
+   "work_id": "work:倒叙",
+   "work_match": "single",
+   "work_candidates": [
+    "work:倒叙"
    ]
   },
   {
@@ -9342,6 +9706,11 @@
      "order": 16,
      "note": "轮换曲目"
     }
+   ],
+   "work_id": "work:她来听我的演唱会",
+   "work_match": "single",
+   "work_candidates": [
+    "work:她来听我的演唱会"
    ]
   },
   {
@@ -9402,6 +9771,11 @@
      "order": 12,
      "note": "爵士经典"
     }
+   ],
+   "work_id": "work:Autumn Leaves",
+   "work_match": "single",
+   "work_candidates": [
+    "work:Autumn Leaves"
    ]
   },
   {
@@ -9462,7 +9836,10 @@
      "order": 8,
      "note": "嘉宾：刘彬濠"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "嘉宾曲目2",
@@ -9522,7 +9899,10 @@
      "order": 9,
      "note": "嘉宾：李彦锋（厦大本地嘉宾）"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "知晓",
@@ -9582,6 +9962,11 @@
      "order": 12,
      "note": "2023重启后回归曲目"
     }
+   ],
+   "work_id": "work:知晓",
+   "work_match": "single",
+   "work_candidates": [
+    "work:知晓"
    ]
   },
   {
@@ -9633,6 +10018,11 @@
      "order": 5,
      "note": "签唱会"
     }
+   ],
+   "work_id": "work:你",
+   "work_match": "single",
+   "work_candidates": [
+    "work:你"
    ]
   },
   {
@@ -9684,7 +10074,10 @@
      "order": 12,
      "note": "嘉宾：周艺轩"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "南屏晚钟",
@@ -9726,6 +10119,11 @@
      "order": 0,
      "note": "清唱；"
     }
+   ],
+   "work_id": "work:南屏晚钟",
+   "work_match": "single",
+   "work_candidates": [
+    "work:南屏晚钟"
    ]
   },
   {
@@ -9768,7 +10166,10 @@
      "order": 0,
      "note": "互动环节"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "Crystal Store",
@@ -9801,6 +10202,11 @@
      "order": 6,
      "note": "本场第6首；"
     }
+   ],
+   "work_id": "work:Crystal Store",
+   "work_match": "single",
+   "work_candidates": [
+    "work:Crystal Store"
    ]
   },
   {
@@ -9834,7 +10240,10 @@
      "order": 19,
      "note": "点歌环节"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "夜来香",
@@ -9867,7 +10276,10 @@
      "order": 0,
      "note": "清唱；"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "山楂树",
@@ -9900,6 +10312,11 @@
      "order": 26,
      "note": "点歌环节"
     }
+   ],
+   "work_id": "work:山楂树",
+   "work_match": "single",
+   "work_candidates": [
+    "work:山楂树"
    ]
   },
   {
@@ -9933,7 +10350,10 @@
      "order": 22,
      "note": "点歌环节，额外加唱"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "情网",
@@ -9966,7 +10386,10 @@
      "order": 18,
      "note": "网友总结：同一首歌现场唱了多遍，区分版次（情网第二遍）"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "我要你",
@@ -9999,6 +10422,11 @@
      "order": 19,
      "note": "点歌环节"
     }
+   ],
+   "work_id": "work:我要你",
+   "work_match": "single",
+   "work_candidates": [
+    "work:我要你"
    ]
   },
   {
@@ -10032,7 +10460,10 @@
      "order": 19,
      "note": "互动环节；"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "等一等昨天",
@@ -10065,6 +10496,11 @@
      "order": 7,
      "note": "签唱会"
     }
+   ],
+   "work_id": "work:等一等昨天",
+   "work_match": "single",
+   "work_candidates": [
+    "work:等一等昨天"
    ]
   },
   {
@@ -10089,7 +10525,10 @@
      "order": 4,
      "note": "卡朋特经典"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "一生中最爱",
@@ -10113,6 +10552,11 @@
      "order": 18,
      "note": "收官场特别曲目"
     }
+   ],
+   "work_id": "work:一生中最爱",
+   "work_match": "single",
+   "work_candidates": [
+    "work:一生中最爱"
    ]
   },
   {
@@ -10137,6 +10581,11 @@
      "order": 17,
      "note": "生日场点歌"
     }
+   ],
+   "work_id": "work:光阴的故事",
+   "work_match": "single",
+   "work_candidates": [
+    "work:光阴的故事"
    ]
   },
   {
@@ -10161,6 +10610,11 @@
      "order": 16,
      "note": "本场第16首；点歌环节；"
     }
+   ],
+   "work_id": "work:再回首",
+   "work_match": "single",
+   "work_candidates": [
+    "work:再回首"
    ]
   },
   {
@@ -10185,6 +10639,11 @@
      "order": 7,
      "note": "一巡经典"
     }
+   ],
+   "work_id": "work:再见，我的爱人",
+   "work_match": "single",
+   "work_candidates": [
+    "work:再见，我的爱人"
    ]
   },
   {
@@ -10209,6 +10668,11 @@
      "order": 29,
      "note": "点歌环节"
     }
+   ],
+   "work_id": "work:叶塞尼亚",
+   "work_match": "single",
+   "work_candidates": [
+    "work:叶塞尼亚"
    ]
   },
   {
@@ -10233,6 +10697,11 @@
      "order": 1,
      "note": "本场第1首；"
     }
+   ],
+   "work_id": "work:多听有益",
+   "work_match": "single",
+   "work_candidates": [
+    "work:多听有益"
    ]
   },
   {
@@ -10257,7 +10726,10 @@
      "order": 19,
      "note": "收尾曲"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "女人花+水中花",
@@ -10281,7 +10753,10 @@
      "order": 15,
      "note": "组曲"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "小毛驴",
@@ -10305,6 +10780,11 @@
      "order": 23,
      "note": "收官场彩蛋，摇滚版"
     }
+   ],
+   "work_id": "work:小毛驴",
+   "work_match": "single",
+   "work_candidates": [
+    "work:小毛驴"
    ]
   },
   {
@@ -10329,6 +10809,11 @@
      "order": 14,
      "note": "六巡新增固定"
     }
+   ],
+   "work_id": "work:平凡又美好的晚上",
+   "work_match": "single",
+   "work_candidates": [
+    "work:平凡又美好的晚上"
    ]
   },
   {
@@ -10353,7 +10838,10 @@
      "order": 28,
      "note": "点歌环节（原名「日文歌片段」，实为《恋人》）"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "慢慢喜欢你",
@@ -10377,6 +10865,11 @@
      "order": 30,
      "note": "点歌环节"
     }
+   ],
+   "work_id": "work:慢慢喜欢你",
+   "work_match": "single",
+   "work_candidates": [
+    "work:慢慢喜欢你"
    ]
   },
   {
@@ -10401,7 +10894,10 @@
      "order": 24,
      "note": "点歌/返场"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "敖包相会",
@@ -10425,7 +10921,10 @@
      "order": 20,
      "note": "点歌环节（当地特色合唱）"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "明月千里寄相思",
@@ -10449,7 +10948,10 @@
      "order": 16,
      "note": "本场第16首；点歌，已确认；"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "月亮代表我的心",
@@ -10473,7 +10975,10 @@
      "order": 0,
      "note": "中场铁铁大合唱（中秋应景）；"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "月圆花好",
@@ -10497,6 +11002,11 @@
      "order": 20,
      "note": "点歌环节，3.7/3.8两场均有"
     }
+   ],
+   "work_id": "work:月圆花好",
+   "work_match": "single",
+   "work_candidates": [
+    "work:月圆花好"
    ]
   },
   {
@@ -10521,6 +11031,11 @@
      "order": 6,
      "note": "专辑《B面图景》曲目；小卡带分曲实录"
     }
+   ],
+   "work_id": "work:游离",
+   "work_match": "single",
+   "work_candidates": [
+    "work:游离"
    ]
   },
   {
@@ -10545,7 +11060,10 @@
      "order": 18,
      "note": "生日场点歌"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "红豆",
@@ -10569,6 +11087,11 @@
      "order": 21,
      "note": "点歌环节，3.7/3.8两场均有"
     }
+   ],
+   "work_id": "work:红豆",
+   "work_match": "single",
+   "work_candidates": [
+    "work:红豆"
    ]
   },
   {
@@ -10593,7 +11116,10 @@
      "order": 19,
      "note": "点歌环节，3.7/3.8两场均有"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "遇见",
@@ -10617,7 +11143,10 @@
      "order": 17,
      "note": "本场第17首；点歌环节；"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "重庆野玫瑰",
@@ -10641,6 +11170,11 @@
      "order": 0,
      "note": "返场彩蛋（重庆限定）；小卡带分曲实录"
     }
+   ],
+   "work_id": "work:重庆野玫瑰",
+   "work_match": "single",
+   "work_candidates": [
+    "work:重庆野玫瑰"
    ]
   },
   {
@@ -10665,7 +11199,10 @@
      "order": 20,
      "note": "点歌环节"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "静止了的夜晚",
@@ -10689,6 +11226,11 @@
      "order": 20,
      "note": "点歌环节（收官场三首连唱）"
     }
+   ],
+   "work_id": "work:静止了的夜晚",
+   "work_match": "single",
+   "work_candidates": [
+    "work:静止了的夜晚"
    ]
   },
   {
@@ -10704,7 +11246,10 @@
      "order": 8,
      "note": "嘉宾：翟李朔天"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "Don't Break My Heart",
@@ -10719,7 +11264,10 @@
      "order": 21,
      "note": "点歌环节"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "Fly Me to the Moon",
@@ -10734,7 +11282,10 @@
      "order": 15,
      "note": "本场第15首；点歌，已确认；"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "Love Me Tender",
@@ -10749,6 +11300,11 @@
      "order": 14,
      "note": "本场第14首；点歌环节；"
     }
+   ],
+   "work_id": "work:Love Me Tender",
+   "work_match": "single",
+   "work_candidates": [
+    "work:Love Me Tender"
    ]
   },
   {
@@ -10764,7 +11320,10 @@
      "order": 8,
      "note": "嘉宾：金圣权"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "S'Wonderful",
@@ -10779,7 +11338,10 @@
      "order": 9,
      "note": "嘉宾：金圣权"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "Yes or No",
@@ -10794,7 +11356,10 @@
      "order": 16,
      "note": "本场第16首；点歌·全场蹦迪；"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "一帘幽梦",
@@ -10809,7 +11374,10 @@
      "order": 20,
      "note": "加唱曲目"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "一江水",
@@ -10824,7 +11392,10 @@
      "order": 10,
      "note": "嘉宾：贾凡"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "三个人的晚餐",
@@ -10839,7 +11410,10 @@
      "order": 15,
      "note": "本场第15首；点歌环节"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "下沉",
@@ -10854,6 +11428,11 @@
      "order": 19,
      "note": "粉丝点歌"
     }
+   ],
+   "work_id": "work:下沉",
+   "work_match": "single",
+   "work_candidates": [
+    "work:下沉"
    ]
   },
   {
@@ -10869,6 +11448,11 @@
      "order": 1,
      "note": "签唱会"
     }
+   ],
+   "work_id": "work:不需要结果",
+   "work_match": "single",
+   "work_candidates": [
+    "work:不需要结果"
    ]
   },
   {
@@ -10884,7 +11468,10 @@
      "order": 18,
      "note": "本场第17首；点歌；"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "东方之珠",
@@ -10899,7 +11486,10 @@
      "order": 23,
      "note": "中场观众合唱"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "两只老虎",
@@ -10914,7 +11504,10 @@
      "order": 19,
      "note": "点歌环节"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "中场休息15分钟",
@@ -10929,7 +11522,10 @@
      "order": 10,
      "note": "场次说明"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "为爱痴狂",
@@ -10944,7 +11540,10 @@
      "order": 17,
      "note": "点歌环节"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "乌兰巴托的夜",
@@ -10959,7 +11558,10 @@
      "order": 21,
      "note": "点歌/返场"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "乌兰巴托的夜晚",
@@ -10974,6 +11576,11 @@
      "order": 19,
      "note": "点歌环节"
     }
+   ],
+   "work_id": "work:乌兰巴托的夜晚",
+   "work_match": "single",
+   "work_candidates": [
+    "work:乌兰巴托的夜晚"
    ]
   },
   {
@@ -10989,7 +11596,10 @@
      "order": 28,
      "note": "点歌环节"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "云与海",
@@ -11004,6 +11614,11 @@
      "order": 23,
      "note": "点歌环节，额外加唱"
     }
+   ],
+   "work_id": "work:云与海",
+   "work_match": "single",
+   "work_candidates": [
+    "work:云与海"
    ]
   },
   {
@@ -11019,7 +11634,10 @@
      "order": 18,
      "note": "本场第18首；点歌环节；"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "人说山西好风光",
@@ -11034,7 +11652,10 @@
      "order": 32,
      "note": "点歌环节，山西民歌"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "人间",
@@ -11049,7 +11670,10 @@
      "order": 25,
      "note": "点歌环节"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "今夜无人入睡",
@@ -11064,7 +11688,10 @@
      "order": 8,
      "note": "嘉宾：马佳"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "今宵多珍重",
@@ -11079,7 +11706,10 @@
      "order": 21,
      "note": "加唱曲目"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "何日君再来",
@@ -11094,7 +11724,10 @@
      "order": 33,
      "note": "点歌环节"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "你快乐所以我快乐",
@@ -11109,7 +11742,10 @@
      "order": 16,
      "note": "本场第16首；点歌；"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "你怎么舍得我难过",
@@ -11124,7 +11760,10 @@
      "order": 16,
      "note": "本场第17首；点歌；"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "你的样子",
@@ -11139,7 +11778,10 @@
      "order": 21,
      "note": "点歌环节"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "你眼里的星光",
@@ -11154,7 +11796,10 @@
      "order": 11,
      "note": "嘉宾：翟李朔天"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "偿还",
@@ -11169,7 +11814,10 @@
      "order": 21,
      "note": "点歌环节"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "光之心",
@@ -11184,7 +11832,10 @@
      "order": 19,
      "note": "即兴合唱：王晰、廖佳琳、石凯（梅溪湖回忆）"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "军港之夜",
@@ -11199,6 +11850,11 @@
      "order": 18,
      "note": "点歌环节，家乡场限定"
     }
+   ],
+   "work_id": "work:军港之夜",
+   "work_match": "single",
+   "work_candidates": [
+    "work:军港之夜"
    ]
   },
   {
@@ -11214,7 +11870,10 @@
      "order": 22,
      "note": "嘉宾串烧"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "凄美地",
@@ -11229,6 +11888,11 @@
      "order": 19,
      "note": "点歌环节（收官场三首连唱）"
     }
+   ],
+   "work_id": "work:凄美地",
+   "work_match": "single",
+   "work_candidates": [
+    "work:凄美地"
    ]
   },
   {
@@ -11244,7 +11908,10 @@
      "order": 22,
      "note": "点歌环节"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "北国之春",
@@ -11259,7 +11926,10 @@
      "order": 16,
      "note": "本场第16首；点歌环节；"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "十年",
@@ -11274,7 +11944,10 @@
      "order": 17,
      "note": "本场第17首；点歌；"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "千万次的问",
@@ -11289,7 +11962,10 @@
      "order": 16,
      "note": "本场第16首；点歌环节，饭拍已确认；"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "千言万语",
@@ -11304,6 +11980,11 @@
      "order": 19,
      "note": "点歌环节"
     }
+   ],
+   "work_id": "work:千言万语",
+   "work_match": "single",
+   "work_candidates": [
+    "work:千言万语"
    ]
   },
   {
@@ -11319,7 +12000,10 @@
      "order": 13,
      "note": "海口站限定，海边城市特色"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "原来你也在这里",
@@ -11334,7 +12018,10 @@
      "order": 18,
      "note": "本场第18首；点歌；"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "只要有你",
@@ -11349,7 +12036,10 @@
      "order": 11,
      "note": "嘉宾合唱：张瑶"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "可爱的一朵玫瑰花",
@@ -11364,7 +12054,10 @@
      "order": 18,
      "note": "点歌环节"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "听海",
@@ -11379,7 +12072,10 @@
      "order": 18,
      "note": "本场第18首；点歌环节，B站纯享版已确认（2:40）；"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "嘎达梅林",
@@ -11394,7 +12090,10 @@
      "order": 21,
      "note": "即兴"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "嘴巴嘟嘟",
@@ -11409,7 +12108,10 @@
      "order": 24,
      "note": "点歌环节串烧"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "囚鸟",
@@ -11424,7 +12126,10 @@
      "order": 17,
      "note": "本场第17首；点歌；"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "四季歌",
@@ -11439,7 +12144,10 @@
      "order": 19,
      "note": "点歌环节"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "在梵高的星空下",
@@ -11454,7 +12162,10 @@
      "order": 9,
      "note": "嘉宾：翟李朔天"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "城里的月光",
@@ -11469,6 +12180,11 @@
      "order": 14,
      "note": "本场第14首；点歌，已确认（中秋应景）；"
     }
+   ],
+   "work_id": "work:城里的月光",
+   "work_match": "single",
+   "work_candidates": [
+    "work:城里的月光"
    ]
   },
   {
@@ -11484,7 +12200,10 @@
      "order": 0,
      "note": "清唱；"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "夜半歌声",
@@ -11499,6 +12218,11 @@
      "order": 19,
      "note": "点歌环节"
     }
+   ],
+   "work_id": "work:夜半歌声",
+   "work_match": "single",
+   "work_candidates": [
+    "work:夜半歌声"
    ]
   },
   {
@@ -11514,7 +12238,10 @@
      "order": 22,
      "note": "点歌环节（广西民歌特色）"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "大海啊故乡",
@@ -11529,7 +12256,10 @@
      "order": 17,
      "note": "本场第17首；点歌；"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "大眼睛",
@@ -11544,7 +12274,10 @@
      "order": 8,
      "note": "嘉宾：翟李朔天"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "天边",
@@ -11559,7 +12292,10 @@
      "order": 20,
      "note": "点歌环节"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "天黑黑",
@@ -11574,7 +12310,10 @@
      "order": 19,
      "note": "本场第18首；点歌；"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "奉献",
@@ -11589,7 +12328,10 @@
      "order": 18,
      "note": "本场第18首；点歌；"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "女人花",
@@ -11604,6 +12346,11 @@
      "order": 20,
      "note": "点歌环节，与和音小姐姐合唱"
     }
+   ],
+   "work_id": "work:女人花",
+   "work_match": "single",
+   "work_candidates": [
+    "work:女人花"
    ]
   },
   {
@@ -11619,7 +12366,10 @@
      "order": 24,
      "note": "点歌环节"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "好久不见",
@@ -11634,7 +12384,10 @@
      "order": 15,
      "note": "本场第16首；点歌；"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "好好说再见",
@@ -11649,6 +12402,11 @@
      "order": 25,
      "note": "点歌环节"
     }
+   ],
+   "work_id": "work:好好说再见",
+   "work_match": "single",
+   "work_candidates": [
+    "work:好好说再见"
    ]
   },
   {
@@ -11664,7 +12422,10 @@
      "order": 23,
      "note": "嘉宾即兴"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "宝贝",
@@ -11679,7 +12440,10 @@
      "order": 19,
      "note": "点歌环节，重庆专属"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "小星星",
@@ -11694,7 +12458,10 @@
      "order": 23,
      "note": "点歌环节串烧"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "小燕子",
@@ -11709,7 +12476,10 @@
      "order": 18,
      "note": "点歌环节"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "当爱已成往事",
@@ -11724,6 +12494,11 @@
      "order": 17,
      "note": "本场第17首；点歌；"
     }
+   ],
+   "work_id": "work:当爱已成往事",
+   "work_match": "single",
+   "work_candidates": [
+    "work:当爱已成往事"
    ]
   },
   {
@@ -11739,7 +12514,10 @@
      "order": 9,
      "note": "嘉宾：翟李朔天"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "微风细雨",
@@ -11754,6 +12532,11 @@
      "order": 34,
      "note": "点歌环节"
     }
+   ],
+   "work_id": "work:微风细雨",
+   "work_match": "single",
+   "work_candidates": [
+    "work:微风细雨"
    ]
   },
   {
@@ -11769,7 +12552,10 @@
      "order": 17,
      "note": "本场第17首；点歌；"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "心脏",
@@ -11784,7 +12570,10 @@
      "order": 9,
      "note": "嘉宾：李彦锋"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "恋曲1990",
@@ -11799,7 +12588,10 @@
      "order": 16,
      "note": "本场第16首；点歌；"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "恋爱百分百",
@@ -11814,7 +12606,10 @@
      "order": 10,
      "note": "嘉宾：翟李朔天"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "恭喜发财",
@@ -11829,7 +12624,10 @@
      "order": 0,
      "note": "全场观众演唱·跨年互动；"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "恰似你的温柔",
@@ -11844,7 +12642,10 @@
      "order": 27,
      "note": "点歌环节"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "恼人的秋风",
@@ -11859,7 +12660,10 @@
      "order": 21,
      "note": "嘉宾串烧"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "情人",
@@ -11874,7 +12678,10 @@
      "order": 20,
      "note": "点歌环节，粤语即兴"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "情歌",
@@ -11889,7 +12696,10 @@
      "order": 17,
      "note": "本场第16首；点歌；"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "我",
@@ -11904,7 +12714,10 @@
      "order": 11,
      "note": "嘉宾：贾凡"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "我不再爱你",
@@ -11919,7 +12732,10 @@
      "order": 8,
      "note": "嘉宾：蔡尧"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "我变了我没变",
@@ -11934,7 +12750,10 @@
      "order": 18,
      "note": "本场第18首；点歌；"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "我可以抱你吗",
@@ -11949,6 +12768,11 @@
      "order": 20,
      "note": "点歌环节"
     }
+   ],
+   "work_id": "work:我可以抱你吗",
+   "work_match": "single",
+   "work_candidates": [
+    "work:我可以抱你吗"
    ]
   },
   {
@@ -11964,6 +12788,11 @@
      "order": 26,
      "note": "即兴演唱"
     }
+   ],
+   "work_id": "work:我和我的祖国",
+   "work_match": "single",
+   "work_candidates": [
+    "work:我和我的祖国"
    ]
   },
   {
@@ -11979,7 +12808,10 @@
      "order": 15,
      "note": "本场第15首；点歌环节；"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "把悲伤留给自己",
@@ -11994,7 +12826,10 @@
      "order": 17,
      "note": "本场第17首；点歌环节，B站纯享版已确认（1:58）；"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "抗风桐",
@@ -12009,6 +12844,11 @@
      "order": 14,
      "note": "海口站限定，三沙主题"
     }
+   ],
+   "work_id": "work:抗风桐",
+   "work_match": "single",
+   "work_candidates": [
+    "work:抗风桐"
    ]
   },
   {
@@ -12024,7 +12864,10 @@
      "order": 16,
      "note": "本场第16首；点歌；"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "新不了情",
@@ -12039,6 +12882,11 @@
      "order": 19,
      "note": "本场第19首；点歌环节；"
     }
+   ],
+   "work_id": "work:新不了情",
+   "work_match": "single",
+   "work_candidates": [
+    "work:新不了情"
    ]
   },
   {
@@ -12054,7 +12902,10 @@
      "order": 0,
      "note": "全场观众演唱·跨年互动；"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "旋木",
@@ -12069,7 +12920,10 @@
      "order": 17,
      "note": "点歌环节"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "无与伦比的美丽",
@@ -12084,7 +12938,10 @@
      "order": 21,
      "note": "点歌环节（收官场三首连唱）"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "是你",
@@ -12099,6 +12956,11 @@
      "order": 5,
      "note": "本场第5首；"
     }
+   ],
+   "work_id": "work:是你",
+   "work_match": "single",
+   "work_candidates": [
+    "work:是你"
    ]
   },
   {
@@ -12114,7 +12976,10 @@
      "order": 18,
      "note": "本场第18首；点歌；"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "晚婚",
@@ -12129,7 +12994,10 @@
      "order": 17,
      "note": "本场第17首；点歌；"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "晚风",
@@ -12144,6 +13012,11 @@
      "order": 19,
      "note": "点歌环节"
     }
+   ],
+   "work_id": "work:晚风",
+   "work_match": "single",
+   "work_candidates": [
+    "work:晚风"
    ]
   },
   {
@@ -12159,6 +13032,11 @@
      "order": 23,
      "note": "点歌环节"
     }
+   ],
+   "work_id": "work:月弯弯",
+   "work_match": "single",
+   "work_candidates": [
+    "work:月弯弯"
    ]
   },
   {
@@ -12174,6 +13052,11 @@
      "order": 21,
      "note": "点歌环节"
     }
+   ],
+   "work_id": "work:月牙湾",
+   "work_match": "single",
+   "work_candidates": [
+    "work:月牙湾"
    ]
   },
   {
@@ -12189,7 +13072,10 @@
      "order": 18,
      "note": "点歌环节"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "朝凤",
@@ -12204,6 +13090,11 @@
      "order": 3,
      "note": "签唱会"
     }
+   ],
+   "work_id": "work:朝凤",
+   "work_match": "single",
+   "work_candidates": [
+    "work:朝凤"
    ]
   },
   {
@@ -12219,7 +13110,10 @@
      "order": 14,
      "note": "本场第14首；点歌环节，4K字幕饭拍已确认；"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "梦醒时分",
@@ -12234,7 +13128,10 @@
      "order": 15,
      "note": "本场第15首；点歌环节；"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "梦里水乡",
@@ -12249,7 +13146,10 @@
      "order": 16,
      "note": "本场第16首；点歌；"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "注：3月8日为加场，开票即秒空",
@@ -12264,7 +13164,10 @@
      "order": 22,
      "note": "场次备注"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "注：北京站完整点歌单资料有限，以上为核心固定曲目",
@@ -12279,7 +13182,10 @@
      "order": 19,
      "note": "资料备注"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "注：南京站为二巡收官场，恰逢王晰生日前后，有生日彩蛋和纪念品赠送",
@@ -12294,7 +13200,10 @@
      "order": 24,
      "note": "场次备注"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "注：南宁站恰逢鼓手大为生日，全场合唱生日歌",
@@ -12309,7 +13218,10 @@
      "order": 21,
      "note": "场次备注"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "注：宁波站场馆为宁波文化广场大剧院，是二巡倒数第二站",
@@ -12324,7 +13236,10 @@
      "order": 23,
      "note": "场次备注"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "注：武汉站是二巡官方完整披露歌单的场次，可作为二巡标准歌单参考",
@@ -12339,7 +13254,10 @@
      "order": 21,
      "note": "场次备注"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "注：长沙站在长沙音乐厅举办，声场极佳，被粉丝评价为\"录音综合素质最好的一场\"",
@@ -12354,7 +13272,10 @@
      "order": 19,
      "note": "场次备注"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "流着泪说分手",
@@ -12369,7 +13290,10 @@
      "order": 9,
      "note": "嘉宾：张瑶"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "海然海然+嘎达梅林",
@@ -12384,7 +13308,10 @@
      "order": 1,
      "note": "本场第1首；四巡经典开场返场·收官特别编排；"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "海阔天空",
@@ -12399,6 +13326,11 @@
      "order": 21,
      "note": "点歌环节，青歌赛版"
     }
+   ],
+   "work_id": "work:海阔天空",
+   "work_match": "single",
+   "work_candidates": [
+    "work:海阔天空"
    ]
   },
   {
@@ -12414,7 +13346,10 @@
      "order": 10,
      "note": "嘉宾：简弘亦"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "滚滚红尘",
@@ -12429,7 +13364,10 @@
      "order": 19,
      "note": "点歌环节"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "漫长的告别",
@@ -12444,6 +13382,11 @@
      "order": 22,
      "note": "点歌/安可曲目（工作室微博佐证：2021-01-11“昨日武汉开唱……点歌《漫长的告别》”）"
     }
+   ],
+   "work_id": "work:漫长的告别",
+   "work_match": "single",
+   "work_candidates": [
+    "work:漫长的告别"
    ]
   },
   {
@@ -12459,7 +13402,10 @@
      "order": 9,
      "note": "嘉宾：金天泽（星元）"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "爱",
@@ -12474,7 +13420,10 @@
      "order": 17,
      "note": "本场第17首；点歌环节；"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "爱情转移",
@@ -12489,7 +13438,10 @@
      "order": 18,
      "note": "本场第18首；点歌；"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "爱的代价",
@@ -12504,6 +13456,11 @@
      "order": 17,
      "note": "点歌/返场"
     }
+   ],
+   "work_id": "work:爱的代价",
+   "work_match": "single",
+   "work_candidates": [
+    "work:爱的代价"
    ]
   },
   {
@@ -12519,6 +13476,11 @@
      "order": 25,
      "note": "点歌环节"
     }
+   ],
+   "work_id": "work:爱的箴言",
+   "work_match": "single",
+   "work_candidates": [
+    "work:爱的箴言"
    ]
   },
   {
@@ -12534,6 +13496,11 @@
      "order": 19,
      "note": "点歌环节"
     }
+   ],
+   "work_id": "work:牵手",
+   "work_match": "single",
+   "work_candidates": [
+    "work:牵手"
    ]
   },
   {
@@ -12549,7 +13516,10 @@
      "order": 20,
      "note": "点歌环节"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "生日特别环节",
@@ -12564,7 +13534,10 @@
      "order": 16,
      "note": ""
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "痒",
@@ -12579,7 +13552,10 @@
      "order": 19,
      "note": "点歌环节"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "白月光",
@@ -12594,7 +13570,10 @@
      "order": 18,
      "note": "点歌环节"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "白鸽",
@@ -12609,7 +13588,10 @@
      "order": 21,
      "note": "点歌环节"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "直到世界的尽头",
@@ -12624,7 +13606,10 @@
      "order": 27,
      "note": "点歌环节"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "真的爱你",
@@ -12639,7 +13624,10 @@
      "order": 19,
      "note": "点歌/返场"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "着魔",
@@ -12654,6 +13642,11 @@
      "order": 14,
      "note": "本场第14首；点歌环节；"
     }
+   ],
+   "work_id": "work:着魔",
+   "work_match": "single",
+   "work_candidates": [
+    "work:着魔"
    ]
   },
   {
@@ -12669,7 +13662,10 @@
      "order": 20,
      "note": "点歌/返场；已入库 314kbps"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "离人",
@@ -12684,7 +13680,10 @@
      "order": 14,
      "note": "本场第14首；点歌环节；"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "竹蜻蜓",
@@ -12699,7 +13698,10 @@
      "order": 21,
      "note": "点歌环节"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "红眼睛",
@@ -12714,7 +13716,10 @@
      "order": 8,
      "note": "嘉宾：李彦锋"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "约定",
@@ -12729,7 +13734,10 @@
      "order": 17,
      "note": "本场第18首；点歌；"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "给电影人的情书",
@@ -12744,6 +13752,11 @@
      "order": 19,
      "note": "本场第19首；点歌；"
     }
+   ],
+   "work_id": "work:给电影人的情书",
+   "work_match": "single",
+   "work_candidates": [
+    "work:给电影人的情书"
    ]
   },
   {
@@ -12759,7 +13772,10 @@
      "order": 0,
      "note": ""
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "美丽的草原我的家",
@@ -12774,6 +13790,11 @@
      "order": 16,
      "note": "本场第16首；点歌环节；"
     }
+   ],
+   "work_id": "work:美丽的草原我的家",
+   "work_match": "single",
+   "work_candidates": [
+    "work:美丽的草原我的家"
    ]
   },
   {
@@ -12789,7 +13810,10 @@
      "order": 15,
      "note": "本场第15首；点歌环节；"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "耶利亚女郎",
@@ -12804,7 +13828,10 @@
      "order": 18,
      "note": "本场第18首；点歌；"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "自然醒",
@@ -12819,7 +13846,10 @@
      "order": 9,
      "note": "嘉宾：蔡尧"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "至少还有你",
@@ -12834,6 +13864,11 @@
      "order": 8,
      "note": "同场歌单"
     }
+   ],
+   "work_id": "work:至少还有你",
+   "work_match": "single",
+   "work_candidates": [
+    "work:至少还有你"
    ]
   },
   {
@@ -12849,6 +13884,11 @@
      "order": 6,
      "note": "同场歌单"
     }
+   ],
+   "work_id": "work:船歌",
+   "work_match": "single",
+   "work_candidates": [
+    "work:船歌"
    ]
   },
   {
@@ -12864,7 +13904,10 @@
      "order": 16,
      "note": "本场第16首；点歌环节；"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "莫斯科郊外的晚上",
@@ -12879,7 +13922,10 @@
      "order": 21,
      "note": "点歌环节"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "葫芦娃",
@@ -12894,7 +13940,10 @@
      "order": 17,
      "note": "点歌环节"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "虫儿飞",
@@ -12909,7 +13958,10 @@
      "order": 17,
      "note": "点歌环节"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "袖手旁观",
@@ -12924,7 +13976,10 @@
      "order": 19,
      "note": "点歌环节"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "被遗忘的时光",
@@ -12939,6 +13994,11 @@
      "order": 22,
      "note": "点歌环节串烧"
     }
+   ],
+   "work_id": "work:被遗忘的时光",
+   "work_match": "single",
+   "work_candidates": [
+    "work:被遗忘的时光"
    ]
   },
   {
@@ -12954,7 +14014,10 @@
      "order": 19,
      "note": "点歌环节"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "读你",
@@ -12969,6 +14032,11 @@
      "order": 17,
      "note": "本场第17首；点歌环节"
     }
+   ],
+   "work_id": "work:读你",
+   "work_match": "single",
+   "work_candidates": [
+    "work:读你"
    ]
   },
   {
@@ -12984,7 +14052,10 @@
      "order": 20,
      "note": "点歌环节"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "路过人间",
@@ -12999,7 +14070,10 @@
      "order": 21,
      "note": "点歌环节"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "轮换：加入Crystal Store于猫模狗样前；点歌环节《读你》",
@@ -13014,7 +14088,10 @@
      "order": 0,
      "note": "本场第总结首；"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "达尔文+駅+车站",
@@ -13029,7 +14106,10 @@
      "order": 6,
      "note": "串烧（武汉站完整三曲版）"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "迷迭香",
@@ -13044,7 +14124,10 @@
      "order": 24,
      "note": "点歌环节"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "邂逅回忆",
@@ -13059,7 +14142,10 @@
      "order": 8,
      "note": "嘉宾：金天泽（星元）"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "那些花儿",
@@ -13074,7 +14160,10 @@
      "order": 20,
      "note": "点歌环节"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "重游往昔",
@@ -13089,6 +14178,11 @@
      "order": 18,
      "note": "演唱曲目"
     }
+   ],
+   "work_id": "work:重游往昔",
+   "work_match": "single",
+   "work_candidates": [
+    "work:重游往昔"
    ]
   },
   {
@@ -13104,6 +14198,11 @@
      "order": 4,
      "note": "同场歌单"
     }
+   ],
+   "work_id": "work:野百合也有春天",
+   "work_match": "single",
+   "work_candidates": [
+    "work:野百合也有春天"
    ]
   },
   {
@@ -13119,7 +14218,10 @@
      "order": 16,
      "note": "本场第16首；点歌环节"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "难忘今宵",
@@ -13134,7 +14236,10 @@
      "order": 35,
      "note": "点歌环节，即兴拜年"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "青藏高原",
@@ -13149,7 +14254,10 @@
      "order": 22,
      "note": "点歌环节，High C挑战"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "饮酒歌",
@@ -13164,7 +14272,10 @@
      "order": 9,
      "note": "嘉宾：马佳"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "駅（车站日语版）",
@@ -13179,7 +14290,10 @@
      "order": 11,
      "note": "下半场第11位（首站单独演唱，非串烧）"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "麋鹿王",
@@ -13194,7 +14308,10 @@
      "order": 20,
      "note": "点歌环节；嘉宾：石凯（独唱）"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "黄昏放牛",
@@ -13209,7 +14326,10 @@
      "order": 15,
      "note": "本场第15首；点歌环节，已确认（被要求唱了两遍！）；"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   },
   {
    "title": "黄昏放牛（第二遍）",
@@ -13224,7 +14344,10 @@
      "order": 0,
      "note": "观众要求encore再唱一遍；"
     }
-   ]
+   ],
+   "work_id": null,
+   "work_match": "unresolved",
+   "work_candidates": []
   }
  ]
 }

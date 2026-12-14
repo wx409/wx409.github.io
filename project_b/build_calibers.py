@@ -527,15 +527,23 @@ def collect() -> list[dict]:
         add("song_work_versions", "歌曲版本数（mid）", _ss.get("versions"),
             "xlsx 全表，一个 mid 一条（含 8 条已下架）", "data/graph/song_registry.json",
             "**733**；不是 713/748/659；与 work 数、追踪链接数不可混用")
-        add("song_on_shelf", "在架歌曲版本数", _ss.get("on_shelf"),
-            "xlsx 状态=在用", "data/graph/song_registry.json", "**636**；可播/有指数页均不等于在架")
-        add("song_withdrawn", "已下架歌曲版本数", _ss.get("withdrawn"),
-            "xlsx 状态=已下架（曲库无此曲）", "data/graph/song_registry.json", "**8**")
+        add("song_on_shelf", "在架歌曲版本数", _ss.get("song_on_shelf"),
+            "xlsx 状态=在用（不含节目/宣传物料）", "data/graph/song_registry.json",
+            "**576**；与 on_shelf 总数 587 不同（587 含 11 条在架宣传物料）")
+        add("song_withdrawn", "已下架歌曲版本数", _ss.get("song_withdrawn"),
+            "xlsx 已下架（不含节目/宣传物料）", "data/graph/song_registry.json",
+            "**7**；另有 1 条已下架宣传物料，withdrawn 总数 8")
+        add("song_works", "歌曲作品数", _ss.get("song_works"),
+            "song_registry work.kind=song", "data/graph/song_registry.json",
+            "**361**；另有 138 节目 + 12 宣传物料 = 511 work")
+        add("material_count", "宣传物料数", _ss.get("materials"),
+            "xlsx 状态=宣传物料", "data/graph/song_registry.json",
+            "**12**；不计入歌曲版本/作品")
         add("song_honored", "有荣誉标记的版本数", _ss.get("honors"),
             "xlsx 荣誉 非空", "data/graph/song_registry.json", "**69**")
         add("program_count", "声音节目数", _ss.get("programs"),
-            "xlsx 状态=播客（小酒馆 64 + 城市漫行 25）", "data/graph/song_registry.json",
-            "**89**；不是 songs_meta 的 214")
+            "xlsx 状态=播客（小酒馆 106 + 城市漫行 26 + 其他 6）", "data/graph/song_registry.json",
+            "**138**；不是 songs_meta 的 214")
         _ssi = _load("data/songs_shows_index.json") or {}
         add("song_tour_songs", "歌曲×场次索引·标题数", _ssi.get("song_count"),
             "全站有歌单场次的曲目标题数；含 2019-04-14 新增 3 首", "data/songs_shows_index.json",

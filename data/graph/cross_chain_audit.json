@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13 23:18",
+  "generated_at": "2026-12-14 08:14",
   "summary": {
     "A": {
       "detail_songs": 19,
@@ -19,13 +19,15 @@
       "setlist_rows": 1271,
       "songs_shows_shows": 66,
       "songs_shows_rows": 1271,
+      "songs_shows_work_id_single": 113,
+      "songs_shows_work_id_multi": 3,
+      "songs_shows_work_id_unresolved": 179,
       "songs_meta_peak": {
         "ok": 50,
         "mismatch": 39,
         "null": 180,
         "unverifiable": 444
-      },
-      "tour_unresolved": null
+      }
     },
     "C": {
       "kb_songs": 726,
@@ -97,6 +99,11 @@
       "kind": "songs_meta_no_mid",
       "count": 313,
       "detail": "名字有、mid 无；不能进 per-mid 统计"
+    },
+    {
+      "kind": "songs_shows_work_id_unresolved",
+      "count": 179,
+      "detail": "巡演标题未映射到 work_id；版本入口暂时连不到全部现场"
     },
     {
       "kind": "peak_mismatch",

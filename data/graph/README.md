@@ -6,7 +6,7 @@
 
 | 文件 | 用途 |
 |---|---|
-| `song_registry.json` | 机读账本：733 版本 / 511 work（373 歌 + 138 节目）/ 161 变体组 / 295 巡演标题 / 1,352 测量行 |
+| `song_registry.json` | 机读账本：733 版本 / 511 work（361 歌 + 138 节目 + 12 宣传物料）/ 161 变体组 / 295 巡演标题 / 测量行 |
 | `song_registry_summary.md` | 人读摘要：总账、六版本示例、口径对照、待解清单 |
 
 本地 SQLite：`temp/phase0/phase0.db`（不入 git；视图 `v_duoting`）。

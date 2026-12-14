@@ -43,8 +43,8 @@ def main() -> int:
         base = str(r["歌曲名称.1"]).strip()
         status = str(r["状态"]).strip()
         performer = str(r["演唱者"]).strip()
-        if "播客" in status:
-            continue  # 节目名单独处理
+        if "播客" in status or "宣传物料" in status:
+            continue  # 节目名/物料名单独处理
         expected = strip_tail(name)
         if base == expected:
             continue

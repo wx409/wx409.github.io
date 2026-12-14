@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-14 00:21",
-  "count": 86,
+  "generated_at": "2026-12-14 08:12",
+  "count": 88,
   "calibers": [
     {
       "id": "tracked_songs",
@@ -477,18 +477,34 @@
     {
       "id": "song_on_shelf",
       "label": "在架歌曲版本数",
-      "value": 587,
-      "scope": "xlsx 状态=在用",
+      "value": 576,
+      "scope": "xlsx 状态=在用（不含节目/宣传物料）",
       "source": "data/graph/song_registry.json",
-      "note": "**636**；可播/有指数页均不等于在架"
+      "note": "**576**；与 on_shelf 总数 587 不同（587 含 11 条在架宣传物料）"
     },
     {
       "id": "song_withdrawn",
       "label": "已下架歌曲版本数",
-      "value": 8,
-      "scope": "xlsx 状态=已下架（曲库无此曲）",
+      "value": 7,
+      "scope": "xlsx 已下架（不含节目/宣传物料）",
       "source": "data/graph/song_registry.json",
-      "note": "**8**"
+      "note": "**7**；另有 1 条已下架宣传物料，withdrawn 总数 8"
+    },
+    {
+      "id": "song_works",
+      "label": "歌曲作品数",
+      "value": 361,
+      "scope": "song_registry work.kind=song",
+      "source": "data/graph/song_registry.json",
+      "note": "**361**；另有 138 节目 + 12 宣传物料 = 511 work"
+    },
+    {
+      "id": "material_count",
+      "label": "宣传物料数",
+      "value": 12,
+      "scope": "xlsx 状态=宣传物料",
+      "source": "data/graph/song_registry.json",
+      "note": "**12**；不计入歌曲版本/作品"
     },
     {
       "id": "song_honored",
@@ -502,9 +518,9 @@
       "id": "program_count",
       "label": "声音节目数",
       "value": 138,
-      "scope": "xlsx 状态=播客（小酒馆 64 + 城市漫行 25）",
+      "scope": "xlsx 状态=播客（小酒馆 106 + 城市漫行 26 + 其他 6）",
       "source": "data/graph/song_registry.json",
-      "note": "**89**；不是 songs_meta 的 214"
+      "note": "**138**；不是 songs_meta 的 214"
     },
     {
       "id": "song_tour_songs",
@@ -677,8 +693,8 @@
     {
       "id": "listeners_peak_daily",
       "label": "收听峰值覆盖（曲目×日）",
-      "value": 2031,
-      "scope": "2100 个批次文件 / 139 天（E:\\wx\\指数vs）",
+      "value": 2032,
+      "scope": "2101 个批次文件 / 140 天（E:\\wx\\指数vs）",
       "source": "project_b/QQ音乐大屏生成器_GEO优化版_源码.py → dashboard_data.json",
       "note": "每日取当天全部批次的最大收听，并记录峰值出现时间（peak_at）；实测 18 点占 69%、18 点后合计 96%，其余 4% 出现在上午 8–13 点"
     },

@@ -104,6 +104,8 @@ def parse_program(title: str, status: str) -> dict | None:
 def version_kind(name: str, status: str) -> str:
     if "播客" in status:
         return "program"
+    if "宣传物料" in status:
+        return "material"
     n = str(name or "")
     if "+" in n or "＋" in n:
         return "medley"
@@ -221,6 +223,7 @@ def main() -> int:
         status = str(r["状态"]).strip()
         honor = None if pd.isna(r["荣誉"]) else int(r["荣誉"])
         is_program = "播客" in status
+        is_material = "宣传物料" in status
 
         uid_raw = None
         if mid in meta_by_mid:
@@ -279,9 +282,10 @@ def main() -> int:
             "base_name": base,
             "performers": str(r["演唱者"]).strip(),
             "status": status,
-            "on_shelf": status == "在用",
-            "withdrawn": status.startswith("已下架"),
+            "on_shelf": status == "在用" or ("宣传物料" in status and "在架" in status),
+            "withdrawn": "已下架" in status,
             "is_program": is_program,
+            "is_material": is_material,
             "program_id": None,
             "honor": honor,
             "honored": honor is not None,
@@ -372,7 +376,14 @@ def main() -> int:
     for wid, vs in work_versions.items():
         base = vs[0]["base_name"]
         kinds = {v["version_kind"] for v in vs}
-        kind = "program" if all(v["is_program"] for v in vs) else ("mixed" if kinds & {"program"} else "song")
+        if all(v["is_program"] for v in vs):
+            kind = "program"
+        elif all(v["is_material"] for v in vs):
+            kind = "material"
+        elif kinds & {"program", "material"}:
+            kind = "mixed"
+        else:
+            kind = "song"
         pref, pref_reason, pref_warn = choose_preferred(vs)
         works.append(
             {
@@ -639,10 +650,16 @@ def main() -> int:
         "on_shelf": sum(1 for v in versions if v["on_shelf"]),
         "withdrawn": sum(1 for v in versions if v["withdrawn"]),
         "programs": len(program_rows),
+        "materials": sum(1 for v in versions if v["is_material"]),
+        "song_on_shelf": sum(1 for v in versions if v["on_shelf"] and not v["is_program"] and not v["is_material"]),
+        "song_withdrawn": sum(1 for v in versions if v["withdrawn"] and not v["is_program"] and not v["is_material"]),
+        "material_on_shelf": sum(1 for v in versions if v["on_shelf"] and v["is_material"]),
+        "material_withdrawn": sum(1 for v in versions if v["withdrawn"] and v["is_material"]),
         "honors": sum(1 for v in versions if v["honored"]),
         "works_total": len(works),
         "song_works": sum(1 for w in works if w["kind"] == "song"),
         "program_works": sum(1 for w in works if w["kind"] == "program"),
+        "material_works": sum(1 for w in works if w["kind"] == "material"),
         "variant_groups": len(groups),
         "variant_groups_on_shelf": sum(1 for g in groups if g["on_shelf_count"] > 0),
         "preferred_filled": sum(1 for w in works if w["preferred_mid"]),
@@ -849,7 +866,7 @@ def main() -> int:
         "",
         "## 〇、三句话",
         "",
-        "- **版本账**：733 个 mid，161 个基名有多个版本；138 个声音节目单独成表。",
+        "- **版本账**：733 个 mid，161 个基名有多个版本；138 个声音节目、12 条宣传物料单独隔离。",
         "- **入口账**：每个 work 都有 `preferred_mid` + 理由；`canonical_mid` 永久留空。",
         f"- **现场账**：{len(tour_songs)} 个巡演标题，只有 {sum(1 for t in tour_songs if t['mapping_status'] != 'unresolved')} 个能映射到 xlsx；{len(tour_unresolved)} 个待解。",
         "- **数字账**：`songs_meta` 的 peak 只有 44/297 与同 mid 大屏一致；不能当 per-mid 指标。",
@@ -860,8 +877,9 @@ def main() -> int:
         "|---|---:|",
     ]
     for k in [
-        "xlsx_rows", "xlsx_unique_mids", "versions", "on_shelf", "withdrawn", "programs", "honors",
-        "works_total", "song_works", "program_works", "variant_groups", "variant_groups_on_shelf",
+        "xlsx_rows", "xlsx_unique_mids", "versions", "on_shelf", "withdrawn", "programs", "materials",
+        "song_on_shelf", "song_withdrawn", "material_on_shelf", "material_withdrawn", "honors",
+        "works_total", "song_works", "program_works", "material_works", "variant_groups", "variant_groups_on_shelf",
         "preferred_filled", "preferred_multi", "preferred_honored", "preferred_indexed",
         "preferred_default", "preferred_warnings",
         "tour_titles", "tour_mapped", "tour_single", "tour_multi", "tour_unresolved",

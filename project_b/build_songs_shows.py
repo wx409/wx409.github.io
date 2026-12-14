@@ -32,6 +32,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "project_b"))
 from build_nav import render_nav, render_footer  # noqa: E402
+from song_names import canon, norm as sn  # noqa: E402
 
 SITE = "https://wx409.github.io"
 JSON_OUT = os.path.join(ROOT, "data", "songs_shows_index.json")
@@ -55,6 +56,14 @@ def load(rel, default=None):
 def build_index():
     """歌曲 → 场次列表 + 汇总统计。"""
     sl = load("data/setlists.json", {})["setlists"]
+    reg = load("data/graph/song_registry.json", {})
+    work_by = collections.defaultdict(set)
+    for w in reg.get("works") or []:
+        if w.get("kind") != "song":
+            continue
+        for k in {sn(w.get("base_name")), sn(canon(w.get("base_name")))}:
+            if k:
+                work_by[k].add(w.get("work_id"))
     songs = collections.OrderedDict()
     for date in sorted(sl):
         r = sl[date]
@@ -62,7 +71,18 @@ def build_index():
             title = str(s.get("title") or "").strip()
             if not title:
                 continue
-            songs.setdefault(title, {"title": title, "count": 0, "shows": []})
+            if title not in songs:
+                cands = sorted(set().union(*[
+                    work_by.get(k, set()) for k in {sn(title), sn(canon(title))} if k]))
+                if len(cands) == 1:
+                    work_id, match = cands[0], "single"
+                elif len(cands) > 1:
+                    work_id, match = None, "multi"
+                else:
+                    work_id, match = None, "unresolved"
+                songs[title] = {"title": title, "count": 0, "shows": [],
+                                "work_id": work_id, "work_match": match,
+                                "work_candidates": cands}
             songs[title]["count"] += 1
             songs[title]["shows"].append({
                 "date": date,
@@ -78,7 +98,7 @@ def build_index():
     for r in sl.values():
         by_tour[str(r.get("tour") or "其他")] += 1
     doc = {
-        "schema": "songs_shows_index v1",
+        "schema": "songs_shows_index v2",
         "source": "data/setlists.json",
         "generator": "project_b/build_songs_shows.py",
         "scope": "全站 %d 场（六轮巡演 %d + 签唱会 %d + 其他 %d）歌单中的歌曲×场次" % (
@@ -88,6 +108,9 @@ def build_index():
         "show_count": len(sl),
         "song_count": len(items),
         "row_count": sum(x["count"] for x in items),
+        "work_id_single": sum(1 for x in items if x["work_match"] == "single"),
+        "work_id_multi": sum(1 for x in items if x["work_match"] == "multi"),
+        "work_id_unresolved": sum(1 for x in items if x["work_match"] == "unresolved"),
         "by_tour": dict(sorted(by_tour.items(), key=lambda kv: TOUR_ORDER.index(kv[0])
                                if kv[0] in TOUR_ORDER else 99)),
         "songs": items,

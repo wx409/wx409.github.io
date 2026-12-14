@@ -25,6 +25,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 REG = ROOT / "data" / "graph" / "song_registry.json"
 DASH = ROOT / "dashboard" / "dashboard_data.json"
+SS = ROOT / "data" / "songs_shows_index.json"
 OUT = ROOT / "works-registry.html"
 SITE = "https://wx409.github.io"
 
@@ -45,6 +46,18 @@ def main() -> int:
     dash = json.loads(DASH.read_text(encoding="utf-8"))
     # A 的唯一数字源：song_index 的 per-mid peak；不使用 songs_meta
     a_idx = {x.get("uid"): x for x in (dash.get("song_index") or []) if isinstance(x, dict)}
+    # songs_shows_index 的 work_id：把“版本入口”接到“全部现场”
+    shows_by_work = defaultdict(int)
+    titles_by_work = defaultdict(list)
+    try:
+        ss = json.loads(SS.read_text(encoding="utf-8"))
+        for s in ss.get("songs") or []:
+            wid = s.get("work_id")
+            if wid:
+                shows_by_work[wid] += int(s.get("count") or 0)
+                titles_by_work[wid].append(s.get("title"))
+    except Exception:
+        pass
 
     import sys
     sys.path.insert(0, str(ROOT / "project_b"))
@@ -74,6 +87,8 @@ def main() -> int:
                 variant += "；版本归属关系待核"
         cards.append({
             "name": w.get("base_name"),
+            "work_id": w.get("work_id"),
+            "shows": shows_by_work.get(w.get("work_id"), 0),
             "n": int(w.get("version_count") or 0),
             "mid": mid,
             "peak": peak if has_data else None,
@@ -93,12 +108,14 @@ def main() -> int:
         if not c["peak"]:
             source += "｜该版本暂无指数数据"
         variant = f'<div class="variant">{esc(c["variant"])}</div>' if c["variant"] else ""
+        shows = (f'<div class="shows"><a href="songs-shows.html">全部现场 {c["shows"]} 场 →</a></div>'
+                 if c["shows"] else "")
         card_html.append(
             f'<article class="card" data-name="{esc(c["name"])}">'
             f'<h3>{esc(c["name"])} <span class="badge">{c["n"]} 版</span></h3>'
             f'<div class="num">指数峰值 <b>{num}</b></div>'
             f'<div class="src">{esc(source)}</div>'
-            f'{variant}'
+            f'{variant}{shows}'
             f'<div class="why">preferred 理由：{esc(c["reason"])}</div>'
             '</article>'
         )
@@ -138,6 +155,8 @@ h1{{border-bottom:3px solid #c41e3a;padding-bottom:10px}}
 .num b{{font-size:18px;color:#a8323d}}
 .src{{font-size:12px;color:#7a6a55;margin:2px 0}}
 .variant{{font-size:12px;color:#b26a00;background:#fff7e6;border-left:3px solid #e0a800;padding:3px 7px;margin:5px 0}}
+.shows{{font-size:12px;margin:5px 0}}
+.shows a{{color:#c41e3a;text-decoration:none;font-weight:600}}
 .why{{font-size:11.5px;color:#999;margin-top:4px}}
 .foot{{font-size:12px;color:#888;border-top:1px solid #e6d9c4;margin-top:22px;padding-top:10px}}
 </style></head>

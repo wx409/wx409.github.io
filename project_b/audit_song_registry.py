@@ -2,7 +2,7 @@
 """audit_song_registry.py —— Phase 0 歌曲版本账本验收（只读）
 
 检查三件事：
-  1. 硬数字是否与源表一致（733 / 636 / 8 / 89 / 69 / 511 / 161 / 1352 / 292）
+  1. 硬数字是否与源表一致（733 / 511 / 361 / 138 / 12 / 161 / 1375）
   2. 《黎明前的黑暗》六个 mid 是否各自保留，mid/peak/status 是否对得上
   3. 哪些地方只能告警、不能自动修（catalog scan、64/65、songs_meta peak 错配）
 
@@ -49,10 +49,11 @@ def main() -> int:
     check(x["mid"].nunique() == 733, f"xlsx 唯一 mid {x['mid'].nunique()} != 733")
     check(int(x["mid"].isna().sum()) == 0, f"xlsx 缺 mid {int(x['mid'].isna().sum())} != 0")
     for key, expect in [
-        ("versions", 733), ("on_shelf", 587), ("withdrawn", 8), ("programs", 138),
-        ("honors", 69), ("works_total", 511), ("song_works", 373), ("program_works", 138),
-        ("variant_groups", 161),
-        ("measured_rows", 1352), ("tour_titles", 295), ("preferred_filled", 511),
+        ("versions", 733), ("on_shelf", 587), ("withdrawn", 8), ("programs", 138), ("materials", 12),
+        ("song_on_shelf", 576), ("song_withdrawn", 7), ("material_on_shelf", 11), ("material_withdrawn", 1),
+        ("honors", 69), ("works_total", 511), ("song_works", 361), ("program_works", 138),
+        ("material_works", 12), ("variant_groups", 161),
+        ("measured_rows", 1375), ("tour_titles", 295), ("preferred_filled", 511),
         ("show_count", 66), ("setlist_shows", 66), ("activity_dates", 384),
         ("measured_invalid_582", 2),
     ]:
@@ -156,7 +157,7 @@ def main() -> int:
     if hard:
         md += [f"- ❌ {m}" for m in hard]
     else:
-        md += ["- ✅ 全部通过（733 / 636 / 8 / 89 / 69 / 511 / 161 / 1352 / 292）"]
+        md += ["- ✅ 全部通过（733 / 511 / 361 歌 + 138 节目 + 12 物料 / 161 / 1375）"]
     md += ["", "## 告警（需要人工决定，不自动修）", ""]
     md += [f"- ⚠️ {m}" for m in warn] or ["- 无"]
     md += [
