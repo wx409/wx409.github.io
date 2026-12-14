@@ -152,7 +152,7 @@ def alarm_on_failure(where: str, detail: str) -> None:
     """
     try:
         ALARM.write_text(
-            f"{datetime.now():%Y-%m-%d %H:%M:%S}｜{where}\n{detail}\n"
+            f"{datetime.datetime.now():%Y-%m-%d %H:%M:%S}｜{where}\n{detail}\n"
             f"（本文件由 auto_update.py 失败分支写入；DSH 每次会话开头会查它，修好后可删）\n",
             encoding="utf-8")
     except Exception as e:
@@ -161,7 +161,7 @@ def alarm_on_failure(where: str, detail: str) -> None:
         nf_path = ROOT / "data" / "notifications.json"
         if nf_path.exists():
             subprocess.run(["git", "add", "--", "data/notifications.json"], cwd=ROOT, check=False)
-            subprocess.run(["git", "commit", "-q", "-m", f"告警: {where} 失败（{datetime.now():%m-%d %H:%M}）"],
+            subprocess.run(["git", "commit", "-q", "-m", f"告警: {where} 失败（{datetime.datetime.now():%m-%d %H:%M}）"],
                            cwd=ROOT, check=False)
             subprocess.run(["git", "push", "-q", "origin", "main"], cwd=ROOT, check=False)
             log("已单独推送告警通知文件（绕过 deploy_all）")
