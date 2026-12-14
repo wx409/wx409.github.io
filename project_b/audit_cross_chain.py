@@ -102,6 +102,8 @@ def main() -> int:
          "why": "171 个巡演标题无 xlsx mid（archive/live_only）；work 层 0 待解"},
         {"key": "archive_not_in_tour", "A": 0, "B": (b_reg.get("summary") or {}).get("archive_not_in_tour"),
          "why": "song_archive 有记录但未进任何歌单；暂不展示"},
+        {"key": "songs_meta_no_mid", "A": 0, "B": int((b_reg.get("summary") or {}).get("songs_meta_no_mid") or 0),
+         "why": "301/313 在 song_archive；无 mid 是 archive/live_only 作品的预期，不补"},
     ]
     granularity = [
         {"key": "identity", "A": f"{a_uids} 个 mid", "B": f"{b_names} 个名字",
@@ -135,8 +137,6 @@ def main() -> int:
                      "detail": "名称像节目但状态不是播客；见 data/graph/program_status_audit.md"})
 
     pending = [
-        {"kind": "songs_meta_no_mid", "count": int((b_reg.get("summary") or {}).get("songs_meta_no_mid") or 0),
-         "detail": "名字有、mid 无；不能进 per-mid 统计"},
         {"kind": "peak_mismatch", "count": int(((b_meta.get("peak_audit_summary") or {}).get("counts") or {}).get("mismatch") or 0),
          "detail": "songs_meta 已停显；尚未 per-mid 重算"},
         {"kind": "catalog_scan", "count": 1,

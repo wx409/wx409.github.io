@@ -1,6 +1,6 @@
 # A/B/C 三链差异审计
 
-> 2026-12-14 20:40｜只报 bug / pending 需人工看；coverage / granularity 是已知差异
+> 2026-12-14 21:15｜只报 bug / pending 需人工看；coverage / granularity 是已知差异
 
 ## 总账
 
@@ -16,7 +16,6 @@
 
 ## pending（待人工判）
 
-- **songs_meta_no_mid**：313｜名字有、mid 无；不能进 per-mid 统计
 - **peak_mismatch**：39｜songs_meta 已停显；尚未 per-mid 重算
 - **catalog_scan**：1｜公开指数页只 1/735；不能据此选 canonical
 - **base_name_review**：9｜尾部括号/组合曲/节目名；人工核
@@ -30,6 +29,7 @@
 - performance_events：A=72 / B=470｜A 的 performance_events 只是大屏近期窗口，不是全量活动表
 - tour_mid_missing：A=0 / B=171｜171 个巡演标题无 xlsx mid（archive/live_only）；work 层 0 待解
 - archive_not_in_tour：A=0 / B=149｜song_archive 有记录但未进任何歌单；暂不展示
+- songs_meta_no_mid：A=0 / B=313｜301/313 在 song_archive；无 mid 是 archive/live_only 作品的预期，不补
 
 ## granularity（可接受，但页面必须标来源）
 

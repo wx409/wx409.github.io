@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14 20:40",
+  "generated_at": "2026-12-14 21:15",
   "summary": {
     "A": {
       "detail_songs": 19,
@@ -83,6 +83,12 @@
       "A": 0,
       "B": 149,
       "why": "song_archive 有记录但未进任何歌单；暂不展示"
+    },
+    {
+      "key": "songs_meta_no_mid",
+      "A": 0,
+      "B": 313,
+      "why": "301/313 在 song_archive；无 mid 是 archive/live_only 作品的预期，不补"
     }
   ],
   "granularity": [
@@ -108,11 +114,6 @@
   ],
   "bugs": [],
   "pending": [
-    {
-      "kind": "songs_meta_no_mid",
-      "count": 313,
-      "detail": "名字有、mid 无；不能进 per-mid 统计"
-    },
     {
       "kind": "peak_mismatch",
       "count": 39,
