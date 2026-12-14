@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14 21:15",
+  "generated_at": "2026-12-14 21:18",
   "summary": {
     "A": {
       "detail_songs": 19,
@@ -12,7 +12,7 @@
       "long_shows": 65
     },
     "B": {
-      "songs_meta": 713,
+      "songs_meta": 705,
       "activity_events": 470,
       "activity_dates": 384,
       "setlist_shows": 66,
@@ -87,7 +87,7 @@
     {
       "key": "songs_meta_no_mid",
       "A": 0,
-      "B": 313,
+      "B": 305,
       "why": "301/313 在 song_archive；无 mid 是 archive/live_only 作品的预期，不补"
     }
   ],
@@ -95,14 +95,14 @@
     {
       "key": "identity",
       "A": "1059 个 mid",
-      "B": "713 个名字",
+      "B": "705 个名字",
       "C": "726 个 song 实体",
       "why": "A 按 mid；B/C 按名字，天然多对一"
     },
     {
       "key": "curated_detail",
       "A": "detail_songs=19",
-      "B": "songs_meta=713",
+      "B": "songs_meta=705",
       "why": "大屏 detail_songs 是精选；B 是全量名字表"
     },
     {

@@ -1,6 +1,6 @@
 # Phase 0 歌曲版本账本 · 摘要
 
-> 生成：2026-12-14 20:39:30｜脚本：`project_b/build_song_registry.py`｜机读：`data/graph/song_registry.json`
+> 生成：2026-12-14 21:15:42｜脚本：`project_b/build_song_registry.py`｜机读：`data/graph/song_registry.json`
 > 原则：mid 是版本身份，base_name 是作品身份；多版本不自动选 canonical。
 
 ## 〇、三句话
@@ -58,9 +58,9 @@
 | `measured_studio_rows` | 72 |
 | `measured_low_band` | 22 |
 | `measured_invalid_582` | 2 |
-| `songs_meta_rows` | 713 |
+| `songs_meta_rows` | 705 |
 | `songs_meta_with_mid` | 400 |
-| `songs_meta_no_mid` | 313 |
+| `songs_meta_no_mid` | 305 |
 | `songs_meta_mid_overlap` | 297 |
 | `songs_meta_base_overlap` | 193 |
 | `songs_meta_norm_collisions` | 90 |
@@ -113,8 +113,8 @@
 | 类别 | 数量 |
 |---|---:|
 | 巡演标题映射不到 xlsx | 171 |
-| songs_meta 无 mid | 313 |
-| songs_meta 不在 xlsx 基名 | 510 |
+| songs_meta 无 mid | 305 |
+| songs_meta 不在 xlsx 基名 | 502 |
 | xlsx 基名不在 songs_meta | 315 |
 | 测量行映射不到 work | 309 首 |
 

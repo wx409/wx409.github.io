@@ -1,13 +1,13 @@
 # A/B/C 三链差异审计
 
-> 2026-12-14 21:15｜只报 bug / pending 需人工看；coverage / granularity 是已知差异
+> 2026-12-14 21:18｜只报 bug / pending 需人工看；coverage / granularity 是已知差异
 
 ## 总账
 
 | 链 | 关键规模 |
 |---|---|
 | A | detail_songs 19 / song_index 1059 / unique mid 1059 / activity 216 行 208 日期 / long 1255 行 65 场 |
-| B | songs_meta 713 / activity 470 行 384 日期 / setlists 66 场 1263 行 / songs_shows 66 场 1263 行 |
+| B | songs_meta 705 / activity 470 行 384 日期 / setlists 66 场 1263 行 / songs_shows 66 场 1263 行 |
 | C | songs 726 / facts 1744 / relations 2371 |
 
 ## bug（必须修）
@@ -29,10 +29,10 @@
 - performance_events：A=72 / B=470｜A 的 performance_events 只是大屏近期窗口，不是全量活动表
 - tour_mid_missing：A=0 / B=171｜171 个巡演标题无 xlsx mid（archive/live_only）；work 层 0 待解
 - archive_not_in_tour：A=0 / B=149｜song_archive 有记录但未进任何歌单；暂不展示
-- songs_meta_no_mid：A=0 / B=313｜301/313 在 song_archive；无 mid 是 archive/live_only 作品的预期，不补
+- songs_meta_no_mid：A=0 / B=305｜301/313 在 song_archive；无 mid 是 archive/live_only 作品的预期，不补
 
 ## granularity（可接受，但页面必须标来源）
 
-- identity：A=1059 个 mid / B=713 个名字 / C=726 个 song 实体｜A 按 mid；B/C 按名字，天然多对一
-- curated_detail：A=detail_songs=19 / B=songs_meta=713 / C=｜大屏 detail_songs 是精选；B 是全量名字表
+- identity：A=1059 个 mid / B=705 个名字 / C=726 个 song 实体｜A 按 mid；B/C 按名字，天然多对一
+- curated_detail：A=detail_songs=19 / B=songs_meta=705 / C=｜大屏 detail_songs 是精选；B 是全量名字表
 - duo_case：A=002KU peak=0；003k peak=23459 / B=songs_meta 002KU peak=null / peak_original=23459 / C=｜同名多 mid 的峰值被名字层重挂；不能反向证明 A 错

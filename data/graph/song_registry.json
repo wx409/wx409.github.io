@@ -1,6 +1,6 @@
 {
   "schema": "song-registry/v1",
-  "generated_at": "2026-12-14 20:39:30",
+  "generated_at": "2026-12-14 21:15:42",
   "discipline": [
     "mid 是 version 的身份，base_name 是 work 的身份；不用名字合并版本。",
     "canonical_mid 只在单版本时自动填；多版本留空等人工判。",
@@ -27,7 +27,7 @@
       "id": "songs_meta",
       "label": "站点歌曲元数据（按名字聚合）",
       "rows": 713,
-      "sha256": "b97fef37d8b77867",
+      "sha256": "37d8f6b49b2aa034",
       "as_of": "2026-12-07",
       "note": "400 条有 mid（299 唯一），313 条无 mid；只作对照"
     },
@@ -118,10 +118,10 @@
     "measured_studio_rows": 72,
     "measured_low_band": 22,
     "measured_invalid_582": 2,
-    "songs_meta_rows": 713,
+    "songs_meta_rows": 705,
     "songs_meta_with_mid": 400,
     "songs_meta_unique_mids": 299,
-    "songs_meta_no_mid": 313,
+    "songs_meta_no_mid": 305,
     "songs_meta_mid_overlap": 297,
     "songs_meta_base_overlap": 193,
     "songs_meta_norm_collisions": 90,
@@ -69453,7 +69453,7 @@
       "mid": "002KUVIg4BPuUY",
       "metric": "peak",
       "value": 0,
-      "as_of": "2026-12-14 20:32",
+      "as_of": "2026-12-14 21:02",
       "note": "大屏 L: 单 mid；该 mid peak=0，说明 23,459 不属于它"
     },
     {
@@ -69463,7 +69463,7 @@
       "mid": "003kT6Nu080HGU",
       "metric": "peak",
       "value": 23459.0,
-      "as_of": "2026-12-14 20:32",
+      "as_of": "2026-12-14 21:02",
       "note": "大屏 L: 单 mid；23,459 落在这个 Live 版本上"
     },
     {
@@ -69473,7 +69473,7 @@
       "mid": null,
       "metric": "peak",
       "value": 41656.0,
-      "as_of": "2026-12-14 20:32",
+      "as_of": "2026-12-14 21:02",
       "note": "大屏 N: 名字级聚合"
     },
     {
@@ -69483,7 +69483,7 @@
       "mid": null,
       "metric": "peak",
       "value": 30920.0,
-      "as_of": "2026-12-14 20:32",
+      "as_of": "2026-12-14 21:02",
       "note": "大屏 N: 名字级聚合（Live）"
     },
     {
@@ -69499,8 +69499,8 @@
   ],
   "unresolved_counts": {
     "tour_unresolved": 171,
-    "songs_meta_no_mid": 313,
-    "songs_meta_not_in_xlsx": 510,
+    "songs_meta_no_mid": 305,
+    "songs_meta_not_in_xlsx": 502,
     "xlsx_works_not_in_meta": 315,
     "measured_unresolved": 309
   }

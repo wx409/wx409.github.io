@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14 20:38",
+  "generated_at": "2026-12-14 21:17",
   "count": 93,
   "calibers": [
     {
@@ -45,7 +45,7 @@
     {
       "id": "songs_meta",
       "label": "歌曲元数据条目",
-      "value": 713,
+      "value": 705,
       "scope": "含元信息（时长/专辑/发行等）的曲目",
       "source": "data/songs_meta.json",
       "note": ""
@@ -734,7 +734,7 @@
       "id": "listeners_peak_daily",
       "label": "收听峰值覆盖（曲目×日）",
       "value": 2036,
-      "scope": "2115 个批次文件 / 140 天（E:\\wx\\指数vs）",
+      "scope": "2116 个批次文件 / 140 天（E:\\wx\\指数vs）",
       "source": "project_b/QQ音乐大屏生成器_GEO优化版_源码.py → dashboard_data.json",
       "note": "每日取当天全部批次的最大收听，并记录峰值出现时间（peak_at）；实测 18 点占 69%、18 点后合计 96%，其余 4% 出现在上午 8–13 点"
     },
