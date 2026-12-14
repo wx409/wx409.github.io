@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14 08:14",
+  "generated_at": "2026-12-14 18:40",
   "summary": {
     "A": {
       "detail_songs": 19,
@@ -19,9 +19,14 @@
       "setlist_rows": 1271,
       "songs_shows_shows": 66,
       "songs_shows_rows": 1271,
-      "songs_shows_work_id_single": 113,
+      "songs_shows_work_id_single": 279,
       "songs_shows_work_id_multi": 3,
-      "songs_shows_work_id_unresolved": 179,
+      "songs_shows_work_id_medley": 13,
+      "songs_shows_work_id_unresolved": 0,
+      "tour_work_single": 279,
+      "tour_work_multi": 3,
+      "tour_work_medley": 13,
+      "tour_work_unresolved": 0,
       "songs_meta_peak": {
         "ok": 50,
         "mismatch": 39,
@@ -65,6 +70,12 @@
       "A": 72,
       "B": 470,
       "why": "A 的 performance_events 只是大屏近期窗口，不是全量活动表"
+    },
+    {
+      "key": "tour_mid_missing",
+      "A": 0,
+      "B": 179,
+      "why": "179 个巡演标题无 xlsx mid（archive/live_only）；work 层 0 待解"
     }
   ],
   "granularity": [
@@ -91,19 +102,9 @@
   "bugs": [],
   "pending": [
     {
-      "kind": "tour_title_unresolved",
-      "count": 179,
-      "detail": "巡演标题无法映射到 xlsx mid；见 song_registry.tour_songs"
-    },
-    {
       "kind": "songs_meta_no_mid",
       "count": 313,
       "detail": "名字有、mid 无；不能进 per-mid 统计"
-    },
-    {
-      "kind": "songs_shows_work_id_unresolved",
-      "count": 179,
-      "detail": "巡演标题未映射到 work_id；版本入口暂时连不到全部现场"
     },
     {
       "kind": "peak_mismatch",

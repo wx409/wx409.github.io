@@ -52,10 +52,10 @@ def main() -> int:
     try:
         ss = json.loads(SS.read_text(encoding="utf-8"))
         for s in ss.get("songs") or []:
-            wid = s.get("work_id")
-            if wid:
-                shows_by_work[wid] += int(s.get("count") or 0)
-                titles_by_work[wid].append(s.get("title"))
+            for wid in (s.get("work_ids") or ([s.get("work_id")] if s.get("work_id") else [])):
+                if wid:
+                    shows_by_work[wid] += int(s.get("count") or 0)
+                    titles_by_work[wid].append(s.get("title"))
     except Exception:
         pass
 
@@ -100,19 +100,26 @@ def main() -> int:
         })
 
     cards.sort(key=lambda x: (-(float(x["peak"]) if x["peak"] else -1), str(x["name"])))
+    tracked_n = sum(1 for w in works if w.get("source_id") == "xlsx_tracking")
+    archive_n = sum(1 for w in works if w.get("source_id") == "song_archive")
+    live_n = sum(1 for w in works if w.get("source_id") == "live_only")
 
     card_html = []
     for c in cards:
         num = fmt(c["peak"]) if c["peak"] else "—"
-        source = f"该值来自：{c['preferred_name']}｜{c['performers']}｜{c['kind']}"
+        if c["preferred_name"]:
+            source = f"该值来自：{c['preferred_name']}｜{c['performers']}｜{c['kind']}"
+        else:
+            source = f"该值来自：{c['kind']}（无 QQ mid）｜{c['performers']}"
         if not c["peak"]:
             source += "｜该版本暂无指数数据"
         variant = f'<div class="variant">{esc(c["variant"])}</div>' if c["variant"] else ""
         shows = (f'<div class="shows"><a href="songs-shows.html">全部现场 {c["shows"]} 场 →</a></div>'
                  if c["shows"] else "")
+        badge = f"{c['n']} 版" if c["n"] else "档案"
         card_html.append(
             f'<article class="card" data-name="{esc(c["name"])}">'
-            f'<h3>{esc(c["name"])} <span class="badge">{c["n"]} 版</span></h3>'
+            f'<h3>{esc(c["name"])} <span class="badge">{badge}</span></h3>'
             f'<div class="num">指数峰值 <b>{num}</b></div>'
             f'<div class="src">{esc(source)}</div>'
             f'{variant}{shows}'
@@ -162,13 +169,14 @@ h1{{border-bottom:3px solid #c41e3a;padding-bottom:10px}}
 </style></head>
 <body>
 <h1>王晰作品版本入口</h1>
-<p class="sub">{len(works)} 个作品｜有 per-mid 指数数据 {with_data} 个｜无数据显示「—」｜数字只从大屏 per-mid 序列取</p>
+<p class="sub">{len(works)} 个作品（{tracked_n} 有指数追踪 + {archive_n} 巡演档案 + {live_n} 仅现场）｜有 per-mid 指数数据 {with_data} 个｜无数据显示「—」</p>
 <div class="tools"><input id="q" placeholder="搜作品名…（例如 黎明前的黑暗 / Crystal）"></div>
 <div class="grid" id="grid">
 {chr(10).join(card_html)}
 </div>
 <p class="foot">口径：preferred_mid 只决定“选哪一条”；数字来自 <code>dashboard_data.song_index</code> 的同一 mid，不读 <code>songs_meta.peak</code>。
-无数据的版本显示「—」，不显示 0。多版本/同名变体尚未人工判定的，标“归属待核”。</p>
+无数据的版本显示「—」，不显示 0。多版本/同名变体尚未人工判定的，标“归属待核”。
+档案/仅现场作品没有 QQ mid，来源行标明 <code>song_archive</code>/<code>live_only</code>，不计入 361 个“有指数追踪”作品。</p>
 <script>
 (function(){{
   var q=document.getElementById('q');

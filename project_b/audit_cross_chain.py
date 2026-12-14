@@ -76,7 +76,12 @@ def main() -> int:
               "songs_shows_shows": b_ss_n, "songs_shows_rows": b_ss_rows,
               "songs_shows_work_id_single": b_ss.get("work_id_single"),
               "songs_shows_work_id_multi": b_ss.get("work_id_multi"),
+              "songs_shows_work_id_medley": b_ss.get("work_id_medley"),
               "songs_shows_work_id_unresolved": b_ss.get("work_id_unresolved"),
+              "tour_work_single": (b_reg.get("summary") or {}).get("tour_work_single"),
+              "tour_work_multi": (b_reg.get("summary") or {}).get("tour_work_multi"),
+              "tour_work_medley": (b_reg.get("summary") or {}).get("tour_work_medley"),
+              "tour_work_unresolved": (b_reg.get("summary") or {}).get("tour_work_unresolved"),
               "songs_meta_peak": (b_meta.get("peak_audit_summary") or {}).get("counts")},
         "C": {"kb_songs": c_songs, "kb_facts": c_kb.get("facts"), "kb_relations": c_kb.get("relations")},
     }
@@ -92,6 +97,8 @@ def main() -> int:
          "why": "B 合并口径 66；A 长表 65（不含 extra）"},
         {"key": "performance_events", "A": a_perf, "B": b_act_n,
          "why": "A 的 performance_events 只是大屏近期窗口，不是全量活动表"},
+        {"key": "tour_mid_missing", "A": 0, "B": 179,
+         "why": "179 个巡演标题无 xlsx mid（archive/live_only）；work 层 0 待解"},
     ]
     granularity = [
         {"key": "identity", "A": f"{a_uids} 个 mid", "B": f"{b_names} 个名字",
@@ -125,12 +132,8 @@ def main() -> int:
                      "detail": "名称像节目但状态不是播客；见 data/graph/program_status_audit.md"})
 
     pending = [
-        {"kind": "tour_title_unresolved", "count": int((b_reg.get("summary") or {}).get("tour_unresolved") or 0),
-         "detail": "巡演标题无法映射到 xlsx mid；见 song_registry.tour_songs"},
         {"kind": "songs_meta_no_mid", "count": int((b_reg.get("summary") or {}).get("songs_meta_no_mid") or 0),
          "detail": "名字有、mid 无；不能进 per-mid 统计"},
-        {"kind": "songs_shows_work_id_unresolved", "count": int(b_ss.get("work_id_unresolved") or 0),
-         "detail": "巡演标题未映射到 work_id；版本入口暂时连不到全部现场"},
         {"kind": "peak_mismatch", "count": int(((b_meta.get("peak_audit_summary") or {}).get("counts") or {}).get("mismatch") or 0),
          "detail": "songs_meta 已停显；尚未 per-mid 重算"},
         {"kind": "catalog_scan", "count": 1,
@@ -138,6 +141,9 @@ def main() -> int:
         {"kind": "base_name_review", "count": int(b_base.get("review") or 0),
          "detail": "尾部括号/组合曲/节目名；人工核"},
     ]
+    if int(b_ss.get("work_id_unresolved") or 0):
+        pending.append({"kind": "songs_shows_work_id_unresolved", "count": int(b_ss.get("work_id_unresolved")),
+                        "detail": "巡演标题未映射到 work_id"})
 
     out = {"generated_at": pd.Timestamp.now().strftime("%Y-%m-%d %H:%M"),
            "summary": summary, "coverage": coverage, "granularity": granularity,

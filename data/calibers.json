@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-14 08:12",
-  "count": 88,
+  "generated_at": "2026-12-14 18:38",
+  "count": 92,
   "calibers": [
     {
       "id": "tracked_songs",
@@ -492,11 +492,43 @@
     },
     {
       "id": "song_works",
-      "label": "歌曲作品数",
-      "value": 361,
-      "scope": "song_registry work.kind=song",
+      "label": "歌曲作品数（全集）",
+      "value": 549,
+      "scope": "xlsx ∪ 巡演引用的 song_archive ∪ live_only",
       "source": "data/graph/song_registry.json",
-      "note": "**361**；另有 138 节目 + 12 宣传物料 = 511 work"
+      "note": "**549**；= 361 指数追踪 + 183 巡演档案 + 5 仅现场；另有 138 节目 + 12 物料 = 699 work"
+    },
+    {
+      "id": "song_works_tracked",
+      "label": "有指数追踪的歌曲作品数",
+      "value": 361,
+      "scope": "song_registry source=xlsx_tracking",
+      "source": "data/graph/song_registry.json",
+      "note": "**361**；是全集的子集"
+    },
+    {
+      "id": "song_works_archive",
+      "label": "巡演档案补入歌曲作品数",
+      "value": 183,
+      "scope": "song_archive 中巡演标题实际引用的作品",
+      "source": "data/graph/song_registry.json",
+      "note": "**183**（164 精确 + 19 串烧拆段）；未把 336 条档案-only 全部并入"
+    },
+    {
+      "id": "song_works_live_only",
+      "label": "仅现场/无 mid 歌曲作品数",
+      "value": 5,
+      "scope": "巡演标题无 xlsx/archive 记录，建 live_only work",
+      "source": "data/graph/song_registry.json",
+      "note": "**5**（4 首单曲 + 1 个串烧段）"
+    },
+    {
+      "id": "archive_only_full",
+      "label": "song_archive 中 xlsx 之外的作品数",
+      "value": 336,
+      "scope": "song_archive 唯一名 − xlsx 歌曲 work",
+      "source": "data/graph/song_registry.json",
+      "note": "**336**；其中 183 已并入，153 条未进巡演、暂未展示"
     },
     {
       "id": "material_count",
@@ -693,8 +725,8 @@
     {
       "id": "listeners_peak_daily",
       "label": "收听峰值覆盖（曲目×日）",
-      "value": 2032,
-      "scope": "2101 个批次文件 / 140 天（E:\\wx\\指数vs）",
+      "value": 2035,
+      "scope": "2110 个批次文件 / 140 天（E:\\wx\\指数vs）",
       "source": "project_b/QQ音乐大屏生成器_GEO优化版_源码.py → dashboard_data.json",
       "note": "每日取当天全部批次的最大收听，并记录峰值出现时间（peak_at）；实测 18 点占 69%、18 点后合计 96%，其余 4% 出现在上午 8–13 点"
     },

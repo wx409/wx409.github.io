@@ -1,13 +1,13 @@
 # Phase 0 歌曲版本账本 · 摘要
 
-> 生成：2026-12-14 08:13:14｜脚本：`project_b/build_song_registry.py`｜机读：`data/graph/song_registry.json`
+> 生成：2026-12-14 18:39:48｜脚本：`project_b/build_song_registry.py`｜机读：`data/graph/song_registry.json`
 > 原则：mid 是版本身份，base_name 是作品身份；多版本不自动选 canonical。
 
 ## 〇、三句话
 
-- **版本账**：733 个 mid，161 个基名有多个版本；138 个声音节目、12 条宣传物料单独隔离。
+- **版本账**：733 个 mid，161 个基名有多个版本；138 个声音节目、12 条宣传物料单独隔离；work 699 = 549 歌（361 指数追踪 + 183 巡演档案 + 5 仅现场）+ 138 节目 + 12 物料。
 - **入口账**：每个 work 都有 `preferred_mid` + 理由；`canonical_mid` 永久留空。
-- **现场账**：295 个巡演标题，只有 116 个能映射到 xlsx；179 个待解。
+- **现场账**：295 个巡演标题，116 个有 xlsx mid；mid 层 179 个无 mid（archive/live_only），work 层 0 个待解。
 - **数字账**：`songs_meta` 的 peak 只有 44/297 与同 mid 大屏一致；不能当 per-mid 指标。
 
 ## 一、总账
@@ -26,8 +26,13 @@
 | `material_on_shelf` | 11 |
 | `material_withdrawn` | 1 |
 | `honors` | 69 |
-| `works_total` | 511 |
-| `song_works` | 361 |
+| `works_total` | 699 |
+| `song_works` | 549 |
+| `song_works_tracked` | 361 |
+| `song_works_archive` | 183 |
+| `song_works_live_only` | 5 |
+| `archive_only_full` | 336 |
+| `archive_only_unused` | 153 |
 | `program_works` | 138 |
 | `material_works` | 12 |
 | `variant_groups` | 161 |
@@ -43,6 +48,10 @@
 | `tour_single` | 50 |
 | `tour_multi` | 66 |
 | `tour_unresolved` | 179 |
+| `tour_work_single` | 279 |
+| `tour_work_multi` | 3 |
+| `tour_work_medley` | 13 |
+| `tour_work_unresolved` | 0 |
 | `measured_rows` | 1375 |
 | `measured_songs` | 664 |
 | `measured_blank_song_rows` | 42 |
@@ -106,14 +115,14 @@
 | 巡演标题映射不到 xlsx | 179 |
 | songs_meta 无 mid | 313 |
 | songs_meta 不在 xlsx 基名 | 510 |
-| xlsx 基名不在 songs_meta | 314 |
-| 测量行映射不到 work | 424 首 |
+| xlsx 基名不在 songs_meta | 323 |
+| 测量行映射不到 work | 309 首 |
 
 ## 六、必须记住的口径
 
 - catalog_index_scan 只有 1/735 命中，且 self_check 缺失；只作公开页快照，不能据此选 canonical mid。
 - songs_meta 713 条里 313 条无 mid；与 xlsx 仅 297 个 mid / 193 个基名重合。
-- 巡演 295 个标题中 179 个映射不到 xlsx；66 个对应多个 mid；tour_song 是标题层，不是 mid 层。
+- 巡演 295 个标题中 179 个无 xlsx mid（mid 层），但 work 层 0 个待解：279 single / 3 multi / 13 medley。
 - 66 场 = 六轮巡演 59 + 签唱会 5 + 其他 2（2019-04-14 忆声有你生日见面会、2021-12-18 重庆新歌分享会）；activity_dates=384 独立。
 - 002uuII942YBG0 在 xlsx 已下架，但 song_playable 仍标 playable：可播 ≠ 在架。
 - songs_meta 含“第”214 条，但干净节目是 138 条（xlsx 状态=播客；原有 89 + 49 条(节目)状态修正）；214 含空格重复与非节目条目。

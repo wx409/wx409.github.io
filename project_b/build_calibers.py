@@ -533,9 +533,21 @@ def collect() -> list[dict]:
         add("song_withdrawn", "已下架歌曲版本数", _ss.get("song_withdrawn"),
             "xlsx 已下架（不含节目/宣传物料）", "data/graph/song_registry.json",
             "**7**；另有 1 条已下架宣传物料，withdrawn 总数 8")
-        add("song_works", "歌曲作品数", _ss.get("song_works"),
-            "song_registry work.kind=song", "data/graph/song_registry.json",
-            "**361**；另有 138 节目 + 12 宣传物料 = 511 work")
+        add("song_works", "歌曲作品数（全集）", _ss.get("song_works"),
+            "xlsx ∪ 巡演引用的 song_archive ∪ live_only", "data/graph/song_registry.json",
+            "**549**；= 361 指数追踪 + 183 巡演档案 + 5 仅现场；另有 138 节目 + 12 物料 = 699 work")
+        add("song_works_tracked", "有指数追踪的歌曲作品数", _ss.get("song_works_tracked"),
+            "song_registry source=xlsx_tracking", "data/graph/song_registry.json",
+            "**361**；是全集的子集")
+        add("song_works_archive", "巡演档案补入歌曲作品数", _ss.get("song_works_archive"),
+            "song_archive 中巡演标题实际引用的作品", "data/graph/song_registry.json",
+            "**183**（164 精确 + 19 串烧拆段）；未把 336 条档案-only 全部并入")
+        add("song_works_live_only", "仅现场/无 mid 歌曲作品数", _ss.get("song_works_live_only"),
+            "巡演标题无 xlsx/archive 记录，建 live_only work", "data/graph/song_registry.json",
+            "**5**（4 首单曲 + 1 个串烧段）")
+        add("archive_only_full", "song_archive 中 xlsx 之外的作品数", _ss.get("archive_only_full"),
+            "song_archive 唯一名 − xlsx 歌曲 work", "data/graph/song_registry.json",
+            "**336**；其中 183 已并入，153 条未进巡演、暂未展示")
         add("material_count", "宣传物料数", _ss.get("materials"),
             "xlsx 状态=宣传物料", "data/graph/song_registry.json",
             "**12**；不计入歌曲版本/作品")

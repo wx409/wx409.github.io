@@ -1,6 +1,6 @@
 # 口径登记表（单一事实源 · 数字字典）
 
-> 生成时间：2026-12-14 08:12　｜　生成脚本：`project_b/build_calibers.py`（幂等，部署时自动重跑）
+> 生成时间：2026-12-14 18:38　｜　生成脚本：`project_b/build_calibers.py`（幂等，部署时自动重跑）
 >
 > **纪律**：任何页面/论文/宣传材料引用数字，必须同时给出本表 id 与范围。
 > 不同范围的数字**不是矛盾**，混用才是错误。场次数必须成对出现（全站 = 巡演 + 签唱会）。
@@ -68,7 +68,11 @@
 | `song_work_versions` | 歌曲版本数（mid） | **733** | xlsx 全表，一个 mid 一条（含 8 条已下架） | `data/graph/song_registry.json` |
 | `song_on_shelf` | 在架歌曲版本数 | **576** | xlsx 状态=在用（不含节目/宣传物料） | `data/graph/song_registry.json` |
 | `song_withdrawn` | 已下架歌曲版本数 | **7** | xlsx 已下架（不含节目/宣传物料） | `data/graph/song_registry.json` |
-| `song_works` | 歌曲作品数 | **361** | song_registry work.kind=song | `data/graph/song_registry.json` |
+| `song_works` | 歌曲作品数（全集） | **549** | xlsx ∪ 巡演引用的 song_archive ∪ live_only | `data/graph/song_registry.json` |
+| `song_works_tracked` | 有指数追踪的歌曲作品数 | **361** | song_registry source=xlsx_tracking | `data/graph/song_registry.json` |
+| `song_works_archive` | 巡演档案补入歌曲作品数 | **183** | song_archive 中巡演标题实际引用的作品 | `data/graph/song_registry.json` |
+| `song_works_live_only` | 仅现场/无 mid 歌曲作品数 | **5** | 巡演标题无 xlsx/archive 记录，建 live_only work | `data/graph/song_registry.json` |
+| `archive_only_full` | song_archive 中 xlsx 之外的作品数 | **336** | song_archive 唯一名 − xlsx 歌曲 work | `data/graph/song_registry.json` |
 | `material_count` | 宣传物料数 | **12** | xlsx 状态=宣传物料 | `data/graph/song_registry.json` |
 | `song_honored` | 有荣誉标记的版本数 | **69** | xlsx 荣誉 非空 | `data/graph/song_registry.json` |
 | `program_count` | 声音节目数 | **138** | xlsx 状态=播客（小酒馆 106 + 城市漫行 26 + 其他 6） | `data/graph/song_registry.json` |
@@ -93,7 +97,7 @@
 | `event_effects_edges` | 事件×歌曲 效应边数 | **32668** | 事件前后窗口的指数变化（baseline/post/effect_pct/spike_z/significant） | `E:\wx\wx_textmine_out\event_effects.json` |
 | `media_library_files` | 声音素材库已下载媒体文件数 | **157** | 本地留存的音频/视频文件数（跨 20 个条目，19 个条目已下载） | `E:\wx\声音素材库\manifest\media_manifest.json` |
 | `media_library_pending` | 声音素材库待采条目数 | **1** | 因平台限制未下载的条目（荔枝 63 集 / QQ音乐城市漫行 / 三体单曲 / 好梦时刻 等） | `E:\wx\声音素材库\manifest\media_manifest.json` |
-| `listeners_peak_daily` | 收听峰值覆盖（曲目×日） | **2032** | 2101 个批次文件 / 140 天（E:\wx\指数vs） | `project_b/QQ音乐大屏生成器_GEO优化版_源码.py → dashboard_data.json` |
+| `listeners_peak_daily` | 收听峰值覆盖（曲目×日） | **2035** | 2110 个批次文件 / 140 天（E:\wx\指数vs） | `project_b/QQ音乐大屏生成器_GEO优化版_源码.py → dashboard_data.json` |
 | `long_table_listeners` | 指数长表·收听列（曲目×日） | **1930** | 139 天 / 40 首（music_index_long.csv 的 listeners 列） | `E:\wx\wx_textmine\00_build_matrix.py` |
 
 ## 常见误用

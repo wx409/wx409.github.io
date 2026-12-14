@@ -139,6 +139,14 @@ def main() -> int:
             "note": "L1 版本层主源；不是全站作品的唯一真源",
         },
         {
+            "id": "song_archive",
+            "label": "歌曲档案（748 行 / 720 唯一名；含巡演与无指数作品）",
+            "rows": len(load(DATA / "song_archive.json", {}).get("songs", [])),
+            "sha256": sha256(DATA / "song_archive.json"),
+            "as_of": "2026-12-14",
+            "note": "xlsx 之外的作品层补充；只并入巡演标题实际引用到的 183 条 + 5 条 live_only",
+        },
+        {
             "id": "songs_meta",
             "label": "站点歌曲元数据（按名字聚合）",
             "rows": 713,
@@ -474,6 +482,102 @@ def main() -> int:
                     work_by_id[wid]["tour_title_count"] += 1
                     work_by_id[wid]["tour_occurrences"] += int(s.get("count") or 0)
 
+    # ---------- 扩 work universe：xlsx 之外，补 song_archive / live_only ----------
+    archive_rows = load(DATA / "song_archive.json", {}).get("songs", []) or []
+    archive_by_norm: dict[str, dict] = {}
+    for s in archive_rows:
+        n = str(s.get("name") or "").strip()
+        if n:
+            archive_by_norm.setdefault(sn(n), s)
+
+    xlsx_song_norms = {sn(w["base_name"]) for w in works if w["kind"] == "song"}
+    extra_norms: set[str] = set()
+    archive_added = 0
+    live_added = 0
+
+    def add_extra_work(base: str, source_id: str) -> None:
+        nonlocal archive_added, live_added
+        base = str(base or "").strip()
+        k = sn(base)
+        if not base or not k or k in xlsx_song_norms or k in extra_norms:
+            return
+        wid = f"work:{base}"
+        if wid in work_by_id:
+            return
+        w = {
+            "work_id": wid, "base_name": base, "kind": "song",
+            "version_count": 0, "on_shelf_count": 0, "withdrawn_count": 0,
+            "program_count": 0, "honored_count": 0,
+            "canonical_mid": None, "canonical_status": "disabled_by_ruling",
+            "preferred_mid": None, "preferred_name": None,
+            "preferred_performers": "王晰",
+            "preferred_version_kind": source_id,
+            "preferred_reason": "仅 song_archive，无 QQ mid" if source_id == "song_archive"
+                               else "仅现场歌单，无 QQ mid",
+            "preferred_warning": "",
+            "tour_title_count": 0, "tour_occurrences": 0,
+            "measured_rows": 0, "source_id": source_id,
+        }
+        works.append(w)
+        work_by_id[wid] = w
+        work_by_norm[k].append(wid)
+        extra_norms.add(k)
+        if source_id == "song_archive":
+            archive_added += 1
+        else:
+            live_added += 1
+
+    def medley_parts(t: str) -> list[str]:
+        out = []
+        for p in re.split(r"[+＋]", str(t or "")):
+            p = re.sub(r"[（(][^）)]*[）)]", "", p).strip()
+            if p:
+                out.append(p)
+        return out
+
+    # 1) 巡演未解标题：archive 精确命中 → archive；否则 live_only
+    # 2) 串烧：拆段，各段优先 archive，段内无档则 live_only
+    for t in tour_songs:
+        if t["mapping_status"] != "unresolved":
+            continue
+        title = t["title"]
+        if "+" in title or "＋" in title:
+            for seg in medley_parts(title):
+                row = archive_by_norm.get(sn(seg))
+                add_extra_work(row["name"] if row else seg,
+                               "song_archive" if row else "live_only")
+        else:
+            row = archive_by_norm.get(sn(title))
+            add_extra_work(row["name"] if row else title,
+                           "song_archive" if row else "live_only")
+
+    # 给 tour_songs 补 work 层映射（mid 层 unresolved 不变）
+    for t in tour_songs:
+        title = t["title"]
+        if "+" in title or "＋" in title:
+            parts = medley_parts(title)
+            wids = []
+            for seg in parts:
+                wids.extend(work_by_norm.get(sn(seg), []))
+                wids.extend(work_by_norm.get(sn(canon(seg)), []))
+            wids = sorted(set(wids))
+            if not wids:
+                # 已映射到复合 work 的串烧（如 Westway+Wellerman）没有可拆段，保留复合 work
+                wids = sorted(set(work_by_norm.get(sn(title), []) +
+                                  work_by_norm.get(sn(canon(title)), [])))
+            t["work_ids"] = wids
+            t["work_mapping"] = "medley" if wids else "unresolved"
+        else:
+            wids = sorted(set(work_by_norm.get(sn(title), []) +
+                              work_by_norm.get(sn(canon(title)), [])))
+            t["work_ids"] = wids
+            t["work_mapping"] = "single" if len(wids) == 1 else ("multi" if len(wids) > 1 else "unresolved")
+        t["work_id"] = wids[0] if t["work_mapping"] == "single" else None
+        for wid in t["work_ids"]:
+            if wid in work_by_id:
+                work_by_id[wid]["tour_title_count"] += 1
+                work_by_id[wid]["tour_occurrences"] += int(t["show_count"] or 0)
+
     # ---------- measured ----------
     vm = load(DATA / "vocal_measurements.json", {})
     measured: list[dict] = []
@@ -658,6 +762,11 @@ def main() -> int:
         "honors": sum(1 for v in versions if v["honored"]),
         "works_total": len(works),
         "song_works": sum(1 for w in works if w["kind"] == "song"),
+        "song_works_tracked": sum(1 for w in works if w["kind"] == "song" and w.get("source_id") == "xlsx_tracking"),
+        "song_works_archive": sum(1 for w in works if w.get("source_id") == "song_archive"),
+        "song_works_live_only": sum(1 for w in works if w.get("source_id") == "live_only"),
+        "archive_only_full": len(archive_by_norm) - len(xlsx_song_norms),
+        "archive_only_unused": len(archive_by_norm) - len(xlsx_song_norms) - archive_added,
         "program_works": sum(1 for w in works if w["kind"] == "program"),
         "material_works": sum(1 for w in works if w["kind"] == "material"),
         "variant_groups": len(groups),
@@ -673,6 +782,10 @@ def main() -> int:
         "tour_single": sum(1 for t in tour_songs if t["mapping_status"] == "single"),
         "tour_multi": sum(1 for t in tour_songs if t["mapping_status"] == "multi"),
         "tour_unresolved": len(tour_unresolved),
+        "tour_work_single": sum(1 for t in tour_songs if t.get("work_mapping") == "single"),
+        "tour_work_multi": sum(1 for t in tour_songs if t.get("work_mapping") == "multi"),
+        "tour_work_medley": sum(1 for t in tour_songs if t.get("work_mapping") == "medley"),
+        "tour_work_unresolved": sum(1 for t in tour_songs if t.get("work_mapping") == "unresolved"),
         "measured_rows": len(measured),
         "measured_songs": len(measured_songs),
         "measured_blank_song_rows": measured_blank,
@@ -702,7 +815,9 @@ def main() -> int:
     caveats = [
         "catalog_index_scan 只有 1/735 命中，且 self_check 缺失；只作公开页快照，不能据此选 canonical mid。",
         "songs_meta 713 条里 313 条无 mid；与 xlsx 仅 297 个 mid / 193 个基名重合。",
-        f"巡演 {len(tour_songs)} 个标题中 {summary['tour_unresolved']} 个映射不到 xlsx；{summary['tour_multi']} 个对应多个 mid；tour_song 是标题层，不是 mid 层。",
+        f"巡演 {len(tour_songs)} 个标题中 {summary['tour_unresolved']} 个无 xlsx mid（mid 层），但 work 层 "
+        f"{summary['tour_work_unresolved']} 个待解：{summary['tour_work_single']} single / "
+        f"{summary['tour_work_multi']} multi / {summary['tour_work_medley']} medley。",
         "66 场 = 六轮巡演 59 + 签唱会 5 + 其他 2（2019-04-14 忆声有你生日见面会、2021-12-18 重庆新歌分享会）；activity_dates=384 独立。",
         "002uuII942YBG0 在 xlsx 已下架，但 song_playable 仍标 playable：可播 ≠ 在架。",
         "songs_meta 含“第”214 条，但干净节目是 138 条（xlsx 状态=播客；原有 89 + 49 条(节目)状态修正）；214 含空格重复与非节目条目。",
@@ -866,9 +981,11 @@ def main() -> int:
         "",
         "## 〇、三句话",
         "",
-        "- **版本账**：733 个 mid，161 个基名有多个版本；138 个声音节目、12 条宣传物料单独隔离。",
+        f"- **版本账**：733 个 mid，161 个基名有多个版本；138 个声音节目、12 条宣传物料单独隔离；"
+        f"work 699 = 549 歌（361 指数追踪 + {archive_added} 巡演档案 + {live_added} 仅现场）+ 138 节目 + 12 物料。",
         "- **入口账**：每个 work 都有 `preferred_mid` + 理由；`canonical_mid` 永久留空。",
-        f"- **现场账**：{len(tour_songs)} 个巡演标题，只有 {sum(1 for t in tour_songs if t['mapping_status'] != 'unresolved')} 个能映射到 xlsx；{len(tour_unresolved)} 个待解。",
+        f"- **现场账**：{len(tour_songs)} 个巡演标题，{sum(1 for t in tour_songs if t['mapping_status'] != 'unresolved')} 个有 xlsx mid；"
+        f"mid 层 {len(tour_unresolved)} 个无 mid（archive/live_only），work 层 {summary['tour_work_unresolved']} 个待解。",
         "- **数字账**：`songs_meta` 的 peak 只有 44/297 与同 mid 大屏一致；不能当 per-mid 指标。",
         "",
         "## 一、总账",
@@ -879,10 +996,13 @@ def main() -> int:
     for k in [
         "xlsx_rows", "xlsx_unique_mids", "versions", "on_shelf", "withdrawn", "programs", "materials",
         "song_on_shelf", "song_withdrawn", "material_on_shelf", "material_withdrawn", "honors",
-        "works_total", "song_works", "program_works", "material_works", "variant_groups", "variant_groups_on_shelf",
+        "works_total", "song_works", "song_works_tracked", "song_works_archive", "song_works_live_only",
+        "archive_only_full", "archive_only_unused",
+        "program_works", "material_works", "variant_groups", "variant_groups_on_shelf",
         "preferred_filled", "preferred_multi", "preferred_honored", "preferred_indexed",
         "preferred_default", "preferred_warnings",
         "tour_titles", "tour_mapped", "tour_single", "tour_multi", "tour_unresolved",
+        "tour_work_single", "tour_work_multi", "tour_work_medley", "tour_work_unresolved",
         "measured_rows", "measured_songs", "measured_blank_song_rows", "measured_studio_rows",
         "measured_low_band", "measured_invalid_582",
         "songs_meta_rows", "songs_meta_with_mid", "songs_meta_no_mid",

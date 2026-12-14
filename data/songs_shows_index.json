@@ -1,14 +1,15 @@
 {
- "schema": "songs_shows_index v2",
+ "schema": "songs_shows_index v3",
  "source": "data/setlists.json",
  "generator": "project_b/build_songs_shows.py",
  "scope": "全站 66 场（六轮巡演 59 + 签唱会 5 + 其他 2）歌单中的歌曲×场次",
  "show_count": 66,
  "song_count": 295,
  "row_count": 1271,
- "work_id_single": 113,
+ "work_id_single": 279,
  "work_id_multi": 3,
- "work_id_unresolved": 179,
+ "work_id_medley": 13,
+ "work_id_unresolved": 0,
  "by_tour": {
   "一巡": 17,
   "二巡": 11,
@@ -206,6 +207,9 @@
     }
    ],
    "work_id": "work:YourMan",
+   "work_ids": [
+    "work:YourMan"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:YourMan"
@@ -397,6 +401,9 @@
     }
    ],
    "work_id": "work:一生守候",
+   "work_ids": [
+    "work:一生守候"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:一生守候"
@@ -588,6 +595,9 @@
     }
    ],
    "work_id": "work:心动",
+   "work_ids": [
+    "work:心动"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:心动"
@@ -779,6 +789,9 @@
     }
    ],
    "work_id": "work:让她降落",
+   "work_ids": [
+    "work:让她降落"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:让她降落"
@@ -952,6 +965,10 @@
     }
    ],
    "work_id": null,
+   "work_ids": [
+    "work:云一定知道",
+    "work:云一定知道-Live"
+   ],
    "work_match": "multi",
    "work_candidates": [
     "work:云一定知道",
@@ -1126,6 +1143,9 @@
     }
    ],
    "work_id": "work:晚风暖暖",
+   "work_ids": [
+    "work:晚风暖暖"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:晚风暖暖"
@@ -1299,6 +1319,9 @@
     }
    ],
    "work_id": "work:玛莲娜",
+   "work_ids": [
+    "work:玛莲娜"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:玛莲娜"
@@ -1472,6 +1495,9 @@
     }
    ],
    "work_id": "work:谁",
+   "work_ids": [
+    "work:谁"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:谁"
@@ -1636,6 +1662,10 @@
     }
    ],
    "work_id": null,
+   "work_ids": [
+    "work:亲爱的中国我的爱",
+    "work:亲爱的中国，我的爱"
+   ],
    "work_match": "multi",
    "work_candidates": [
     "work:亲爱的中国我的爱",
@@ -1801,6 +1831,9 @@
     }
    ],
    "work_id": "work:你不要担心",
+   "work_ids": [
+    "work:你不要担心"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:你不要担心"
@@ -1964,9 +1997,14 @@
      "note": "上半场结束曲"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:再见我的爱（Goodbye My Love）",
+   "work_ids": [
+    "work:再见我的爱（Goodbye My Love）"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:再见我的爱（Goodbye My Love）"
+   ]
   },
   {
    "title": "我的太阳",
@@ -2126,9 +2164,14 @@
      "note": "安可曲，巡演最终场"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:我的太阳",
+   "work_ids": [
+    "work:我的太阳"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:我的太阳"
+   ]
   },
   {
    "title": "花样年华",
@@ -2289,6 +2332,9 @@
     }
    ],
    "work_id": "work:花样年华",
+   "work_ids": [
+    "work:花样年华"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:花样年华"
@@ -2453,6 +2499,9 @@
     }
    ],
    "work_id": "work:贝加尔湖畔",
+   "work_ids": [
+    "work:贝加尔湖畔"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:贝加尔湖畔"
@@ -2617,6 +2666,9 @@
     }
    ],
    "work_id": "work:跟着你到天边",
+   "work_ids": [
+    "work:跟着你到天边"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:跟着你到天边"
@@ -2754,6 +2806,9 @@
     }
    ],
    "work_id": "work:分岔",
+   "work_ids": [
+    "work:分岔"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:分岔"
@@ -2891,6 +2946,9 @@
     }
    ],
    "work_id": "work:哑光",
+   "work_ids": [
+    "work:哑光"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:哑光"
@@ -3028,6 +3086,9 @@
     }
    ],
    "work_id": "work:惑许",
+   "work_ids": [
+    "work:惑许"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:惑许"
@@ -3165,6 +3226,9 @@
     }
    ],
    "work_id": "work:时空",
+   "work_ids": [
+    "work:时空"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:时空"
@@ -3302,6 +3366,9 @@
     }
    ],
    "work_id": "work:雪地里寄不出的求救信",
+   "work_ids": [
+    "work:雪地里寄不出的求救信"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:雪地里寄不出的求救信"
@@ -3430,6 +3497,10 @@
     }
    ],
    "work_id": null,
+   "work_ids": [
+    "work:Besame Mucho",
+    "work:Bésame Mucho"
+   ],
    "work_match": "multi",
    "work_candidates": [
     "work:Besame Mucho",
@@ -3558,9 +3629,14 @@
      "note": "三巡图景回归"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:Close to You",
+   "work_ids": [
+    "work:Close to You"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:Close to You"
+   ]
   },
   {
    "title": "像雾像雨又像风",
@@ -3685,6 +3761,9 @@
     }
    ],
    "work_id": "work:像雾像雨又像风",
+   "work_ids": [
+    "work:像雾像雨又像风"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:像雾像雨又像风"
@@ -3813,6 +3892,9 @@
     }
    ],
    "work_id": "work:怂",
+   "work_ids": [
+    "work:怂"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:怂"
@@ -3941,6 +4023,9 @@
     }
    ],
    "work_id": "work:月半弯",
+   "work_ids": [
+    "work:月半弯"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:月半弯"
@@ -4068,9 +4153,14 @@
      "note": "广州限定新增曲(重庆站无); 五巡金曲回归"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:橄榄树",
+   "work_ids": [
+    "work:橄榄树"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:橄榄树"
+   ]
   },
   {
    "title": "玩笑",
@@ -4195,6 +4285,9 @@
     }
    ],
    "work_id": "work:玩笑",
+   "work_ids": [
+    "work:玩笑"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:玩笑"
@@ -4323,6 +4416,9 @@
     }
    ],
    "work_id": "work:花儿为什么这样红",
+   "work_ids": [
+    "work:花儿为什么这样红"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:花儿为什么这样红"
@@ -4441,9 +4537,14 @@
      "note": "上半场固定"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:City of Stars",
+   "work_ids": [
+    "work:City of Stars"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:City of Stars"
+   ]
   },
   {
    "title": "Moon River",
@@ -4558,9 +4659,14 @@
      "note": ""
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:Moon River",
+   "work_ids": [
+    "work:Moon River"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:Moon River"
+   ]
   },
   {
    "title": "哭砂",
@@ -4676,6 +4782,9 @@
     }
    ],
    "work_id": "work:哭砂",
+   "work_ids": [
+    "work:哭砂"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:哭砂"
@@ -4795,6 +4904,9 @@
     }
    ],
    "work_id": "work:歌颂",
+   "work_ids": [
+    "work:歌颂"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:歌颂"
@@ -4914,6 +5026,9 @@
     }
    ],
    "work_id": "work:爱你",
+   "work_ids": [
+    "work:爱你"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:爱你"
@@ -5033,6 +5148,9 @@
     }
    ],
    "work_id": "work:王牌就是我",
+   "work_ids": [
+    "work:王牌就是我"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:王牌就是我"
@@ -5151,10 +5269,13 @@
      "note": "串烧"
     }
    ],
-   "work_id": "work:突然想爱你+眼泪",
-   "work_match": "single",
+   "work_id": null,
+   "work_ids": [
+    "work:眼泪"
+   ],
+   "work_match": "medley",
    "work_candidates": [
-    "work:突然想爱你+眼泪"
+    "work:眼泪"
    ]
   },
   {
@@ -5271,8 +5392,19 @@
     }
    ],
    "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_ids": [
+    "work:叶子",
+    "work:同类",
+    "work:暧昧",
+    "work:这世界那么多人"
+   ],
+   "work_match": "medley",
+   "work_candidates": [
+    "work:叶子",
+    "work:同类",
+    "work:暧昧",
+    "work:这世界那么多人"
+   ]
   },
   {
    "title": "送别",
@@ -5388,6 +5520,9 @@
     }
    ],
    "work_id": "work:送别",
+   "work_ids": [
+    "work:送别"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:送别"
@@ -5498,6 +5633,9 @@
     }
    ],
    "work_id": "work:Come to Me",
+   "work_ids": [
+    "work:Come to Me"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:Come to Me"
@@ -5608,6 +5746,9 @@
     }
    ],
    "work_id": "work:Dear friend",
+   "work_ids": [
+    "work:Dear friend"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:Dear friend"
@@ -5717,9 +5858,14 @@
      "note": ""
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:You Needed Me",
+   "work_ids": [
+    "work:You Needed Me"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:You Needed Me"
+   ]
   },
   {
    "title": "云一定知道+如果云知道",
@@ -5826,8 +5972,17 @@
     }
    ],
    "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_ids": [
+    "work:云一定知道",
+    "work:云一定知道-Live",
+    "work:如果云知道"
+   ],
+   "work_match": "medley",
+   "work_candidates": [
+    "work:云一定知道",
+    "work:云一定知道-Live",
+    "work:如果云知道"
+   ]
   },
   {
    "title": "别离的预感",
@@ -5934,6 +6089,9 @@
     }
    ],
    "work_id": "work:别离的预感",
+   "work_ids": [
+    "work:别离的预感"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:别离的预感"
@@ -6043,9 +6201,14 @@
      "note": "上半场固定"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:匆匆",
+   "work_ids": [
+    "work:匆匆"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:匆匆"
+   ]
   },
   {
    "title": "后会无期",
@@ -6151,9 +6314,14 @@
      "note": "上半场固定"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:后会无期",
+   "work_ids": [
+    "work:后会无期"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:后会无期"
+   ]
   },
   {
    "title": "时光漫旅+慢慢地+从前慢+慢慢喜欢你",
@@ -6260,8 +6428,19 @@
     }
    ],
    "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_ids": [
+    "work:从前慢",
+    "work:慢慢喜欢你",
+    "work:慢慢地",
+    "work:时光漫旅"
+   ],
+   "work_match": "medley",
+   "work_candidates": [
+    "work:从前慢",
+    "work:慢慢喜欢你",
+    "work:慢慢地",
+    "work:时光漫旅"
+   ]
   },
   {
    "title": "爱情",
@@ -6368,6 +6547,9 @@
     }
    ],
    "work_id": "work:爱情",
+   "work_ids": [
+    "work:爱情"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:爱情"
@@ -6478,6 +6660,9 @@
     }
    ],
    "work_id": "work:茕茕",
+   "work_ids": [
+    "work:茕茕"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:茕茕"
@@ -6588,6 +6773,9 @@
     }
    ],
    "work_id": "work:追幸福的人",
+   "work_ids": [
+    "work:追幸福的人"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:追幸福的人"
@@ -6697,9 +6885,14 @@
      "note": "下半场开场"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:雪孩子（滑雪歌）",
+   "work_ids": [
+    "work:雪孩子（滑雪歌）"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:雪孩子（滑雪歌）"
+   ]
   },
   {
    "title": "高级动物",
@@ -6805,9 +6998,14 @@
      "note": "下半场开始"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:高级动物",
+   "work_ids": [
+    "work:高级动物"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:高级动物"
+   ]
   },
   {
    "title": "友谊地久天长",
@@ -6905,6 +7103,9 @@
     }
    ],
    "work_id": "work:友谊地久天长",
+   "work_ids": [
+    "work:友谊地久天长"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:友谊地久天长"
@@ -7006,6 +7207,9 @@
     }
    ],
    "work_id": "work:小河",
+   "work_ids": [
+    "work:小河"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:小河"
@@ -7107,6 +7311,9 @@
     }
    ],
    "work_id": "work:猫模狗样",
+   "work_ids": [
+    "work:猫模狗样"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:猫模狗样"
@@ -7199,6 +7406,9 @@
     }
    ],
    "work_id": "work:也许",
+   "work_ids": [
+    "work:也许"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:也许"
@@ -7290,9 +7500,14 @@
      "note": "本场第10首；OST，已确认；"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:人世间",
+   "work_ids": [
+    "work:人世间"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:人世间"
+   ]
   },
   {
    "title": "嘎达梅林+海然海然",
@@ -7381,8 +7596,15 @@
     }
    ],
    "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_ids": [
+    "work:嘎达梅林",
+    "work:海然海然"
+   ],
+   "work_match": "medley",
+   "work_candidates": [
+    "work:嘎达梅林",
+    "work:海然海然"
+   ]
   },
   {
    "title": "在路上",
@@ -7471,6 +7693,9 @@
     }
    ],
    "work_id": "work:在路上",
+   "work_ids": [
+    "work:在路上"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:在路上"
@@ -7563,6 +7788,9 @@
     }
    ],
    "work_id": "work:崇拜",
+   "work_ids": [
+    "work:崇拜"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:崇拜"
@@ -7655,6 +7883,9 @@
     }
    ],
    "work_id": "work:微醺23点08分",
+   "work_ids": [
+    "work:微醺23点08分"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:微醺23点08分"
@@ -7747,6 +7978,9 @@
     }
    ],
    "work_id": "work:悬念",
+   "work_ids": [
+    "work:悬念"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:悬念"
@@ -7839,6 +8073,9 @@
     }
    ],
    "work_id": "work:无尽的夜里",
+   "work_ids": [
+    "work:无尽的夜里"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:无尽的夜里"
@@ -7931,6 +8168,9 @@
     }
    ],
    "work_id": "work:明白",
+   "work_ids": [
+    "work:明白"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:明白"
@@ -8023,6 +8263,9 @@
     }
    ],
    "work_id": "work:永不失联的爱",
+   "work_ids": [
+    "work:永不失联的爱"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:永不失联的爱"
@@ -8114,9 +8357,14 @@
      "note": "本场第13首；已确认；"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:甩了甩了",
+   "work_ids": [
+    "work:甩了甩了"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:甩了甩了"
+   ]
   },
   {
    "title": "矜持＋难以抗拒你容颜+为你我受冷风吹+爱的箴言",
@@ -8205,8 +8453,19 @@
     }
    ],
    "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_ids": [
+    "work:为你我受冷风吹",
+    "work:爱的箴言",
+    "work:矜持",
+    "work:难以抗拒你容颜"
+   ],
+   "work_match": "medley",
+   "work_candidates": [
+    "work:为你我受冷风吹",
+    "work:爱的箴言",
+    "work:矜持",
+    "work:难以抗拒你容颜"
+   ]
   },
   {
    "title": "祝我们随遇而安",
@@ -8295,6 +8554,9 @@
     }
    ],
    "work_id": "work:祝我们随遇而安",
+   "work_ids": [
+    "work:祝我们随遇而安"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:祝我们随遇而安"
@@ -8387,8 +8649,15 @@
     }
    ],
    "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_ids": [
+    "work:达尔文",
+    "work:駅"
+   ],
+   "work_match": "medley",
+   "work_candidates": [
+    "work:达尔文",
+    "work:駅"
+   ]
   },
   {
    "title": "迷雾",
@@ -8477,6 +8746,9 @@
     }
    ],
    "work_id": "work:迷雾",
+   "work_ids": [
+    "work:迷雾"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:迷雾"
@@ -8568,9 +8840,14 @@
      "note": "本场第2首；待确认；"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:追梦人",
+   "work_ids": [
+    "work:追梦人"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:追梦人"
+   ]
   },
   {
    "title": "雷美替胺",
@@ -8659,6 +8936,9 @@
     }
    ],
    "work_id": "work:雷美替胺",
+   "work_ids": [
+    "work:雷美替胺"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:雷美替胺"
@@ -8751,6 +9031,9 @@
     }
    ],
    "work_id": "work:鹅毛信",
+   "work_ids": [
+    "work:鹅毛信"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:鹅毛信"
@@ -8833,9 +9116,14 @@
      "note": "本场第3首；"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:My Oh My",
+   "work_ids": [
+    "work:My Oh My"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:My Oh My"
+   ]
   },
   {
    "title": "住口",
@@ -8915,6 +9203,9 @@
     }
    ],
    "work_id": "work:住口",
+   "work_ids": [
+    "work:住口"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:住口"
@@ -8998,6 +9289,9 @@
     }
    ],
    "work_id": "work:勿扰",
+   "work_ids": [
+    "work:勿扰"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:勿扰"
@@ -9080,9 +9374,14 @@
      "note": "本场第5首；"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:床前明月光",
+   "work_ids": [
+    "work:床前明月光"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:床前明月光"
+   ]
   },
   {
    "title": "我很好",
@@ -9161,9 +9460,14 @@
      "note": "本场第7首；"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:我很好",
+   "work_ids": [
+    "work:我很好"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:我很好"
+   ]
   },
   {
    "title": "我真的受伤了+遗憾+从前的我+萱草花",
@@ -9243,8 +9547,19 @@
     }
    ],
    "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_ids": [
+    "work:从前的我",
+    "work:我真的受伤了",
+    "work:萱草花",
+    "work:遗憾"
+   ],
+   "work_match": "medley",
+   "work_candidates": [
+    "work:从前的我",
+    "work:我真的受伤了",
+    "work:萱草花",
+    "work:遗憾"
+   ]
   },
   {
    "title": "暗潮涌动",
@@ -9324,6 +9639,9 @@
     }
    ],
    "work_id": "work:暗潮涌动",
+   "work_ids": [
+    "work:暗潮涌动"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:暗潮涌动"
@@ -9406,9 +9724,14 @@
      "note": "本场第4首；"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:玫瑰人生（La Vie en Rose）",
+   "work_ids": [
+    "work:玫瑰人生（La Vie en Rose）"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:玫瑰人生（La Vie en Rose）"
+   ]
   },
   {
    "title": "钟爱一生",
@@ -9487,9 +9810,14 @@
      "note": "本场第20首；收尾曲·收官承诺；"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:钟爱一生",
+   "work_ids": [
+    "work:钟爱一生"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:钟爱一生"
+   ]
   },
   {
    "title": "Westway+Wellerman",
@@ -9559,8 +9887,11 @@
      "note": "本场第1首；开场史诗感双曲；"
     }
    ],
-   "work_id": "work:Westway+Wellerman",
-   "work_match": "single",
+   "work_id": null,
+   "work_ids": [
+    "work:Westway+Wellerman"
+   ],
+   "work_match": "medley",
    "work_candidates": [
     "work:Westway+Wellerman"
    ]
@@ -9634,6 +9965,9 @@
     }
    ],
    "work_id": "work:倒叙",
+   "work_ids": [
+    "work:倒叙"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:倒叙"
@@ -9708,6 +10042,9 @@
     }
    ],
    "work_id": "work:她来听我的演唱会",
+   "work_ids": [
+    "work:她来听我的演唱会"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:她来听我的演唱会"
@@ -9773,6 +10110,9 @@
     }
    ],
    "work_id": "work:Autumn Leaves",
+   "work_ids": [
+    "work:Autumn Leaves"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:Autumn Leaves"
@@ -9837,9 +10177,14 @@
      "note": "嘉宾：刘彬濠"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:嘉宾曲目1",
+   "work_ids": [
+    "work:嘉宾曲目1"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:嘉宾曲目1"
+   ]
   },
   {
    "title": "嘉宾曲目2",
@@ -9900,9 +10245,14 @@
      "note": "嘉宾：李彦锋（厦大本地嘉宾）"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:嘉宾曲目2",
+   "work_ids": [
+    "work:嘉宾曲目2"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:嘉宾曲目2"
+   ]
   },
   {
    "title": "知晓",
@@ -9964,6 +10314,9 @@
     }
    ],
    "work_id": "work:知晓",
+   "work_ids": [
+    "work:知晓"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:知晓"
@@ -10020,6 +10373,9 @@
     }
    ],
    "work_id": "work:你",
+   "work_ids": [
+    "work:你"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:你"
@@ -10075,9 +10431,14 @@
      "note": "嘉宾：周艺轩"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:嘉宾曲目",
+   "work_ids": [
+    "work:嘉宾曲目"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:嘉宾曲目"
+   ]
   },
   {
    "title": "南屏晚钟",
@@ -10121,6 +10482,9 @@
     }
    ],
    "work_id": "work:南屏晚钟",
+   "work_ids": [
+    "work:南屏晚钟"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:南屏晚钟"
@@ -10167,9 +10531,14 @@
      "note": "互动环节"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:生日快乐",
+   "work_ids": [
+    "work:生日快乐"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:生日快乐"
+   ]
   },
   {
    "title": "Crystal Store",
@@ -10204,6 +10573,9 @@
     }
    ],
    "work_id": "work:Crystal Store",
+   "work_ids": [
+    "work:Crystal Store"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:Crystal Store"
@@ -10241,9 +10613,14 @@
      "note": "点歌环节"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:在水一方",
+   "work_ids": [
+    "work:在水一方"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:在水一方"
+   ]
   },
   {
    "title": "夜来香",
@@ -10277,9 +10654,14 @@
      "note": "清唱；"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:夜来香",
+   "work_ids": [
+    "work:夜来香"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:夜来香"
+   ]
   },
   {
    "title": "山楂树",
@@ -10314,6 +10696,9 @@
     }
    ],
    "work_id": "work:山楂树",
+   "work_ids": [
+    "work:山楂树"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:山楂树"
@@ -10351,9 +10736,14 @@
      "note": "点歌环节，额外加唱"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:往日时光",
+   "work_ids": [
+    "work:往日时光"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:往日时光"
+   ]
   },
   {
    "title": "情网",
@@ -10387,9 +10777,14 @@
      "note": "网友总结：同一首歌现场唱了多遍，区分版次（情网第二遍）"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:情网",
+   "work_ids": [
+    "work:情网"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:情网"
+   ]
   },
   {
    "title": "我要你",
@@ -10424,6 +10819,9 @@
     }
    ],
    "work_id": "work:我要你",
+   "work_ids": [
+    "work:我要你"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:我要你"
@@ -10461,9 +10859,14 @@
      "note": "互动环节；"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:生日快乐歌",
+   "work_ids": [
+    "work:生日快乐歌"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:生日快乐歌"
+   ]
   },
   {
    "title": "等一等昨天",
@@ -10498,6 +10901,9 @@
     }
    ],
    "work_id": "work:等一等昨天",
+   "work_ids": [
+    "work:等一等昨天"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:等一等昨天"
@@ -10526,9 +10932,14 @@
      "note": "卡朋特经典"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:Yesterday Once More",
+   "work_ids": [
+    "work:Yesterday Once More"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:Yesterday Once More"
+   ]
   },
   {
    "title": "一生中最爱",
@@ -10554,6 +10965,9 @@
     }
    ],
    "work_id": "work:一生中最爱",
+   "work_ids": [
+    "work:一生中最爱"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:一生中最爱"
@@ -10583,6 +10997,9 @@
     }
    ],
    "work_id": "work:光阴的故事",
+   "work_ids": [
+    "work:光阴的故事"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:光阴的故事"
@@ -10612,6 +11029,9 @@
     }
    ],
    "work_id": "work:再回首",
+   "work_ids": [
+    "work:再回首"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:再回首"
@@ -10641,6 +11061,9 @@
     }
    ],
    "work_id": "work:再见，我的爱人",
+   "work_ids": [
+    "work:再见，我的爱人"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:再见，我的爱人"
@@ -10670,6 +11093,9 @@
     }
    ],
    "work_id": "work:叶塞尼亚",
+   "work_ids": [
+    "work:叶塞尼亚"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:叶塞尼亚"
@@ -10699,6 +11125,9 @@
     }
    ],
    "work_id": "work:多听有益",
+   "work_ids": [
+    "work:多听有益"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:多听有益"
@@ -10727,9 +11156,14 @@
      "note": "收尾曲"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:夜色",
+   "work_ids": [
+    "work:夜色"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:夜色"
+   ]
   },
   {
    "title": "女人花+水中花",
@@ -10755,8 +11189,15 @@
     }
    ],
    "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_ids": [
+    "work:女人花",
+    "work:水中花"
+   ],
+   "work_match": "medley",
+   "work_candidates": [
+    "work:女人花",
+    "work:水中花"
+   ]
   },
   {
    "title": "小毛驴",
@@ -10782,6 +11223,9 @@
     }
    ],
    "work_id": "work:小毛驴",
+   "work_ids": [
+    "work:小毛驴"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:小毛驴"
@@ -10811,6 +11255,9 @@
     }
    ],
    "work_id": "work:平凡又美好的晚上",
+   "work_ids": [
+    "work:平凡又美好的晚上"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:平凡又美好的晚上"
@@ -10839,9 +11286,14 @@
      "note": "点歌环节（原名「日文歌片段」，实为《恋人》）"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:恋人",
+   "work_ids": [
+    "work:恋人"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:恋人"
+   ]
   },
   {
    "title": "慢慢喜欢你",
@@ -10867,6 +11319,9 @@
     }
    ],
    "work_id": "work:慢慢喜欢你",
+   "work_ids": [
+    "work:慢慢喜欢你"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:慢慢喜欢你"
@@ -10895,9 +11350,14 @@
      "note": "点歌/返场"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:我只在乎你",
+   "work_ids": [
+    "work:我只在乎你"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:我只在乎你"
+   ]
   },
   {
    "title": "敖包相会",
@@ -10922,9 +11382,14 @@
      "note": "点歌环节（当地特色合唱）"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:敖包相会",
+   "work_ids": [
+    "work:敖包相会"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:敖包相会"
+   ]
   },
   {
    "title": "明月千里寄相思",
@@ -10949,9 +11414,14 @@
      "note": "本场第16首；点歌，已确认；"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:明月千里寄相思",
+   "work_ids": [
+    "work:明月千里寄相思"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:明月千里寄相思"
+   ]
   },
   {
    "title": "月亮代表我的心",
@@ -10976,9 +11446,14 @@
      "note": "中场铁铁大合唱（中秋应景）；"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:月亮代表我的心",
+   "work_ids": [
+    "work:月亮代表我的心"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:月亮代表我的心"
+   ]
   },
   {
    "title": "月圆花好",
@@ -11004,6 +11479,9 @@
     }
    ],
    "work_id": "work:月圆花好",
+   "work_ids": [
+    "work:月圆花好"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:月圆花好"
@@ -11033,6 +11511,9 @@
     }
    ],
    "work_id": "work:游离",
+   "work_ids": [
+    "work:游离"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:游离"
@@ -11061,9 +11542,14 @@
      "note": "生日场点歌"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:漂洋过海来看你",
+   "work_ids": [
+    "work:漂洋过海来看你"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:漂洋过海来看你"
+   ]
   },
   {
    "title": "红豆",
@@ -11089,6 +11575,9 @@
     }
    ],
    "work_id": "work:红豆",
+   "work_ids": [
+    "work:红豆"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:红豆"
@@ -11117,9 +11606,14 @@
      "note": "点歌环节，3.7/3.8两场均有"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:美酒加咖啡",
+   "work_ids": [
+    "work:美酒加咖啡"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:美酒加咖啡"
+   ]
   },
   {
    "title": "遇见",
@@ -11144,9 +11638,14 @@
      "note": "本场第17首；点歌环节；"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:遇见",
+   "work_ids": [
+    "work:遇见"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:遇见"
+   ]
   },
   {
    "title": "重庆野玫瑰",
@@ -11172,6 +11671,9 @@
     }
    ],
    "work_id": "work:重庆野玫瑰",
+   "work_ids": [
+    "work:重庆野玫瑰"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:重庆野玫瑰"
@@ -11200,9 +11702,14 @@
      "note": "点歌环节"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:野狼disco",
+   "work_ids": [
+    "work:野狼disco"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:野狼disco"
+   ]
   },
   {
    "title": "静止了的夜晚",
@@ -11228,6 +11735,9 @@
     }
    ],
    "work_id": "work:静止了的夜晚",
+   "work_ids": [
+    "work:静止了的夜晚"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:静止了的夜晚"
@@ -11247,9 +11757,14 @@
      "note": "嘉宾：翟李朔天"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:DI DA DI",
+   "work_ids": [
+    "work:DI DA DI"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:DI DA DI"
+   ]
   },
   {
    "title": "Don't Break My Heart",
@@ -11265,9 +11780,14 @@
      "note": "点歌环节"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:Don't Break My Heart",
+   "work_ids": [
+    "work:Don't Break My Heart"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:Don't Break My Heart"
+   ]
   },
   {
    "title": "Fly Me to the Moon",
@@ -11283,9 +11803,14 @@
      "note": "本场第15首；点歌，已确认；"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:Fly Me to the Moon",
+   "work_ids": [
+    "work:Fly Me to the Moon"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:Fly Me to the Moon"
+   ]
   },
   {
    "title": "Love Me Tender",
@@ -11302,6 +11827,9 @@
     }
    ],
    "work_id": "work:Love Me Tender",
+   "work_ids": [
+    "work:Love Me Tender"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:Love Me Tender"
@@ -11321,9 +11849,14 @@
      "note": "嘉宾：金圣权"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:Nature Boy",
+   "work_ids": [
+    "work:Nature Boy"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:Nature Boy"
+   ]
   },
   {
    "title": "S'Wonderful",
@@ -11339,9 +11872,14 @@
      "note": "嘉宾：金圣权"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:S'Wonderful",
+   "work_ids": [
+    "work:S'Wonderful"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:S'Wonderful"
+   ]
   },
   {
    "title": "Yes or No",
@@ -11357,9 +11895,14 @@
      "note": "本场第16首；点歌·全场蹦迪；"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:Yes or No",
+   "work_ids": [
+    "work:Yes or No"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:Yes or No"
+   ]
   },
   {
    "title": "一帘幽梦",
@@ -11375,9 +11918,14 @@
      "note": "加唱曲目"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:一帘幽梦",
+   "work_ids": [
+    "work:一帘幽梦"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:一帘幽梦"
+   ]
   },
   {
    "title": "一江水",
@@ -11393,9 +11941,14 @@
      "note": "嘉宾：贾凡"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:一江水",
+   "work_ids": [
+    "work:一江水"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:一江水"
+   ]
   },
   {
    "title": "三个人的晚餐",
@@ -11411,9 +11964,14 @@
      "note": "本场第15首；点歌环节"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:三个人的晚餐",
+   "work_ids": [
+    "work:三个人的晚餐"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:三个人的晚餐"
+   ]
   },
   {
    "title": "下沉",
@@ -11430,6 +11988,9 @@
     }
    ],
    "work_id": "work:下沉",
+   "work_ids": [
+    "work:下沉"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:下沉"
@@ -11450,6 +12011,9 @@
     }
    ],
    "work_id": "work:不需要结果",
+   "work_ids": [
+    "work:不需要结果"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:不需要结果"
@@ -11469,9 +12033,14 @@
      "note": "本场第17首；点歌；"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:世界赠予我的",
+   "work_ids": [
+    "work:世界赠予我的"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:世界赠予我的"
+   ]
   },
   {
    "title": "东方之珠",
@@ -11487,9 +12056,14 @@
      "note": "中场观众合唱"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:东方之珠",
+   "work_ids": [
+    "work:东方之珠"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:东方之珠"
+   ]
   },
   {
    "title": "两只老虎",
@@ -11505,9 +12079,14 @@
      "note": "点歌环节"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:两只老虎",
+   "work_ids": [
+    "work:两只老虎"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:两只老虎"
+   ]
   },
   {
    "title": "中场休息15分钟",
@@ -11523,9 +12102,14 @@
      "note": "场次说明"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:中场休息15分钟",
+   "work_ids": [
+    "work:中场休息15分钟"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:中场休息15分钟"
+   ]
   },
   {
    "title": "为爱痴狂",
@@ -11541,9 +12125,14 @@
      "note": "点歌环节"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:为爱痴狂",
+   "work_ids": [
+    "work:为爱痴狂"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:为爱痴狂"
+   ]
   },
   {
    "title": "乌兰巴托的夜",
@@ -11559,9 +12148,14 @@
      "note": "点歌/返场"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:乌兰巴托的夜",
+   "work_ids": [
+    "work:乌兰巴托的夜"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:乌兰巴托的夜"
+   ]
   },
   {
    "title": "乌兰巴托的夜晚",
@@ -11578,6 +12172,9 @@
     }
    ],
    "work_id": "work:乌兰巴托的夜晚",
+   "work_ids": [
+    "work:乌兰巴托的夜晚"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:乌兰巴托的夜晚"
@@ -11597,9 +12194,14 @@
      "note": "点歌环节"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:乡恋",
+   "work_ids": [
+    "work:乡恋"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:乡恋"
+   ]
   },
   {
    "title": "云与海",
@@ -11616,6 +12218,9 @@
     }
    ],
    "work_id": "work:云与海",
+   "work_ids": [
+    "work:云与海"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:云与海"
@@ -11635,9 +12240,14 @@
      "note": "本场第18首；点歌环节；"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:亲爱的小孩",
+   "work_ids": [
+    "work:亲爱的小孩"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:亲爱的小孩"
+   ]
   },
   {
    "title": "人说山西好风光",
@@ -11653,9 +12263,14 @@
      "note": "点歌环节，山西民歌"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:人说山西好风光",
+   "work_ids": [
+    "work:人说山西好风光"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:人说山西好风光"
+   ]
   },
   {
    "title": "人间",
@@ -11671,9 +12286,14 @@
      "note": "点歌环节"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:人间",
+   "work_ids": [
+    "work:人间"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:人间"
+   ]
   },
   {
    "title": "今夜无人入睡",
@@ -11689,9 +12309,14 @@
      "note": "嘉宾：马佳"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:今夜无人入睡",
+   "work_ids": [
+    "work:今夜无人入睡"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:今夜无人入睡"
+   ]
   },
   {
    "title": "今宵多珍重",
@@ -11707,9 +12332,14 @@
      "note": "加唱曲目"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:今宵多珍重",
+   "work_ids": [
+    "work:今宵多珍重"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:今宵多珍重"
+   ]
   },
   {
    "title": "何日君再来",
@@ -11725,9 +12355,14 @@
      "note": "点歌环节"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:何日君再来",
+   "work_ids": [
+    "work:何日君再来"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:何日君再来"
+   ]
   },
   {
    "title": "你快乐所以我快乐",
@@ -11743,9 +12378,14 @@
      "note": "本场第16首；点歌；"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:你快乐所以我快乐",
+   "work_ids": [
+    "work:你快乐所以我快乐"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:你快乐所以我快乐"
+   ]
   },
   {
    "title": "你怎么舍得我难过",
@@ -11761,9 +12401,14 @@
      "note": "本场第17首；点歌；"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:你怎么舍得我难过",
+   "work_ids": [
+    "work:你怎么舍得我难过"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:你怎么舍得我难过"
+   ]
   },
   {
    "title": "你的样子",
@@ -11779,9 +12424,14 @@
      "note": "点歌环节"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:你的样子",
+   "work_ids": [
+    "work:你的样子"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:你的样子"
+   ]
   },
   {
    "title": "你眼里的星光",
@@ -11797,9 +12447,14 @@
      "note": "嘉宾：翟李朔天"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:你眼里的星光",
+   "work_ids": [
+    "work:你眼里的星光"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:你眼里的星光"
+   ]
   },
   {
    "title": "偿还",
@@ -11815,9 +12470,14 @@
      "note": "点歌环节"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:偿还",
+   "work_ids": [
+    "work:偿还"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:偿还"
+   ]
   },
   {
    "title": "光之心",
@@ -11833,9 +12493,14 @@
      "note": "即兴合唱：王晰、廖佳琳、石凯（梅溪湖回忆）"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:光之心",
+   "work_ids": [
+    "work:光之心"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:光之心"
+   ]
   },
   {
    "title": "军港之夜",
@@ -11852,6 +12517,9 @@
     }
    ],
    "work_id": "work:军港之夜",
+   "work_ids": [
+    "work:军港之夜"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:军港之夜"
@@ -11871,9 +12539,14 @@
      "note": "嘉宾串烧"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:冬天里的一把火",
+   "work_ids": [
+    "work:冬天里的一把火"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:冬天里的一把火"
+   ]
   },
   {
    "title": "凄美地",
@@ -11890,6 +12563,9 @@
     }
    ],
    "work_id": "work:凄美地",
+   "work_ids": [
+    "work:凄美地"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:凄美地"
@@ -11909,9 +12585,14 @@
      "note": "点歌环节"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:凡人歌",
+   "work_ids": [
+    "work:凡人歌"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:凡人歌"
+   ]
   },
   {
    "title": "北国之春",
@@ -11927,9 +12608,14 @@
      "note": "本场第16首；点歌环节；"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:北国之春",
+   "work_ids": [
+    "work:北国之春"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:北国之春"
+   ]
   },
   {
    "title": "十年",
@@ -11945,9 +12631,14 @@
      "note": "本场第17首；点歌；"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:十年",
+   "work_ids": [
+    "work:十年"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:十年"
+   ]
   },
   {
    "title": "千万次的问",
@@ -11963,9 +12654,14 @@
      "note": "本场第16首；点歌环节，饭拍已确认；"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:千万次的问",
+   "work_ids": [
+    "work:千万次的问"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:千万次的问"
+   ]
   },
   {
    "title": "千言万语",
@@ -11982,6 +12678,9 @@
     }
    ],
    "work_id": "work:千言万语",
+   "work_ids": [
+    "work:千言万语"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:千言万语"
@@ -12001,9 +12700,14 @@
      "note": "海口站限定，海边城市特色"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:南海姑娘",
+   "work_ids": [
+    "work:南海姑娘"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:南海姑娘"
+   ]
   },
   {
    "title": "原来你也在这里",
@@ -12019,9 +12723,14 @@
      "note": "本场第18首；点歌；"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:原来你也在这里",
+   "work_ids": [
+    "work:原来你也在这里"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:原来你也在这里"
+   ]
   },
   {
    "title": "只要有你",
@@ -12037,9 +12746,14 @@
      "note": "嘉宾合唱：张瑶"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:只要有你",
+   "work_ids": [
+    "work:只要有你"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:只要有你"
+   ]
   },
   {
    "title": "可爱的一朵玫瑰花",
@@ -12055,9 +12769,14 @@
      "note": "点歌环节"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:可爱的一朵玫瑰花",
+   "work_ids": [
+    "work:可爱的一朵玫瑰花"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:可爱的一朵玫瑰花"
+   ]
   },
   {
    "title": "听海",
@@ -12073,9 +12792,14 @@
      "note": "本场第18首；点歌环节，B站纯享版已确认（2:40）；"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:听海",
+   "work_ids": [
+    "work:听海"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:听海"
+   ]
   },
   {
    "title": "嘎达梅林",
@@ -12091,9 +12815,14 @@
      "note": "即兴"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:嘎达梅林",
+   "work_ids": [
+    "work:嘎达梅林"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:嘎达梅林"
+   ]
   },
   {
    "title": "嘴巴嘟嘟",
@@ -12109,9 +12838,14 @@
      "note": "点歌环节串烧"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:嘴巴嘟嘟",
+   "work_ids": [
+    "work:嘴巴嘟嘟"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:嘴巴嘟嘟"
+   ]
   },
   {
    "title": "囚鸟",
@@ -12127,9 +12861,14 @@
      "note": "本场第17首；点歌；"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:囚鸟",
+   "work_ids": [
+    "work:囚鸟"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:囚鸟"
+   ]
   },
   {
    "title": "四季歌",
@@ -12145,9 +12884,14 @@
      "note": "点歌环节"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:四季歌",
+   "work_ids": [
+    "work:四季歌"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:四季歌"
+   ]
   },
   {
    "title": "在梵高的星空下",
@@ -12163,9 +12907,14 @@
      "note": "嘉宾：翟李朔天"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:在梵高的星空下",
+   "work_ids": [
+    "work:在梵高的星空下"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:在梵高的星空下"
+   ]
   },
   {
    "title": "城里的月光",
@@ -12182,6 +12931,9 @@
     }
    ],
    "work_id": "work:城里的月光",
+   "work_ids": [
+    "work:城里的月光"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:城里的月光"
@@ -12201,9 +12953,14 @@
      "note": "清唱；"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:夜上海",
+   "work_ids": [
+    "work:夜上海"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:夜上海"
+   ]
   },
   {
    "title": "夜半歌声",
@@ -12220,6 +12977,9 @@
     }
    ],
    "work_id": "work:夜半歌声",
+   "work_ids": [
+    "work:夜半歌声"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:夜半歌声"
@@ -12239,9 +12999,14 @@
      "note": "点歌环节（广西民歌特色）"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:大地飞歌",
+   "work_ids": [
+    "work:大地飞歌"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:大地飞歌"
+   ]
   },
   {
    "title": "大海啊故乡",
@@ -12257,9 +13022,14 @@
      "note": "本场第17首；点歌；"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:大海啊故乡",
+   "work_ids": [
+    "work:大海啊故乡"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:大海啊故乡"
+   ]
   },
   {
    "title": "大眼睛",
@@ -12275,9 +13045,14 @@
      "note": "嘉宾：翟李朔天"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:大眼睛",
+   "work_ids": [
+    "work:大眼睛"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:大眼睛"
+   ]
   },
   {
    "title": "天边",
@@ -12293,9 +13068,14 @@
      "note": "点歌环节"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:天边",
+   "work_ids": [
+    "work:天边"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:天边"
+   ]
   },
   {
    "title": "天黑黑",
@@ -12311,9 +13091,14 @@
      "note": "本场第18首；点歌；"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:天黑黑",
+   "work_ids": [
+    "work:天黑黑"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:天黑黑"
+   ]
   },
   {
    "title": "奉献",
@@ -12329,9 +13114,14 @@
      "note": "本场第18首；点歌；"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:奉献",
+   "work_ids": [
+    "work:奉献"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:奉献"
+   ]
   },
   {
    "title": "女人花",
@@ -12348,6 +13138,9 @@
     }
    ],
    "work_id": "work:女人花",
+   "work_ids": [
+    "work:女人花"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:女人花"
@@ -12367,9 +13160,14 @@
      "note": "点歌环节"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:女儿情",
+   "work_ids": [
+    "work:女儿情"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:女儿情"
+   ]
   },
   {
    "title": "好久不见",
@@ -12385,9 +13183,14 @@
      "note": "本场第16首；点歌；"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:好久不见",
+   "work_ids": [
+    "work:好久不见"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:好久不见"
+   ]
   },
   {
    "title": "好好说再见",
@@ -12404,6 +13207,9 @@
     }
    ],
    "work_id": "work:好好说再见",
+   "work_ids": [
+    "work:好好说再见"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:好好说再见"
@@ -12423,9 +13229,14 @@
      "note": "嘉宾即兴"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:妈妈咪呀",
+   "work_ids": [
+    "work:妈妈咪呀"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:妈妈咪呀"
+   ]
   },
   {
    "title": "宝贝",
@@ -12441,9 +13252,14 @@
      "note": "点歌环节，重庆专属"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:宝贝",
+   "work_ids": [
+    "work:宝贝"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:宝贝"
+   ]
   },
   {
    "title": "小星星",
@@ -12459,9 +13275,14 @@
      "note": "点歌环节串烧"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:小星星",
+   "work_ids": [
+    "work:小星星"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:小星星"
+   ]
   },
   {
    "title": "小燕子",
@@ -12477,9 +13298,14 @@
      "note": "点歌环节"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:小燕子",
+   "work_ids": [
+    "work:小燕子"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:小燕子"
+   ]
   },
   {
    "title": "当爱已成往事",
@@ -12496,6 +13322,9 @@
     }
    ],
    "work_id": "work:当爱已成往事",
+   "work_ids": [
+    "work:当爱已成往事"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:当爱已成往事"
@@ -12515,9 +13344,14 @@
      "note": "嘉宾：翟李朔天"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:得不到的爱情",
+   "work_ids": [
+    "work:得不到的爱情"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:得不到的爱情"
+   ]
   },
   {
    "title": "微风细雨",
@@ -12534,6 +13368,9 @@
     }
    ],
    "work_id": "work:微风细雨",
+   "work_ids": [
+    "work:微风细雨"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:微风细雨"
@@ -12553,9 +13390,14 @@
      "note": "本场第17首；点歌；"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:心有独钟",
+   "work_ids": [
+    "work:心有独钟"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:心有独钟"
+   ]
   },
   {
    "title": "心脏",
@@ -12571,9 +13413,14 @@
      "note": "嘉宾：李彦锋"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:心脏",
+   "work_ids": [
+    "work:心脏"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:心脏"
+   ]
   },
   {
    "title": "恋曲1990",
@@ -12589,9 +13436,14 @@
      "note": "本场第16首；点歌；"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:恋曲1990",
+   "work_ids": [
+    "work:恋曲1990"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:恋曲1990"
+   ]
   },
   {
    "title": "恋爱百分百",
@@ -12607,9 +13459,14 @@
      "note": "嘉宾：翟李朔天"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:恋爱百分百",
+   "work_ids": [
+    "work:恋爱百分百"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:恋爱百分百"
+   ]
   },
   {
    "title": "恭喜发财",
@@ -12625,9 +13482,14 @@
      "note": "全场观众演唱·跨年互动；"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:恭喜发财",
+   "work_ids": [
+    "work:恭喜发财"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:恭喜发财"
+   ]
   },
   {
    "title": "恰似你的温柔",
@@ -12643,9 +13505,14 @@
      "note": "点歌环节"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:恰似你的温柔",
+   "work_ids": [
+    "work:恰似你的温柔"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:恰似你的温柔"
+   ]
   },
   {
    "title": "恼人的秋风",
@@ -12661,9 +13528,14 @@
      "note": "嘉宾串烧"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:恼人的秋风",
+   "work_ids": [
+    "work:恼人的秋风"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:恼人的秋风"
+   ]
   },
   {
    "title": "情人",
@@ -12679,9 +13551,14 @@
      "note": "点歌环节，粤语即兴"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:情人",
+   "work_ids": [
+    "work:情人"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:情人"
+   ]
   },
   {
    "title": "情歌",
@@ -12697,9 +13574,14 @@
      "note": "本场第16首；点歌；"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:情歌",
+   "work_ids": [
+    "work:情歌"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:情歌"
+   ]
   },
   {
    "title": "我",
@@ -12715,9 +13597,14 @@
      "note": "嘉宾：贾凡"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:我",
+   "work_ids": [
+    "work:我"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:我"
+   ]
   },
   {
    "title": "我不再爱你",
@@ -12733,9 +13620,14 @@
      "note": "嘉宾：蔡尧"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:我不再爱你",
+   "work_ids": [
+    "work:我不再爱你"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:我不再爱你"
+   ]
   },
   {
    "title": "我变了我没变",
@@ -12751,9 +13643,14 @@
      "note": "本场第18首；点歌；"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:我变了我没变",
+   "work_ids": [
+    "work:我变了我没变"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:我变了我没变"
+   ]
   },
   {
    "title": "我可以抱你吗",
@@ -12770,6 +13667,9 @@
     }
    ],
    "work_id": "work:我可以抱你吗",
+   "work_ids": [
+    "work:我可以抱你吗"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:我可以抱你吗"
@@ -12790,6 +13690,9 @@
     }
    ],
    "work_id": "work:我和我的祖国",
+   "work_ids": [
+    "work:我和我的祖国"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:我和我的祖国"
@@ -12809,9 +13712,14 @@
      "note": "本场第15首；点歌环节；"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:我曾用心爱着你",
+   "work_ids": [
+    "work:我曾用心爱着你"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:我曾用心爱着你"
+   ]
   },
   {
    "title": "把悲伤留给自己",
@@ -12827,9 +13735,14 @@
      "note": "本场第17首；点歌环节，B站纯享版已确认（1:58）；"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:把悲伤留给自己",
+   "work_ids": [
+    "work:把悲伤留给自己"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:把悲伤留给自己"
+   ]
   },
   {
    "title": "抗风桐",
@@ -12846,6 +13759,9 @@
     }
    ],
    "work_id": "work:抗风桐",
+   "work_ids": [
+    "work:抗风桐"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:抗风桐"
@@ -12865,9 +13781,14 @@
      "note": "本场第16首；点歌；"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:敕勒歌",
+   "work_ids": [
+    "work:敕勒歌"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:敕勒歌"
+   ]
   },
   {
    "title": "新不了情",
@@ -12884,6 +13805,9 @@
     }
    ],
    "work_id": "work:新不了情",
+   "work_ids": [
+    "work:新不了情"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:新不了情"
@@ -12903,9 +13827,14 @@
      "note": "全场观众演唱·跨年互动；"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:新年好",
+   "work_ids": [
+    "work:新年好"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:新年好"
+   ]
   },
   {
    "title": "旋木",
@@ -12921,9 +13850,14 @@
      "note": "点歌环节"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:旋木",
+   "work_ids": [
+    "work:旋木"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:旋木"
+   ]
   },
   {
    "title": "无与伦比的美丽",
@@ -12939,9 +13873,14 @@
      "note": "点歌环节（收官场三首连唱）"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:无与伦比的美丽",
+   "work_ids": [
+    "work:无与伦比的美丽"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:无与伦比的美丽"
+   ]
   },
   {
    "title": "是你",
@@ -12958,6 +13897,9 @@
     }
    ],
    "work_id": "work:是你",
+   "work_ids": [
+    "work:是你"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:是你"
@@ -12977,9 +13919,14 @@
      "note": "本场第18首；点歌；"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:是否",
+   "work_ids": [
+    "work:是否"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:是否"
+   ]
   },
   {
    "title": "晚婚",
@@ -12995,9 +13942,14 @@
      "note": "本场第17首；点歌；"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:晚婚",
+   "work_ids": [
+    "work:晚婚"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:晚婚"
+   ]
   },
   {
    "title": "晚风",
@@ -13014,6 +13966,9 @@
     }
    ],
    "work_id": "work:晚风",
+   "work_ids": [
+    "work:晚风"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:晚风"
@@ -13034,6 +13989,9 @@
     }
    ],
    "work_id": "work:月弯弯",
+   "work_ids": [
+    "work:月弯弯"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:月弯弯"
@@ -13054,6 +14012,9 @@
     }
    ],
    "work_id": "work:月牙湾",
+   "work_ids": [
+    "work:月牙湾"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:月牙湾"
@@ -13073,9 +14034,14 @@
      "note": "点歌环节"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:朋友别哭",
+   "work_ids": [
+    "work:朋友别哭"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:朋友别哭"
+   ]
   },
   {
    "title": "朝凤",
@@ -13092,6 +14058,9 @@
     }
    ],
    "work_id": "work:朝凤",
+   "work_ids": [
+    "work:朝凤"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:朝凤"
@@ -13111,9 +14080,14 @@
      "note": "本场第14首；点歌环节，4K字幕饭拍已确认；"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:梦一场",
+   "work_ids": [
+    "work:梦一场"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:梦一场"
+   ]
   },
   {
    "title": "梦醒时分",
@@ -13129,9 +14103,14 @@
      "note": "本场第15首；点歌环节；"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:梦醒时分",
+   "work_ids": [
+    "work:梦醒时分"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:梦醒时分"
+   ]
   },
   {
    "title": "梦里水乡",
@@ -13147,9 +14126,14 @@
      "note": "本场第16首；点歌；"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:梦里水乡",
+   "work_ids": [
+    "work:梦里水乡"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:梦里水乡"
+   ]
   },
   {
    "title": "注：3月8日为加场，开票即秒空",
@@ -13165,9 +14149,14 @@
      "note": "场次备注"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:注：3月8日为加场，开票即秒空",
+   "work_ids": [
+    "work:注：3月8日为加场，开票即秒空"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:注：3月8日为加场，开票即秒空"
+   ]
   },
   {
    "title": "注：北京站完整点歌单资料有限，以上为核心固定曲目",
@@ -13183,9 +14172,14 @@
      "note": "资料备注"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:注：北京站完整点歌单资料有限，以上为核心固定曲目",
+   "work_ids": [
+    "work:注：北京站完整点歌单资料有限，以上为核心固定曲目"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:注：北京站完整点歌单资料有限，以上为核心固定曲目"
+   ]
   },
   {
    "title": "注：南京站为二巡收官场，恰逢王晰生日前后，有生日彩蛋和纪念品赠送",
@@ -13201,9 +14195,14 @@
      "note": "场次备注"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:注：南京站为二巡收官场，恰逢王晰生日前后，有生日彩蛋和纪念品赠送",
+   "work_ids": [
+    "work:注：南京站为二巡收官场，恰逢王晰生日前后，有生日彩蛋和纪念品赠送"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:注：南京站为二巡收官场，恰逢王晰生日前后，有生日彩蛋和纪念品赠送"
+   ]
   },
   {
    "title": "注：南宁站恰逢鼓手大为生日，全场合唱生日歌",
@@ -13219,9 +14218,14 @@
      "note": "场次备注"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:注：南宁站恰逢鼓手大为生日，全场合唱生日歌",
+   "work_ids": [
+    "work:注：南宁站恰逢鼓手大为生日，全场合唱生日歌"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:注：南宁站恰逢鼓手大为生日，全场合唱生日歌"
+   ]
   },
   {
    "title": "注：宁波站场馆为宁波文化广场大剧院，是二巡倒数第二站",
@@ -13237,9 +14241,14 @@
      "note": "场次备注"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:注：宁波站场馆为宁波文化广场大剧院，是二巡倒数第二站",
+   "work_ids": [
+    "work:注：宁波站场馆为宁波文化广场大剧院，是二巡倒数第二站"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:注：宁波站场馆为宁波文化广场大剧院，是二巡倒数第二站"
+   ]
   },
   {
    "title": "注：武汉站是二巡官方完整披露歌单的场次，可作为二巡标准歌单参考",
@@ -13255,9 +14264,14 @@
      "note": "场次备注"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:注：武汉站是二巡官方完整披露歌单的场次，可作为二巡标准歌单参考",
+   "work_ids": [
+    "work:注：武汉站是二巡官方完整披露歌单的场次，可作为二巡标准歌单参考"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:注：武汉站是二巡官方完整披露歌单的场次，可作为二巡标准歌单参考"
+   ]
   },
   {
    "title": "注：长沙站在长沙音乐厅举办，声场极佳，被粉丝评价为\"录音综合素质最好的一场\"",
@@ -13273,9 +14287,14 @@
      "note": "场次备注"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:注：长沙站在长沙音乐厅举办，声场极佳，被粉丝评价为\"录音综合素质最好的一场\"",
+   "work_ids": [
+    "work:注：长沙站在长沙音乐厅举办，声场极佳，被粉丝评价为\"录音综合素质最好的一场\""
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:注：长沙站在长沙音乐厅举办，声场极佳，被粉丝评价为\"录音综合素质最好的一场\""
+   ]
   },
   {
    "title": "流着泪说分手",
@@ -13291,9 +14310,14 @@
      "note": "嘉宾：张瑶"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:流着泪说分手",
+   "work_ids": [
+    "work:流着泪说分手"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:流着泪说分手"
+   ]
   },
   {
    "title": "海然海然+嘎达梅林",
@@ -13310,8 +14334,15 @@
     }
    ],
    "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_ids": [
+    "work:嘎达梅林",
+    "work:海然海然"
+   ],
+   "work_match": "medley",
+   "work_candidates": [
+    "work:嘎达梅林",
+    "work:海然海然"
+   ]
   },
   {
    "title": "海阔天空",
@@ -13328,6 +14359,9 @@
     }
    ],
    "work_id": "work:海阔天空",
+   "work_ids": [
+    "work:海阔天空"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:海阔天空"
@@ -13347,9 +14381,14 @@
      "note": "嘉宾：简弘亦"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:深夜酒馆",
+   "work_ids": [
+    "work:深夜酒馆"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:深夜酒馆"
+   ]
   },
   {
    "title": "滚滚红尘",
@@ -13365,9 +14404,14 @@
      "note": "点歌环节"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:滚滚红尘",
+   "work_ids": [
+    "work:滚滚红尘"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:滚滚红尘"
+   ]
   },
   {
    "title": "漫长的告别",
@@ -13384,6 +14428,9 @@
     }
    ],
    "work_id": "work:漫长的告别",
+   "work_ids": [
+    "work:漫长的告别"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:漫长的告别"
@@ -13403,9 +14450,14 @@
      "note": "嘉宾：金天泽（星元）"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:爆裂",
+   "work_ids": [
+    "work:爆裂"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:爆裂"
+   ]
   },
   {
    "title": "爱",
@@ -13421,9 +14473,14 @@
      "note": "本场第17首；点歌环节；"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:爱",
+   "work_ids": [
+    "work:爱"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:爱"
+   ]
   },
   {
    "title": "爱情转移",
@@ -13439,9 +14496,14 @@
      "note": "本场第18首；点歌；"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:爱情转移",
+   "work_ids": [
+    "work:爱情转移"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:爱情转移"
+   ]
   },
   {
    "title": "爱的代价",
@@ -13458,6 +14520,9 @@
     }
    ],
    "work_id": "work:爱的代价",
+   "work_ids": [
+    "work:爱的代价"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:爱的代价"
@@ -13478,6 +14543,9 @@
     }
    ],
    "work_id": "work:爱的箴言",
+   "work_ids": [
+    "work:爱的箴言"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:爱的箴言"
@@ -13498,6 +14566,9 @@
     }
    ],
    "work_id": "work:牵手",
+   "work_ids": [
+    "work:牵手"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:牵手"
@@ -13517,9 +14588,14 @@
      "note": "点歌环节"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:独角戏",
+   "work_ids": [
+    "work:独角戏"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:独角戏"
+   ]
   },
   {
    "title": "生日特别环节",
@@ -13535,9 +14611,14 @@
      "note": ""
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:生日特别环节",
+   "work_ids": [
+    "work:生日特别环节"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:生日特别环节"
+   ]
   },
   {
    "title": "痒",
@@ -13553,9 +14634,14 @@
      "note": "点歌环节"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:痒",
+   "work_ids": [
+    "work:痒"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:痒"
+   ]
   },
   {
    "title": "白月光",
@@ -13571,9 +14657,14 @@
      "note": "点歌环节"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:白月光",
+   "work_ids": [
+    "work:白月光"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:白月光"
+   ]
   },
   {
    "title": "白鸽",
@@ -13589,9 +14680,14 @@
      "note": "点歌环节"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:白鸽",
+   "work_ids": [
+    "work:白鸽"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:白鸽"
+   ]
   },
   {
    "title": "直到世界的尽头",
@@ -13607,9 +14703,14 @@
      "note": "点歌环节"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:直到世界的尽头",
+   "work_ids": [
+    "work:直到世界的尽头"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:直到世界的尽头"
+   ]
   },
   {
    "title": "真的爱你",
@@ -13625,9 +14726,14 @@
      "note": "点歌/返场"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:真的爱你",
+   "work_ids": [
+    "work:真的爱你"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:真的爱你"
+   ]
   },
   {
    "title": "着魔",
@@ -13644,6 +14750,9 @@
     }
    ],
    "work_id": "work:着魔",
+   "work_ids": [
+    "work:着魔"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:着魔"
@@ -13663,9 +14772,14 @@
      "note": "点歌/返场；已入库 314kbps"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:矜持",
+   "work_ids": [
+    "work:矜持"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:矜持"
+   ]
   },
   {
    "title": "离人",
@@ -13681,9 +14795,14 @@
      "note": "本场第14首；点歌环节；"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:离人",
+   "work_ids": [
+    "work:离人"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:离人"
+   ]
   },
   {
    "title": "竹蜻蜓",
@@ -13699,9 +14818,14 @@
      "note": "点歌环节"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:竹蜻蜓",
+   "work_ids": [
+    "work:竹蜻蜓"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:竹蜻蜓"
+   ]
   },
   {
    "title": "红眼睛",
@@ -13717,9 +14841,14 @@
      "note": "嘉宾：李彦锋"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:红眼睛",
+   "work_ids": [
+    "work:红眼睛"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:红眼睛"
+   ]
   },
   {
    "title": "约定",
@@ -13735,9 +14864,14 @@
      "note": "本场第18首；点歌；"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:约定",
+   "work_ids": [
+    "work:约定"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:约定"
+   ]
   },
   {
    "title": "给电影人的情书",
@@ -13754,6 +14888,9 @@
     }
    ],
    "work_id": "work:给电影人的情书",
+   "work_ids": [
+    "work:给电影人的情书"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:给电影人的情书"
@@ -13773,9 +14910,14 @@
      "note": ""
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:给芒果唱生日快乐歌",
+   "work_ids": [
+    "work:给芒果唱生日快乐歌"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:给芒果唱生日快乐歌"
+   ]
   },
   {
    "title": "美丽的草原我的家",
@@ -13792,6 +14934,9 @@
     }
    ],
    "work_id": "work:美丽的草原我的家",
+   "work_ids": [
+    "work:美丽的草原我的家"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:美丽的草原我的家"
@@ -13811,9 +14956,14 @@
      "note": "本场第15首；点歌环节；"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:翠湖寒",
+   "work_ids": [
+    "work:翠湖寒"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:翠湖寒"
+   ]
   },
   {
    "title": "耶利亚女郎",
@@ -13829,9 +14979,14 @@
      "note": "本场第18首；点歌；"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:耶利亚女郎",
+   "work_ids": [
+    "work:耶利亚女郎"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:耶利亚女郎"
+   ]
   },
   {
    "title": "自然醒",
@@ -13847,9 +15002,14 @@
      "note": "嘉宾：蔡尧"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:自然醒",
+   "work_ids": [
+    "work:自然醒"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:自然醒"
+   ]
   },
   {
    "title": "至少还有你",
@@ -13866,6 +15026,9 @@
     }
    ],
    "work_id": "work:至少还有你",
+   "work_ids": [
+    "work:至少还有你"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:至少还有你"
@@ -13886,6 +15049,9 @@
     }
    ],
    "work_id": "work:船歌",
+   "work_ids": [
+    "work:船歌"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:船歌"
@@ -13906,8 +15072,15 @@
     }
    ],
    "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_ids": [
+    "work:茉莉花（图兰朵版",
+    "work:鲜花调版）"
+   ],
+   "work_match": "medley",
+   "work_candidates": [
+    "work:茉莉花（图兰朵版",
+    "work:鲜花调版）"
+   ]
   },
   {
    "title": "莫斯科郊外的晚上",
@@ -13923,9 +15096,14 @@
      "note": "点歌环节"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:莫斯科郊外的晚上",
+   "work_ids": [
+    "work:莫斯科郊外的晚上"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:莫斯科郊外的晚上"
+   ]
   },
   {
    "title": "葫芦娃",
@@ -13941,9 +15119,14 @@
      "note": "点歌环节"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:葫芦娃",
+   "work_ids": [
+    "work:葫芦娃"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:葫芦娃"
+   ]
   },
   {
    "title": "虫儿飞",
@@ -13959,9 +15142,14 @@
      "note": "点歌环节"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:虫儿飞",
+   "work_ids": [
+    "work:虫儿飞"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:虫儿飞"
+   ]
   },
   {
    "title": "袖手旁观",
@@ -13977,9 +15165,14 @@
      "note": "点歌环节"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:袖手旁观",
+   "work_ids": [
+    "work:袖手旁观"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:袖手旁观"
+   ]
   },
   {
    "title": "被遗忘的时光",
@@ -13996,6 +15189,9 @@
     }
    ],
    "work_id": "work:被遗忘的时光",
+   "work_ids": [
+    "work:被遗忘的时光"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:被遗忘的时光"
@@ -14015,9 +15211,14 @@
      "note": "点歌环节"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:让我欢喜让我忧",
+   "work_ids": [
+    "work:让我欢喜让我忧"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:让我欢喜让我忧"
+   ]
   },
   {
    "title": "读你",
@@ -14034,6 +15235,9 @@
     }
    ],
    "work_id": "work:读你",
+   "work_ids": [
+    "work:读你"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:读你"
@@ -14053,9 +15257,14 @@
      "note": "点歌环节"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:走过咖啡屋",
+   "work_ids": [
+    "work:走过咖啡屋"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:走过咖啡屋"
+   ]
   },
   {
    "title": "路过人间",
@@ -14071,9 +15280,14 @@
      "note": "点歌环节"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:路过人间",
+   "work_ids": [
+    "work:路过人间"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:路过人间"
+   ]
   },
   {
    "title": "轮换：加入Crystal Store于猫模狗样前；点歌环节《读你》",
@@ -14089,9 +15303,14 @@
      "note": "本场第总结首；"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:轮换：加入Crystal Store于猫模狗样前；点歌环节《读你》",
+   "work_ids": [
+    "work:轮换：加入Crystal Store于猫模狗样前；点歌环节《读你》"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:轮换：加入Crystal Store于猫模狗样前；点歌环节《读你》"
+   ]
   },
   {
    "title": "达尔文+駅+车站",
@@ -14108,8 +15327,17 @@
     }
    ],
    "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_ids": [
+    "work:车站",
+    "work:达尔文",
+    "work:駅"
+   ],
+   "work_match": "medley",
+   "work_candidates": [
+    "work:车站",
+    "work:达尔文",
+    "work:駅"
+   ]
   },
   {
    "title": "迷迭香",
@@ -14125,9 +15353,14 @@
      "note": "点歌环节"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:迷迭香",
+   "work_ids": [
+    "work:迷迭香"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:迷迭香"
+   ]
   },
   {
    "title": "邂逅回忆",
@@ -14143,9 +15376,14 @@
      "note": "嘉宾：金天泽（星元）"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:邂逅回忆",
+   "work_ids": [
+    "work:邂逅回忆"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:邂逅回忆"
+   ]
   },
   {
    "title": "那些花儿",
@@ -14161,9 +15399,14 @@
      "note": "点歌环节"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:那些花儿",
+   "work_ids": [
+    "work:那些花儿"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:那些花儿"
+   ]
   },
   {
    "title": "重游往昔",
@@ -14180,6 +15423,9 @@
     }
    ],
    "work_id": "work:重游往昔",
+   "work_ids": [
+    "work:重游往昔"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:重游往昔"
@@ -14200,6 +15446,9 @@
     }
    ],
    "work_id": "work:野百合也有春天",
+   "work_ids": [
+    "work:野百合也有春天"
+   ],
    "work_match": "single",
    "work_candidates": [
     "work:野百合也有春天"
@@ -14219,9 +15468,14 @@
      "note": "本场第16首；点歌环节"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:阿瓦尔古丽",
+   "work_ids": [
+    "work:阿瓦尔古丽"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:阿瓦尔古丽"
+   ]
   },
   {
    "title": "难忘今宵",
@@ -14237,9 +15491,14 @@
      "note": "点歌环节，即兴拜年"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:难忘今宵",
+   "work_ids": [
+    "work:难忘今宵"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:难忘今宵"
+   ]
   },
   {
    "title": "青藏高原",
@@ -14255,9 +15514,14 @@
      "note": "点歌环节，High C挑战"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:青藏高原",
+   "work_ids": [
+    "work:青藏高原"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:青藏高原"
+   ]
   },
   {
    "title": "饮酒歌",
@@ -14273,9 +15537,14 @@
      "note": "嘉宾：马佳"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:饮酒歌",
+   "work_ids": [
+    "work:饮酒歌"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:饮酒歌"
+   ]
   },
   {
    "title": "駅（车站日语版）",
@@ -14291,9 +15560,14 @@
      "note": "下半场第11位（首站单独演唱，非串烧）"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:駅（车站日语版）",
+   "work_ids": [
+    "work:駅（车站日语版）"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:駅（车站日语版）"
+   ]
   },
   {
    "title": "麋鹿王",
@@ -14309,9 +15583,14 @@
      "note": "点歌环节；嘉宾：石凯（独唱）"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:麋鹿王",
+   "work_ids": [
+    "work:麋鹿王"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:麋鹿王"
+   ]
   },
   {
    "title": "黄昏放牛",
@@ -14327,9 +15606,14 @@
      "note": "本场第15首；点歌环节，已确认（被要求唱了两遍！）；"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:黄昏放牛",
+   "work_ids": [
+    "work:黄昏放牛"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:黄昏放牛"
+   ]
   },
   {
    "title": "黄昏放牛（第二遍）",
@@ -14345,9 +15629,14 @@
      "note": "观众要求encore再唱一遍；"
     }
    ],
-   "work_id": null,
-   "work_match": "unresolved",
-   "work_candidates": []
+   "work_id": "work:黄昏放牛（第二遍）",
+   "work_ids": [
+    "work:黄昏放牛（第二遍）"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:黄昏放牛（第二遍）"
+   ]
   }
  ]
 }
