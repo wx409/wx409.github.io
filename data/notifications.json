@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-15 17:01:05",
+ "updated_at": "2026-12-15 21:00:47",
  "items": [
   {
    "time": "2026-09-04 14:00:52",
@@ -13683,6 +13683,32 @@
   },
   {
    "time": "2026-12-15 17:01:05",
+   "title": "⚠️ 自动更新失败：deploy_all 出错",
+   "content": "详情见 logs/ 目录",
+   "category": "通知"
+  },
+  {
+   "time": "2026-12-15 17:26:03",
+   "title": "热点雷达：命中 1 条（王晰相关）",
+   "content": "<p><b>B站 · 第21</b>：假如曼联上春晚<br><span style='color:#666'>王晰多次参与央视/卫视晚会。</span><br><a href='https://search.bilibili.com/all?keyword=%E5%81%87%E5%A6%82%E6%9B%BC%E8%81%94%E4%B8%8A%E6%98%A5%E6%99%9A'>查看热点</a></p><p style='color:#888'>规则：热词含「王晰」或桥接词（音乐剧/男低音/OST/央视/新疆/苏州…）；只提醒，不自动发。</p>",
+   "category": "热点雷达",
+   "source": "trend_watch"
+  },
+  {
+   "time": "2026-12-15 17:46:03",
+   "title": "热点雷达：命中 1 条（王晰相关）",
+   "content": "<p><b>B站 · 第12</b>：假如曼联上春晚<br><span style='color:#666'>王晰多次参与央视/卫视晚会。</span><br><a href='https://search.bilibili.com/all?keyword=%E5%81%87%E5%A6%82%E6%9B%BC%E8%81%94%E4%B8%8A%E6%98%A5%E6%99%9A'>查看热点</a></p><p style='color:#888'>规则：热词含「王晰」或桥接词（音乐剧/男低音/OST/央视/新疆/苏州…）；只提醒，不自动发。</p>",
+   "category": "热点雷达",
+   "source": "trend_watch"
+  },
+  {
+   "time": "2026-12-15 18:01:02",
+   "title": "⚠ 大屏数据超过 120 分钟未更新",
+   "content": "daemon 进程在（PID [46052]），但 dashboard_data.json 已 287.2 分钟未更新。可能正在全量采集（约 4 分钟）或卡住，请查看 （本机日志）。",
+   "category": "通知"
+  },
+  {
+   "time": "2026-12-15 21:00:47",
    "title": "⚠️ 自动更新失败：deploy_all 出错",
    "content": "详情见 logs/ 目录",
    "category": "通知"
