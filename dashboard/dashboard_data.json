@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-15 13:11",
+  "timestamp": "2026-12-15 18:07",
   "total": 315618,
   "success": 59005,
   "complete_rate": 18.7,
@@ -158563,7 +158563,7 @@
     ],
     "values": [
       174.5,
-      128.4,
+      133.4,
       126.8,
       116.2
     ],
@@ -166432,10 +166432,10 @@
     }
   ],
   "daily_listen_overview": {
-    "active_count": 9,
+    "active_count": 6,
     "total_tracked": 733,
-    "concentration_top3": 73.4,
-    "as_of": "2026-12-14",
+    "concentration_top3": 84.5,
+    "as_of": "2026-12-15",
     "too_small": true,
     "sample_tier": "small",
     "recent7_median_n": 11.0
@@ -166444,87 +166444,57 @@
     {
       "rank": 1,
       "song": "黎明前的黑暗",
-      "share_pct": 59.9,
-      "raw": 243.0,
-      "trend_pct": 13.6,
+      "share_pct": 63.1,
+      "raw": 574.0,
+      "trend_pct": 136.2,
       "trend_label": "up"
     },
     {
       "rank": 2,
       "song": "一生中最爱",
-      "share_pct": 7.1,
-      "raw": 29.0,
-      "trend_pct": -29.3,
-      "trend_label": "down"
+      "share_pct": 12.7,
+      "raw": 116.0,
+      "trend_pct": 300.0,
+      "trend_label": "up"
     },
     {
       "rank": 3,
       "song": "山楂树",
-      "share_pct": 6.4,
-      "raw": 26.0,
-      "trend_pct": 0.0,
-      "trend_label": "flat"
+      "share_pct": 8.7,
+      "raw": 79.0,
+      "trend_pct": 203.8,
+      "trend_label": "up"
     },
     {
       "rank": 4,
       "song": "月弯弯",
-      "share_pct": 5.9,
-      "raw": 24.0,
-      "trend_pct": 41.2,
+      "share_pct": 7.8,
+      "raw": 71.0,
+      "trend_pct": 195.8,
       "trend_label": "up"
     },
     {
       "rank": 5,
       "song": "Sound of Silence",
-      "share_pct": 5.7,
-      "raw": 23.0,
-      "trend_pct": 53.3,
+      "share_pct": 5.3,
+      "raw": 48.0,
+      "trend_pct": 108.7,
       "trend_label": "up"
     },
     {
       "rank": 6,
-      "song": "她真漂亮",
-      "share_pct": 5.2,
-      "raw": 21.0,
-      "trend_pct": 61.5,
-      "trend_label": "up"
-    },
-    {
-      "rank": 7,
-      "song": "在路上",
-      "share_pct": 5.2,
-      "raw": 21.0,
-      "trend_pct": -22.2,
-      "trend_label": "down"
-    },
-    {
-      "rank": 8,
-      "song": "哭砂",
-      "share_pct": 3.0,
-      "raw": 12.0,
-      "trend_pct": 0.0,
-      "trend_label": "flat"
-    },
-    {
-      "rank": 9,
-      "song": "南屏晚钟",
-      "share_pct": 1.7,
-      "raw": 7.0,
+      "song": "亲密爱人",
+      "share_pct": 2.4,
+      "raw": 22.0,
       "trend_pct": null,
       "trend_label": "new"
     }
   ],
   "daily_new_today": [],
-  "last_update": "2026-12-15 13:11",
+  "last_update": "2026-12-15 18:07",
   "today_batches": 1380,
   "daily_new_records": 0,
   "recent_7days": [
-    {
-      "date": "2026-12-08",
-      "avg_index": 364.6,
-      "total_songs": 600,
-      "complete": true
-    },
     {
       "date": "2026-12-09",
       "avg_index": 362.6,
@@ -166560,6 +166530,12 @@
       "avg_index": 382.6,
       "total_songs": 600,
       "complete": true
+    },
+    {
+      "date": "2026-12-15",
+      "avg_index": null,
+      "total_songs": 600,
+      "complete": true
     }
   ],
   "latest_anomaly": null,
@@ -166577,13 +166553,13 @@
       "pct": 0.0
     },
     "excel_files": {
-      "total": 5307,
-      "success": 5307,
+      "total": 5308,
+      "success": 5308,
       "failed": []
     },
     "link_registry": 10754,
     "intraday_merged": {
-      "before": 2290368,
+      "before": 2290968,
       "after": 326178
     },
     "index_calibration": {
@@ -166858,7 +166834,7 @@
     ]
   },
   "analysis": {
-    "generated_at": "2026-12-15 13:11",
+    "generated_at": "2026-12-15 18:07",
     "overview": "共 101 场活动 / 3237 个歌曲观测，正涨幅 1319（41%），显著带动≥20% 占 13%，平均 +0.4%、中位 -3.7%。",
     "morph_best": "歌舞剧·音乐剧（平均 +20.2%）",
     "morph_worst": "签唱会（平均 -17.5%）",
@@ -166877,9 +166853,9 @@
     "dual_2026": "重庆精准型 全站+4.2%；广州出圈型 全站+13.2%",
     "insights": [
       {
-        "title": "最近 7 天：追踪曲目池 +4.9%",
-        "text": "从 2026-12-08 的 364.6 到 2026-12-14 的 382.6，最近一个完整观测日平均指数变化；样本为追踪曲目池，非全站。",
-        "evidence": "数据：data/recent_7days（avg_index）；变化 +4.9%",
+        "title": "最近 7 天：追踪曲目池 +5.5%",
+        "text": "从 2026-12-09 的 362.6 到 2026-12-14 的 382.6，最近一个完整观测日平均指数变化；样本为追踪曲目池，非全站。",
+        "evidence": "数据：data/recent_7days（avg_index）；变化 +5.5%",
         "drill": "2026-12-14"
       },
       {
