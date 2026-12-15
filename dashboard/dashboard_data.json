@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-15 18:57",
+  "timestamp": "2026-12-15 19:23",
   "total": 315618,
   "success": 59005,
   "complete_rate": 18.7,
@@ -158563,7 +158563,7 @@
     ],
     "values": [
       174.5,
-      135.2,
+      135.4,
       126.8,
       116.2
     ],
@@ -166434,7 +166434,7 @@
   "daily_listen_overview": {
     "active_count": 7,
     "total_tracked": 733,
-    "concentration_top3": 81.1,
+    "concentration_top3": 82.6,
     "as_of": "2026-12-15",
     "too_small": true,
     "sample_tier": "small",
@@ -166444,33 +166444,33 @@
     {
       "rank": 1,
       "song": "黎明前的黑暗",
-      "share_pct": 58.9,
-      "raw": 502.0,
-      "trend_pct": 106.6,
+      "share_pct": 61.2,
+      "raw": 523.0,
+      "trend_pct": 115.2,
       "trend_label": "up"
     },
     {
       "rank": 2,
       "song": "一生中最爱",
-      "share_pct": 15.2,
-      "raw": 130.0,
-      "trend_pct": 348.3,
+      "share_pct": 15.3,
+      "raw": 131.0,
+      "trend_pct": 351.7,
       "trend_label": "up"
     },
     {
       "rank": 3,
       "song": "山楂树",
-      "share_pct": 7.0,
-      "raw": 60.0,
-      "trend_pct": 130.8,
+      "share_pct": 6.1,
+      "raw": 52.0,
+      "trend_pct": 100.0,
       "trend_label": "up"
     },
     {
       "rank": 4,
       "song": "月弯弯",
-      "share_pct": 6.7,
-      "raw": 57.0,
-      "trend_pct": 137.5,
+      "share_pct": 5.8,
+      "raw": 50.0,
+      "trend_pct": 108.3,
       "trend_label": "up"
     },
     {
@@ -166484,9 +166484,9 @@
     {
       "rank": 6,
       "song": "Sound of Silence",
-      "share_pct": 4.7,
-      "raw": 40.0,
-      "trend_pct": 73.9,
+      "share_pct": 4.1,
+      "raw": 35.0,
+      "trend_pct": 52.2,
       "trend_label": "up"
     },
     {
@@ -166499,7 +166499,7 @@
     }
   ],
   "daily_new_today": [],
-  "last_update": "2026-12-15 18:57",
+  "last_update": "2026-12-15 19:23",
   "today_batches": 1380,
   "daily_new_records": 0,
   "recent_7days": [
@@ -166561,13 +166561,13 @@
       "pct": 0.0
     },
     "excel_files": {
-      "total": 5313,
-      "success": 5313,
+      "total": 5314,
+      "success": 5314,
       "failed": []
     },
     "link_registry": 10754,
     "intraday_merged": {
-      "before": 2293968,
+      "before": 2294568,
       "after": 326178
     },
     "index_calibration": {
@@ -166771,8 +166771,8 @@
       },
       {
         "song": "一生中最爱",
-        "peak": 130,
-        "peak_at": "2026-12-15 18:55"
+        "peak": 131,
+        "peak_at": "2026-12-15 19:21"
       },
       {
         "song": "山楂树",
@@ -166842,7 +166842,7 @@
     ]
   },
   "analysis": {
-    "generated_at": "2026-12-15 18:57",
+    "generated_at": "2026-12-15 19:23",
     "overview": "共 101 场活动 / 3237 个歌曲观测，正涨幅 1319（41%），显著带动≥20% 占 13%，平均 +0.4%、中位 -3.7%。",
     "morph_best": "歌舞剧·音乐剧（平均 +20.2%）",
     "morph_worst": "签唱会（平均 -17.5%）",
