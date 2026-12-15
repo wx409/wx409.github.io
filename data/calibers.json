@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15 00:21",
+  "generated_at": "2026-12-16 00:21",
   "count": 93,
   "calibers": [
     {
@@ -277,10 +277,10 @@
     {
       "id": "index_days",
       "label": "指数数据覆盖天数",
-      "value": 1380,
+      "value": 1381,
       "scope": "站点图表所用指数长表的实际覆盖天数",
       "source": "E:\\wx\\wx_textmine_out\\music_index_long.csv",
-      "note": "已发布长表唯一日期；2022-12-31 至 2026-12-14；原始库文件覆盖 1271 天（少算补充来源 11 天）"
+      "note": "已发布长表唯一日期；2022-12-31 至 2026-12-15；原始库文件覆盖 1271 天（少算补充来源 11 天）"
     },
     {
       "id": "pairing_full_56",
@@ -733,16 +733,16 @@
     {
       "id": "listeners_peak_daily",
       "label": "收听峰值覆盖（曲目×日）",
-      "value": 2037,
-      "scope": "2117 个批次文件 / 140 天（E:\\wx\\指数vs）",
+      "value": 2048,
+      "scope": "2134 个批次文件 / 141 天（E:\\wx\\指数vs）",
       "source": "project_b/QQ音乐大屏生成器_GEO优化版_源码.py → dashboard_data.json",
       "note": "每日取当天全部批次的最大收听，并记录峰值出现时间（peak_at）；实测 18 点占 69%、18 点后合计 96%，其余 4% 出现在上午 8–13 点"
     },
     {
       "id": "long_table_listeners",
       "label": "指数长表·收听列（曲目×日）",
-      "value": 1936,
-      "scope": "140 天 / 40 首（music_index_long.csv 的 listeners 列）",
+      "value": 1947,
+      "scope": "141 天 / 40 首（music_index_long.csv 的 listeners 列）",
       "source": "E:\\wx\\wx_textmine\\00_build_matrix.py",
       "note": "quick 批次取当日最高收听，日期用文件名当天（不回退）；index 列是昨日音乐指数（full 文件，日期回退一天），两列互补不互相覆盖"
     }
