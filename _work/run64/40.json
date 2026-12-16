@@ -1,0 +1,40 @@
+{
+  "file": "D:\\wx409.github.io\\_work\\run64\\40.wav",
+  "decoder": "viterbi",
+  "frames": 26388,
+  "duration_s": 263.9,
+  "n_touches": 1,
+  "n_main": 0,
+  "n_secondary": 0,
+  "n_other": 1,
+  "n_xiata": 0,
+  "n_huaru": 1,
+  "n_none": 0,
+  "touches": [
+    {
+      "t_start": 26.1,
+      "dur_s": 0.07,
+      "tier": "other",
+      "entry_type": "滑入",
+      "min_hz": 68.9,
+      "median_hz": 69.5,
+      "pre_f0": 70.2,
+      "post_f0": 70.5,
+      "jump_in_semi": 0.2,
+      "jump_out_semi": 0.3,
+      "chain_in": 2,
+      "chain_out": 3,
+      "hi_run_in": 0,
+      "hi_run_out": 0,
+      "connected_in": false,
+      "connected_out": false,
+      "connected_in_tight": false,
+      "connected_out_tight": false,
+      "verdict": "孤立（疑伴奏/误检）",
+      "verdict_tight": "未过收紧（无150Hz停留或链短）"
+    }
+  ],
+  "song": "是你",
+  "album": "X自选集",
+  "low_note_legacy": "F2"
+}

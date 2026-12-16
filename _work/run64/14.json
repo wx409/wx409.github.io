@@ -1,0 +1,40 @@
+{
+  "file": "D:\\wx409.github.io\\_work\\run64\\14.wav",
+  "decoder": "viterbi",
+  "frames": 19029,
+  "duration_s": 190.3,
+  "n_touches": 1,
+  "n_main": 0,
+  "n_secondary": 0,
+  "n_other": 1,
+  "n_xiata": 0,
+  "n_huaru": 0,
+  "n_none": 1,
+  "touches": [
+    {
+      "t_start": 1.47,
+      "dur_s": 0.06,
+      "tier": "other",
+      "entry_type": "无",
+      "min_hz": 57.3,
+      "median_hz": 58.0,
+      "pre_f0": 58.4,
+      "post_f0": null,
+      "jump_in_semi": 0.1,
+      "jump_out_semi": null,
+      "chain_in": 6,
+      "chain_out": 0,
+      "hi_run_in": 0,
+      "hi_run_out": 0,
+      "connected_in": false,
+      "connected_out": false,
+      "connected_in_tight": false,
+      "connected_out_tight": false,
+      "verdict": "孤立（疑伴奏/误检）",
+      "verdict_tight": "未过收紧（无150Hz停留或链短）"
+    }
+  ],
+  "song": "夜半歌声",
+  "album": "Low C的诱惑",
+  "low_note_legacy": "D2"
+}

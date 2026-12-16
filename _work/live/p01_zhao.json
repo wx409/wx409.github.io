@@ -1,0 +1,38 @@
+{
+  "file": "D:\\wx409.github.io\\_work\\live\\p01_zhao_voc16.wav",
+  "decoder": "viterbi",
+  "frames": 18696,
+  "duration_s": 187.0,
+  "n_touches": 1,
+  "n_main": 1,
+  "n_secondary": 0,
+  "n_other": 0,
+  "n_xiata": 0,
+  "n_huaru": 1,
+  "n_none": 0,
+  "touches": [
+    {
+      "t_start": 8.9,
+      "dur_s": 0.28,
+      "tier": "main",
+      "entry_type": "滑入",
+      "pre_voiced_frac": 0.0,
+      "min_hz": 63.0,
+      "median_hz": 66.3,
+      "pre_f0": null,
+      "post_f0": 76.6,
+      "jump_in_semi": null,
+      "jump_out_semi": 2.5,
+      "chain_in": 0,
+      "chain_out": 18,
+      "hi_run_in": 0,
+      "hi_run_out": 0,
+      "connected_in": false,
+      "connected_out": false,
+      "connected_in_tight": false,
+      "connected_out_tight": false,
+      "verdict": "孤立（疑伴奏/误检）",
+      "verdict_tight": "未过收紧（无150Hz停留或链短）"
+    }
+  ]
+}

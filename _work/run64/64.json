@@ -1,0 +1,40 @@
+{
+  "file": "D:\\wx409.github.io\\_work\\run64\\64.wav",
+  "decoder": "viterbi",
+  "frames": 25815,
+  "duration_s": 258.1,
+  "n_touches": 1,
+  "n_main": 0,
+  "n_secondary": 0,
+  "n_other": 1,
+  "n_xiata": 0,
+  "n_huaru": 0,
+  "n_none": 1,
+  "touches": [
+    {
+      "t_start": 48.4,
+      "dur_s": 0.1,
+      "tier": "other",
+      "entry_type": "无",
+      "min_hz": 66.2,
+      "median_hz": 66.9,
+      "pre_f0": null,
+      "post_f0": 79.6,
+      "jump_in_semi": null,
+      "jump_out_semi": 3.0,
+      "chain_in": 0,
+      "chain_out": 51,
+      "hi_run_in": 0,
+      "hi_run_out": 0,
+      "connected_in": false,
+      "connected_out": false,
+      "connected_in_tight": false,
+      "connected_out_tight": false,
+      "verdict": "孤立（疑伴奏/误检）",
+      "verdict_tight": "未过收紧（无150Hz停留或链短）"
+    }
+  ],
+  "song": "静止了的夜晚",
+  "album": "重游往昔",
+  "low_note_legacy": "B1"
+}

@@ -1,0 +1,40 @@
+{
+  "file": "D:\\wx409.github.io\\_work\\run64\\34.wav",
+  "decoder": "viterbi",
+  "frames": 24645,
+  "duration_s": 246.5,
+  "n_touches": 1,
+  "n_main": 1,
+  "n_secondary": 0,
+  "n_other": 0,
+  "n_xiata": 1,
+  "n_huaru": 0,
+  "n_none": 0,
+  "touches": [
+    {
+      "t_start": 198.14,
+      "dur_s": 0.34,
+      "tier": "main",
+      "entry_type": "下探",
+      "min_hz": 60.7,
+      "median_hz": 61.9,
+      "pre_f0": null,
+      "post_f0": null,
+      "jump_in_semi": null,
+      "jump_out_semi": null,
+      "chain_in": 0,
+      "chain_out": 0,
+      "hi_run_in": 0,
+      "hi_run_out": 0,
+      "connected_in": false,
+      "connected_out": false,
+      "connected_in_tight": false,
+      "connected_out_tight": false,
+      "verdict": "孤立（疑伴奏/误检）",
+      "verdict_tight": "未过收紧（无150Hz停留或链短）"
+    }
+  ],
+  "song": "多听有益",
+  "album": "X自选集",
+  "low_note_legacy": "B1"
+}

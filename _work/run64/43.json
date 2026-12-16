@@ -1,0 +1,40 @@
+{
+  "file": "D:\\wx409.github.io\\_work\\run64\\43.wav",
+  "decoder": "viterbi",
+  "frames": 26731,
+  "duration_s": 267.3,
+  "n_touches": 1,
+  "n_main": 0,
+  "n_secondary": 0,
+  "n_other": 1,
+  "n_xiata": 0,
+  "n_huaru": 1,
+  "n_none": 0,
+  "touches": [
+    {
+      "t_start": 34.79,
+      "dur_s": 0.05,
+      "tier": "other",
+      "entry_type": "滑入",
+      "min_hz": 69.6,
+      "median_hz": 69.6,
+      "pre_f0": null,
+      "post_f0": null,
+      "jump_in_semi": null,
+      "jump_out_semi": null,
+      "chain_in": 0,
+      "chain_out": 0,
+      "hi_run_in": 0,
+      "hi_run_out": 0,
+      "connected_in": false,
+      "connected_out": false,
+      "connected_in_tight": false,
+      "connected_out_tight": false,
+      "verdict": "孤立（疑伴奏/误检）",
+      "verdict_tight": "未过收紧（无150Hz停留或链短）"
+    }
+  ],
+  "song": "勿扰",
+  "album": "不说",
+  "low_note_legacy": "C2"
+}
