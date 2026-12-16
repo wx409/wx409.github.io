@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-07 00:11",
- "entity_count": 1715,
+ "generated_at": "2026-12-16 07:50",
+ "entity_count": 1704,
  "entities": {
   "album:B面图景": {
    "type": "album",
@@ -667,14 +667,23 @@
   },
   "event:t053": {
    "type": "event",
-   "name": "《让快乐闪耀-跟随歌声探索中国》重庆演唱会（王晰首发阵容，重庆龙兴足球场）",
+   "name": "《让快乐闪耀-跟随歌声探索中国》重庆演唱会延期公告（原定12月19–20日）",
+   "aliases": [],
+   "attrs": {
+    "date": "2026-12-11",
+    "type": "media"
+   }
+  },
+  "event:t054": {
+   "type": "event",
+   "name": "《让快乐闪耀-跟随歌声探索中国》重庆演唱会（王晰首发阵容，重庆龙兴足球场）（已延期；2026-12-11公告）",
    "aliases": [],
    "attrs": {
     "date": "2026-12-20",
     "type": "career"
    }
   },
-  "event:t054": {
+  "event:t055": {
    "type": "event",
    "name": "音乐舞蹈诗剧《长城长》北京站（王晰饰战士）",
    "aliases": [],
@@ -683,7 +692,7 @@
     "type": "career"
    }
   },
-  "event:t055": {
+  "event:t056": {
    "type": "event",
    "name": "音乐舞蹈诗剧《长城长》北京站第二场（王晰饰战士）",
    "aliases": [],
@@ -692,7 +701,16 @@
     "type": "career"
    }
   },
-  "event:t056": {
+  "event:t057": {
+   "type": "event",
+   "name": "有故事的歌音乐会",
+   "aliases": [],
+   "attrs": {
+    "date": "2027-02-27",
+    "type": "concert"
+   }
+  },
+  "event:t058": {
    "type": "event",
    "name": "音乐舞蹈诗剧《长城长》北京站第三场（王晰饰战士）",
    "aliases": [],
@@ -5218,6 +5236,16 @@
     "verified": true
    }
   },
+  "show:2019-04-14-beijing": {
+   "type": "show",
+   "name": "2019-04-14 北京 忆声有你",
+   "aliases": [],
+   "attrs": {
+    "venue": "待补",
+    "tour": "其他",
+    "theme": "忆声有你"
+   }
+  },
   "show:2019-06-07-hangzhou": {
    "type": "show",
    "name": "2019-06-07 杭州 Cherish珍晰",
@@ -8234,104 +8262,6 @@
    "aliases": [],
    "attrs": {}
   },
-  "song:注:3月8日为加场,开票即秒空": {
-   "type": "song",
-   "name": "注:3月8日为加场,开票即秒空",
-   "aliases": [],
-   "attrs": {
-    "album": null
-   }
-  },
-  "song:注:北京站完整点歌单资料有限,以上为核心固定曲目": {
-   "type": "song",
-   "name": "注:北京站完整点歌单资料有限,以上为核心固定曲目",
-   "aliases": [],
-   "attrs": {
-    "album": null
-   }
-  },
-  "song:注:南京站为二巡收官场,恰逢王晰生日前后,有生日彩蛋和纪念品赠送": {
-   "type": "song",
-   "name": "注:南京站为二巡收官场,恰逢王晰生日前后,有生日彩蛋和纪念品赠送",
-   "aliases": [],
-   "attrs": {
-    "album": null
-   }
-  },
-  "song:注:南宁站恰逢鼓手大为生日,全场合唱生日歌": {
-   "type": "song",
-   "name": "注:南宁站恰逢鼓手大为生日,全场合唱生日歌",
-   "aliases": [],
-   "attrs": {
-    "album": null
-   }
-  },
-  "song:注:宁波站场馆为宁波文化广场大剧院,是二巡倒数第二站": {
-   "type": "song",
-   "name": "注:宁波站场馆为宁波文化广场大剧院,是二巡倒数第二站",
-   "aliases": [],
-   "attrs": {
-    "album": null
-   }
-  },
-  "song:注:武汉站是二巡官方完整披露歌单的场次,可作为二巡标准歌单参考": {
-   "type": "song",
-   "name": "注:武汉站是二巡官方完整披露歌单的场次,可作为二巡标准歌单参考",
-   "aliases": [],
-   "attrs": {
-    "album": null
-   }
-  },
-  "song:注:长沙站在长沙音乐厅举办,声场极佳,被粉丝评价为\"录音综合素质最好的一场\"": {
-   "type": "song",
-   "name": "注:长沙站在长沙音乐厅举办,声场极佳,被粉丝评价为\"录音综合素质最好的一场\"",
-   "aliases": [],
-   "attrs": {
-    "album": null
-   }
-  },
-  "song:注：3月8日为加场，开票即秒空": {
-   "type": "song",
-   "name": "注：3月8日为加场，开票即秒空",
-   "aliases": [],
-   "attrs": {}
-  },
-  "song:注：北京站完整点歌单资料有限，以上为核心固定曲目": {
-   "type": "song",
-   "name": "注：北京站完整点歌单资料有限，以上为核心固定曲目",
-   "aliases": [],
-   "attrs": {}
-  },
-  "song:注：南京站为二巡收官场，恰逢王晰生日前后，有生日彩蛋和纪念品赠送": {
-   "type": "song",
-   "name": "注：南京站为二巡收官场，恰逢王晰生日前后，有生日彩蛋和纪念品赠送",
-   "aliases": [],
-   "attrs": {}
-  },
-  "song:注：南宁站恰逢鼓手大为生日，全场合唱生日歌": {
-   "type": "song",
-   "name": "注：南宁站恰逢鼓手大为生日，全场合唱生日歌",
-   "aliases": [],
-   "attrs": {}
-  },
-  "song:注：宁波站场馆为宁波文化广场大剧院，是二巡倒数第二站": {
-   "type": "song",
-   "name": "注：宁波站场馆为宁波文化广场大剧院，是二巡倒数第二站",
-   "aliases": [],
-   "attrs": {}
-  },
-  "song:注：武汉站是二巡官方完整披露歌单的场次，可作为二巡标准歌单参考": {
-   "type": "song",
-   "name": "注：武汉站是二巡官方完整披露歌单的场次，可作为二巡标准歌单参考",
-   "aliases": [],
-   "attrs": {}
-  },
-  "song:注：长沙站在长沙音乐厅举办，声场极佳，被粉丝评价为\"录音综合素质最好的一场\"": {
-   "type": "song",
-   "name": "注：长沙站在长沙音乐厅举办，声场极佳，被粉丝评价为\"录音综合素质最好的一场\"",
-   "aliases": [],
-   "attrs": {}
-  },
   "song:流着泪说分手": {
    "type": "song",
    "name": "流着泪说分手",
@@ -10572,9 +10502,7 @@
    "type": "song",
    "name": "至少还有你",
    "aliases": [],
-   "attrs": {
-    "album": "Low C的诱惑"
-   }
+   "attrs": {}
   },
   "song:致我们的小宇宙": {
    "type": "song",
@@ -10583,6 +10511,12 @@
    "attrs": {
     "album": "致我们的小宇宙"
    }
+  },
+  "song:船歌": {
+   "type": "song",
+   "name": "船歌",
+   "aliases": [],
+   "attrs": {}
   },
   "song:花儿为什么这样红": {
    "type": "song",
@@ -10790,20 +10724,6 @@
     "album": null
    }
   },
-  "song:轮换:加入CrystalStore于猫模狗样前;点歌环节读你": {
-   "type": "song",
-   "name": "轮换:加入CrystalStore于猫模狗样前;点歌环节读你",
-   "aliases": [],
-   "attrs": {
-    "album": null
-   }
-  },
-  "song:轮换：加入Crystal Store于猫模狗样前；点歌环节《读你》": {
-   "type": "song",
-   "name": "轮换：加入Crystal Store于猫模狗样前；点歌环节《读你》",
-   "aliases": [],
-   "attrs": {}
-  },
   "song:轻信": {
    "type": "song",
    "name": "轻信",
@@ -10949,6 +10869,12 @@
   "song:野狼disco": {
    "type": "song",
    "name": "野狼disco",
+   "aliases": [],
+   "attrs": {}
+  },
+  "song:野百合也有春天": {
+   "type": "song",
+   "name": "野百合也有春天",
    "aliases": [],
    "attrs": {}
   },
@@ -12253,6 +12179,12 @@
   "venue:广西文化艺术中心·大剧院": {
    "type": "venue",
    "name": "广西文化艺术中心·大剧院",
+   "aliases": [],
+   "attrs": {}
+  },
+  "venue:待补": {
+   "type": "venue",
+   "name": "待补",
    "aliases": [],
    "attrs": {}
   },
@@ -15877,16 +15809,6 @@
     "confidence": "高"
    },
    "src": "voice_corpus.json"
-  },
-  "show:2019-04-14-北京": {
-   "type": "show",
-   "name": "2019-04-14 北京 北京（忆声有你生日见面会）",
-   "aliases": [],
-   "attrs": {
-    "venue": "待补",
-    "tour": "其他",
-    "theme": "忆声有你"
-   }
   }
  }
 }

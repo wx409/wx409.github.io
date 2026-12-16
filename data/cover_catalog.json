@@ -1,24 +1,24 @@
 {
  "stat": {
-  "generated_at": "2026-12-07T00:22:37",
-  "songs_total": 292,
-  "own_released": 52,
-  "covers": 240,
-  "covers_with_index": 227,
+  "generated_at": "2026-12-16T07:58:25",
+  "songs_total": 287,
+  "own_released": 53,
+  "covers": 234,
+  "covers_with_index": 221,
   "covers_with_index_data": 25,
-  "own_with_index_data": 46,
-  "no_index_data": 221,
-  "shows": 65,
+  "own_with_index_data": 47,
+  "no_index_data": 215,
+  "shows": 66,
   "years": "2019–2026",
   "tiers": {
    "看家曲（≥10 场）": 53,
    "常演（5–9 场）": 36,
-   "偶演（2–4 场）": 36,
-   "一次性（1 场）": 167
+   "偶演（2–4 场）": 37,
+   "一次性（1 场）": 161
   },
   "medley": 13,
-  "request": 2,
-  "covers_zero_repeat": 154
+  "request": 0,
+  "covers_zero_repeat": 148
  },
  "songs": [
   {
@@ -35,6 +35,23 @@
    "own_album": "",
    "indexed": true,
    "has_index_data": false,
+   "kind": "单曲"
+  },
+  {
+   "title": "一生守候",
+   "times": 20,
+   "first": "2019-04-14",
+   "last": "2026-08-23",
+   "tours": [
+    "一巡",
+    "六巡",
+    "其他"
+   ],
+   "cities": 16,
+   "own": false,
+   "own_album": "",
+   "indexed": true,
+   "has_index_data": true,
    "kind": "单曲"
   },
   {
@@ -72,22 +89,6 @@
    "kind": "单曲"
   },
   {
-   "title": "一生守候",
-   "times": 19,
-   "first": "2019-06-07",
-   "last": "2026-08-23",
-   "tours": [
-    "一巡",
-    "六巡"
-   ],
-   "cities": 16,
-   "own": false,
-   "own_album": "",
-   "indexed": true,
-   "has_index_data": true,
-   "kind": "单曲"
-  },
-  {
    "title": "云一定知道",
    "times": 18,
    "first": "2019-06-07",
@@ -99,6 +100,54 @@
    "cities": 16,
    "own": true,
    "own_album": "歌颂",
+   "indexed": true,
+   "has_index_data": true,
+   "kind": "单曲"
+  },
+  {
+   "title": "晚风暖暖",
+   "times": 18,
+   "first": "2019-04-14",
+   "last": "2020-01-02",
+   "tours": [
+    "一巡",
+    "其他"
+   ],
+   "cities": 16,
+   "own": true,
+   "own_album": "重游往昔",
+   "indexed": true,
+   "has_index_data": true,
+   "kind": "单曲"
+  },
+  {
+   "title": "玛莲娜",
+   "times": 18,
+   "first": "2019-04-14",
+   "last": "2020-01-02",
+   "tours": [
+    "一巡",
+    "其他"
+   ],
+   "cities": 16,
+   "own": false,
+   "own_album": "",
+   "indexed": true,
+   "has_index_data": true,
+   "kind": "单曲"
+  },
+  {
+   "title": "谁",
+   "times": 18,
+   "first": "2019-04-14",
+   "last": "2020-01-02",
+   "tours": [
+    "一巡",
+    "其他"
+   ],
+   "cities": 16,
+   "own": false,
+   "own_album": "",
    "indexed": true,
    "has_index_data": true,
    "kind": "单曲"
@@ -164,52 +213,7 @@
    "kind": "单曲"
   },
   {
-   "title": "晚风暖暖",
-   "times": 17,
-   "first": "2019-06-07",
-   "last": "2020-01-02",
-   "tours": [
-    "一巡"
-   ],
-   "cities": 16,
-   "own": true,
-   "own_album": "重游往昔",
-   "indexed": true,
-   "has_index_data": true,
-   "kind": "单曲"
-  },
-  {
-   "title": "玛莲娜",
-   "times": 17,
-   "first": "2019-06-07",
-   "last": "2020-01-02",
-   "tours": [
-    "一巡"
-   ],
-   "cities": 16,
-   "own": false,
-   "own_album": "",
-   "indexed": true,
-   "has_index_data": true,
-   "kind": "单曲"
-  },
-  {
    "title": "花样年华",
-   "times": 17,
-   "first": "2019-06-07",
-   "last": "2020-01-02",
-   "tours": [
-    "一巡"
-   ],
-   "cities": 16,
-   "own": false,
-   "own_album": "",
-   "indexed": true,
-   "has_index_data": true,
-   "kind": "单曲"
-  },
-  {
-   "title": "谁",
    "times": 17,
    "first": "2019-06-07",
    "last": "2020-01-02",
@@ -1959,6 +1963,22 @@
    "kind": "单曲"
   },
   {
+   "title": "静止了的夜晚",
+   "times": 2,
+   "first": "2019-04-14",
+   "last": "2023-06-23",
+   "tours": [
+    "三巡",
+    "其他"
+   ],
+   "cities": 2,
+   "own": true,
+   "own_album": "重游往昔",
+   "indexed": true,
+   "has_index_data": true,
+   "kind": "单曲"
+  },
+  {
    "title": "DI DA DI",
    "times": 1,
    "first": "2019-12-28",
@@ -3519,111 +3539,6 @@
    "kind": "单曲"
   },
   {
-   "title": "注：3月8日为加场，开票即秒空",
-   "times": 1,
-   "first": "2021-03-08",
-   "last": "2021-03-08",
-   "tours": [
-    "二巡"
-   ],
-   "cities": 1,
-   "own": false,
-   "own_album": "",
-   "indexed": true,
-   "has_index_data": false,
-   "kind": "单曲"
-  },
-  {
-   "title": "注：北京站完整点歌单资料有限，以上为核心固定曲目",
-   "times": 1,
-   "first": "2020-11-29",
-   "last": "2020-11-29",
-   "tours": [
-    "二巡"
-   ],
-   "cities": 1,
-   "own": false,
-   "own_album": "",
-   "indexed": true,
-   "has_index_data": false,
-   "kind": "点歌/即兴"
-  },
-  {
-   "title": "注：南京站为二巡收官场，恰逢王晰生日前后，有生日彩蛋和纪念品赠送",
-   "times": 1,
-   "first": "2021-04-11",
-   "last": "2021-04-11",
-   "tours": [
-    "二巡"
-   ],
-   "cities": 1,
-   "own": false,
-   "own_album": "",
-   "indexed": true,
-   "has_index_data": false,
-   "kind": "单曲"
-  },
-  {
-   "title": "注：南宁站恰逢鼓手大为生日，全场合唱生日歌",
-   "times": 1,
-   "first": "2020-12-19",
-   "last": "2020-12-19",
-   "tours": [
-    "二巡"
-   ],
-   "cities": 1,
-   "own": false,
-   "own_album": "",
-   "indexed": true,
-   "has_index_data": false,
-   "kind": "单曲"
-  },
-  {
-   "title": "注：宁波站场馆为宁波文化广场大剧院，是二巡倒数第二站",
-   "times": 1,
-   "first": "2021-03-27",
-   "last": "2021-03-27",
-   "tours": [
-    "二巡"
-   ],
-   "cities": 1,
-   "own": false,
-   "own_album": "",
-   "indexed": true,
-   "has_index_data": false,
-   "kind": "单曲"
-  },
-  {
-   "title": "注：武汉站是二巡官方完整披露歌单的场次，可作为二巡标准歌单参考",
-   "times": 1,
-   "first": "2021-01-10",
-   "last": "2021-01-10",
-   "tours": [
-    "二巡"
-   ],
-   "cities": 1,
-   "own": false,
-   "own_album": "",
-   "indexed": true,
-   "has_index_data": false,
-   "kind": "单曲"
-  },
-  {
-   "title": "注：长沙站在长沙音乐厅举办，声场极佳，被粉丝评价为\"录音综合素质最好的一场\"",
-   "times": 1,
-   "first": "2021-01-09",
-   "last": "2021-01-09",
-   "tours": [
-    "二巡"
-   ],
-   "cities": 1,
-   "own": false,
-   "own_album": "",
-   "indexed": true,
-   "has_index_data": false,
-   "kind": "单曲"
-  },
-  {
    "title": "流着泪说分手",
    "times": 1,
    "first": "2019-07-28",
@@ -4089,6 +4004,36 @@
    "kind": "单曲"
   },
   {
+   "title": "至少还有你",
+   "times": 1,
+   "first": "2019-04-14",
+   "last": "2019-04-14",
+   "tours": [
+    "其他"
+   ],
+   "cities": 1,
+   "own": true,
+   "own_album": "Low C的诱惑",
+   "indexed": true,
+   "has_index_data": true,
+   "kind": "单曲"
+  },
+  {
+   "title": "船歌",
+   "times": 1,
+   "first": "2019-04-14",
+   "last": "2019-04-14",
+   "tours": [
+    "其他"
+   ],
+   "cities": 1,
+   "own": false,
+   "own_album": "",
+   "indexed": true,
+   "has_index_data": false,
+   "kind": "单曲"
+  },
+  {
    "title": "茉莉花（图兰朵版+鲜花调版）",
    "times": 1,
    "first": "2023-11-12",
@@ -4239,21 +4184,6 @@
    "kind": "单曲"
   },
   {
-   "title": "轮换：加入Crystal Store于猫模狗样前；点歌环节《读你》",
-   "times": 1,
-   "first": "2023-12-10",
-   "last": "2023-12-10",
-   "tours": [
-    "四巡"
-   ],
-   "cities": 1,
-   "own": false,
-   "own_album": "",
-   "indexed": true,
-   "has_index_data": false,
-   "kind": "点歌/即兴"
-  },
-  {
    "title": "达尔文+駅+车站",
    "times": 1,
    "first": "2022-09-17",
@@ -4329,6 +4259,21 @@
    "kind": "单曲"
   },
   {
+   "title": "野百合也有春天",
+   "times": 1,
+   "first": "2019-04-14",
+   "last": "2019-04-14",
+   "tours": [
+    "其他"
+   ],
+   "cities": 1,
+   "own": false,
+   "own_album": "",
+   "indexed": true,
+   "has_index_data": false,
+   "kind": "单曲"
+  },
+  {
    "title": "阿瓦尔古丽",
    "times": 1,
    "first": "2023-12-10",
@@ -4371,21 +4316,6 @@
    "own_album": "",
    "indexed": true,
    "has_index_data": false,
-   "kind": "单曲"
-  },
-  {
-   "title": "静止了的夜晚",
-   "times": 1,
-   "first": "2023-06-23",
-   "last": "2023-06-23",
-   "tours": [
-    "三巡"
-   ],
-   "cities": 1,
-   "own": true,
-   "own_album": "重游往昔",
-   "indexed": true,
-   "has_index_data": true,
    "kind": "单曲"
   },
   {

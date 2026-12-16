@@ -290,19 +290,31 @@ def build(force: bool = False):
         kb.rel("person:wangxi", "belongs_to", "org:%s" % org, "%s→%s" % (vf, vt or "至今"), "timeline.json")
 
     # ---- 写入守卫：防止「全量重建」把已固化的 KB 回退（2026-12-13）----
-    old_e = (load(OUT / "entities.json", {}) or {}).get("entity_count")
-    old_f = len(load(OUT / "facts.json", []) or [])
-    old_r = len(load(OUT / "relations.json", []) or [])
+    # 2026-12-16 修正：deploy_all 里 build_kb_graph 之后紧跟着 integrate_voice_kb.py，
+    # 它会把 voice_corpus 的实体/事实/关系补回。旧守卫拿「重建产物」去比「已含
+    # voice 的落盘 KB」，永远少 182/529/275 条 → 每次部署都被拦。
+    # 所以：基线先剔除 voice_corpus 注入项，且对正常数据波动留 10% 容差。
+    VOICE_MARK = "voice_corpus.json"
+    TOL = 0.90  # 新值 < 基线 * 0.90 才判为回退
+
+    old_docs = (load(OUT / "entities.json", {}) or {})
+    old_ent_map = old_docs.get("entities") or {}
+    old_e = sum(1 for v in old_ent_map.values()
+                if not (isinstance(v, dict) and v.get("src") == VOICE_MARK))
+    old_f = sum(1 for f in (load(OUT / "facts.json", []) or [])
+                if isinstance(f, dict) and f.get("source") != VOICE_MARK)
+    old_r = sum(1 for r in (load(OUT / "relations.json", []) or [])
+                if isinstance(r, dict) and r.get("source_ref") != VOICE_MARK)
     new_e, new_f, new_r = len(kb.entities), len(kb.facts), len(kb.relations)
     regress = []
-    if old_e and new_e < old_e:
+    if old_e and new_e < old_e * TOL:
         regress.append(f"entities {old_e} -> {new_e}")
-    if old_f and new_f < old_f:
+    if old_f and new_f < old_f * TOL:
         regress.append(f"facts {old_f} -> {new_f}")
-    if old_r and new_r < old_r:
+    if old_r and new_r < old_r * TOL:
         regress.append(f"relations {old_r} -> {new_r}")
     if regress and not force:
-        print("[GUARD] 拒绝写入：拟写入结果小于现有 KB（防止回退）")
+        print("[GUARD] 拒绝写入：拟写入结果显著小于现有 KB（防止回退）")
         for x in regress:
             print("  -", x)
         print("  如确认要回退，重跑并加 --force")

@@ -1,26 +1,26 @@
 {
  "summary": {
-  "generated_at": "2026-12-07T00:22:36",
-  "since": "2026-12-07",
-  "batches": 479,
-  "files": 3456,
-  "gb": 108.35,
+  "generated_at": "2026-12-16T07:58:23",
+  "since": "2026-12-16",
+  "batches": 491,
+  "files": 3558,
+  "gb": 110.78,
   "new_files": 0,
   "new_mb": 0.0,
-  "stats_total": 1841,
-  "stage_rows": 1063,
-  "claimable": 861,
-  "claimable_soft": 426
+  "stats_total": 1889,
+  "stage_rows": 1111,
+  "claimable": 900,
+  "claimable_soft": 444
  },
  "batches": [
   {
    "batch": "wav",
-   "files": 615,
-   "mb": 29613.5,
+   "files": 663,
+   "mb": 31688.9,
    "stats": 0,
    "new_files": 0,
    "new_mb": 0.0,
-   "newest": "2026-12-06"
+   "newest": "2026-12-13"
   },
   {
    "batch": "wav_十年现场语料",
@@ -482,6 +482,15 @@
    "newest": "2026-11-27"
   },
   {
+   "batch": "Your Man",
+   "files": 22,
+   "mb": 132.5,
+   "stats": 0,
+   "new_files": 0,
+   "new_mb": 0.0,
+   "newest": "2026-12-13"
+  },
+  {
    "batch": "BV1T54y1T7uN.wav",
    "files": 1,
    "mb": 131.8,
@@ -534,15 +543,6 @@
    "new_files": 0,
    "new_mb": 0.0,
    "newest": "2026-09-16"
-  },
-  {
-   "batch": "Your Man",
-   "files": 20,
-   "mb": 117.3,
-   "stats": 0,
-   "new_files": 0,
-   "new_mb": 0.0,
-   "newest": "2026-12-05"
   },
   {
    "batch": "wav_赵鹏对照",
@@ -698,6 +698,15 @@
    "newest": "2026-10-13"
   },
   {
+   "batch": "像雾像雨又像风",
+   "files": 11,
+   "mb": 63.3,
+   "stats": 0,
+   "new_files": 0,
+   "new_mb": 0.0,
+   "newest": "2026-12-12"
+  },
+  {
    "batch": "BV1C8411U7MR.wav",
    "files": 1,
    "mb": 61.6,
@@ -734,13 +743,13 @@
    "newest": "2026-11-26"
   },
   {
-   "batch": "像雾像雨又像风",
-   "files": 10,
-   "mb": 59.8,
+   "batch": "两只老虎",
+   "files": 1,
+   "mb": 58.3,
    "stats": 0,
    "new_files": 0,
    "new_mb": 0.0,
-   "newest": "2026-12-05"
+   "newest": "2026-12-12"
   },
   {
    "batch": "Close to You",
@@ -768,6 +777,15 @@
    "new_files": 0,
    "new_mb": 0.0,
    "newest": "2026-11-26"
+  },
+  {
+   "batch": "亲爱的中国，我的爱",
+   "files": 7,
+   "mb": 54.5,
+   "stats": 0,
+   "new_files": 0,
+   "new_mb": 0.0,
+   "newest": "2026-12-13"
   },
   {
    "batch": "_赵鹏",
@@ -869,6 +887,15 @@
    "newest": "2026-11-30"
   },
   {
+   "batch": "云一定知道",
+   "files": 4,
+   "mb": 45.7,
+   "stats": 0,
+   "new_files": 0,
+   "new_mb": 0.0,
+   "newest": "2026-12-13"
+  },
+  {
    "batch": "心动",
    "files": 8,
    "mb": 43.5,
@@ -894,6 +921,15 @@
    "new_files": 0,
    "new_mb": 0.0,
    "newest": "2026-10-14"
+  },
+  {
+   "batch": "一生守候",
+   "files": 12,
+   "mb": 41.7,
+   "stats": 0,
+   "new_files": 0,
+   "new_mb": 0.0,
+   "newest": "2026-12-13"
   },
   {
    "batch": "Moon River",
@@ -1013,13 +1049,31 @@
    "newest": "2026-12-06"
   },
   {
-   "batch": "亲爱的中国，我的爱",
+   "batch": "晚风",
    "files": 6,
-   "mb": 38.3,
+   "mb": 37.4,
    "stats": 0,
    "new_files": 0,
    "new_mb": 0.0,
-   "newest": "2026-11-22"
+   "newest": "2026-12-12"
+  },
+  {
+   "batch": "爱你",
+   "files": 5,
+   "mb": 37.1,
+   "stats": 0,
+   "new_files": 0,
+   "new_mb": 0.0,
+   "newest": "2026-12-12"
+  },
+  {
+   "batch": "你不要担心",
+   "files": 4,
+   "mb": 36.6,
+   "stats": 0,
+   "new_files": 0,
+   "new_mb": 0.0,
+   "newest": "2026-12-13"
   },
   {
    "batch": "静止了的夜晚",
@@ -1031,15 +1085,6 @@
    "newest": "2026-11-21"
   },
   {
-   "batch": "一生守候",
-   "files": 11,
-   "mb": 36.1,
-   "stats": 0,
-   "new_files": 0,
-   "new_mb": 0.0,
-   "newest": "2026-12-06"
-  },
-  {
    "batch": "_zp2_tmp",
    "files": 8,
    "mb": 36.0,
@@ -1047,15 +1092,6 @@
    "new_files": 0,
    "new_mb": 0.0,
    "newest": "2026-09-16"
-  },
-  {
-   "batch": "晚风",
-   "files": 5,
-   "mb": 35.4,
-   "stats": 0,
-   "new_files": 0,
-   "new_mb": 0.0,
-   "newest": "2026-11-24"
   },
   {
    "batch": "沉响20261009_v2",
@@ -1074,15 +1110,6 @@
    "new_files": 0,
    "new_mb": 0.0,
    "newest": "2026-09-16"
-  },
-  {
-   "batch": "爱你",
-   "files": 4,
-   "mb": 34.3,
-   "stats": 0,
-   "new_files": 0,
-   "new_mb": 0.0,
-   "newest": "2026-11-28"
   },
   {
    "batch": "_zp_tmp",
@@ -1110,6 +1137,15 @@
    "new_files": 0,
    "new_mb": 0.0,
    "newest": "2026-11-30"
+  },
+  {
+   "batch": "小河",
+   "files": 4,
+   "mb": 33.5,
+   "stats": 0,
+   "new_files": 0,
+   "new_mb": 0.0,
+   "newest": "2026-12-12"
   },
   {
    "batch": "part3",
@@ -1157,13 +1193,13 @@
    "newest": "2026-09-16"
   },
   {
-   "batch": "小河",
-   "files": 3,
-   "mb": 30.0,
+   "batch": "谁",
+   "files": 4,
+   "mb": 30.6,
    "stats": 0,
    "new_files": 0,
    "new_mb": 0.0,
-   "newest": "2026-11-27"
+   "newest": "2026-12-12"
   },
   {
    "batch": "wav_工作室中控台",
@@ -1202,6 +1238,15 @@
    "newest": "2026-11-27"
   },
   {
+   "batch": "牵手",
+   "files": 3,
+   "mb": 28.4,
+   "stats": 0,
+   "new_files": 0,
+   "new_mb": 0.0,
+   "newest": "2026-12-12"
+  },
+  {
    "batch": "wav_俄罗斯决赛_电视版",
    "files": 1,
    "mb": 27.9,
@@ -1218,6 +1263,15 @@
    "new_files": 0,
    "new_mb": 0.0,
    "newest": "2026-11-27"
+  },
+  {
+   "batch": "乌兰巴托的夜",
+   "files": 4,
+   "mb": 25.5,
+   "stats": 0,
+   "new_files": 0,
+   "new_mb": 0.0,
+   "newest": "2026-12-12"
   },
   {
    "batch": "wav_杨洪基QQ版",
@@ -1265,15 +1319,6 @@
    "newest": "2026-11-15"
   },
   {
-   "batch": "牵手",
-   "files": 2,
-   "mb": 24.4,
-   "stats": 0,
-   "new_files": 0,
-   "new_mb": 0.0,
-   "newest": "2026-10-12"
-  },
-  {
    "batch": "微醺23点08分",
    "files": 4,
    "mb": 24.3,
@@ -1292,6 +1337,24 @@
    "newest": "2026-09-17"
   },
   {
+   "batch": "BV14ukQzjE3t.wav",
+   "files": 1,
+   "mb": 23.8,
+   "stats": 0,
+   "new_files": 0,
+   "new_mb": 0.0,
+   "newest": "2026-12-07"
+  },
+  {
+   "batch": "BV14ukQzjE3t",
+   "files": 1,
+   "mb": 23.8,
+   "stats": 0,
+   "new_files": 0,
+   "new_mb": 0.0,
+   "newest": "2026-12-07"
+  },
+  {
    "batch": "再见我的爱人",
    "files": 6,
    "mb": 23.6,
@@ -1299,6 +1362,24 @@
    "new_files": 0,
    "new_mb": 0.0,
    "newest": "2026-12-05"
+  },
+  {
+   "batch": "BV12eCbz9EZn.wav",
+   "files": 1,
+   "mb": 23.5,
+   "stats": 0,
+   "new_files": 0,
+   "new_mb": 0.0,
+   "newest": "2026-12-09"
+  },
+  {
+   "batch": "BV12eCbz9EZn",
+   "files": 1,
+   "mb": 23.5,
+   "stats": 0,
+   "new_files": 0,
+   "new_mb": 0.0,
+   "newest": "2026-12-09"
   },
   {
    "batch": "你",
@@ -1319,6 +1400,15 @@
    "newest": "2026-10-10"
   },
   {
+   "batch": "我",
+   "files": 4,
+   "mb": 23.3,
+   "stats": 0,
+   "new_files": 0,
+   "new_mb": 0.0,
+   "newest": "2026-12-13"
+  },
+  {
    "batch": "月半弯",
    "files": 4,
    "mb": 22.9,
@@ -1328,22 +1418,40 @@
    "newest": "2026-12-05"
   },
   {
-   "batch": "乌兰巴托的夜",
-   "files": 3,
+   "batch": "生日快乐",
+   "files": 1,
    "mb": 22.9,
    "stats": 0,
    "new_files": 0,
    "new_mb": 0.0,
-   "newest": "2026-11-25"
+   "newest": "2026-12-12"
   },
   {
-   "batch": "谁",
+   "batch": "惑许",
+   "files": 3,
+   "mb": 22.8,
+   "stats": 0,
+   "new_files": 0,
+   "new_mb": 0.0,
+   "newest": "2026-12-13"
+  },
+  {
+   "batch": "我要你",
+   "files": 8,
+   "mb": 22.5,
+   "stats": 0,
+   "new_files": 0,
+   "new_mb": 0.0,
+   "newest": "2026-12-12"
+  },
+  {
+   "batch": "别离的预感",
    "files": 3,
    "mb": 22.4,
    "stats": 0,
    "new_files": 0,
    "new_mb": 0.0,
-   "newest": "2026-11-20"
+   "newest": "2026-12-13"
   },
   {
    "batch": "BV1Rt411A7Bx.wav",
@@ -1391,6 +1499,15 @@
    "newest": "2026-11-27"
   },
   {
+   "batch": "亲密爱人",
+   "files": 4,
+   "mb": 19.7,
+   "stats": 0,
+   "new_files": 0,
+   "new_mb": 0.0,
+   "newest": "2026-12-13"
+  },
+  {
    "batch": "橄榄树",
    "files": 4,
    "mb": 19.7,
@@ -1416,6 +1533,15 @@
    "new_files": 0,
    "new_mb": 0.0,
    "newest": "2026-10-13"
+  },
+  {
+   "batch": "玛莲娜",
+   "files": 3,
+   "mb": 19.3,
+   "stats": 0,
+   "new_files": 0,
+   "new_mb": 0.0,
+   "newest": "2026-12-13"
   },
   {
    "batch": "Besame Mucho",
@@ -1454,15 +1580,6 @@
    "newest": "2026-09-16"
   },
   {
-   "batch": "别离的预感",
-   "files": 2,
-   "mb": 18.9,
-   "stats": 0,
-   "new_files": 0,
-   "new_mb": 0.0,
-   "newest": "2026-11-17"
-  },
-  {
    "batch": "沉响20261009_v5",
    "files": 28,
    "mb": 18.8,
@@ -1470,15 +1587,6 @@
    "new_files": 0,
    "new_mb": 0.0,
    "newest": "2026-10-10"
-  },
-  {
-   "batch": "我要你",
-   "files": 7,
-   "mb": 18.8,
-   "stats": 0,
-   "new_files": 0,
-   "new_mb": 0.0,
-   "newest": "2026-10-18"
   },
   {
    "batch": "夜色",
@@ -1499,6 +1607,15 @@
    "newest": "2026-11-25"
   },
   {
+   "batch": "祝我们随遇而安",
+   "files": 4,
+   "mb": 18.3,
+   "stats": 0,
+   "new_files": 0,
+   "new_mb": 0.0,
+   "newest": "2026-12-13"
+  },
+  {
    "batch": "下沉",
    "files": 2,
    "mb": 18.1,
@@ -1506,6 +1623,15 @@
    "new_files": 0,
    "new_mb": 0.0,
    "newest": "2026-11-17"
+  },
+  {
+   "batch": "Come to Me",
+   "files": 4,
+   "mb": 18.0,
+   "stats": 0,
+   "new_files": 0,
+   "new_mb": 0.0,
+   "newest": "2026-12-13"
   },
   {
    "batch": "BV1xt411M7vj.wav",
@@ -1562,6 +1688,15 @@
    "newest": "2026-11-22"
   },
   {
+   "batch": "玩笑",
+   "files": 4,
+   "mb": 17.2,
+   "stats": 0,
+   "new_files": 0,
+   "new_mb": 0.0,
+   "newest": "2026-12-12"
+  },
+  {
    "batch": "分岔",
    "files": 3,
    "mb": 17.2,
@@ -1571,22 +1706,13 @@
    "newest": "2026-11-09"
   },
   {
-   "batch": "你不要担心",
-   "files": 2,
+   "batch": "南屏晚钟",
+   "files": 8,
    "mb": 17.1,
    "stats": 0,
    "new_files": 0,
    "new_mb": 0.0,
-   "newest": "2026-11-14"
-  },
-  {
-   "batch": "我",
-   "files": 2,
-   "mb": 16.9,
-   "stats": 0,
-   "new_files": 0,
-   "new_mb": 0.0,
-   "newest": "2026-11-26"
+   "newest": "2026-12-13"
   },
   {
    "batch": "袖手旁观",
@@ -1596,15 +1722,6 @@
    "new_files": 0,
    "new_mb": 0.0,
    "newest": "2026-12-06"
-  },
-  {
-   "batch": "亲密爱人",
-   "files": 3,
-   "mb": 16.6,
-   "stats": 0,
-   "new_files": 0,
-   "new_mb": 0.0,
-   "newest": "2026-09-20"
   },
   {
    "batch": "敖包相会",
@@ -1661,6 +1778,15 @@
    "newest": "2026-12-02"
   },
   {
+   "batch": "茕茕",
+   "files": 4,
+   "mb": 16.1,
+   "stats": 0,
+   "new_files": 0,
+   "new_mb": 0.0,
+   "newest": "2026-12-13"
+  },
+  {
    "batch": "知晓",
    "files": 2,
    "mb": 16.1,
@@ -1715,6 +1841,15 @@
    "newest": "2026-11-27"
   },
   {
+   "batch": "人世间",
+   "files": 4,
+   "mb": 15.4,
+   "stats": 0,
+   "new_files": 0,
+   "new_mb": 0.0,
+   "newest": "2026-12-13"
+  },
+  {
    "batch": "后会无期",
    "files": 2,
    "mb": 15.3,
@@ -1722,15 +1857,6 @@
    "new_files": 0,
    "new_mb": 0.0,
    "newest": "2026-11-18"
-  },
-  {
-   "batch": "玛莲娜",
-   "files": 2,
-   "mb": 15.3,
-   "stats": 0,
-   "new_files": 0,
-   "new_mb": 0.0,
-   "newest": "2026-12-06"
   },
   {
    "batch": "4K直拍",
@@ -1760,15 +1886,6 @@
    "newest": "2026-10-22"
   },
   {
-   "batch": "祝我们随遇而安",
-   "files": 3,
-   "mb": 14.8,
-   "stats": 0,
-   "new_files": 0,
-   "new_mb": 0.0,
-   "newest": "2026-09-25"
-  },
-  {
    "batch": "美酒加咖啡",
    "files": 3,
    "mb": 14.6,
@@ -1787,6 +1904,15 @@
    "newest": "2026-11-29"
   },
   {
+   "batch": "王晰",
+   "files": 4,
+   "mb": 14.4,
+   "stats": 0,
+   "new_files": 0,
+   "new_mb": 0.0,
+   "newest": "2026-12-09"
+  },
+  {
    "batch": "旋木",
    "files": 2,
    "mb": 14.3,
@@ -1794,24 +1920,6 @@
    "new_files": 0,
    "new_mb": 0.0,
    "newest": "2026-11-09"
-  },
-  {
-   "batch": "惑许",
-   "files": 2,
-   "mb": 14.1,
-   "stats": 0,
-   "new_files": 0,
-   "new_mb": 0.0,
-   "newest": "2026-10-23"
-  },
-  {
-   "batch": "Come to Me",
-   "files": 3,
-   "mb": 13.9,
-   "stats": 0,
-   "new_files": 0,
-   "new_mb": 0.0,
-   "newest": "2026-11-23"
   },
   {
    "batch": "友谊地久天长",
@@ -1886,15 +1994,6 @@
    "newest": "2026-11-19"
   },
   {
-   "batch": "南屏晚钟",
-   "files": 6,
-   "mb": 12.3,
-   "stats": 0,
-   "new_files": 0,
-   "new_mb": 0.0,
-   "newest": "2026-11-21"
-  },
-  {
    "batch": "音源",
    "files": 1,
    "mb": 12.2,
@@ -1902,15 +2001,6 @@
    "new_files": 0,
    "new_mb": 0.0,
    "newest": "2026-09-10"
-  },
-  {
-   "batch": "云一定知道",
-   "files": 1,
-   "mb": 11.8,
-   "stats": 0,
-   "new_files": 0,
-   "new_mb": 0.0,
-   "newest": "2026-11-14"
   },
   {
    "batch": "五巡北京_talk判据确认_20260917",
@@ -1922,22 +2012,22 @@
    "newest": "2026-09-17"
   },
   {
-   "batch": "人世间",
+   "batch": "在路上",
    "files": 3,
-   "mb": 11.6,
+   "mb": 11.7,
    "stats": 0,
    "new_files": 0,
    "new_mb": 0.0,
-   "newest": "2026-09-22"
+   "newest": "2026-12-13"
   },
   {
-   "batch": "玩笑",
+   "batch": "天边",
    "files": 3,
    "mb": 11.6,
    "stats": 0,
    "new_files": 0,
    "new_mb": 0.0,
-   "newest": "2026-11-21"
+   "newest": "2026-12-13"
   },
   {
    "batch": "Autumn Leaves",
@@ -2039,6 +2129,24 @@
    "newest": "2026-09-15"
   },
   {
+   "batch": "晚风暖暖",
+   "files": 1,
+   "mb": 9.5,
+   "stats": 0,
+   "new_files": 0,
+   "new_mb": 0.0,
+   "newest": "2026-12-12"
+  },
+  {
+   "batch": "跟着你到天边",
+   "files": 1,
+   "mb": 9.5,
+   "stats": 0,
+   "new_files": 0,
+   "new_mb": 0.0,
+   "newest": "2026-12-12"
+  },
+  {
    "batch": "Besame_Mucho",
    "files": 1,
    "mb": 9.5,
@@ -2057,6 +2165,15 @@
    "newest": "2026-10-10"
   },
   {
+   "batch": "高级动物",
+   "files": 2,
+   "mb": 9.3,
+   "stats": 0,
+   "new_files": 0,
+   "new_mb": 0.0,
+   "newest": "2026-12-13"
+  },
+  {
    "batch": "梦一场",
    "files": 2,
    "mb": 9.3,
@@ -2073,15 +2190,6 @@
    "new_files": 0,
    "new_mb": 0.0,
    "newest": "2026-10-12"
-  },
-  {
-   "batch": "茕茕",
-   "files": 3,
-   "mb": 9.2,
-   "stats": 0,
-   "new_files": 0,
-   "new_mb": 0.0,
-   "newest": "2026-11-23"
   },
   {
    "batch": "part6",
@@ -2109,6 +2217,15 @@
    "new_files": 0,
    "new_mb": 0.0,
    "newest": "2026-11-27"
+  },
+  {
+   "batch": "无尽的夜里",
+   "files": 2,
+   "mb": 8.9,
+   "stats": 0,
+   "new_files": 0,
+   "new_mb": 0.0,
+   "newest": "2026-12-12"
   },
   {
    "batch": "月亮代表我的心",
@@ -2228,15 +2345,6 @@
    "newest": "2026-11-04"
   },
   {
-   "batch": "天边",
-   "files": 2,
-   "mb": 7.8,
-   "stats": 0,
-   "new_files": 0,
-   "new_mb": 0.0,
-   "newest": "2026-10-14"
-  },
-  {
    "batch": "无与伦比的美丽",
    "files": 2,
    "mb": 7.8,
@@ -2280,15 +2388,6 @@
    "new_files": 0,
    "new_mb": 0.0,
    "newest": "2026-11-06"
-  },
-  {
-   "batch": "高级动物",
-   "files": 1,
-   "mb": 7.3,
-   "stats": 0,
-   "new_files": 0,
-   "new_mb": 0.0,
-   "newest": "2026-10-12"
   },
   {
    "batch": "超清",
@@ -2354,6 +2453,15 @@
    "newest": "2026-09-24"
   },
   {
+   "batch": "往日时光",
+   "files": 2,
+   "mb": 6.8,
+   "stats": 0,
+   "new_files": 0,
+   "new_mb": 0.0,
+   "newest": "2026-12-12"
+  },
+  {
    "batch": "漫长的告别",
    "files": 2,
    "mb": 6.4,
@@ -2399,6 +2507,15 @@
    "newest": "2026-10-20"
   },
   {
+   "batch": "勿扰",
+   "files": 3,
+   "mb": 6.1,
+   "stats": 0,
+   "new_files": 0,
+   "new_mb": 0.0,
+   "newest": "2026-12-13"
+  },
+  {
    "batch": "雷美替胺",
    "files": 1,
    "mb": 6.1,
@@ -2426,15 +2543,6 @@
    "newest": "2026-10-10"
   },
   {
-   "batch": "王晰",
-   "files": 2,
-   "mb": 5.8,
-   "stats": 0,
-   "new_files": 0,
-   "new_mb": 0.0,
-   "newest": "2026-12-02"
-  },
-  {
    "batch": "听辨_B1候选_20260911",
    "files": 15,
    "mb": 5.8,
@@ -2453,13 +2561,13 @@
    "newest": "2026-09-17"
   },
   {
-   "batch": "无尽的夜里",
-   "files": 1,
-   "mb": 5.6,
+   "batch": "我和我的祖国",
+   "files": 2,
+   "mb": 5.7,
    "stats": 0,
    "new_files": 0,
    "new_mb": 0.0,
-   "newest": "2026-09-26"
+   "newest": "2026-12-13"
   },
   {
    "batch": "耶利亚女郎",
@@ -2478,6 +2586,15 @@
    "new_files": 0,
    "new_mb": 0.0,
    "newest": "2026-09-17"
+  },
+  {
+   "batch": "我可以抱你吗",
+   "files": 2,
+   "mb": 5.5,
+   "stats": 0,
+   "new_files": 0,
+   "new_mb": 0.0,
+   "newest": "2026-12-12"
   },
   {
    "batch": "走过咖啡屋",
@@ -2597,15 +2714,6 @@
    "newest": "2026-09-16"
   },
   {
-   "batch": "勿扰",
-   "files": 2,
-   "mb": 4.8,
-   "stats": 0,
-   "new_files": 0,
-   "new_mb": 0.0,
-   "newest": "2026-09-29"
-  },
-  {
    "batch": "杨洪基对照_分段_20260916",
    "files": 5,
    "mb": 4.7,
@@ -2703,15 +2811,6 @@
    "new_files": 0,
    "new_mb": 0.0,
    "newest": "2026-10-28"
-  },
-  {
-   "batch": "我可以抱你吗",
-   "files": 1,
-   "mb": 4.4,
-   "stats": 0,
-   "new_files": 0,
-   "new_mb": 0.0,
-   "newest": "2026-11-03"
   },
   {
    "batch": "一个都不落下.mp3",
@@ -2838,6 +2937,15 @@
    "new_files": 0,
    "new_mb": 0.0,
    "newest": "2026-11-22"
+  },
+  {
+   "batch": "迷雾",
+   "files": 1,
+   "mb": 3.9,
+   "stats": 0,
+   "new_files": 0,
+   "new_mb": 0.0,
+   "newest": "2026-12-13"
   },
   {
    "batch": "独角戏",
@@ -3470,15 +3578,6 @@
    "newest": "2026-10-28"
   },
   {
-   "batch": "我和我的祖国",
-   "files": 1,
-   "mb": 3.2,
-   "stats": 0,
-   "new_files": 0,
-   "new_mb": 0.0,
-   "newest": "2026-11-14"
-  },
-  {
    "batch": "My Oh My",
    "files": 1,
    "mb": 3.2,
@@ -3513,15 +3612,6 @@
    "new_files": 0,
    "new_mb": 0.0,
    "newest": "2026-11-04"
-  },
-  {
-   "batch": "往日时光",
-   "files": 1,
-   "mb": 3.1,
-   "stats": 0,
-   "new_files": 0,
-   "new_mb": 0.0,
-   "newest": "2026-11-16"
   },
   {
    "batch": "心有独钟",
@@ -3614,6 +3704,15 @@
    "newest": "2026-10-28"
   },
   {
+   "batch": "恰似你的温柔",
+   "files": 1,
+   "mb": 2.9,
+   "stats": 0,
+   "new_files": 0,
+   "new_mb": 0.0,
+   "newest": "2026-12-13"
+  },
+  {
    "batch": "遇见幸福.mp3",
    "files": 1,
    "mb": 2.9,
@@ -3686,15 +3785,6 @@
    "newest": "2026-09-16"
   },
   {
-   "batch": "在路上",
-   "files": 1,
-   "mb": 2.7,
-   "stats": 0,
-   "new_files": 0,
-   "new_mb": 0.0,
-   "newest": "2026-09-24"
-  },
-  {
    "batch": "住口",
    "files": 1,
    "mb": 2.7,
@@ -3702,6 +3792,15 @@
    "new_files": 0,
    "new_mb": 0.0,
    "newest": "2026-09-26"
+  },
+  {
+   "batch": "阿瓦尔古丽",
+   "files": 2,
+   "mb": 2.7,
+   "stats": 0,
+   "new_files": 0,
+   "new_mb": 0.0,
+   "newest": "2026-12-13"
   },
   {
    "batch": "可爱的一朵玫瑰花",
@@ -3720,6 +3819,15 @@
    "new_files": 0,
    "new_mb": 0.0,
    "newest": "2026-09-25"
+  },
+  {
+   "batch": "乌兰巴托的夜晚",
+   "files": 1,
+   "mb": 2.6,
+   "stats": 0,
+   "new_files": 0,
+   "new_mb": 0.0,
+   "newest": "2026-12-12"
   },
   {
    "batch": "友谊地久天长_C6定位_20260916",
@@ -3938,6 +4046,15 @@
    "newest": "2026-11-04"
   },
   {
+   "batch": "爱的箴言",
+   "files": 1,
+   "mb": 1.6,
+   "stats": 0,
+   "new_files": 0,
+   "new_mb": 0.0,
+   "newest": "2026-12-12"
+  },
+  {
    "batch": "十年",
    "files": 1,
    "mb": 1.6,
@@ -4008,15 +4125,6 @@
    "new_files": 0,
    "new_mb": 0.0,
    "newest": "2026-09-16"
-  },
-  {
-   "batch": "阿瓦尔古丽",
-   "files": 1,
-   "mb": 1.3,
-   "stats": 0,
-   "new_files": 0,
-   "new_mb": 0.0,
-   "newest": "2026-10-20"
   },
   {
    "batch": "美丽的草原我的家",

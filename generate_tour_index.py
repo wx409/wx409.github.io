@@ -60,6 +60,32 @@ def load_setlists(path: str) -> list[dict]:
                 "lun": m.group(1) if m else "其他",
             }
         )
+    # 2026-12-16：并入 data/extra_setlists.json（有歌单但不在巡演长表的场次）。
+    # 否则 cities.json / live/index.html 会丢 2019-04-14，变成 65 场（应为 66）。
+    _extra = Path(__file__).resolve().parent / "data" / "extra_setlists.json"
+    if _extra.exists():
+        try:
+            import json as _json
+            _shows = _json.loads(_extra.read_text(encoding="utf-8")).get("shows") or {}
+        except Exception:
+            _shows = {}
+        _have = {x["date"] for x in out}
+        for _date, _rec in _shows.items():
+            _d = str(_rec.get("date", _date))[:10]
+            if _d in _have:
+                continue
+            _tour = str(_rec.get("tour", "")).strip()
+            _m = re.match(r"^(一巡|二巡|三巡|四巡|五巡|六巡)", _tour)
+            out.append(
+                {
+                    "date": _d,
+                    "date_display": _d.replace("-", "."),
+                    "scene": str(_rec.get("scene", "")).strip(),
+                    "city": str(_rec.get("city", "") or _clean_city(str(_rec.get("scene", "")))).strip(),
+                    "lun": _m.group(1) if _m else "其他",
+                }
+            )
+            _have.add(_d)
     out.sort(key=lambda x: (TOUR_ORDER.index(x["lun"]) if x["lun"] in TOUR_ORDER else 99, x["date"]))
     return out
 

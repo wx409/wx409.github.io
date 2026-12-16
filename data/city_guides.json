@@ -497,6 +497,16 @@
   "北京": {
     "performances": [
       {
+        "date": "2019-04-14",
+        "scene": "北京（忆声有你生日见面会）",
+        "venue": null,
+        "tour": "其他",
+        "theme": "",
+        "live_url": null,
+        "cancelled": false,
+        "has_data": false
+      },
+      {
         "date": "2019-08-16",
         "scene": "北京",
         "venue": "北京世纪剧院",
@@ -593,6 +603,10 @@
         "count": 3
       },
       {
+        "name": "一生守候",
+        "count": 3
+      },
+      {
         "name": "云一定知道",
         "count": 3
       },
@@ -602,10 +616,6 @@
       },
       {
         "name": "心动",
-        "count": 3
-      },
-      {
-        "name": "海然海然",
         "count": 3
       }
     ],

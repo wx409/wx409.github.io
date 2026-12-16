@@ -374,7 +374,7 @@
   "source": "person:wangxi",
   "type": "has_event",
   "target": "event:t053",
-  "context": "career",
+  "context": "media",
   "source_ref": "timeline.json"
  },
  {
@@ -397,6 +397,97 @@
   "target": "event:t056",
   "context": "career",
   "source_ref": "timeline.json"
+ },
+ {
+  "source": "person:wangxi",
+  "type": "has_event",
+  "target": "event:t057",
+  "context": "concert",
+  "source_ref": "timeline.json"
+ },
+ {
+  "source": "person:wangxi",
+  "type": "has_event",
+  "target": "event:t058",
+  "context": "career",
+  "source_ref": "timeline.json"
+ },
+ {
+  "source": "show:2019-04-14-beijing",
+  "type": "held_at",
+  "target": "venue:待补",
+  "context": "2019-04-14",
+  "source_ref": "setlists.json"
+ },
+ {
+  "source": "show:2019-04-14-beijing",
+  "type": "in_city",
+  "target": "city:北京",
+  "context": "2019-04-14",
+  "source_ref": "setlists.json"
+ },
+ {
+  "source": "show:2019-04-14-beijing",
+  "type": "part_of",
+  "target": "tour:其他",
+  "context": "忆声有你",
+  "source_ref": "setlists.json"
+ },
+ {
+  "source": "song:一生守候",
+  "type": "performed_in",
+  "target": "show:2019-04-14-beijing",
+  "context": "第1首",
+  "source_ref": "setlists.json"
+ },
+ {
+  "source": "song:晚风暖暖",
+  "type": "performed_in",
+  "target": "show:2019-04-14-beijing",
+  "context": "第2首",
+  "source_ref": "setlists.json"
+ },
+ {
+  "source": "song:静止了的夜晚",
+  "type": "performed_in",
+  "target": "show:2019-04-14-beijing",
+  "context": "第3首",
+  "source_ref": "setlists.json"
+ },
+ {
+  "source": "song:野百合也有春天",
+  "type": "performed_in",
+  "target": "show:2019-04-14-beijing",
+  "context": "第4首",
+  "source_ref": "setlists.json"
+ },
+ {
+  "source": "song:谁",
+  "type": "performed_in",
+  "target": "show:2019-04-14-beijing",
+  "context": "第5首",
+  "source_ref": "setlists.json"
+ },
+ {
+  "source": "song:船歌",
+  "type": "performed_in",
+  "target": "show:2019-04-14-beijing",
+  "context": "第6首",
+  "source_ref": "setlists.json"
+ },
+ {
+  "source": "song:玛莲娜",
+  "type": "performed_in",
+  "target": "show:2019-04-14-beijing",
+  "context": "第7首",
+  "source_ref": "setlists.json"
+ },
+ {
+  "source": "song:至少还有你",
+  "type": "performed_in",
+  "target": "show:2019-04-14-beijing",
+  "context": "第8首",
+  "source_ref": "setlists.json"
  },
  {
   "source": "show:2019-06-07-hangzhou",
@@ -4074,13 +4165,6 @@
   "source_ref": "setlists.json"
  },
  {
-  "source": "song:注：北京站完整点歌单资料有限，以上为核心固定曲目",
-  "type": "performed_in",
-  "target": "show:2020-11-29-beijing",
-  "context": "第19首",
-  "source_ref": "setlists.json"
- },
- {
   "source": "show:2020-12-05-guangzhou",
   "type": "held_at",
   "target": "venue:广州中山纪念堂",
@@ -4410,13 +4494,6 @@
   "source_ref": "setlists.json"
  },
  {
-  "source": "song:注：南宁站恰逢鼓手大为生日，全场合唱生日歌",
-  "type": "performed_in",
-  "target": "show:2020-12-19-nanning",
-  "context": "第21首",
-  "source_ref": "setlists.json"
- },
- {
   "source": "show:2021-01-09-changsha",
   "type": "held_at",
   "target": "venue:长沙音乐厅",
@@ -4561,13 +4638,6 @@
   "type": "performed_in",
   "target": "show:2021-01-09-changsha",
   "context": "第18首",
-  "source_ref": "setlists.json"
- },
- {
-  "source": "song:注：长沙站在长沙音乐厅举办，声场极佳，被粉丝评价为\"录音综合素质最好的一场\"",
-  "type": "performed_in",
-  "target": "show:2021-01-09-changsha",
-  "context": "第19首",
   "source_ref": "setlists.json"
  },
  {
@@ -4729,13 +4799,6 @@
   "type": "performed_in",
   "target": "show:2021-01-10-wuhan",
   "context": "第20首",
-  "source_ref": "setlists.json"
- },
- {
-  "source": "song:注：武汉站是二巡官方完整披露歌单的场次，可作为二巡标准歌单参考",
-  "type": "performed_in",
-  "target": "show:2021-01-10-wuhan",
-  "context": "第21首",
   "source_ref": "setlists.json"
  },
  {
@@ -5089,13 +5152,6 @@
   "source_ref": "setlists.json"
  },
  {
-  "source": "song:注：3月8日为加场，开票即秒空",
-  "type": "performed_in",
-  "target": "show:2021-03-08-shanghai",
-  "context": "第22首",
-  "source_ref": "setlists.json"
- },
- {
   "source": "show:2021-03-27-宁波",
   "type": "held_at",
   "target": "venue:宁波文化广场大剧院",
@@ -5268,13 +5324,6 @@
   "type": "performed_in",
   "target": "show:2021-03-27-宁波",
   "context": "第22首",
-  "source_ref": "setlists.json"
- },
- {
-  "source": "song:注：宁波站场馆为宁波文化广场大剧院，是二巡倒数第二站",
-  "type": "performed_in",
-  "target": "show:2021-03-27-宁波",
-  "context": "第23首",
   "source_ref": "setlists.json"
  },
  {
@@ -5457,13 +5506,6 @@
   "type": "performed_in",
   "target": "show:2021-04-11-nanjing",
   "context": "第23首",
-  "source_ref": "setlists.json"
- },
- {
-  "source": "song:注：南京站为二巡收官场，恰逢王晰生日前后，有生日彩蛋和纪念品赠送",
-  "type": "performed_in",
-  "target": "show:2021-04-11-nanjing",
-  "context": "第24首",
   "source_ref": "setlists.json"
  },
  {
@@ -7750,13 +7792,6 @@
  },
  {
   "source": "song:生日快乐歌",
-  "type": "performed_in",
-  "target": "show:2023-12-10-guangzhou",
-  "context": "第0首",
-  "source_ref": "setlists.json"
- },
- {
-  "source": "song:轮换：加入Crystal Store于猫模狗样前；点歌环节《读你》",
   "type": "performed_in",
   "target": "show:2023-12-10-guangzhou",
   "context": "第0首",
@@ -10840,6 +10875,13 @@
   "type": "part_of",
   "target": "tour:六巡",
   "context": "回",
+  "source_ref": "cities.json"
+ },
+ {
+  "source": "show:2019-04-14-beijing",
+  "type": "part_of",
+  "target": "tour:其他",
+  "context": "",
   "source_ref": "cities.json"
  },
  {
@@ -16581,19 +16623,5 @@
   "target": "org:bilibili",
   "context": "B站饭制合集（原喜马拉雅已下架）",
   "source_ref": "voice_corpus.json"
- },
- {
-  "source": "show:2019-04-14-北京",
-  "type": "in_city",
-  "target": "city:北京",
-  "context": "show",
-  "source_ref": "data/extra_setlists.json"
- },
- {
-  "source": "person:wangxi",
-  "type": "has_show",
-  "target": "show:2019-04-14-北京",
-  "context": "show",
-  "source_ref": "data/extra_setlists.json"
  }
 ]

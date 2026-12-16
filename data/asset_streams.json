@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-07 00:22",
+ "generated_at": "2026-12-16 07:58",
  "streams": [
   {
    "stream": "声学·现场层",
    "source": "data/archive_stage_tour.json",
-   "n": 1063,
-   "latest": "2026-12-07",
+   "n": 1111,
+   "latest": "2026-12-16",
    "lag_days": 0,
    "new_7d": null,
    "gap": "在积攒（每晚 22:00 增量）",
@@ -15,28 +15,28 @@
    "stream": "声学·音频资产",
    "source": "data/audio_assets.json",
    "n": 3456,
-   "latest": "2026-12-07",
+   "latest": "2026-12-16",
    "lag_days": 0,
-   "new_7d": 48,
+   "new_7d": 0,
    "gap": "在积攒",
-   "note": "本日新增 48 个"
+   "note": "本日新增 0 个"
   },
   {
    "stream": "指数·每日指数",
    "source": "music_index_long.csv",
-   "n": 1372,
-   "latest": "2026-12-06",
+   "n": 1381,
+   "latest": "2026-12-15",
    "lag_days": 1,
    "new_7d": 7,
    "gap": "在积攒（每日多批次）",
-   "note": "最新 2026-12-06"
+   "note": "最新 2026-12-15"
   },
   {
    "stream": "文本·声音素材",
    "source": "wx_textmine_corpus/声音素材",
    "n": 157,
    "latest": "2026-09-14",
-   "lag_days": 83,
+   "lag_days": 92,
    "new_7d": 0,
    "gap": "**近期无新增**",
    "note": ""
@@ -46,7 +46,7 @@
    "source": "wx_textmine_corpus/少城时代",
    "n": 172,
    "latest": "2026-09-14",
-   "lag_days": 83,
+   "lag_days": 92,
    "new_7d": 0,
    "gap": "**近期无新增**",
    "note": ""
@@ -56,7 +56,7 @@
    "source": "wx_textmine_corpus/工作室微博",
    "n": 2256,
    "latest": "2026-10-30",
-   "lag_days": 37,
+   "lag_days": 46,
    "new_7d": 0,
    "gap": "**近期无新增**",
    "note": ""
@@ -66,7 +66,7 @@
    "source": "wx_textmine_corpus/本人微博",
    "n": 909,
    "latest": "2026-10-30",
-   "lag_days": 37,
+   "lag_days": 46,
    "new_7d": 0,
    "gap": "**近期无新增**",
    "note": ""
@@ -76,7 +76,7 @@
    "source": "wx_textmine_corpus/百家号",
    "n": 1216,
    "latest": "2026-09-28",
-   "lag_days": 69,
+   "lag_days": 79,
    "new_7d": 0,
    "gap": "**近期无新增**",
    "note": ""
@@ -86,7 +86,7 @@
    "source": "wx_textmine_corpus/百科",
    "n": 26,
    "latest": "2026-09-28",
-   "lag_days": 69,
+   "lag_days": 79,
    "new_7d": 0,
    "gap": "**近期无新增**",
    "note": ""
@@ -94,8 +94,8 @@
   {
    "stream": "演出·场次歌单",
    "source": "data/setlists.json",
-   "n": 65,
-   "latest": "2026-12-07",
+   "n": 66,
+   "latest": "2026-12-16",
    "lag_days": 0,
    "new_7d": null,
    "gap": "人工维护",
@@ -104,18 +104,18 @@
   {
    "stream": "知识库·实体",
    "source": "data/kb/manifest.json",
-   "n": 1714,
-   "latest": "2026-12-07",
+   "n": 1704,
+   "latest": "2026-12-16",
    "lag_days": 0,
    "new_7d": null,
    "gap": "随内容更新",
-   "note": "事实 1744｜关系 2369｜语声集 157"
+   "note": "事实 1730｜关系 2375｜语声集 157"
   },
   {
    "stream": "知识库·问答库",
    "source": "data/qa_bank.json",
    "n": 101,
-   "latest": "2026-12-07",
+   "latest": "2026-12-16",
    "lag_days": 0,
    "new_7d": null,
    "gap": "随页面更新",
@@ -125,7 +125,7 @@
    "stream": "影像·本地视频",
    "source": "data/video_shows.json",
    "n": 102,
-   "latest": "2026-12-07",
+   "latest": "2026-12-16",
    "lag_days": 0,
    "new_7d": null,
    "gap": "在积攒（G 盘归档；仅 1 批已抽轨入库）",
@@ -134,7 +134,7 @@
   {
    "stream": "文本·采访/杂志/报道",
    "source": "散落于 E:\\wx",
-   "n": 53,
+   "n": 62,
    "latest": "",
    "lag_days": null,
    "new_7d": null,
@@ -144,7 +144,7 @@
  ],
  "summary": {
   "streams": 14,
-  "accumulating": 2,
+  "accumulating": 1,
   "stale": [
    "文本·声音素材",
    "文本·少城时代",

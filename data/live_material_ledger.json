@@ -1,18 +1,18 @@
 {
  "schema": 1,
- "generated_at": "2026-12-07T00:22:19",
+ "generated_at": "2026-12-16T07:57:59",
  "as_of": "2026-11-12",
  "note": "候选来自轨迹素材池；已处理以现场层逐素材实测（archive_stage_tour）为准；失败/跳过同样落账",
  "summary": {
   "candidates": 8979,
   "songs": 266,
-  "processed_materials": 1063,
-  "processed_songs": 524,
-  "gap_songs": 62,
-  "coverage_pct": 197.0,
+  "processed_materials": 1111,
+  "processed_songs": 528,
+  "gap_songs": 58,
+  "coverage_pct": 198.5,
   "status": {
-   "已完成": 531,
-   "候选": 8395,
+   "已完成": 581,
+   "候选": 8345,
    "跳过-串烧需人工切分": 53
   }
  },
@@ -21,7 +21,6 @@
   "Don't Break My Heart",
   "Nature Boy",
   "S'Wonderful",
-  "两只老虎",
   "乌兰巴托的夜晚",
   "云与海",
   "人说山西好风光",
@@ -49,9 +48,7 @@
   "微风细雨",
   "恋爱百分百",
   "恭喜发财",
-  "恰似你的温柔",
   "恼人的秋风",
-  "我",
   "我不再爱你",
   "把悲伤留给自己",
   "新年好",
@@ -65,7 +62,6 @@
   "爆裂",
   "爱",
   "爱的代价",
-  "生日快乐",
   "直到世界的尽头",
   "直到时间尽头",
   "矜持",
@@ -136,17 +132,20 @@
    "bv": "BV1dxhozSEoC",
    "title": "天边 三个版本 跨越10多年的王晰",
    "song": "天边",
-   "tour": "",
+   "tour": "其他演出",
    "city": "",
    "date": "2025-08-30",
    "kind": "其他",
    "fetched_at": "2025-08-30",
-   "audio": false,
-   "separated": false,
-   "has_f0": false,
-   "metrics": [],
-   "grade": "需人耳",
-   "status": "候选"
+   "audio": true,
+   "separated": true,
+   "has_f0": true,
+   "metrics": [
+    "低音",
+    "跨度"
+   ],
+   "grade": "实测",
+   "status": "已完成"
   },
   {
    "bv": "BV1qxxczyEaL",
@@ -3413,17 +3412,20 @@
    "bv": "BV1At411w77u",
    "title": "王晰 南京 一生守候字幕版",
    "song": "一生守候",
-   "tour": "",
-   "city": "",
+   "tour": "其他演出",
+   "city": "南京",
    "date": "2019-07-31",
    "kind": "4K字幕",
    "fetched_at": "2019-07-31",
-   "audio": false,
-   "separated": false,
-   "has_f0": false,
-   "metrics": [],
-   "grade": "需人耳",
-   "status": "候选"
+   "audio": true,
+   "separated": true,
+   "has_f0": true,
+   "metrics": [
+    "低音",
+    "跨度"
+   ],
+   "grade": "实测",
+   "status": "已完成"
   },
   {
    "bv": "BV1A4411Q7Du",
@@ -5634,33 +5636,39 @@
    "bv": "BV1x4411A7PT",
    "title": "王晰武汉Your Man",
    "song": "Your Man",
-   "tour": "",
-   "city": "",
+   "tour": "其他演出",
+   "city": "武汉",
    "date": "2019-07-04",
    "kind": "其他",
    "fetched_at": "2019-07-04",
-   "audio": false,
-   "separated": false,
-   "has_f0": false,
-   "metrics": [],
-   "grade": "需人耳",
-   "status": "候选"
+   "audio": true,
+   "separated": true,
+   "has_f0": true,
+   "metrics": [
+    "低音",
+    "跨度"
+   ],
+   "grade": "实测",
+   "status": "已完成"
   },
   {
    "bv": "BV1ct411A7cJ",
    "title": "王晰 大连 Your Man",
    "song": "Your Man",
-   "tour": "",
-   "city": "",
+   "tour": "其他演出",
+   "city": "大连",
    "date": "2019-07-29",
    "kind": "其他",
    "fetched_at": "2019-07-29",
-   "audio": false,
-   "separated": false,
-   "has_f0": false,
-   "metrics": [],
-   "grade": "需人耳",
-   "status": "候选"
+   "audio": true,
+   "separated": true,
+   "has_f0": true,
+   "metrics": [
+    "低音",
+    "跨度"
+   ],
+   "grade": "实测",
+   "status": "已完成"
   },
   {
    "bv": "BV1qt411c7Sm",
@@ -7369,17 +7377,20 @@
    "bv": "BV1wt411W7eX",
    "title": "【王晰】央视  天天把歌唱 《晚风》",
    "song": "晚风",
-   "tour": "",
+   "tour": "其他演出",
    "city": "",
    "date": "2019-01-11",
    "kind": "其他",
    "fetched_at": "2019-01-11",
-   "audio": false,
-   "separated": false,
-   "has_f0": false,
-   "metrics": [],
-   "grade": "需人耳",
-   "status": "候选"
+   "audio": true,
+   "separated": true,
+   "has_f0": true,
+   "metrics": [
+    "低音",
+    "跨度"
+   ],
+   "grade": "实测",
+   "status": "已完成"
   },
   {
    "bv": "BV1MJ411M7s2",
@@ -8416,17 +8427,19 @@
    "bv": "BV1TLoPYBEu7",
    "title": "王晰【像雾像雨又像风】这摸的不是麦架是我的命门【4K】20250413杭州艺尚音乐节",
    "song": "像雾像雨又像风",
-   "tour": "",
-   "city": "",
-   "date": "2025-04-16",
+   "tour": "其他演出",
+   "city": "杭州",
+   "date": "2025-04-13",
    "kind": "4K字幕",
    "fetched_at": "2025-04-16",
-   "audio": false,
-   "separated": false,
-   "has_f0": false,
-   "metrics": [],
-   "grade": "需人耳",
-   "status": "候选"
+   "audio": true,
+   "separated": true,
+   "has_f0": true,
+   "metrics": [
+    "低音"
+   ],
+   "grade": "实测",
+   "status": "已完成"
   },
   {
    "bv": "BV1Hm7a6GEtj",
@@ -14152,33 +14165,39 @@
    "bv": "BV18D4y1q77T",
    "title": "【王晰】《南屏晚钟》",
    "song": "南屏晚钟",
-   "tour": "",
+   "tour": "其他演出",
    "city": "",
    "date": "2022-09-10",
    "kind": "其他",
    "fetched_at": "2022-09-10",
-   "audio": false,
-   "separated": false,
-   "has_f0": false,
-   "metrics": [],
-   "grade": "需人耳",
-   "status": "候选"
+   "audio": true,
+   "separated": true,
+   "has_f0": true,
+   "metrics": [
+    "低音",
+    "跨度"
+   ],
+   "grade": "实测",
+   "status": "已完成"
   },
   {
    "bv": "BV11EysBpEWu",
    "title": "【王晰】南屏晚钟丨2025中央广播电视总台重阳特别节目《霞光满天山河颂》",
    "song": "南屏晚钟",
-   "tour": "",
+   "tour": "其他演出",
    "city": "",
    "date": "2025-10-29",
    "kind": "其他",
    "fetched_at": "2025-10-29",
-   "audio": false,
-   "separated": false,
-   "has_f0": false,
-   "metrics": [],
-   "grade": "需人耳",
-   "status": "候选"
+   "audio": true,
+   "separated": true,
+   "has_f0": true,
+   "metrics": [
+    "低音",
+    "跨度"
+   ],
+   "grade": "实测",
+   "status": "已完成"
   },
   {
    "bv": "BV1DmGE6KEto",
@@ -15240,17 +15259,20 @@
    "bv": "BV1oJ411U7nx",
    "title": "王晰 亲密爱人 海口",
    "song": "亲密爱人",
-   "tour": "",
-   "city": "",
+   "tour": "其他演出",
+   "city": "海口",
    "date": "2019-11-17",
    "kind": "其他",
    "fetched_at": "2019-11-17",
-   "audio": false,
-   "separated": false,
-   "has_f0": false,
-   "metrics": [],
-   "grade": "需人耳",
-   "status": "候选"
+   "audio": true,
+   "separated": true,
+   "has_f0": true,
+   "metrics": [
+    "低音",
+    "跨度"
+   ],
+   "grade": "实测",
+   "status": "已完成"
   },
   {
    "bv": "BV1TJ411a7Kk",
@@ -16260,17 +16282,19 @@
    "bv": "BV1bb411p7aK",
    "title": "【王晰】乌兰巴托的夜晚 MV",
    "song": "乌兰巴托的夜",
-   "tour": "",
+   "tour": "其他演出",
    "city": "",
    "date": "2019-04-01",
    "kind": "其他",
    "fetched_at": "2019-04-01",
-   "audio": false,
-   "separated": false,
-   "has_f0": false,
-   "metrics": [],
-   "grade": "需人耳",
-   "status": "候选"
+   "audio": true,
+   "separated": true,
+   "has_f0": true,
+   "metrics": [
+    "低音"
+   ],
+   "grade": "实测",
+   "status": "已完成"
   },
   {
    "bv": "BV1XJ411Q7hs",
@@ -22226,17 +22250,20 @@
    "bv": "BV1jtBjYVEqV",
    "title": "【王晰】是三首试听我们有救了！丨《无尽的夜里》《鹅毛信》《勿扰》",
    "song": "勿扰",
-   "tour": "",
+   "tour": "其他演出",
    "city": "",
    "date": "2024-12-14",
    "kind": "其他",
    "fetched_at": "2024-12-14",
-   "audio": false,
-   "separated": false,
-   "has_f0": false,
-   "metrics": [],
-   "grade": "需人耳",
-   "status": "候选"
+   "audio": true,
+   "separated": true,
+   "has_f0": true,
+   "metrics": [
+    "低音",
+    "跨度"
+   ],
+   "grade": "实测",
+   "status": "已完成"
   },
   {
    "bv": "BV1Mz6fYXELH",
@@ -23647,17 +23674,20 @@
    "bv": "BV1bBPXeaE9p",
    "title": "【王晰】和王晰一起「在路上」｜《王晰和他的朋友们》（上）",
    "song": "在路上",
-   "tour": "",
+   "tour": "其他演出",
    "city": "",
    "date": "2025-02-03",
    "kind": "其他",
    "fetched_at": "2025-02-03",
-   "audio": false,
-   "separated": false,
-   "has_f0": false,
-   "metrics": [],
-   "grade": "需人耳",
-   "status": "候选"
+   "audio": true,
+   "separated": true,
+   "has_f0": true,
+   "metrics": [
+    "低音",
+    "跨度"
+   ],
+   "grade": "实测",
+   "status": "已完成"
   },
   {
    "bv": "BV1MuXCY3EHR",
@@ -23711,17 +23741,20 @@
    "bv": "BV1V4pdzQEEr",
    "title": "【王晰】在路上丨2025国际唱歌大赛",
    "song": "在路上",
-   "tour": "",
+   "tour": "其他演出",
    "city": "",
    "date": "2025-09-21",
    "kind": "其他",
    "fetched_at": "2025-09-21",
-   "audio": false,
-   "separated": false,
-   "has_f0": false,
-   "metrics": [],
-   "grade": "需人耳",
-   "status": "候选"
+   "audio": true,
+   "separated": true,
+   "has_f0": true,
+   "metrics": [
+    "低音",
+    "跨度"
+   ],
+   "grade": "实测",
+   "status": "已完成"
   },
   {
    "bv": "BV1swiMBDE7T",
@@ -30813,17 +30846,20 @@
    "bv": "BV1jtBjYVEqV",
    "title": "【王晰】是三首试听我们有救了！丨《无尽的夜里》《鹅毛信》《勿扰》",
    "song": "无尽的夜里",
-   "tour": "",
+   "tour": "其他演出",
    "city": "",
    "date": "2024-12-14",
    "kind": "其他",
    "fetched_at": "2024-12-14",
-   "audio": false,
-   "separated": false,
-   "has_f0": false,
-   "metrics": [],
-   "grade": "需人耳",
-   "status": "候选"
+   "audio": true,
+   "separated": true,
+   "has_f0": true,
+   "metrics": [
+    "低音",
+    "跨度"
+   ],
+   "grade": "实测",
+   "status": "已完成"
   },
   {
    "bv": "BV1Ni6uYrEVd",
@@ -30879,17 +30915,20 @@
    "bv": "BV1sToEYgEAU",
    "title": "见过唱跳爱豆，见过歌唱家，唱跳歌唱家没见过【王晰】【无尽的夜里】【4K】 杭州艺尚音乐节20250413",
    "song": "无尽的夜里",
-   "tour": "",
-   "city": "",
-   "date": "2025-04-14",
+   "tour": "其他演出",
+   "city": "杭州",
+   "date": "2025-04-13",
    "kind": "4K字幕",
    "fetched_at": "2025-04-14",
-   "audio": false,
-   "separated": false,
-   "has_f0": false,
-   "metrics": [],
-   "grade": "需人耳",
-   "status": "候选"
+   "audio": true,
+   "separated": true,
+   "has_f0": true,
+   "metrics": [
+    "低音",
+    "跨度"
+   ],
+   "grade": "实测",
+   "status": "已完成"
   },
   {
    "bv": "BV1J3mcBDEYp",
@@ -34083,17 +34122,19 @@
    "bv": "BV1JC4y1s7ub",
    "title": "王晰20200409生日快乐",
    "song": "生日快乐",
-   "tour": "",
+   "tour": "其他演出",
    "city": "",
    "date": "2020-04-09",
    "kind": "其他",
    "fetched_at": "2020-04-09",
-   "audio": false,
-   "separated": false,
-   "has_f0": false,
-   "metrics": [],
-   "grade": "需人耳",
-   "status": "候选"
+   "audio": true,
+   "separated": true,
+   "has_f0": true,
+   "metrics": [
+    "低音"
+   ],
+   "grade": "实测",
+   "status": "已完成"
   },
   {
    "bv": "BV17pDWBpEHf",
@@ -34933,17 +34974,20 @@
    "bv": "BV1fmrLYnEHp",
    "title": "《祝我们随遇而安》| 王晰&amp;崔迪｜合唱Live",
    "song": "祝我们随遇而安",
-   "tour": "",
+   "tour": "其他演出",
    "city": "",
    "date": "2025-01-06",
    "kind": "其他",
    "fetched_at": "2025-01-06",
-   "audio": false,
-   "separated": false,
-   "has_f0": false,
-   "metrics": [],
-   "grade": "需人耳",
-   "status": "候选"
+   "audio": true,
+   "separated": true,
+   "has_f0": true,
+   "metrics": [
+    "低音",
+    "跨度"
+   ],
+   "grade": "实测",
+   "status": "已完成"
   },
   {
    "bv": "BV1KBXWYSEcG",
@@ -38025,17 +38069,20 @@
    "bv": "BV1jtBjYVEqV",
    "title": "【王晰】是三首试听我们有救了！丨《无尽的夜里》《鹅毛信》《勿扰》",
    "song": "鹅毛信",
-   "tour": "",
+   "tour": "其他演出",
    "city": "",
    "date": "2024-12-14",
    "kind": "其他",
    "fetched_at": "2024-12-14",
-   "audio": false,
-   "separated": false,
-   "has_f0": false,
-   "metrics": [],
-   "grade": "需人耳",
-   "status": "候选"
+   "audio": true,
+   "separated": true,
+   "has_f0": true,
+   "metrics": [
+    "低音",
+    "跨度"
+   ],
+   "grade": "实测",
+   "status": "已完成"
   },
   {
    "bv": "BV1MQkeYsEzg",
@@ -48488,17 +48535,20 @@
    "bv": "BV1AL4y1g7fB",
    "title": "【王晰】王晰黄潇梦幻合作丨惑许MV正式上线",
    "song": "惑许",
-   "tour": "",
+   "tour": "其他演出",
    "city": "",
    "date": "2022-02-22",
    "kind": "其他",
    "fetched_at": "2022-02-22",
-   "audio": false,
-   "separated": false,
-   "has_f0": false,
-   "metrics": [],
-   "grade": "需人耳",
-   "status": "候选"
+   "audio": true,
+   "separated": true,
+   "has_f0": true,
+   "metrics": [
+    "低音",
+    "跨度"
+   ],
+   "grade": "实测",
+   "status": "已完成"
   },
   {
    "bv": "BV1q94y1Z7bA",
@@ -48750,17 +48800,20 @@
    "bv": "BV1th4y1a7Bu",
    "title": "王晰《我可以抱你吗》点歌live听完我马上收拾东西",
    "song": "我可以抱你吗",
-   "tour": "",
+   "tour": "其他演出",
    "city": "",
    "date": "2023-09-19",
    "kind": "其他",
    "fetched_at": "2023-09-19",
-   "audio": false,
-   "separated": false,
-   "has_f0": false,
-   "metrics": [],
-   "grade": "需人耳",
-   "status": "候选"
+   "audio": true,
+   "separated": true,
+   "has_f0": true,
+   "metrics": [
+    "低音",
+    "跨度"
+   ],
+   "grade": "实测",
+   "status": "已完成"
   },
   {
    "bv": "BV1xr4y1y7oR",
@@ -49172,17 +49225,20 @@
    "bv": "BV1ct411W78h",
    "title": "【王晰x翟天临】演唱《我要你》",
    "song": "我要你",
-   "tour": "",
+   "tour": "其他演出",
    "city": "",
    "date": "2019-01-11",
    "kind": "其他",
    "fetched_at": "2019-01-11",
-   "audio": false,
-   "separated": false,
-   "has_f0": false,
-   "metrics": [],
-   "grade": "需人耳",
-   "status": "候选"
+   "audio": true,
+   "separated": true,
+   "has_f0": true,
+   "metrics": [
+    "低音",
+    "跨度"
+   ],
+   "grade": "实测",
+   "status": "已完成"
   },
   {
    "bv": "BV1Zx411o7Rw",
@@ -53796,17 +53852,20 @@
    "bv": "BV1SP4y137pw",
    "title": "爱你是老铁们注定的宿命爱你是只会说爱你还好王晰没让我们合唱这首歌这难度也太可怕了哈哈哈哈哈",
    "song": "爱你",
-   "tour": "",
+   "tour": "其他演出",
    "city": "",
    "date": "2021-12-09",
    "kind": "其他",
    "fetched_at": "2021-12-09",
-   "audio": false,
-   "separated": false,
-   "has_f0": false,
-   "metrics": [],
-   "grade": "需人耳",
-   "status": "候选"
+   "audio": true,
+   "separated": true,
+   "has_f0": true,
+   "metrics": [
+    "低音",
+    "跨度"
+   ],
+   "grade": "实测",
+   "status": "已完成"
   },
   {
    "bv": "BV1TF411v7Ed",
@@ -54278,17 +54337,20 @@
    "bv": "BV1gR5xzkETQ",
    "title": "王晰【牵手】【4k字幕】四川卫视《中国情歌大会》第四次公演当期情歌金曲",
    "song": "牵手",
-   "tour": "",
+   "tour": "其他演出",
    "city": "",
    "date": "2025-04-19",
    "kind": "4K字幕",
    "fetched_at": "2025-04-19",
-   "audio": false,
-   "separated": false,
-   "has_f0": false,
-   "metrics": [],
-   "grade": "需人耳",
-   "status": "候选"
+   "audio": true,
+   "separated": true,
+   "has_f0": true,
+   "metrics": [
+    "低音",
+    "跨度"
+   ],
+   "grade": "实测",
+   "status": "已完成"
   },
   {
    "bv": "BV1khLVzYEqe",
@@ -55340,17 +55402,20 @@
    "bv": "BV1844y1M7hQ",
    "title": "不开玩笑的说不怕王晰唱歌就怕王晰念白咱就是说好好说话的王晰谁扛得住",
    "song": "玩笑",
-   "tour": "",
+   "tour": "其他演出",
    "city": "",
    "date": "2022-03-07",
    "kind": "其他",
    "fetched_at": "2022-03-07",
-   "audio": false,
-   "separated": false,
-   "has_f0": false,
-   "metrics": [],
-   "grade": "需人耳",
-   "status": "候选"
+   "audio": true,
+   "separated": true,
+   "has_f0": true,
+   "metrics": [
+    "低音",
+    "跨度"
+   ],
+   "grade": "实测",
+   "status": "已完成"
   },
   {
    "bv": "BV1wA4y197pi",
@@ -62886,8 +62951,8 @@
    "bv": "BV1M4411w735",
    "title": "20190414-王晰-静止了的夜晚",
    "song": "静止了的夜晚",
-   "tour": "其他演出",
-   "city": "",
+   "tour": "其他",
+   "city": "北京",
    "date": "2019-04-14",
    "kind": "其他",
    "fetched_at": "2019-07-07",
@@ -63150,17 +63215,20 @@
    "bv": "BV1TZ4y1Z76T",
    "title": "唱高级动物的王晰性感的无可救药一股子玫瑰与枪的信息素味儿简直铺天盖地谁能不脚软？！",
    "song": "高级动物",
-   "tour": "",
+   "tour": "其他演出",
    "city": "",
    "date": "2022-01-25",
    "kind": "其他",
    "fetched_at": "2022-01-25",
-   "audio": false,
-   "separated": false,
-   "has_f0": false,
-   "metrics": [],
-   "grade": "需人耳",
-   "status": "候选"
+   "audio": true,
+   "separated": true,
+   "has_f0": true,
+   "metrics": [
+    "低音",
+    "跨度"
+   ],
+   "grade": "实测",
+   "status": "已完成"
   },
   {
    "bv": "BV1EZ4y127Ru",
@@ -67239,17 +67307,20 @@
    "bv": "BV1Jm421n7tZ",
    "title": "王晰唱人世间这首歌的时候就像一个冰宝贴一样冰凉舒爽治愈我的一切不开心不满足",
    "song": "人世间",
-   "tour": "",
+   "tour": "其他演出",
    "city": "",
    "date": "2024-03-31",
    "kind": "其他",
    "fetched_at": "2024-03-31",
-   "audio": false,
-   "separated": false,
-   "has_f0": false,
-   "metrics": [],
-   "grade": "需人耳",
-   "status": "候选"
+   "audio": true,
+   "separated": true,
+   "has_f0": true,
+   "metrics": [
+    "低音",
+    "跨度"
+   ],
+   "grade": "实测",
+   "status": "已完成"
   },
   {
    "bv": "BV1BH4y1n76G",
@@ -73310,17 +73381,20 @@
    "bv": "BV1Ss4y1v75a",
    "title": "王晰【小河】【4K】2023星耀曲江演唱会【西安】20230610",
    "song": "小河",
-   "tour": "",
-   "city": "",
+   "tour": "其他演出",
+   "city": "西安",
    "date": "2023-06-10",
    "kind": "4K字幕",
    "fetched_at": "2023-06-10",
-   "audio": false,
-   "separated": false,
-   "has_f0": false,
-   "metrics": [],
-   "grade": "需人耳",
-   "status": "候选"
+   "audio": true,
+   "separated": true,
+   "has_f0": true,
+   "metrics": [
+    "低音",
+    "跨度"
+   ],
+   "grade": "实测",
+   "status": "已完成"
   },
   {
    "bv": "BV1aw411Y7Qv",
@@ -83929,17 +84003,20 @@
    "bv": "BV1yu4y1E7UV",
    "title": "王晰【迷雾】【4K】第九届文荣奖20231027横店影视城",
    "song": "迷雾",
-   "tour": "",
+   "tour": "其他演出",
    "city": "",
-   "date": "2023-10-28",
+   "date": "2023-10-27",
    "kind": "4K字幕",
    "fetched_at": "2023-10-28",
-   "audio": false,
-   "separated": false,
-   "has_f0": false,
-   "metrics": [],
-   "grade": "需人耳",
-   "status": "候选"
+   "audio": true,
+   "separated": true,
+   "has_f0": true,
+   "metrics": [
+    "低音",
+    "跨度"
+   ],
+   "grade": "实测",
+   "status": "已完成"
   },
   {
    "bv": "BV17C4y1E7U8",
@@ -85490,17 +85567,20 @@
    "bv": "BV1Gg4y1Z7kv",
    "title": "对不起把阿瓦尔古丽听成八碗果泥的我一直在想是这歌唱的好甜好甜呢还是王晰笑的更甜更甜",
    "song": "阿瓦尔古丽",
-   "tour": "",
+   "tour": "其他演出",
    "city": "",
    "date": "2023-12-11",
    "kind": "其他",
    "fetched_at": "2023-12-11",
-   "audio": false,
-   "separated": false,
-   "has_f0": false,
-   "metrics": [],
-   "grade": "需人耳",
-   "status": "候选"
+   "audio": true,
+   "separated": true,
+   "has_f0": true,
+   "metrics": [
+    "低音",
+    "跨度"
+   ],
+   "grade": "实测",
+   "status": "已完成"
   },
   {
    "bv": "BV1WPCgBkE1N",
@@ -91760,17 +91840,19 @@
    "bv": "BV1fKoWYLEmD",
    "title": "王晰【别离的预感】复古的citypop和户外音乐节超搭20250413杭州艺尚音乐节【4k】",
    "song": "别离的预感",
-   "tour": "",
-   "city": "",
-   "date": "2025-04-15",
+   "tour": "其他演出",
+   "city": "杭州",
+   "date": "2025-04-13",
    "kind": "其他",
    "fetched_at": "2025-04-15",
-   "audio": false,
-   "separated": false,
-   "has_f0": false,
-   "metrics": [],
-   "grade": "需人耳",
-   "status": "候选"
+   "audio": true,
+   "separated": true,
+   "has_f0": true,
+   "metrics": [
+    "低音"
+   ],
+   "grade": "实测",
+   "status": "已完成"
   },
   {
    "bv": "BV1PGv6BgEYR",
@@ -93825,17 +93907,20 @@
    "bv": "BV1kt411L7ZK",
    "title": "《往日时光》保利ART成都音乐节【王晰】【20190503】",
    "song": "往日时光",
-   "tour": "",
-   "city": "",
-   "date": "2019-07-24",
+   "tour": "其他演出",
+   "city": "成都",
+   "date": "2019-05-03",
    "kind": "其他",
    "fetched_at": "2019-07-24",
-   "audio": false,
-   "separated": false,
-   "has_f0": false,
-   "metrics": [],
-   "grade": "需人耳",
-   "status": "候选"
+   "audio": true,
+   "separated": true,
+   "has_f0": true,
+   "metrics": [
+    "低音",
+    "跨度"
+   ],
+   "grade": "实测",
+   "status": "已完成"
   },
   {
    "bv": "BV1ut411c7YW",
@@ -98972,17 +99057,20 @@
    "bv": "BV1WV411q7GW",
    "title": "每次听王晰唱茕茕都有种过尽千帆归来仍是少年的感觉大概是哥哥声音太动听脸太好看的关系吧",
    "song": "茕茕",
-   "tour": "",
+   "tour": "其他演出",
    "city": "",
    "date": "2021-01-27",
    "kind": "其他",
    "fetched_at": "2021-01-27",
-   "audio": false,
-   "separated": false,
-   "has_f0": false,
-   "metrics": [],
-   "grade": "需人耳",
-   "status": "候选"
+   "audio": true,
+   "separated": true,
+   "has_f0": true,
+   "metrics": [
+    "低音",
+    "跨度"
+   ],
+   "grade": "实测",
+   "status": "已完成"
   },
   {
    "bv": "BV1wX4y157DN",
@@ -102202,17 +102290,20 @@
    "bv": "BV1mT4y1g7LD",
    "title": "【王晰】《Come to Me》",
    "song": "Come to Me",
-   "tour": "",
+   "tour": "其他演出",
    "city": "",
    "date": "2020-04-27",
    "kind": "其他",
    "fetched_at": "2020-04-27",
-   "audio": false,
-   "separated": false,
-   "has_f0": false,
-   "metrics": [],
-   "grade": "需人耳",
-   "status": "候选"
+   "audio": true,
+   "separated": true,
+   "has_f0": true,
+   "metrics": [
+    "低音",
+    "跨度"
+   ],
+   "grade": "实测",
+   "status": "已完成"
   },
   {
    "bv": "BV1WV411W7RQ",
@@ -104822,17 +104913,20 @@
    "bv": "BV1JE411M76J",
    "title": "王晰除了灯光一切都是最美的开始小狐狸唱两只老虎不记词不是很正常吗哈哈哈的杭州场talk",
    "song": "两只老虎",
-   "tour": "",
-   "city": "",
+   "tour": "其他演出",
+   "city": "杭州",
    "date": "2020-03-09",
    "kind": "其他",
    "fetched_at": "2020-03-09",
-   "audio": false,
-   "separated": false,
-   "has_f0": false,
-   "metrics": [],
-   "grade": "需人耳",
-   "status": "候选"
+   "audio": true,
+   "separated": true,
+   "has_f0": true,
+   "metrics": [
+    "低音",
+    "跨度"
+   ],
+   "grade": "实测",
+   "status": "已完成"
   },
   {
    "bv": "BV1Yb411Y73H",
@@ -105593,17 +105687,19 @@
    "bv": "BV1bb411p7aK",
    "title": "【王晰】乌兰巴托的夜晚 MV",
    "song": "乌兰巴托的夜晚",
-   "tour": "",
+   "tour": "其他演出",
    "city": "",
    "date": "2019-04-01",
    "kind": "其他",
    "fetched_at": "2019-04-01",
-   "audio": false,
-   "separated": false,
-   "has_f0": false,
-   "metrics": [],
-   "grade": "需人耳",
-   "status": "候选"
+   "audio": true,
+   "separated": true,
+   "has_f0": true,
+   "metrics": [
+    "低音"
+   ],
+   "grade": "实测",
+   "status": "已完成"
   },
   {
    "bv": "BV1Tt4y1k7tw",
@@ -105964,17 +106060,20 @@
    "bv": "BV1P4411K7Sg",
    "title": "云一定知道 王晰 杭州",
    "song": "云一定知道",
-   "tour": "",
-   "city": "",
+   "tour": "其他演出",
+   "city": "杭州",
    "date": "2019-06-11",
    "kind": "其他",
    "fetched_at": "2019-06-11",
-   "audio": false,
-   "separated": false,
-   "has_f0": false,
-   "metrics": [],
-   "grade": "需人耳",
-   "status": "候选"
+   "audio": true,
+   "separated": true,
+   "has_f0": true,
+   "metrics": [
+    "低音",
+    "跨度"
+   ],
+   "grade": "实测",
+   "status": "已完成"
   },
   {
    "bv": "BV1Pt41137MR",
@@ -106079,17 +106178,19 @@
    "bv": "BV1hJ411S7ku",
    "title": "王晰 云一定知道 西安保利",
    "song": "云一定知道",
-   "tour": "",
-   "city": "",
+   "tour": "其他演出",
+   "city": "西安",
    "date": "2019-11-13",
    "kind": "其他",
    "fetched_at": "2019-11-13",
-   "audio": false,
-   "separated": false,
-   "has_f0": false,
-   "metrics": [],
-   "grade": "需人耳",
-   "status": "候选"
+   "audio": true,
+   "separated": true,
+   "has_f0": true,
+   "metrics": [
+    "低音"
+   ],
+   "grade": "实测",
+   "status": "已完成"
   },
   {
    "bv": "BV1uJ411e7fe",
@@ -106143,17 +106244,20 @@
    "bv": "BV1H7411f79R",
    "title": "Live 你没听过的低音男神王晰《亲爱的中国，我的爱》《云一定知道》Talk+低音“杀人”现场 精心准备粉色套装 我好不好看 为何炅打Call不说再见",
    "song": "云一定知道",
-   "tour": "",
+   "tour": "其他演出",
    "city": "",
    "date": "2020-03-16",
    "kind": "其他",
    "fetched_at": "2020-03-16",
-   "audio": false,
-   "separated": false,
-   "has_f0": false,
-   "metrics": [],
-   "grade": "需人耳",
-   "status": "候选"
+   "audio": true,
+   "separated": true,
+   "has_f0": true,
+   "metrics": [
+    "低音",
+    "跨度"
+   ],
+   "grade": "实测",
+   "status": "已完成"
   },
   {
    "bv": "BV1JY411E7yk",
@@ -106814,17 +106918,20 @@
    "bv": "BV1H7411f79R",
    "title": "Live 你没听过的低音男神王晰《亲爱的中国，我的爱》《云一定知道》Talk+低音“杀人”现场 精心准备粉色套装 我好不好看 为何炅打Call不说再见",
    "song": "亲爱的中国，我的爱",
-   "tour": "",
+   "tour": "其他演出",
    "city": "",
    "date": "2020-03-16",
    "kind": "其他",
    "fetched_at": "2020-03-16",
-   "audio": false,
-   "separated": false,
-   "has_f0": false,
-   "metrics": [],
-   "grade": "需人耳",
-   "status": "候选"
+   "audio": true,
+   "separated": true,
+   "has_f0": true,
+   "metrics": [
+    "低音",
+    "跨度"
+   ],
+   "grade": "实测",
+   "status": "已完成"
   },
   {
    "bv": "BV195411W7Tf",
@@ -109994,33 +110101,38 @@
    "bv": "BV1iJ411s7n7",
    "title": "王晰  怎么可能不担心的你不要担心",
    "song": "你不要担心",
-   "tour": "",
+   "tour": "其他演出",
    "city": "",
    "date": "2019-12-23",
    "kind": "其他",
    "fetched_at": "2019-12-23",
-   "audio": false,
-   "separated": false,
-   "has_f0": false,
-   "metrics": [],
-   "grade": "需人耳",
-   "status": "候选"
+   "audio": true,
+   "separated": true,
+   "has_f0": true,
+   "metrics": [
+    "低音"
+   ],
+   "grade": "实测",
+   "status": "已完成"
   },
   {
    "bv": "BV15J411Y7fQ",
    "title": "王晰 我真的不担心（才怪）的你不要担心",
    "song": "你不要担心",
-   "tour": "",
+   "tour": "其他演出",
    "city": "",
    "date": "2019-12-30",
    "kind": "其他",
    "fetched_at": "2019-12-30",
-   "audio": false,
-   "separated": false,
-   "has_f0": false,
-   "metrics": [],
-   "grade": "需人耳",
-   "status": "候选"
+   "audio": true,
+   "separated": true,
+   "has_f0": true,
+   "metrics": [
+    "低音",
+    "跨度"
+   ],
+   "grade": "实测",
+   "status": "已完成"
   },
   {
    "bv": "BV14E411c77x",
@@ -121010,17 +121122,20 @@
    "bv": "BV1DQ4y1r79t",
    "title": "【王晰】21年长沙巡演《恰似你的温柔》",
    "song": "恰似你的温柔",
-   "tour": "",
-   "city": "",
+   "tour": "其他演出",
+   "city": "长沙",
    "date": "2021-09-20",
    "kind": "其他",
    "fetched_at": "2021-09-20",
-   "audio": false,
-   "separated": false,
-   "has_f0": false,
-   "metrics": [],
-   "grade": "需人耳",
-   "status": "候选"
+   "audio": true,
+   "separated": true,
+   "has_f0": true,
+   "metrics": [
+    "低音",
+    "跨度"
+   ],
+   "grade": "实测",
+   "status": "已完成"
   },
   {
    "bv": "BV1pJ411a7rX",
@@ -124051,17 +124166,20 @@
    "bv": "BV1it4y1M7GY",
    "title": "【王晰】新歌《无我》致敬无名人丨MV",
    "song": "我",
-   "tour": "",
+   "tour": "其他演出",
    "city": "",
    "date": "2022-11-03",
    "kind": "其他",
    "fetched_at": "2022-11-03",
-   "audio": false,
-   "separated": false,
-   "has_f0": false,
-   "metrics": [],
-   "grade": "需人耳",
-   "status": "候选"
+   "audio": true,
+   "separated": true,
+   "has_f0": true,
+   "metrics": [
+    "低音",
+    "跨度"
+   ],
+   "grade": "实测",
+   "status": "已完成"
   },
   {
    "bv": "BV1Yh4y1x72g",
@@ -124150,17 +124268,20 @@
    "bv": "BV11Ra66zEyi",
    "title": "【王晰】我爱这蓝色的海洋",
    "song": "我",
-   "tour": "",
+   "tour": "其他演出",
    "city": "",
    "date": "2026-10-01",
    "kind": "其他",
    "fetched_at": "2026-10-01",
-   "audio": false,
-   "separated": false,
-   "has_f0": false,
-   "metrics": [],
-   "grade": "需人耳",
-   "status": "候选"
+   "audio": true,
+   "separated": true,
+   "has_f0": true,
+   "metrics": [
+    "低音",
+    "跨度"
+   ],
+   "grade": "实测",
+   "status": "已完成"
   },
   {
    "bv": "BV1qt411e7Jb",
@@ -125228,17 +125349,19 @@
    "bv": "BV13s4y1A7zf",
    "title": "【4K 50P HDR】《我和我的祖国》演唱：张也、王晰（《流淌的歌声》20230420）",
    "song": "我和我的祖国",
-   "tour": "",
+   "tour": "其他演出",
    "city": "",
-   "date": "2023-04-21",
+   "date": "2023-04-20",
    "kind": "4K字幕",
    "fetched_at": "2023-04-21",
-   "audio": false,
-   "separated": false,
-   "has_f0": false,
-   "metrics": [],
-   "grade": "需人耳",
-   "status": "候选"
+   "audio": true,
+   "separated": true,
+   "has_f0": true,
+   "metrics": [
+    "低音"
+   ],
+   "grade": "实测",
+   "status": "已完成"
   },
   {
    "bv": "BV1Mb411v7wj",
@@ -127138,17 +127261,20 @@
    "bv": "BV1Jz411B7sR",
    "title": "王晰小猫咪撩你怎么办还能怎么办rua就对了的晚风暖暖",
    "song": "晚风暖暖",
-   "tour": "",
+   "tour": "其他演出",
    "city": "",
    "date": "2020-05-24",
    "kind": "其他",
    "fetched_at": "2020-05-24",
-   "audio": false,
-   "separated": false,
-   "has_f0": false,
-   "metrics": [],
-   "grade": "需人耳",
-   "status": "候选"
+   "audio": true,
+   "separated": true,
+   "has_f0": true,
+   "metrics": [
+    "低音",
+    "跨度"
+   ],
+   "grade": "实测",
+   "status": "已完成"
   },
   {
    "bv": "BV1pS4y1M73D",
@@ -130328,17 +130454,20 @@
    "bv": "BV18b4y1g7sL",
    "title": "不行我必须要把这首爱的箴言单独拉出来王晰你怎么这么会唱好听的彷佛购物车被清空一样的爽",
    "song": "爱的箴言",
-   "tour": "",
+   "tour": "其他演出",
    "city": "",
    "date": "2023-11-15",
    "kind": "其他",
    "fetched_at": "2023-11-15",
-   "audio": false,
-   "separated": false,
-   "has_f0": false,
-   "metrics": [],
-   "grade": "需人耳",
-   "status": "候选"
+   "audio": true,
+   "separated": true,
+   "has_f0": true,
+   "metrics": [
+    "低音",
+    "跨度"
+   ],
+   "grade": "实测",
+   "status": "已完成"
   },
   {
    "bv": "BV1jw41187mK",
@@ -130968,17 +131097,20 @@
    "bv": "BV1f4411N7e6",
    "title": "玛莲娜   王晰 杭州",
    "song": "玛莲娜",
-   "tour": "",
-   "city": "",
+   "tour": "其他演出",
+   "city": "杭州",
    "date": "2019-06-11",
    "kind": "其他",
    "fetched_at": "2019-06-11",
-   "audio": false,
-   "separated": false,
-   "has_f0": false,
-   "metrics": [],
-   "grade": "需人耳",
-   "status": "候选"
+   "audio": true,
+   "separated": true,
+   "has_f0": true,
+   "metrics": [
+    "低音",
+    "跨度"
+   ],
+   "grade": "实测",
+   "status": "已完成"
   },
   {
    "bv": "BV1tx411d7EF",
@@ -135881,17 +136013,20 @@
    "bv": "BV11J41167Ya",
    "title": "王晰 每次都能唱出新感情的谁",
    "song": "谁",
-   "tour": "",
+   "tour": "其他演出",
    "city": "",
    "date": "2019-12-17",
    "kind": "其他",
    "fetched_at": "2019-12-17",
-   "audio": false,
-   "separated": false,
-   "has_f0": false,
-   "metrics": [],
-   "grade": "需人耳",
-   "status": "候选"
+   "audio": true,
+   "separated": true,
+   "has_f0": true,
+   "metrics": [
+    "低音",
+    "跨度"
+   ],
+   "grade": "实测",
+   "status": "已完成"
   },
   {
    "bv": "BV157411T7cB",
@@ -136142,17 +136277,20 @@
    "bv": "BV1EJ411w7fc",
    "title": "王晰 跟着你到天边 深圳",
    "song": "跟着你到天边",
-   "tour": "",
-   "city": "",
+   "tour": "其他演出",
+   "city": "深圳",
    "date": "2019-09-17",
    "kind": "其他",
    "fetched_at": "2019-09-17",
-   "audio": false,
-   "separated": false,
-   "has_f0": false,
-   "metrics": [],
-   "grade": "需人耳",
-   "status": "候选"
+   "audio": true,
+   "separated": true,
+   "has_f0": true,
+   "metrics": [
+    "低音",
+    "跨度"
+   ],
+   "grade": "实测",
+   "status": "已完成"
   },
   {
    "bv": "BV1VJ411W7cf",

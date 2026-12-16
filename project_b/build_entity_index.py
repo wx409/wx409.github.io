@@ -127,6 +127,31 @@ def load_setlist_songs(path: str) -> list[dict]:
                 "lun": m.group(1) if m else lun[:2],
             }
         )
+    # 2026-12-16：并入 data/extra_setlists.json（有歌单但不在巡演长表的场次）；
+    # 否则 song×show 关系里会缺 2019-04-14，场次日期数只有 65。
+    _extra = ROOT / "data" / "extra_setlists.json"
+    if _extra.exists():
+        try:
+            _shows = json.loads(_extra.read_text(encoding="utf-8")).get("shows") or {}
+        except Exception:
+            _shows = {}
+        for _d, _rec in _shows.items():
+            _date = str(_rec.get("date", _d))[:10]
+            _tour = str(_rec.get("tour", "")).strip()
+            _m = re.match(r"^(一巡|二巡|三巡|四巡|五巡|六巡)", _tour)
+            for _s in (_rec.get("songs") or []):
+                _t = str(_s.get("title", "")).strip()
+                if not _t:
+                    continue
+                rows.append(
+                    {
+                        "name_raw": _t,
+                        "date": _date,
+                        "scene": str(_rec.get("scene", "")).strip(),
+                        "city": str(_rec.get("city", "")).strip(),
+                        "lun": _m.group(1) if _m else (_tour[:2] or "其他"),
+                    }
+                )
     return rows
 
 

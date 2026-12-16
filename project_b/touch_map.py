@@ -47,6 +47,9 @@ MIN_JUMP_SEMI = 7.0  # 连通入所需的最小音程差
 # 才算「从演唱音区下来」。否则伴奏贝斯线本身也能满足旧的连通判据。
 HIGH_GATE_HZ = 150.0
 HIGH_HOLD_FRAMES = 20  # 100fps -> 200ms
+# 2026-12-07 定案：连通判据从过滤器改为标签。
+ENTRY_WINDOW = 60      # 前方 600ms
+ENTRY_HOLD_FRAMES = 15  # >=150Hz 持音 >=150ms 记为「下探」
 
 
 def say(log, msg):
@@ -186,6 +189,39 @@ def high_run(f0, ok, a, b):
     return best
 
 
+def entry_type(f0, ok, i0):
+    """触点进入方式（2026-12-07 定案）。
+
+    下探：前方 600ms 内有 >=150Hz 的 voiced 持音（>=150ms）。
+    滑入：前方 600ms 内无高音持音，但有连续下行（含 unvoiced 段，可跨 gap）。
+    无：两者都不满足。
+    """
+    a = max(0, i0 - ENTRY_WINDOW)
+    if high_run(f0, ok, a, i0) >= ENTRY_HOLD_FRAMES:
+        return "下探"
+
+    win = np.asarray(f0[a:i0], dtype=float)
+    if len(win) < 10:
+        return "无"
+    n = len(win)
+    thirds = []
+    for k in range(3):
+        seg = win[k * n // 3:(k + 1) * n // 3]
+        seg = seg[np.isfinite(seg) & (seg > 0)]
+        thirds.append(float(np.median(seg)) if len(seg) >= 2 else None)
+    q1, q2, q3 = thirds
+    if q1 is None or q3 is None:
+        return "无"
+    drop = 12 * math.log2(q1 / q3) if q3 > 0 else 0
+    # 只要求「起点高于终点、且中段没有反超起点」；末段允许轻微回升。
+    if drop >= 2 and q1 > q3 and (q2 is None or q1 >= q2):
+        return "滑入"
+    if drop >= 4:
+        return "滑入"
+    return "无"
+
+
+
 
 def analyze(path: Path, decoder_name: str, log: Path, device: str = "cpu"):
     say(log, f"读取 {path.name}")
@@ -216,9 +252,28 @@ def analyze(path: Path, decoder_name: str, log: Path, device: str = "cpu"):
         hi_out = high_run(f0, ok, i1, far2 + 1) if far2 is not None else 0
         connected_in_tight = bool(connected_in and hi_in >= HIGH_HOLD_FRAMES)
         connected_out_tight = bool(connected_out and hi_out >= HIGH_HOLD_FRAMES)
+
+        # 档位（2026-12-07 定案）：
+        #   main      >=0.20s，主结论只用这一档；
+        #   secondary 0.10–0.20s 且已过连通判据，只作描述，不参与组间比较；
+        #   other     其余（含 <0.10s），只进「全部检出」。
+        if dur >= 0.20:
+            tier = "main"
+        elif dur >= 0.10 and (connected_in_tight or connected_out_tight):
+            tier = "secondary"
+        else:
+            tier = "other"
+
+        et = entry_type(f0, ok, i0)
+        pre_ok = ok[max(0, i0 - ENTRY_WINDOW):i0]
+        pre_voiced_frac = float(pre_ok.mean()) if len(pre_ok) else 0.0
+
         touches.append({
             "t_start": round(float(t[i0]), 2),
             "dur_s": round(dur, 2),
+            "tier": tier,
+            "entry_type": et,
+            "pre_voiced_frac": round(pre_voiced_frac, 3),
             "min_hz": round(float(f0[i0:i1].min()), 1),
             "median_hz": round(med, 1),
             "pre_f0": round(pre_f0, 1) if pre_f0 else None,
@@ -234,8 +289,17 @@ def analyze(path: Path, decoder_name: str, log: Path, device: str = "cpu"):
             "verdict_tight": ("连通（过150Hz/200ms）" if (connected_in_tight or connected_out_tight)
                               else "未过收紧（无150Hz停留或链短）"),
         })
+    n_main = sum(1 for d in touches if d["tier"] == "main")
+    n_secondary = sum(1 for d in touches if d["tier"] == "secondary")
+    n_other = sum(1 for d in touches if d["tier"] == "other")
+    n_xiata = sum(1 for d in touches if d["entry_type"] == "下探")
+    n_huaru = sum(1 for d in touches if d["entry_type"] == "滑入")
+    n_none = sum(1 for d in touches if d["entry_type"] == "无")
     return {"file": str(path), "decoder": decoder_name, "frames": n,
-            "duration_s": round(n * 0.01, 1), "n_touches": len(touches), "touches": touches}
+            "duration_s": round(n * 0.01, 1), "n_touches": len(touches),
+            "n_main": n_main, "n_secondary": n_secondary, "n_other": n_other,
+            "n_xiata": n_xiata, "n_huaru": n_huaru, "n_none": n_none,
+            "touches": touches}
 
 
 def main():
@@ -267,10 +331,12 @@ def main():
 
     L = [f"# 低音触达点检出（{args.decoder}）", "",
          f"文件：`{res['file']}`　时长 {res['duration_s']}s　检出 {res['n_touches']} 处", "",
-         "| 起点 | 时长 | 中位 | 进入前 | 离开后 | 进入跨 | 离开跨 | 连通入 | 连通出 | 判定 | 150Hz停留(入/出帧) | 收紧后 |",
-         "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+         f"主口径（≥0.20s）**{res['n_main']}** 处｜次级（0.10–0.20s 且过连通）**{res['n_secondary']}** 处｜其余 **{res['n_other']}** 处", "",
+         f"进入方式：下探 **{res['n_xiata']}**｜滑入 **{res['n_huaru']}**｜无 **{res['n_none']}**", "",
+         "| 档位 | 进入 | 起点 | 时长 | 中位 | 进入前 | 离开后 | 进入跨 | 离开跨 | 连通入 | 连通出 | 判定 | 150Hz停留(入/出帧) | 收紧后 |",
+         "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for d in res["touches"]:
-        L.append(f"| {d['t_start']}s | {d['dur_s']}s | {d['median_hz']} | {d['pre_f0']} | {d['post_f0']} | "
+        L.append(f"| {d['tier']} | {d['entry_type']} | {d['t_start']}s | {d['dur_s']}s | {d['median_hz']} | {d['pre_f0']} | {d['post_f0']} | "
                  f"{d['jump_in_semi']} | {d['jump_out_semi']} | {d['connected_in']} | {d['connected_out']} | {d['verdict']} | "
                  f"{d['hi_run_in']}/{d['hi_run_out']} | {d['verdict_tight']} |")
     out.with_suffix(".md").write_text("\n".join(L) + "\n", encoding="utf-8")
