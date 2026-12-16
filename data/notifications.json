@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-16 08:01:02",
+ "updated_at": "2026-12-16 14:00:24",
  "items": [
   {
    "time": "2026-09-04 14:00:52",
@@ -13829,6 +13829,27 @@
    "title": "⚠ 大屏数据超过 120 分钟未更新",
    "content": "daemon 进程在（PID [42868]），但 dashboard_data.json 已 467.8 分钟未更新。可能正在全量采集（约 4 分钟）或卡住，请查看 （本机日志）。",
    "category": "通知"
+  },
+  {
+   "time": "2026-12-16 11:21:02",
+   "title": "⚠ 大屏数据超过 120 分钟未更新",
+   "content": "daemon 进程在（PID [42868]），但 dashboard_data.json 已 125.3 分钟未更新。可能正在全量采集（约 4 分钟）或卡住，请查看 （本机日志）。",
+   "category": "通知"
+  },
+  {
+   "time": "2026-12-16 14:00:24",
+   "title": "📣 【王晰】《无尽的夜里》4K字幕 | 王晰『吾』个人巡回音乐会 ...",
+   "content": "2026年12月8日&ensp;&#0183;&ensp;【王晰】《无尽的夜里》4K字幕 | 王晰『吾』个人巡回音乐会 20251121 上海 北外滩友邦大剧院, 视频播放量 232、 …\n链接：https://www.bilibili.com/video/BV1EeC8zCEkE/",
+   "category": "全网动态",
+   "source": "Bing聚合",
+   "url": "https://www.bilibili.com/video/BV1EeC8zCEkE/"
+  },
+  {
+   "time": "2026-12-16 14:00:24",
+   "title": "自动更新聚合完成",
+   "content": "本轮新增：QQ 0 首 / 网易云 0 首 / 全网动态 1 条",
+   "category": "汇总",
+   "source": "auto_update"
   }
  ]
 }
