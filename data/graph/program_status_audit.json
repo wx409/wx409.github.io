@@ -2,8 +2,17 @@
   "program_like": 138,
   "podcast_status": 138,
   "material_like": 12,
-  "material_status": 12,
-  "bugs": 0,
+  "material_status": 11,
+  "bugs": 1,
   "review": 0,
-  "rows": []
+  "rows": [
+    {
+      "kind": "material",
+      "excel_row": 562,
+      "name": "《酷狗TOP500热门精选》第五十一期",
+      "status": "已下架（曲库无此曲）",
+      "mid": "000XoYBs3eFvUo",
+      "severity": "bug"
+    }
+  ]
 }
