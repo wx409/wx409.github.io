@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-14 21:18",
+  "generated_at": "2026-12-16 08:13",
   "summary": {
     "A": {
-      "detail_songs": 19,
+      "detail_songs": 20,
       "song_index": 1059,
       "unique_uids": 1059,
       "performance_events": 72,
@@ -12,7 +12,7 @@
       "long_shows": 65
     },
     "B": {
-      "songs_meta": 705,
+      "songs_meta": 707,
       "activity_events": 470,
       "activity_dates": 384,
       "setlist_shows": 66,
@@ -29,16 +29,16 @@
       "tour_work_unresolved": 0,
       "archive_not_in_tour": 149,
       "songs_meta_peak": {
-        "ok": 50,
-        "mismatch": 39,
-        "null": 180,
-        "unverifiable": 444
+        "ok": 48,
+        "mismatch": 38,
+        "null": 184,
+        "unverifiable": 437
       }
     },
     "C": {
-      "kb_songs": 726,
-      "kb_facts": 1744,
-      "kb_relations": 2371
+      "kb_songs": 712,
+      "kb_facts": 1730,
+      "kb_relations": 2375
     }
   },
   "coverage": [
@@ -95,14 +95,14 @@
     {
       "key": "identity",
       "A": "1059 个 mid",
-      "B": "705 个名字",
-      "C": "726 个 song 实体",
+      "B": "707 个名字",
+      "C": "712 个 song 实体",
       "why": "A 按 mid；B/C 按名字，天然多对一"
     },
     {
       "key": "curated_detail",
-      "A": "detail_songs=19",
-      "B": "songs_meta=705",
+      "A": "detail_songs=20",
+      "B": "songs_meta=707",
       "why": "大屏 detail_songs 是精选；B 是全量名字表"
     },
     {
@@ -112,11 +112,17 @@
       "why": "同名多 mid 的峰值被名字层重挂；不能反向证明 A 错"
     }
   ],
-  "bugs": [],
+  "bugs": [
+    {
+      "kind": "program_status",
+      "count": 1,
+      "detail": "名称像节目但状态不是播客；见 data/graph/program_status_audit.md"
+    }
+  ],
   "pending": [
     {
       "kind": "peak_mismatch",
-      "count": 39,
+      "count": 38,
       "detail": "songs_meta 已停显；尚未 per-mid 重算"
     },
     {

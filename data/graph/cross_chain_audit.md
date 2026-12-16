@@ -1,22 +1,22 @@
 # A/B/C 三链差异审计
 
-> 2026-12-14 21:18｜只报 bug / pending 需人工看；coverage / granularity 是已知差异
+> 2026-12-16 08:13｜只报 bug / pending 需人工看；coverage / granularity 是已知差异
 
 ## 总账
 
 | 链 | 关键规模 |
 |---|---|
-| A | detail_songs 19 / song_index 1059 / unique mid 1059 / activity 216 行 208 日期 / long 1255 行 65 场 |
-| B | songs_meta 705 / activity 470 行 384 日期 / setlists 66 场 1263 行 / songs_shows 66 场 1263 行 |
-| C | songs 726 / facts 1744 / relations 2371 |
+| A | detail_songs 20 / song_index 1059 / unique mid 1059 / activity 216 行 208 日期 / long 1255 行 65 场 |
+| B | songs_meta 707 / activity 470 行 384 日期 / setlists 66 场 1263 行 / songs_shows 66 场 1263 行 |
+| C | songs 712 / facts 1730 / relations 2375 |
 
 ## bug（必须修）
 
-- 无
+- **program_status**：{'kind': 'program_status', 'count': 1, 'detail': '名称像节目但状态不是播客；见 data/graph/program_status_audit.md'}
 
 ## pending（待人工判）
 
-- **peak_mismatch**：39｜songs_meta 已停显；尚未 per-mid 重算
+- **peak_mismatch**：38｜songs_meta 已停显；尚未 per-mid 重算
 - **catalog_scan**：1｜公开指数页只 1/735；不能据此选 canonical
 - **base_name_review**：9｜尾部括号/组合曲/节目名；人工核
 
@@ -33,6 +33,6 @@
 
 ## granularity（可接受，但页面必须标来源）
 
-- identity：A=1059 个 mid / B=705 个名字 / C=726 个 song 实体｜A 按 mid；B/C 按名字，天然多对一
-- curated_detail：A=detail_songs=19 / B=songs_meta=705 / C=｜大屏 detail_songs 是精选；B 是全量名字表
+- identity：A=1059 个 mid / B=707 个名字 / C=712 个 song 实体｜A 按 mid；B/C 按名字，天然多对一
+- curated_detail：A=detail_songs=20 / B=songs_meta=707 / C=｜大屏 detail_songs 是精选；B 是全量名字表
 - duo_case：A=002KU peak=0；003k peak=23459 / B=songs_meta 002KU peak=null / peak_original=23459 / C=｜同名多 mid 的峰值被名字层重挂；不能反向证明 A 错

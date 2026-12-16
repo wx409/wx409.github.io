@@ -1,6 +1,6 @@
 # Phase 0 歌曲版本账本 · 摘要
 
-> 生成：2026-12-14 21:15:42｜脚本：`project_b/build_song_registry.py`｜机读：`data/graph/song_registry.json`
+> 生成：2026-12-16 08:13:52｜脚本：`project_b/build_song_registry.py`｜机读：`data/graph/song_registry.json`
 > 原则：mid 是版本身份，base_name 是作品身份；多版本不自动选 canonical。
 
 ## 〇、三句话
@@ -58,11 +58,11 @@
 | `measured_studio_rows` | 72 |
 | `measured_low_band` | 22 |
 | `measured_invalid_582` | 2 |
-| `songs_meta_rows` | 705 |
-| `songs_meta_with_mid` | 400 |
-| `songs_meta_no_mid` | 305 |
-| `songs_meta_mid_overlap` | 297 |
-| `songs_meta_base_overlap` | 193 |
+| `songs_meta_rows` | 707 |
+| `songs_meta_with_mid` | 401 |
+| `songs_meta_no_mid` | 306 |
+| `songs_meta_mid_overlap` | 298 |
+| `songs_meta_base_overlap` | 195 |
 | `songs_meta_norm_collisions` | 90 |
 | `songs_meta_simple_spelling_groups` | 12 |
 | `catalog_scan_rows` | 735 |
@@ -96,16 +96,16 @@
 | `dashboard_data` | single_mid(L:) | 23459.0 | 大屏 L: 单 mid；23,459 落在这个 Live 版本上 |
 | `dashboard_data` | name_level(N:) | 41656.0 | 大屏 N: 名字级聚合 |
 | `dashboard_data` | name_level(N:) | 30920.0 | 大屏 N: 名字级聚合（Live） |
-| `dashboard_data` | single_mid(L:) | -122.5 | 大屏 L: 单 mid 月值，不是峰值 |
+| `dashboard_data` | single_mid(L:) | -146.7 | 大屏 L: 单 mid 月值，不是峰值 |
 
 ## 四、songs_meta 的 peak 与同 mid 大屏值对照
 
 | 状态 | 条数 |
 |---|---:|
-| `exact` | 44 |
-| `different` | 21 |
+| `exact` | 42 |
+| `different` | 20 |
 | `meta_gt_dash_zero` | 15 |
-| `null` | 136 |
+| `null` | 140 |
 | `no_dashboard_row` | 81 |
 
 ## 五、待解清单
@@ -113,9 +113,9 @@
 | 类别 | 数量 |
 |---|---:|
 | 巡演标题映射不到 xlsx | 171 |
-| songs_meta 无 mid | 305 |
+| songs_meta 无 mid | 306 |
 | songs_meta 不在 xlsx 基名 | 502 |
-| xlsx 基名不在 songs_meta | 315 |
+| xlsx 基名不在 songs_meta | 313 |
 | 测量行映射不到 work | 309 首 |
 
 ## 六、必须记住的口径
