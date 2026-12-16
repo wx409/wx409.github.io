@@ -1084,6 +1084,20 @@ def main() -> int:
     print(f"[OK] {GRAPH/'song_registry_summary.md'}")
     print(f"[OK] {db_path} ({db_path.stat().st_size/1024:.0f} KB)")
     print("[SUMMARY]", json.dumps(summary, ensure_ascii=False))
+
+    # 钩子（2026-12-16）：phase0.db 是整库重写的，会丢 7 张扩展表
+    # （person/venue/show/occurrence/talk/phrase/claim）→ 重建后立刻补回，
+    # 不能靠人记。见 docs/修补钩子.md。
+    try:
+        import subprocess
+        import sys
+        _ext = Path(__file__).resolve().parent / "build_phase0_extensions.py"
+        if _ext.exists():
+            _r = subprocess.run([sys.executable, "-X", "utf8", str(_ext)])
+            if _r.returncode != 0:
+                print(f"[WARN] build_phase0_extensions.py 退出码 {_r.returncode}；扩展表可能缺失")
+    except Exception as _e:
+        print(f"[WARN] 扩展表补回失败: {_e}")
     return 0
 
 
