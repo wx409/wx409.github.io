@@ -191,6 +191,7 @@ CTX = jload("data/archive_context_compare.json", {})
 STAGE = jload("data/archive_stage.json", {})
 STAGE_TOUR = jload("data/archive_stage_tour.json", {})
 TIMELINE = jload("data/timeline.json", [])
+HONORS = jload("data/honors_identities.json", {})
 LIT = jload("data/literature.json", {})
 CITIES = jload("data/cities.json", {})
 DASH = jload("data/dashboard/dashboard_data.json", {}) or jload("dashboard/dashboard_data.json", {})
@@ -1442,6 +1443,36 @@ def build_history():
     tl_table = ('<table>\n<tr><th>时间</th><th>类型</th><th>事件</th><th>来源</th></tr>\n'
                 + rows + "\n</table>")
 
+    honor_rows = (HONORS.get("rows") or []) if isinstance(HONORS, dict) else []
+    cat_cn = {"political": "政协/政治身份", "social": "社会身份", "association": "协会会员",
+              "affiliation": "机构身份", "honor": "荣誉/奖项"}
+    honor_html = []
+    for h in sorted(honor_rows, key=lambda x: (x.get("date") or "9999-99-99")):
+        src = esc(h.get("source") or "")
+        if h.get("source_url"):
+            src = f'<a href="{esc(h["source_url"])}" rel="noopener nofollow" target="_blank">{src}</a>'
+        corr = esc(h.get("corroboration") or "")
+        if h.get("corroboration_url"):
+            corr = f'<a href="{esc(h["corroboration_url"])}" rel="noopener nofollow" target="_blank">{corr}</a>'
+        note = esc(h.get("notes") or "")
+        verify = esc(h.get("verification") or "")
+        extra = f'<div class="src">{corr}</div>' if corr else ""
+        if note:
+            extra += f'<div class="src">{note}</div>'
+        honor_html.append(
+            f'<tr><td class="n">{esc(h.get("date") or "待补")}</td>'
+            f'<td>{esc(cat_cn.get(h.get("category"), h.get("category") or ""))}</td>'
+            f'<td><strong>{esc(h.get("title") or "")}</strong>'
+            f'<div class="src">{esc(h.get("org") or "")}</div></td>'
+            f'<td>{esc(h.get("status") or "")}</td>'
+            f'<td class="src">{src}{extra}</td>'
+            f'<td class="src">{verify}</td></tr>')
+    honors_table = ('<table>\n<tr><th>时间</th><th>类别</th><th>身份 / 荣誉</th>'
+                    '<th>状态</th><th>来源 / 佐证</th><th>核验</th></tr>\n'
+                    + "\n".join(honor_html) + "\n</table>")
+    honors_note = ("荣誉、社会身份、协会/机构身份统一表；日期为空表示待核，"
+                   "委员身份以工作室微博与区政协会议记录为据，官方委员名录姓名待补。")
+
     gq = (QUOTES.get("golden_quotes") or [])
     if gq:
         # 待核实条目单列，不混入可引用区（诚实披露纪律）
@@ -1485,12 +1516,16 @@ def build_history():
 <h2>一、生涯时间轴</h2>
 {tl_table}
 
-<h2>二、语录</h2>
+<h2>二、荣誉与社会身份</h2>
+<p class="sub">{honors_note}</p>
+{honors_table}
+
+<h2>三、语录</h2>
 {qblock}
 <p class="src">语录只收录可核实来源与日期的原话；无法核实的标注「待核实」或不予收录。
 现场 Talk 原话来自现场录音转写，带时间戳与素材链接。</p>
 
-<h2>三、文化足迹</h2>
+<h2>四、文化足迹</h2>
 <p>对外文化交流、城市文旅与官方艺术项目参与记录，见 <a href="/culture/">文化足迹</a>（完整档案）。</p>
 
 {source_caveat()}

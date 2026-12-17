@@ -32,6 +32,7 @@
         .badge.album { background: #fdecea; color: #c41e3a; }
         .badge.media { background: #f3e8ff; color: #7c3aed; }
         .badge.tour { background: #e0f0ff; color: #0a5a8a; }
+        .badge.identity { background: #ede9fe; color: #5b21b6; }
         .footnote { color: #888; font-size: 12px; margin-top: 30px; border-top: 1px solid #eee; padding-top: 12px; }
     </style>
 <link rel="alternate" type="application/atom+xml" title="王晰数字档案 Atom Feed" href="https://wx409.github.io/feed.xml">
@@ -57,6 +58,7 @@
       <span class="badge album">专辑</span>
       <span class="badge media">综艺·媒体</span>
       <span class="badge tour">巡演</span>
+      <span class="badge identity">社会身份</span>
     </p>
     <div id="tlList"><p style="color:#999">加载中…</p></div>
     <p class="footnote">时间轴节点来源分级：官方（机构/官网）、官方报道（新华社/中新社等）、官方通告（巡演主办）、公开资料（百科级）。阶段划分依据体制身份变迁（海政文工团撤编 2018-09 / 签约乐华 2019-04 / 加入中国东方演艺集团 2025）。持续更新。</p>
@@ -64,7 +66,7 @@
     (function () {
         'use strict';
         function esc(s) { return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-        var TYPE_CN = { life: '出生·生活', career: '生涯', award: '奖项', album: '专辑', media: '综艺·媒体', tour: '巡演' };
+        var TYPE_CN = { life: '出生·生活', career: '生涯', award: '奖项', album: '专辑', media: '综艺·媒体', tour: '巡演', identity: '社会身份' };
         // 阶段元信息（顺序即展示顺序）
         var STAGES = [
             { key: '背景', title: '个人背景', range: '1985', desc: '出生于辽宁营口（职业阶段之前）' },
