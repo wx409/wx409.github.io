@@ -381,7 +381,7 @@
   "source": "person:wangxi",
   "type": "has_event",
   "target": "event:t054",
-  "context": "career",
+  "context": "identity",
   "source_ref": "timeline.json"
  },
  {
@@ -402,13 +402,20 @@
   "source": "person:wangxi",
   "type": "has_event",
   "target": "event:t057",
-  "context": "concert",
+  "context": "career",
   "source_ref": "timeline.json"
  },
  {
   "source": "person:wangxi",
   "type": "has_event",
   "target": "event:t058",
+  "context": "concert",
+  "source_ref": "timeline.json"
+ },
+ {
+  "source": "person:wangxi",
+  "type": "has_event",
+  "target": "event:t059",
   "context": "career",
   "source_ref": "timeline.json"
  },
