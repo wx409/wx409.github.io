@@ -1,42 +1,20 @@
 {
- "generated_at": "2026-12-17 00:15",
+ "generated_at": "2026-12-18 00:15",
  "weibo": {
-  "followers": 5011414,
-  "following": 487,
-  "posts": 1948,
-  "name": "王晰",
-  "latest_posts": [
-   {
-    "text": "历时两年，第七张专辑《不说》终于来了.\n\n希望每一位听到歌的人，都能和我搭伴走一程.\n就像车子行驶在孤独的山路上，昼夜交替，明暗更迭，路边的景色与旅人都只能擦肩",
-    "created": "Mon Dec 16 12:00:31 +0800 2024",
-    "reposts": 12088,
-    "comments": 12559,
-    "likes": 16799
-   },
-   {
-    "text": "传递真相，为史存证！#一起传递南京大屠杀真相##南京大屠杀惨案89周年#",
-    "created": "Sat Dec 12 20:22:41 +0800 2026",
-    "reposts": 28,
-    "comments": 3070,
-    "likes": 3285
-   },
-   {
-    "text": "2月27日#有故事的歌音乐会#📍\n上海，等你来听！现场见！ ​​​",
-    "created": "Thu Dec 10 14:33:51 +0800 2026",
-    "reposts": 5208,
-    "comments": 5190,
-    "likes": 6207
-   }
-  ]
+  "followers": null,
+  "following": null,
+  "posts": null,
+  "name": null,
+  "error": "Expecting value: line 2 column 3 (char 3)"
  },
  "bili": {
-  "followers": 27927,
+  "followers": 27926,
   "videos": [
    {
     "bvid": "BV1uT421D7ro",
     "title": "《哈尔滨一九四四》暗夜曲《夜》录音棚花絮",
     "date": "2024-05-13",
-    "view": 15485,
+    "view": 15486,
     "danmaku": 115,
     "like": 1076
    },
@@ -44,7 +22,7 @@
     "bvid": "BV12u4y1L7m4",
     "title": "四巡首演·北京站纪录片",
     "date": "2023-11-18",
-    "view": 15225,
+    "view": 15227,
     "danmaku": 209,
     "like": 873
    },
@@ -52,52 +30,52 @@
     "bvid": "BV1yc411X7PQ",
     "title": "四巡《甩啦甩啦》直拍",
     "date": "2023-11-13",
-    "view": 49261,
+    "view": 49262,
     "danmaku": 87,
     "like": 762
    }
   ]
  },
  "qq": {
-  "date": "2026-12-16",
-  "songs": 11,
-  "terms": 152,
+  "date": "2026-12-17",
+  "songs": 14,
+  "terms": 204,
   "best_rank": 1,
   "top": [
    {
     "song": "黎明前的黑暗",
-    "index": 2239.0,
-    "rank": 5030.0,
+    "index": 2318.0,
+    "rank": null,
     "year": null,
     "album": null
    },
    {
     "song": "一生中最爱",
-    "index": 478.0,
-    "rank": 12545.0,
+    "index": 363.0,
+    "rank": 13659.0,
     "year": null,
     "album": null
    },
    {
     "song": "山楂树",
-    "index": 342.0,
-    "rank": 13833.0,
+    "index": 356.0,
+    "rank": 13666.0,
     "year": null,
     "album": null
    },
    {
     "song": "月弯弯",
-    "index": 154.0,
-    "rank": 17238.0,
+    "index": 178.0,
+    "rank": 16527.0,
     "year": null,
     "album": null
    },
    {
-    "song": "在路上",
-    "index": 153.0,
-    "rank": 17915.0,
-    "year": "2024",
-    "album": "不说"
+    "song": "重庆野玫瑰",
+    "index": 158.0,
+    "rank": 19264.0,
+    "year": "2016",
+    "album": "Low C的诱惑Ⅱ"
    }
   ],
   "best1": [
@@ -122,13 +100,25 @@
     "terms": 40,
     "year": null,
     "album": null
+   },
+   {
+    "song": "相思",
+    "terms": 26,
+    "year": null,
+    "album": null
+   },
+   {
+    "song": "神魂颠倒",
+    "terms": 21,
+    "year": null,
+    "album": null
    }
   ],
   "detail": [
    {
     "song": "黎明前的黑暗",
-    "index": 2239.0,
-    "rank": 5030.0,
+    "index": 2318.0,
+    "rank": null,
     "album": null,
     "release": null,
     "year": null,
@@ -144,6 +134,11 @@
       "best": 1
      },
      {
+      "board": "听歌识曲榜",
+      "terms": 3,
+      "best": 15
+     },
+     {
       "board": "流行指数榜",
       "terms": 18,
       "best": 1
@@ -157,11 +152,6 @@
       "board": "综艺新歌榜",
       "terms": 17,
       "best": 1
-     },
-     {
-      "board": "听歌识曲榜",
-      "terms": 3,
-      "best": 15
      }
     ],
     "terms": 74,
@@ -170,8 +160,8 @@
    },
    {
     "song": "一生中最爱",
-    "index": 478.0,
-    "rank": 12545.0,
+    "index": 363.0,
+    "rank": 13659.0,
     "album": null,
     "release": null,
     "year": null,
@@ -193,8 +183,8 @@
    },
    {
     "song": "山楂树",
-    "index": 342.0,
-    "rank": 13833.0,
+    "index": 356.0,
+    "rank": 13666.0,
     "album": null,
     "release": null,
     "year": null,
@@ -211,8 +201,8 @@
    },
    {
     "song": "月弯弯",
-    "index": 154.0,
-    "rank": 17238.0,
+    "index": 178.0,
+    "rank": 16527.0,
     "album": null,
     "release": null,
     "year": null,
@@ -228,22 +218,52 @@
     "long_tail": false
    },
    {
+    "song": "重庆野玫瑰",
+    "index": 158.0,
+    "rank": 19264.0,
+    "album": "Low C的诱惑Ⅱ",
+    "release": "2016-05",
+    "year": "2016",
+    "boards": [],
+    "terms": 0,
+    "best_rank": null,
+    "long_tail": false
+   },
+   {
+    "song": "Sound of Silence",
+    "index": 150.0,
+    "rank": 18429.0,
+    "album": null,
+    "release": null,
+    "year": null,
+    "boards": [
+     {
+      "board": "流行指数榜",
+      "terms": 7,
+      "best": 31
+     }
+    ],
+    "terms": 7,
+    "best_rank": 31,
+    "long_tail": false
+   },
+   {
     "song": "在路上",
-    "index": 153.0,
-    "rank": 17915.0,
+    "index": 147.0,
+    "rank": 17283.0,
     "album": "不说",
     "release": "2024-12",
     "year": "2024",
     "boards": [
      {
-      "board": "当期排名63",
-      "terms": 4,
-      "best": 53
-     },
-     {
       "board": "当期排名68",
       "terms": 4,
       "best": 31
+     },
+     {
+      "board": "当期排名63",
+      "terms": 4,
+      "best": 53
      }
     ],
     "terms": 8,
@@ -251,25 +271,83 @@
     "long_tail": false
    },
    {
-    "song": "南屏晚钟",
-    "index": 151.0,
-    "rank": 19668.0,
-    "album": "Low C的诱惑",
-    "release": "2014",
-    "year": "2014",
+    "song": "亲密爱人",
+    "index": 120.0,
+    "rank": 20636.0,
+    "album": null,
+    "release": null,
+    "year": null,
     "boards": [],
     "terms": 0,
     "best_rank": null,
     "long_tail": false
    },
    {
-    "song": "哭砂",
-    "index": 132.0,
-    "rank": 19090.0,
+    "song": "相思",
+    "index": 118.0,
+    "rank": 18682.0,
     "album": null,
     "release": null,
     "year": null,
     "boards": [
+     {
+      "board": "国风热歌榜",
+      "terms": 3,
+      "best": 17
+     },
+     {
+      "board": "流行指数榜",
+      "terms": 3,
+      "best": 63
+     },
+     {
+      "board": "内地榜",
+      "terms": 2,
+      "best": 42
+     },
+     {
+      "board": "新歌榜",
+      "terms": 4,
+      "best": 45
+     },
+     {
+      "board": "影视金曲榜",
+      "terms": 8,
+      "best": 18
+     },
+     {
+      "board": "飙升榜",
+      "terms": 1,
+      "best": 11
+     },
+     {
+      "board": "当期排名54",
+      "terms": 5,
+      "best": 13
+     }
+    ],
+    "terms": 26,
+    "best_rank": 11,
+    "long_tail": true
+   },
+   {
+    "song": "哭砂",
+    "index": 118.0,
+    "rank": 20208.0,
+    "album": null,
+    "release": null,
+    "year": null,
+    "boards": [
+     {
+      "board": "新歌榜",
+      "terms": 23,
+      "best": 9
+     },
+     {
+      "board": "飙升榜",
+      "terms": 1,
+      "best": 6
+     },
      {
       "board": "流行指数榜",
       "terms": 7,
@@ -286,16 +364,6 @@
       "best": 161
      },
      {
-      "board": "新歌榜",
-      "terms": 23,
-      "best": 9
-     },
-     {
-      "board": "飙升榜",
-      "terms": 1,
-      "best": 6
-     },
-     {
       "board": "当期排名52",
       "terms": 6,
       "best": 9
@@ -306,9 +374,72 @@
     "long_tail": true
    },
    {
+    "song": "神魂颠倒",
+    "index": 113.0,
+    "rank": 20858.0,
+    "album": null,
+    "release": null,
+    "year": null,
+    "boards": [
+     {
+      "board": "当期排名97",
+      "terms": 11,
+      "best": 5
+     },
+     {
+      "board": "热歌榜",
+      "terms": 1,
+      "best": 257
+     },
+     {
+      "board": "流行指数榜",
+      "terms": 6,
+      "best": 22
+     },
+     {
+      "board": "飙升榜",
+      "terms": 3,
+      "best": 10
+     }
+    ],
+    "terms": 21,
+    "best_rank": 5,
+    "long_tail": true
+   },
+   {
+    "song": "谁",
+    "index": 109.0,
+    "rank": 18194.0,
+    "album": null,
+    "release": null,
+    "year": null,
+    "boards": [
+     {
+      "board": "流行指数榜",
+      "terms": 5,
+      "best": 42
+     }
+    ],
+    "terms": 5,
+    "best_rank": 42,
+    "long_tail": false
+   },
+   {
+    "song": "南屏晚钟",
+    "index": 100.0,
+    "rank": 18895.0,
+    "album": "Low C的诱惑",
+    "release": "2014",
+    "year": "2014",
+    "boards": [],
+    "terms": 0,
+    "best_rank": null,
+    "long_tail": false
+   },
+   {
     "song": "她真漂亮",
-    "index": 127.0,
-    "rank": 19611.0,
+    "index": 100.0,
+    "rank": 19088.0,
     "album": null,
     "release": null,
     "year": null,
@@ -321,48 +452,6 @@
     ],
     "terms": 7,
     "best_rank": 75,
-    "long_tail": false
-   },
-   {
-    "song": "Sound of Silence",
-    "index": 127.0,
-    "rank": 21328.0,
-    "album": null,
-    "release": null,
-    "year": null,
-    "boards": [
-     {
-      "board": "流行指数榜",
-      "terms": 7,
-      "best": 31
-     }
-    ],
-    "terms": 7,
-    "best_rank": 31,
-    "long_tail": false
-   },
-   {
-    "song": "重庆野玫瑰",
-    "index": 113.0,
-    "rank": 19703.0,
-    "album": "Low C的诱惑Ⅱ",
-    "release": "2016-05",
-    "year": "2016",
-    "boards": [],
-    "terms": 0,
-    "best_rank": null,
-    "long_tail": false
-   },
-   {
-    "song": "亲密爱人",
-    "index": 111.0,
-    "rank": 18567.0,
-    "album": null,
-    "release": null,
-    "year": null,
-    "boards": [],
-    "terms": 0,
-    "best_rank": null,
     "long_tail": false
    }
   ]

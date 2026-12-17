@@ -1,93 +1,6 @@
 {
- "updated_at": "2026-12-17 21:06:02",
+ "updated_at": "2026-12-18 00:15:02",
  "items": [
-  {
-   "time": "2026-09-10 21:00:27",
-   "title": "📣 王晰 _ 百科",
-   "content": "王晰（Elvis Wang），1985年4月9日出生于辽宁营口，毕业于沈阳音乐学院， 中国内地流行乐男低音歌手。 他参加“第十五届全国青 …\n链接：https://baike.sogou.com/m/fullLemma?lid=62982728",
-   "category": "全网动态",
-   "source": "Bing聚合",
-   "url": "https://baike.sogou.com/m/fullLemma?lid=62982728"
-  },
-  {
-   "time": "2026-09-10 21:00:27",
-   "title": "自动更新聚合完成",
-   "content": "本轮新增：QQ 0 首 / 网易云 0 首 / 全网动态 1 条",
-   "category": "汇总",
-   "source": "auto_update"
-  },
-  {
-   "time": "2026-09-11 00:03:03",
-   "title": "⚠️ 指数长表滞后 3 天",
-   "content": "长表最新 2026-09-07，但日档案最新 2026-09-10（期望长表到 2026-09-09）。\n原因：deploy_all 步骤里没有指数长表/基线刷新 —— 请运行\n  python project_b\\refresh_index_baseline.py --force\n（或操作中心 64 → 45/44）",
-   "category": "运维告警"
-  },
-  {
-   "time": "2026-09-11 09:00:04",
-   "title": "⚠️ 指数长表有缺口：2026-09-08",
-   "content": "长表最新 2026-09-09，但下列日期没有数据：2026-09-08\n最常见原因：那一天的日档案缺失（当日 23:55 全量未执行），而修正映射下该天的官方值只能由「次日」日档案提供。\n\n处理：① 若有备份，把对应的 YYYY.MM.DD.xlsx 拷进\n     （指数日档案目录） ；\n   ② 找不到备份时，用准终值备用：\n     python project_b\\extract_fallback_day.py --date <缺的日期> --install-as-day <次日日期>\n   ③ 之后跑 python project_b\\refresh_index_baseline.py --force\n   （或「操作中心 109 立刻补跑一次采集」一步完成抓取+刷新）",
-   "category": "运维告警"
-  },
-  {
-   "time": "2026-09-11 09:00:27",
-   "title": "🎵 QQ新歌 · 往前",
-   "content": "专辑/单曲：局中人 电视剧原声带\n已写入候选清单，后续自动补歌词/班底。",
-   "category": "QQ新歌",
-   "source": "QQ音乐"
-  },
-  {
-   "time": "2026-09-11 09:00:27",
-   "title": "自动更新聚合完成",
-   "content": "本轮新增：QQ 1 首 / 网易云 0 首 / 全网动态 0 条",
-   "category": "汇总",
-   "source": "auto_update"
-  },
-  {
-   "time": "2026-09-11 12:44:38",
-   "title": "📣 官宣：王晰、傲日其愣演唱会《沉响与长歌》即将开票",
-   "content": "中国东方演艺集团 2026-09-10 22:02 发布：中国东方演艺集团倾力打造「沉响与长歌」，王晰 & 傲日其愣，2026年10月9-10日 · 北京天桥艺术中心；民族经典 / 华语热歌 / 影视金曲 / 现场乐队 / 沉浸式体验。即将开票。\\n本站已开始追踪该活动的指数前后变化（data/event_lifecycle.json）。",
-   "category": "演出动态",
-   "source": "中国东方演艺集团公众号",
-   "url": "https://mp.weixin.qq.com/s/B5bB371JfnjAQQVGEI9ybQ"
-  },
-  {
-   "time": "2026-09-11 14:00:26",
-   "title": "🎵 QQ新歌 · 大江东去",
-   "content": "专辑/单曲：大江东去\n已写入候选清单，后续自动补歌词/班底。",
-   "category": "QQ新歌",
-   "source": "QQ音乐"
-  },
-  {
-   "time": "2026-09-11 14:00:26",
-   "title": "📣 王晰 首页 - jlu.edu.cn",
-   "content": "2026年9月3日&ensp;&#0183;&ensp;王晰，2010年就职于吉林大学，现为吉林大学地球科学学院教授，博士生导师。 主要从事“矿产勘查与勘探”的教学与 …\n链接：https://teachers.jlu.edu.cn/xiwang/zh_CN/index.htm",
-   "category": "全网动态",
-   "source": "Bing聚合",
-   "url": "https://teachers.jlu.edu.cn/xiwang/zh_CN/index.htm"
-  },
-  {
-   "time": "2026-09-11 14:00:26",
-   "title": "📣 王晰真的是男低音么？ - 知乎",
-   "content": "2020年4月26日&ensp;&#0183;&ensp;首先，《歌手》修音的程度之严重我就不想说什么了； 其次，本人其实不大喜欢王晰的演唱（请注意不是声音是演 …\n链接：https://www.zhihu.com/question/40568290",
-   "category": "全网动态",
-   "source": "Bing聚合",
-   "url": "https://www.zhihu.com/question/40568290"
-  },
-  {
-   "time": "2026-09-11 14:00:26",
-   "title": "自动更新聚合完成",
-   "content": "本轮新增：QQ 1 首 / 网易云 0 首 / 全网动态 2 条",
-   "category": "汇总",
-   "source": "auto_update"
-  },
-  {
-   "time": "2026-09-11 17:00:22",
-   "title": "📣 王晰 - 知乎",
-   "content": "2017年11月27日&ensp;&#0183;&ensp;王晰，1985年4月9日出生于辽宁省营口市，中国内地流行乐男低音歌手，毕业于辽宁艺术职业学院流行演唱专业， …\n链接：https://www.zhihu.com/topic/20039893/intro",
-   "category": "全网动态",
-   "source": "Bing聚合",
-   "url": "https://www.zhihu.com/topic/20039893/intro"
-  },
   {
    "time": "2026-09-11 17:00:22",
    "title": "📣 王晰 _ 百科",
@@ -13903,6 +13816,90 @@
    "content": "<p><b>微博 · 第19</b>：羊年春晚彩排的明星<br><span style='color:#666'>王晰多次参与央视/卫视晚会。</span><br><a href='https://s.weibo.com/weibo?q=%E7%BE%8A%E5%B9%B4%E6%98%A5%E6%99%9A%E5%BD%A9%E6%8E%92%E7%9A%84%E6%98%8E%E6%98%9F'>查看热点</a></p><p><b>微博 · 第46</b>：张馨予官宣央视跨年<br><span style='color:#666'>王晰多次登央视舞台；2026-11-16 CMG媒体之夜与李佳薇合唱亚太歌曲串烧。</span><br><a href='https://s.weibo.com/weibo?q=%E5%BC%A0%E9%A6%A8%E4%BA%88%E5%AE%98%E5%AE%A3%E5%A4%AE%E8%A7%86%E8%B7%A8%E5%B9%B4'>查看热点</a></p><p style='color:#888'>规则：热词含「王晰」或桥接词（音乐剧/男低音/OST/央视/新疆/苏州…）；只提醒，不自动发。</p>",
    "category": "热点雷达",
    "source": "trend_watch"
+  },
+  {
+   "time": "2026-12-17 21:36:02",
+   "title": "热点雷达：命中 1 条（王晰相关）",
+   "content": "<p><b>微博 · 第10</b>：羊年春晚官宣<br><span style='color:#666'>王晰多次参与央视/卫视晚会。</span><br><a href='https://s.weibo.com/weibo?q=%E7%BE%8A%E5%B9%B4%E6%98%A5%E6%99%9A%E5%AE%98%E5%AE%A3'>查看热点</a></p><p style='color:#888'>规则：热词含「王晰」或桥接词（音乐剧/男低音/OST/央视/新疆/苏州…）；只提醒，不自动发。</p>",
+   "category": "热点雷达",
+   "source": "trend_watch"
+  },
+  {
+   "time": "2026-12-17 21:56:02",
+   "title": "热点雷达：命中 1 条（王晰相关）",
+   "content": "<p><b>B站 · 第14</b>：震后跨越2000多公里的新疆抓饭<br><span style='color:#666'>《草原之夜》故事发生地可克达拉在新疆伊犁。</span><br><a href='https://search.bilibili.com/all?keyword=%E9%9C%87%E5%90%8E%E8%B7%A8%E8%B6%8A2000%E5%A4%9A%E5%85%AC%E9%87%8C%E7%9A%84%E6%96%B0%E7%96%86%E6%8A%93%E9%A5%AD'>查看热点</a></p><p style='color:#888'>规则：热词含「王晰」或桥接词（音乐剧/男低音/OST/央视/新疆/苏州…）；只提醒，不自动发。</p>",
+   "category": "热点雷达",
+   "source": "trend_watch"
+  },
+  {
+   "time": "2026-12-17 22:00:07",
+   "title": "🔄 大屏 daemon 已被看门狗拉起",
+   "content": "检测到 daemon 不在运行，已用 pythonw 拉起（PID 36364）。此前 dashboard_data.json 距上次更新 25.0 分钟。",
+   "category": "通知"
+  },
+  {
+   "time": "2026-12-17 22:36:02",
+   "title": "热点雷达：命中 2 条（王晰相关）",
+   "content": "<p><b>微博 · 第36</b>：泡泡玛特回应星星人春晚吉祥物<br><span style='color:#666'>王晰多次参与央视/卫视晚会。</span><br><a href='https://s.weibo.com/weibo?q=%E6%B3%A1%E6%B3%A1%E7%8E%9B%E7%89%B9%E5%9B%9E%E5%BA%94%E6%98%9F%E6%98%9F%E4%BA%BA%E6%98%A5%E6%99%9A%E5%90%89%E7%A5%A5%E7%89%A9'>查看热点</a></p><p><b>B站 · 第21</b>：震后跨越2000多公里的新疆抓饭<br><span style='color:#666'>《草原之夜》故事发生地可克达拉在新疆伊犁。</span><br><a href='https://search.bilibili.com/all?keyword=%E9%9C%87%E5%90%8E%E8%B7%A8%E8%B6%8A2000%E5%A4%9A%E5%85%AC%E9%87%8C%E7%9A%84%E6%96%B0%E7%96%86%E6%8A%93%E9%A5%AD'>查看热点</a></p><p style='color:#888'>规则：热词含「王晰」或桥接词（音乐剧/男低音/OST/央视/新疆/苏州…）；只提醒，不自动发。</p>",
+   "category": "热点雷达",
+   "source": "trend_watch"
+  },
+  {
+   "time": "2026-12-17 23:06:02",
+   "title": "热点雷达：命中 1 条（王晰相关）",
+   "content": "<p><b>B站 · 第17</b>：震后跨越2000多公里的新疆抓饭<br><span style='color:#666'>《草原之夜》故事发生地可克达拉在新疆伊犁。</span><br><a href='https://search.bilibili.com/all?keyword=%E9%9C%87%E5%90%8E%E8%B7%A8%E8%B6%8A2000%E5%A4%9A%E5%85%AC%E9%87%8C%E7%9A%84%E6%96%B0%E7%96%86%E6%8A%93%E9%A5%AD'>查看热点</a></p><p style='color:#888'>规则：热词含「王晰」或桥接词（音乐剧/男低音/OST/央视/新疆/苏州…）；只提醒，不自动发。</p>",
+   "category": "热点雷达",
+   "source": "trend_watch"
+  },
+  {
+   "time": "2026-12-17 23:56:03",
+   "title": "热点雷达：命中 1 条（王晰相关）",
+   "content": "<p><b>B站 · 第16</b>：震后跨越2000多公里的新疆抓饭<br><span style='color:#666'>《草原之夜》故事发生地可克达拉在新疆伊犁。</span><br><a href='https://search.bilibili.com/all?keyword=%E9%9C%87%E5%90%8E%E8%B7%A8%E8%B6%8A2000%E5%A4%9A%E5%85%AC%E9%87%8C%E7%9A%84%E6%96%B0%E7%96%86%E6%8A%93%E9%A5%AD'>查看热点</a></p><p style='color:#888'>规则：热词含「王晰」或桥接词（音乐剧/男低音/OST/央视/新疆/苏州…）；只提醒，不自动发。</p>",
+   "category": "热点雷达",
+   "source": "trend_watch"
+  },
+  {
+   "time": "2026-12-18 00:13:15",
+   "title": "📣 王晰 Xi Wang (豆瓣)",
+   "content": "中国男低音流行歌手，中国音乐家协会会员。 毕业于辽宁艺术职业学院流行演唱专业，后就读于沈阳音乐学院。 2007年，参加湖南卫 …\n链接：https://www.douban.com/personage/27492697/",
+   "category": "全网动态",
+   "source": "Bing聚合",
+   "url": "https://www.douban.com/personage/27492697/"
+  },
+  {
+   "time": "2026-12-18 00:13:15",
+   "title": "📣 王晰-上海交通大学机械与动力工程学院",
+   "content": "2026年12月7日&ensp;&#0183;&ensp;IEEE Transactions on Instrumentation and Measurement, 2025. (Accepted) 15. 王晰，任明俊，肖高博，陈明汉，付 …\n链接：https://me.sjtu.edu.cn/teacher_directory2/wangxi.html",
+   "category": "全网动态",
+   "source": "Bing聚合",
+   "url": "https://me.sjtu.edu.cn/teacher_directory2/wangxi.html"
+  },
+  {
+   "time": "2026-12-18 00:13:15",
+   "title": "📣 王晰真的是男低音么？ - 知乎",
+   "content": "2020年4月26日&ensp;&#0183;&ensp;首先，《歌手》修音的程度之严重我就不想说什么了； 其次，本人其实不大喜欢王晰的演唱（请注意不是声音是演 …\n链接：https://www.zhihu.com/question/40568290",
+   "category": "全网动态",
+   "source": "Bing聚合",
+   "url": "https://www.zhihu.com/question/40568290"
+  },
+  {
+   "time": "2026-12-18 00:13:15",
+   "title": "自动更新聚合完成",
+   "content": "本轮新增：QQ 0 首 / 网易云 0 首 / 全网动态 3 条",
+   "category": "汇总",
+   "source": "auto_update"
+  },
+  {
+   "time": "2026-12-18 00:14:16",
+   "title": "指数缺日已自动补齐：2026-12-17",
+   "content": "原缺 2026-12-17；补录后长表末日期 2026-12-17（rc=1）",
+   "category": "通知"
+  },
+  {
+   "time": "2026-12-18 00:15:02",
+   "title": "指数关注：《在路上》指数更新：147 分 ↓6，排名 17283",
+   "content": "《在路上》指数更新：147 分 ↓6，排名 17283\n《相思》进入指数榜：118 分，排名 18682",
+   "category": "通知"
   }
  ]
 }
