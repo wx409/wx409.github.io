@@ -1,0 +1,45 @@
+name: wiki-snapshot
+
+# 个人研究用：在 GitHub runner 上抓取中文维基百科“王晰”词条，
+# 只保存 data/external/wiki_wangxi.json（含来源、revision、CC BY-SA 标注），
+# 不注入站内页面，不处理任何 cookie/token。
+on:
+  schedule:
+    - cron: "23 2 1 * *"        # 每月 1 日 02:23 UTC（北京时间 10:23）
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: wiki-snapshot
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: 抓取维基词条快照
+        run: python project_b/fetch_wiki_github.py
+
+      - name: 只在内容变化时提交
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/external/wiki_wangxi.json
+          if git diff --cached --quiet; then
+            echo "词条文本未变化，跳过提交"
+          else
+            git commit -m "wiki-snapshot: 王晰词条快照更新 ($(date -u +%Y-%m-%d))"
+            git pull --rebase origin main
+            git push
+          fi
