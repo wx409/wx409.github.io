@@ -146,6 +146,25 @@ def main():
     print(f"collect netease={len(ne)} qishui={len(qs)} date={args.date}", flush=True)
     ne_rows, ne_err = collect_netease(ne, args.netease_sleep)
     qs_rows, qs_err = collect_qishui(qs, args.qishui_sleep)
+    # 网易云 song/detail 偶尔会返回 code 405；保留上一次成功采到的
+    # popularity，避免一次限流把已有热度分全部抹掉。评论数仍使用本次值。
+    prev = {}
+    if LATEST.exists():
+        try:
+            for r in (json.loads(LATEST.read_text(encoding="utf-8")).get("rows") or []):
+                if r.get("platform") == "netease" and r.get("platform_song_id"):
+                    prev[str(r["platform_song_id"])] = r
+        except Exception:
+            pass
+    for r in ne_rows:
+        old = prev.get(str(r["platform_song_id"])) or {}
+        if "popularity" not in (r.get("metrics") or {}) and (old.get("metrics") or {}).get("popularity") is not None:
+            r["metrics"]["popularity"] = old["metrics"]["popularity"]
+            r.setdefault("metric_kind", {})["popularity"] = "score"
+            r["popularity_carried_forward"] = True
+            for u in old.get("source_urls") or []:
+                if u not in (r.get("source_urls") or []):
+                    r.setdefault("source_urls", []).append(u)
     all_rows = ne_rows + qs_rows
     # 平台内排名（仅同平台、同指标；不跨平台）
     by_metric = {}

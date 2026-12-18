@@ -36,18 +36,22 @@
    "title": "亲密爱人",
    "artists": "王晰",
    "metrics": {
-    "comment_total": 5906
+    "comment_total": 5906,
+    "popularity": 90.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_405377708?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_405377708?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=405377708&ids=%5B405377708%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 4
+    "comment_total": 4,
+    "popularity": 3
    }
   },
   {
@@ -56,18 +60,22 @@
    "title": "南屏晚钟",
    "artists": "王晰",
    "metrics": {
-    "comment_total": 4853
+    "comment_total": 4853,
+    "popularity": 95.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_35023258?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_35023258?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=35023258&ids=%5B35023258%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 5
+    "comment_total": 5,
+    "popularity": 2
    }
   },
   {
@@ -76,18 +84,22 @@
    "title": "慢慢喜欢你 (Live)",
    "artists": "王晰/郑云龙",
    "metrics": {
-    "comment_total": 409
+    "comment_total": 409,
+    "popularity": 90.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_1381380117?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_1381380117?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=1381380117&ids=%5B1381380117%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 68
+    "comment_total": 68,
+    "popularity": 4
    }
   },
   {
@@ -96,18 +108,22 @@
    "title": "当爱已成往事",
    "artists": "王晰",
    "metrics": {
-    "comment_total": 1373
+    "comment_total": 1373,
+    "popularity": 45.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_35023255?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_35023255?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=35023255&ids=%5B35023255%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 31
+    "comment_total": 31,
+    "popularity": 28
    }
   },
   {
@@ -116,18 +132,22 @@
    "title": "凄美地 (live)",
    "artists": "王晰/龙向楠/桑田/谢子因/蔡辛豪/胡宇桐",
    "metrics": {
-    "comment_total": 81
+    "comment_total": 81,
+    "popularity": 80.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_1880481055?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_1880481055?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=1880481055&ids=%5B1880481055%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 119
+    "comment_total": 119,
+    "popularity": 10
    }
   },
   {
@@ -136,18 +156,22 @@
    "title": "星空穹顶",
    "artists": "王晰",
    "metrics": {
-    "comment_total": 905
+    "comment_total": 905,
+    "popularity": 60.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_1865093947?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_1865093947?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=1865093947&ids=%5B1865093947%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 52
+    "comment_total": 52,
+    "popularity": 22
    }
   },
   {
@@ -156,18 +180,22 @@
    "title": "至少还有你",
    "artists": "王晰",
    "metrics": {
-    "comment_total": 3350
+    "comment_total": 3350,
+    "popularity": 90.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_35023266?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_35023266?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=35023266&ids=%5B35023266%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 7
+    "comment_total": 7,
+    "popularity": 5
    }
   },
   {
@@ -176,18 +204,22 @@
    "title": "乌兰巴托的夜晚",
    "artists": "王晰",
    "metrics": {
-    "comment_total": 371
+    "comment_total": 371,
+    "popularity": 55.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_502228436?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_502228436?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=502228436&ids=%5B502228436%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 73
+    "comment_total": 73,
+    "popularity": 23
    }
   },
   {
@@ -196,18 +228,22 @@
    "title": "叶塞尼亚",
    "artists": "王晰",
    "metrics": {
-    "comment_total": 792
+    "comment_total": 792,
+    "popularity": 70.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_502228439?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_502228439?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=502228439&ids=%5B502228439%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 55
+    "comment_total": 55,
+    "popularity": 16
    }
   },
   {
@@ -216,18 +252,22 @@
    "title": "Sound of Silence (寂静之声) (Live)",
    "artists": "王晰/李琦/鞠红川",
    "metrics": {
-    "comment_total": 957
+    "comment_total": 957,
+    "popularity": 85.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_1381578116?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_1381578116?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=1381578116&ids=%5B1381578116%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 49
+    "comment_total": 49,
+    "popularity": 7
    }
   },
   {
@@ -236,18 +276,22 @@
    "title": "她真漂亮 (Live)",
    "artists": "王晰/高杨",
    "metrics": {
-    "comment_total": 1244
+    "comment_total": 1244,
+    "popularity": 85.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_1381368907?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_1381368907?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=1381368907&ids=%5B1381368907%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 38
+    "comment_total": 38,
+    "popularity": 8
    }
   },
   {
@@ -256,18 +300,22 @@
    "title": "他不爱我",
    "artists": "王晰",
    "metrics": {
-    "comment_total": 691
+    "comment_total": 691,
+    "popularity": 25.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_502238429?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_502238429?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=502238429&ids=%5B502238429%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 59
+    "comment_total": 59,
+    "popularity": 41
    }
   },
   {
@@ -276,18 +324,22 @@
    "title": "贝加尔湖畔",
    "artists": "王晰",
    "metrics": {
-    "comment_total": 2342
+    "comment_total": 2342,
+    "popularity": 80.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_502238427?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_502238427?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=502238427&ids=%5B502238427%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 13
+    "comment_total": 13,
+    "popularity": 11
    }
   },
   {
@@ -296,18 +348,22 @@
    "title": "一生守候 (Live)",
    "artists": "王晰",
    "metrics": {
-    "comment_total": 306
+    "comment_total": 306,
+    "popularity": 70.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_1381375432?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_1381375432?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=1381375432&ids=%5B1381375432%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 82
+    "comment_total": 82,
+    "popularity": 17
    }
   },
   {
@@ -316,18 +372,22 @@
    "title": "Besame Mucho",
    "artists": "王晰",
    "metrics": {
-    "comment_total": 6899
+    "comment_total": 6899,
+    "popularity": 75.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_403710396?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_403710396?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=403710396&ids=%5B403710396%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 3
+    "comment_total": 3,
+    "popularity": 12
    }
   },
   {
@@ -336,18 +396,22 @@
    "title": "乌苏里船歌",
    "artists": "王晰",
    "metrics": {
-    "comment_total": 1091
+    "comment_total": 1091,
+    "popularity": 25.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_509728251?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_509728251?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=509728251&ids=%5B509728251%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 43
+    "comment_total": 43,
+    "popularity": 42
    }
   },
   {
@@ -356,18 +420,22 @@
    "title": "再回首",
    "artists": "王晰",
    "metrics": {
-    "comment_total": 1068
+    "comment_total": 1068,
+    "popularity": 50.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_35023265?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_35023265?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=35023265&ids=%5B35023265%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 45
+    "comment_total": 45,
+    "popularity": 25
    }
   },
   {
@@ -376,18 +444,22 @@
    "title": "月弯弯 (Live)",
    "artists": "王晰/周深",
    "metrics": {
-    "comment_total": 3268
+    "comment_total": 3268,
+    "popularity": 90.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_1381574773?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_1381574773?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=1381574773&ids=%5B1381574773%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 8
+    "comment_total": 8,
+    "popularity": 6
    }
   },
   {
@@ -396,18 +468,22 @@
    "title": "再见，我的爱人",
    "artists": "王晰",
    "metrics": {
-    "comment_total": 1427
+    "comment_total": 1427,
+    "popularity": 45.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_408277950?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_408277950?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=408277950&ids=%5B408277950%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 29
+    "comment_total": 29,
+    "popularity": 29
    }
   },
   {
@@ -416,18 +492,22 @@
    "title": "山楂树 (Live)",
    "artists": "王晰/周深/刘彬濠",
    "metrics": {
-    "comment_total": 1249
+    "comment_total": 1249,
+    "popularity": 85.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_1381562995?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_1381562995?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=1381562995&ids=%5B1381562995%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 37
+    "comment_total": 37,
+    "popularity": 9
    }
   },
   {
@@ -436,18 +516,22 @@
    "title": "荒人之歌",
    "artists": "王晰",
    "metrics": {
-    "comment_total": 50
+    "comment_total": 50,
+    "popularity": 30.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_1325484107?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_1325484107?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=1325484107&ids=%5B1325484107%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 131
+    "comment_total": 131,
+    "popularity": 38
    }
   },
   {
@@ -456,18 +540,22 @@
    "title": "再叙",
    "artists": "王晰",
    "metrics": {
-    "comment_total": 74
+    "comment_total": 74,
+    "popularity": 50.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_3409671184?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_3409671184?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=3409671184&ids=%5B3409671184%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 121
+    "comment_total": 121,
+    "popularity": 26
    }
   },
   {
@@ -476,18 +564,22 @@
    "title": "玛莲娜",
    "artists": "王晰",
    "metrics": {
-    "comment_total": 15
+    "comment_total": 15,
+    "popularity": 20.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_2106053608?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_2106053608?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=2106053608&ids=%5B2106053608%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 156
+    "comment_total": 156,
+    "popularity": 60
    }
   },
   {
@@ -496,18 +588,22 @@
    "title": "一生中最爱 (伴奏)",
    "artists": "王晰",
    "metrics": {
-    "comment_total": 2
+    "comment_total": 2,
+    "popularity": 25.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_1962964284?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_1962964284?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=1962964284&ids=%5B1962964284%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 183
+    "comment_total": 183,
+    "popularity": 43
    }
   },
   {
@@ -516,18 +612,22 @@
    "title": "绿岛小夜曲",
    "artists": "王晰",
    "metrics": {
-    "comment_total": 404
+    "comment_total": 404,
+    "popularity": 25.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_35023257?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_35023257?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=35023257&ids=%5B35023257%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 69
+    "comment_total": 69,
+    "popularity": 44
    }
   },
   {
@@ -536,18 +636,22 @@
    "title": "怂",
    "artists": "王晰",
    "metrics": {
-    "comment_total": 46
+    "comment_total": 46,
+    "popularity": 20.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_1954667486?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_1954667486?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=1954667486&ids=%5B1954667486%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 134
+    "comment_total": 134,
+    "popularity": 61
    }
   },
   {
@@ -556,18 +660,22 @@
    "title": "相思",
    "artists": "王晰/弦子",
    "metrics": {
-    "comment_total": 156
+    "comment_total": 156,
+    "popularity": 65.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_1452616859?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_1452616859?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=1452616859&ids=%5B1452616859%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 107
+    "comment_total": 107,
+    "popularity": 20
    }
   },
   {
@@ -576,18 +684,22 @@
    "title": "生活该有的样子",
    "artists": "黄丽玲/王晰",
    "metrics": {
-    "comment_total": 9438
+    "comment_total": 9438,
+    "popularity": 75.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_1371793760?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_1371793760?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=1371793760&ids=%5B1371793760%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 2
+    "comment_total": 2,
+    "popularity": 13
    }
   },
   {
@@ -596,18 +708,22 @@
    "title": "我的心里只有你没有他",
    "artists": "王晰",
    "metrics": {
-    "comment_total": 970
+    "comment_total": 970,
+    "popularity": 35.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_35023262?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_35023262?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=35023262&ids=%5B35023262%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 48
+    "comment_total": 48,
+    "popularity": 34
    }
   },
   {
@@ -616,18 +732,22 @@
    "title": "黎明前的黑暗 (Live)",
    "artists": "张韶涵/王晰",
    "metrics": {
-    "comment_total": 2479
+    "comment_total": 2479,
+    "popularity": 100.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_1427664616?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_1427664616?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=1427664616&ids=%5B1427664616%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 12
+    "comment_total": 12,
+    "popularity": 1
    }
   },
   {
@@ -636,18 +756,22 @@
    "title": "Autumn Leaves",
    "artists": "王晰",
    "metrics": {
-    "comment_total": 1758
+    "comment_total": 1758,
+    "popularity": 65.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_406086756?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_406086756?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=406086756&ids=%5B406086756%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 22
+    "comment_total": 22,
+    "popularity": 21
    }
   },
   {
@@ -656,18 +780,22 @@
    "title": "欢迎来到我的世界",
    "artists": "王晰",
    "metrics": {
-    "comment_total": 167
+    "comment_total": 167,
+    "popularity": 35.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_3317995975?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_3317995975?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=3317995975&ids=%5B3317995975%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 105
+    "comment_total": 105,
+    "popularity": 35
    }
   },
   {
@@ -676,18 +804,22 @@
    "title": "一生中最爱",
    "artists": "王晰",
    "metrics": {
-    "comment_total": 68
+    "comment_total": 68,
+    "popularity": 40.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_1962963403?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_1962963403?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=1962963403&ids=%5B1962963403%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 124
+    "comment_total": 124,
+    "popularity": 31
    }
   },
   {
@@ -696,18 +828,22 @@
    "title": "千言万语",
    "artists": "王晰",
    "metrics": {
-    "comment_total": 456
+    "comment_total": 456,
+    "popularity": 25.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_35023259?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_35023259?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=35023259&ids=%5B35023259%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 63
+    "comment_total": 63,
+    "popularity": 45
    }
   },
   {
@@ -716,18 +852,22 @@
    "title": "谁 (Live)",
    "artists": "王晰",
    "metrics": {
-    "comment_total": 414
+    "comment_total": 414,
+    "popularity": 75.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_1381574054?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_1381574054?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=1381574054&ids=%5B1381574054%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 67
+    "comment_total": 67,
+    "popularity": 14
    }
   },
   {
@@ -736,18 +876,22 @@
    "title": "忘不了",
    "artists": "王晰",
    "metrics": {
-    "comment_total": 349
+    "comment_total": 349,
+    "popularity": 25.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_35023261?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_35023261?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=35023261&ids=%5B35023261%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 76
+    "comment_total": 76,
+    "popularity": 46
    }
   },
   {
@@ -756,18 +900,22 @@
    "title": "火光",
    "artists": "王晰",
    "metrics": {
-    "comment_total": 30
+    "comment_total": 30,
+    "popularity": 25.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_3410099186?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_3410099186?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=3410099186&ids=%5B3410099186%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 141
+    "comment_total": 141,
+    "popularity": 47
    }
   },
   {
@@ -776,18 +924,22 @@
    "title": "友谊地久天长 (Live)",
    "artists": "王晰/蔡程昱/仝卓",
    "metrics": {
-    "comment_total": 314
+    "comment_total": 314,
+    "popularity": 70.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_1381574051?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_1381574051?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=1381574051&ids=%5B1381574051%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 80
+    "comment_total": 80,
+    "popularity": 18
    }
   },
   {
@@ -796,18 +948,22 @@
    "title": "乌兰巴托的夜晚",
    "artists": "王晰",
    "metrics": {
-    "comment_total": 7
+    "comment_total": 7,
+    "popularity": 25.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_2105996620?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_2105996620?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=2105996620&ids=%5B2105996620%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 168
+    "comment_total": 168,
+    "popularity": 48
    }
   },
   {
@@ -816,18 +972,22 @@
    "title": "把一切给明天",
    "artists": "王晰",
    "metrics": {
-    "comment_total": 32
+    "comment_total": 32,
+    "popularity": 20.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_2073407440?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_2073407440?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=2073407440&ids=%5B2073407440%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 139
+    "comment_total": 139,
+    "popularity": 62
    }
   },
   {
@@ -836,18 +996,22 @@
    "title": "云一定知道",
    "artists": "王晰",
    "metrics": {
-    "comment_total": 48
+    "comment_total": 48,
+    "popularity": 20.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_1954667487?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_1954667487?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=1954667487&ids=%5B1954667487%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 133
+    "comment_total": 133,
+    "popularity": 63
    }
   },
   {
@@ -856,18 +1020,22 @@
    "title": "重庆野玫瑰",
    "artists": "王晰",
    "metrics": {
-    "comment_total": 262
+    "comment_total": 262,
+    "popularity": 25.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_502228435?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_502228435?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=502228435&ids=%5B502228435%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 84
+    "comment_total": 84,
+    "popularity": 49
    }
   },
   {
@@ -876,18 +1044,22 @@
    "title": "巨浪的交响",
    "artists": "陈令韬/刘维/王晰/刘宇宁/丁爽/段奥娟",
    "metrics": {
-    "comment_total": 1795
+    "comment_total": 1795,
+    "popularity": 35.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_1818806353?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_1818806353?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=1818806353&ids=%5B1818806353%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 20
+    "comment_total": 20,
+    "popularity": 36
    }
   },
   {
@@ -896,18 +1068,22 @@
    "title": "双鱼",
    "artists": "王晰",
    "metrics": {
-    "comment_total": 19
+    "comment_total": 19,
+    "popularity": 10.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_1954667483?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_1954667483?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=1954667483&ids=%5B1954667483%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 151
+    "comment_total": 151,
+    "popularity": 89
    }
   },
   {
@@ -916,18 +1092,22 @@
    "title": "Over the Rainbow (跨越彩虹) (Live)",
    "artists": "王晰/周深/蔡尧",
    "metrics": {
-    "comment_total": 367
+    "comment_total": 367,
+    "popularity": 70.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_1381574061?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_1381574061?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=1381574061&ids=%5B1381574061%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 74
+    "comment_total": 74,
+    "popularity": 19
    }
   },
   {
@@ -936,18 +1116,22 @@
    "title": "月光",
    "artists": "王晰",
    "metrics": {
-    "comment_total": 470
+    "comment_total": 470,
+    "popularity": 25.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_502228440?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_502228440?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=502228440&ids=%5B502228440%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 61
+    "comment_total": 61,
+    "popularity": 50
    }
   },
   {
@@ -956,18 +1140,22 @@
    "title": "多年以后",
    "artists": "王晰",
    "metrics": {
-    "comment_total": 243
+    "comment_total": 243,
+    "popularity": 25.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_502228437?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_502228437?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=502228437&ids=%5B502228437%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 88
+    "comment_total": 88,
+    "popularity": 51
    }
   },
   {
@@ -976,18 +1164,22 @@
    "title": "重庆野玫瑰",
    "artists": "王晰",
    "metrics": {
-    "comment_total": 1515
+    "comment_total": 1515,
+    "popularity": 40.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_409646082?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_409646082?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=409646082&ids=%5B409646082%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 27
+    "comment_total": 27,
+    "popularity": 32
    }
   },
   {
@@ -996,18 +1188,22 @@
    "title": "往前",
    "artists": "王晰/尹姝贻",
    "metrics": {
-    "comment_total": 9
+    "comment_total": 9,
+    "popularity": 15.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_1459419476?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_1459419476?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=1459419476&ids=%5B1459419476%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 165
+    "comment_total": 165,
+    "popularity": 78
    }
   },
   {
@@ -1016,18 +1212,22 @@
    "title": "渔光曲",
    "artists": "王晰",
    "metrics": {
-    "comment_total": 855
+    "comment_total": 855,
+    "popularity": 25.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_35023264?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_35023264?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=35023264&ids=%5B35023264%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 53
+    "comment_total": 53,
+    "popularity": 52
    }
   },
   {
@@ -1036,18 +1236,22 @@
    "title": "志愿中国",
    "artists": "廖昌永/王晰/周深/李琦/马佳",
    "metrics": {
-    "comment_total": 2697
+    "comment_total": 2697,
+    "popularity": 50.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_1354237660?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_1354237660?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=1354237660&ids=%5B1354237660%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 10
+    "comment_total": 10,
+    "popularity": 27
    }
   },
   {
@@ -1056,18 +1260,22 @@
    "title": "野兽的花",
    "artists": "井柏然/龚俊/王晰/欧阳娜娜",
    "metrics": {
-    "comment_total": 2272
+    "comment_total": 2272,
+    "popularity": 30.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_1897342903?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_1897342903?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=1897342903&ids=%5B1897342903%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 14
+    "comment_total": 14,
+    "popularity": 39
    }
   },
   {
@@ -1076,18 +1284,22 @@
    "title": "外婆",
    "artists": "张可盈/王晰",
    "metrics": {
-    "comment_total": 223
+    "comment_total": 223,
+    "popularity": 20.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_1977622854?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_1977622854?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=1977622854&ids=%5B1977622854%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 92
+    "comment_total": 92,
+    "popularity": 64
    }
   },
   {
@@ -1096,18 +1308,22 @@
    "title": "雪地里寄不出的求救信",
    "artists": "王晰",
    "metrics": {
-    "comment_total": 37
+    "comment_total": 37,
+    "popularity": 15.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_1954667484?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_1954667484?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=1954667484&ids=%5B1954667484%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 137
+    "comment_total": 137,
+    "popularity": 79
    }
   },
   {
@@ -1116,18 +1332,22 @@
    "title": "过客",
    "artists": "王晰",
    "metrics": {
-    "comment_total": 239
+    "comment_total": 239,
+    "popularity": 20.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_2037101538?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_2037101538?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=2037101538&ids=%5B2037101538%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 90
+    "comment_total": 90,
+    "popularity": 65
    }
   },
   {
@@ -1136,18 +1356,22 @@
    "title": "着魔",
    "artists": "王晰",
    "metrics": {
-    "comment_total": 24
+    "comment_total": 24,
+    "popularity": 20.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_1954667596?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_1954667596?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=1954667596&ids=%5B1954667596%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 147
+    "comment_total": 147,
+    "popularity": 66
    }
   },
   {
@@ -1156,18 +1380,22 @@
    "title": "Come to Me",
    "artists": "王晰",
    "metrics": {
-    "comment_total": 30
+    "comment_total": 30,
+    "popularity": 15.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_1954668995?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_1954668995?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=1954668995&ids=%5B1954668995%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 142
+    "comment_total": 142,
+    "popularity": 80
    }
   },
   {
@@ -1176,18 +1404,22 @@
    "title": "叶塞尼娅",
    "artists": "王晰",
    "metrics": {
-    "comment_total": 272
+    "comment_total": 272,
+    "popularity": 20.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_414118944?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_414118944?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=414118944&ids=%5B414118944%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 83
+    "comment_total": 83,
+    "popularity": 67
    }
   },
   {
@@ -1196,18 +1428,22 @@
    "title": "蓝色大提琴",
    "artists": "王晰",
    "metrics": {
-    "comment_total": 402
+    "comment_total": 402,
+    "popularity": 20.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_31967387?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_31967387?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=31967387&ids=%5B31967387%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 70
+    "comment_total": 70,
+    "popularity": 68
    }
   },
   {
@@ -1216,18 +1452,22 @@
    "title": "只好背叛地球了",
    "artists": "王晰",
    "metrics": {
-    "comment_total": 2105
+    "comment_total": 2105,
+    "popularity": 20.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_1459467519?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_1459467519?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=1459467519&ids=%5B1459467519%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 15
+    "comment_total": 15,
+    "popularity": 69
    }
   },
   {
@@ -1236,18 +1476,22 @@
    "title": "如梦令",
    "artists": "王晰",
    "metrics": {
-    "comment_total": 215
+    "comment_total": 215,
+    "popularity": 15.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_502238431?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_502238431?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=502238431&ids=%5B502238431%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 93
+    "comment_total": 93,
+    "popularity": 81
    }
   },
   {
@@ -1256,18 +1500,22 @@
    "title": "晚风",
    "artists": "王晰",
    "metrics": {
-    "comment_total": 1660
+    "comment_total": 1660,
+    "popularity": 55.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_35023260?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_35023260?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=35023260&ids=%5B35023260%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 23
+    "comment_total": 23,
+    "popularity": 24
    }
   },
   {
@@ -1276,18 +1524,22 @@
    "title": "玛莲娜(不插电版)",
    "artists": "王晰",
    "metrics": {
-    "comment_total": 4
+    "comment_total": 4,
+    "popularity": 10.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_2106053607?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_2106053607?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=2106053607&ids=%5B2106053607%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 175
+    "comment_total": 175,
+    "popularity": 90
    }
   },
   {
@@ -1296,18 +1548,22 @@
    "title": "到达",
    "artists": "王晰",
    "metrics": {
-    "comment_total": 1333
+    "comment_total": 1333,
+    "popularity": 20.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_1481176370?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_1481176370?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=1481176370&ids=%5B1481176370%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 34
+    "comment_total": 34,
+    "popularity": 70
    }
   },
   {
@@ -1316,18 +1572,22 @@
    "title": "故事慢慢说",
    "artists": "王晰",
    "metrics": {
-    "comment_total": 1185
+    "comment_total": 1185,
+    "popularity": 20.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_1821969634?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_1821969634?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=1821969634&ids=%5B1821969634%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 41
+    "comment_total": 41,
+    "popularity": 71
    }
   },
   {
@@ -1336,18 +1596,22 @@
    "title": "爱情",
    "artists": "王晰",
    "metrics": {
-    "comment_total": 1016
+    "comment_total": 1016,
+    "popularity": 25.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_35023254?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_35023254?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=35023254&ids=%5B35023254%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 47
+    "comment_total": 47,
+    "popularity": 53
    }
   },
   {
@@ -1356,18 +1620,22 @@
    "title": "镜中的自己(《光影少年》音乐剧唱段)",
    "artists": "王晰/光影少年",
    "metrics": {
-    "comment_total": 25
+    "comment_total": 25,
+    "popularity": 10.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_2755984677?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_2755984677?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=2755984677&ids=%5B2755984677%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 146
+    "comment_total": 146,
+    "popularity": 91
    }
   },
   {
@@ -1376,18 +1644,22 @@
    "title": "花样年华 (Live)",
    "artists": "娄艺潇/王晰",
    "metrics": {
-    "comment_total": 71
+    "comment_total": 71,
+    "popularity": 45.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_1427666462?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_1427666462?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=1427666462&ids=%5B1427666462%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 122
+    "comment_total": 122,
+    "popularity": 30
    }
   },
   {
@@ -1396,18 +1668,22 @@
    "title": "重来",
    "artists": "王晰",
    "metrics": {
-    "comment_total": 2676
+    "comment_total": 2676,
+    "popularity": 35.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_404746056?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_404746056?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=404746056&ids=%5B404746056%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 11
+    "comment_total": 11,
+    "popularity": 37
    }
   },
   {
@@ -1416,18 +1692,22 @@
    "title": "鸽子 (Live)",
    "artists": "王晰/金圣权/李向哲",
    "metrics": {
-    "comment_total": 121
+    "comment_total": 121,
+    "popularity": 40.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_1381574711?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_1381574711?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=1381574711&ids=%5B1381574711%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 114
+    "comment_total": 114,
+    "popularity": 33
    }
   },
   {
@@ -1436,18 +1716,22 @@
    "title": "偏执",
    "artists": "王晰/吴宣仪",
    "metrics": {
-    "comment_total": 17
+    "comment_total": 17,
+    "popularity": 15.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_1954667485?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_1954667485?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=1954667485&ids=%5B1954667485%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 153
+    "comment_total": 153,
+    "popularity": 82
    }
   },
   {
@@ -1456,18 +1740,22 @@
    "title": "九月的九月",
    "artists": "王晰",
    "metrics": {
-    "comment_total": 1963
+    "comment_total": 1963,
+    "popularity": 25.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_1316375640?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_1316375640?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=1316375640&ids=%5B1316375640%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 17
+    "comment_total": 17,
+    "popularity": 54
    }
   },
   {
@@ -1476,18 +1764,22 @@
    "title": "三十三",
    "artists": "王晰",
    "metrics": {
-    "comment_total": 1542
+    "comment_total": 1542,
+    "popularity": 25.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_1939898080?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_1939898080?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=1939898080&ids=%5B1939898080%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 25
+    "comment_total": 25,
+    "popularity": 55
    }
   },
   {
@@ -1496,18 +1788,22 @@
    "title": "月圆花好",
    "artists": "王晰",
    "metrics": {
-    "comment_total": 257
+    "comment_total": 257,
+    "popularity": 15.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_502238432?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_502238432?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=502238432&ids=%5B502238432%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 87
+    "comment_total": 87,
+    "popularity": 83
    }
   },
   {
@@ -1516,18 +1812,22 @@
    "title": "云一定知道 (Live)",
    "artists": "王晰",
    "metrics": {
-    "comment_total": 1197
+    "comment_total": 1197,
+    "popularity": 10.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_1377749002?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_1377749002?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=1377749002&ids=%5B1377749002%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 40
+    "comment_total": 40,
+    "popularity": 92
    }
   },
   {
@@ -1536,18 +1836,22 @@
    "title": "葬心",
    "artists": "王晰",
    "metrics": {
-    "comment_total": 202
+    "comment_total": 202,
+    "popularity": 15.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_502238426?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_502238426?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=502238426&ids=%5B502238426%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 95
+    "comment_total": 95,
+    "popularity": 84
    }
   },
   {
@@ -1556,18 +1860,22 @@
    "title": "你",
    "artists": "王晰",
    "metrics": {
-    "comment_total": 24
+    "comment_total": 24,
+    "popularity": 10.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_1954668994?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_1954668994?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=1954668994&ids=%5B1954668994%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 148
+    "comment_total": 148,
+    "popularity": 93
    }
   },
   {
@@ -1576,18 +1884,22 @@
    "title": "遇见幸福",
    "artists": "王晰/叶炫清",
    "metrics": {
-    "comment_total": 1337
+    "comment_total": 1337,
+    "popularity": 25.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_1469860500?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_1469860500?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=1469860500&ids=%5B1469860500%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 33
+    "comment_total": 33,
+    "popularity": 56
    }
   },
   {
@@ -1596,18 +1908,22 @@
    "title": "绝不放手",
    "artists": "王晰",
    "metrics": {
-    "comment_total": 178
+    "comment_total": 178,
+    "popularity": 15.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_2603892652?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_2603892652?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=2603892652&ids=%5B2603892652%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 102
+    "comment_total": 102,
+    "popularity": 85
    }
   },
   {
@@ -1616,18 +1932,22 @@
    "title": "阳关引",
    "artists": "王晰",
    "metrics": {
-    "comment_total": 843
+    "comment_total": 843,
+    "popularity": 20.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_1833316854?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_1833316854?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=1833316854&ids=%5B1833316854%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 54
+    "comment_total": 54,
+    "popularity": 72
    }
   },
   {
@@ -1636,18 +1956,22 @@
    "title": "无我",
    "artists": "王晰",
    "metrics": {
-    "comment_total": 174
+    "comment_total": 174,
+    "popularity": 20.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_1995431180?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_1995431180?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=1995431180&ids=%5B1995431180%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 104
+    "comment_total": 104,
+    "popularity": 73
    }
   },
   {
@@ -1670,7 +1994,7 @@
    "parse_ok": true,
    "ranks": {
     "comment_total": 89,
-    "popularity": 1
+    "popularity": 86
    }
   },
   {
@@ -1679,18 +2003,22 @@
    "title": "偏执 (Live)",
    "artists": "王晰/汪小敏",
    "metrics": {
-    "comment_total": 17
+    "comment_total": 17,
+    "popularity": 25.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_1828793367?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_1828793367?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=1828793367&ids=%5B1828793367%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 154
+    "comment_total": 154,
+    "popularity": 57
    }
   },
   {
@@ -1699,18 +2027,22 @@
    "title": "埋下记忆",
    "artists": "王晰",
    "metrics": {
-    "comment_total": 28
+    "comment_total": 28,
+    "popularity": 15.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_3338824281?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_3338824281?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=3338824281&ids=%5B3338824281%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 144
+    "comment_total": 144,
+    "popularity": 87
    }
   },
   {
@@ -1719,18 +2051,22 @@
    "title": "有你在的美好",
    "artists": "王晰",
    "metrics": {
-    "comment_total": 19
+    "comment_total": 19,
+    "popularity": 15.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_1954667125?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_1954667125?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=1954667125&ids=%5B1954667125%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 152
+    "comment_total": 152,
+    "popularity": 88
    }
   },
   {
@@ -1739,18 +2075,22 @@
    "title": "晚风 (Live)",
    "artists": "王晰",
    "metrics": {
-    "comment_total": 31
+    "comment_total": 31,
+    "popularity": 5.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_1907079066?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_1907079066?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=1907079066&ids=%5B1907079066%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 140
+    "comment_total": 140,
+    "popularity": 98
    }
   },
   {
@@ -1759,18 +2099,22 @@
    "title": "平凡又美好的晚上",
    "artists": "王晰",
    "metrics": {
-    "comment_total": 341
+    "comment_total": 341,
+    "popularity": 20.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_1987806516?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_1987806516?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=1987806516&ids=%5B1987806516%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 77
+    "comment_total": 77,
+    "popularity": 74
    }
   },
   {
@@ -1779,18 +2123,22 @@
    "title": "逆光",
    "artists": "满江/王晰",
    "metrics": {
-    "comment_total": 235
+    "comment_total": 235,
+    "popularity": 30.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_1906487679?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_1906487679?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=1906487679&ids=%5B1906487679%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 91
+    "comment_total": 91,
+    "popularity": 40
    }
   },
   {
@@ -1799,18 +2147,22 @@
    "title": "神魂颠倒",
    "artists": "王晰/刘也",
    "metrics": {
-    "comment_total": 1623
+    "comment_total": 1623,
+    "popularity": 75.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_1917041739?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_1917041739?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=1917041739&ids=%5B1917041739%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 24
+    "comment_total": 24,
+    "popularity": 15
    }
   },
   {
@@ -1819,18 +2171,22 @@
    "title": "惑许",
    "artists": "王晰",
    "metrics": {
-    "comment_total": 125
+    "comment_total": 125,
+    "popularity": 20.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_1907061489?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_1907061489?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=1907061489&ids=%5B1907061489%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 112
+    "comment_total": 112,
+    "popularity": 75
    }
   },
   {
@@ -1839,18 +2195,22 @@
    "title": "亲爱的中国，我的爱",
    "artists": "王晰",
    "metrics": {
-    "comment_total": 20832
+    "comment_total": 20832,
+    "popularity": 25.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_1364149857?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_1364149857?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=1364149857&ids=%5B1364149857%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 1
+    "comment_total": 1,
+    "popularity": 58
    }
   },
   {
@@ -1859,18 +2219,22 @@
    "title": "一个都不落下",
    "artists": "王晰",
    "metrics": {
-    "comment_total": 454
+    "comment_total": 454,
+    "popularity": 10.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_1915860524?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_1915860524?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=1915860524&ids=%5B1915860524%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 64
+    "comment_total": 64,
+    "popularity": 94
    }
   },
   {
@@ -1879,18 +2243,22 @@
    "title": "轻信",
    "artists": "王晰",
    "metrics": {
-    "comment_total": 51
+    "comment_total": 51,
+    "popularity": 20.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_1907059522?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_1907059522?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=1907059522&ids=%5B1907059522%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 130
+    "comment_total": 130,
+    "popularity": 76
    }
   },
   {
@@ -1899,18 +2267,22 @@
    "title": "新的篇章",
    "artists": "王晰",
    "metrics": {
-    "comment_total": 21
+    "comment_total": 21,
+    "popularity": 10.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_2653485799?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_2653485799?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=2653485799&ids=%5B2653485799%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 149
+    "comment_total": 149,
+    "popularity": 95
    }
   },
   {
@@ -1919,18 +2291,22 @@
    "title": "迷雾",
    "artists": "王晰",
    "metrics": {
-    "comment_total": 1996
+    "comment_total": 1996,
+    "popularity": 20.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_1803547561?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_1803547561?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=1803547561&ids=%5B1803547561%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 16
+    "comment_total": 16,
+    "popularity": 77
    }
   },
   {
@@ -1939,18 +2315,22 @@
    "title": "爱我吗",
    "artists": "王晰",
    "metrics": {
-    "comment_total": 3
+    "comment_total": 3,
+    "popularity": 10.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_2672507626?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_2672507626?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=2672507626&ids=%5B2672507626%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 177
+    "comment_total": 177,
+    "popularity": 96
    }
   },
   {
@@ -1959,18 +2339,22 @@
    "title": "为你而唱 (开场秀)",
    "artists": "金志文/苏运莹/王晰",
    "metrics": {
-    "comment_total": 1511
+    "comment_total": 1511,
+    "popularity": 25.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_409302109?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_409302109?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=409302109&ids=%5B409302109%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 28
+    "comment_total": 28,
+    "popularity": 59
    }
   },
   {
@@ -1979,18 +2363,22 @@
    "title": "亲爱的中国，我的爱 (Live)",
    "artists": "王晰",
    "metrics": {
-    "comment_total": 933
+    "comment_total": 933,
+    "popularity": 10.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_1377749011?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_1377749011?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=1377749011&ids=%5B1377749011%5D"
    ],
    "parse_ok": true,
+   "popularity_carried_forward": true,
    "ranks": {
-    "comment_total": 51
+    "comment_total": 51,
+    "popularity": 97
    }
   },
   {
