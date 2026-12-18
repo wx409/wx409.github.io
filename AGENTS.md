@@ -242,3 +242,15 @@
 5. 不同母带时长不同（QQ 246.5s / MV 240s / 本地 228s），**禁止跨版本比较时间点或音高**。
 6. 现状：B1 仅确认存在于《多听有益》QQ 无损版（160.1s、205.2s）与官方 MV（153.0s、198.2s）；现场未测，不得写“现场也有”。
 7. 详细交接与踩坑见 `E:\wx\论文素材_王晰作传\传记材料\_交接_低音测量_20261206.md`。
+
+## 16. 多平台歌曲目录与每日互动快照（2026-12-18）
+
+1. **不要用“全网播放量”混算**：QQ 的 `index/rank/listeners`、网易云的 `popularity/comment_total`、汽水的 `count_collected/count_comment/count_shared` 是不同官方口径；只能平台内比较，不能跨平台相加。酷狗目前无公开每日指标。
+2. **脚本位置**（全部在 `project_b/`）：
+   - `collect_platform_catalog.py`：QQ/网易云/酷狗/汽水目录；汽水只有 `data/qishui_seed_ids.json` 的已知 song_id，不是全量。
+   - `collect_platform_metrics.py`：每日网易云/汽水官方互动快照。
+   - `monthly_platform_refresh.py`：月度目录采集→重生成 `songs.html`→审计→提交推送。
+   - `daily_platform_metrics.py`：每日指标采集→重生成 `songs.html`→审计→提交推送。
+   - `fetch_encyclopedia.py` / `fetch_wiki_github.py`：百度移动页快照 / GitHub Actions 维基快照。
+3. **数据出口**：`data/platform_catalog.json`（目录）、`data/platform_metrics_latest.json`、`data/platform_metrics/YYYY-MM-DD.json`；页面入口 `songs.html`。
+4. **计划任务**：`wx409_platform_catalog_monthly`（每月 1 日 10:25）、`wx409_platform_metrics_daily`（每日 22:30）；均为 Interactive only，机器未登录时不保证执行。
