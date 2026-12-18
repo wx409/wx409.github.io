@@ -1,33 +1,6 @@
 {
- "updated_at": "2026-12-18 13:56:03",
+ "updated_at": "2026-12-18 17:01:03",
  "items": [
-  {
-   "time": "2026-09-14 21:00:26",
-   "title": "📣 王晰（中国内地流行乐男低音歌手）_百度百科",
-   "content": "2025年9月3日&ensp;&#0183;&ensp;王晰，1985年4月9日出生于辽宁省营口市，中国内地流行乐男低音歌手，毕业于辽宁艺术职业学院流行演唱专业，后 …\n链接：https://baike.baidu.com/item/%E7%8E%8B%E6%99%B0/4338741",
-   "category": "全网动态",
-   "source": "Bing聚合",
-   "url": "https://baike.baidu.com/item/%E7%8E%8B%E6%99%B0/4338741"
-  },
-  {
-   "time": "2026-09-14 21:00:26",
-   "title": "自动更新聚合完成",
-   "content": "本轮新增：QQ 0 首 / 网易云 0 首 / 全网动态 10 条",
-   "category": "汇总",
-   "source": "auto_update"
-  },
-  {
-   "time": "2026-09-14 21:00:31",
-   "title": "⚠️ 自动更新失败：deploy_all 出错",
-   "content": "详情见 logs/ 目录",
-   "category": "通知"
-  },
-  {
-   "time": "2026-09-15 00:03:03",
-   "title": "⚠️ 指数长表滞后 2 天",
-   "content": "长表最新 2026-09-12，但日档案最新 2026-09-14（期望长表到 2026-09-13）。\n原因：deploy_all 步骤里没有指数长表/基线刷新 —— 请运行\n  python project_b\\refresh_index_baseline.py --force\n（或操作中心 64 → 45/44）",
-   "category": "运维告警"
-  },
   {
    "time": "2026-09-15 00:05:09",
    "title": "⚠️ 自动更新失败：deploy_all 出错",
@@ -13878,6 +13851,32 @@
    "content": "<p><b>B站 · 第15</b>：震后跨越2000多公里的新疆抓饭<br><span style='color:#666'>《草原之夜》故事发生地可克达拉在新疆伊犁。</span><br><a href='https://search.bilibili.com/all?keyword=%E9%9C%87%E5%90%8E%E8%B7%A8%E8%B6%8A2000%E5%A4%9A%E5%85%AC%E9%87%8C%E7%9A%84%E6%96%B0%E7%96%86%E6%8A%93%E9%A5%AD'>查看热点</a></p><p style='color:#888'>规则：热词含「王晰」或桥接词（音乐剧/男低音/OST/央视/新疆/苏州…）；只提醒，不自动发。</p>",
    "category": "热点雷达",
    "source": "trend_watch"
+  },
+  {
+   "time": "2026-12-18 14:46:02",
+   "title": "热点雷达：命中 1 条（王晰相关）",
+   "content": "<p><b>微博 · 第42</b>：蔡文静这段早知道留春晚看了<br><span style='color:#666'>王晰多次参与央视/卫视晚会。</span><br><a href='https://s.weibo.com/weibo?q=%E8%94%A1%E6%96%87%E9%9D%99%E8%BF%99%E6%AE%B5%E6%97%A9%E7%9F%A5%E9%81%93%E7%95%99%E6%98%A5%E6%99%9A%E7%9C%8B%E4%BA%86'>查看热点</a></p><p style='color:#888'>规则：热词含「王晰」或桥接词（音乐剧/男低音/OST/央视/新疆/苏州…）；只提醒，不自动发。</p>",
+   "category": "热点雷达",
+   "source": "trend_watch"
+  },
+  {
+   "time": "2026-12-18 15:26:02",
+   "title": "热点雷达：命中 1 条（王晰相关）",
+   "content": "<p><b>B站 · 第21</b>：震后跨越2000多公里的新疆抓饭<br><span style='color:#666'>《草原之夜》故事发生地可克达拉在新疆伊犁。</span><br><a href='https://search.bilibili.com/all?keyword=%E9%9C%87%E5%90%8E%E8%B7%A8%E8%B6%8A2000%E5%A4%9A%E5%85%AC%E9%87%8C%E7%9A%84%E6%96%B0%E7%96%86%E6%8A%93%E9%A5%AD'>查看热点</a></p><p style='color:#888'>规则：热词含「王晰」或桥接词（音乐剧/男低音/OST/央视/新疆/苏州…）；只提醒，不自动发。</p>",
+   "category": "热点雷达",
+   "source": "trend_watch"
+  },
+  {
+   "time": "2026-12-18 16:21:02",
+   "title": "⚠ 大屏数据超过 120 分钟未更新",
+   "content": "daemon 进程在（PID [36364]），但 dashboard_data.json 已 129.2 分钟未更新。可能正在全量采集（约 4 分钟）或卡住，请查看 （本机日志）。",
+   "category": "通知"
+  },
+  {
+   "time": "2026-12-18 17:01:03",
+   "title": "⚠ 大屏数据超过 120 分钟未更新",
+   "content": "daemon 进程在（PID [36364]），但 dashboard_data.json 已 169.3 分钟未更新。可能正在全量采集（约 4 分钟）或卡住，请查看 （本机日志）。",
+   "category": "通知"
   }
  ]
 }
