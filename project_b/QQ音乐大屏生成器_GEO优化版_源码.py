@@ -2942,6 +2942,27 @@ h2.chart-title{font-size:15px;font-weight:600}
   .kai-nav button.kai-on{background:#3b5bdb;color:#fff}
   .chart-box,.dash-card{scroll-margin-top:56px}
 </style>
+<style id="platform-data-style">
+#platformDataSection{max-width:1200px;margin:28px auto 36px;padding:20px 22px;background:#0f172a;color:#e6edf7;border:1px solid #2b3b56;border-radius:12px;font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;box-sizing:border-box}
+#platformDataSection h2{margin:0 0 6px;font-size:20px;color:#f3d27a}
+#platformDataSection .pd-sub{margin:0 0 16px;color:#8fa0bb;font-size:12px;line-height:1.7}
+#platformDataSection .pd-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+#platformDataSection .pd-card{background:#151f32;border:1px solid #263650;border-radius:9px;padding:11px 13px}
+#platformDataSection .pd-card b{display:block;color:#8fa0bb;font-size:11px;font-weight:400}
+#platformDataSection .pd-card strong{display:block;color:#f3d27a;font-size:22px;margin:4px 0}
+#platformDataSection .pd-card span{font-size:11px;color:#7f90aa}
+#platformDataSection .pd-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#platformDataSection .pd-box{background:#111b2d;border:1px solid #263650;border-radius:9px;padding:12px 14px;min-width:0}
+#platformDataSection .pd-box h3{margin:0 0 8px;font-size:14px;color:#9ed7f2}
+#platformDataSection .pd-box p{margin:0 0 7px;color:#8fa0bb;font-size:11px;line-height:1.6}
+#platformDataSection table{width:100%;border-collapse:collapse;font-size:12px}
+#platformDataSection th,#platformDataSection td{padding:5px 4px;border-bottom:1px solid rgba(255,255,255,.07);text-align:left;vertical-align:top}
+#platformDataSection th{color:#8fa0bb;font-weight:400}
+#platformDataSection td{color:#dbe4f2}
+#platformDataSection .pd-note{color:#7f90aa;font-size:11px;margin-top:12px;line-height:1.7}
+#platformDataSection a{color:#8fd0ff}
+@media(max-width:800px){#platformDataSection .pd-cards{grid-template-columns:repeat(2,minmax(0,1fr))}#platformDataSection .pd-grid{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <div id="wx-freshbar">__FRESHNESS_BAR__</div>
@@ -4845,27 +4866,6 @@ else{
   }).catch(function(){ var h=document.getElementById('indexRankList'); if(h) h.textContent='暂无数据'; });
 })();
 </script>
-<style id="platform-data-style">
-#platformDataSection{max-width:1200px;margin:28px auto 36px;padding:20px 22px;background:#0f172a;color:#e6edf7;border:1px solid #2b3b56;border-radius:12px;font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;box-sizing:border-box}
-#platformDataSection h2{margin:0 0 6px;font-size:20px;color:#f3d27a}
-#platformDataSection .pd-sub{margin:0 0 16px;color:#8fa0bb;font-size:12px;line-height:1.7}
-#platformDataSection .pd-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
-#platformDataSection .pd-card{background:#151f32;border:1px solid #263650;border-radius:9px;padding:11px 13px}
-#platformDataSection .pd-card b{display:block;color:#8fa0bb;font-size:11px;font-weight:400}
-#platformDataSection .pd-card strong{display:block;color:#f3d27a;font-size:22px;margin:4px 0}
-#platformDataSection .pd-card span{font-size:11px;color:#7f90aa}
-#platformDataSection .pd-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-#platformDataSection .pd-box{background:#111b2d;border:1px solid #263650;border-radius:9px;padding:12px 14px;min-width:0}
-#platformDataSection .pd-box h3{margin:0 0 8px;font-size:14px;color:#9ed7f2}
-#platformDataSection .pd-box p{margin:0 0 7px;color:#8fa0bb;font-size:11px;line-height:1.6}
-#platformDataSection table{width:100%;border-collapse:collapse;font-size:12px}
-#platformDataSection th,#platformDataSection td{padding:5px 4px;border-bottom:1px solid rgba(255,255,255,.07);text-align:left;vertical-align:top}
-#platformDataSection th{color:#8fa0bb;font-weight:400}
-#platformDataSection td{color:#dbe4f2}
-#platformDataSection .pd-note{color:#7f90aa;font-size:11px;margin-top:12px;line-height:1.7}
-#platformDataSection a{color:#8fd0ff}
-@media(max-width:800px){#platformDataSection .pd-cards{grid-template-columns:repeat(2,minmax(0,1fr))}#platformDataSection .pd-grid{grid-template-columns:1fr}}
-</style>
 <section id="platformDataSection" aria-label="多平台歌曲数据">
   <h2>📊 多平台歌曲数据（QQ / 网易云 / 酷狗 / 汽水）</h2>
   <p class="pd-sub">平台目录来自公开接口与官方页面；QQ 指数是大屏原有口径。网易云、汽水只展示各自官方指标，酷狗暂无公开每日指标；<strong>均不是播放量，不可跨平台相加</strong>。</p>
