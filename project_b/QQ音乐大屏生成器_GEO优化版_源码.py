@@ -4897,9 +4897,9 @@ else{
       var x=c[p]||{};
       cards+='<div class="pd-card"><b>'+labels[p]+' · 目录收录</b><strong>'+num(x.rows)+'</strong><span>站内匹配 '+num(x.site_matched)+' · 补充 '+num(x.extras)+'</span></div>';
     });
-    var ne=topRows(pm,'netease','comment_total',10);
+    var ne=topRows(pm,'netease','popularity',10);
     var qs=topRows(pm,'qishui','count_collected',10);
-    var neHtml='<p>按累计评论排序；热度分为平台 0–100 评分，缺失显示 —。</p><table><tr><th>#</th><th>歌曲</th><th>热度分</th><th>评论</th></tr>';
+    var neHtml='<p>按平台热度分（0–100）降序；缺失热度分不参与排序。</p><table><tr><th>#</th><th>歌曲</th><th>热度分</th><th>评论</th></tr>';
     ne.forEach(function(r,i){neHtml+='<tr><td>'+(i+1)+'</td><td>'+esc(r.title)+'</td><td>'+num(r.metrics.popularity)+'</td><td>'+num(r.metrics.comment_total)+'</td></tr>';});
     neHtml+='</table>';
     var qsHtml='<p>按累计收藏排序；收藏 / 评论 / 分享均为公开页累计互动。</p><table><tr><th>#</th><th>歌曲</th><th>收藏</th><th>评论</th><th>分享</th></tr>';
