@@ -663,6 +663,14 @@ echo.
 
 echo    289. [今日] 新入库/B站声学/小作文（生成+检查+本地目录）
 echo.
+echo  [Y · 平台目录 / 互动快照 / 百科（2026-12-18）]
+echo    290. [平台] 采集四平台歌曲目录（QQ/网易云/酷狗/汽水）
+echo    291. [平台] 生成每日官方互动快照（网易云/汽水）
+echo    292. [平台] 月度目录刷新并发布（采集→重建→审计→推送）
+echo    293. [平台] 每日互动快照并发布（采集→重建→审计→推送）
+echo    294. [百科] 抓取百度百科快照（移动页）
+echo    295. [百科] 抓取百度+维基快照（维基本地可能网络阻塞）
+echo.
 
 echo    0. 退出
 
@@ -1175,6 +1183,12 @@ if "%op%"=="286" goto phrase_group
 if "%op%"=="287" goto transcribe_group
 if "%op%"=="288" goto maint_group
 if "%op%"=="289" goto today_group
+if "%op%"=="290" goto platform_catalog
+if "%op%"=="291" goto platform_metrics
+if "%op%"=="292" goto platform_monthly
+if "%op%"=="293" goto platform_daily
+if "%op%"=="294" goto baike_baidu
+if "%op%"=="295" goto baike_both
 
 
 if "%op%"=="279" goto pick_moments
@@ -7056,5 +7070,48 @@ goto menu
 
 :today_open
 start "" "E:\wx\私有工具\每日小作文"
+goto menu
+
+
+:platform_catalog
+cls
+cd /d D:\wx409.github.io
+python -X utf8 project_b\collect_platform_catalog.py --qishui
+pause
+goto menu
+
+:platform_metrics
+cls
+cd /d D:\wx409.github.io
+python -X utf8 project_b\collect_platform_metrics.py
+pause
+goto menu
+
+:platform_monthly
+cls
+cd /d D:\wx409.github.io
+python -X utf8 project_b\monthly_platform_refresh.py
+pause
+goto menu
+
+:platform_daily
+cls
+cd /d D:\wx409.github.io
+python -X utf8 project_b\daily_platform_metrics.py
+pause
+goto menu
+
+:baike_baidu
+cls
+cd /d D:\wx409.github.io
+python -X utf8 project_b\fetch_encyclopedia.py --source baidu
+pause
+goto menu
+
+:baike_both
+cls
+cd /d D:\wx409.github.io
+python -X utf8 project_b\fetch_encyclopedia.py --source both
+pause
 goto menu
 

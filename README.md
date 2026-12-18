@@ -32,7 +32,7 @@
 - 每日 22:30：网易云/汽水平台官方互动快照（`project_b/daily_platform_metrics.py`）
 - 每月 1 日 10:25：四平台歌曲目录刷新（`project_b/monthly_platform_refresh.py`）
 - 每次部署：导航/口径/结构化数据/线上核验自动跑
-- 运维命令：`操作中心.bat`（292 项，GBK 编码）
+- 运维命令：`操作中心.bat`（298 项，GBK 编码；Y 组含平台目录、每日/月度快照、百科抓取）
 
 ## 注意事项
 
