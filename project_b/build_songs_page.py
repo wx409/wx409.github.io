@@ -226,6 +226,11 @@ h1{{color:#1a1a1a;border-bottom:3px solid #c41e3a;padding-bottom:10px;}}
 <p class="src" style="color:#888;font-size:12px;">平台目录只保存元数据；汽水音乐目前只有已知 song_id 种子，不是全量目录。</p>
 <div id="platformExtras"><p style="color:#999">加载中…</p></div>
 </details>
+<details id="platformMetricsBox" class="platform-extras">
+<summary>📊 平台官方互动快照（分平台排名，不可相加）</summary>
+<p class="src" style="color:#888;font-size:12px;">网易云为 popularity 热度分 + 累计评论；汽水为收藏/评论/分享累计互动；酷狗暂无公开每日指标。均不是播放量，不可与 QQ 指数相加。</p>
+<div id="platformMetrics"><p style="color:#999">加载中…</p></div>
+</details>
 {essay_extra_html}
 </div>
 </div>
@@ -284,6 +289,30 @@ h1{{color:#1a1a1a;border-bottom:3px solid #c41e3a;padding-bottom:10px;}}
       }}).join('');
       box.innerHTML = '<p style="font-size:12px;color:#888">未匹配到站内主曲库的平台条目：' + extras.length + ' 条（含 Live/翻唱/伴奏，需人工判断）</p><table class="platform-table"><tr><th>平台</th><th>歌名</th><th>艺人</th><th>专辑</th><th>发行</th><th>类型</th><th>链接</th></tr>' + rows + '</table>';
     }}
+  }}
+  function renderPlatformMetrics(pm) {{
+    var box = document.getElementById('platformMetrics');
+    if (!box) return;
+    if (!pm || !pm.rows) {{ box.innerHTML = '<p style="color:#999">平台互动快照暂不可用。</p>'; return; }}
+    var groups = {{}};
+    (pm.rows || []).forEach(function (r) {{ if (r.platform) (groups[r.platform] = groups[r.platform] || []).push(r); }});
+    function rowsHtml(platform, cols) {{
+      var list = (groups[platform] || []).slice().sort(function (a, b) {{
+        var ca = cols[0], cb = cols[0];
+        var va = (a.metrics || {{}})[ca] || 0, vb = (b.metrics || {{}})[cb] || 0;
+        return vb - va;
+      }}).slice(0, 20);
+      if (!list.length) return '<p style="color:#999">暂无数据。</p>';
+      return '<table class="platform-table"><tr>' + cols.map(function (c) {{ return '<th>' + esc(({{popularity:'热度分',comment_total:'累计评论',count_collected:'收藏',count_comment:'评论',count_shared:'分享'}})[c] || c) + '</th>'; }}).join('') + '</tr>' +
+        list.map(function (r) {{
+          var cell = cols.map(function (c) {{ return '<td>' + esc((r.metrics || {{}})[c] == null ? '—' : (r.metrics || {{}})[c]) + '</td>'; }}).join('');
+          return '<tr><td>' + esc(r.title) + '</td>' + cell + '</tr>';
+        }}).join('') + '</table>';
+    }}
+    box.innerHTML = '<p style="font-size:12px;color:#888">快照日期：' + esc(pm.date || '') + '。仅平台内部排序，不是播放量，不可跨平台相加或与 QQ 指数混算。</p>' +
+      '<h4>网易云音乐</h4>' + rowsHtml('netease', ['popularity', 'comment_total']) +
+      '<h4>汽水音乐</h4>' + rowsHtml('qishui', ['count_collected', 'count_comment', 'count_shared']) +
+      '<p style="font-size:12px;color:#888">酷狗音乐：暂无公开每日可用指标。</p>';
   }}
   function regEssay(key, it) {{
     var k = norm(key);
@@ -448,12 +477,14 @@ h1{{color:#1a1a1a;border-bottom:3px solid #c41e3a;padding-bottom:10px;}}
     fetch('data/songs_meta.json', {{ cache: 'no-store' }}).then(function (r) {{ return r.json(); }}),
     fetch('data/tavern_audio.json', {{ cache: 'no-store' }}).then(function (r) {{ return r.json(); }}).catch(function () {{ return null; }}),
     fetch('data/essay_quotes.json', {{ cache: 'no-store' }}).then(function (r) {{ return r.json(); }}).catch(function () {{ return null; }}),
-    fetch('data/platform_catalog.json', {{ cache: 'no-store' }}).then(function (r) {{ return r.json(); }}).catch(function () {{ return null; }})
+    fetch('data/platform_catalog.json', {{ cache: 'no-store' }}).then(function (r) {{ return r.json(); }}).catch(function () {{ return null; }}),
+    fetch('data/platform_metrics_latest.json', {{ cache: 'no-store' }}).then(function (r) {{ return r.json(); }}).catch(function () {{ return null; }})
   ]).then(function (res) {{
     var j = res[0];
     var t = res[1];
     var eq = res[2];
     var pd = res[3];
+    var pm = res[4];
     if (eq && eq.items) {{
       eq.items.forEach(function (it) {{
         if (!it.song) return;
@@ -485,6 +516,7 @@ h1{{color:#1a1a1a;border-bottom:3px solid #c41e3a;padding-bottom:10px;}}
     }}
     songs = songs.concat(tavern);
     renderPlatformExtras(pd);
+    renderPlatformMetrics(pm);
     render();
     renderSide();
   }})
