@@ -597,7 +597,13 @@ h2.chart-title{font-size:15px;font-weight:600}
   <div class="chart-row">
     <div class="chart-box"><h2 class="chart-title">作品属性走势对比（专辑 vs OST/单曲 vs 其他）</h2><div class="chart-container" id="catChart"></div></div>
   </div>
-  <div class="bottom-row">
+  <section id="platformDataSection" aria-label="多平台歌曲数据">
+  <h2>📊 多平台歌曲数据（QQ / 网易云 / 酷狗 / 汽水）</h2>
+  <p class="pd-sub">平台目录来自公开接口与官方页面；QQ 指数是大屏原有口径。网易云、汽水只展示各自官方指标，酷狗暂无公开每日指标；<strong>均不是播放量，不可跨平台相加</strong>。</p>
+  <div id="pdBody">加载中…</div>
+  <p class="pd-note">完整曲目与平台链接见 <a href="../songs.html">歌曲库</a> ｜ 数据来源：data/platform_catalog.json + data/platform_metrics_latest.json</p>
+</section>
+<div class="bottom-row">
     <div class="chart-box"><h2 class="chart-title">近30日异常活跃歌曲</h2><div id="anomalyList" style="padding:10px;max-height:340px;overflow-y:auto;"></div></div>
     <div class="chart-box"><h2 class="chart-title">综合表现 TOP10（近90日·按属性）</h2>
       <div class="rank-tabs" id="rankTabs"><button data-attr="专辑" class="active">专辑</button><button data-attr="OST/单曲">OST/单曲</button><button data-attr="其他追踪">其他</button></div>
@@ -2326,12 +2332,6 @@ else{
   }).catch(function(){ var h=document.getElementById('indexRankList'); if(h) h.textContent='暂无数据'; });
 })();
 </script>
-<section id="platformDataSection" aria-label="多平台歌曲数据">
-  <h2>📊 多平台歌曲数据（QQ / 网易云 / 酷狗 / 汽水）</h2>
-  <p class="pd-sub">平台目录来自公开接口与官方页面；QQ 指数是大屏原有口径。网易云、汽水只展示各自官方指标，酷狗暂无公开每日指标；<strong>均不是播放量，不可跨平台相加</strong>。</p>
-  <div id="pdBody">加载中…</div>
-  <p class="pd-note">完整曲目与平台链接见 <a href="../songs.html">歌曲库</a> ｜ 数据来源：data/platform_catalog.json + data/platform_metrics_latest.json</p>
-</section>
 <script>
 (function(){
   'use strict';
