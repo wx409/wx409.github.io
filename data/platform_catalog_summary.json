@@ -1,0 +1,64 @@
+{
+  "generated_at": "2026-12-18 18:52:56",
+  "counts": {
+    "qqmusic": {
+      "rows": 699,
+      "site_matched": 472,
+      "include_site": 699,
+      "extras": 227
+    },
+    "netease": {
+      "rows": 253,
+      "site_matched": 166,
+      "include_site": 239,
+      "extras": 73
+    },
+    "kugou": {
+      "rows": 432,
+      "site_matched": 211,
+      "include_site": 432,
+      "extras": 221
+    },
+    "qishui": {
+      "rows": 36,
+      "site_matched": 29,
+      "include_site": 36,
+      "extras": 7
+    }
+  },
+  "stats": {
+    "netease": {
+      "requests": 8,
+      "errors": [],
+      "total_reported": [
+        226,
+        226,
+        286,
+        286,
+        226,
+        300,
+        102,
+        300
+      ],
+      "unique": 253
+    },
+    "kugou": {
+      "requests": 10,
+      "errors": [],
+      "total_reported": 479,
+      "pages": 9,
+      "unique": 417,
+      "mobile": {
+        "requests": 16,
+        "errors": [],
+        "total_reported": 480,
+        "unique": 431
+      }
+    },
+    "qishui": {
+      "requests": 36,
+      "verified": 36,
+      "errors": []
+    }
+  }
+}

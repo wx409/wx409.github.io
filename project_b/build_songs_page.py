@@ -152,6 +152,14 @@ h1{{color:#1a1a1a;border-bottom:3px solid #c41e3a;padding-bottom:10px;}}
 .tag.lyric{{background:#e8f0fe;color:#1a56c4;}}
 .tag.live{{background:#e6f7ee;color:#0a7a5a;}}
 .tag.tavern{{background:#f3e8ff;color:#7c3aed;}}
+.platform-links{{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}}
+.platform-links a{{font-size:11px;text-decoration:none;border:1px solid #ddd;border-radius:10px;padding:2px 7px;color:#555;background:#fff;}}
+.platform-links a:hover{{border-color:#c41e3a;color:#c41e3a;}}
+.platform-extras{{margin-top:18px;border-top:1px dashed #ddd;padding-top:10px;}}
+.platform-extras summary{{cursor:pointer;color:#8a6d1b;font-weight:600;}}
+.platform-table{{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px;}}
+.platform-table th,.platform-table td{{border-bottom:1px solid #eee;padding:5px 6px;text-align:left;vertical-align:top;}}
+.platform-table th{{background:#fafafa;color:#666;}}
 .song-lyrics{{font-size:13px;color:#555;margin-top:8px;border-left:2px solid #ddd;padding-left:10px;}}
 .song-credits{{font-size:12px;color:#888;margin-top:6px;}}
 .lyr-toggle{{background:none;border:none;color:#c41e3a;font-size:12px;cursor:pointer;padding:0;margin-left:4px;text-decoration:underline;}}
@@ -192,6 +200,7 @@ h1{{color:#1a1a1a;border-bottom:3px solid #c41e3a;padding-bottom:10px;}}
 </div>
 <h1>🎵 王晰歌曲库</h1>
 <p style="color:#666;font-size:14px;">共 <strong>{len(songs)}</strong> 首：{n_lyrics} 首含歌词片段 · {n_album} 首有专辑关联 · {n_shows} 首有巡演演唱记录。数据来源 <code>data/songs_meta.json</code>。</p>
+<p id="platformSummary" style="color:#666;font-size:13px;">多平台曲目目录加载中…</p>
 <p style="font-size:14px;margin:6px 0 10px"><a href="works-registry.html" style="color:#c41e3a;font-weight:600">🧭 按作品查版本入口（preferred 版本 + 来源行）→</a></p>
 <div class="layout">
 <div class="sidebar">
@@ -212,10 +221,15 @@ h1{{color:#1a1a1a;border-bottom:3px solid #c41e3a;padding-bottom:10px;}}
 </div>
 <div id="playerStatus"></div>
 <div class="song-list" id="songList"></div>
+<details id="platformExtrasBox" class="platform-extras">
+<summary>🌐 跨平台补充曲目（QQ / 网易云 / 酷狗 / 汽水）</summary>
+<p class="src" style="color:#888;font-size:12px;">平台目录只保存元数据；汽水音乐目前只有已知 song_id 种子，不是全量目录。</p>
+<div id="platformExtras"><p style="color:#999">加载中…</p></div>
+</details>
 {essay_extra_html}
 </div>
 </div>
-<p class="footnote">🎧 试听为多平台聚合：先试 QQ音乐（vkey 直链），失败自动切网易云音乐（搜索+直链）——哪个能听用哪个，不写死。VIP 锁曲需本地代理或登录。试听均为公开直链（不下载不托管）。生成时间 {meta["generated_at"]}。</p>
+<p class="footnote">🎧 试听为多平台聚合：先试 QQ音乐（vkey 直链），失败自动切网易云音乐（搜索+直链）——哪个能听用哪个，不写死。VIP 锁曲需本地代理或登录。试听均为公开直链（不下载不托管）。多平台曲目目录只保存歌名/艺人/专辑/平台链接，不下载音频。生成时间 {meta["generated_at"]}。</p>
 <script src="assets/player_embed.js?v=3"></script>
 <script>
 (function () {{
@@ -225,8 +239,52 @@ h1{{color:#1a1a1a;border-bottom:3px solid #c41e3a;padding-bottom:10px;}}
   var filter = 'all';
   var PLAYABLE = {json.dumps(playable_list, ensure_ascii=False)};
   var ESSAY = {{}};
+  var PLATFORM_CN = {{ qqmusic: 'QQ音乐', netease: '网易云', kugou: '酷狗', qishui: '汽水' }};
+  var PLATFORM_ROWS = [];
+  var PLATFORM_MAP = {{}};
   function esc(s) {{ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }}
   function norm(s) {{ return String(s == null ? '' : s).replace(/[《》「」]/g,'').replace(/\\s+/g,'').toLowerCase(); }}
+  function platformName(p) {{ return PLATFORM_CN[p] || p; }}
+  function platformFor(s) {{
+    var key = (s && s._key) || norm(s && s.name);
+    return PLATFORM_MAP[key] || PLATFORM_MAP[norm(s && s.name)] || null;
+  }}
+  function platformLinksHtml(s) {{
+    var pl = platformFor(s);
+    if (!pl) return '';
+    var parts = [];
+    ['qqmusic','netease','kugou','qishui'].forEach(function (p) {{
+      var r = pl[p];
+      if (r && r.url) parts.push('<a href="' + esc(r.url) + '" target="_blank" rel="noopener nofollow" title="' + esc(r.title || '') + '">' + esc(platformName(p)) + '</a>');
+    }});
+    return parts.length ? '<div class="platform-links">' + parts.join('') + '</div>' : '';
+  }}
+  function renderPlatformExtras(pd) {{
+    var box = document.getElementById('platformExtras');
+    var sum = document.getElementById('platformSummary');
+    if (!pd || !pd.rows) {{ if (box) box.innerHTML=''; if (sum) sum.textContent='多平台目录暂不可用'; return; }}
+    PLATFORM_ROWS = pd.rows || [];
+    PLATFORM_MAP = {{}};
+    var extras = [];
+    PLATFORM_ROWS.forEach(function (r) {{
+      if (r.include_site && r.site_key) {{
+        PLATFORM_MAP[r.site_key] = PLATFORM_MAP[r.site_key] || {{}};
+        if (!PLATFORM_MAP[r.site_key][r.platform]) PLATFORM_MAP[r.site_key][r.platform] = r;
+      }}
+      if (r.include_site && !r.site_key) extras.push(r);
+    }});
+    if (sum) {{
+      var c = pd.counts || {{}};
+      sum.textContent = '多平台曲目目录：QQ ' + ((c.qqmusic||{{}}).rows||0) + ' · 网易云 ' + ((c.netease||{{}}).rows||0) + ' · 酷狗 ' + ((c.kugou||{{}}).rows||0) + ' · 汽水 ' + ((c.qishui||{{}}).rows||0) + '（汽水仅已知种子，非全量）';
+    }}
+    if (box) {{
+      if (!extras.length) {{ box.innerHTML = '<p style="color:#999">没有未匹配的跨平台补充曲目。</p>'; return; }}
+      var rows = extras.slice().sort(function(a,b) {{ return (a.platform + a.title).localeCompare(b.platform + b.title); }}).map(function (r) {{
+        return '<tr><td>' + esc(platformName(r.platform)) + '</td><td>' + esc(r.title) + '</td><td>' + esc(r.artists) + '</td><td>' + esc(r.album) + '</td><td>' + esc(r.release_date || '—') + '</td><td>' + esc(r.version_type || '') + '</td><td><a href="' + esc(r.url) + '" target="_blank" rel="noopener nofollow">打开</a></td></tr>';
+      }}).join('');
+      box.innerHTML = '<p style="font-size:12px;color:#888">未匹配到站内主曲库的平台条目：' + extras.length + ' 条（含 Live/翻唱/伴奏，需人工判断）</p><table class="platform-table"><tr><th>平台</th><th>歌名</th><th>艺人</th><th>专辑</th><th>发行</th><th>类型</th><th>链接</th></tr>' + rows + '</table>';
+    }}
+  }}
   function regEssay(key, it) {{
     var k = norm(key);
     if (!k) return;
@@ -292,10 +350,11 @@ h1{{color:#1a1a1a;border-bottom:3px solid #c41e3a;padding-bottom:10px;}}
     }}
     /* 多平台试听：有 mid 用 mid（QQ→网易云），无 mid 用歌名（网易云） */
     var play = '<button type="button" class="pe-btn" data-mid="' + esc(s.mid || '') + '" data-title="' + esc(s.name) + '">▶ 试听</button>';
+    var pLinks = platformLinksHtml(s);
     return '<div class="song-card" id="song-' + esc(s.name) + '">' +
       '<div class="song-head"><span class="song-name">《' + esc(s.name) + '》</span>' + play + '</div>' +
       (meta ? '<div class="song-meta">' + esc(meta) + tags + '</div>' : '<div class="song-meta">' + tags + '</div>') +
-      credits + lyrics + essay + '</div>';
+      pLinks + credits + lyrics + essay + '</div>';
   }}
   function eva_norm(t) {{ return (t || '').replace(/[\\s\\W_]+/g, '').toLowerCase(); }}
   function applyFilter(list) {{
@@ -388,11 +447,13 @@ h1{{color:#1a1a1a;border-bottom:3px solid #c41e3a;padding-bottom:10px;}}
   Promise.all([
     fetch('data/songs_meta.json', {{ cache: 'no-store' }}).then(function (r) {{ return r.json(); }}),
     fetch('data/tavern_audio.json', {{ cache: 'no-store' }}).then(function (r) {{ return r.json(); }}).catch(function () {{ return null; }}),
-    fetch('data/essay_quotes.json', {{ cache: 'no-store' }}).then(function (r) {{ return r.json(); }}).catch(function () {{ return null; }})
+    fetch('data/essay_quotes.json', {{ cache: 'no-store' }}).then(function (r) {{ return r.json(); }}).catch(function () {{ return null; }}),
+    fetch('data/platform_catalog.json', {{ cache: 'no-store' }}).then(function (r) {{ return r.json(); }}).catch(function () {{ return null; }})
   ]).then(function (res) {{
     var j = res[0];
     var t = res[1];
     var eq = res[2];
+    var pd = res[3];
     if (eq && eq.items) {{
       eq.items.forEach(function (it) {{
         if (!it.song) return;
@@ -400,7 +461,9 @@ h1{{color:#1a1a1a;border-bottom:3px solid #c41e3a;padding-bottom:10px;}}
         it.song.split(/[+＋]/).forEach(function (p) {{ regEssay(p, it); }});
       }});
     }}
-    songs = Object.values(j.songs || {{}});
+    var songObj = j.songs || {{}};
+    Object.keys(songObj).forEach(function (k) {{ if (songObj[k]) songObj[k]._key = k; }});
+    songs = Object.values(songObj);
     var byName = {{}};
     songs.forEach(function (s) {{ if (s.name) byName[norm(s.name)] = s; }});
     var tavern = [];
@@ -421,6 +484,7 @@ h1{{color:#1a1a1a;border-bottom:3px solid #c41e3a;padding-bottom:10px;}}
       }});
     }}
     songs = songs.concat(tavern);
+    renderPlatformExtras(pd);
     render();
     renderSide();
   }})

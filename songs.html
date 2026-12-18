@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>王晰歌曲库 | 701首 · 歌词/专辑/演唱记录</title>
-<meta name="description" content="王晰歌曲库：9 张录音室专辑 72 首逐曲实测，最低稳定音 B1 61.5Hz、最高 F5 706Hz；含跨度、稳定性、现场记录与歌曲×场次索引，可按歌名、专辑或城市查证，全部数字附来源与口径。｜王晰数字档案：数据附来源、口径与复核方法，面向读者与 AI 引用。含音域、现场、作品、问答与研究索引。含音域、现场、作品、问答与研究索引，数据附来源与口径。">
+<meta name="description" content="王晰歌曲库：701 首歌曲元数据（43 首含歌词片段、290 首有专辑关联、299 首有巡演演唱记录），支持搜索与页面内试听。">
 <link rel="canonical" href="https://wx409.github.io/songs.html">
 <meta property="og:title" content="王晰歌曲库 | 701首">
 <meta property="og:description" content="歌词 / 专辑 / 巡演演唱记录 / 页面内试听。">
@@ -46,6 +46,14 @@ h1{color:#1a1a1a;border-bottom:3px solid #c41e3a;padding-bottom:10px;}
 .tag.lyric{background:#e8f0fe;color:#1a56c4;}
 .tag.live{background:#e6f7ee;color:#0a7a5a;}
 .tag.tavern{background:#f3e8ff;color:#7c3aed;}
+.platform-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
+.platform-links a{font-size:11px;text-decoration:none;border:1px solid #ddd;border-radius:10px;padding:2px 7px;color:#555;background:#fff;}
+.platform-links a:hover{border-color:#c41e3a;color:#c41e3a;}
+.platform-extras{margin-top:18px;border-top:1px dashed #ddd;padding-top:10px;}
+.platform-extras summary{cursor:pointer;color:#8a6d1b;font-weight:600;}
+.platform-table{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px;}
+.platform-table th,.platform-table td{border-bottom:1px solid #eee;padding:5px 6px;text-align:left;vertical-align:top;}
+.platform-table th{background:#fafafa;color:#666;}
 .song-lyrics{font-size:13px;color:#555;margin-top:8px;border-left:2px solid #ddd;padding-left:10px;}
 .song-credits{font-size:12px;color:#888;margin-top:6px;}
 .lyr-toggle{background:none;border:none;color:#c41e3a;font-size:12px;cursor:pointer;padding:0;margin-left:4px;text-decoration:underline;}
@@ -73,7 +81,6 @@ h1{color:#1a1a1a;border-bottom:3px solid #c41e3a;padding-bottom:10px;}
 @media (max-width:760px){.layout{flex-direction:column;}.sidebar{flex:none;position:static;max-height:200px;width:100%;}}
 .footnote{color:#888;font-size:12px;margin-top:30px;border-top:1px solid #eee;padding-top:12px;}
 </style>
-<link rel="alternate" type="application/atom+xml" title="王晰数字档案 Atom Feed" href="https://wx409.github.io/feed.xml">
 </head>
 <body>
 <!-- NAV_START -->
@@ -89,6 +96,7 @@ h1{color:#1a1a1a;border-bottom:3px solid #c41e3a;padding-bottom:10px;}
 <!-- NAV_END -->
 <h1>🎵 王晰歌曲库</h1>
 <p style="color:#666;font-size:14px;">共 <strong>701</strong> 首：43 首含歌词片段 · 290 首有专辑关联 · 299 首有巡演演唱记录。数据来源 <code>data/songs_meta.json</code>。</p>
+<p id="platformSummary" style="color:#666;font-size:13px;">多平台曲目目录加载中…</p>
 <p style="font-size:14px;margin:6px 0 10px"><a href="works-registry.html" style="color:#c41e3a;font-weight:600">🧭 按作品查版本入口（preferred 版本 + 来源行）→</a></p>
 <div class="layout">
 <div class="sidebar">
@@ -109,10 +117,15 @@ h1{color:#1a1a1a;border-bottom:3px solid #c41e3a;padding-bottom:10px;}
 </div>
 <div id="playerStatus"></div>
 <div class="song-list" id="songList"></div>
+<details id="platformExtrasBox" class="platform-extras">
+<summary>🌐 跨平台补充曲目（QQ / 网易云 / 酷狗 / 汽水）</summary>
+<p class="src" style="color:#888;font-size:12px;">平台目录只保存元数据；汽水音乐目前只有已知 song_id 种子，不是全量目录。</p>
+<div id="platformExtras"><p style="color:#999">加载中…</p></div>
+</details>
 <details class="song-essay" style="margin-top:16px;"><summary>📖 曲库未收录曲目的赏析摘录（8 条）</summary><ul style="line-height:1.8;"><li>《望阙台》—— «这首歌本身没有过多的高音，他也没有给自己「加戏」，连一丝多余的气声都没有使用，只是平平实实地通过真挚情感的表达，于波澜不兴、不惊不乍中听响雷、听不畏。»<br><span class="song-essay-src">摘自《古今契阔卫国魂》，静观；全文仅本地留存</span></li><li>《“慢系列”》—— «这首歌中最多的演唱技巧是半空气唱法（气声音与胸腔音运用多、换气呼吸较重长、发声位置靠后，很考验气息），温柔与坚定兼而有之，可在两种感觉之间任意切换。»<br><span class="song-essay-src">摘自《「慢系列」组的音乐逻辑性》，静观；全文仅本地留存</span></li><li>《一声阿爸》—— «在 3:29 小高潮处，王晰在这一句的两声「阿爸」之间作了渐强，第二声还加入一个小滑音——推动情绪的同时让音节之间具有联合性，不会有「蹦字」感，情感的递进更加顺滑。»<br><span class="song-essay-src">摘自《基于强大技术支撑的情感层次渲染》，静观；全文仅本地留存</span></li><li>《专辑B面图景》—— «最亮眼的一笔是 1:45 的女高音二声部和声：通过处于声相位置高处的一声呼唤，一下子提升了空间感，声场充斥了整个画面。»<br><span class="song-essay-src">摘自《简单的丰满》，静观；全文仅本地留存</span></li><li>《如愿》—— «王菲版本在这两句只有个别字配了和声，也许是为了凸显她音色上的干净；但此处已经到了全曲最高潮的地方，如果能加重情感迸发的处理，其实能够让听众更加产生共鸣，在听觉上酣畅过瘾。»<br><span class="song-essay-src">摘自《波澜壮阔的盛世恋歌》，静观；全文仅本地留存</span></li><li>《三十三》—— «口琴在一般流行音乐的演唱中并不常使用，多见于民谣这一音乐类型：音色独特突出，明亮中带悠扬，且节奏可以完全取决于演奏者的气息供给，因此适合表现松弛自由的情感色彩。»<br><span class="song-essay-src">摘自《欢迎来到成年人的世界，这里有鲜花，也有荆棘》，静观；全文仅本地留存</span></li><li>《信仰之路》—— «庄重肃穆的美声演唱中夹用民族唱腔调节歌曲氛围，在不影响总体红色基调的前提下，适当加入歌手个人对这首歌的理解与情感，通过细腻精准的起伏拉伸，在跌宕中不见杂乱，极大增强了音乐感染力。»<br><span class="song-essay-src">摘自《铿锵大戏蕴真情》，静观；全文仅本地留存</span></li><li>《渡荆门送别》—— «1:10 起男女声两种音色交融，从「渡远荆门外」到「万里送行舟」，声音的圆融感做得非常好：女声不因高音明亮而抢戏，男声也不因低音沉稳而被掩盖吞没。»<br><span class="song-essay-src">摘自《山险水阔处 知音尽欢》，静观；全文仅本地留存</span></li></ul></details>
 </div>
 </div>
-<p class="footnote">🎧 试听为多平台聚合：先试 QQ音乐（vkey 直链），失败自动切网易云音乐（搜索+直链）——哪个能听用哪个，不写死。VIP 锁曲需本地代理或登录。试听均为公开直链（不下载不托管）。生成时间 2026-12-18 17:01。</p>
+<p class="footnote">🎧 试听为多平台聚合：先试 QQ音乐（vkey 直链），失败自动切网易云音乐（搜索+直链）——哪个能听用哪个，不写死。VIP 锁曲需本地代理或登录。试听均为公开直链（不下载不托管）。多平台曲目目录只保存歌名/艺人/专辑/平台链接，不下载音频。生成时间 2026-12-18 17:01。</p>
 <script src="assets/player_embed.js?v=3"></script>
 <script>
 (function () {
@@ -122,8 +135,52 @@ h1{color:#1a1a1a;border-bottom:3px solid #c41e3a;padding-bottom:10px;}
   var filter = 'all';
   var PLAYABLE = [{"name": "Bésame Mucho", "playable": true}, {"name": "Come to Me", "playable": true}, {"name": "Your Man", "playable": true}, {"name": "乌兰巴托的夜晚", "playable": true}, {"name": "云一定知道", "playable": true}, {"name": "你", "playable": true}, {"name": "像雾像雨又像风", "playable": true}, {"name": "再叙", "playable": true}, {"name": "再回首", "playable": true}, {"name": "军港之夜", "playable": true}, {"name": "凄美地", "playable": true}, {"name": "千言万语", "playable": true}, {"name": "南屏晚钟", "playable": true}, {"name": "双鱼", "playable": true}, {"name": "叶塞尼亚", "playable": true}, {"name": "城里的月光", "playable": true}, {"name": "夜半歌声", "playable": true}, {"name": "当爱已成往事", "playable": true}, {"name": "微风细雨", "playable": true}, {"name": "怂", "playable": true}, {"name": "慢慢喜欢你", "playable": true}, {"name": "我要你", "playable": true}, {"name": "新不了情", "playable": true}, {"name": "晚风", "playable": true}, {"name": "月圆花好", "playable": true}, {"name": "歌颂", "playable": true}, {"name": "爱情", "playable": true}, {"name": "爱的代价", "playable": true}, {"name": "牵手", "playable": true}, {"name": "王牌就是我", "playable": true}, {"name": "玛莲娜", "playable": true}, {"name": "相思", "playable": true}, {"name": "眼泪", "playable": true}, {"name": "神魂颠倒（版本2）", "playable": true}, {"name": "等一等昨天", "playable": true}, {"name": "美丽的草原我的家", "playable": true}, {"name": "让她降落", "playable": true}, {"name": "读你", "playable": true}, {"name": "贝加尔湖畔", "playable": true}, {"name": "跟着你到天边", "playable": true}, {"name": "过客", "playable": true}, {"name": "追幸福的人", "playable": true}, {"name": "重庆野玫瑰", "playable": true}, {"name": "阳关引", "playable": true}, {"name": "雪地里寄不出的求救信", "playable": true}];
   var ESSAY = {};
+  var PLATFORM_CN = { qqmusic: 'QQ音乐', netease: '网易云', kugou: '酷狗', qishui: '汽水' };
+  var PLATFORM_ROWS = [];
+  var PLATFORM_MAP = {};
   function esc(s) { return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
   function norm(s) { return String(s == null ? '' : s).replace(/[《》「」]/g,'').replace(/\s+/g,'').toLowerCase(); }
+  function platformName(p) { return PLATFORM_CN[p] || p; }
+  function platformFor(s) {
+    var key = (s && s._key) || norm(s && s.name);
+    return PLATFORM_MAP[key] || PLATFORM_MAP[norm(s && s.name)] || null;
+  }
+  function platformLinksHtml(s) {
+    var pl = platformFor(s);
+    if (!pl) return '';
+    var parts = [];
+    ['qqmusic','netease','kugou','qishui'].forEach(function (p) {
+      var r = pl[p];
+      if (r && r.url) parts.push('<a href="' + esc(r.url) + '" target="_blank" rel="noopener nofollow" title="' + esc(r.title || '') + '">' + esc(platformName(p)) + '</a>');
+    });
+    return parts.length ? '<div class="platform-links">' + parts.join('') + '</div>' : '';
+  }
+  function renderPlatformExtras(pd) {
+    var box = document.getElementById('platformExtras');
+    var sum = document.getElementById('platformSummary');
+    if (!pd || !pd.rows) { if (box) box.innerHTML=''; if (sum) sum.textContent='多平台目录暂不可用'; return; }
+    PLATFORM_ROWS = pd.rows || [];
+    PLATFORM_MAP = {};
+    var extras = [];
+    PLATFORM_ROWS.forEach(function (r) {
+      if (r.include_site && r.site_key) {
+        PLATFORM_MAP[r.site_key] = PLATFORM_MAP[r.site_key] || {};
+        if (!PLATFORM_MAP[r.site_key][r.platform]) PLATFORM_MAP[r.site_key][r.platform] = r;
+      }
+      if (r.include_site && !r.site_key) extras.push(r);
+    });
+    if (sum) {
+      var c = pd.counts || {};
+      sum.textContent = '多平台曲目目录：QQ ' + ((c.qqmusic||{}).rows||0) + ' · 网易云 ' + ((c.netease||{}).rows||0) + ' · 酷狗 ' + ((c.kugou||{}).rows||0) + ' · 汽水 ' + ((c.qishui||{}).rows||0) + '（汽水仅已知种子，非全量）';
+    }
+    if (box) {
+      if (!extras.length) { box.innerHTML = '<p style="color:#999">没有未匹配的跨平台补充曲目。</p>'; return; }
+      var rows = extras.slice().sort(function(a,b) { return (a.platform + a.title).localeCompare(b.platform + b.title); }).map(function (r) {
+        return '<tr><td>' + esc(platformName(r.platform)) + '</td><td>' + esc(r.title) + '</td><td>' + esc(r.artists) + '</td><td>' + esc(r.album) + '</td><td>' + esc(r.release_date || '—') + '</td><td>' + esc(r.version_type || '') + '</td><td><a href="' + esc(r.url) + '" target="_blank" rel="noopener nofollow">打开</a></td></tr>';
+      }).join('');
+      box.innerHTML = '<p style="font-size:12px;color:#888">未匹配到站内主曲库的平台条目：' + extras.length + ' 条（含 Live/翻唱/伴奏，需人工判断）</p><table class="platform-table"><tr><th>平台</th><th>歌名</th><th>艺人</th><th>专辑</th><th>发行</th><th>类型</th><th>链接</th></tr>' + rows + '</table>';
+    }
+  }
   function regEssay(key, it) {
     var k = norm(key);
     if (!k) return;
@@ -189,10 +246,11 @@ h1{color:#1a1a1a;border-bottom:3px solid #c41e3a;padding-bottom:10px;}
     }
     /* 多平台试听：有 mid 用 mid（QQ→网易云），无 mid 用歌名（网易云） */
     var play = '<button type="button" class="pe-btn" data-mid="' + esc(s.mid || '') + '" data-title="' + esc(s.name) + '">▶ 试听</button>';
+    var pLinks = platformLinksHtml(s);
     return '<div class="song-card" id="song-' + esc(s.name) + '">' +
       '<div class="song-head"><span class="song-name">《' + esc(s.name) + '》</span>' + play + '</div>' +
       (meta ? '<div class="song-meta">' + esc(meta) + tags + '</div>' : '<div class="song-meta">' + tags + '</div>') +
-      credits + lyrics + essay + '</div>';
+      pLinks + credits + lyrics + essay + '</div>';
   }
   function eva_norm(t) { return (t || '').replace(/[\s\W_]+/g, '').toLowerCase(); }
   function applyFilter(list) {
@@ -285,11 +343,13 @@ h1{color:#1a1a1a;border-bottom:3px solid #c41e3a;padding-bottom:10px;}
   Promise.all([
     fetch('data/songs_meta.json', { cache: 'no-store' }).then(function (r) { return r.json(); }),
     fetch('data/tavern_audio.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).catch(function () { return null; }),
-    fetch('data/essay_quotes.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).catch(function () { return null; })
+    fetch('data/essay_quotes.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).catch(function () { return null; }),
+    fetch('data/platform_catalog.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).catch(function () { return null; })
   ]).then(function (res) {
     var j = res[0];
     var t = res[1];
     var eq = res[2];
+    var pd = res[3];
     if (eq && eq.items) {
       eq.items.forEach(function (it) {
         if (!it.song) return;
@@ -297,7 +357,9 @@ h1{color:#1a1a1a;border-bottom:3px solid #c41e3a;padding-bottom:10px;}
         it.song.split(/[+＋]/).forEach(function (p) { regEssay(p, it); });
       });
     }
-    songs = Object.values(j.songs || {});
+    var songObj = j.songs || {};
+    Object.keys(songObj).forEach(function (k) { if (songObj[k]) songObj[k]._key = k; });
+    songs = Object.values(songObj);
     var byName = {};
     songs.forEach(function (s) { if (s.name) byName[norm(s.name)] = s; });
     var tavern = [];
@@ -318,6 +380,7 @@ h1{color:#1a1a1a;border-bottom:3px solid #c41e3a;padding-bottom:10px;}
       });
     }
     songs = songs.concat(tavern);
+    renderPlatformExtras(pd);
     render();
     renderSide();
   })
@@ -339,7 +402,5 @@ h1{color:#1a1a1a;border-bottom:3px solid #c41e3a;padding-bottom:10px;}
 </div></details>
 </footer>
 <!-- FOOTER_NAV_END -->
-<script>window.__ANALYTICS__={site:"wx409"};</script>
-<script src="/assets/analytics.js" defer></script>
 </body>
 </html>

@@ -14,12 +14,18 @@
    "auto": true
   },
   {
+   "id": "kugou",
+   "name": "酷狗音乐",
+   "collector": "project_b/collect_platform_catalog.py",
+   "auto": true
+  },
+  {
    "id": "soda",
    "name": "汽水音乐",
-   "collector": null,
+   "collector": "project_b/collect_platform_catalog.py --qishui",
    "auto": false,
-   "note": "不接入（用户决定不啃；无公开 API）"
+   "note": "无公开全量搜索 API；仅对 seed/song_id 公开 SSR 详情页补缺，命中数为种子池，不是全量"
   }
  ],
- "updated": "2026-10-28"
+ "updated": "2026-12-18"
 }
