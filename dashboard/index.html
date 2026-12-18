@@ -2308,5 +2308,73 @@ else{
 </script>
 <script>window.__ANALYTICS__={site:"wx409"};</script>
 <script src="/assets/analytics.js" defer></script>
+<style id="platform-data-style">
+#platformDataSection{max-width:1200px;margin:28px auto 36px;padding:20px 22px;background:#0f172a;color:#e6edf7;border:1px solid #2b3b56;border-radius:12px;font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;box-sizing:border-box}
+#platformDataSection h2{margin:0 0 6px;font-size:20px;color:#f3d27a}
+#platformDataSection .pd-sub{margin:0 0 16px;color:#8fa0bb;font-size:12px;line-height:1.7}
+#platformDataSection .pd-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+#platformDataSection .pd-card{background:#151f32;border:1px solid #263650;border-radius:9px;padding:11px 13px}
+#platformDataSection .pd-card b{display:block;color:#8fa0bb;font-size:11px;font-weight:400}
+#platformDataSection .pd-card strong{display:block;color:#f3d27a;font-size:22px;margin:4px 0}
+#platformDataSection .pd-card span{font-size:11px;color:#7f90aa}
+#platformDataSection .pd-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#platformDataSection .pd-box{background:#111b2d;border:1px solid #263650;border-radius:9px;padding:12px 14px;min-width:0}
+#platformDataSection .pd-box h3{margin:0 0 8px;font-size:14px;color:#9ed7f2}
+#platformDataSection .pd-box p{margin:0 0 7px;color:#8fa0bb;font-size:11px;line-height:1.6}
+#platformDataSection table{width:100%;border-collapse:collapse;font-size:12px}
+#platformDataSection th,#platformDataSection td{padding:5px 4px;border-bottom:1px solid rgba(255,255,255,.07);text-align:left;vertical-align:top}
+#platformDataSection th{color:#8fa0bb;font-weight:400}
+#platformDataSection td{color:#dbe4f2}
+#platformDataSection .pd-note{color:#7f90aa;font-size:11px;margin-top:12px;line-height:1.7}
+#platformDataSection a{color:#8fd0ff}
+@media(max-width:800px){#platformDataSection .pd-cards{grid-template-columns:repeat(2,minmax(0,1fr))}#platformDataSection .pd-grid{grid-template-columns:1fr}}
+</style>
+<section id="platformDataSection" aria-label="多平台歌曲数据">
+  <h2>📊 多平台歌曲数据（QQ / 网易云 / 酷狗 / 汽水）</h2>
+  <p class="pd-sub">平台目录来自公开接口与官方页面；QQ 指数是大屏原有口径。网易云、汽水只展示各自官方指标，酷狗暂无公开每日指标；<strong>均不是播放量，不可跨平台相加</strong>。</p>
+  <div id="pdBody">加载中…</div>
+  <p class="pd-note">完整曲目与平台链接见 <a href="../songs.html">歌曲库</a> ｜ 数据来源：data/platform_catalog.json + data/platform_metrics_latest.json</p>
+</section>
+<script>
+(function(){
+  'use strict';
+  var body=document.getElementById('pdBody');
+  if(!body) return;
+  function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+  function num(v){return (v===null||v===undefined||v==='')?'—':Number(v).toLocaleString();}
+  function topRows(pm, platform, metric, n){
+    var rows=((pm&&pm.rows)||[]).filter(function(r){return r.platform===platform && r.metrics && r.metrics[metric]!=null;});
+    rows.sort(function(a,b){return (b.metrics[metric]||0)-(a.metrics[metric]||0);});
+    return rows.slice(0,n);
+  }
+  Promise.all([
+    fetch('../data/platform_catalog.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).catch(function(){return null;}),
+    fetch('../data/platform_metrics_latest.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).catch(function(){return null;})
+  ]).then(function(res){
+    var pd=res[0], pm=res[1];
+    if(!pd){body.innerHTML='<p style="color:#8fa0bb">平台目录暂不可用。</p>';return;}
+    var c=pd.counts||{};
+    var labels={qqmusic:'QQ音乐',netease:'网易云',kugou:'酷狗',qishui:'汽水'};
+    var cards='';
+    ['qqmusic','netease','kugou','qishui'].forEach(function(p){
+      var x=c[p]||{};
+      cards+='<div class="pd-card"><b>'+labels[p]+' · 目录收录</b><strong>'+num(x.rows)+'</strong><span>站内匹配 '+num(x.site_matched)+' · 补充 '+num(x.extras)+'</span></div>';
+    });
+    var ne=topRows(pm,'netease','comment_total',10);
+    var qs=topRows(pm,'qishui','count_collected',10);
+    var neHtml='<p>按累计评论排序；热度分为平台 0–100 评分，缺失显示 —。</p><table><tr><th>#</th><th>歌曲</th><th>热度分</th><th>评论</th></tr>';
+    ne.forEach(function(r,i){neHtml+='<tr><td>'+(i+1)+'</td><td>'+esc(r.title)+'</td><td>'+num(r.metrics.popularity)+'</td><td>'+num(r.metrics.comment_total)+'</td></tr>';});
+    neHtml+='</table>';
+    var qsHtml='<p>按累计收藏排序；收藏 / 评论 / 分享均为公开页累计互动。</p><table><tr><th>#</th><th>歌曲</th><th>收藏</th><th>评论</th><th>分享</th></tr>';
+    qs.forEach(function(r,i){qsHtml+='<tr><td>'+(i+1)+'</td><td>'+esc(r.title)+'</td><td>'+num(r.metrics.count_collected)+'</td><td>'+num(r.metrics.count_comment)+'</td><td>'+num(r.metrics.count_shared)+'</td></tr>';});
+    qsHtml+='</table>';
+    body.innerHTML='<div class="pd-cards">'+cards+'</div>'+
+      '<div class="pd-grid"><div class="pd-box"><h3>网易云 · 互动快照</h3>'+neHtml+'</div>'+
+      '<div class="pd-box"><h3>汽水 · 互动快照</h3>'+qsHtml+'</div></div>'+
+      '<p class="pd-note">快照日期：'+esc((pm&&pm.date)||'—')+' ｜ 网易云指标：popularity / comment_total；汽水指标：count_collected / count_comment / count_shared；酷狗：暂无公开每日指标。数据只做平台内排序，不代表播放量。</p>';
+  }).catch(function(){body.innerHTML='<p style="color:#8fa0bb">平台数据加载失败。</p>';});
+})();
+</script>
+
 </body>
 </html>
