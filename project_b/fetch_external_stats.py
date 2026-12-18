@@ -28,6 +28,7 @@ DATA = ROOT / "data"
 OUT = DATA / "external_stats.json"
 ARCH = Path(r"E:\wx\index_records\外部数据档案")
 COOKIE = Path(r"E:\wx\私有工具\realtime_cookies\weibo_cookie.json")
+COOKIE_SRC = Path(r"E:\wx\index_records\wb.txt")
 BILI_SUMMARY = Path(r"E:\wx\论文素材_王晰作传\B站\官方空间\bilibili_summary.json")
 WEIBO_UID = "1292815744"
 BILI_MID = "3493257487059302"
@@ -180,7 +181,16 @@ def archive(stats: dict) -> None:
 
 def main() -> int:
     cookie = ""
-    if COOKIE.exists():
+    # 2026-12-18：wb.txt 是人工粘贴的最新源；realtime/proxy 的 JSON 只有跑
+    # tools/sync_weibo_cookie.py 才会更新。这里优先读 wb.txt，避免 00:15
+    # 雷达任务用到 12-10 的旧副本而误报 cookie 过期。
+    if COOKIE_SRC.exists():
+        try:
+            raw = COOKIE_SRC.read_text(encoding="utf-8", errors="ignore").strip()
+            cookie = raw[7:].strip() if raw.lower().startswith("cookie:") else raw
+        except Exception:
+            cookie = ""
+    if not cookie and COOKIE.exists():
         try:
             cookie = json.loads(COOKIE.read_text(encoding="utf-8")).get("cookie", "")
         except Exception:
