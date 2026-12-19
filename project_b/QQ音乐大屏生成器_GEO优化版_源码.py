@@ -3008,6 +3008,30 @@ h2.chart-title{font-size:15px;font-weight:600}
 .pd-cov small{display:block;color:#8fa0bb;font-size:11px;line-height:1.65;margin-top:4px}
 @media(max-width:800px){.pd-cov-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
+<style id="pd-changes-style">
+#pdChanges{margin-top:18px;padding-top:16px;border-top:1px dashed rgba(255,255,255,.12)}
+.pdchg-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px}
+.pdchg-head h4{margin:0 0 4px;font-size:15px;color:#f3d27a}
+.pdchg-head p{margin:0;color:#8fa0bb;font-size:11.5px;line-height:1.6}
+.pdchg-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.pdchg-tabs button{cursor:pointer;border:1px solid rgba(91,194,231,.25);background:rgba(91,194,231,.06);color:#a8c8e0;border-radius:8px;padding:6px 10px;font-size:11.5px;font-family:inherit}
+.pdchg-tabs button.on{background:rgba(243,210,122,.16);border-color:rgba(243,210,122,.55);color:#f3d27a;font-weight:700}
+.pdchg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:14px}
+.pdchg-box{background:rgba(12,21,38,.86);border:1px solid rgba(91,194,231,.15);border-radius:11px;padding:13px 15px;min-width:0}
+.pdchg-box h5{margin:0 0 8px;font-size:14px;color:#9ed7f2}
+.pdchg-kpis{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:9px}
+.pdchg-kpi{font-size:11px;color:#a8b8ce;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07);border-radius:7px;padding:5px 8px}
+.pdchg-kpi b{color:#f2d98d;font-size:12px}
+.pdchg-box table{width:100%;border-collapse:collapse;font-size:12px}
+.pdchg-box th,.pdchg-box td{padding:5px 4px;border-bottom:1px solid rgba(255,255,255,.06);text-align:left;white-space:nowrap}
+.pdchg-box th{color:#8fa0bb;font-weight:400}
+.pdchg-box td{color:#dbe4f2}
+.pdchg-box td:nth-child(n+3),.pdchg-box th:nth-child(n+3){text-align:right}
+.pdchg-box td.num{font-variant-numeric:tabular-nums}
+.pd-up{color:#6fbf8f!important}.pd-down{color:#e0645c!important}.pd-flat{color:#7f90aa!important}
+.pdchg-note{color:#7f90aa;font-size:11px;line-height:1.7;margin:10px 0 0}
+@media(max-width:800px){.pdchg-grid{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <div id="wx-freshbar">__FRESHNESS_BAR__</div>
@@ -3185,6 +3209,7 @@ __GEO_SUMMARY__
   <section id="platformDataSection" aria-label="多平台互动快照">
     <div class="ov-part-head"><h3>三、平台互动快照</h3><span>平台内排序 · 不可相加 · 不是播放量</span></div>
     <div id="pdBody">加载中…</div>
+    <div id="pdChanges" aria-label="平台内变化对比">加载中…</div>
     <p class="pd-note">完整曲目与平台链接见 <a href="../songs.html">歌曲库</a> ｜ 数据来源：data/platform_catalog.json + data/platform_metrics_latest.json</p>
   </section>
   </div>
@@ -4998,6 +5023,64 @@ else{
 })();
 </script>
 
+<script>
+(function(){
+  'use strict';
+  var host=document.getElementById('pdChanges'); if(!host) return;
+  function esc(x){return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+  function n(v){return (v===null||v===undefined||v==='')?'—':Number(v).toLocaleString();}
+  function delta(v){if(v===null||v===undefined)return '—'; var x=Number(v); return (x>0?'+':'')+x.toLocaleString();}
+  function cls(v){if(v==null)return 'pd-flat'; return v>0?'pd-up':(v<0?'pd-down':'pd-flat');}
+  fetch('../data/platform_metrics_changes.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
+    var win='dod';
+    function sortRows(pl,rows){
+      return rows.slice().sort(function(a,b){
+        if(pl==='netease'){
+          return (b.delta.comment_total||0)-(a.delta.comment_total||0) || (b.delta.popularity||0)-(a.delta.popularity||0) || (b.current.popularity||0)-(a.current.popularity||0);
+        }
+        return (b.delta.count_collected||0)-(a.delta.count_collected||0) || (b.delta.count_comment||0)-(a.delta.count_comment||0) || (b.delta.count_shared||0)-(a.delta.count_shared||0);
+      });
+    }
+    function render(){
+      var w=(d.by_window||{})[win]; if(!w){host.innerHTML='<p style="color:#8fa0bb">暂无变化数据。</p>'; return;}
+      var h='<div class="pdchg-head"><div><h4>平台内变化对比</h4><p>'+esc(w.label||'')+' · '+esc(w.from||'—')+' → '+esc(w.to||'—')+' ｜ 平台内口径，不跨平台比较</p></div>'+
+        '<div class="pdchg-tabs"><button type="button" data-window="dod" class="'+(win==='dod'?'on':'')+'">日变化（前一日）</button><button type="button" data-window="period" class="'+(win==='period'?'on':'')+'">期间变化（最早→最新）</button></div></div>';
+      if(!w.available){h+='<p style="color:#8fa0bb">当前只有 1 个日快照，暂无可比变化。</p>'; host.innerHTML=h; bind(); return;}
+      h+='<div class="pdchg-grid">';
+      ['netease','qishui'].forEach(function(pl){
+        var x=(w.platforms||{})[pl]||{}; var s=x.summary||{}; var rows=sortRows(pl,x.rows||[]).slice(0,10);
+        h+='<div class="pdchg-box"><h5>'+esc(x.name||pl)+' · 平台内变化</h5><div class="pdchg-kpis">';
+        if(pl==='netease'){
+          var sp=s.popularity||{}, sc=s.comment_total||{};
+          h+='<span class="pdchg-kpi">热度分可比 <b>'+n(sp.n)+'</b> 首</span><span class="pdchg-kpi">升温 <b>'+n(sp.up)+'</b> · 降温 <b>'+n(sp.down)+'</b> · 持平 <b>'+n(sp.flat)+'</b></span><span class="pdchg-kpi">评论净增 <b class="'+cls(sc.net)+'">'+delta(sc.net)+'</b>（升 '+n(sc.up)+' / 降 '+n(sc.down)+'）</span>';
+        }else{
+          var a=s.count_collected||{}, b=s.count_comment||{}, c=s.count_shared||{};
+          h+='<span class="pdchg-kpi">收藏新增 <b class="'+cls(a.net)+'">'+delta(a.net)+'</b></span><span class="pdchg-kpi">评论新增 <b class="'+cls(b.net)+'">'+delta(b.net)+'</b></span><span class="pdchg-kpi">分享新增 <b class="'+cls(c.net)+'">'+delta(c.net)+'</b></span>';
+        }
+        h+='</div>';
+        if(!rows.length){h+='<p style="color:#8fa0bb">暂无可比数据。</p>';}
+        else if(pl==='netease'){
+          h+='<table><thead><tr><th>#</th><th>歌曲</th><th>当前热度</th><th>热度变化</th><th>评论新增</th></tr></thead><tbody>';
+          rows.forEach(function(r,i){h+='<tr><td>'+(i+1)+'</td><td>'+esc(r.title)+'</td><td class="num">'+n(r.current.popularity)+'</td><td class="num '+cls(r.delta.popularity)+'">'+delta(r.delta.popularity)+'</td><td class="num '+cls(r.delta.comment_total)+'">'+delta(r.delta.comment_total)+'</td></tr>';});
+          h+='</tbody></table>';
+        }else{
+          h+='<table><thead><tr><th>#</th><th>歌曲</th><th>收藏新增</th><th>评论新增</th><th>分享新增</th></tr></thead><tbody>';
+          rows.forEach(function(r,i){h+='<tr><td>'+(i+1)+'</td><td>'+esc(r.title)+'</td><td class="num '+cls(r.delta.count_collected)+'">'+delta(r.delta.count_collected)+'</td><td class="num '+cls(r.delta.count_comment)+'">'+delta(r.delta.count_comment)+'</td><td class="num '+cls(r.delta.count_shared)+'">'+delta(r.delta.count_shared)+'</td></tr>';});
+          h+='</tbody></table>';
+        }
+        h+='</div>';
+      });
+      h+='</div><p class="pdchg-note">平台内可比口径：网易云热度分为 0–100 分数（差值=点），评论为累计值（差值=新增）；汽水三项为累计互动（差值=新增）。当前只有 '+esc((d.dates||[]).length)+' 个日快照；日变化为最新 vs 前一日，期间变化为最早 → 最新；后续随每日快照自动累积。</p>';
+      if(win==='dod' && (d.previous_date===d.earliest_date && (d.dates||[]).length===2)) h+='<p class="pdchg-note">当前日变化与期间变化窗口相同（均只有 2 个快照）。</p>';
+      host.innerHTML=h; bind();
+    }
+    function bind(){
+      host.querySelectorAll('button[data-window]').forEach(function(btn){btn.addEventListener('click',function(){win=btn.getAttribute('data-window'); render();});});
+    }
+    render();
+  }).catch(function(){host.innerHTML='<p style="color:#8fa0bb">平台变化数据暂不可用。</p>';});
+})();
+</script>
 </body>
 </html>
 """

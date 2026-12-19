@@ -66,7 +66,7 @@ def main() -> int:
     else:
         dash = DASH.read_text(encoding="utf-8", errors="replace")
         for label in ('id="overviewMerged"', 'id="qqOverviewPart"', 'id="platformCoveragePart"',
-                      'id="pdCoverage"', 'id="platformDataSection"', 'id="pdBody"',
+                      'id="pdCoverage"', 'id="platformDataSection"', 'id="pdBody"', 'id="pdChanges"',
                       'id="listenPulseBar"', 'id="monthlyCard"', 'id="microTrendBox"'):
             check(label in dash, f"大屏缺少 {label}")
         ordered(dash, ['id="overviewMerged"', 'id="qqOverviewPart"', 'id="platformCoveragePart"',
@@ -102,7 +102,7 @@ def main() -> int:
             continue
         t = p.read_text(encoding="utf-8", errors="replace")
         for marker in ('id="overviewMerged"', 'id="qqOverviewPart"', 'id="platformCoveragePart"',
-                       'id="pdCoverage"', 'id="platformDataSection"', 'id="pdBody"',
+                       'id="pdCoverage"', 'id="platformDataSection"', 'id="pdBody"', 'id="pdChanges"',
                        'protected = {"analysis-board.html"}'):
             check(marker in t, f"{label}缺少/丢失：{marker}")
     if MASTER.exists() and SNAPSHOT.exists():
@@ -111,10 +111,11 @@ def main() -> int:
 
     # 4) 平台脚本 / 公开数据 / 本地全量档案
     for name in ("collect_platform_catalog.py", "collect_platform_metrics.py",
-                 "daily_platform_metrics.py", "monthly_platform_refresh.py",
+                 "build_platform_metrics_changes.py", "daily_platform_metrics.py", "monthly_platform_refresh.py",
                  "platform_event_effects.py"):
         check((ROOT / "project_b" / name).exists(), f"缺少平台脚本 project_b/{name}")
-    for name in ("platform_catalog.json", "platform_metrics_latest.json", "platform_event_effects.json"):
+    for name in ("platform_catalog.json", "platform_metrics_latest.json",
+                 "platform_metrics_changes.json", "platform_event_effects.json"):
         check((ROOT / "data" / name).exists(), f"缺少平台数据 data/{name}")
     try:
         latest = json.loads((ROOT / "data" / "platform_metrics_latest.json").read_text(encoding="utf-8"))
