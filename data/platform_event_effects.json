@@ -1,0 +1,40 @@
+{
+ "schema": "platform_event_effects/v1",
+ "generated_at": "2026-12-19 11:05:33",
+ "status": "insufficient_history",
+ "available_dates": [
+  "2026-12-18",
+  "2026-12-19"
+ ],
+ "date_count": 2,
+ "events_checked": 101,
+ "events_with_windows": 0,
+ "platforms": {
+  "netease": {
+   "metrics": [
+    "popularity",
+    "comment_total"
+   ],
+   "note": "popularity 为 0-100 评分，comment_total 为累计评论"
+  },
+  "qishui": {
+   "metrics": [
+    "count_collected",
+    "count_comment",
+    "count_shared"
+   ],
+   "note": "公开页累计互动"
+  },
+  "qqmusic": {
+   "status": "existing_dashboard",
+   "note": "QQ 指数事件效应由既有大屏生成器负责，不在此重算"
+  }
+ },
+ "window": {
+  "pre": "T-21 ~ T-7",
+  "post": "T+1 ~ T+7",
+  "aggregation": "窗口内日中位数；仅平台内比较"
+ },
+ "note": "网易云/汽水从 2026-12-18 起有每日累计快照；历史场次无法回算，有足够前后快照后自动生成。数据不是播放量，不可跨平台相加，也不与 QQ 指数混算。",
+ "rows": []
+}

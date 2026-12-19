@@ -19,10 +19,12 @@ def run(cmd):
 
 def main() -> int:
     run([sys.executable, "-X", "utf8", str(ROOT / "project_b" / "collect_platform_metrics.py")])
+    run([sys.executable, "-X", "utf8", str(ROOT / "project_b" / "platform_event_effects.py")])
     run([sys.executable, "-X", "utf8", str(ROOT / "project_b" / "build_songs_page.py")])
     run([sys.executable, "-X", "utf8", str(ROOT / "project_b" / "build_nav.py")])
     run([sys.executable, "-X", "utf8", str(ROOT / "project_b" / "audit_nav.py")])
-    files = ["data/platform_metrics", "data/platform_metrics_latest.json", "songs.html"]
+    files = ["data/platform_metrics", "data/platform_metrics_latest.json",
+             "data/platform_event_effects.json", "songs.html"]
     run(["git", "add", "--", *files])
     r = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=ROOT)
     if r.returncode == 0:
