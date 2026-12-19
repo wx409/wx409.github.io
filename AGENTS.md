@@ -254,3 +254,5 @@
    - `fetch_encyclopedia.py` / `fetch_wiki_github.py`：百度移动页快照 / GitHub Actions 维基快照。
 3. **数据出口**：`data/platform_catalog.json`（目录）、`data/platform_metrics_latest.json`、`data/platform_metrics/YYYY-MM-DD.json`；页面入口 `songs.html`。
 4. **计划任务**：`wx409_platform_catalog_monthly`（每月 1 日 10:25）、`wx409_platform_metrics_daily`（每日 22:30）；均为 Interactive only，机器未登录时不保证执行。
+5. **每日全量本地档案**：`E:\wx\index_records\平台数据档案\daily\YYYY-MM-DD.json` 与 `.csv`（全部采集行，不截断 Top10）；`manifest.json` 记录每日行数/采集时间。`collect_platform_metrics.py` 每次采集自动写入，2026-12-18 起已回填。
+6. **大屏专辑/OST榜**：在原有全曲前10之外增加“王晰专辑/OST · 前10”；规则为 `version_type=studio`、排除 Live/伴奏/纯音乐，独唱、双人、三人合唱均可（须含王晰），排除群星/4人及以上大合唱。
