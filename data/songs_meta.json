@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-19 00:11",
+  "generated_at": "2026-12-19 09:01",
   "song_count": 707,
   "peak_audit_summary": {
     "rule": "ok 保留；mismatch 立即停显；null 保持 null；unverifiable 停显",
     "counts": {
       "ok": 47,
-      "mismatch": 38,
-      "null": 185,
+      "mismatch": 37,
+      "null": 186,
       "unverifiable": 437
     },
     "note": "原值在 peak_original；peak 已置 null 的不得直接引用"
@@ -1243,7 +1243,7 @@
       "attr": "其他追踪",
       "release": "-",
       "latest": 124.0,
-      "mean30": 151.0,
+      "mean30": 149.0,
       "peak": 11149.0,
       "lyric_frags": [],
       "album": null,
@@ -1951,7 +1951,7 @@
       "attr": "OST/单曲",
       "release": "2022-07-10",
       "latest": 429.0,
-      "mean30": 289.0,
+      "mean30": 291.0,
       "peak": 4578.0,
       "lyric_frags": [],
       "album": null,
@@ -5471,7 +5471,7 @@
       "attr": "专辑",
       "release": "2014-09-26",
       "latest": 114.0,
-      "mean30": 132.0,
+      "mean30": 131.0,
       "peak": 832.0,
       "lyric_frags": [],
       "album": "南屏晚钟",
@@ -6424,7 +6424,7 @@
       "attr": "OST/单曲",
       "release": "2020-04-23",
       "latest": 136.0,
-      "mean30": 149.0,
+      "mean30": 150.0,
       "peak": null,
       "lyric_frags": [],
       "album": null,
@@ -7039,7 +7039,7 @@
       "attr": "专辑",
       "release": "2024-12-16",
       "latest": 132.0,
-      "mean30": 168.0,
+      "mean30": 169.0,
       "peak": 946.0,
       "lyric_frags": [
         {
@@ -8237,10 +8237,10 @@
     },
     "小河": {
       "name": "小河",
-      "attr": "专辑",
-      "release": "2023-01-12",
-      "latest": 128.0,
-      "mean30": 0,
+      "attr": null,
+      "release": "-",
+      "latest": null,
+      "mean30": null,
       "peak": null,
       "lyric_frags": [
         {
@@ -8338,8 +8338,8 @@
         "走过起起落落的彷徨"
       ],
       "lyric_snippet": "月光洒落谁的窗，又抚慰着谁的伤",
-      "peak_original": 1043.0,
-      "peak_audit": "mismatch",
+      "peak_original": null,
+      "peak_audit": "null",
       "peak_display": false,
       "peak_scope": "name_level"
     },
@@ -8410,7 +8410,7 @@
       "attr": "其他追踪",
       "release": "-",
       "latest": 456.0,
-      "mean30": 327.0,
+      "mean30": 329.0,
       "peak": null,
       "lyric_frags": [],
       "album": null,
@@ -15098,7 +15098,7 @@
       "attr": "OST/单曲",
       "release": "2020-06-02",
       "latest": 118.0,
-      "mean30": 120.0,
+      "mean30": 117.0,
       "peak": 652.0,
       "lyric_frags": [],
       "album": null,
@@ -15572,7 +15572,7 @@
       "attr": "其他追踪",
       "release": "-",
       "latest": 113.0,
-      "mean30": 111.0,
+      "mean30": 110.0,
       "peak": 1291.0,
       "lyric_frags": [],
       "album": null,
@@ -23515,7 +23515,7 @@
       "attr": "其他追踪",
       "release": "-",
       "latest": 2179.0,
-      "mean30": 2359.0,
+      "mean30": 2357.0,
       "peak": null,
       "lyric_frags": [],
       "album": null,
