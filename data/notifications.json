@@ -1,20 +1,6 @@
 {
- "updated_at": "2026-12-19 13:25:40",
+ "updated_at": "2026-12-19 15:08:08",
  "items": [
-  {
-   "time": "2026-09-18 14:02:54",
-   "title": "⚠️ 自动更新失败：deploy_all 出错",
-   "content": "详情见 logs/ 目录",
-   "category": "通知"
-  },
-  {
-   "time": "2026-09-18 17:00:25",
-   "title": "📣 王晰 首页 - jlu.edu.cn",
-   "content": "2026年9月3日&ensp;&#0183;&ensp;王晰，2010年就职于吉林大学，现为吉林大学地球科学学院教授，博士生导师。 主要从事“矿产勘查与勘探”的教学与 …\n链接：https://teachers.jlu.edu.cn/xiwang/zh_CN/index.htm",
-   "category": "全网动态",
-   "source": "Bing聚合",
-   "url": "https://teachers.jlu.edu.cn/xiwang/zh_CN/index.htm"
-  },
   {
    "time": "2026-09-18 17:00:25",
    "title": "📣 王晰巍-吉林大学商学与管理学院 - jlu.edu.cn",
@@ -6456,13 +6442,6 @@
    "time": "2026-11-22 20:23:15",
    "title": "📣 演出：2027-02-26 北京 · 长城长",
    "content": "2027-02-26｜北京｜歌舞剧·音乐剧\n王晰饰演战士（北京站；国家大剧院-歌剧院）｜来源：中国东方演艺集团公众号 2026-11-22｜https://mp.weixin.qq.com/s/JVtpmNwarY_Czay2zVOPaQ",
-   "category": "演出动态",
-   "source": "activity_master"
-  },
-  {
-   "time": "2026-11-22 20:23:15",
-   "title": "📣 演出：2027-02-27 北京 · 长城长",
-   "content": "2027-02-27｜北京｜歌舞剧·音乐剧\n王晰饰演战士（北京站；国家大剧院-歌剧院）｜来源：中国东方演艺集团公众号 2026-11-22｜https://mp.weixin.qq.com/s/JVtpmNwarY_Czay2zVOPaQ",
    "category": "演出动态",
    "source": "activity_master"
   },
@@ -13849,6 +13828,24 @@
    "time": "2026-12-19 13:25:40",
    "title": "🔄 大屏 daemon 已被看门狗拉起",
    "content": "检测到 daemon 不在运行，已用 pythonw 拉起（PID 6736）。此前 dashboard_data.json 距上次更新 12.8 分钟。",
+   "category": "通知"
+  },
+  {
+   "time": "2026-12-19 14:22:37",
+   "title": "🔄 大屏 daemon 已被看门狗拉起",
+   "content": "检测到 daemon 不在运行，已用 pythonw 拉起（PID 44080）。此前 dashboard_data.json 距上次更新 11.5 分钟。",
+   "category": "通知"
+  },
+  {
+   "time": "2026-12-19 14:32:56",
+   "title": "🔄 大屏 daemon 已被看门狗拉起",
+   "content": "检测到 daemon 不在运行，已用 pythonw 拉起（PID 45608）。此前 dashboard_data.json 距上次更新 7.1 分钟。",
+   "category": "通知"
+  },
+  {
+   "time": "2026-12-19 15:08:08",
+   "title": "🔄 大屏 daemon 已被看门狗拉起",
+   "content": "检测到 daemon 不在运行，已用 pythonw 拉起（PID 23204）。此前 dashboard_data.json 距上次更新 1.5 分钟。",
    "category": "通知"
   }
  ]

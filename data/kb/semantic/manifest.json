@@ -1,28 +1,26 @@
 {
- "generated_at": "2026-12-19 14:01:18",
+ "generated_at": "2026-12-19 15:07:37",
  "model": "BAAI/bge-small-zh-v1.5",
  "dim": 512,
  "quant": "int8 scale=127",
- "doc_count": 5788,
+ "doc_count": 4799,
  "topk": 8,
- "size_bytes": 2963456,
+ "size_bytes": 2457088,
  "types": {
   "album": 9,
   "city": 22,
-  "event": 60,
-  "fact": 1737,
+  "event": 59,
+  "fact": 1207,
   "media": 485,
-  "org": 10,
+  "org": 3,
   "person": 2,
   "qa": 102,
   "quote": 7,
-  "relation": 2244,
+  "relation": 1968,
   "show": 71,
   "song": 712,
   "tavern": 106,
   "tour": 8,
-  "venue": 38,
-  "voice_episode": 157,
-  "voice_series": 18
+  "venue": 38
  }
 }
