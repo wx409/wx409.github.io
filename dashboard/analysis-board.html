@@ -69,6 +69,11 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
 .rank-1{color:#E0B64F;font-weight:700}.rank-2{color:#C9D2E3;font-weight:700}.rank-3{color:#D08B5B;font-weight:700}
 .idx-hot{color:#6FBF8F}
 </style>
+<style id="platform-snap-style">
+.platform-snap-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px}
+.platform-snap-grid h4{margin:0 0 6px;font-size:14px;color:#F2D98D}
+.platform-snap-note{margin:10px 0 0;color:#8c98b0;font-size:11.5px;line-height:1.7}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -101,6 +106,12 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
 <div id="snapshot-table" class="snap-wrap">加载中…</div></div>
 <div class="box span12" id="extBox" style="margin-bottom:14px"><h3>官方数据雷达 <span class="tag" id="extDate">—</span></h3>
 <div id="extStats" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;font-size:13px;color:#cdd6e6">加载中…</div></div>
+
+<div class="box span12" id="platformSnapBox" style="margin-bottom:14px">
+  <h3>多平台热度快照 <span class="tag" id="platformSnapDate">—</span><span class="tag" style="margin-left:6px">平台内排序 · 不可相加</span></h3>
+  <div id="platformSnap" class="snap-wrap">加载中…</div>
+</div>
+
 
 
 <div class="box span3"><h3>效应模式分布<span class="tag" id="patternTag">—</span></h3><div id="c_pattern" class="chart"></div></div>
@@ -368,5 +379,42 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
   }).catch(function(){ var h=document.getElementById('extStats'); if(h) h.textContent='暂无数据'; });
 })();
 </script>
+<script>
+(function(){
+  'use strict';
+  var host=document.getElementById('platformSnap'); if(!host) return;
+  function esc(x){return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+  function n(v){return (v===null||v===undefined||v==='')?'—':Number(v).toLocaleString();}
+  fetch('../data/platform_metrics_latest.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
+    var rows=(d&&d.rows)||[];
+    function top(platform,metric,limit){
+      var a=rows.filter(function(r){return r.platform===platform && r.metrics && r.metrics[metric]!=null;});
+      a.sort(function(x,y){return (y.metrics[metric]||0)-(x.metrics[metric]||0);});
+      return a.slice(0,limit);
+    }
+    var ne=top('netease','popularity',10), qs=top('qishui','count_collected',10);
+    var neN=rows.filter(function(r){return r.platform==='netease';}).length;
+    var qsN=rows.filter(function(r){return r.platform==='qishui';}).length;
+    var neH='<table class="snap-table"><thead><tr><th>#</th><th>歌曲</th><th>热度分</th><th>评论</th></tr></thead><tbody>';
+    if(!ne.length) neH+='<tr><td colspan="4">暂无数据</td></tr>';
+    ne.forEach(function(r,i){neH+='<tr><td>'+(i+1)+'</td><td>'+esc(r.title)+'</td><td>'+n(r.metrics.popularity)+'</td><td>'+n(r.metrics.comment_total)+'</td></tr>';});
+    neH+='</tbody></table>';
+    var qsH='<table class="snap-table"><thead><tr><th>#</th><th>歌曲</th><th>收藏</th><th>评论</th><th>分享</th></tr></thead><tbody>';
+    if(!qs.length) qsH+='<tr><td colspan="5">暂无数据</td></tr>';
+    qs.forEach(function(r,i){qsH+='<tr><td>'+(i+1)+'</td><td>'+esc(r.title)+'</td><td>'+n(r.metrics.count_collected)+'</td><td>'+n(r.metrics.count_comment)+'</td><td>'+n(r.metrics.count_shared)+'</td></tr>';});
+    qsH+='</tbody></table>';
+    host.innerHTML='<div class="snap-head">'+
+      '<div class="snap-kpi">快照日期<b>'+esc(d.date||'—')+'</b></div>'+
+      '<div class="snap-kpi">网易云记录<b>'+n(neN)+'</b> 条</div>'+
+      '<div class="snap-kpi">汽水记录<b>'+n(qsN)+'</b> 条</div>'+
+      '<div class="snap-kpi">酷狗<b>暂无公开每日指标</b></div></div>'+
+      '<div class="platform-snap-grid"><div><h4>网易云 · 互动快照</h4>'+neH+'</div>'+
+      '<div><h4>汽水 · 互动快照</h4>'+qsH+'</div></div>'+
+      '<p class="platform-snap-note">网易云按热度分、汽水按累计收藏排序；均为平台内官方指标，不是播放量，不可跨平台相加或与 QQ 指数混算。完整专辑 / OST 前10榜见 <a href="index.html#platformDataSection" style="color:#5BC2E7">数据大屏多平台区</a>。</p>';
+    var el=document.getElementById('platformSnapDate'); if(el) el.textContent=(d.date||'—');
+  }).catch(function(){host.textContent='暂无数据';});
+})();
+</script>
+
 </body>
 </html>
