@@ -6173,7 +6173,11 @@ def auto_deploy(dashboard_dir):
     try:
         # 复制 dashboard 文件到网站仓库（占用重试，避免丢推送）
         failed = []
+        protected = {"analysis-board.html"}  # 站点手工维护的静态数据展板，禁止生成器旧产物覆盖
         for fname in os.listdir(dashboard_dir):
+            if fname in protected:
+                logger.info("自动部署: 跳过受保护页面 %s", fname)
+                continue
             src = os.path.join(dashboard_dir, fname)
             dst = os.path.join(repo_dashboard, fname)
             if os.path.isfile(src) and not _copy_with_retry(src, dst):
