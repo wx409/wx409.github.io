@@ -4,7 +4,7 @@
   "version": "0.1",
   "generated_at": "2026-08-22 13:54:07",
   "说明": "预生成问答库，前端 search.html 语义检索匹配。支持按用户提问增量扩充（人机协作闭环）。",
-  "count": 101,
+  "count": 102,
   "data_fingerprint": "90a6343d99cf8e1be17278fe565a7c2a"
  },
  "items": [
@@ -2022,6 +2022,24 @@
     "最低音"
    ],
    "answer": "按站内现场实测：《晚风》（深圳 2019-09-23） 最低音 C2 66.9Hz，出现在 0:09，持续 0.21 秒，原视频 https://www.bilibili.com/video/BV1MJ411M7s2。",
+   "sources": [
+    "https://wx409.github.io/stage.html#stage-query"
+   ],
+   "verified": true,
+   "confidence": "high"
+  },
+  {
+   "id": "qa_stage_01",
+   "question": "王晰在成都唱到的最低音是哪个？",
+   "aliases": [
+    "成都 最低音"
+   ],
+   "category": "现场实测",
+   "keywords": [
+    "成都",
+    "最低音"
+   ],
+   "answer": "按站内现场实测：《Come to Me》（成都 2019-11-28） 最低音 C2 65.3Hz，出现在 3:15，持续 0.26 秒，原视频 https://www.bilibili.com/video/BV1nJ41197Je。",
    "sources": [
     "https://wx409.github.io/stage.html#stage-query"
    ],

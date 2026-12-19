@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-19T09:09:35",
+ "generated_at": "2026-12-19T14:09:03",
  "stat": {
-  "generated_at": "2026-12-19T09:09:34",
+  "generated_at": "2026-12-19T14:09:03",
   "songs_total": 287,
   "own_released": 53,
   "covers": 234,
@@ -164,16 +164,16 @@
   ]
  },
  "multi_version": {
-  "songs_with_3plus": 95,
+  "songs_with_3plus": 99,
   "rows": [
    {
     "song": "让她降落",
-    "versions": 26,
-    "low_median": 91.4,
-    "low_iqr": 8.1,
+    "versions": 27,
+    "low_median": 91.7,
+    "low_iqr": 9.7,
     "low_range": 56.7,
-    "high_median": 670.9,
-    "low_cv": 0.1289
+    "high_median": 716.0,
+    "low_cv": 0.1294
    },
    {
     "song": "Your Man",
@@ -186,12 +186,12 @@
    },
    {
     "song": "一生守候",
-    "versions": 17,
-    "low_median": 78.4,
-    "low_iqr": 15.8,
-    "low_range": 33.3,
-    "high_median": 523.5,
-    "low_cv": 0.1132
+    "versions": 18,
+    "low_median": 78.3,
+    "low_iqr": 16.6,
+    "low_range": 36.8,
+    "high_median": 459.1,
+    "low_cv": 0.12
    },
    {
     "song": "像雾像雨又像风",
@@ -293,6 +293,15 @@
     "low_cv": 0.1529
    },
    {
+    "song": "橄榄树",
+    "versions": 9,
+    "low_median": 102.0,
+    "low_iqr": 15.2,
+    "low_range": 39.9,
+    "high_median": 881.1,
+    "low_cv": 0.1632
+   },
+   {
     "song": "夜色",
     "versions": 9,
     "low_median": 110.9,
@@ -300,6 +309,15 @@
     "low_range": 53.7,
     "high_median": 493.6,
     "low_cv": 0.1833
+   },
+   {
+    "song": "南屏晚钟",
+    "versions": 9,
+    "low_median": 80.4,
+    "low_iqr": 4.4,
+    "low_range": 34.2,
+    "high_median": 310.8,
+    "low_cv": 0.1179
    },
    {
     "song": "亲爱的中国，我的爱",
@@ -311,6 +329,15 @@
     "low_cv": 0.1549
    },
    {
+    "song": "茕茕",
+    "versions": 8,
+    "low_median": 79.7,
+    "low_iqr": 10.1,
+    "low_range": 28.0,
+    "high_median": 780.5,
+    "low_cv": 0.1152
+   },
+   {
     "song": "我要你",
     "versions": 8,
     "low_median": 78.1,
@@ -320,22 +347,13 @@
     "low_cv": 0.061
    },
    {
-    "song": "橄榄树",
-    "versions": 8,
-    "low_median": 101.2,
-    "low_iqr": 19.8,
-    "low_range": 39.9,
-    "high_median": 901.7,
-    "low_cv": 0.169
-   },
-   {
-    "song": "南屏晚钟",
-    "versions": 8,
-    "low_median": 80.6,
-    "low_iqr": 7.6,
-    "low_range": 34.2,
-    "high_median": 317.9,
-    "low_cv": 0.1219
+    "song": "你不要担心",
+    "versions": 7,
+    "low_median": 95.1,
+    "low_iqr": 24.3,
+    "low_range": 32.9,
+    "high_median": 566.4,
+    "low_cv": 0.1454
    },
    {
     "song": "你",
@@ -345,15 +363,6 @@
     "low_range": 36.0,
     "high_median": 566.5,
     "low_cv": 0.1109
-   },
-   {
-    "song": "茕茕",
-    "versions": 7,
-    "low_median": 76.8,
-    "low_iqr": 10.7,
-    "low_range": 28.0,
-    "high_median": 780.5,
-    "low_cv": 0.1196
    },
    {
     "song": "王牌就是我",
@@ -374,6 +383,33 @@
     "low_cv": 0.1675
    },
    {
+    "song": "分岔",
+    "versions": 7,
+    "low_median": 93.8,
+    "low_iqr": 7.8,
+    "low_range": 22.2,
+    "high_median": 349.7,
+    "low_cv": 0.0752
+   },
+   {
+    "song": "Come to Me",
+    "versions": 6,
+    "low_median": 78.6,
+    "low_iqr": 19.4,
+    "low_range": 24.2,
+    "high_median": 520.6,
+    "low_cv": 0.1279
+   },
+   {
+    "song": "玛莲娜",
+    "versions": 6,
+    "low_median": 95.1,
+    "low_iqr": 15.0,
+    "low_range": 21.6,
+    "high_median": 541.1,
+    "low_cv": 0.1043
+   },
+   {
     "song": "歌颂",
     "versions": 6,
     "low_median": 90.2,
@@ -383,13 +419,31 @@
     "low_cv": 0.3422
    },
    {
-    "song": "分岔",
+    "song": "别离的预感",
     "versions": 6,
-    "low_median": 91.2,
-    "low_iqr": 7.9,
-    "low_range": 22.2,
-    "high_median": 373.0,
-    "low_cv": 0.0793
+    "low_median": 82.7,
+    "low_iqr": 32.6,
+    "low_range": 51.6,
+    "high_median": 896.6,
+    "low_cv": 0.2203
+   },
+   {
+    "song": "Autumn Leaves",
+    "versions": 6,
+    "low_median": 75.5,
+    "low_iqr": 11.8,
+    "low_range": 17.1,
+    "high_median": 697.0,
+    "low_cv": 0.0869
+   },
+   {
+    "song": "Yesterday Once More",
+    "versions": 6,
+    "low_median": 85.0,
+    "low_iqr": 8.1,
+    "low_range": 14.4,
+    "high_median": 653.8,
+    "low_cv": 0.0664
    },
    {
     "song": "晚风",
@@ -410,15 +464,6 @@
     "low_cv": 0.1476
    },
    {
-    "song": "你不要担心",
-    "versions": 5,
-    "low_median": 95.1,
-    "low_iqr": 23.5,
-    "low_range": 30.6,
-    "high_median": 548.9,
-    "low_cv": 0.1423
-   },
-   {
     "song": "小毛驴",
     "versions": 5,
     "low_median": 86.4,
@@ -428,15 +473,6 @@
     "low_cv": 0.2166
    },
    {
-    "song": "玛莲娜",
-    "versions": 5,
-    "low_median": 95.4,
-    "low_iqr": 2.0,
-    "low_range": 20.2,
-    "high_median": 541.1,
-    "low_cv": 0.083
-   },
-   {
     "song": "匆匆",
     "versions": 5,
     "low_median": 105.0,
@@ -444,15 +480,6 @@
     "low_range": 13.3,
     "high_median": 523.2,
     "low_cv": 0.0565
-   },
-   {
-    "song": "别离的预感",
-    "versions": 5,
-    "low_median": 77.9,
-    "low_iqr": 40.2,
-    "low_range": 51.6,
-    "high_median": 673.4,
-    "low_cv": 0.2402
    },
    {
     "song": "静止了的夜晚",
@@ -498,36 +525,9 @@
     "low_range": 30.8,
     "high_median": 517.5,
     "low_cv": 0.1354
-   },
-   {
-    "song": "多听有益",
-    "versions": 5,
-    "low_median": 74.9,
-    "low_iqr": 30.0,
-    "low_range": 46.4,
-    "high_median": 725.8,
-    "low_cv": 0.2214
-   },
-   {
-    "song": "人世间",
-    "versions": 5,
-    "low_median": 86.6,
-    "low_iqr": 8.7,
-    "low_range": 19.6,
-    "high_median": 725.0,
-    "low_cv": 0.0838
-   },
-   {
-    "song": "祝我们随遇而安",
-    "versions": 5,
-    "low_median": 84.6,
-    "low_iqr": 16.3,
-    "low_range": 20.1,
-    "high_median": 711.2,
-    "low_cv": 0.1028
    }
   ],
-  "low_cv_median": 0.1207,
+  "low_cv_median": 0.1279,
   "note": "low_cv＝最低稳定音的版本间变异系数；越小＝各场越一致"
  },
  "register_adapt": {
@@ -538,7 +538,7 @@
   "female_origin_covers": {
    "橄榄树": {
     "orig": "齐豫",
-    "live_low_median": 101.2
+    "live_low_median": 102.0
    },
    "心动": {
     "orig": "陈洁仪",
@@ -554,7 +554,7 @@
    },
    "让她降落": {
     "orig": "张惠妹",
-    "live_low_median": 91.4
+    "live_low_median": 91.7
    },
    "亲密爱人": {
     "orig": "梅艳芳",

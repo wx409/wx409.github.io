@@ -1,68 +1,6 @@
 {
- "updated_at": "2026-12-19 09:17:44",
+ "updated_at": "2026-12-19 13:25:40",
  "items": [
-  {
-   "time": "2026-09-17 21:02:44",
-   "title": "⚠️ 自动更新失败：deploy_all 出错",
-   "content": "详情见 logs/ 目录",
-   "category": "通知"
-  },
-  {
-   "time": "2026-09-18 00:05:07",
-   "title": "📣 【加油，王晰】快男史上最重低音 - 王晰音视频专楼【快乐 ...",
-   "content": "16 小时之前&ensp;&#0183;&ensp;王晰本人对这一“生日礼物”的看法是，如果没有那次不通过，也许就没有他后来在广州得到包小柏、丁薇、王东三位老师 …\n链接：https://tieba.baidu.com/p/924089645",
-   "category": "全网动态",
-   "source": "Bing聚合",
-   "url": "https://tieba.baidu.com/p/924089645"
-  },
-  {
-   "time": "2026-09-18 00:05:07",
-   "title": "自动更新聚合完成",
-   "content": "本轮新增：QQ 0 首 / 网易云 0 首 / 全网动态 1 条",
-   "category": "汇总",
-   "source": "auto_update"
-  },
-  {
-   "time": "2026-09-18 00:06:55",
-   "title": "⚠️ 自动更新失败：deploy_all 出错",
-   "content": "详情见 logs/ 目录",
-   "category": "通知"
-  },
-  {
-   "time": "2026-09-18 09:00:06",
-   "title": "⚠️ 大屏采集漏批：2026-09-18",
-   "content": "应当完成但缺产出的批次：\n缺 8:05 quick\n缺 8:15 quick\n缺 8:25 quick\n\n守护进程判定：True（进程存在（CIM命令行匹配=在(匹配 1 个)；pythonw计数=在(pythonw 1 个)；tasklist=在(命中)）；日志 20.5 分钟前）\n处置：alert-only \n要立刻把它补回来（不必等下个计划批次）：\n  python project_b\\run_batch_now.py --mode full   （或操作中心 109）\n排查：（本机日志） / logs\\watchdog_20260918.log",
-   "category": "运维告警"
-  },
-  {
-   "time": "2026-09-18 09:00:26",
-   "title": "📣 如何评价王晰？ - 知乎",
-   "content": "王晰，在《歌手》的时候已经被很多人认识了，但是让大家更了解他的是在《声入人心》。 王晰张嘴酥断腿，宛如行走的大提琴。 是 …\n链接：https://www.zhihu.com/question/308352495",
-   "category": "全网动态",
-   "source": "Bing聚合",
-   "url": "https://www.zhihu.com/question/308352495"
-  },
-  {
-   "time": "2026-09-18 09:00:26",
-   "title": "📣 王晰真的是男低音么？ - 知乎",
-   "content": "2020年4月26日&ensp;&#0183;&ensp;首先，《歌手》修音的程度之严重我就不想说什么了； 其次，本人其实不大喜欢王晰的演唱（请注意不是声音是演 …\n链接：https://www.zhihu.com/question/40568290",
-   "category": "全网动态",
-   "source": "Bing聚合",
-   "url": "https://www.zhihu.com/question/40568290"
-  },
-  {
-   "time": "2026-09-18 09:00:26",
-   "title": "自动更新聚合完成",
-   "content": "本轮新增：QQ 0 首 / 网易云 0 首 / 全网动态 2 条",
-   "category": "汇总",
-   "source": "auto_update"
-  },
-  {
-   "time": "2026-09-18 09:02:50",
-   "title": "⚠️ 自动更新失败：deploy_all 出错",
-   "content": "详情见 logs/ 目录",
-   "category": "通知"
-  },
   {
    "time": "2026-09-18 14:02:54",
    "title": "⚠️ 自动更新失败：deploy_all 出错",
@@ -13851,6 +13789,66 @@
    "time": "2026-12-19 09:17:44",
    "title": "🔄 大屏 daemon 已被看门狗拉起",
    "content": "检测到 daemon 不在运行，已用 pythonw 拉起（PID 32180）。此前 dashboard_data.json 距上次更新 1.7 分钟。",
+   "category": "通知"
+  },
+  {
+   "time": "2026-12-19 09:26:03",
+   "title": "热点雷达：命中 1 条（王晰相关）",
+   "content": "<p><b>微博 · 第37</b>：央视披露尊界V800调查细节<br><span style='color:#666'>王晰多次登央视舞台；2026-11-16 CMG媒体之夜与李佳薇合唱亚太歌曲串烧。</span><br><a href='https://s.weibo.com/weibo?q=%E5%A4%AE%E8%A7%86%E6%8A%AB%E9%9C%B2%E5%B0%8A%E7%95%8CV800%E8%B0%83%E6%9F%A5%E7%BB%86%E8%8A%82'>查看热点</a></p><p style='color:#888'>规则：热词含「王晰」或桥接词（音乐剧/男低音/OST/央视/新疆/苏州…）；只提醒，不自动发。</p>",
+   "category": "热点雷达",
+   "source": "trend_watch"
+  },
+  {
+   "time": "2026-12-19 09:36:03",
+   "title": "热点雷达：命中 1 条（王晰相关）",
+   "content": "<p><b>微博 · 第18</b>：央视披露尊界V800调查细节<br><span style='color:#666'>王晰多次登央视舞台；2026-11-16 CMG媒体之夜与李佳薇合唱亚太歌曲串烧。</span><br><a href='https://s.weibo.com/weibo?q=%E5%A4%AE%E8%A7%86%E6%8A%AB%E9%9C%B2%E5%B0%8A%E7%95%8CV800%E8%B0%83%E6%9F%A5%E7%BB%86%E8%8A%82'>查看热点</a></p><p style='color:#888'>规则：热词含「王晰」或桥接词（音乐剧/男低音/OST/央视/新疆/苏州…）；只提醒，不自动发。</p>",
+   "category": "热点雷达",
+   "source": "trend_watch"
+  },
+  {
+   "time": "2026-12-19 09:46:03",
+   "title": "热点雷达：命中 1 条（王晰相关）",
+   "content": "<p><b>微博 · 第47</b>：程莉莎祝郭晓东52岁生日快乐<br><span style='color:#666'>王晰演唱/原唱《生日快乐》；站内可查歌曲页与现场记录。</span><br><a href='https://s.weibo.com/weibo?q=%E7%A8%8B%E8%8E%89%E8%8E%8E%E7%A5%9D%E9%83%AD%E6%99%93%E4%B8%9C52%E5%B2%81%E7%94%9F%E6%97%A5%E5%BF%AB%E4%B9%90'>查看热点</a></p><p style='color:#888'>规则：热词含「王晰」或桥接词（音乐剧/男低音/OST/央视/新疆/苏州…）；只提醒，不自动发。</p>",
+   "category": "热点雷达",
+   "source": "trend_watch"
+  },
+  {
+   "time": "2026-12-19 11:26:03",
+   "title": "热点雷达：命中 1 条（王晰相关）",
+   "content": "<p><b>B站 · 第4</b>：央视披露尊界V800调查细节<br><span style='color:#666'>王晰多次登央视舞台；2026-11-16 CMG媒体之夜与李佳薇合唱亚太歌曲串烧。</span><br><a href='https://search.bilibili.com/all?keyword=%E5%A4%AE%E8%A7%86%E6%8A%AB%E9%9C%B2%E5%B0%8A%E7%95%8CV800%E8%B0%83%E6%9F%A5%E7%BB%86%E8%8A%82'>查看热点</a></p><p style='color:#888'>规则：热词含「王晰」或桥接词（音乐剧/男低音/OST/央视/新疆/苏州…）；只提醒，不自动发。</p>",
+   "category": "热点雷达",
+   "source": "trend_watch"
+  },
+  {
+   "time": "2026-12-19 11:31:02",
+   "title": "⚠ 大屏数据超过 120 分钟未更新",
+   "content": "daemon 进程在（PID [32180]），但 dashboard_data.json 已 130.0 分钟未更新。可能正在全量采集（约 4 分钟）或卡住，请查看 （本机日志）。",
+   "category": "通知"
+  },
+  {
+   "time": "2026-12-19 11:40:49",
+   "title": "🔄 大屏 daemon 已被看门狗拉起",
+   "content": "检测到 daemon 不在运行，已用 pythonw 拉起（PID 14124）。此前 dashboard_data.json 距上次更新 139.8 分钟。",
+   "category": "通知"
+  },
+  {
+   "time": "2026-12-19 12:16:03",
+   "title": "热点雷达：命中 1 条（王晰相关）",
+   "content": "<p><b>微博 · 第21</b>：央视曝光留学生遭遇恐吓骗局<br><span style='color:#666'>王晰多次登央视舞台；2026-11-16 CMG媒体之夜与李佳薇合唱亚太歌曲串烧。</span><br><a href='https://s.weibo.com/weibo?q=%E5%A4%AE%E8%A7%86%E6%9B%9D%E5%85%89%E7%95%99%E5%AD%A6%E7%94%9F%E9%81%AD%E9%81%87%E6%81%90%E5%90%93%E9%AA%97%E5%B1%80'>查看热点</a></p><p style='color:#888'>规则：热词含「王晰」或桥接词（音乐剧/男低音/OST/央视/新疆/苏州…）；只提醒，不自动发。</p>",
+   "category": "热点雷达",
+   "source": "trend_watch"
+  },
+  {
+   "time": "2026-12-19 12:46:03",
+   "title": "热点雷达：命中 1 条（王晰相关）",
+   "content": "<p><b>B站 · 第13</b>：毛不易许飞滚滚红尘宿命感拉满<br><span style='color:#666'>王晰演唱/原唱《滚滚红尘》；站内可查歌曲页与现场记录。</span><br><a href='https://search.bilibili.com/all?keyword=%E6%AF%9B%E4%B8%8D%E6%98%93%E8%AE%B8%E9%A3%9E%E6%BB%9A%E6%BB%9A%E7%BA%A2%E5%B0%98%E5%AE%BF%E5%91%BD%E6%84%9F%E6%8B%89%E6%BB%A1'>查看热点</a></p><p style='color:#888'>规则：热词含「王晰」或桥接词（音乐剧/男低音/OST/央视/新疆/苏州…）；只提醒，不自动发。</p>",
+   "category": "热点雷达",
+   "source": "trend_watch"
+  },
+  {
+   "time": "2026-12-19 13:25:40",
+   "title": "🔄 大屏 daemon 已被看门狗拉起",
+   "content": "检测到 daemon 不在运行，已用 pythonw 拉起（PID 6736）。此前 dashboard_data.json 距上次更新 12.8 分钟。",
    "category": "通知"
   }
  ]

@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-19 09:01:34",
+ "generated_at": "2026-12-19 14:01:18",
  "model": "BAAI/bge-small-zh-v1.5",
  "dim": 512,
  "quant": "int8 scale=127",
- "doc_count": 5787,
+ "doc_count": 5788,
  "topk": 8,
- "size_bytes": 2962944,
+ "size_bytes": 2963456,
  "types": {
   "album": 9,
   "city": 22,
@@ -14,7 +14,7 @@
   "media": 485,
   "org": 10,
   "person": 2,
-  "qa": 101,
+  "qa": 102,
   "quote": 7,
   "relation": 2244,
   "show": 71,
