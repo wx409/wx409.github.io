@@ -109,14 +109,19 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
     <div class="box span6"><h3>年度趋势<span class="tag">平均涨幅线 + 正占比柱</span></h3><div id="c_year" class="chart"></div></div>
 
     <div class="box span5"><h3>单曲爆点 Top10<span class="tag">金色=歌单内 · 青色=辐射带动</span></h3><div id="c_top" class="chart"></div></div>
-    <div class="box span12" id="snapBox" style="margin-bottom:14px"><h3>今日指数快照 <span class="tag" id="snapDate">官方日表</span><span class="tag" style="margin-left:6px">每日 23:58</span></h3>
-<div id="snapshot-table" class="snap-wrap">加载中…</div></div>
-<div class="box span12" id="extBox" style="margin-bottom:14px"><h3>官方数据雷达 <span class="tag" id="extDate">—</span></h3>
+    <div class="box span12" id="extBox" style="margin-bottom:14px"><h3>官方数据雷达 <span class="tag" id="extDate">—</span></h3>
 <div id="extStats" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;font-size:13px;color:#cdd6e6">加载中…</div></div>
-
-<div class="box span12" id="platformSnapBox" style="margin-bottom:14px">
-  <h3>多平台热度快照 <span class="tag" id="platformSnapDate">—</span><span class="tag" style="margin-left:6px">平台内排序 · 不可相加</span></h3>
-  <div id="platformSnap" class="snap-wrap">加载中…</div>
+<div class="box span12" id="heatBox" style="margin-bottom:14px">
+  <h3>多平台热度快照 <span class="tag" id="snapDate">官方日表</span><span class="tag" id="platformSnapDate" style="margin-left:6px">—</span><span class="tag" style="margin-left:6px">平台内排序 · 不可相加</span></h3>
+  <div class="snap-wrap" style="margin-bottom:16px">
+    <h4 style="margin:0 0 6px;font-size:14px;color:#F2D98D">QQ音乐指数 · 官方日表</h4>
+    <div id="snapshot-table">加载中…</div>
+  </div>
+  <div class="snap-wrap">
+    <h4 style="margin:0 0 6px;font-size:14px;color:#F2D98D">网易云 / 汽水 · 官方互动</h4>
+    <div id="platformSnap">加载中…</div>
+  </div>
+</div>
 </div>
 
 
