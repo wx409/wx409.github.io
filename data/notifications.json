@@ -1,12 +1,6 @@
 {
- "updated_at": "2026-12-20 01:09:17",
+ "updated_at": "2026-12-20 01:36:11",
  "items": [
-  {
-   "time": "2026-09-19 00:07:35",
-   "title": "⚠️ 自动更新失败：deploy_all 出错",
-   "content": "详情见 logs/ 目录",
-   "category": "通知"
-  },
   {
    "time": "2026-09-19 09:02:43",
    "title": "⚠️ 自动更新失败：deploy_all 出错",
@@ -13838,6 +13832,13 @@
    "content": "2026-12-20 00:03:01 的自动更新在 deploy_all 阶段被系统终止（LastResult 267014；auto_update_20261220.log 无完成行）。随后人工补跑 deploy_all 已完整完成并推送（commit 9fb764a5a，HEAD=origin/main）；线上 dashboard_data.json timestamp=2026-12-20 00:32，与本地一致。此项记录的是自动任务被终止，不是构建报错。",
    "category": "运维告警",
    "source": "schedule_check"
+  },
+  {
+   "time": "2026-12-20 01:36:11",
+   "title": "热点雷达：命中 1 条（王晰相关）",
+   "content": "<p><b>B站 · 第17</b>：毛不易许飞滚滚红尘宿命感拉满<br><span style='color:#666'>王晰演唱/原唱《滚滚红尘》；站内可查歌曲页与现场记录。</span><br><a href='https://search.bilibili.com/all?keyword=%E6%AF%9B%E4%B8%8D%E6%98%93%E8%AE%B8%E9%A3%9E%E6%BB%9A%E6%BB%9A%E7%BA%A2%E5%B0%98%E5%AE%BF%E5%91%BD%E6%84%9F%E6%8B%89%E6%BB%A1'>查看热点</a></p><p style='color:#888'>规则：热词含「王晰」或桥接词（音乐剧/男低音/OST/央视/新疆/苏州…）；只提醒，不自动发。</p>",
+   "category": "热点雷达",
+   "source": "trend_watch"
   }
  ]
 }

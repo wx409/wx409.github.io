@@ -152,6 +152,24 @@ font-size:13px;color:#666;line-height:2}
   ]
 }
 </script>
+<style id="fact-card-style">
+.fact-card{max-width:1100px;margin:28px auto;padding:16px 20px;border:1px solid #e5d9c8;border-radius:12px;background:#fbf8f2;color:#2f2a24;line-height:1.75;box-sizing:border-box}
+.fact-card-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:8px 16px;margin-bottom:10px}
+.fact-card-eyebrow{font-size:12px;color:#a8323d;font-weight:700;letter-spacing:.04em}
+.fact-card h2{font-size:19px;margin:3px 0 0;color:#2f2a24}
+.fact-card-updated{font-size:12px;color:#777}
+.fact-card-scroll{overflow-x:auto;border:1px solid #e7ddcf;border-radius:8px;background:#fff}
+.fact-card table{border-collapse:collapse;width:100%;min-width:880px;font-size:13.5px}
+.fact-card caption{text-align:left;padding:9px 12px;color:#6b5b49;font-size:12.5px;background:#f7f1e7}
+.fact-card th,.fact-card td{padding:9px 10px;border-bottom:1px solid #eee4d6;text-align:left;vertical-align:top}
+.fact-card th{white-space:nowrap;color:#5a4b3b;background:#faf5ec;font-weight:700}
+.fact-card tr:last-child td{border-bottom:0}
+.fact-card .fc-name{font-weight:700;color:#2f2a24;min-width:100px}
+.fact-card .fc-value{font-weight:700;color:#a8323d;min-width:130px}
+.fact-card .fc-small{font-size:12.5px;color:#5b5146}
+.fact-card-note{font-size:12px;color:#776b5e;margin:8px 0 0}
+@media(max-width:700px){.fact-card{padding:13px 12px;margin:20px auto}.fact-card h2{font-size:17px}}
+</style>
 </head>
 <body>
 <!-- NAV_START -->
@@ -399,6 +417,20 @@ p 值为组间检验结果，差值列的符号含义见各行指标名（"越�
 <a href="/skill.html">唱功实测（声乐实验区）</a> 与 <a href="/data/comparison_schema.json">comparison_schema.json</a>。</p>
 
 </div>
+<!-- FACT-CARD:START -->
+<section class="fact-card" data-fact-card="vocal" aria-labelledby="fact-card-title-vocal">
+  <div class="fact-card-head"><div><div class="fact-card-eyebrow">可引用事实卡 · Fact Card</div><h2 id="fact-card-title-vocal">声学研究 · 事实卡</h2></div><div class="fact-card-updated">更新日期：2026-12-20</div></div>
+  <div class="fact-card-scroll" role="region" aria-label="事实卡数据表" tabindex="0">
+  <table><caption>王晰数字档案 · 可引用事实卡（数字来自站内数据源）</caption>
+  <thead><tr><th scope="col">事实名称</th><th scope="col">数据值</th><th scope="col">统计口径</th><th scope="col">数据时间范围</th><th scope="col">来源</th><th scope="col">证据等级</th><th scope="col">研究局限</th></tr></thead>
+  <tbody>
+    <tr><td class="fc-name">录音室实测规模</td><td class="fc-value">72 首录音室曲目</td><td class="fc-small">录音室专辑全量实测（现有素材范围）；人声分离 + 逐帧 F0 提取</td><td class="fc-small">数据生成 2026-11-19</td><td class="fc-small">data/archive_vocal_albums.json</td><td class="fc-small">站内声学实测 · QQ音乐 320k → demucs htdemucs → YIN</td><td class="fc-small">源为有损流媒体音源（非母带）；绝对频率存在测量误差；样本为已获取的录音室曲目，不等同于现场全部触达音。</td></tr>
+    <tr><td class="fc-name">最低稳定音</td><td class="fc-value">B1 61.5Hz《静止了的夜晚》</td><td class="fc-small">录音室专辑实测最低稳定音；稳定音门槛：时长≥0.15s、HNR≥5dB、强度≥中位−25dB，极值音本身≥0.2s</td><td class="fc-small">数据生成 2026-11-19</td><td class="fc-small">data/archive_vocal_albums.json</td><td class="fc-small">站内声学实测 · 稳定音口径</td><td class="fc-small">不得把最低稳定音当作未经限定的绝对极限；触达音与低音带读数不作能力依据。</td></tr>
+    <tr><td class="fc-name">音域跨度中位</td><td class="fc-value">2.23 个八度</td><td class="fc-small">逐曲音域跨度的中位数（statistics.median）</td><td class="fc-small">数据生成 2026-11-19</td><td class="fc-small">data/archive_vocal_albums.json</td><td class="fc-small">站内声学实测 · 录音室曲目</td><td class="fc-small">跨录音室/现场/他人主导舞台比较时须使用同管线同口径，并查看样本与检验结果。</td></tr>
+  </tbody></table></div>
+  <p class="fact-card-note">引用请带口径与日期；完整边界见 <a href="/policy.html">引用与数据政策</a>。</p>
+</section>
+<!-- FACT-CARD:END -->
 <!-- FOOTER_NAV_START -->
 <footer class="site-index" style="margin:40px auto;max-width:1100px;padding:18px 22px;border-top:1px solid #e5e5e5;font-size:13px;color:#666;line-height:2;">
 <details class="site-index-fold"><summary style="cursor:pointer;color:#333;font-weight:700;font-size:13px;">🧭 全站索引 <span style="color:#999;font-size:12px;font-weight:400;">（点开；由 project_b/build_nav.py 自动生成，每个页面都有入口、爬虫可抓取）</span></summary>

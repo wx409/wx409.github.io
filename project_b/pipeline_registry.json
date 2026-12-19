@@ -3040,6 +3040,30 @@
    "critical": true,
    "title": "大屏/展板回归审计",
    "path": "D:\\wx409.github.io\\project_b\\audit_dashboard_regression.py"
+  },
+  {
+   "script": "build_fact_cards.py",
+   "in_deploy": true,
+   "deploy_desc": "Fact Card 数据派生（3 页，数字来自 JSON）",
+   "critical": true,
+   "title": "Fact Card 数据生成器",
+   "path": "D:\\wx409.github.io\\project_b\\build_fact_cards.py"
+  },
+  {
+   "script": "inject_fact_cards.py",
+   "in_deploy": true,
+   "deploy_desc": "Fact Card 注入 3 个代表页（幂等）",
+   "critical": true,
+   "title": "Fact Card 页面注入",
+   "path": "D:\\wx409.github.io\\project_b\\inject_fact_cards.py"
+  },
+  {
+   "script": "audit_fact_cards.py",
+   "in_deploy": true,
+   "deploy_desc": "Fact Card 回归审计（字段/渲染/来源）",
+   "critical": true,
+   "title": "Fact Card 回归审计",
+   "path": "D:\\wx409.github.io\\project_b\\audit_fact_cards.py"
   }
  ]
 }

@@ -1,0 +1,96 @@
+{
+ "schema": "fact_card/v1",
+ "generated_at": "2026-12-20 01:41:32",
+ "cards": [
+  {
+   "key": "history",
+   "page": "history.html",
+   "title": "人物生涯时间线 · 事实卡",
+   "eyebrow": "可引用事实卡 · Fact Card",
+   "facts": [
+    {
+     "name": "已登记生涯节点",
+     "value": "59 条",
+     "caliber": "data/timeline.json 全量已登记节点（已核实的官方/公开资料节点；不是全部人生经历）",
+     "date_range": "1985-04-09 至 2027-02-28",
+     "source": "data/timeline.json",
+     "evidence_level": "站内档案 · 公开资料整理",
+     "limitation": "只反映已登记节点；早期经历与外部节点的来源类型不一，不能当作完整履历。"
+    },
+    {
+     "name": "时间线覆盖日期范围",
+     "value": "1985-04-09 至 2027-02-28",
+     "caliber": "已登记节点的最早日期至最晚日期（含未来已官宣场次时以归档日期为准）",
+     "date_range": "1985-04-09 至 2027-02-28",
+     "source": "data/timeline.json",
+     "evidence_level": "站内档案 · 公开来源整理",
+     "limitation": "范围端点取决于当前已登记节点；新增/勘误节点会改变范围。"
+    }
+   ],
+   "updated_at": "2026-12-20"
+  },
+  {
+   "key": "setlists",
+   "page": "live/setlists.html",
+   "title": "巡演歌单数据库 · 事实卡",
+   "eyebrow": "可引用事实卡 · Fact Card",
+   "facts": [
+    {
+     "name": "全站有歌单场次",
+     "value": "66 场（其中巡演 59 场）",
+     "caliber": "全站有歌单场次＝巡演 + 签唱会 + 其他；与 activity_dates 全部公开活动日期严格分开",
+     "date_range": "2019-04-14 至 2026-08-23",
+     "source": "data/calibers.json · data/songs_shows_index.json",
+     "evidence_level": "站内结构化索引 · 场次歌单派生",
+     "limitation": "仅统计有歌单记录的场次，不等于王晰全部公开活动；引用时不要用 59 场巡演替代全站 66 场。"
+    },
+    {
+     "name": "歌曲×场次索引规模",
+     "value": "1263 条记录 / 287 首",
+     "caliber": "同一场次同一首歌只计 1 次；保留同场多次演唱的独立记录、嘉宾与串烧等语义",
+     "date_range": "2019-04-14 至 2026-08-23",
+     "source": "data/songs_shows_index.json",
+     "evidence_level": "站内结构化索引 · 场次歌单派生",
+     "limitation": "记录包含同场两次演唱、嘉宾独唱/合唱、串烧等，不能只按曲名字符串判重；具体场次需回查原表与备注。"
+    }
+   ],
+   "updated_at": "2026-12-20"
+  },
+  {
+   "key": "vocal",
+   "page": "vocal.html",
+   "title": "声学研究 · 事实卡",
+   "eyebrow": "可引用事实卡 · Fact Card",
+   "facts": [
+    {
+     "name": "录音室实测规模",
+     "value": "72 首录音室曲目",
+     "caliber": "录音室专辑全量实测（现有素材范围）；人声分离 + 逐帧 F0 提取",
+     "date_range": "数据生成 2026-11-19",
+     "source": "data/archive_vocal_albums.json",
+     "evidence_level": "站内声学实测 · QQ音乐 320k → demucs htdemucs → YIN",
+     "limitation": "源为有损流媒体音源（非母带）；绝对频率存在测量误差；样本为已获取的录音室曲目，不等同于现场全部触达音。"
+    },
+    {
+     "name": "最低稳定音",
+     "value": "B1 61.5Hz《静止了的夜晚》",
+     "caliber": "录音室专辑实测最低稳定音；稳定音门槛：时长≥0.15s、HNR≥5dB、强度≥中位−25dB，极值音本身≥0.2s",
+     "date_range": "数据生成 2026-11-19",
+     "source": "data/archive_vocal_albums.json",
+     "evidence_level": "站内声学实测 · 稳定音口径",
+     "limitation": "不得把最低稳定音当作未经限定的绝对极限；触达音与低音带读数不作能力依据。"
+    },
+    {
+     "name": "音域跨度中位",
+     "value": "2.23 个八度",
+     "caliber": "逐曲音域跨度的中位数（statistics.median）",
+     "date_range": "数据生成 2026-11-19",
+     "source": "data/archive_vocal_albums.json",
+     "evidence_level": "站内声学实测 · 录音室曲目",
+     "limitation": "跨录音室/现场/他人主导舞台比较时须使用同管线同口径，并查看样本与检验结果。"
+    }
+   ],
+   "updated_at": "2026-12-20"
+  }
+ ]
+}

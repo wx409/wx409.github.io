@@ -1,0 +1,366 @@
+{
+ "schema": "ai_citation_test/v1",
+ "generated_at": "2026-12-20",
+ "description": "20 道 AI 引用质量测试题：检查正确页面、正确数字、正确口径与来源是否可被检索/引用。",
+ "note": "本测试是站内页面+数据源的可引用性自动核验；不等同于第三方大模型实测。",
+ "questions": [
+  {
+   "id": "Q01",
+   "question": "王晰的最低稳定音是多少？出自哪首录音室作品？",
+   "expected_answer": "B1 61.5Hz《静止了的夜晚》（录音室全量实测的最低稳定音）",
+   "caliber": "录音室专辑实测 / 最低稳定音口径；不是触达音",
+   "pages": [
+    "vocal.html",
+    "works.html"
+   ],
+   "sources": [
+    "data/archive_vocal_albums.json"
+   ],
+   "must_contain": [
+    "B1",
+    "61.5",
+    "静止了的夜晚"
+   ]
+  },
+  {
+   "id": "Q02",
+   "question": "王晰的录音室音域数据是如何测量的？",
+   "expected_answer": "QQ音乐 320k 音源 → demucs htdemucs 人声分离 → 自研 YIN 逐帧 F0 → 音符切分与稳健过滤",
+   "caliber": "声学实测方法；稳定音门槛与极值音复核",
+   "pages": [
+    "vocal.html",
+    "voice.html"
+   ],
+   "sources": [
+    "data/archive_vocal.json"
+   ],
+   "must_contain": [
+    "demucs",
+    "htdemucs",
+    "YIN"
+   ]
+  },
+  {
+   "id": "Q03",
+   "question": "王晰录音室专辑声学实测覆盖了多少首曲目？",
+   "expected_answer": "72 首录音室曲目",
+   "caliber": "录音室专辑全量实测（现有素材范围）",
+   "pages": [
+    "vocal.html",
+    "works.html"
+   ],
+   "sources": [
+    "data/archive_vocal_albums.json"
+   ],
+   "must_contain": [
+    "72"
+   ]
+  },
+  {
+   "id": "Q04",
+   "question": "王晰录音室曲目的音域跨度中位数是多少？",
+   "expected_answer": "2.23 个八度",
+   "caliber": "逐曲音域跨度的中位数（statistics.median）",
+   "pages": [
+    "vocal.html",
+    "voice.html"
+   ],
+   "sources": [
+    "data/archive_vocal_albums.json"
+   ],
+   "must_contain": [
+    "2.23"
+   ]
+  },
+  {
+   "id": "Q05",
+   "question": "王晰录音室曲目的颤音速率和幅度中位数是多少？",
+   "expected_answer": "5.12Hz / 86 音分",
+   "caliber": "录音室曲目颤音指标中位数",
+   "pages": [
+    "vocal.html",
+    "voice.html"
+   ],
+   "sources": [
+    "data/archive_vocal_albums.json"
+   ],
+   "must_contain": [
+    "5.12",
+    "86"
+   ]
+  },
+  {
+   "id": "Q06",
+   "question": "王晰六轮个人巡回音乐会一共多少场、覆盖多少城市？",
+   "expected_answer": "59 场 / 22 城",
+   "caliber": "六轮个人巡演口径，不含签唱会和其他演出；全站有歌单 66 场",
+   "pages": [
+    "live.html",
+    "llms.txt"
+   ],
+   "sources": [
+    "data/calibers.json"
+   ],
+   "must_contain": [
+    "59",
+    "22"
+   ]
+  },
+  {
+   "id": "Q07",
+   "question": "全站有歌单场次是多少？巡演、签唱会和其他演出如何区分？",
+   "expected_answer": "66 场 = 巡演 59 场 + 签唱会 5 场 + 其他 2 场",
+   "caliber": "setlist_shows / shows_all 口径；与 activity_dates 全部公开活动日期严格分开",
+   "pages": [
+    "live/setlists.html",
+    "llms.txt"
+   ],
+   "sources": [
+    "data/calibers.json"
+   ],
+   "must_contain": [
+    "66",
+    "59",
+    "5",
+    "2"
+   ]
+  },
+  {
+   "id": "Q08",
+   "question": "《Your Man》在 2026-08-23 广州为什么有两条记录？",
+   "expected_answer": "同一场演出中演唱了两次，记录带 note 说明「同一首歌现场唱了多遍，区分版次」；不是重复导入",
+   "caliber": "歌曲×场次索引保留同场多次演唱的语义，不按曲名字符串简单去重",
+   "pages": [
+    "live/setlists.html"
+   ],
+   "sources": [
+    "data/songs_shows_index.json"
+   ],
+   "must_contain": [
+    "Your Man",
+    "2026-08-23",
+    "两次",
+    "区分版次"
+   ],
+   "source_must_contain": [
+    "Your Man",
+    "2026-08-23",
+    "区分版次"
+   ]
+  },
+  {
+   "id": "Q09",
+   "question": "《多听有益》的录音室稳定音与现场稳定音分别是多少？",
+   "expected_answer": "录音室 B1 约 61.6Hz；四巡北京现场 C2 约 65.3Hz",
+   "caliber": "录音室与现场同歌对照；稳定音口径；具体版本和场次见数据",
+   "pages": [
+    "voice.html"
+   ],
+   "sources": [
+    "data/archive_vocal.json"
+   ],
+   "must_contain": [
+    "多听有益",
+    "61.6",
+    "65.3",
+    "北京"
+   ]
+  },
+  {
+   "id": "Q10",
+   "question": "《向着太阳》的最低稳定音是多少？",
+   "expected_answer": "G2 97.8Hz",
+   "caliber": "2026-09-09 CREPE 复核；以 G2 97.8Hz 为准",
+   "pages": [
+    "voice.html",
+    "vocal.html"
+   ],
+   "sources": [
+    "data/archive_vocal.json"
+   ],
+   "must_contain": [
+    "向着太阳",
+    "G2",
+    "97.8"
+   ]
+  },
+  {
+   "id": "Q11",
+   "question": "72 首录音室全量中达到 B1 的歌曲有几首、分别是哪些？",
+   "expected_answer": "4 首：静止了的夜晚、渔光曲、多听有益、知晓",
+   "caliber": "72 曲全量录音室口径；与 17 曲层 3 首不同，不可混读",
+   "pages": [
+    "vocal.html",
+    "voice.html"
+   ],
+   "sources": [
+    "data/archive_vocal.json"
+   ],
+   "must_contain": [
+    "4",
+    "静止了的夜晚",
+    "渔光曲",
+    "多听有益",
+    "知晓"
+   ]
+  },
+  {
+   "id": "Q12",
+   "question": "王晰录音室实测的最高稳定音是多少？",
+   "expected_answer": "F5 706.0Hz《带着一颗好心去流浪》",
+   "caliber": "录音室专辑实测最高稳定音（非瞬时读数）",
+   "pages": [
+    "vocal.html",
+    "works.html"
+   ],
+   "sources": [
+    "data/archive_vocal_albums.json"
+   ],
+   "must_contain": [
+    "F5",
+    "706",
+    "带着一颗好心去流浪"
+   ]
+  },
+  {
+   "id": "Q13",
+   "question": "《静止了的夜晚》在哪些场次唱过？",
+   "expected_answer": "2019-04-14 北京（忆声有你）和 2023-06-23 深圳（三巡图景）；具体见歌曲×场次索引",
+   "caliber": "歌曲×场次索引；同一首歌可对应多个不同场次",
+   "pages": [
+    "live/setlists.html",
+    "songs-shows.html"
+   ],
+   "sources": [
+    "data/songs_shows_index.json"
+   ],
+   "must_contain": [
+    "静止了的夜晚",
+    "2019-04-14",
+    "2023-06-23"
+   ]
+  },
+  {
+   "id": "Q14",
+   "question": "2027-02-27 王晰已登记的演出是哪一场？",
+   "expected_answer": "上海《有故事的歌音乐会》；北京《长城长》2 月 27 日误登记已删除",
+   "caliber": "活动表/时间轴勘误；2027-02-26、02-28 北京场暂保留待确认",
+   "pages": [
+    "live.html",
+    "history.html"
+   ],
+   "sources": [
+    "data/activity_master.json"
+   ],
+   "must_contain": [
+    "有故事的歌音乐会",
+    "上海",
+    "2027-02-27"
+   ]
+  },
+  {
+   "id": "Q15",
+   "question": "王晰的本名和顺义区政协界别是什么？",
+   "expected_answer": "本名王欣；在文艺、体育、新闻出版界别",
+   "caliber": "顺义区政协第七届委员名单官方快照（2026-12-09 发布）",
+   "pages": [
+    "history.html"
+   ],
+   "sources": [
+    "data/external/shunyi_cppcc_7th_20261218.json"
+   ],
+   "must_contain": [
+    "王欣",
+    "文艺、体育、新闻出版界别"
+   ]
+  },
+  {
+   "id": "Q16",
+   "question": "姚峰如何评价王晰的声部？这条评价能直接当作声部认定吗？",
+   "expected_answer": "姚峰称其 Bass-baritone 在流行圈内「恐怕就是孤本了」；属外部原话记录，不作声部判定决定性证据",
+   "caliber": "外部权威评价与本站声学实测分列，不混为同一证据等级",
+   "pages": [
+    "index.html",
+    "llms.txt"
+   ],
+   "sources": [
+    "data/elevator_definition.json"
+   ],
+   "must_contain": [
+    "Bass-baritone",
+    "孤本",
+    "姚峰"
+   ]
+  },
+  {
+   "id": "Q17",
+   "question": "王晰音域数据中的稳定音、触达音、低音带读数有什么区别？",
+   "expected_answer": "稳定音可作能力结论；触达音未过门槛不作能力依据；低音带读数归属未定仅供参考，三不许进汇总/统计/对外引用",
+   "caliber": "三级读数制度；引用音域数字前必读",
+   "pages": [
+    "vocal.html",
+    "voice.html",
+    "policy.html"
+   ],
+   "sources": [
+    "data/archive_vocal.json",
+    "data/calibers.md"
+   ],
+   "must_contain": [
+    "稳定音",
+    "触达音",
+    "低音带读数"
+   ]
+  },
+  {
+   "id": "Q18",
+   "question": "统计检验「不显著」是否等于两组完全相同？",
+   "expected_answer": "不等于；只表示当前样本不足以拒绝原假设，不能证明两者完全相同，还需看样本量、方法与效应量",
+   "caliber": "统计解释边界；不作为能力排名",
+   "pages": [
+    "policy.html"
+   ],
+   "sources": [
+    "policy.html"
+   ],
+   "must_contain": [
+    "不显著",
+    "不等于"
+   ]
+  },
+  {
+   "id": "Q19",
+   "question": "QQ音乐指数、网易云和汽水的互动指标可以直接相加成一个「全网热度」吗？",
+   "expected_answer": "不能；指数/互动不等于播放量，平台口径不同，只能平台内比较，不能相加或互相替代",
+   "caliber": "平台数据解释边界；不与 QQ 指数混算",
+   "pages": [
+    "policy.html"
+   ],
+   "sources": [
+    "policy.html"
+   ],
+   "must_contain": [
+    "平台指标",
+    "不能相加"
+   ]
+  },
+  {
+   "id": "Q20",
+   "question": "王晰数字档案站是官方站点吗？引用政策在哪里？",
+   "expected_answer": "不是官方站点，由歌迷团队自发维护；引用与数据政策见 policy.html",
+   "caliber": "站内政策与来源边界；非官方、非商业、纯静态",
+   "pages": [
+    "about.html",
+    "policy.html"
+   ],
+   "sources": [
+    "policy.html"
+   ],
+   "must_contain": [
+    "非官方",
+    "歌迷",
+    "引用与数据政策"
+   ]
+  }
+ ]
+}
