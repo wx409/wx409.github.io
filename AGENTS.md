@@ -271,3 +271,4 @@
 6. **本地其他快照**：顺义政协名单原始 HTML/DOC/TXT/manifest 与三张发布图片在 `E:\wx\外部百科快照\shunyi_cppcc_7th_20261218\`；公开元数据 `data/external/shunyi_cppcc_7th_20261218.json`（王欣=王晰本名，文艺、体育、新闻出版界别）。
 7. **预设**：生效文件是 `D:\DSH\_presets-bundle\cordis.patch.yml`；`md-wx409`（MarkItDown转换+王晰档案维护）与 `wx409-maintainer` 的 persona 已同步本路径速查。旧 `D:\DSH\.dsh\.agent-presets\` 已归档，不生效。
 8. **文档同步**：`docs/本地数据地图.md`、`docs/DATA-SCHEMA.md`、`docs/CHANGELOG.md`、`docs/修补钩子.md`、`README.md` 与本文件同步更新；不要再次新建会话后说这些路径不存在。
+9. **回归审计**：`project_b/audit_dashboard_regression.py` 检查 A/B/C 三层、B/C 拆分、展板 `heatBox`/`cityCurvesBox`、生成器 protected、母版与镜像一致、预设路径块、旧口径；`project_b/deploy_all.py` 已将它挂为关键步骤（失败即红灯）。
