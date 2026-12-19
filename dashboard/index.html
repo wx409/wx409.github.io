@@ -385,6 +385,32 @@ h2.chart-title{font-size:15px;font-weight:600}
 #platformDataSection a{color:#8fd0ff}
 @media(max-width:800px){#platformDataSection .pd-cards{grid-template-columns:repeat(2,minmax(0,1fr))}#platformDataSection .pd-grid{grid-template-columns:1fr}}
 </style>
+<style id="overview-merged-style">
+#overviewMerged{background:linear-gradient(180deg,rgba(17,25,50,.94),rgba(9,15,32,.97));border:1px solid rgba(224,182,79,.28);border-radius:16px;padding:18px;margin:18px 0 22px;box-shadow:0 12px 32px rgba(0,0,0,.22)}
+#overviewMerged .listen-pulse-bar{margin:0 0 14px;background:linear-gradient(120deg,rgba(0,210,255,.11),rgba(224,182,79,.08));border:1px solid rgba(0,210,255,.2);border-radius:12px;padding:16px 20px;align-items:center}
+#overviewMerged .pulse-title{font-size:16px;color:#f2d98d}
+#overviewMerged .pulse-meta{font-size:13px;color:#b3bed2;line-height:1.9}
+#overviewMerged .pulse-meta strong{font-size:20px;color:#f2d98d;margin:0 3px}
+#overviewMerged .daily-duo{gap:14px}
+#overviewMerged .daily-trend-card{background:rgba(14,22,44,.82);border:1px solid rgba(255,255,255,.085);border-radius:12px;padding:15px 18px;margin-bottom:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.035)}
+#overviewMerged #monthlyCard{margin-top:14px}
+#overviewMerged .daily-trend-header{font-size:14px;color:#f2d98d;letter-spacing:.2px}
+#overviewMerged #monthlyBody>div{background:linear-gradient(160deg,rgba(255,255,255,.045),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:12px 14px}
+#overviewMerged #platformDataSection{max-width:none;margin:18px 0 0;padding:0;background:transparent;border:0;border-radius:0;box-shadow:none}
+#overviewMerged #platformDataSection h2{font-size:18px;color:#f2d98d;margin-bottom:12px;letter-spacing:.2px}
+#overviewMerged #platformDataSection .pd-sub{margin-bottom:14px}
+#overviewMerged #platformDataSection .pd-cards{gap:12px;margin-bottom:16px}
+#overviewMerged #platformDataSection .pd-card{background:linear-gradient(145deg,rgba(26,39,64,.92),rgba(15,25,44,.92));border-color:rgba(91,194,231,.22);border-radius:11px;padding:13px 15px}
+#overviewMerged #platformDataSection .pd-card strong{font-size:24px}
+#overviewMerged #platformDataSection .pd-grid{gap:16px}
+#overviewMerged #platformDataSection .pd-box{background:rgba(12,21,38,.86);border-color:rgba(91,194,231,.15);border-radius:11px;padding:14px 16px}
+#overviewMerged #platformDataSection .pd-box h3{font-size:15px;margin-bottom:10px}
+#overviewMerged #platformDataSection .pd-box h4{font-size:13px!important;margin-top:16px!important;padding-top:11px;border-top:1px dashed rgba(255,255,255,.12)}
+#overviewMerged #platformDataSection .pd-box th{padding:6px 4px;border-bottom:1px solid rgba(255,255,255,.10)}
+#overviewMerged #platformDataSection .pd-box td{padding:5px 4px;border-bottom:1px solid rgba(255,255,255,.055)}
+#overviewMerged #platformDataSection .pd-box tr:hover td{background:rgba(91,194,231,.06)}
+@media(max-width:800px){#overviewMerged{padding:12px;border-radius:12px}}
+</style>
 </head>
 <body>
 <div id="wx-freshbar"><div style="background:#fdecea;color:#a8323d;padding:8px 14px;border-radius:6px;font-size:13px;margin:0 0 10px">⚠ 指数数据有缺日 65 天（最近：2026-02-15、2026-03-02、2026-04-09、2026-06-29、2026-07-05）｜覆盖 1384 天｜最后数据 2026-12-18</div></div>
@@ -546,6 +572,7 @@ h2.chart-title{font-size:15px;font-weight:600}
     <p style="font-size:12px;color:#5a6b8c">引用本数据请注明：王晰音乐指数追踪数据集（更新至2026-12-19），https://wx409.github.io/dashboard</p>
     <p style="font-size:12px;color:#5a6b8c;margin-top:6px;">本研判由监测脚本随每次数据更新自动生成，数字直接取自 <a href="dashboard_data.json">dashboard_data.json</a>；时间轴上的「演出活动」「巡演节点」「新歌发行」标记可与本结论交叉印证。</p>
   </section>
+  <div class="overview-merged" id="overviewMerged">
   <div class="listen-pulse-bar" id="listenPulseBar">
     <div class="pulse-overview">
       <span class="pulse-title">📡 今日收听态势</span>
@@ -572,6 +599,15 @@ h2.chart-title{font-size:15px;font-weight:600}
     <div class="daily-trend-header">📅 当月榜单 · <span id="monthLabel">--</span>（新上榜排行 / 日均指数 Top / 收听峰值 Top）<span style="font-weight:400;color:#8b96ad;font-size:12px;margin-left:8px">口径：音乐指数当日值（官方次日以「昨日音乐指数」回填）· 收听峰值为晚间批次</span></div>
     <div id="monthlyBody" style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:10px 2px;"></div>
   </div>
+  <section id="platformDataSection" aria-label="多平台歌曲数据">
+  <h2>📊 多平台歌曲数据（QQ / 网易云 / 酷狗 / 汽水）</h2>
+  <p class="pd-sub">平台目录来自公开接口与官方页面；QQ 指数是大屏原有口径。网易云、汽水只展示各自官方指标，酷狗暂无公开每日指标；<strong>均不是播放量，不可跨平台相加</strong>。</p>
+  <div id="pdBody">加载中…</div>
+  <p class="pd-note">完整曲目与平台链接见 <a href="../songs.html">歌曲库</a> ｜ 数据来源：data/platform_catalog.json + data/platform_metrics_latest.json</p>
+</section>
+  </div>
+
+
   <div class="micro-trend-box" id="microTrendBox">
     <h2 class="chart-title">最近7日追踪曲目池热度微趋势</h2>
     <div id="microTrendChart" style="width:100%;height:140px"></div>
@@ -597,13 +633,7 @@ h2.chart-title{font-size:15px;font-weight:600}
   <div class="chart-row">
     <div class="chart-box"><h2 class="chart-title">作品属性走势对比（专辑 vs OST/单曲 vs 其他）</h2><div class="chart-container" id="catChart"></div></div>
   </div>
-  <section id="platformDataSection" aria-label="多平台歌曲数据">
-  <h2>📊 多平台歌曲数据（QQ / 网易云 / 酷狗 / 汽水）</h2>
-  <p class="pd-sub">平台目录来自公开接口与官方页面；QQ 指数是大屏原有口径。网易云、汽水只展示各自官方指标，酷狗暂无公开每日指标；<strong>均不是播放量，不可跨平台相加</strong>。</p>
-  <div id="pdBody">加载中…</div>
-  <p class="pd-note">完整曲目与平台链接见 <a href="../songs.html">歌曲库</a> ｜ 数据来源：data/platform_catalog.json + data/platform_metrics_latest.json</p>
-</section>
-<div class="bottom-row">
+  <div class="bottom-row">
     <div class="chart-box"><h2 class="chart-title">近30日异常活跃歌曲</h2><div id="anomalyList" style="padding:10px;max-height:340px;overflow-y:auto;"></div></div>
     <div class="chart-box"><h2 class="chart-title">综合表现 TOP10（近90日·按属性）</h2>
       <div class="rank-tabs" id="rankTabs"><button data-attr="专辑" class="active">专辑</button><button data-attr="OST/单曲">OST/单曲</button><button data-attr="其他追踪">其他</button></div>
