@@ -2989,6 +2989,25 @@ h2.chart-title{font-size:15px;font-weight:600}
 #overviewMerged #platformDataSection .pd-box tr:hover td{background:rgba(91,194,231,.06)}
 @media(max-width:800px){#overviewMerged{padding:12px;border-radius:12px}}
 </style>
+<style id="overview-sections-style">
+#overviewMerged .ov-part{margin:0 0 18px}
+#overviewMerged .ov-part:last-child{margin-bottom:0}
+#overviewMerged .ov-part-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px;margin:0 0 12px;padding-bottom:9px;border-bottom:1px solid rgba(255,255,255,.08)}
+#overviewMerged .ov-part-head h2,#overviewMerged .ov-part-head h3{margin:0;font-size:18px;letter-spacing:.2px}
+#overviewMerged .ov-part-head span{color:#8fa0bb;font-size:12px}
+#overviewMerged .ov-qq .ov-part-head h2{color:#f2d98d}
+#overviewMerged .ov-coverage .ov-part-head h3{color:#9ed7f2}
+#overviewMerged #platformDataSection .ov-part-head h3{color:#f3d27a}
+#overviewMerged .ov-coverage{padding:15px 16px;background:rgba(13,21,39,.62);border:1px solid rgba(255,255,255,.07);border-radius:12px}
+.pd-cov-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.pd-cov{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:11px 13px;min-width:0}
+.pd-cov b{display:block;color:#9fb0c8;font-size:12px;font-weight:600;margin-bottom:6px}
+.pd-cov>div{display:flex;align-items:baseline;gap:6px}
+.pd-cov strong{font-size:24px;color:#dbe7f7;font-variant-numeric:tabular-nums}
+.pd-cov>div span{font-size:11px;color:#8fa0bb}
+.pd-cov small{display:block;color:#8fa0bb;font-size:11px;line-height:1.65;margin-top:4px}
+@media(max-width:800px){.pd-cov-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
 </head>
 <body>
 <div id="wx-freshbar">__FRESHNESS_BAR__</div>
@@ -3130,38 +3149,44 @@ h2.chart-title{font-size:15px;font-weight:600}
   </div>
 __GEO_SUMMARY__
   <div class="overview-merged" id="overviewMerged">
-  <div class="listen-pulse-bar" id="listenPulseBar">
-    <div class="pulse-overview">
-      <span class="pulse-title">📡 今日收听态势</span>
-      <span class="pulse-meta">
-        <strong id="activeCount">--</strong> / <span id="totalTracked">--</span> 首作品出现收听
-        · 集中度 <strong id="concentration">--</strong>%
-        · 截至 <span id="asOf">--</span>
-      </span>
+  <div class="ov-part ov-qq" id="qqOverviewPart">
+    <div class="ov-part-head"><h2>一、QQ音乐 · 收听态势与当月榜单</h2><span>QQ音乐单平台 · 最近有效日收听 / 当月指数，不同时间窗</span></div>
+    <div class="listen-pulse-bar" id="listenPulseBar">
+      <div class="pulse-overview">
+        <span class="pulse-title">📡 收听态势 · 最近有效日</span>
+        <span class="pulse-meta">
+          <strong id="activeCount">--</strong> / <span id="totalTracked">--</span> 首作品出现收听
+          · 集中度 <strong id="concentration">--</strong>%
+          · 截至 <span id="asOf">--</span>
+        </span>
+      </div>
+    </div>
+    <div class="daily-duo">
+      <div class="daily-trend-card" id="dailyTrendCard">
+        <div class="daily-trend-header">最近有效日收听份额（QQ音乐 · 全量 · 含🆕新上榜）</div>
+        <div class="daily-trend-list" id="dailyTrendList"></div>
+        <div id="dailySampleCtx" style="display:none;color:#8b96ad;font-size:12px;margin:4px 0 2px"></div><div id="dailySampleTag" style="display:none;color:#e0b95a;font-size:12px;margin:2px 0 6px"></div><div class="daily-trend-empty" id="dailyTrendEmpty" style="display:none;color:#5a6b8c;padding:12px;font-size:12px;text-align:center;">最近有效日活跃歌曲样本过小（&lt;10 首），份额结构无统计意义，暂不展示。</div>
+      </div>
+      <div class="daily-trend-card" id="indexRankCard">
+        <div class="daily-trend-header">官方日表指数排行（QQ音乐 · 含无收听数据曲目）</div>
+        <div class="daily-trend-list" id="indexRankList" style="display:block;font-size:13px;color:#cdd6e6">加载中…</div>
+        <div style="color:#8b96ad;font-size:12px;margin-top:8px" id="indexRankMeta"></div>
+      </div>
+    </div>
+    <div class="daily-trend-card" id="monthlyCard" style="margin-top:14px;">
+      <div class="daily-trend-header">📅 QQ音乐当月榜单 · <span id="monthLabel">--</span>（新上榜排行 / 日均指数 Top / 收听峰值 Top）<span style="font-weight:400;color:#8b96ad;font-size:12px;margin-left:8px">口径：音乐指数当日值（官方次日以「昨日音乐指数」回填）· 收听峰值为晚间批次</span></div>
+      <div id="monthlyBody" style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:10px 2px;"></div>
     </div>
   </div>
-  <div class="daily-duo">
-  <div class="daily-trend-card" id="dailyTrendCard">
-    <div class="daily-trend-header">今日收听份额（全量 · 含🆕新上榜）</div>
-    <div class="daily-trend-list" id="dailyTrendList"></div>
-    <div id="dailySampleCtx" style="display:none;color:#8b96ad;font-size:12px;margin:4px 0 2px"></div><div id="dailySampleTag" style="display:none;color:#e0b95a;font-size:12px;margin:2px 0 6px"></div><div class="daily-trend-empty" id="dailyTrendEmpty" style="display:none;color:#5a6b8c;padding:12px;font-size:12px;text-align:center;">今日活跃歌曲样本过小（&lt;10 首），份额结构无统计意义，暂不展示。</div>
+  <div class="ov-part ov-coverage" id="platformCoveragePart">
+    <div class="ov-part-head"><h3>二、多平台曲库覆盖</h3><span>目录行数 ≠ 热度 · 不是播放量 · 不可与 QQ 指数相加</span></div>
+    <div id="pdCoverage">加载中…</div>
   </div>
-  <div class="daily-trend-card" id="indexRankCard">
-    <div class="daily-trend-header">今日指数排行（官方日表 · 含无收听数据曲目）</div>
-    <div class="daily-trend-list" id="indexRankList" style="display:block;font-size:13px;color:#cdd6e6">加载中…</div>
-    <div style="color:#8b96ad;font-size:12px;margin-top:8px" id="indexRankMeta"></div>
-  </div>
-  </div>
-  <div class="daily-trend-card" id="monthlyCard" style="margin-top:14px;">
-    <div class="daily-trend-header">📅 当月榜单 · <span id="monthLabel">--</span>（新上榜排行 / 日均指数 Top / 收听峰值 Top）<span style="font-weight:400;color:#8b96ad;font-size:12px;margin-left:8px">口径：音乐指数当日值（官方次日以「昨日音乐指数」回填）· 收听峰值为晚间批次</span></div>
-    <div id="monthlyBody" style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:10px 2px;"></div>
-  </div>
-  <section id="platformDataSection" aria-label="多平台歌曲数据">
-  <h2>📊 多平台歌曲数据（QQ / 网易云 / 酷狗 / 汽水）</h2>
-  <p class="pd-sub">平台目录来自公开接口与官方页面；QQ 指数是大屏原有口径。网易云、汽水只展示各自官方指标，酷狗暂无公开每日指标；<strong>均不是播放量，不可跨平台相加</strong>。</p>
-  <div id="pdBody">加载中…</div>
-  <p class="pd-note">完整曲目与平台链接见 <a href="../songs.html">歌曲库</a> ｜ 数据来源：data/platform_catalog.json + data/platform_metrics_latest.json</p>
-</section>
+  <section id="platformDataSection" aria-label="多平台互动快照">
+    <div class="ov-part-head"><h3>三、平台互动快照</h3><span>平台内排序 · 不可相加 · 不是播放量</span></div>
+    <div id="pdBody">加载中…</div>
+    <p class="pd-note">完整曲目与平台链接见 <a href="../songs.html">歌曲库</a> ｜ 数据来源：data/platform_catalog.json + data/platform_metrics_latest.json</p>
+  </section>
   </div>
 
 
@@ -3851,7 +3876,7 @@ setTimeout(function(){
   var ov = dashboardData.daily_listen_overview || {};
   var trend = dashboardData.daily_listen_trend || [];
   if (!ov.active_count || ov.active_count === 0) {
-    bar.innerHTML = '<div class="pulse-empty">📡 今日收听态势 · 暂无活跃收听数据 · 监测持续中</div>';
+    bar.innerHTML = '<div class="pulse-empty">📡 最近有效日收听态势 · 暂无活跃收听数据 · 监测持续中</div>';
     return;
   }
   document.getElementById('activeCount').textContent = ov.active_count;
@@ -4945,16 +4970,19 @@ else{
     fetch('../data/platform_metrics_latest.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).catch(function(){return null;})
   ]).then(function(res){
     var pd=res[0], pm=res[1];
-    if(!pd){body.innerHTML='<p style="color:#8fa0bb">平台目录暂不可用。</p>';return;}
+    var cov=document.getElementById('pdCoverage');
+    if(!pd){body.innerHTML='<p style="color:#8fa0bb">平台目录暂不可用。</p>'; if(cov) cov.innerHTML='<p style="color:#8fa0bb">平台目录暂不可用。</p>'; return;}
     var c=pd.counts||{};
     var catMap={};
     (pd.rows||[]).forEach(function(r){catMap[r.platform+'|'+String(r.platform_song_id)]=r;});
     var labels={qqmusic:'QQ音乐',netease:'网易云',kugou:'酷狗',qishui:'汽水'};
+    var covNotes={qqmusic:'指数与收听见上方第一区',netease:'互动快照见下方第三区',kugou:'暂无公开每日指标',qishui:'仅已知 seed，非全量'};
     var cards='';
     ['qqmusic','netease','kugou','qishui'].forEach(function(p){
       var x=c[p]||{};
-      cards+='<div class="pd-card"><b>'+labels[p]+' · 目录收录</b><strong>'+num(x.rows)+'</strong><span>站内匹配 '+num(x.site_matched)+' · 补充 '+num(x.extras)+'</span></div>';
+      cards+='<div class="pd-cov"><b>'+labels[p]+'</b><div><strong>'+num(x.rows)+'</strong><span>目录行</span></div><small>站内匹配 '+num(x.site_matched)+' · 补充 '+num(x.extras)+'<br>'+covNotes[p]+'</small></div>';
     });
+    if(cov) cov.innerHTML='<div class="pd-cov-grid">'+cards+'</div><p class="pd-note">目录收录是平台歌曲/版本目录行数，不是播放量或热度；汽水仅已知 seed、酷狗无公开每日指标，四个数字不可当成同一热度榜。</p>';
     var isSolo=function(r){return soloStudio(r,catMap);};
     var ne=topRows(pm,'netease','popularity',10);
     var neSolo=topRows(pm,'netease','popularity',10,isSolo);
@@ -4963,11 +4991,10 @@ else{
     var h4='<h4 style="margin:14px 0 3px;font-size:13px;color:#f3d27a">王晰专辑 / OST · 前10</h4><p style="margin:0 0 6px;color:#8fa0bb;font-size:11px;line-height:1.6">独唱、双人、三人合唱均可；排除 Live、伴奏与群星（4人及以上）合作。</p>';
     var neHtml='<p>当前前10 · 按平台热度分（0–100）降序；缺失热度分不参与排序。</p>'+neTable(ne)+h4+neTable(neSolo);
     var qsHtml='<p>当前前10 · 按累计收藏排序；收藏 / 评论 / 分享均为公开页累计互动。</p>'+qsTable(qs)+h4+qsTable(qsSolo);
-    body.innerHTML='<div class="pd-cards">'+cards+'</div>'+
-      '<div class="pd-grid"><div class="pd-box"><h3>网易云 · 互动快照</h3>'+neHtml+'</div>'+
+    body.innerHTML='<div class="pd-grid"><div class="pd-box"><h3>网易云 · 互动快照</h3>'+neHtml+'</div>'+
       '<div class="pd-box"><h3>汽水 · 互动快照</h3>'+qsHtml+'</div></div>'+
       '<p class="pd-note">快照日期：'+esc((pm&&pm.date)||'—')+' ｜ 网易云指标：popularity / comment_total；汽水指标：count_collected / count_comment / count_shared；酷狗：暂无公开每日指标。两张榜单均只做平台内排序，不代表播放量。</p>';
-  }).catch(function(){body.innerHTML='<p style="color:#8fa0bb">平台数据加载失败。</p>';});
+  }).catch(function(){body.innerHTML='<p style="color:#8fa0bb">平台数据加载失败。</p>'; if(document.getElementById('pdCoverage')) document.getElementById('pdCoverage').innerHTML='<p style="color:#8fa0bb">平台数据加载失败。</p>';});
 })();
 </script>
 
