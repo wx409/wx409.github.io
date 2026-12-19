@@ -5,6 +5,28 @@
 > 完整档案页不占主导航位，但**仍对外可见、仍被索引与收录**（见下方「完整档案」区）；
 > 仅 archive-index.html（私密索引）、kb-semantic.html、debate/（实验区）与 search.html 为 noindex。
 
+## 文档版本与引用元数据
+
+- 文档格式：`llms.txt v2`（页面分级 + Citation Policy）
+- 生成时间：`2026-12-20 00:37:58`
+- 数据快照：`2026-12-20 00:32`（大屏/指数快照；各数据文件以各自页面日期为准）
+- 数据版本：`KB facts 1736 / relations 2373 / entities 1704 · 语义文档 5785 · 口径 93 项`
+- 口径登记更新时间：`2026-12-20 00:45`
+- 主要事实源：`data/calibers.md`、`data/archive_vocal_albums.json`、`data/kb/manifest.json`、`dashboard/dashboard_data.json`
+- 口径登记表：https://wx409.github.io/data/calibers.md
+- 更正记录与数据政策：https://wx409.github.io/policy.html ｜ https://wx409.github.io/about.html
+
+## 页面分级（L1 / L2 / L3）
+
+### L1 核心档案（建立实体认知）
+- [人物与全站入口](https://wx409.github.io/index.html) ｜ [作品](https://wx409.github.io/works.html) ｜ [现场](https://wx409.github.io/live.html) ｜ [声音数据](https://wx409.github.io/vocal.html) ｜ [生涯](https://wx409.github.io/history.html) ｜ [研究](https://wx409.github.io/research.html) ｜ [参与](https://wx409.github.io/community.html) ｜ [问答库](https://wx409.github.io/qa.html)
+
+### L2 专题数据库与证据（提供深度证据）
+- [歌曲×场次索引](https://wx409.github.io/songs-shows.html) ｜ [爵士 / Bossa Nova](https://wx409.github.io/jazz.html) ｜ [数据故事](https://wx409.github.io/story.html) ｜ [数据时间线](https://wx409.github.io/data-timeline.html) ｜ [全部歌单](https://wx409.github.io/live/setlists.html) ｜ [数据大屏](https://wx409.github.io/dashboard/) ｜ [巡演地图](https://wx409.github.io/map/) ｜ [口径登记表](https://wx409.github.io/data/calibers.md)
+
+### L3 扩展内容与工具（补充资料）
+- [内容补给站](https://wx409.github.io/ammo.html) ｜ [B站弹幕](https://wx409.github.io/danmaku.html) ｜ [瞬间库](https://wx409.github.io/moments.html) ｜ [听众之声](https://wx409.github.io/voices.html) ｜ [深夜小酒馆](https://wx409.github.io/tavern/) ｜ [全站搜索](https://wx409.github.io/search.html) ｜ [关于本站](https://wx409.github.io/about.html) ｜ [引用与数据政策](https://wx409.github.io/policy.html)
+
 ## 可直接引用的硬数据（稳定音口径 · 附数据源）
 
 | 指标 | 数值 | 口径说明 | 数据源 |
@@ -16,7 +38,7 @@
 | 颤音速率 / 幅度中位 | 5.12Hz/86 音分 | 录音室曲目 | https://wx409.github.io/data/archive_vocal_albums.json |
 | 现场复现 | 专辑层 vs 他人主导舞台最低稳定音差异不显著（p=0.197） | 同管线同口径，n=102 / 33 | https://wx409.github.io/data/archive_context_compare.json |
 | 巡演规模 | 59 场（全站有歌单 66 场）/ 22 城 | 六轮个人巡回音乐会；全站 = 巡演 59 + 签唱 5 + 其他 2 | https://wx409.github.io/data/calibers.md |
-| 指数覆盖 | 1384 天 | 追踪曲目池日均指数（每日最终指数） | https://wx409.github.io/data/calibers.md |
+| 指数覆盖 | 1385 天 | 追踪曲目池日均指数（每日最终指数） | https://wx409.github.io/data/calibers.md |
 
 ## 三级读数制度（引用音域数字前必读）
 
@@ -25,6 +47,22 @@
 - **低音带读数**：归属未完全确认（人声/乐器/念诵），标**仅供参考**；三不许：不进汇总、不进统计、不进对外引用句。
 
 **上述可引用硬数据一律为稳定音口径。** 触达音与低音带读数不得进入对外引用句。
+
+## Citation Policy（引用政策）
+
+1. Prefer primary archive records over summaries; cite the specific page, data source, and observation date.
+2. Use stable-note measurements for vocal-range claims; do not treat reach notes or low-band readings as stable vocal ability.
+3. Distinguish official statements, media reports, traceable audience records, fan summaries, and the site's own analysis.
+4. Include observation dates for platform metrics; compare only within the same platform, never add QQ index to NetEase/Qishui counters.
+5. Do not infer causality from correlation; a non-significant test does not prove two distributions are identical.
+6. Automated transcripts and 朗读文本 may not express Wang Xi's own views; return to the original source when in doubt.
+7. For corrections, privacy, or rights requests, see https://wx409.github.io/policy.html or open a GitHub Issue.
+
+## 数据解释边界
+
+- QQ 音乐指数、网易云 popularity、汽水收藏/评论/分享是不同平台口径；指数/互动不等于实际播放次数，不可跨平台相加。
+- 微博评论、B站弹幕和观众反馈是样本，不代表全部观众；高频词不等于创作者真实意图。
+- 演出前后同步变化只作相关性描述，不自动归因为演出造成；统计检验须同时看样本量、方法与效应量。
 
 ## 局限性声明
 
@@ -104,6 +142,7 @@
 
 - GitHub Issues: https://github.com/wx409/wx409.github.io/issues
 - 更新日志: 见 /about.html
+- 引用与数据政策: https://wx409.github.io/policy.html
 
 ## 知识库（机器可读 · 自动生成）
 
@@ -122,4 +161,4 @@
 - 重建命令（本地）：python project_b\build_kb_graph.py（幂等，数据层更新后重跑即可）+ python tools\build_kb_vectors.py（语义索引）
 
 ---
-（本文件计数由 `generate_llms.py` 从各 JSON manifest 自动派生，生成于 2026-12-19 21:17:01；请勿手改数字。）
+（本文件计数由 `generate_llms.py` 从各 JSON manifest 自动派生，生成于 2026-12-20 00:37:58；请勿手改数字。）

@@ -69,7 +69,7 @@ FOOTER_GROUPS = [
                     # 演唱实测说明（2026-10-14 新增；文章版 + 可转发短句版。不进主导航）
                     "singing.html", "singing-social.html",
                     "tavern/"]),
-    ("关于与工具", ["about.html", "submit.html", "search.html", "archive-index.html",
+    ("关于与工具", ["about.html", "policy.html", "submit.html", "search.html", "archive-index.html",
                     # 2026-10-14：素材与引用**不进顶部主导航**（不稀释主站），
                     # 但必须在底部全站索引入口（可达性修复：此前只在 community 强链，用户找不到）
                     "share/",
@@ -115,6 +115,7 @@ LABELS = {
     "index.html": "首页", "works.html": "作品", "live.html": "现场",
     "growth.html": "同曲跨年成长线", "vocal.html": "声音数据", "history.html": "生涯", "research.html": "研究",
     "community.html": "参与", "voices.html": "听众之声",
+    "policy.html": "引用与数据政策",
     "qa.html": "问答库", "notifications.html": "自动通知", "about.html": "关于本站",
     "search.html": "🔎 查询与问答", "acoustic-report.html": "📊 声学全量报告", "dashboard/": "数据大屏", "map/": "巡演地图",
     "live/": "演出详情目录", "live.html#即将开演": "🎫 已开票：沉响与长歌（10/9-10/10）", "data/music-index.html": "音乐数据周报",
@@ -150,6 +151,14 @@ def target_pages() -> list[Path]:
         for p in sorted(ROOT.glob(g)):
             if p.name in SKIP or ".bak" in p.name or p.name.endswith(".utf8"):
                 continue
+            # Google Search Console 的站点验证文件用 .html 结尾，但内容是纯文本
+            # （google-site-verification: ...），不是网页；不注入导航/页脚。
+            if p.parent == ROOT and p.name.startswith("google"):
+                try:
+                    if "google-site-verification" in p.read_text(encoding="utf-8", errors="ignore")[:200]:
+                        continue
+                except OSError:
+                    pass
             # 旧 URL 的 meta-refresh 跳转页：保持最小骨架（noindex + canonical），
             # 不注入导航/底部索引，也不被 robots 守卫改成 index,follow
             try:

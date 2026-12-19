@@ -273,3 +273,11 @@
 8. **文档同步**：`docs/本地数据地图.md`、`docs/DATA-SCHEMA.md`、`docs/CHANGELOG.md`、`docs/修补钩子.md`、`README.md` 与本文件同步更新；不要再次新建会话后说这些路径不存在。
 9. **回归审计**：`project_b/audit_dashboard_regression.py` 检查 A/B/C 三层、B/C 拆分、展板 `heatBox`/`cityCurvesBox`、生成器 protected、母版与镜像一致、预设路径块、旧口径；`project_b/deploy_all.py` 已将它挂为关键步骤（失败即红灯）。
 10. **活动勘误（2026-12-19）**：2027-02-27 北京《长城长》系误登记（不参演，实际赴上海），已从 `E:\wx\index_records\王晰演出活动.xlsx`、`data/activity_master.json`、`data/timeline.json`、`data/activity_credits.json`、`data/dongyan_projects.json`、`data/upcoming.json`、`data/notifications.json`、`data/kb/`、`data/music-index.*`、`dongyan.html`、`live.html`、`history.html`、`dashboard/` 及本地 2027 年度档案中删除；保留 **2027-02-27 上海《有故事的歌音乐会》**。2027-02-26、2027-02-28 北京《长城长》暂保留待后续确认；改活动以 xlsx 为源，重跑 `build_activity_master.py` → `build_upcoming.py` → `build_dongyan_page.py`，并重建 KB/大屏。
+
+## 18. SEO / GEO 治理（2026-12-20）
+
+1. **`llms.txt`（v2）**：生成器 `E:\wx\论文素材_王晰作传\基线口径\generate_llms.py` 顶部增加动态元数据（生成时间、数据快照、KB/语义/口径计数版本、主要事实源、口径与政策链接）、L1/L2/L3 页面分级、Citation Policy 与数据解释边界；末尾生成时间改为 `sem_at`。不要手改计数。
+2. **BreadcrumbList**：`project_b/inject_breadcrumbs.py` 给核心档案页幂等注入 BreadcrumbList JSON-LD（已有 `about.html`/`jazz.html` 保留）；已挂入 `deploy_all.py` 为关键步骤（`redact_local_paths.py` 之后、`audit_nav.py` 之前）。`project_b/audit_jsonld.py` 对核心页强制检查 BreadcrumbList。
+3. **政策页**：`policy.html` 为公开的来源分级/引用规范/自动化转写/隐私版权/勘误渠道页；已在 `about.html`、底部全站索引（`build_nav.py`）、`llms.txt` 与 `sitemap.xml` 挂接。Google Search Console 验证文件 `google*.html` 是纯文本验证文件，不计入导航/站点地图（`build_nav.py`、`site_fix.py` 已跳过）。
+4. **审计**：`audit_jsonld.py`、`audit_nav.py`、`audit_caliber.py`、`audit_dashboard_regression.py` 必须通过；`audit_pipeline.py` 目前仍有 22 项既有历史漂移（计划任务/登记表），不属于本轮 SEO 改动；新增的 `inject_breadcrumbs.py` 与 `audit_dashboard_regression.py` 已登记入 `project_b/pipeline_registry.json`。
+5. **未做/暂缓**：Lighthouse 实测未运行（本机无 Chrome/Edge/Lighthouse CLI）；一级导航 7→5 是偏主观且影响面大的重构，暂不擅自改；GPT 诊断中的“60+/64 场、六巡进行中、sitemap/robots 缺失”为旧快照误报，`Your Man` 2026-08-23 两行是带 note 的同一现场两次演唱，不是导入重复。

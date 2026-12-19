@@ -33,8 +33,18 @@ def is_noindex(p):
 
 
 def candidates():
-    ps = [p for p in ROOT.glob("*.html")
-          if p.name not in SKIP and not p.name.startswith(("_", "live_template"))]
+    ps = []
+    for p in ROOT.glob("*.html"):
+        if p.name in SKIP or p.name.startswith(("_", "live_template")):
+            continue
+        # Google Search Console 验证文件后缀为 .html，但内容不是 HTML 页面
+        if p.name.startswith("google"):
+            try:
+                if "google-site-verification" in read(p)[:200]:
+                    continue
+            except (OSError, UnicodeDecodeError):
+                pass
+        ps.append(p)
     for d in DIRS:
         ps += [p for p in (ROOT / d).rglob("*.html")
                if not p.name.startswith("_") and "rendered" not in p.parts]  # rendered = 卡片片段
@@ -198,6 +208,12 @@ def stale_entries(locs):
             bad.append((u, "文件不存在"))
         elif is_noindex(p):
             bad.append((u, "页面声明 noindex"))
+        elif p.name.startswith("google"):
+            try:
+                if "google-site-verification" in read(p)[:200]:
+                    bad.append((u, "Google 验证文件不是 HTML 页面"))
+            except (OSError, UnicodeDecodeError):
+                pass
     return bad
 
 

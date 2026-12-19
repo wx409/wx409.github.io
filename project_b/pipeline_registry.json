@@ -3024,6 +3024,22 @@
    },
    "in_deploy": false,
    "path": "D:\\wx409.github.io\\project_b\\xhs_watch.py"
+  },
+  {
+   "script": "inject_breadcrumbs.py",
+   "in_deploy": true,
+   "deploy_desc": "核心页 BreadcrumbList 结构化数据注入（幂等）",
+   "critical": true,
+   "title": "BreadcrumbList 注入（核心页）",
+   "path": "D:\\wx409.github.io\\project_b\\inject_breadcrumbs.py"
+  },
+  {
+   "script": "audit_dashboard_regression.py",
+   "in_deploy": true,
+   "deploy_desc": "大屏/展板回归审计（A/B/C结构、平台拆分、生成器保护、旧口径清理）",
+   "critical": true,
+   "title": "大屏/展板回归审计",
+   "path": "D:\\wx409.github.io\\project_b\\audit_dashboard_regression.py"
   }
  ]
 }

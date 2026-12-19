@@ -27,6 +27,12 @@ REQUIRED = {
     "voice.html": ("ResearchProject", "FAQPage"),
     "stage.html": ("ResearchProject", "FAQPage"),
 }
+BREADCRUMB_REQUIRED = {
+    "works.html", "songs.html", "discography.html", "live.html", "live-reviews.html",
+    "live/setlists.html", "history.html", "timeline.html", "vocal.html", "voice.html",
+    "stage.html", "skill.html", "academic.html", "research.html", "community.html",
+    "qa.html", "policy.html", "songs-shows.html", "story.html", "data-timeline.html",
+}
 
 
 def walk_types(obj, out: list[dict]) -> None:
@@ -83,6 +89,9 @@ def main() -> int:
             for t in need:
                 if t not in types:
                     problems.append(f"{html.name} 缺少 {t} 结构化数据")
+        rel = html.relative_to(ROOT).as_posix()
+        if rel in BREADCRUMB_REQUIRED and "BreadcrumbList" not in types:
+            problems.append(f"{rel} 缺少 BreadcrumbList 结构化数据（运行 project_b/inject_breadcrumbs.py）")
 
     # FAQ 质量
     for name in ("voice.html", "stage.html"):

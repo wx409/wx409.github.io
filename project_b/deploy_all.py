@@ -164,6 +164,7 @@ STEPS = [
     (ROOT / "project_b" / "update_sitemap_lastmod.py", "sitemap.xml lastmod 按 git 自动回填（禁手写日期）", True),
     (ROOT / "project_b" / "update_site_url_list.py", "网页列表 Excel 同步（新增/未入 sitemap）", False),
     (ROOT / "project_b" / "redact_local_paths.py", "公开文件本机路径净化（notifications/calibers/essay_quotes）", True),
+    (ROOT / "project_b" / "inject_breadcrumbs.py", "核心页 BreadcrumbList 结构化数据注入（幂等）", True),
     (ROOT / "project_b" / "audit_nav.py", "导航与内链审计（孤儿页=0 把关）", False),
     (ROOT / "project_b" / "audit_jsonld.py", "结构化数据审计（JSON-LD 语法/必备类型/纪律用词）", False),
     (ROOT / "project_b" / "audit_bat.py", "批处理体检（GBK/BEL/双回车/goto 目标）", False),
