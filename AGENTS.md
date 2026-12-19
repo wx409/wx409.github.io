@@ -280,4 +280,21 @@
 2. **BreadcrumbList**：`project_b/inject_breadcrumbs.py` 给核心档案页幂等注入 BreadcrumbList JSON-LD（已有 `about.html`/`jazz.html` 保留）；已挂入 `deploy_all.py` 为关键步骤（`redact_local_paths.py` 之后、`audit_nav.py` 之前）。`project_b/audit_jsonld.py` 对核心页强制检查 BreadcrumbList。
 3. **政策页**：`policy.html` 为公开的来源分级/引用规范/自动化转写/隐私版权/勘误渠道页；已在 `about.html`、底部全站索引（`build_nav.py`）、`llms.txt` 与 `sitemap.xml` 挂接。Google Search Console 验证文件 `google*.html` 是纯文本验证文件，不计入导航/站点地图（`build_nav.py`、`site_fix.py` 已跳过）。
 4. **审计**：`audit_jsonld.py`、`audit_nav.py`、`audit_caliber.py`、`audit_dashboard_regression.py` 必须通过；`audit_pipeline.py` 目前仍有 22 项既有历史漂移（计划任务/登记表），不属于本轮 SEO 改动；新增的 `inject_breadcrumbs.py` 与 `audit_dashboard_regression.py` 已登记入 `project_b/pipeline_registry.json`。
-5. **未做/暂缓**：Lighthouse 实测未运行（本机无 Chrome/Edge/Lighthouse CLI）；一级导航 7→5 是偏主观且影响面大的重构，暂不擅自改；GPT 诊断中的“60+/64 场、六巡进行中、sitemap/robots 缺失”为旧快照误报，`Your Man` 2026-08-23 两行是带 note 的同一现场两次演唱，不是导入重复。
+5. **未做/暂缓**：一级导航 7→5 是偏主观且影响面大的重构，暂不擅自改；GPT 诊断中的“60+/64 场、六巡进行中、sitemap/robots 缺失”为旧快照误报，`Your Man` 2026-08-23 两行是带 note 的同一现场两次演唱，不是导入重复。（Lighthouse 实测已在下方 §19 补齐。）
+
+## 19. P0–P2：Fact Card、性能/无障碍实测、AI 引用质量（2026-12-20）
+
+1. **P0 Fact Card（3 个代表页，未全站铺开）**：
+   - `project_b/build_fact_cards.py` 从现有 JSON 派生 `data/fact_cards.json`；数字全部来源：`data/timeline.json`、`data/calibers.json`、`data/songs_shows_index.json`、`data/archive_vocal_albums.json`。
+   - `project_b/inject_fact_cards.py` 幂等注入 `history.html`、`live/setlists.html`、`vocal.html`，位于全站索引之前；卡片统一字段：事实名称、数据值、统计口径、数据时间范围、来源、证据等级、研究局限、更新日期。
+   - 语义表格：`table` + `caption` + `th scope`，窄屏横向滚动容器有 `tabindex=0`；CSS 自包含。
+   - `audit_fact_cards.py` 强制检查 3 页字段完整、来源/数字已渲染、无本机绝对路径；已挂入 `deploy_all.py` 关键步骤，并登记 `pipeline_registry.json`。
+2. **P1 性能与无障碍实测（真实执行，lab 口径）**：
+   - Lighthouse 13.9.1 + Playwright Chromium（本地静态站、mobile 默认配置）：`index.html` perf 98 / a11y 89 / LCP 0.8s / CLS 0.045 / TBT 170ms；`live/setlists.html` 88 / 90 / 1.5s / 0 / 450ms；`vocal.html` 94 / 94 / 0.9s / 0 / 290ms；`search.html` 67 / 94 / **25.5s** / 0 / 300ms；`dashboard/index.html` 58 / 93 / 3.7s / 0 / 1,100ms。INP 无 CrUX 字段样本，不伪造数值。
+   - Playwright + axe-core（WCAG 2.0/2.1/2.2 A+AA）：修复大屏 3 个 `<select>` 缺可访问名称（含动态创建 select）；修复后无 critical，剩余 10 个 serious（color-contrast / link-in-text-block / scrollable-region-focusable / target-size），明细见 `docs/性能与无障碍实测_20261220.md`。
+   - 产物：`data/lighthouse_audit_20261220.json`、`data/perf_audit_20261220.json`、`project_b/lighthouse_audit.py`、`project_b/perf_audit.py`、`docs/Lighthouse实测_20261220.md`、`docs/性能与无障碍实测_20261220.md`（docs 本地被 gitignore）。
+   - 重要发现：`search.html` 首屏加载 KB 图/语义 docs/echarts 等约 4.6MB，LCP 25.5s；`dashboard/index.html` 首屏约 2.9MB，perf 58。属于下一步性能优化项，尚未改造成按需加载。
+3. **P2 AI 引用质量测试（20 题）**：
+   - `tests/ai_citation_20.json` + `project_b/audit_ai_citations.py`；20/20 通过（页面 20/20、数据源 20/20；llms 命中 9/20、QA 命中 7/20，说明 llms/QA 还不是所有细粒度事实的覆盖层）。
+   - 产物：`data/ai_citation_audit.json`、`docs/AI引用质量测试_20261220.md`；这是站内页面+数据源可引用性自动核验，不等同于第三方大模型黑盒实测。
+4. **未做**：一级导航重构、全站 Fact Card 铺开、search/dashboard 按需加载优化、audit_pipeline 22 项历史债务；这些均按用户意见暂缓或留待下一阶段。

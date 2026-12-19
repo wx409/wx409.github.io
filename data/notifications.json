@@ -1,12 +1,6 @@
 {
- "updated_at": "2026-12-20 01:36:11",
+ "updated_at": "2026-12-20 01:59:56",
  "items": [
-  {
-   "time": "2026-09-19 09:02:43",
-   "title": "⚠️ 自动更新失败：deploy_all 出错",
-   "content": "详情见 logs/ 目录",
-   "category": "通知"
-  },
   {
    "time": "2026-09-19 14:00:26",
    "title": "📣 如何评价王晰？ - 知乎",
@@ -13839,6 +13833,12 @@
    "content": "<p><b>B站 · 第17</b>：毛不易许飞滚滚红尘宿命感拉满<br><span style='color:#666'>王晰演唱/原唱《滚滚红尘》；站内可查歌曲页与现场记录。</span><br><a href='https://search.bilibili.com/all?keyword=%E6%AF%9B%E4%B8%8D%E6%98%93%E8%AE%B8%E9%A3%9E%E6%BB%9A%E6%BB%9A%E7%BA%A2%E5%B0%98%E5%AE%BF%E5%91%BD%E6%84%9F%E6%8B%89%E6%BB%A1'>查看热点</a></p><p style='color:#888'>规则：热词含「王晰」或桥接词（音乐剧/男低音/OST/央视/新疆/苏州…）；只提醒，不自动发。</p>",
    "category": "热点雷达",
    "source": "trend_watch"
+  },
+  {
+   "time": "2026-12-20 01:59:56",
+   "title": "🔄 大屏 daemon 已被看门狗拉起",
+   "content": "检测到 daemon 不在运行，已用 pythonw 拉起（PID 41176）。此前 dashboard_data.json 距上次更新 68.4 分钟。",
+   "category": "通知"
   }
  ]
 }

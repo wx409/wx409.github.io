@@ -3231,8 +3231,8 @@ __GEO_SUMMARY__
   <div class="chart-row">
     <div class="chart-box"><h2 class="chart-title">单曲详情对比（日粒度，任选两首叠加）</h2>
       <div class="detail-bar">
-        <select id="selSongA"></select>
-        <select id="selSongB"></select>
+        <select id="selSongA" aria-label="选择对比歌曲 A"></select>
+        <select id="selSongB" aria-label="选择对比歌曲 B"></select>
       </div>
       <div class="stats-strip" id="statsStrip"></div>
       <div class="chart-container tall" id="detailChart"></div></div>
@@ -3253,7 +3253,7 @@ __STATUS_INFO__
   </div>
   <div class="dim-row" style="grid-template-columns:1fr 1fr">
     <div class="chart-box"><h2 class="chart-title">收听历史对比 · 2022~2024 时代（归一化首月=100）</h2>
-      <select id="histSongSelect" style="margin:4px 8px;padding:4px 8px;background:rgba(0,210,255,0.1);color:#b0c8f0;border:1px solid rgba(0,210,255,0.3);border-radius:4px;font-size:12px;max-width:95%;min-width:180px">
+      <select id="histSongSelect" aria-label="选择收听历史对比曲目" style="margin:4px 8px;padding:4px 8px;background:rgba(0,210,255,0.1);color:#b0c8f0;border:1px solid rgba(0,210,255,0.3);border-radius:4px;font-size:12px;max-width:95%;min-width:180px">
         <option value="top10">收听峰值 TOP10 歌曲</option>
       </select>
       <div class="chart-container" id="histTrendChart" style="height:300px"></div>
@@ -3791,6 +3791,7 @@ setTimeout(function(){
   });
   if (picks.length > 6){
     var sel = document.createElement('select');
+    sel.setAttribute('aria-label', '选择收听历史对比曲目');
     sel.style.cssText = 'background:#141b3a;color:#cdd6e6;border:1px solid rgba(0,210,255,.3);border-radius:8px;padding:6px 8px;font-size:12px;max-width:220px';
     var opt0 = document.createElement('option'); opt0.textContent = '选择历史场次…'; opt0.value = ''; sel.appendChild(opt0);
     picks.forEach(function(p, i){

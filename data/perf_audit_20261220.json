@@ -1,0 +1,310 @@
+{
+ "schema": "perf_audit/v1",
+ "generated_at": "2026-12-20 01:57:39",
+ "method": "Playwright Chromium 手机视口 390x844 / dpr2；本地静态 HTTP 服务；axe-core WCAG 2.0/2.1/2.2 A+AA；未使用 Lighthouse 综合分；INP 为单次点击 Event Timing 交互代理，非 CrUX 字段数据。",
+ "base": "http://127.0.0.1:8765",
+ "pages": [
+  {
+   "label": "首页",
+   "path": "index.html",
+   "status": 200,
+   "error": "",
+   "perf": {
+    "lcp_ms": 212,
+    "cls": 0,
+    "tbt_ms": 0,
+    "longtask_count": 0,
+    "fcp_ms": 212,
+    "dcl_ms": 195,
+    "load_ms": 199,
+    "inp_proxy_ms": null,
+    "event_count": 0,
+    "resources": 6,
+    "transfer_kb": 27
+   },
+   "axe": {
+    "count": 3,
+    "serious_critical": 3,
+    "violations": [
+     {
+      "id": "color-contrast",
+      "impact": "serious",
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "nodes": 7,
+      "tags": [
+       "cat.color",
+       "wcag2aa",
+       "wcag143",
+       "TTv5",
+       "TT13.c",
+       "EN-301-549",
+       "EN-9.1.4.3",
+       "ACT",
+       "RGAAv4",
+       "RGAA-3.2.1"
+      ]
+     },
+     {
+      "id": "link-in-text-block",
+      "impact": "serious",
+      "help": "Links must be distinguishable without relying on color",
+      "nodes": 3,
+      "tags": [
+       "cat.color",
+       "wcag2a",
+       "wcag141",
+       "TTv5",
+       "TT13.a",
+       "EN-301-549",
+       "EN-9.1.4.1",
+       "RGAAv4",
+       "RGAA-10.6.1"
+      ]
+     },
+     {
+      "id": "scrollable-region-focusable",
+      "impact": "serious",
+      "help": "Scrollable region must have keyboard access",
+      "nodes": 2,
+      "tags": [
+       "cat.keyboard",
+       "wcag2a",
+       "wcag211",
+       "wcag213",
+       "TTv5",
+       "TT4.a",
+       "EN-301-549",
+       "EN-9.2.1.1",
+       "EN-9.2.1.3",
+       "RGAAv4",
+       "RGAA-7.3.2"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "label": "大型歌单索引",
+   "path": "live/setlists.html",
+   "status": 200,
+   "error": "",
+   "perf": {
+    "lcp_ms": 192,
+    "cls": 0,
+    "tbt_ms": 0,
+    "longtask_count": 0,
+    "fcp_ms": 192,
+    "dcl_ms": 13,
+    "load_ms": 176,
+    "inp_proxy_ms": null,
+    "event_count": 0,
+    "resources": 2,
+    "transfer_kb": 187
+   },
+   "axe": {
+    "count": 2,
+    "serious_critical": 2,
+    "violations": [
+     {
+      "id": "color-contrast",
+      "impact": "serious",
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "nodes": 1206,
+      "tags": [
+       "cat.color",
+       "wcag2aa",
+       "wcag143",
+       "TTv5",
+       "TT13.c",
+       "EN-301-549",
+       "EN-9.1.4.3",
+       "ACT",
+       "RGAAv4",
+       "RGAA-3.2.1"
+      ]
+     },
+     {
+      "id": "target-size",
+      "impact": "serious",
+      "help": "All touch targets must be 24px large, or leave sufficient space",
+      "nodes": 1,
+      "tags": [
+       "cat.sensory-and-visual-cues",
+       "wcag22aa",
+       "wcag258",
+       "EN-301-549v4",
+       "EN-9.2.5.8"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "label": "声学研究",
+   "path": "vocal.html",
+   "status": 200,
+   "error": "",
+   "perf": {
+    "lcp_ms": 168,
+    "cls": 0,
+    "tbt_ms": 0,
+    "longtask_count": 0,
+    "fcp_ms": 168,
+    "dcl_ms": 153,
+    "load_ms": 157,
+    "inp_proxy_ms": null,
+    "event_count": 0,
+    "resources": 2,
+    "transfer_kb": 51
+   },
+   "axe": {
+    "count": 2,
+    "serious_critical": 2,
+    "violations": [
+     {
+      "id": "color-contrast",
+      "impact": "serious",
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "nodes": 2,
+      "tags": [
+       "cat.color",
+       "wcag2aa",
+       "wcag143",
+       "TTv5",
+       "TT13.c",
+       "EN-301-549",
+       "EN-9.1.4.3",
+       "ACT",
+       "RGAAv4",
+       "RGAA-3.2.1"
+      ]
+     },
+     {
+      "id": "scrollable-region-focusable",
+      "impact": "serious",
+      "help": "Scrollable region must have keyboard access",
+      "nodes": 9,
+      "tags": [
+       "cat.keyboard",
+       "wcag2a",
+       "wcag211",
+       "wcag213",
+       "TTv5",
+       "TT4.a",
+       "EN-301-549",
+       "EN-9.2.1.1",
+       "EN-9.2.1.3",
+       "RGAAv4",
+       "RGAA-7.3.2"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "label": "知识库/检索",
+   "path": "search.html",
+   "status": 200,
+   "error": "",
+   "perf": {
+    "lcp_ms": null,
+    "cls": 0,
+    "tbt_ms": 28,
+    "longtask_count": 1,
+    "fcp_ms": 284,
+    "dcl_ms": 119,
+    "load_ms": 281,
+    "inp_proxy_ms": null,
+    "event_count": 0,
+    "resources": 14,
+    "transfer_kb": 30
+   },
+   "axe": {
+    "count": 1,
+    "serious_critical": 1,
+    "violations": [
+     {
+      "id": "color-contrast",
+      "impact": "serious",
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "nodes": 8,
+      "tags": [
+       "cat.color",
+       "wcag2aa",
+       "wcag143",
+       "TTv5",
+       "TT13.c",
+       "EN-301-549",
+       "EN-9.1.4.3",
+       "ACT",
+       "RGAAv4",
+       "RGAA-3.2.1"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "label": "数据图表大屏",
+   "path": "dashboard/index.html",
+   "status": 200,
+   "error": "",
+   "perf": {
+    "lcp_ms": 444,
+    "cls": 0,
+    "tbt_ms": 343,
+    "longtask_count": 3,
+    "fcp_ms": 444,
+    "dcl_ms": 393,
+    "load_ms": 7685,
+    "inp_proxy_ms": null,
+    "event_count": 0,
+    "resources": 17,
+    "transfer_kb": 181
+   },
+   "axe": {
+    "count": 2,
+    "serious_critical": 2,
+    "violations": [
+     {
+      "id": "color-contrast",
+      "impact": "serious",
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "nodes": 47,
+      "tags": [
+       "cat.color",
+       "wcag2aa",
+       "wcag143",
+       "TTv5",
+       "TT13.c",
+       "EN-301-549",
+       "EN-9.1.4.3",
+       "ACT",
+       "RGAAv4",
+       "RGAA-3.2.1"
+      ]
+     },
+     {
+      "id": "scrollable-region-focusable",
+      "impact": "serious",
+      "help": "Scrollable region must have keyboard access",
+      "nodes": 8,
+      "tags": [
+       "cat.keyboard",
+       "wcag2a",
+       "wcag211",
+       "wcag213",
+       "TTv5",
+       "TT4.a",
+       "EN-301-549",
+       "EN-9.2.1.1",
+       "EN-9.2.1.3",
+       "RGAAv4",
+       "RGAA-7.3.2"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

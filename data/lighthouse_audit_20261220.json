@@ -1,0 +1,344 @@
+{
+ "schema": "lighthouse_audit/v1",
+ "generated_at": "2026-12-20 01:59:17",
+ "lighthouse_version": "13.9.1",
+ "method": "Lighthouse 13.9.1 + Playwright Chromium；本地静态站；mobile 默认配置（Moto G Power 视口/移动网络模拟）；仅跑 performance/accessibility 两类；LCP/CLS/TBT 为 lab，INP 需 CrUX 字段数据。",
+ "base": "http://127.0.0.1:8765",
+ "pages": [
+  {
+   "scores": {
+    "performance": 98.0,
+    "accessibility": 89.0
+   },
+   "lcp": {
+    "display": "0.8 s",
+    "numeric": 759.502
+   },
+   "cls": {
+    "display": "0.045",
+    "numeric": 0.04458397710871373
+   },
+   "tbt": {
+    "display": "170 ms",
+    "numeric": 170
+   },
+   "fcp": {
+    "display": "0.8 s",
+    "numeric": 759.502
+   },
+   "speed_index": {
+    "display": "0.8 s",
+    "numeric": 759.502
+   },
+   "tti": {
+    "display": "1.0 s",
+    "numeric": 1033.502
+   },
+   "inp": {
+    "display": null,
+    "numeric": null
+   },
+   "field_metrics": null,
+   "accessibility_failed": [
+    {
+     "id": "color-contrast",
+     "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+     "score": 0,
+     "display": null
+    },
+    {
+     "id": "link-in-text-block",
+     "title": "Links rely on color to be distinguishable.",
+     "score": 0,
+     "display": null
+    },
+    {
+     "id": "landmark-one-main",
+     "title": "Document does not have a main landmark.",
+     "score": 0,
+     "display": null
+    }
+   ],
+   "performance_opportunities": [],
+   "label": "首页",
+   "path": "index.html",
+   "lighthouse_version": "13.9.1"
+  },
+  {
+   "scores": {
+    "performance": 88.0,
+    "accessibility": 90.0
+   },
+   "lcp": {
+    "display": "1.5 s",
+    "numeric": 1517.2165
+   },
+   "cls": {
+    "display": "0",
+    "numeric": 0
+   },
+   "tbt": {
+    "display": "450 ms",
+    "numeric": 447.5
+   },
+   "fcp": {
+    "display": "1.5 s",
+    "numeric": 1517.2165
+   },
+   "speed_index": {
+    "display": "1.5 s",
+    "numeric": 1517.2165
+   },
+   "tti": {
+    "display": "2.0 s",
+    "numeric": 2015.5665000000001
+   },
+   "inp": {
+    "display": null,
+    "numeric": null
+   },
+   "field_metrics": null,
+   "accessibility_failed": [
+    {
+     "id": "color-contrast",
+     "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+     "score": 0,
+     "display": null
+    },
+    {
+     "id": "target-size",
+     "title": "Touch targets do not have sufficient size or spacing.",
+     "score": 0,
+     "display": null
+    },
+    {
+     "id": "landmark-one-main",
+     "title": "Document does not have a main landmark.",
+     "score": 0,
+     "display": null
+    }
+   ],
+   "performance_opportunities": [
+    {
+     "id": "total-blocking-time",
+     "title": "Total Blocking Time",
+     "score": 0.63,
+     "display": "450 ms"
+    }
+   ],
+   "label": "大型歌单索引",
+   "path": "live/setlists.html",
+   "lighthouse_version": "13.9.1"
+  },
+  {
+   "scores": {
+    "performance": 94.0,
+    "accessibility": 94.0
+   },
+   "lcp": {
+    "display": "0.9 s",
+    "numeric": 909.427
+   },
+   "cls": {
+    "display": "0",
+    "numeric": 0
+   },
+   "tbt": {
+    "display": "290 ms",
+    "numeric": 294.5000000000001
+   },
+   "fcp": {
+    "display": "0.9 s",
+    "numeric": 909.427
+   },
+   "speed_index": {
+    "display": "0.9 s",
+    "numeric": 909.427
+   },
+   "tti": {
+    "display": "1.3 s",
+    "numeric": 1254.3770000000002
+   },
+   "inp": {
+    "display": null,
+    "numeric": null
+   },
+   "field_metrics": null,
+   "accessibility_failed": [
+    {
+     "id": "color-contrast",
+     "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+     "score": 0,
+     "display": null
+    },
+    {
+     "id": "landmark-one-main",
+     "title": "Document does not have a main landmark.",
+     "score": 0,
+     "display": null
+    }
+   ],
+   "performance_opportunities": [
+    {
+     "id": "total-blocking-time",
+     "title": "Total Blocking Time",
+     "score": 0.79,
+     "display": "290 ms"
+    }
+   ],
+   "label": "声学研究",
+   "path": "vocal.html",
+   "lighthouse_version": "13.9.1"
+  },
+  {
+   "scores": {
+    "performance": 67.0,
+    "accessibility": 94.0
+   },
+   "lcp": {
+    "display": "25.5 s",
+    "numeric": 25516.7585
+   },
+   "cls": {
+    "display": "0",
+    "numeric": 0
+   },
+   "tbt": {
+    "display": "300 ms",
+    "numeric": 299
+   },
+   "fcp": {
+    "display": "1.5 s",
+    "numeric": 1515.839
+   },
+   "speed_index": {
+    "display": "3.6 s",
+    "numeric": 3630.9400973371603
+   },
+   "tti": {
+    "display": "25.5 s",
+    "numeric": 25516.758500000004
+   },
+   "inp": {
+    "display": null,
+    "numeric": null
+   },
+   "field_metrics": null,
+   "accessibility_failed": [
+    {
+     "id": "color-contrast",
+     "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+     "score": 0,
+     "display": null
+    },
+    {
+     "id": "landmark-one-main",
+     "title": "Document does not have a main landmark.",
+     "score": 0,
+     "display": null
+    }
+   ],
+   "performance_opportunities": [
+    {
+     "id": "total-blocking-time",
+     "title": "Total Blocking Time",
+     "score": 0.79,
+     "display": "300 ms"
+    },
+    {
+     "id": "speed-index",
+     "title": "Speed Index",
+     "score": 0.86,
+     "display": "3.6 s"
+    }
+   ],
+   "label": "知识库/检索",
+   "path": "search.html",
+   "lighthouse_version": "13.9.1"
+  },
+  {
+   "scores": {
+    "performance": 58.0,
+    "accessibility": 93.0
+   },
+   "lcp": {
+    "display": "3.7 s",
+    "numeric": 3717.2349999999997
+   },
+   "cls": {
+    "display": "0",
+    "numeric": 0
+   },
+   "tbt": {
+    "display": "1,100 ms",
+    "numeric": 1104.8162499999999
+   },
+   "fcp": {
+    "display": "3.7 s",
+    "numeric": 3717.2349999999997
+   },
+   "speed_index": {
+    "display": "3.7 s",
+    "numeric": 3740.4500230116173
+   },
+   "tti": {
+    "display": "13.2 s",
+    "numeric": 13246.663499999995
+   },
+   "inp": {
+    "display": null,
+    "numeric": null
+   },
+   "field_metrics": null,
+   "accessibility_failed": [
+    {
+     "id": "color-contrast",
+     "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+     "score": 0,
+     "display": null
+    },
+    {
+     "id": "heading-order",
+     "title": "Heading elements are not in a sequentially-descending order",
+     "score": 0,
+     "display": null
+    },
+    {
+     "id": "landmark-one-main",
+     "title": "Document does not have a main landmark.",
+     "score": 0,
+     "display": null
+    }
+   ],
+   "performance_opportunities": [
+    {
+     "id": "first-contentful-paint",
+     "title": "First Contentful Paint",
+     "score": 0.29,
+     "display": "3.7 s"
+    },
+    {
+     "id": "largest-contentful-paint",
+     "title": "Largest Contentful Paint",
+     "score": 0.57,
+     "display": "3.7 s"
+    },
+    {
+     "id": "total-blocking-time",
+     "title": "Total Blocking Time",
+     "score": 0.23,
+     "display": "1,100 ms"
+    },
+    {
+     "id": "speed-index",
+     "title": "Speed Index",
+     "score": 0.85,
+     "display": "3.7 s"
+    }
+   ],
+   "label": "数据图表大屏",
+   "path": "dashboard/index.html",
+   "lighthouse_version": "13.9.1"
+  }
+ ]
+}
