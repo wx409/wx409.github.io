@@ -74,6 +74,13 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
 .platform-snap-grid h4{margin:0 0 6px;font-size:14px;color:#F2D98D}
 .platform-snap-note{margin:10px 0 0;color:#8c98b0;font-size:11.5px;line-height:1.7}
 </style>
+<style id="city-curves-style">
+.city-curves{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:12px}
+.city-curve-card{background:rgba(18,26,60,.55);border:1px solid #2A3552;border-radius:8px;padding:10px 10px 2px}
+.city-curve-title{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;color:#F2D98D;margin-bottom:2px}
+.city-curve-title span:last-child{font-weight:400;font-size:11px;color:#A8B0C8}
+.city-curve-card .chart{height:260px}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -114,11 +121,14 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
 
 
 
-<div class="box span3"><h3>效应模式分布<span class="tag" id="patternTag">—</span></h3><div id="c_pattern" class="chart"></div></div>
-    <div class="box span4"><h3>广州按巡次曲线<span class="tag" id="gzTag">按巡次对比</span></h3><div id="c_gz" class="chart"></div></div>
+<div class="box span4"><h3>效应模式分布<span class="tag" id="patternTag">—</span></h3><div id="c_pattern" class="chart"></div></div>
+    <div class="box span4"><h3>巡演城市效应<span class="tag" id="cityTag">按城市聚合</span></h3><div id="c_city" class="chart"></div></div>
+    <div class="box span4"><h3>六巡双路径<span class="tag">两场对比</span></h3><div id="c_dual" class="chart"></div></div>
 
-    <div class="box span6"><h3>巡演城市效应<span class="tag" id="cityTag">按城市聚合</span></h3><div id="c_city" class="chart"></div></div>
-    <div class="box span6"><h3>六巡双路径<span class="tag">两场对比</span></h3><div id="c_dual" class="chart"></div></div>
+    <div class="box span12" id="cityCurvesBox">
+      <h3>多次举办城市 · 按巡次曲线 <span class="tag" id="gzTag">个人巡演 ≥2 场</span></h3>
+      <div id="cityCurves" class="city-curves"></div>
+    </div>
   </div>
 
   <div class="insight" id="autoAnalysis" style="display:none">
@@ -242,17 +252,38 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
         label:{color:C.sub,fontSize:10,formatter:'{b} {c}'}}]
     }));
 
-    // ---- 5 广州效应史 ----
-    var gz=fx.filter(function(e){return e.city==='广州';}).sort(function(a,b){return a.date<b.date?-1:1;});
-    echarts.init(document.getElementById('c_gz')).setOption(Object.assign(base(),{
-      xAxis:Object.assign({type:'category',data:gz.map(function(g){return g.date.slice(2,7);})},axis),
-      yAxis:Object.assign({type:'value'},axis),
-      series:[{type:'line',data:gz.map(function(g){return g.total_uplift;}),
-        lineStyle:{color:C.gold,width:3},itemStyle:{color:C.gold},symbolSize:9,areaStyle:{color:'rgba(224,182,79,.15)'},
-        label:{show:true,color:C.goldL,fontSize:11,formatter:function(p){return fmt(p.value);}}},
-        {type:'bar',data:gz.map(function(g){return g.radiance_uplift;}),barWidth:'36%',itemStyle:{color:C.cyan,opacity:.7},
-         label:{show:true,position:'top',color:C.cyan,fontSize:10,formatter:function(p){return '辐射'+fmt(p.value);}}}]
-    }));
+    // ---- 5 多次举办城市按巡次曲线（个人巡演 >=2 场） ----
+    function escCity(x){return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+    function cityNorm(e){
+      var c=String(e.city||'').trim();
+      if(c && c.length<=8 && !/[）)]$/.test(c)) return c;
+      var m=String(e.scene||'').match(/^([\u4e00-\u9fa5]{2,6})/);
+      return m?m[1]:c;
+    }
+    var personal=fx.filter(function(e){return e.content_type==='个人巡回' && e.total_uplift!=null;});
+    var byCityCurve={};
+    personal.forEach(function(e){var c=cityNorm(e); if(c){ (byCityCurve[c]=byCityCurve[c]||[]).push(e); }});
+    var multiCities=Object.keys(byCityCurve).filter(function(c){return byCityCurve[c].length>=2;})
+      .sort(function(a,b){return byCityCurve[b].length-byCityCurve[a].length || a.localeCompare(b);});
+    var curvesHost=document.getElementById('cityCurves');
+    if(curvesHost){
+      curvesHost.innerHTML=multiCities.map(function(city,i){
+        return '<div class="city-curve-card"><div class="city-curve-title"><span>'+escCity(city)+'</span><span>'+byCityCurve[city].length+' 场</span></div><div class="chart" id="cityCurve'+i+'"></div></div>';
+      }).join('');
+      multiCities.forEach(function(city,idx){
+        var rows=byCityCurve[city].slice().sort(function(a,b){return a.date<b.date?-1:1;});
+        echarts.init(document.getElementById('cityCurve'+idx)).setOption(Object.assign(base(),{
+          xAxis:Object.assign({type:'category',data:rows.map(function(g){return g.date.slice(2,7);})},axis),
+          yAxis:Object.assign({type:'value'},axis),
+          series:[{type:'line',data:rows.map(function(g){return g.total_uplift;}),name:'曲目池带动',
+            lineStyle:{color:C.gold,width:3},itemStyle:{color:C.gold},symbolSize:9,areaStyle:{color:'rgba(224,182,79,.12)'},
+            label:{show:true,color:C.goldL,fontSize:11,formatter:function(p){return fmt(p.value);}}},
+            {type:'bar',data:rows.map(function(g){return g.radiance_uplift;}),name:'辐射带动',barWidth:'36%',itemStyle:{color:C.cyan,opacity:.7},
+             label:{show:true,position:'top',color:C.cyan,fontSize:10,formatter:function(p){return fmt(p.value);}}}]
+        }));
+      });
+      var gzTag=document.getElementById('gzTag'); if(gzTag) gzTag.textContent=multiCities.length+' 城 · 个人巡演≥2场';
+    }
 
     // ---- 6 巡演城市 ----
     var byC={};
