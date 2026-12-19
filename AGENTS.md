@@ -263,7 +263,7 @@
 
 > 新会话先读 `docs/平台数据与看板_路径速查_20261219.md`；它列出本轮所有新增路径、锚点与口径。`docs/` 被 gitignore，只存本地，换机器需单独备份。
 
-1. **大屏合并布局**：`dashboard/index.html` 新增 `#overviewMerged`，依次包含 `#listenPulseBar`（今日收听态势）→ `#daily-duo`（今日份额/指数）→ `#monthlyCard`（当月榜单）→ `#platformDataSection`（多平台歌曲数据）；`#microTrendBox` 紧随其后。生成器 `E:\wx\QQ音乐大屏生成器_GEO优化版_源码.py` 与 `project_b` 镜像同步维护，改后重启 daemon。
+1. **大屏三层总览**：`dashboard/index.html` 的 `#overviewMerged` 分 A/B/C：A `#qqOverviewPart`（QQ音乐单平台：`#listenPulseBar` 最近有效日收听态势 + `#daily-duo` + `#monthlyCard` 当月榜单）；B `#platformCoveragePart`（`#pdCoverage` 四平台曲库覆盖，不是热度）；C `#platformDataSection`（`#pdBody` 平台互动快照：网易云/汽水当前前10 + 专辑/OST前10）；`#microTrendBox` 紧随。生成器 `E:\wx\QQ音乐大屏生成器_GEO优化版_源码.py` 与 `project_b` 镜像同步维护，改后重启 daemon。
 2. **平台数据脚本**（全在 `project_b/`）：`collect_platform_catalog.py`、`collect_platform_metrics.py`、`daily_platform_metrics.py`、`monthly_platform_refresh.py`、`platform_event_effects.py`。数据出口：`data/platform_catalog.json`、`data/platform_metrics_latest.json`、`data/platform_metrics/YYYY-MM-DD.json`、`data/platform_event_effects.json`。
 3. **本地全量档案（不是前 10）**：`E:\wx\index_records\平台数据档案\daily\YYYY-MM-DD.json` 与 `.csv`、`manifest.json`；每次采集写全部 `all_rows`，2026-12-18/19 已留存；页面只显示 Top10。Kugou 无公开每日指标，QQ 指数走独立链路。
 4. **排序/筛选**：网易云按 `popularity` 降序、汽水按 `count_collected` 降序；专辑/OST 榜排除 Live/伴奏/纯音乐，独唱、双人、三人合唱均可（须含王晰），排除群星/4 人及以上（《巨浪的交响》不算）。不跨平台相加，不与 QQ 指数混算。
