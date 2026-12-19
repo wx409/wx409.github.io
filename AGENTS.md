@@ -256,3 +256,5 @@
 4. **计划任务**：`wx409_platform_catalog_monthly`（每月 1 日 10:25）、`wx409_platform_metrics_daily`（每日 22:30）；均为 Interactive only，机器未登录时不保证执行。
 5. **每日全量本地档案**：`E:\wx\index_records\平台数据档案\daily\YYYY-MM-DD.json` 与 `.csv`（全部采集行，不截断 Top10）；`manifest.json` 记录每日行数/采集时间。`collect_platform_metrics.py` 每次采集自动写入，2026-12-18 起已回填。
 6. **大屏专辑/OST榜**：在原有全曲前10之外增加“王晰专辑/OST · 前10”；规则为 `version_type=studio`、排除 Live/伴奏/纯音乐，独唱、双人、三人合唱均可（须含王晰），排除群星/4人及以上大合唱。
+7. **数据展板城市曲线**：`dashboard/analysis-board.html` 的“多次举办城市 · 按巡次曲线”按个人巡演 ≥2 场自动选城（上海/北京/广州/杭州/重庆）；城市场景里的截断地名按 scene 归一化。
+8. **场次 × 歌曲多平台关系**：`project_b/platform_event_effects.py` 每日随平台指标任务运行，读取全量本地档案，按演出后 T+1~T+7 vs 演出前 T-21~T-7 计算网易云/汽水事件窗（平台内、不跨平台、不与 QQ 指数相加）；目前只有 2026-12-18 起快照，历史场次标 `insufficient_history`，不伪造回算。
