@@ -31,6 +31,8 @@
 - 每日：指数大屏、官方发布扫描、观众反馈、评论补采、热点雷达
 - 每日 22:30：网易云/汽水平台官方互动快照（`project_b/daily_platform_metrics.py`）
 - 每月 1 日 10:25：四平台歌曲目录刷新（`project_b/monthly_platform_refresh.py`）
+- 大屏总览区：今日收听态势 + 当月榜单 + 多平台歌曲数据统一在 `#overviewMerged`；展板 `dashboard/analysis-board.html` 为静态页并受 `auto_deploy` 保护
+- 本地全量档案：`E:\wx\index_records\平台数据档案\daily\YYYY-MM-DD.json/.csv`（全部采集行，非 Top10）；路径速查见 `docs/平台数据与看板_路径速查_20261219.md` 与 `AGENTS.md` §16–§17
 - 每次部署：导航/口径/结构化数据/线上核验自动跑
 - 运维命令：`操作中心.bat`（298 项，GBK 编码；Y 组含平台目录、每日/月度快照、百科抓取）
 
