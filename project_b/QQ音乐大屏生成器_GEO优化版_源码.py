@@ -4892,10 +4892,11 @@ else{
     var title=String(c.title||r.title||'');
     if(/live|现场|演唱会|伴奏|纯音乐/i.test(title)) return false;
     var artists=String(c.artists||r.artists||'');
+    // 独唱、双人、三人合唱均可；群星/四人及以上不算王晰个人成绩。
+    if(/群星|合唱团/.test(artists)) return false;
     var parts=artists.split(/[\/、,，&＆]/).map(function(x){return x.trim();}).filter(Boolean);
-    if(parts.length!==1) return false;
-    var one=parts[0].replace(/[（(]\s*Elvis Wang\s*[）)]/ig,'').trim();
-    return one==='王晰';
+    if(parts.length<1 || parts.length>3) return false;
+    return parts.some(function(p){return p.replace(/[（(]\s*Elvis Wang\s*[）)]/ig,'').trim()==='王晰';});
   }
   function neTable(rows){
     if(!rows.length) return '<p>暂无可比数据。</p>';
@@ -4929,7 +4930,7 @@ else{
     var neSolo=topRows(pm,'netease','popularity',10,isSolo);
     var qs=topRows(pm,'qishui','count_collected',10);
     var qsSolo=topRows(pm,'qishui','count_collected',10,isSolo);
-    var h4='<h4 style="margin:14px 0 3px;font-size:13px;color:#f3d27a">王晰专辑 / OST · 前10</h4><p style="margin:0 0 6px;color:#8fa0bb;font-size:11px;line-height:1.6">仅王晰独唱录音室 / 专辑 / OST；排除 Live、伴奏与多人合作。</p>';
+    var h4='<h4 style="margin:14px 0 3px;font-size:13px;color:#f3d27a">王晰专辑 / OST · 前10</h4><p style="margin:0 0 6px;color:#8fa0bb;font-size:11px;line-height:1.6">独唱、双人、三人合唱均可；排除 Live、伴奏与群星（4人及以上）合作。</p>';
     var neHtml='<p>当前前10 · 按平台热度分（0–100）降序；缺失热度分不参与排序。</p>'+neTable(ne)+h4+neTable(neSolo);
     var qsHtml='<p>当前前10 · 按累计收藏排序；收藏 / 评论 / 分享均为公开页累计互动。</p>'+qsTable(qs)+h4+qsTable(qsSolo);
     body.innerHTML='<div class="pd-cards">'+cards+'</div>'+
