@@ -11,6 +11,7 @@ QQ：现有 dashboard 指数；由原链路负责，不在此重复采集。
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import re
 import sys
@@ -23,6 +24,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 OUTDIR = DATA / "platform_metrics"
 LATEST = DATA / "platform_metrics_latest.json"
+ARCHIVE = Path(r"E:\wx\index_records\平台数据档案")
 TZ = timezone(timedelta(hours=8))
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36"
 
@@ -192,6 +194,41 @@ def main():
     OUTDIR.mkdir(parents=True, exist_ok=True)
     (OUTDIR / f"{args.date}.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     LATEST.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    # 本地全量档案：与站点公开快照同一份 out（全部采集行，不截断 Top10），
+    # 放在 E 盘 index_records 下随日留存，避免只留页面用的前10。
+    daily_dir = ARCHIVE / "daily"
+    daily_dir.mkdir(parents=True, exist_ok=True)
+    (daily_dir / f"{args.date}.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    csv_path = daily_dir / f"{args.date}.csv"
+    with csv_path.open("w", encoding="utf-8-sig", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["date", "platform", "platform_song_id", "title", "artists",
+                    "popularity", "comment_total", "count_collected", "count_comment",
+                    "count_shared", "parse_ok", "popularity_carried_forward"])
+        for r in all_rows:
+            m = r.get("metrics") or {}
+            w.writerow([args.date, r.get("platform"), r.get("platform_song_id"),
+                        r.get("title"), r.get("artists"), m.get("popularity"),
+                        m.get("comment_total"), m.get("count_collected"),
+                        m.get("count_comment"), m.get("count_shared"),
+                        r.get("parse_ok"), r.get("popularity_carried_forward", False)])
+    manifest_path = ARCHIVE / "manifest.json"
+    manifest = {}
+    if manifest_path.exists():
+        try:
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        except Exception:
+            manifest = {}
+    entries = manifest.get("snapshots") or {}
+    entries[args.date] = {"rows": len(all_rows), "netease": len(ne_rows),
+                          "qishui": len(qs_rows), "errors": len(ne_err) + len(qs_err),
+                          "captured_at": out["captured_at"],
+                          "json": f"daily/{args.date}.json", "csv": f"daily/{args.date}.csv"}
+    manifest.update({"schema": "platform_metrics_archive/v1",
+                     "updated_at": datetime.now(TZ).strftime("%Y-%m-%d %H:%M:%S"),
+                     "note": "每日 platform_metrics 全量本地档案（全部采集行，不截断）",
+                     "snapshots": entries})
+    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps({"date": args.date, "rows": len(all_rows), "netease": len(ne_rows),
                       "qishui": len(qs_rows), "errors": len(ne_err) + len(qs_err)},
                      ensure_ascii=False, indent=2))

@@ -385,6 +385,7 @@ h2.chart-title{font-size:15px;font-weight:600}
 #platformDataSection a{color:#8fd0ff}
 @media(max-width:800px){#platformDataSection .pd-cards{grid-template-columns:repeat(2,minmax(0,1fr))}#platformDataSection .pd-grid{grid-template-columns:1fr}}
 </style>
+<link rel="alternate" type="application/atom+xml" title="王晰数字档案 Atom Feed" href="https://wx409.github.io/feed.xml">
 </head>
 <body>
 <div id="wx-freshbar"><div style="background:#fdecea;color:#a8323d;padding:8px 14px;border-radius:6px;font-size:13px;margin:0 0 10px">⚠ 指数数据有缺日 65 天（最近：2026-02-15、2026-03-02、2026-04-09、2026-06-29、2026-07-05）｜覆盖 1384 天｜最后数据 2026-12-18</div></div>
@@ -2339,10 +2340,35 @@ else{
   if(!body) return;
   function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
   function num(v){return (v===null||v===undefined||v==='')?'—':Number(v).toLocaleString();}
-  function topRows(pm, platform, metric, n){
-    var rows=((pm&&pm.rows)||[]).filter(function(r){return r.platform===platform && r.metrics && r.metrics[metric]!=null;});
+  function topRows(pm, platform, metric, n, filter){
+    var rows=((pm&&pm.rows)||[]).filter(function(r){return r.platform===platform && r.metrics && r.metrics[metric]!=null && (!filter || filter(r));});
     rows.sort(function(a,b){return (b.metrics[metric]||0)-(a.metrics[metric]||0);});
     return rows.slice(0,n);
+  }
+  function soloStudio(r, catMap){
+    var c=catMap[r.platform+'|'+String(r.platform_song_id)]||{};
+    var vt=String(c.version_type||'');
+    var tags=c.version_tags||[];
+    if(vt==='live'||vt==='accompaniment'||tags.indexOf('live')>=0||tags.indexOf('accompaniment')>=0) return false;
+    var title=String(c.title||r.title||'');
+    if(/live|现场|演唱会|伴奏|纯音乐/i.test(title)) return false;
+    var artists=String(c.artists||r.artists||'');
+    var parts=artists.split(/[\/、,，&＆]/).map(function(x){return x.trim();}).filter(Boolean);
+    if(parts.length!==1) return false;
+    var one=parts[0].replace(/[（(]\s*Elvis Wang\s*[）)]/ig,'').trim();
+    return one==='王晰';
+  }
+  function neTable(rows){
+    if(!rows.length) return '<p>暂无可比数据。</p>';
+    var h='<table><tr><th>#</th><th>歌曲</th><th>热度分</th><th>评论</th></tr>';
+    rows.forEach(function(r,i){h+='<tr><td>'+(i+1)+'</td><td>'+esc(r.title)+'</td><td>'+num(r.metrics.popularity)+'</td><td>'+num(r.metrics.comment_total)+'</td></tr>';});
+    return h+'</table>';
+  }
+  function qsTable(rows){
+    if(!rows.length) return '<p>暂无可比数据。</p>';
+    var h='<table><tr><th>#</th><th>歌曲</th><th>收藏</th><th>评论</th><th>分享</th></tr>';
+    rows.forEach(function(r,i){h+='<tr><td>'+(i+1)+'</td><td>'+esc(r.title)+'</td><td>'+num(r.metrics.count_collected)+'</td><td>'+num(r.metrics.count_comment)+'</td><td>'+num(r.metrics.count_shared)+'</td></tr>';});
+    return h+'</table>';
   }
   Promise.all([
     fetch('../data/platform_catalog.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).catch(function(){return null;}),
@@ -2351,27 +2377,31 @@ else{
     var pd=res[0], pm=res[1];
     if(!pd){body.innerHTML='<p style="color:#8fa0bb">平台目录暂不可用。</p>';return;}
     var c=pd.counts||{};
+    var catMap={};
+    (pd.rows||[]).forEach(function(r){catMap[r.platform+'|'+String(r.platform_song_id)]=r;});
     var labels={qqmusic:'QQ音乐',netease:'网易云',kugou:'酷狗',qishui:'汽水'};
     var cards='';
     ['qqmusic','netease','kugou','qishui'].forEach(function(p){
       var x=c[p]||{};
       cards+='<div class="pd-card"><b>'+labels[p]+' · 目录收录</b><strong>'+num(x.rows)+'</strong><span>站内匹配 '+num(x.site_matched)+' · 补充 '+num(x.extras)+'</span></div>';
     });
+    var isSolo=function(r){return soloStudio(r,catMap);};
     var ne=topRows(pm,'netease','popularity',10);
+    var neSolo=topRows(pm,'netease','popularity',10,isSolo);
     var qs=topRows(pm,'qishui','count_collected',10);
-    var neHtml='<p>按平台热度分（0–100）降序；缺失热度分不参与排序。</p><table><tr><th>#</th><th>歌曲</th><th>热度分</th><th>评论</th></tr>';
-    ne.forEach(function(r,i){neHtml+='<tr><td>'+(i+1)+'</td><td>'+esc(r.title)+'</td><td>'+num(r.metrics.popularity)+'</td><td>'+num(r.metrics.comment_total)+'</td></tr>';});
-    neHtml+='</table>';
-    var qsHtml='<p>按累计收藏排序；收藏 / 评论 / 分享均为公开页累计互动。</p><table><tr><th>#</th><th>歌曲</th><th>收藏</th><th>评论</th><th>分享</th></tr>';
-    qs.forEach(function(r,i){qsHtml+='<tr><td>'+(i+1)+'</td><td>'+esc(r.title)+'</td><td>'+num(r.metrics.count_collected)+'</td><td>'+num(r.metrics.count_comment)+'</td><td>'+num(r.metrics.count_shared)+'</td></tr>';});
-    qsHtml+='</table>';
+    var qsSolo=topRows(pm,'qishui','count_collected',10,isSolo);
+    var h4='<h4 style="margin:14px 0 3px;font-size:13px;color:#f3d27a">王晰专辑 / OST · 前10</h4><p style="margin:0 0 6px;color:#8fa0bb;font-size:11px;line-height:1.6">仅王晰独唱录音室 / 专辑 / OST；排除 Live、伴奏与多人合作。</p>';
+    var neHtml='<p>当前前10 · 按平台热度分（0–100）降序；缺失热度分不参与排序。</p>'+neTable(ne)+h4+neTable(neSolo);
+    var qsHtml='<p>当前前10 · 按累计收藏排序；收藏 / 评论 / 分享均为公开页累计互动。</p>'+qsTable(qs)+h4+qsTable(qsSolo);
     body.innerHTML='<div class="pd-cards">'+cards+'</div>'+
       '<div class="pd-grid"><div class="pd-box"><h3>网易云 · 互动快照</h3>'+neHtml+'</div>'+
       '<div class="pd-box"><h3>汽水 · 互动快照</h3>'+qsHtml+'</div></div>'+
-      '<p class="pd-note">快照日期：'+esc((pm&&pm.date)||'—')+' ｜ 网易云指标：popularity / comment_total；汽水指标：count_collected / count_comment / count_shared；酷狗：暂无公开每日指标。数据只做平台内排序，不代表播放量。</p>';
+      '<p class="pd-note">快照日期：'+esc((pm&&pm.date)||'—')+' ｜ 网易云指标：popularity / comment_total；汽水指标：count_collected / count_comment / count_shared；酷狗：暂无公开每日指标。两张榜单均只做平台内排序，不代表播放量。</p>';
   }).catch(function(){body.innerHTML='<p style="color:#8fa0bb">平台数据加载失败。</p>';});
 })();
 </script>
 
+<script>window.__ANALYTICS__={site:"wx409"};</script>
+<script src="/assets/analytics.js" defer></script>
 </body>
 </html>
