@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-20 17:10",
+ "generated_at": "2026-12-20 23:20",
  "note": "声学测量统一长表：一行 = 一首歌 × 一个版本。旧 4 套 JSON 仍是页面视图，本表供跨版本查询与统计",
  "layers": {
   "studio_album": "录音室专辑（QQ音乐 320k）",
@@ -33,11 +33,7 @@
    "待复核（谐波列待判）": 188,
    "谐波列复核通过（同刻三源）": 1
   },
-  "songs": 664,
-  "by_low_status": {
-   "invalid": 2,
-   "sub_b1": 20
-  }
+  "songs": 664
  },
  "rows": [
   {
@@ -2111,10 +2107,7 @@
     "measured_by": "复核十曲严格口径",
     "legacy": "archive_vocal.json",
     "note": "触达音不作能力依据"
-   },
-   "low_status": "sub_b1",
-   "low_status_reason": "最低稳定音 <61.0Hz；低音带读数，不进汇总/统计/引用句",
-   "low_status_source": "rule:<61.0Hz"
+   }
   },
   {
    "id": "precision|多听有益|肆益杭州站",
@@ -2690,10 +2683,7 @@
     "measured_by": "复核十曲严格口径",
     "legacy": "archive_vocal.json",
     "note": "触达音不作能力依据"
-   },
-   "low_status": "sub_b1",
-   "low_status_reason": "最低稳定音 <61.0Hz；低音带读数，不进汇总/统计/引用句",
-   "low_status_source": "rule:<61.0Hz"
+   }
   },
   {
    "id": "precision|茕茕|stable",
@@ -3975,10 +3965,7 @@
     "measured_by": "场次音频实测",
     "legacy": "archive_stage_tour.json",
     "bandwidth_kbps": null
-   },
-   "low_status": "sub_b1",
-   "low_status_reason": "最低稳定音 <61.0Hz；低音带读数，不进汇总/统计/引用句",
-   "low_status_source": "rule:<61.0Hz"
+   }
   },
   {
    "id": "tour_live|跟着你到天边|一巡厦门20191221_p2_跟着你到天边",
@@ -8986,10 +8973,7 @@
     "measured_by": "场次音频实测",
     "legacy": "archive_stage_tour.json",
     "bandwidth_kbps": null
-   },
-   "low_status": "sub_b1",
-   "low_status_reason": "最低稳定音 <61.0Hz；低音带读数，不进汇总/统计/引用句",
-   "low_status_source": "rule:<61.0Hz"
+   }
   },
   {
    "id": "tour_live|王晰三巡上海站 20220110 p09 You needed me|三巡上海20220110_p09_王晰三巡上海站 20220110 p09 You needed me",
@@ -9024,10 +9008,7 @@
     "measured_by": "场次音频实测",
     "legacy": "archive_stage_tour.json",
     "bandwidth_kbps": null
-   },
-   "low_status": "sub_b1",
-   "low_status_reason": "最低稳定音 <61.0Hz；低音带读数，不进汇总/统计/引用句",
-   "low_status_source": "rule:<61.0Hz"
+   }
   },
   {
    "id": "tour_live|王晰三巡0624长沙全场（自存） p05 突然想爱你 眼泪|三巡长沙20220624_p05_王晰三巡0624长沙全场（自存） p05 突然想爱你 眼泪",
@@ -22261,10 +22242,7 @@
     "measured_by": "场次音频实测",
     "legacy": "archive_stage_tour.json",
     "bandwidth_kbps": 130
-   },
-   "low_status": "sub_b1",
-   "low_status_reason": "最低稳定音 <61.0Hz；低音带读数，不进汇总/统计/引用句",
-   "low_status_source": "rule:<61.0Hz"
+   }
   },
   {
    "id": "tour_live|游离|王晰B面图景杭州签售自录存档 20211127___P05_游离",
@@ -22299,10 +22277,7 @@
     "measured_by": "场次音频实测",
     "legacy": "archive_stage_tour.json",
     "bandwidth_kbps": null
-   },
-   "low_status": "sub_b1",
-   "low_status_reason": "最低稳定音 <61.0Hz；低音带读数，不进汇总/统计/引用句",
-   "low_status_source": "rule:<61.0Hz"
+   }
   },
   {
    "id": "tour_live||下半场2",
@@ -22334,10 +22309,7 @@
     "measured_by": "场次音频实测",
     "legacy": "archive_stage_tour.json",
     "bandwidth_kbps": null
-   },
-   "low_status": "sub_b1",
-   "low_status_reason": "最低稳定音 <61.0Hz；低音带读数，不进汇总/统计/引用句",
-   "low_status_source": "rule:<61.0Hz"
+   }
   },
   {
    "id": "tour_live|上半场|【王晰】2020全国个人巡回音乐会-南宁站 全程__P01_上半场",
@@ -22372,10 +22344,7 @@
     "measured_by": "场次音频实测",
     "legacy": "archive_stage_tour.json",
     "bandwidth_kbps": null
-   },
-   "low_status": "sub_b1",
-   "low_status_reason": "最低稳定音 <61.0Hz；低音带读数，不进汇总/统计/引用句",
-   "low_status_source": "rule:<61.0Hz"
+   }
   },
   {
    "id": "tour_live|静止了的夜晚|未知20190821_BV1i4411d7MJ",
@@ -22410,10 +22379,7 @@
     "measured_by": "场次音频实测",
     "legacy": "archive_stage_tour.json",
     "bandwidth_kbps": 130
-   },
-   "low_status": "invalid",
-   "low_status_reason": "58.2×3≈174.6Hz（F3）1/3 次谐波；A#1 读数作废，不进统计/引用句",
-   "low_status_source": "sub_b1_exclusions.json"
+   }
   },
   {
    "id": "tour_live|静止了的夜晚|签唱会20190414_BV1M4411w735",
@@ -22448,10 +22414,7 @@
     "measured_by": "场次音频实测",
     "legacy": "archive_stage_tour.json",
     "bandwidth_kbps": 96
-   },
-   "low_status": "invalid",
-   "low_status_reason": "58.2×3≈174.6Hz（F3）1/3 次谐波；A#1 读数作废，不进统计/引用句",
-   "low_status_source": "sub_b1_exclusions.json"
+   }
   },
   {
    "id": "tour_live|BV1YF411b7G5|B面图景杭州签唱20211127__BV1YF411b7G5",
@@ -22483,10 +22446,7 @@
     "measured_by": "场次音频实测",
     "legacy": "archive_stage_tour.json",
     "bandwidth_kbps": null
-   },
-   "low_status": "sub_b1",
-   "low_status_reason": "最低稳定音 <61.0Hz；低音带读数，不进汇总/统计/引用句",
-   "low_status_source": "rule:<61.0Hz"
+   }
   },
   {
    "id": "tour_live|如果云知道+云一定知道|王晰“歌颂”个人巡回音乐会杭州站__BV1Va4__P11_如果云知道+云一定知道",
@@ -22521,10 +22481,7 @@
     "measured_by": "场次音频实测",
     "legacy": "archive_stage_tour.json",
     "bandwidth_kbps": null
-   },
-   "low_status": "sub_b1",
-   "low_status_reason": "最低稳定音 <61.0Hz；低音带读数，不进汇总/统计/引用句",
-   "low_status_source": "rule:<61.0Hz"
+   }
   },
   {
    "id": "tour_live|亲爱的中国，我的爱|未知20190512_BV164411h7YC",
@@ -22559,10 +22516,7 @@
     "measured_by": "场次音频实测",
     "legacy": "archive_stage_tour.json",
     "bandwidth_kbps": 130
-   },
-   "low_status": "sub_b1",
-   "low_status_reason": "最低稳定音 <61.0Hz；低音带读数，不进汇总/统计/引用句",
-   "low_status_source": "rule:<61.0Hz"
+   }
   },
   {
    "id": "tour_live|全部歌曲合在一个视频里了|【王晰】五巡首场杭州 全部歌曲 自录202412__P01_全部歌曲合在一个视频里了",
@@ -22594,10 +22548,7 @@
     "measured_by": "场次音频实测",
     "legacy": "archive_stage_tour.json",
     "bandwidth_kbps": null
-   },
-   "low_status": "sub_b1",
-   "low_status_reason": "最低稳定音 <61.0Hz；低音带读数，不进汇总/统计/引用句",
-   "low_status_source": "rule:<61.0Hz"
+   }
   },
   {
    "id": "tour_live|上半场|王晰个人音乐会六巡《回》广州站__BV1ZX4d__P01_上半场",
@@ -22629,10 +22580,7 @@
     "measured_by": "场次音频实测",
     "legacy": "archive_stage_tour.json",
     "bandwidth_kbps": null
-   },
-   "low_status": "sub_b1",
-   "low_status_reason": "最低稳定音 <61.0Hz；低音带读数，不进汇总/统计/引用句",
-   "low_status_source": "rule:<61.0Hz"
+   }
   },
   {
    "id": "tour_live|下沉|未知20210409_BV1L5411c74z",
@@ -22667,10 +22615,7 @@
     "measured_by": "场次音频实测",
     "legacy": "archive_stage_tour.json",
     "bandwidth_kbps": 130
-   },
-   "low_status": "sub_b1",
-   "low_status_reason": "最低稳定音 <61.0Hz；低音带读数，不进汇总/统计/引用句",
-   "low_status_source": "rule:<61.0Hz"
+   }
   },
   {
    "id": "tour_live|王晰三巡鄂尔多斯全场上|王晰三巡鄂尔多斯站全场__BV1XU4y1i7s__P01_王晰三巡鄂尔多斯全场上",
@@ -22705,10 +22650,7 @@
     "measured_by": "场次音频实测",
     "legacy": "archive_stage_tour.json",
     "bandwidth_kbps": null
-   },
-   "low_status": "sub_b1",
-   "low_status_reason": "最低稳定音 <61.0Hz；低音带读数，不进汇总/统计/引用句",
-   "low_status_source": "rule:<61.0Hz"
+   }
   },
   {
    "id": "tour_live|哑光|王晰B面图景杭州签售自录存档 20211127___P03_哑光",
@@ -43876,10 +43818,7 @@
    "provenance": {
     "measured_by": "批量专辑音域（QQ 源 OST/单曲）",
     "legacy": "专辑音域汇总.json"
-   },
-   "low_status": "sub_b1",
-   "low_status_reason": "最低稳定音 <61.0Hz；低音带读数，不进汇总/统计/引用句",
-   "low_status_source": "rule:<61.0Hz"
+   }
   },
   {
    "id": "single|小丈夫",
@@ -44122,10 +44061,7 @@
    "provenance": {
     "measured_by": "批量专辑音域（QQ 源 OST/单曲）",
     "legacy": "专辑音域汇总.json"
-   },
-   "low_status": "sub_b1",
-   "low_status_reason": "最低稳定音 <61.0Hz；低音带读数，不进汇总/统计/引用句",
-   "low_status_source": "rule:<61.0Hz"
+   }
   },
   {
    "id": "single|无畏",
@@ -44314,10 +44250,7 @@
    "provenance": {
     "measured_by": "批量专辑音域（QQ 源 OST/单曲）",
     "legacy": "专辑音域汇总.json"
-   },
-   "low_status": "sub_b1",
-   "low_status_reason": "最低稳定音 <61.0Hz；低音带读数，不进汇总/统计/引用句",
-   "low_status_source": "rule:<61.0Hz"
+   }
   },
   {
    "id": "single|灯塔",
@@ -44344,10 +44277,7 @@
    "provenance": {
     "measured_by": "批量专辑音域（QQ 源 OST/单曲）",
     "legacy": "专辑音域汇总.json"
-   },
-   "low_status": "sub_b1",
-   "low_status_reason": "最低稳定音 <61.0Hz；低音带读数，不进汇总/统计/引用句",
-   "low_status_source": "rule:<61.0Hz"
+   }
   },
   {
    "id": "single|爱会和海风一起抵达",
@@ -46129,11 +46059,5 @@
     "legacy": "专辑音域汇总.json"
    }
   }
- ],
- "review_20261220": {
-  "status": "in_progress",
-  "review_date": "2026-12-20",
-  "review_record": "data/acoustic_review_20261220.json",
-  "note": "旧 YIN 管线结果：极值与聚合指标暂停现行引用；仅作历史对照；见 acoustic_review_20261220.json"
- }
+ ]
 }
