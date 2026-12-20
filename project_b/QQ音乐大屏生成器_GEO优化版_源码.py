@@ -2566,12 +2566,62 @@ CDN_LOADER = """<script>
     "https://registry.npmmirror.com/echarts/5.4.3/files/dist/echarts.min.js",
     "https://unpkg.com/echarts@5.4.3/dist/echarts.min.js"
   ];
+
+  function installLazyEcharts(){
+    if(!window.echarts || window.echarts.__wxLazyWrapped) return;
+    var real = window.echarts, realInit = real.init.bind(real);
+    real.init = function(el, theme, opts){
+      if(typeof el === 'string') el = document.getElementById(el);
+      if(!el) return realInit(el, theme, opts);
+      var r = el.getBoundingClientRect ? el.getBoundingClientRect() : {top:0,bottom:0,width:1,height:1};
+      var vh = window.innerHeight || document.documentElement.clientHeight || 800;
+      var near = r.width > 0 && r.height > 0 && r.top < vh + 200 && r.bottom > -200;
+      if(near) return realInit(el, theme, opts);
+      var queued = [], realChart = null, made = false, disposed = false, obs = null;
+      function make(){
+        if(made || disposed) return;
+        made = true;
+        realChart = realInit(el, theme, opts);
+        queued.forEach(function(q){
+          if(realChart && typeof realChart[q[0]] === 'function'){
+            try { realChart[q[0]].apply(realChart, q.slice(1)); } catch(e){}
+          }
+        });
+        queued = [];
+      }
+      if('IntersectionObserver' in window){
+        obs = new IntersectionObserver(function(es){
+          if(es.some(function(e){return e.isIntersecting;})){
+            if(obs) obs.disconnect();
+            make();
+          }
+        }, {rootMargin:'150px 0px'});
+        obs.observe(el);
+      } else { setTimeout(make, 120); }
+      var proxy = {
+        setOption:function(){ if(made && realChart) realChart.setOption.apply(realChart, arguments); else queued.push(['setOption'].concat([].slice.call(arguments))); return proxy; },
+        on:function(){ if(made && realChart) realChart.on.apply(realChart, arguments); else queued.push(['on'].concat([].slice.call(arguments))); return proxy; },
+        off:function(){ if(made && realChart) realChart.off.apply(realChart, arguments); else queued.push(['off'].concat([].slice.call(arguments))); return proxy; },
+        resize:function(){ if(made && realChart) realChart.resize.apply(realChart, arguments); },
+        dispose:function(){ disposed = true; if(obs) obs.disconnect(); if(made && realChart) realChart.dispose(); },
+        clear:function(){ if(made && realChart) realChart.clear(); },
+        showLoading:function(){ if(made && realChart) realChart.showLoading(); },
+        hideLoading:function(){ if(made && realChart) realChart.hideLoading(); },
+        dispatchAction:function(){ if(made && realChart) realChart.dispatchAction.apply(realChart, arguments); else queued.push(['dispatchAction'].concat([].slice.call(arguments))); },
+        getOption:function(){ return made && realChart ? realChart.getOption() : {}; },
+        isDisposed:function(){ return disposed; }
+      };
+      return proxy;
+    };
+    real.__wxLazyWrapped = true;
+  }
+
   var i=0;
   function loadNext(){
     if(i>=cdns.length){document.dispatchEvent(new Event("echarts-fail"));return;}
     var s=document.createElement("script");
     s.src=cdns[i++];
-    s.onload=function(){ if(typeof echarts!=='undefined'){document.dispatchEvent(new Event("echarts-ready"));} else {loadNext();} };
+    s.onload=function(){ if(typeof echarts!=='undefined'){ installLazyEcharts(); document.dispatchEvent(new Event("echarts-ready"));} else {loadNext();} };
     s.onerror=loadNext;
     document.head.appendChild(s);
   }
@@ -3241,13 +3291,13 @@ __GEO_SUMMARY__
     <div class="chart-box"><h2 class="chart-title">作品属性走势对比（专辑 vs OST/单曲 vs 其他）</h2><div class="chart-container" id="catChart"></div></div>
   </div>
   <div class="bottom-row">
-    <div class="chart-box"><h2 class="chart-title">近30日异常活跃歌曲</h2><div id="anomalyList" style="padding:10px;max-height:340px;overflow-y:auto;"></div></div>
+    <div class="chart-box"><h2 class="chart-title">近30日异常活跃歌曲</h2><div id="anomalyList" tabindex="0" aria-label="近30日异常活跃歌曲" style="padding:10px;max-height:340px;overflow-y:auto;"></div></div>
     <div class="chart-box"><h2 class="chart-title">综合表现 TOP10（近90日·按属性）</h2>
       <div class="rank-tabs" id="rankTabs"><button data-attr="专辑" class="active">专辑</button><button data-attr="OST/单曲">OST/单曲</button><button data-attr="其他追踪">其他</button></div>
       <div style="max-height:300px;overflow-y:auto;padding:4px;">
-      <table class="rank-table"><thead><tr><th>#</th><th>歌曲</th><th>综合得分</th><th>波动率</th><th>最长连涨</th><th>发行日期</th><th>属性</th></tr></thead><tbody id="rankBody"></tbody></table>
+      <table class="rank-table" tabindex="0" aria-label="综合表现排行"><thead><tr><th>#</th><th>歌曲</th><th>综合得分</th><th>波动率</th><th>最长连涨</th><th>发行日期</th><th>属性</th></tr></thead><tbody id="rankBody"></tbody></table>
     </div></div>
-    <div class="chart-box"><h2 class="chart-title">监测与归档状态</h2><div class="status-panel">
+    <div class="chart-box"><h2 class="chart-title">监测与归档状态</h2><div class="status-panel" tabindex="0" aria-label="监测与归档状态">
 __STATUS_INFO__
     </div></div>
   </div>
@@ -4800,10 +4850,10 @@ else{
 
 <div id="arch-mount" style="max-width:1200px;margin:18px auto;padding:0 14px;background:#fff;border:1px solid #e3e6ef;border-radius:10px;box-shadow:0 1px 4px rgba(0,0,0,.06)">
     <h2 style="font-size:18px;margin:0 0 4px">📚 数字档案 · 口径与年度卡</h2>
-    <div style="font-size:11.5px;color:#8892a6;margin-bottom:10px">分层：2023+ 定量（追踪曲目池日均，带均值/中位）；2007-2022 定性。数据源：<code>data/archive_baseline.json</code> + <code>data/archive_digest.json</code>（由 generate_year_cards.py 确定性生成，可复算）</div>
+    <div style="font-size:11.5px;color:#5f6878;margin-bottom:10px">分层：2023+ 定量（追踪曲目池日均，带均值/中位）；2007-2022 定性。数据源：<code>data/archive_baseline.json</code> + <code>data/archive_digest.json</code>（由 generate_year_cards.py 确定性生成，可复算）</div>
     <div id="arch-body" style="font-size:13px;color:#333">加载中…</div>
   </div>
-  <script id="arch-loader">
+  <script id="arch-loader" type="text/plain">
   (function(){
     // 顺序尝试两个基址：先按页面所在位置取正确路径，取不到才试另一个（不再并发探测 → 消除 404 噪音）
     var P = (location.href.indexOf('/dashboard/') >= 0 ? '../data/' : 'data/');
@@ -4827,7 +4877,7 @@ else{
           h += '<b>📐 口径：</b>' + (bl['口径'] || '') + ' · 区间 ' + ((bl['区间']||[]).join(' ~ ')) + '<br>';
           var ann = (bl['annual']||[]).slice(-5);
           h += '<b>年度池日均：</b>' + ann.map(function(a){ return a.year + ' ' + a.mean; }).join(' · ') + '<br>';
-          h += '<span style="color:#8892a6">' + (bl['注意'] || '') + '（源：' + (bl['源'] || '') + '）</span>';
+          h += '<span style="color:#5f6878">' + (bl['注意'] || '') + '（源：' + (bl['源'] || '') + '）</span>';
           h += '</div>';
         }
         if (dg && dg['years'] && dg['years'].length) {
@@ -4836,10 +4886,10 @@ else{
             return '<tr><td style="padding:2px 8px 2px 0"><b>' + y['year'] + '</b></td>' +
               '<td style="padding:2px 8px;color:#5a6b8c;font-size:11.5px">' + (y['stage'] || '') + '</td>' +
               '<td style="padding:2px 8px;text-align:right">' + (y['index_mean'] !== null && y['index_mean'] !== undefined ? y['index_mean'] : '—') + '</td>' +
-              '<td style="padding:2px 0 2px 8px;font-size:11px;color:#8a94ab">' + tag + '</td></tr>';
+              '<td style="padding:2px 0 2px 8px;font-size:11px;color:#5f6878">' + tag + '</td></tr>';
           }).join('');
-          h += '<table style="width:100%;border-collapse:collapse;font-size:12.5px"><thead><tr style="color:#8892a6;font-size:11px;text-align:left"><th style="padding:2px 8px 2px 0">年份</th><th>阶段</th><th style="text-align:right">指数日均</th><th style="padding-left:8px">类型</th></tr></thead><tbody>' + rows + '</tbody></table>';
-          h += '<div style="font-size:11px;color:#8892a6;margin-top:6px">年度卡全文（含事件/原话/出处）在 <code>档案卡/年度/*.md</code>；本层为展示摘要。</div>';
+          h += '<table style="width:100%;border-collapse:collapse;font-size:12.5px"><thead><tr style="color:#5f6878;font-size:11px;text-align:left"><th style="padding:2px 8px 2px 0">年份</th><th>阶段</th><th style="text-align:right">指数日均</th><th style="padding-left:8px">类型</th></tr></thead><tbody>' + rows + '</tbody></table>';
+          h += '<div style="font-size:11px;color:#5f6878;margin-top:6px">年度卡全文（含事件/原话/出处）在 <code>档案卡/年度/*.md</code>；本层为展示摘要。</div>';
         }
         box.innerHTML = h;
       });
@@ -4851,7 +4901,7 @@ else{
         var cards = pp.cards.map(function(c){
           var tags = (c.tags||[]).map(function(t){ return '<span style="background:#fdecea;color:#c0392b;border-radius:10px;padding:0 8px;font-size:11px">#' + t + '</span>'; }).join(' ');
           return '<div style="background:#fff;border:1px solid #eee;border-radius:8px;padding:8px 12px;margin-top:8px">' +
-            '<b style="font-size:13px">' + c.title + '</b> <span style="font-size:11px;color:#8a94ab">' + (c.dim||'') + '</span><br>' +
+            '<b style="font-size:13px">' + c.title + '</b> <span style="font-size:11px;color:#5f6878">' + (c.dim||'') + '</span><br>' +
             '<div style="font-size:12px;color:#555;margin-top:3px;line-height:1.6">' + (c.contradiction||'') + '</div>' +
             (tags ? '<div style="margin-top:5px">' + tags + '</div>' : '') + '</div>';
         }).join('');
@@ -4866,10 +4916,10 @@ else{
         if (!vv || !vv.songs || !vv.songs.length) return;
         var rows = vv.songs.map(function(s){
           var b1 = s.lowest_note.indexOf('B1') === 0;
-          return '<tr' + (b1 ? ' style="background:#fff7e6"' : '') + '><td style="padding:2px 8px 2px 0"><b style="' + (b1?'color:#b8860b':'color:#1a2a55') + '">' + s.lowest_note + '</b></td>' +
+          return '<tr' + (b1 ? ' style="background:#fff7e6"' : '') + '><td style="padding:2px 8px 2px 0"><b style="' + (b1?'color:#8a6508':'color:#1a2a55') + '">' + s.lowest_note + '</b></td>' +
             '<td style="padding:2px 8px;color:#5a6b8c">' + s.lowest_hz.toFixed(1) + ' Hz</td>' +
             '<td style="padding:2px 8px">' + s.name + '</td>' +
-            '<td style="padding:2px 0 2px 8px;font-size:11px;color:#8a94ab">' + (s.trust||'') + '</td></tr>';
+            '<td style="padding:2px 0 2px 8px;font-size:11px;color:#5f6878">' + (s.trust||'') + '</td></tr>';
         }).join('');
         var concl = vv.conclusion || {};
         var auth = vv.authority || {};
@@ -4878,7 +4928,7 @@ else{
           '<div style="font-size:12px;color:#555;margin-top:4px;line-height:1.7">' +
           '<b>低音主区 ' + (concl.main_range||'') + '</b>，' + (concl.below_e2||'') + '。<br>' +
           (concl.note||'') + '</div>' +
-          '<table style="width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px"><thead><tr style="color:#8892a6;font-size:11px;text-align:left"><th style="padding:2px 8px 2px 0">最低音</th><th>频率</th><th>曲目</th><th>口径</th></tr></thead><tbody>' + rows + '</tbody></table>';
+          '<table style="width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px"><thead><tr style="color:#5f6878;font-size:11px;text-align:left"><th style="padding:2px 8px 2px 0">最低音</th><th>频率</th><th>曲目</th><th>口径</th></tr></thead><tbody>' + rows + '</tbody></table>';
         if (auth && Object.keys(auth).length) {
           h3 += '<div style="margin-top:8px;font-size:12px;color:#555;line-height:1.7;background:#fff8f0;border:1px solid #f0e0c8;border-radius:6px;padding:8px 12px">' +
             '<b>权威背书：</b><br>';
@@ -4953,7 +5003,7 @@ else{
   }).catch(function(){ var h=document.getElementById('indexRankList'); if(h) h.textContent='暂无数据'; });
 })();
 </script>
-<script>
+<script type="text/plain" id="pdDataScript">
 (function(){
   'use strict';
   var body=document.getElementById('pdBody');
@@ -5024,7 +5074,7 @@ else{
 })();
 </script>
 
-<script>
+<script type="text/plain" id="pdChangesScript">
 (function(){
   'use strict';
   var host=document.getElementById('pdChanges'); if(!host) return;
@@ -5061,11 +5111,11 @@ else{
         h+='</div>';
         if(!rows.length){h+='<p style="color:#8fa0bb">暂无可比数据。</p>';}
         else if(pl==='netease'){
-          h+='<table><thead><tr><th>#</th><th>歌曲</th><th>当前热度</th><th>热度变化</th><th>评论新增</th></tr></thead><tbody>';
+          h+='<table tabindex="0" aria-label="平台内变化-网易云"><thead><tr><th>#</th><th>歌曲</th><th>当前热度</th><th>热度变化</th><th>评论新增</th></tr></thead><tbody>';
           rows.forEach(function(r,i){h+='<tr><td>'+(i+1)+'</td><td>'+esc(r.title)+'</td><td class="num">'+n(r.current.popularity)+'</td><td class="num '+cls(r.delta.popularity)+'">'+delta(r.delta.popularity)+'</td><td class="num '+cls(r.delta.comment_total)+'">'+delta(r.delta.comment_total)+'</td></tr>';});
           h+='</tbody></table>';
         }else{
-          h+='<table><thead><tr><th>#</th><th>歌曲</th><th>收藏新增</th><th>评论新增</th><th>分享新增</th></tr></thead><tbody>';
+          h+='<table tabindex="0" aria-label="平台内变化-汽水"><thead><tr><th>#</th><th>歌曲</th><th>收藏新增</th><th>评论新增</th><th>分享新增</th></tr></thead><tbody>';
           rows.forEach(function(r,i){h+='<tr><td>'+(i+1)+'</td><td>'+esc(r.title)+'</td><td class="num '+cls(r.delta.count_collected)+'">'+delta(r.delta.count_collected)+'</td><td class="num '+cls(r.delta.count_comment)+'">'+delta(r.delta.count_comment)+'</td><td class="num '+cls(r.delta.count_shared)+'">'+delta(r.delta.count_shared)+'</td></tr>';});
           h+='</tbody></table>';
         }
@@ -5082,7 +5132,15 @@ else{
   }).catch(function(){host.innerHTML='<p style="color:#8fa0bb">平台变化数据暂不可用。</p>';});
 })();
 </script>
-</body>
+<script id="dash-lazy-loader">
+(function(){
+  function run(id){var t=document.getElementById(id);if(!t||t.dataset.ran)return;t.dataset.ran='1';var s=document.createElement('script');s.textContent=t.textContent;document.body.appendChild(s);}
+  function whenVisible(id,cb){var el=document.getElementById(id);if(!el||!('IntersectionObserver' in window)){cb();return;}var io=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting;})){io.disconnect();cb();}},{rootMargin:'100px 0px'});io.observe(el);}
+  whenVisible('platformCoveragePart',function(){run('pdDataScript');run('pdChangesScript');});
+  whenVisible('arch-mount',function(){run('arch-loader');});
+})();
+</script>
+<script id="a11y-scroll-enhance">(function(){function mark(){var els=document.querySelectorAll('#anomalyList,.status-panel,.rank-table,.event-ranking,.pdchg-box table,#arch-body table');for(var i=0;i<els.length;i++){var el=els[i];if(!el.hasAttribute('tabindex'))el.setAttribute('tabindex','0');if(!el.hasAttribute('aria-label'))el.setAttribute('aria-label','可滚动数据区域');}}function start(){mark();setTimeout(mark,800);setTimeout(mark,2000);try{new MutationObserver(mark).observe(document.body,{childList:true,subtree:true});}catch(e){}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();})();</script>\n</body>
 </html>
 """
 
