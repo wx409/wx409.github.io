@@ -2570,18 +2570,19 @@ CDN_LOADER = """<script>
   function installLazyEcharts(){
     if(!window.echarts || window.echarts.__wxLazyWrapped) return;
     var real = window.echarts, realInit = real.init.bind(real);
+    function noAnim(c){ try{ var so=c.setOption; c.setOption=function(o){ if(o && typeof o==='object' && o.animation===undefined) o.animation=false; return so.apply(c, arguments); }; }catch(e){} return c; }
     real.init = function(el, theme, opts){
       if(typeof el === 'string') el = document.getElementById(el);
       if(!el) return realInit(el, theme, opts);
       var r = el.getBoundingClientRect ? el.getBoundingClientRect() : {top:0,bottom:0,width:1,height:1};
       var vh = window.innerHeight || document.documentElement.clientHeight || 800;
-      var near = r.width > 0 && r.height > 0 && r.top < vh + 200 && r.bottom > -200;
-      if(near) return realInit(el, theme, opts);
+      var near = r.width > 0 && r.height > 0 && r.top < vh + 20 && r.bottom > -20;
+      if(near) return noAnim(realInit(el, theme, opts));
       var queued = [], realChart = null, made = false, disposed = false, obs = null;
       function make(){
         if(made || disposed) return;
         made = true;
-        realChart = realInit(el, theme, opts);
+        realChart = noAnim(realInit(el, theme, opts));
         queued.forEach(function(q){
           if(realChart && typeof realChart[q[0]] === 'function'){
             try { realChart[q[0]].apply(realChart, q.slice(1)); } catch(e){}
@@ -2669,7 +2670,8 @@ def build_echarts_tag():
             logger.info(f"本地图表库就绪（fallback）: {dst}")
         except Exception as e:
             logger.warning(f"复制本地图表库失败: {e}")
-        return """<script>
+        return """<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<script>
 (function(){
   var cdns=[
     "https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js",
