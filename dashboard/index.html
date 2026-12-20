@@ -103,12 +103,55 @@
     "https://unpkg.com/echarts@5.4.3/dist/echarts.min.js",
     "./echarts.min.js"
   ];
+
+  function installLazyEcharts(){
+    if(!window.echarts || window.echarts.__wxLazyWrapped) return;
+    var real = window.echarts, realInit = real.init.bind(real);
+    function noAnim(c){ try{ var so=c.setOption; c.setOption=function(o){ if(o && typeof o==='object' && o.animation===undefined) o.animation=false; return so.apply(c, arguments); }; }catch(e){} return c; }
+    real.init = function(el, theme, opts){
+      if(typeof el === 'string') el = document.getElementById(el);
+      var io = Object.assign({}, opts || {}, {devicePixelRatio: Math.min(window.devicePixelRatio || 1, 1)});
+      if(!el) return realInit(el, theme, io);
+      var r = el.getBoundingClientRect ? el.getBoundingClientRect() : {top:0,bottom:0,width:1,height:1};
+      var vh = window.innerHeight || document.documentElement.clientHeight || 800;
+      var near = r.width > 0 && r.height > 0 && r.top < vh + 20 && r.bottom > -20;
+      if(near) return noAnim(realInit(el, theme, io));
+      var queued = [], realChart = null, made = false, disposed = false, obs = null;
+      function make(){
+        if(made || disposed) return;
+        made = true;
+        realChart = noAnim(realInit(el, theme, io));
+        queued.forEach(function(q){ if(realChart && typeof realChart[q[0]] === 'function'){ try { realChart[q[0]].apply(realChart, q.slice(1)); } catch(e){} } });
+        queued = [];
+      }
+      if('IntersectionObserver' in window){
+        obs = new IntersectionObserver(function(es){ if(es.some(function(e){return e.isIntersecting;})){ if(obs) obs.disconnect(); make(); } }, {rootMargin:'150px 0px'});
+        obs.observe(el);
+      } else { setTimeout(make, 120); }
+      var proxy = {
+        setOption:function(){ if(made && realChart) realChart.setOption.apply(realChart, arguments); else queued.push(['setOption'].concat([].slice.call(arguments))); return proxy; },
+        on:function(){ if(made && realChart) realChart.on.apply(realChart, arguments); else queued.push(['on'].concat([].slice.call(arguments))); return proxy; },
+        off:function(){ if(made && realChart) realChart.off.apply(realChart, arguments); else queued.push(['off'].concat([].slice.call(arguments))); return proxy; },
+        resize:function(){ if(made && realChart) realChart.resize.apply(realChart, arguments); },
+        dispose:function(){ disposed = true; if(obs) obs.disconnect(); if(made && realChart) realChart.dispose(); },
+        clear:function(){ if(made && realChart) realChart.clear(); },
+        showLoading:function(){ if(made && realChart) realChart.showLoading(); },
+        hideLoading:function(){ if(made && realChart) realChart.hideLoading(); },
+        dispatchAction:function(){ if(made && realChart) realChart.dispatchAction.apply(realChart, arguments); else queued.push(['dispatchAction'].concat([].slice.call(arguments))); },
+        getOption:function(){ return made && realChart ? realChart.getOption() : {}; },
+        isDisposed:function(){ return disposed; }
+      };
+      return proxy;
+    };
+    real.__wxLazyWrapped = true;
+  }
+
   var i=0;
   function loadNext(){
     if(i>=cdns.length){document.dispatchEvent(new Event("echarts-fail"));return;}
     var s=document.createElement("script");
     s.src=cdns[i++];
-    s.onload=function(){ if(typeof echarts!=='undefined'){document.dispatchEvent(new Event("echarts-ready"));} else {loadNext();} };
+    s.onload=function(){ if(typeof echarts!=='undefined'){ installLazyEcharts(); document.dispatchEvent(new Event("echarts-ready"));} else {loadNext();} };
     s.onerror=loadNext;
     document.head.appendChild(s);
   }
