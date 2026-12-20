@@ -155,14 +155,12 @@ def check_llms(net: Net) -> None:
                 return True
         return False
 
-    wants = [
-        ("最低稳定音", f"{alb['lowest']['note']} {alb['lowest']['hz']}Hz"),
-        ("音符内稳定性中位", f"{alb['stability_cents_median']:.0f} 音分"),
-        ("跨度中位", f"{alb['span_median_octaves']:.2f}"),
-        ("指数覆盖", f"{cal['index_days']} 天"),
-    ]
-    for label, val in wants:
-        check(f"llms.txt 硬数据表「{label}」= {val}", True, row_has(label, val))
+    # 2026-12-20 v1.0 严格限用版：旧最低/最高/聚合不再作为现行 llms 硬数据；
+    # 只核验 v1.0 复核提示、触达候选限定与仍在维护的指数覆盖天数。
+    check("llms.txt 含 v1.0 声学复核提示", True, "声学数据复核提示（2026-12-20）" in text)
+    check("llms.txt 含 B1 触达候选限定", True, ("61.5–61.9Hz" in text and "低音触达候选" in text and "不列稳定音" in text))
+    check("llms.txt 含 F5 区候选约 703Hz", True, ("703Hz" in text and "待复核" in text))
+    check("llms.txt 指数覆盖", True, row_has("指数覆盖", f"{cal['index_days']} 天"))
     # 纪律段必须在（引用音域数字前必读）
     for must in ("三级读数制度", "局限性声明"):
         check(f"llms.txt 含「{must}」", True, must in text)

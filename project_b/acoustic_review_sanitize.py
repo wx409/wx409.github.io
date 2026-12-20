@@ -160,8 +160,9 @@ def main():
         note = ("# 声学数据复核提示（2026-12-20）\n\n"
                 "旧版 YIN 管线的录音室最低稳定音 B1、最高稳定音 F5 及跨度/稳定性/颤音等聚合指标已暂停现行引用；"
                 "《多听有益》约 B1（61.5–61.9Hz）仅列低音触达候选，不列稳定音；"
+                "《带着一颗好心去流浪》约 F5 区 703Hz 仅列短时高音候选，不列最高稳定音（待复核）；"
                 "旧《静止了的夜晚》《渔光曲》《知晓》B1 与厦门《跟着你到天边》B1 已撤回/否决。"
-                "复核记录见 https://wx409.github.io/data/acoustic_review_20261220.json 。\n\n")
+                "现行入口 https://wx409.github.io/acoustic-v1.html ；复核记录见 https://wx409.github.io/data/acoustic_review_20261220.json 。\n\n")
         if "声学数据复核提示（2026-12-20）" not in t:
             lines = t.splitlines(True)
             if lines and lines[0].startswith("#"):
