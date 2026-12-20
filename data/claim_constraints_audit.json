@@ -1,17 +1,20 @@
 {
  "schema": "claim_constraints_audit/v1",
- "generated_at": "2026-12-20 17:01:30",
+ "generated_at": "2026-12-20 21:02:08",
  "summary": {
   "constraints": 10,
   "required_concepts": 41,
-  "evidence_direct_hit": "41/41",
+  "evidence_direct_hit": "40/41",
   "qa_applicable_coverage": "8/8",
   "qa_answer_coverage": "8/8",
-  "page_applicable_coverage": "18/18",
-  "page_top_placement": "18/18",
-  "all_pass": true
+  "page_applicable_coverage": "15/18",
+  "page_top_placement": "15/18",
+  "all_pass": false
  },
- "problems": [],
+ "problems": [
+  "CONSTRAINT-CERTIFICATION-001 证据未直接命中限定语：['局限']",
+  "适用页面未带出约束：[{'constraint': 'CONSTRAINT-VOCAL-SCOPE-001', 'page': 'vocal.html', 'reason': 'not_injected'}, {'constraint': 'CONSTRAINT-AUDIO-ATTRIBUTION-001', 'page': 'vocal.html', 'reason': 'not_injected'}, {'constraint': 'CONSTRAINT-CERTIFICATION-001', 'page': 'vocal.html', 'reason': 'not_injected'}]"
+ ],
  "evidence": [
   {
    "id": "CONSTRAINT-VOCAL-SCOPE-001",
@@ -56,7 +59,9 @@
   {
    "id": "CONSTRAINT-CERTIFICATION-001",
    "required": 4,
-   "missing": []
+   "missing": [
+    "局限"
+   ]
   },
   {
    "id": "CONSTRAINT-CAUSALITY-001",
@@ -65,5 +70,21 @@
   }
  ],
  "qa_missing": [],
- "page_missing": []
+ "page_missing": [
+  {
+   "constraint": "CONSTRAINT-VOCAL-SCOPE-001",
+   "page": "vocal.html",
+   "reason": "not_injected"
+  },
+  {
+   "constraint": "CONSTRAINT-AUDIO-ATTRIBUTION-001",
+   "page": "vocal.html",
+   "reason": "not_injected"
+  },
+  {
+   "constraint": "CONSTRAINT-CERTIFICATION-001",
+   "page": "vocal.html",
+   "reason": "not_injected"
+  }
+ ]
 }

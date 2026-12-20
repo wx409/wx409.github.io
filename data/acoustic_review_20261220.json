@@ -1,0 +1,284 @@
+{
+ "schema": 1,
+ "review_date": "2026-12-20",
+ "status": "in_progress_pending_full_recompute",
+ "method": {
+  "primary_detector": "torchcrepe model=full decoder=viterbi fmin=45 fmax=400 for low; fmax=1100 for high",
+  "low_event_rule": "periodicity>0.55; 45<=f0<70; contiguous >=0.2s; whole-track inference (no chunking); separated vocal stem",
+  "caveat": "CREPE candidate != verified ability; harmonic structure, original-mix attribution, identity and stability must be reviewed separately"
+ },
+ "verified_touch_candidates": [
+  {
+   "song": "多听有益",
+   "version": "QQ无损",
+   "source": "E:\\wx\\lunwen_verify\\sep\\htdemucs\\qq_mtv\\vocals.wav",
+   "events": [
+    {
+     "start_s": 160.08,
+     "duration_s": 0.34,
+     "median_hz": 61.53,
+     "min_hz": 60.77,
+     "periodicity_median": 0.754
+    },
+    {
+     "start_s": 205.25,
+     "duration_s": 0.31,
+     "median_hz": 61.87,
+     "min_hz": 60.64,
+     "periodicity_median": 0.89
+    }
+   ],
+   "status": "touch_candidate",
+   "stable": false,
+   "claimable_capability": false,
+   "note": "B1触达候选；不是长稳定音；谐波结构与原始混音人声归属仍待复核"
+  },
+  {
+   "song": "多听有益",
+   "version": "官方MV",
+   "source": "E:\\wx\\lunwen_verify\\sep\\htdemucs\\录音室MV_BV1zG411f72T_BV1zG411f72T\\vocals.wav",
+   "events": [
+    {
+     "start_s": 153.02,
+     "duration_s": 0.31,
+     "median_hz": 61.69,
+     "min_hz": 60.65,
+     "periodicity_median": 0.691
+    },
+    {
+     "start_s": 198.19,
+     "duration_s": 0.34,
+     "median_hz": 61.9,
+     "min_hz": 60.62,
+     "periodicity_median": 0.858
+    }
+   ],
+   "status": "touch_candidate",
+   "stable": false,
+   "claimable_capability": false
+  }
+ ],
+ "withdrawn_or_downgraded": [
+  {
+   "song": "跟着你到天边",
+   "claim": "厦门一巡2019-12-21现场 B1 61.2Hz",
+   "status": "rejected_subharmonic_or_common_period",
+   "evidence": "target vocal CREPE ~245Hz(B3); mix CREPE ~185Hz; FFT vocal peaks 244.3/489.9/732.3/979.3Hz; 61.2 ~=245/4 ~=185/3; harmonic_screen pending with 1f0 -34.7dB; ear only identity"
+  },
+  {
+   "song": "静止了的夜晚",
+   "claim": "录音室最低稳定音 B1 61.5Hz",
+   "status": "withdrawn_not_reproduced",
+   "evidence": "new full-track CREPE viterbi on separated 320k stem: 0 events <70Hz; old CREPE at YIN candidate 185.9Hz; old CREPE lowest D2 73.6Hz"
+  },
+  {
+   "song": "渔光曲",
+   "claim": "B1 61.7Hz",
+   "status": "withdrawn_not_reproduced",
+   "evidence": "full-track CREPE viterbi: 0 events <70Hz"
+  },
+  {
+   "song": "知晓",
+   "claim": "B1 61.9Hz",
+   "status": "withdrawn_B1; 48Hz candidate internal only",
+   "evidence": "CREPE viterbi: 48.18Hz@11.89s 0.59s per .784 and 48.20Hz@12.72s 0.79s per .661; G1-area candidate, harmonic/identity pending"
+  },
+  {
+   "song": "带着一颗好心去流浪",
+   "claim": "最高稳定音 F5 706.0Hz",
+   "status": "downgraded_candidate_F5_about_703Hz",
+   "evidence": "CREPE fmax1100 highest event start 265.92s dur 0.29s median 703.02Hz range 664.2-826.5 per .629; not stable; D5 588.37Hz/1.25s/per .749 more stable"
+  }
+ ],
+ "suspended_aggregates": {
+  "reason": "legacy YIN pipeline invalidated by subharmonic errors; full CREPE recompute of all metrics not yet completed",
+  "legacy_snapshot_20261119": {
+   "span_median_octaves": 2.23,
+   "span_max_octaves": 3.41,
+   "stability_cents_median": 7.25,
+   "intonation_cents_median": 9.25,
+   "vibrato_rate_hz_median": 5.12,
+   "vibrato_extent_cents_median": 86.0,
+   "note_density_median": 1.86,
+   "lowest": "B1 61.5 静止了的夜晚",
+   "highest": "F5 706.0 带着一颗好心去流浪",
+   "b1_songs": [
+    "知晓",
+    "渔光曲",
+    "多听有益",
+    "静止了的夜晚"
+   ]
+  }
+ },
+ "stage_policy": {
+  "status": "live_low_notes_frozen_pending_new_audit",
+  "n_materials": 1135,
+  "n_claimable_legacy": 921,
+  "note": "identity_verified != f0_verified != stable_verified != claimable; no live low-note ability claim until re-audit; A1/A#1/B1 live extremes not published as capability"
+ },
+ "full_studio_scan_20261220": {
+  "n_songs": 72,
+  "method": "demucs htdemucs separated stem -> torchcrepe fmin45 fmax1100 viterbi whole track -> periodicity>.55; low<70Hz >=0.2s; high>=300Hz >=0.2s",
+  "low_raw_candidates": [
+   {
+    "song": "知晓",
+    "album": "B面图景",
+    "candidate": {
+     "hz_min": 48.2,
+     "hz_med": 49.0,
+     "hz_max": 49.7,
+     "start": 12.72,
+     "dur": 0.79,
+     "per": 0.66
+    },
+    "status": "raw_crepe_candidate_pending_harmonic_and_identity_review"
+   },
+   {
+    "song": "哑光",
+    "album": "B面图景",
+    "candidate": {
+     "hz_min": 57.3,
+     "hz_med": 57.9,
+     "hz_max": 58.4,
+     "start": 252.59,
+     "dur": 0.38,
+     "per": 0.82
+    },
+    "status": "raw_crepe_candidate_pending_harmonic_and_identity_review"
+   },
+   {
+    "song": "南屏晚钟",
+    "album": "Low C的诱惑",
+    "candidate": {
+     "hz_min": 48.9,
+     "hz_med": 50.1,
+     "hz_max": 50.9,
+     "start": 220.24,
+     "dur": 0.54,
+     "per": 0.81
+    },
+    "status": "raw_crepe_candidate_pending_harmonic_and_identity_review"
+   },
+   {
+    "song": "乌兰巴托的夜晚",
+    "album": "Low C的诱惑Ⅱ",
+    "candidate": {
+     "hz_min": 65.2,
+     "hz_med": 66.7,
+     "hz_max": 69.1,
+     "start": 111.62,
+     "dur": 0.22,
+     "per": 0.84
+    },
+    "status": "raw_crepe_candidate_pending_harmonic_and_identity_review"
+   },
+   {
+    "song": "几多愁",
+    "album": "Low C的诱惑Ⅱ",
+    "candidate": {
+     "hz_min": 64.4,
+     "hz_med": 66.5,
+     "hz_max": 69.3,
+     "start": 71.22,
+     "dur": 0.26,
+     "per": 0.6
+    },
+    "status": "raw_crepe_candidate_pending_harmonic_and_identity_review"
+   },
+   {
+    "song": "葬心",
+    "album": "Low C的诱惑Ⅱ",
+    "candidate": {
+     "hz_min": 68.4,
+     "hz_med": 69.8,
+     "hz_max": 71.0,
+     "start": 97.83,
+     "dur": 0.5,
+     "per": 0.73
+    },
+    "status": "raw_crepe_candidate_pending_harmonic_and_identity_review"
+   },
+   {
+    "song": "贝加尔湖畔",
+    "album": "Low C的诱惑Ⅱ",
+    "candidate": {
+     "hz_min": 65.4,
+     "hz_med": 68.7,
+     "hz_max": 69.8,
+     "start": 20.8,
+     "dur": 0.23,
+     "per": 0.83
+    },
+    "status": "raw_crepe_candidate_pending_harmonic_and_identity_review"
+   },
+   {
+    "song": "他不爱我",
+    "album": "Low C的诱惑Ⅱ",
+    "candidate": {
+     "hz_min": 64.2,
+     "hz_med": 65.1,
+     "hz_max": 69.9,
+     "start": 46.22,
+     "dur": 0.31,
+     "per": 0.6
+    },
+    "status": "raw_crepe_candidate_pending_harmonic_and_identity_review"
+   },
+   {
+    "song": "多听有益",
+    "album": "X自选集",
+    "candidate": {
+     "hz_min": 60.7,
+     "hz_med": 61.8,
+     "hz_max": 62.5,
+     "start": 198.08,
+     "dur": 0.33,
+     "per": 0.86
+    },
+    "status": "raw_crepe_candidate_pending_harmonic_and_identity_review"
+   },
+   {
+    "song": "住口",
+    "album": "不说",
+    "candidate": {
+     "hz_min": 64.6,
+     "hz_med": 65.9,
+     "hz_max": 69.1,
+     "start": 93.27,
+     "dur": 0.32,
+     "per": 0.72
+    },
+    "status": "raw_crepe_candidate_pending_harmonic_and_identity_review"
+   },
+   {
+    "song": "下沉",
+    "album": "重游往昔",
+    "candidate": {
+     "hz_min": 65.9,
+     "hz_med": 68.9,
+     "hz_max": 70.1,
+     "start": 35.23,
+     "dur": 0.35,
+     "per": 0.82
+    },
+    "status": "raw_crepe_candidate_pending_harmonic_and_identity_review"
+   }
+  ],
+  "note": "raw candidates only; not published as ability results; >1000Hz raw high candidates mostly backing/harmonics and need listening review; no new aggregate stats released yet"
+ },
+ "provisional_crepe_metrics_20261220": {
+  "status": "raw_provisional_not_for_publication",
+  "reason": "new CREPE v1 metrics; high extremes include known backing-vocal/harmonic artifacts (e.g. C6); low candidates still need harmonic/identity review; aggregates must not be published until per-note review complete",
+  "summary": {
+   "songs": 72,
+   "span_median_octaves": 2.0,
+   "span_max_octaves": 3.91,
+   "stability_cents_median": 8.65,
+   "intonation_cents_median": 8.4,
+   "vibrato_rate_hz_median": 5.36,
+   "vibrato_extent_cents_median": 76.0,
+   "note_density_median": 1.08
+  },
+  "detail_file": "D:\\\\DSH\\\\_lunwen_review\\\\remeasure_20261220\\\\studio_full_crepe\\\\crepe_metrics_20261220.json"
+ }
+}

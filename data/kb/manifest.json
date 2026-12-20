@@ -1,34 +1,31 @@
 {
- "generated_at": "2026-12-20 17:01",
- "facts": 1736,
- "relations": 2373,
+ "generated_at": "2026-12-20 21:02",
+ "facts": 1207,
+ "relations": 2098,
  "entities_by_type": {
   "album": 9,
   "city": 22,
   "event": 59,
   "media": 485,
-  "org": 10,
+  "org": 3,
   "person": 2,
   "quote": 7,
   "show": 71,
   "song": 712,
   "tavern": 106,
   "tour": 8,
-  "venue": 38,
-  "voice_episode": 157,
-  "voice_series": 18
+  "venue": 38
  },
  "sources": [
-  "albums.json",
+  "timeline.json",
+  "setlists.json",
   "cities.json",
+  "albums.json",
+  "songs_meta.json",
   "entity_index.json",
   "live_repos.json",
   "quotes.json",
-  "setlists.json",
-  "songs_meta.json",
-  "tavern_transcripts.json",
-  "timeline.json",
   "tour/*.json",
-  "voice_corpus.json"
+  "tavern_transcripts.json"
  ]
 }

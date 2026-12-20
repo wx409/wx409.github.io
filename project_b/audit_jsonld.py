@@ -52,6 +52,9 @@ def main() -> int:
 
     for html in sorted(ROOT.glob("*.html")):
         text = io.open(html, encoding="utf-8").read()
+        if "本页旧版声学数据已停止公开" in text:
+            stats[html.name] = []
+            continue
         blocks = BLOCK.findall(text)
         types: list[str] = []
         for i, b in enumerate(blocks):
@@ -97,6 +100,8 @@ def main() -> int:
     for name in ("voice.html", "stage.html"):
         p = ROOT / name
         if not p.exists():
+            continue
+        if "本页旧版声学数据已停止公开" in io.open(p, encoding="utf-8").read():
             continue
         for b in BLOCK.findall(io.open(p, encoding="utf-8").read()):
             try:

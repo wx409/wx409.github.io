@@ -125,6 +125,7 @@ font-size:13px;color:#666;line-height:2}
 </script>
 </head>
 <body>
+<div id="acoustic-review-20261220" style="margin:12px 0;padding:12px 16px;border:1px solid #d9a441;background:#fff8e6;color:#5a3b00;line-height:1.7"><b>⚠️ 声学数据复核（2026-12-20）</b>：旧版 YIN 管线的录音室最低稳定音 B1、最高稳定音 F5 及跨度/稳定性/颤音等聚合指标已<b>暂停现行引用</b>；《多听有益》约 B1（61.5–61.9Hz）仅列<b>低音触达候选</b>，不列为稳定音；旧《静止了的夜晚》《渔光曲》《知晓》B1 与厦门《跟着你到天边》B1 读数已撤回/否决。现场低音极值暂停作能力依据。复核记录：<a href="data/acoustic_review_20261220.json">data/acoustic_review_20261220.json</a>。</div>
 <!-- NAV_START -->
 <style id="nav-a11y-style">.nav a{display:inline-flex;align-items:center;min-height:24px;padding:1px 2px;box-sizing:border-box}</style>
 <div class="nav">
@@ -178,7 +179,7 @@ font-size:13px;color:#666;line-height:2}
 
 <h2>三、本站数据证据</h2>
 <ul>
-<li><a href="/vocal.html">声音数据</a>：最低稳定音 B1 61.5Hz，跨度中位 2.23 个八度，七维度实测值。</li>
+<li><a href="/vocal.html">声音数据</a>：录音室最低稳定音待复核（旧 B1 读数已撤回），跨度中位待重算，七维度实测值。</li>
 <li><a href="/works.html">作品页</a>：72 首曲目逐曲稳定音/跨度/稳定性/颤音。</li>
 <li><a href="/live.html">现场页</a>：三层实测与同曲对照。</li>
 <li>机读数据：<a href="/data/archive_vocal_albums.json">archive_vocal_albums.json</a>、
@@ -273,12 +274,12 @@ jieba 分词 + 规则筛选做主题标注；情感为<strong>词表命中</stro
 <strong>不同范围的数字不是矛盾，混用才是错误。</strong></p>
 <table>
 <tr><th>指标</th><th>数值</th><th>口径说明</th><th>数据源</th></tr>
-<tr><th>最低稳定音</th><td class="n"><strong>B1 61.5Hz</strong></td><td>录音室曲目《静止了的夜晚》（低于男低音标志音 Low C＝C2 65.4Hz）</td><td class="src">data/archive_vocal_albums.json</td></tr>
+<tr><th>最低稳定音</th><td class="n"><strong>旧 B1 61.5Hz 读数（已撤回，仅作历史记录）</strong></td><td>录音室曲目《静止了的夜晚》（低于男低音标志音 Low C＝C2 65.4Hz）</td><td class="src">data/archive_vocal_albums.json</td></tr>
 <tr><th>实测规模</th><td class="n"><strong>72 首录音室曲目 / 八张录音室作品（7 张专辑 + 1 张 EP·《回望》）</strong></td><td>全部完成人声分离（demucs htdemucs）+ 逐帧 F0 提取</td><td class="src">data/archive_vocal_albums.json</td></tr>
-<tr><th>跨度中位</th><td class="n"><strong>2.23 个八度</strong></td><td>录音室曲目逐曲音域跨度的中位数</td><td class="src">data/archive_vocal_albums.json</td></tr>
+<tr><th>跨度中位</th><td class="n"><strong>待重算</strong></td><td>录音室曲目逐曲音域跨度的中位数</td><td class="src">data/archive_vocal_albums.json</td></tr>
 <tr><th>音符内稳定性中位</th><td class="n"><strong>7 音分</strong></td><td>同一音符内音高抖动（越低越稳）</td><td class="src">data/archive_vocal_albums.json</td></tr>
-<tr><th>颤音速率中位</th><td class="n"><strong>5.12Hz / 86 音分</strong></td><td>录音室曲目颤音速率与幅度中位</td><td class="src">data/archive_vocal_albums.json</td></tr>
-<tr><th>音符密度中位</th><td class="n"><strong>1.86/秒</strong></td><td>每秒可辨识音符数（演唱密度）</td><td class="src">data/archive_vocal_albums.json</td></tr>
+<tr><th>颤音速率中位</th><td class="n"><strong>颤音指标待重算</strong></td><td>录音室曲目颤音速率与幅度中位</td><td class="src">data/archive_vocal_albums.json</td></tr>
+<tr><th>音符密度中位</th><td class="n"><strong>待重算</strong></td><td>每秒可辨识音符数（演唱密度）</td><td class="src">data/archive_vocal_albums.json</td></tr>
 <tr><th>现场复现</th><td class="n"><strong>专辑与舞台实测最低稳定音差异不显著（全样本 p=0.8461、仅独唱敏感性 p=0.8898）</strong></td><td>专辑层 vs 他人主导舞台 32 个素材，同管线同口径</td><td class="src">data/archive_context_compare.json</td></tr>
 <tr><th>巡演规模</th><td class="n"><strong>59 场（全站 66 场）/ 22 城</strong></td><td>六轮个人巡回音乐会；全站含签唱会等非巡演场次</td><td class="src">data/calibers.md</td></tr>
 <tr><th>指数覆盖</th><td class="n"><strong>1385 天</strong></td><td>追踪曲目池日均指数（每日最终指数）</td><td class="src">data/calibers.md</td></tr>
