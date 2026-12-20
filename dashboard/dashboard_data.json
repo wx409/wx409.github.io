@@ -1,14 +1,14 @@
 {
-  "timestamp": "2026-12-20 12:21",
-  "total": 318618,
+  "timestamp": "2026-12-20 13:16",
+  "total": 318619,
   "success": 59057,
   "complete_rate": 18.5,
   "index_rate": 18.5,
   "active_rate": 52.5,
   "total_songs": 733,
   "active_songs": 385,
-  "link_uids": 649,
-  "name_uids": 84,
+  "link_uids": 650,
+  "name_uids": 83,
   "tracked_links": 733,
   "time_labels": [
     "2023-01",
@@ -158,7 +158,7 @@
     255,
     292,
     613,
-    600
+    601
   ],
   "listener_ratio_trend": [
     2.3,
@@ -184,7 +184,7 @@
     35.1,
     21.8,
     11.2,
-    6.6
+    6.7
   ],
   "listener_labels": [
     "2025-01",
@@ -63852,6 +63852,27 @@
         {
           "k": "有效记录天数",
           "v": "34 天"
+        }
+      ]
+    },
+    {
+      "uid": "L:002uuII942YBG0",
+      "name": "第二道光（版本2）",
+      "attr": "其他追踪",
+      "release": "-",
+      "latest": 0,
+      "mean30": 0,
+      "peak": 0,
+      "lifecycle": "",
+      "score": "",
+      "streak": "",
+      "points": [],
+      "best_rank": null,
+      "active_days": 0,
+      "profile": [
+        {
+          "k": "有效记录天数",
+          "v": "0 天"
         }
       ]
     },
@@ -153754,7 +153775,7 @@
     ],
     "values": [
       160.0,
-      135.9,
+      144.8,
       114.2
     ],
     "spring": [
@@ -153800,8 +153821,70 @@
     ]
   },
   "new_track_trend": {
-    "labels": [],
-    "values": []
+    "labels": [
+      "11-21",
+      "11-22",
+      "11-23",
+      "11-24",
+      "11-25",
+      "11-26",
+      "11-27",
+      "11-28",
+      "11-29",
+      "11-30",
+      "12-01",
+      "12-02",
+      "12-03",
+      "12-04",
+      "12-05",
+      "12-06",
+      "12-07",
+      "12-08",
+      "12-09",
+      "12-10",
+      "12-11",
+      "12-12",
+      "12-13",
+      "12-14",
+      "12-15",
+      "12-16",
+      "12-17",
+      "12-18",
+      "12-19",
+      "12-20"
+    ],
+    "values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+    ]
   },
   "timeline_narrative": [
     {
@@ -161718,7 +161801,7 @@
     }
   ],
   "daily_new_today": [],
-  "last_update": "2026-12-20 12:21",
+  "last_update": "2026-12-20 13:16",
   "today_batches": 1385,
   "daily_new_records": 0,
   "recent_7days": [
@@ -161776,22 +161859,22 @@
   },
   "lineage": {
     "nonsong_filtered": {
-      "rows": 0,
+      "rows": 132,
       "pct": 0.0
     },
     "excel_files": {
-      "total": 5401,
-      "success": 5401,
+      "total": 5402,
+      "success": 5402,
       "failed": []
     },
     "link_registry": 10754,
     "intraday_merged": {
-      "before": 2346158,
-      "after": 329178
+      "before": 2346758,
+      "after": 329179
     },
     "index_calibration": {
       "rows": 43304,
-      "total": 329178,
+      "total": 329179,
       "pct": 13.2
     },
     "wangxi_filter": {
@@ -161799,9 +161882,9 @@
       "rule": "独唱非王晰删；合唱不含王晰删；无歌手信息保留"
     },
     "dataset": {
-      "records": 318618,
+      "records": 318619,
       "date_range": "2023-01-01 ~ 2026-12-20",
-      "tracked_uids": 1067
+      "tracked_uids": 1068
     },
     "lifecycle_dist": {
       "上升期": 9,
@@ -162068,7 +162151,7 @@
     ]
   },
   "analysis": {
-    "generated_at": "2026-12-20 12:21",
+    "generated_at": "2026-12-20 13:16",
     "overview": "共 100 场活动 / 3237 个歌曲观测，正涨幅 1319（41%），显著带动≥20% 占 13%，平均 +0.4%、中位 -3.7%。",
     "morph_best": "歌舞剧·音乐剧（平均 +20.2%）",
     "morph_worst": "签唱会（平均 -17.5%）",
