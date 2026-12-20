@@ -825,28 +825,49 @@ h2.chart-title{font-size:15px;font-weight:600}
   </section>
   <div class="footer">数据仅供个人研究使用 · 链接身份唯一识别 · 历史趋势分析面板 · 原始数据归档</div>
 </div>
-<script>
-// 数据加载：从独立的 JSON 加载（不再内嵌进 HTML）。
-// 首屏读 dashboard_view.json（同一数据源派生，已剔除页面从不读取的 song_index，约 -660KB）；
-// 读不到时回退到全量 dashboard_data.json，保证渲染逻辑与字段完全不变。
-// 用带时间戳的 URL 绕过 CDN/浏览器缓存，确保每批次数据即时生效。
-// 同步加载保证下方渲染代码（依赖 dashboardData）在就绪后才执行，改动最小、最可靠。
+<script id="dash-data-loader">
 (function(){
-  function fetchJSON(u) {
-    var xhr = new XMLHttpRequest();
-    xhr.open('GET', u, false);            // 同步：阻塞直到数据就绪
-    try {
-      xhr.send(null);
-      if (xhr.status === 200) return JSON.parse(xhr.responseText);
-      console.error('数据加载失败 HTTP ' + xhr.status + ' ' + u);
-    } catch (e) {
-      console.error('数据加载异常: ' + e.message);
-    }
-    return null;
+  function fetchJSONAsync(u){
+    return fetch(u,{cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status+' '+u); return r.json(); });
   }
-  var ts = '?t=' + Date.now();
-  window.dashboardData = fetchJSON('dashboard_view.json' + ts) || fetchJSON('dashboard_data.json' + ts);
-})();
+  function applySummary(sum){
+    try{
+      var s=(sum && sum.summary) || {};
+      var el=document.getElementById('snapTime'); if(el && s.timestamp) el.textContent=s.timestamp;
+      var tb=document.getElementById('todayBatches'); if(tb && s.batch_count) tb.textContent=s.batch_count;
+    }catch(e){}
+  }
+  var ts='?t='+Date.now();
+  window.dashboardSummaryReady = fetchJSONAsync('dashboard_summary.json'+ts).then(function(sum){ window.dashboardSummary=sum; applySummary(sum); return sum; }).catch(function(e){ console.warn('dashboard summary load failed:',e); return null; });
+  window.dashboardDataReady = fetchJSONAsync('dashboard_view.json'+ts)
+    .catch(function(){ return fetchJSONAsync('dashboard_data.json'+ts); })
+    .then(function(d){ window.dashboardData=d; return d; })
+    .catch(function(e){
+      window.dashboardData=null;
+      try{ var fb=document.getElementById('freshnessBar'); if(fb) fb.insertAdjacentHTML('afterend','<div style="color:#ff9f7f;padding:20px;text-align:center;background:rgba(255,159,127,0.08);border:1px solid rgba(255,159,127,0.3);border-radius:12px;margin:20px 0;">数据加载失败，请刷新重试；若持续失败请检查网络。</div>'); }catch(_e){}
+      console.error('dashboard data load failed:',e);
+      throw e;
+    });
+  function runDeferredScripts(){
+    var list=document.querySelectorAll('script[data-after-dash="1"]');
+    function next(i){
+      if(i>=list.length) return;
+      var tpl=list[i];
+      var s=document.createElement('script');
+      if(tpl.getAttribute('data-src')){
+        s.src=tpl.getAttribute('data-src');
+        s.onload=function(){ next(i+1); };
+        s.onerror=function(){ next(i+1); };
+        document.body.appendChild(s);
+      } else {
+        s.textContent=tpl.textContent;
+        document.body.appendChild(s);
+        next(i+1);
+      }
+    }
+    next(0);
+  }
+  function runLegacy(){
 var dashboardData = window.dashboardData || {};
 if (!window.dashboardData) {
   var _fb = document.getElementById('freshnessBar');
@@ -1306,8 +1327,12 @@ setTimeout(function(){
   }
   if (picks.length) draw(picks[0]);
 })();
+
+  }
+  window.dashboardDataReady.then(function(){ runLegacy(); runDeferredScripts(); }).catch(function(){});
+})();
 </script>
-<script>
+<script type="text/plain" data-after-dash="1">
 // ===== 阅读指南导航（平滑滚动 + 滚动高亮）=====
 (function(){
   var nav = document.getElementById('storyNav');
@@ -1581,7 +1606,7 @@ setTimeout(function(){
   }
 })();
 </script>
-<script>
+<script type="text/plain" data-after-dash="1">
 function main(){
 function updateClock(){
   const now=new Date();
@@ -2299,7 +2324,7 @@ else{
   });
 }
 </script>
-<script src="search_engine.js"></script>
+<script type="text/plain" data-after-dash="1" data-src="search_engine.js"></script>
 <!-- 2026-09-20：问答助手已统一到 /search.html，本页不再挂浮动窗 -->
 
 <div id="arch-mount" style="max-width:1200px;margin:18px auto;padding:0 14px;background:#fff;border:1px solid #e3e6ef;border-radius:10px;box-shadow:0 1px 4px rgba(0,0,0,.06)">
@@ -2402,7 +2427,7 @@ else{
   </script>
 
 
-<script id="kai-fold-js">
+<script type="text/plain" data-after-dash="1" id="kai-fold-js">
 (function(){
  var GROUPS=[
   ['热度概览',['最近7日','历史指数趋势','收听热度比例','TOP 歌曲指数','单曲详情','作品属性走势','近30日异常','综合表现 TOP','数据速览','当月榜单','微趋势','监测与归档']],
@@ -2433,7 +2458,7 @@ else{
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
 })();
 </script>
-<script>
+<script type="text/plain" data-after-dash="1">
 (function(){
   function fmt(v){ return (v===null||v===undefined)?'—':Number(v).toLocaleString(); }
   fetch('../data/qq_index_live.json?t='+Date.now()).then(function(r){return r.json();}).then(function(rows){
@@ -2586,7 +2611,7 @@ else{
   }).catch(function(){host.innerHTML='<p style="color:#8fa0bb">平台变化数据暂不可用。</p>';});
 })();
 </script>
-<script id="dash-lazy-loader">
+<script type="text/plain" data-after-dash="1" id="dash-lazy-loader">
 (function(){
   function run(id){var t=document.getElementById(id);if(!t||t.dataset.ran)return;t.dataset.ran='1';var s=document.createElement('script');s.textContent=t.textContent;document.body.appendChild(s);}
   function whenVisible(id,cb){var el=document.getElementById(id);if(!el||!('IntersectionObserver' in window)){cb();return;}var io=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting;})){io.disconnect();cb();}},{rootMargin:'100px 0px'});io.observe(el);}
@@ -2594,5 +2619,5 @@ else{
   whenVisible('arch-mount',function(){run('arch-loader');});
 })();
 </script>
-<script id="a11y-scroll-enhance">(function(){function mark(){var els=document.querySelectorAll('#anomalyList,.status-panel,.rank-table,.event-ranking,.pdchg-box table,#arch-body table');for(var i=0;i<els.length;i++){var el=els[i];if(!el.hasAttribute('tabindex'))el.setAttribute('tabindex','0');if(!el.hasAttribute('aria-label'))el.setAttribute('aria-label','可滚动数据区域');}}function start(){mark();setTimeout(mark,800);setTimeout(mark,2000);try{new MutationObserver(mark).observe(document.body,{childList:true,subtree:true});}catch(e){}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();})();</script>\n</body>
+<script type="text/plain" data-after-dash="1" id="a11y-scroll-enhance">(function(){function mark(){var els=document.querySelectorAll('#anomalyList,.status-panel,.rank-table,.event-ranking,.pdchg-box table,#arch-body table');for(var i=0;i<els.length;i++){var el=els[i];if(!el.hasAttribute('tabindex'))el.setAttribute('tabindex','0');if(!el.hasAttribute('aria-label'))el.setAttribute('aria-label','可滚动数据区域');}}function start(){mark();setTimeout(mark,800);setTimeout(mark,2000);try{new MutationObserver(mark).observe(document.body,{childList:true,subtree:true});}catch(e){}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();})();</script>\n</body>
 </html>

@@ -11,7 +11,7 @@
 ----
 · ① 只写「最低**稳定音**」（触达音/待核读数不进主数字，进 caliber_lock）
 · ② 颤音卡只与**他自己的专辑基线**比（不跨歌手）
-· ③ 配对卡**两组 p 值必须同列**（全样本 0.2131 / 仅独唱 0.1975）
+· ③ 配对卡**两组 p 值必须同列**（全样本 p_all / 仅独唱 p_solo，统一从 statistical_claims 读取）
 · 数字零手写：全部现算自 data/ 下的实测 JSON
 用法：python -X utf8 project_b\\build_article_cards.py
 """

@@ -22,8 +22,12 @@
     }
    ],
    "evidence_level": "站内声学实测",
-   "limitations": "只代表当前已收录并符合口径的录音室记录，不可推断为所有现场绝对下限。",
-   "updated_at": "2026-12-20"
+   "limitations": "只代表当前已收录、符合测量口径的录音室记录，不能推断为所有现场绝对最低音（绝对下限）。",
+   "updated_at": "2026-12-20",
+   "constraint_ids": [
+    "CONSTRAINT-VOCAL-SCOPE-001",
+    "CONSTRAINT-CERTIFICATION-001"
+   ]
   },
   {
    "id": "VOCAL-METHOD-001",
@@ -44,8 +48,11 @@
     }
    ],
    "evidence_level": "站内方法说明",
-   "limitations": "源为有损流媒体音源（非母带），绝对频率有测量误差；自动测量需人工复核极值音。",
-   "updated_at": "2026-12-20"
+   "limitations": "源为有损流媒体音源（非母带），绝对频率有测量误差；自动测量需人工复核极值音；本站声学测量未见机构认证依据，不等同于专业机构认证。",
+   "updated_at": "2026-12-20",
+   "constraint_ids": [
+    "CONSTRAINT-CERTIFICATION-001"
+   ]
   },
   {
    "id": "VOCAL-REPERTOIRE-001",
@@ -133,7 +140,10 @@
    ],
    "evidence_level": "站内口径登记",
    "limitations": "巡演 59 场与全站有歌单 66 场是不同口径，引用必须说明范围。",
-   "updated_at": "2026-12-20"
+   "updated_at": "2026-12-20",
+   "constraint_ids": [
+    "CONSTRAINT-LIVE-COUNT-001"
+   ]
   },
   {
    "id": "LIVE-CATEGORY-001",
@@ -155,7 +165,10 @@
    ],
    "evidence_level": "站内口径登记",
    "limitations": "66 场不是全站全部公开活动；不能把巡演 59 场当作全站总量。",
-   "updated_at": "2026-12-20"
+   "updated_at": "2026-12-20",
+   "constraint_ids": [
+    "CONSTRAINT-LIVE-COUNT-001"
+   ]
   },
   {
    "id": "SETLIST-YOURMAN-001",
@@ -177,7 +190,10 @@
    ],
    "evidence_level": "站内结构化索引",
    "limitations": "不能只按曲名字符串去重；完整语义需回查场次与 note。",
-   "updated_at": "2026-12-20"
+   "updated_at": "2026-12-20",
+   "constraint_ids": [
+    "CONSTRAINT-SETLIST-REPEAT-001"
+   ]
   },
   {
    "id": "SONG-MDTYY-001",
@@ -377,8 +393,11 @@
     }
    ],
    "evidence_level": "站内口径制度",
-   "limitations": "触达音与低音带读数三不许；自动测量极值音需复核。",
-   "updated_at": "2026-12-20"
+   "limitations": "朗读文本和自动转写稿不等于本人观点或认可，有疑义时回到原始来源核对；触达音与低音带读数三不许；自动测量极值音需复核。",
+   "updated_at": "2026-12-20",
+   "constraint_ids": [
+    "CONSTRAINT-AUDIO-ATTRIBUTION-001"
+   ]
   },
   {
    "id": "STATS-BOUNDARY-001",
@@ -399,8 +418,12 @@
     }
    ],
    "evidence_level": "站内统计说明",
-   "limitations": "不得把「未发现显著差异」写成「证明无差异」或「完全一致」。",
-   "updated_at": "2026-12-20"
+   "limitations": "不得把「未发现显著差异」写成「证明无差异」或「完全一致」；相关不等于因果，可能存在混杂因素、反向因果或其他解释，不能仅凭相关性直接推出因果。",
+   "updated_at": "2026-12-20",
+   "constraint_ids": [
+    "CONSTRAINT-STATS-INFERENCE-001",
+    "CONSTRAINT-CAUSALITY-001"
+   ]
   },
   {
    "id": "PLATFORM-METRIC-001",
@@ -420,8 +443,12 @@
     }
    ],
    "evidence_level": "站内平台数据说明",
-   "limitations": "不同平台量纲/周期/范围不同；不能合并成全网热度，也不推断因果。",
-   "updated_at": "2026-12-20"
+   "limitations": "不同平台量纲/周期/范围不同；不能合并成全网热度，也不推断因果；评论、收藏、分享是平台互动记录，不等于独立听众人数或播放人数。",
+   "updated_at": "2026-12-20",
+   "constraint_ids": [
+    "CONSTRAINT-PLATFORM-METRIC-001",
+    "CONSTRAINT-PLATFORM-AUDIENCE-001"
+   ]
   },
   {
    "id": "POLICY-CITATION-001",
@@ -442,7 +469,10 @@
    ],
    "evidence_level": "站内政策",
    "limitations": "不是王晰本人、经纪公司或主办方官方渠道；票务与商业信息以官方为准。",
-   "updated_at": "2026-12-20"
+   "updated_at": "2026-12-20",
+   "constraint_ids": [
+    "CONSTRAINT-EVIDENCE-LEVEL-001"
+   ]
   }
  ]
 }

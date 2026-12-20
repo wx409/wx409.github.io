@@ -10,6 +10,8 @@ import statistics as st
 import sys
 from collections import defaultdict
 from pathlib import Path
+from stat_ref import p_all as _stats_pa, p_solo as _stats_ps, boundary as _stats_boundary
+
 
 try:
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -124,8 +126,8 @@ def main() -> int:
                   body=("主口径为 56 组同曲配对，中位差 1.7 个半音，41.1% 落在正负 1 个半音内。"
                         "剔除两个约 12 个半音的离群后为 54 组，中位 1.6 个半音、42.6% 落在正负 1 个半音内。"
                         "配对方法是同一首歌在不同场次各取最低稳定音，算两者相差的半音数，再对全部配对求中位与比例。"
-                        "两组 p 值同列：0.2131（全部配对）与 0.1975（仅独唱），两者都大于 0.05。"
-                        "也就是说，现有样本还不足以证明两晚之间存在系统性差异。"),
+                        f"情境对比（专辑 vs 他人主导，不是同曲配对）全样本 p={_stats_pa()}、仅独唱敏感性 p={_stats_ps()}；"
+                        "两者均不显著，不等于证明完全相同，也不等同于通过等效性检验。"),
                   edge="p 值表示差异未达显著，不代表完全相同；场景、编曲与采集条件均不同，不作优劣判断。",
                   src=[("data/archive_context_compare.json", "self_median / other_median / p"),
                        ("data/archive_pairs.json 或相关卡", "56 组主口径与 54 组敏感性")]))

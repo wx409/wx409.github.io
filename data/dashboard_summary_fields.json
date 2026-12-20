@@ -1,0 +1,15 @@
+{
+ "schema_version": "1.0",
+ "description": "Dashboard 首屏静态摘要字段清单：只放首屏静态元数据/摘要字段，完整图表数据仍由 dashboard_view.json 异步提供。",
+ "required_fields": [
+  "timestamp",
+  "batch_count",
+  "total_songs",
+  "link_uids",
+  "name_uids",
+  "chart_summaries",
+  "complete_rate",
+  "date_range"
+ ],
+ "excluded_note": "其余完整图表/事件/平台目录等字段保留在 dashboard_view.json，不进入首屏摘要。"
+}

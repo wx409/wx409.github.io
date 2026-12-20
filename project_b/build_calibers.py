@@ -27,6 +27,8 @@ import statistics
 import sys
 from datetime import datetime
 from pathlib import Path
+from stat_ref import p_all as _stats_pa, p_solo as _stats_ps, boundary as _stats_boundary
+
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
@@ -372,17 +374,16 @@ def collect() -> list[dict]:
             "剔除两个约 12 半音的离群配对后的敏感性口径",
             "data/share/cards/card_pair_54.json#main_numbers（第 4 项）",
             "只作稳健性参考；对外引用以主口径 56 组为准")
-        _cc = _load("data/archive_context_compare.json") or {}
-        _solo = next((x for x in (_cc.get("sensitivity_solo_only") or [])
-                      if x.get("key") == "low_stable.midi"), {})
+        from stat_ref import load_claim
+        _claim = load_claim()
         add("pairing_p_full", "配对差异 p 值（全部配对）",
-            round(float(_solo.get("p_all") or 0.2131), 4),
+            round(float(_claim["statistics"]["p_all"]), 4),
             "自我场 vs 他人主导舞台的最低稳定音差异检验（全部配对）",
-            "data/archive_context_compare.json#sensitivity_solo_only[key=low_stable.midi].p_all", "")
+            "data/statistical_claims.json#STATS-ARCHIVE-LOW-STABLE-001.statistics.p_all", "")
         add("pairing_p_solo_only", "配对差异 p 值（仅独唱）",
-            round(float(_solo.get("p_solo") or 0.1975), 4),
+            round(float(_claim["statistics"]["p_solo"]), 4),
             "同一检验的敏感性口径（仅独唱场次）",
-            "data/archive_context_compare.json#sensitivity_solo_only[key=low_stable.midi].p_solo", "")
+            "data/statistical_claims.json#STATS-ARCHIVE-LOW-STABLE-001.statistics.p_solo", "")
     except Exception as e:
         add("pairing_full_56", "同曲配对（主口径·全量）", None, "口径读取失败", str(e), "")
 

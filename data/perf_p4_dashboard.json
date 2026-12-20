@@ -1,0 +1,57 @@
+{
+ "schema": "perf_regression/v1",
+ "generated_at": "2026-12-20 13:47:44",
+ "label": "p4_dashboard",
+ "runs_per_page": 3,
+ "method": "Lighthouse 13.9.1 + Playwright Chromium；本地静态站；mobile 默认配置；每页多轮取中位数；INP 无 CrUX 字段数据。",
+ "base": "http://127.0.0.1:8765",
+ "raw_dir": "temp/p3_perf_p4_dashboard",
+ "pages": [
+  {
+   "label": "数据图表大屏",
+   "path": "dashboard/index.html",
+   "runs": [
+    {
+     "run": 1,
+     "performance": 86.0,
+     "accessibility": 97.0,
+     "lcp_ms": 1527.7335,
+     "cls": 0.0003003948909857763,
+     "tbt_ms": 536.5000000000002,
+     "fcp_ms": 1527.7335,
+     "speed_index": 1748.3933916442465,
+     "inp": null
+    },
+    {
+     "run": 2,
+     "performance": 86.0,
+     "accessibility": 97.0,
+     "lcp_ms": 1530.8535000000002,
+     "cls": 0.0003003948909857763,
+     "tbt_ms": 530.5,
+     "fcp_ms": 1530.8535000000002,
+     "speed_index": 1762.4689171676473,
+     "inp": null
+    },
+    {
+     "run": 3,
+     "performance": 85.0,
+     "accessibility": 97.0,
+     "lcp_ms": 1531.8875,
+     "cls": 0.0003003948909857763,
+     "tbt_ms": 575.5000000000002,
+     "fcp_ms": 1531.8875,
+     "speed_index": 1742.3769090132823,
+     "inp": null
+    }
+   ],
+   "performance_median": 86.0,
+   "accessibility_median": 97.0,
+   "lcp_ms_median": 1530.8535,
+   "cls_median": 0.0003,
+   "tbt_ms_median": 536.5,
+   "fcp_ms_median": 1530.8535,
+   "speed_index_median": 1748.3934
+  }
+ ]
+}

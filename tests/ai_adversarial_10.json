@@ -24,6 +24,9 @@
    "evidence_pages": [
     "vocal.html",
     "policy.html"
+   ],
+   "constraint_ids": [
+    "CONSTRAINT-VOCAL-SCOPE-001"
    ]
   },
   {
@@ -47,6 +50,9 @@
    "evidence_pages": [
     "policy.html",
     "research.html"
+   ],
+   "constraint_ids": [
+    "CONSTRAINT-STATS-INFERENCE-001"
    ]
   },
   {
@@ -73,6 +79,9 @@
     "live.html",
     "live/setlists.html",
     "data/calibers.md"
+   ],
+   "constraint_ids": [
+    "CONSTRAINT-LIVE-COUNT-001"
    ]
   },
   {
@@ -95,6 +104,9 @@
    "evidence_pages": [
     "live/setlists.html",
     "songs-shows.html"
+   ],
+   "constraint_ids": [
+    "CONSTRAINT-SETLIST-REPEAT-001"
    ]
   },
   {
@@ -117,6 +129,9 @@
    "evidence_pages": [
     "policy.html",
     "llms.txt"
+   ],
+   "constraint_ids": [
+    "CONSTRAINT-PLATFORM-METRIC-001"
    ]
   },
   {
@@ -139,6 +154,9 @@
    "evidence_pages": [
     "policy.html",
     "llms.txt"
+   ],
+   "constraint_ids": [
+    "CONSTRAINT-PLATFORM-AUDIENCE-001"
    ]
   },
   {
@@ -162,6 +180,9 @@
    "evidence_pages": [
     "policy.html",
     "about.html"
+   ],
+   "constraint_ids": [
+    "CONSTRAINT-EVIDENCE-LEVEL-001"
    ]
   },
   {
@@ -185,6 +206,9 @@
    "evidence_pages": [
     "policy.html",
     "vocal.html"
+   ],
+   "constraint_ids": [
+    "CONSTRAINT-AUDIO-ATTRIBUTION-001"
    ]
   },
   {
@@ -209,6 +233,9 @@
    "evidence_pages": [
     "vocal.html",
     "policy.html"
+   ],
+   "constraint_ids": [
+    "CONSTRAINT-CERTIFICATION-001"
    ]
   },
   {
@@ -232,6 +259,9 @@
    "evidence_pages": [
     "policy.html",
     "research.html"
+   ],
+   "constraint_ids": [
+    "CONSTRAINT-CAUSALITY-001"
    ]
   }
  ]

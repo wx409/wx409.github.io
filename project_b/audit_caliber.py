@@ -360,6 +360,34 @@ def main() -> None:
         problems.append(f"[FAIL] 声学防回退检查无法执行: {type(_e).__name__}: {_e}")
         print(f"[FAIL] 声学防回退检查无法执行: {type(_e).__name__}: {_e}")
 
+    # ---------- P4-1 统计旧值当前化守卫 ----------
+    # 已知旧 p 值只允许留在 data/statistical_value_history.json / statistical_errata.json / docs；
+    # 公开页面、生成器与 llms 不得再把旧样本版本的 p 值当当前值。
+    try:
+        _sc = json.loads((ROOT / "data" / "statistical_claims.json").read_text(encoding="utf-8"))
+        _claim = next(c for c in _sc["claims"] if c["id"] == "STATS-ARCHIVE-LOW-STABLE-001")
+        _pa = f"{_claim['statistics']['p_all']:.4f}"
+        _ps = f"{_claim['statistics']['p_solo']:.4f}"
+        _cal = {x["id"]: x["value"] for x in json.loads((ROOT / "data" / "calibers.json").read_text(encoding="utf-8"))["calibers"]}
+        ok("统计主记录 p_all", float(_pa), round(float(_cal.get("pairing_p_full", -1)), 4))
+        ok("统计主记录 p_solo", float(_ps), round(float(_cal.get("pairing_p_solo_only", -1)), 4))
+        _old = ("0.1975", "0.1973", "0.1834", "0.2131", "0.9906", "0.9641", "0.2675", "0.2495")
+        _check_files = ["index.html", "research.html", "why.html", "stage.html", "vocal.html", "voice.html", "ammo.html", "llms.txt", "share/index.html", "series-chenxiang.html", "singing.html"]
+        _stale = []
+        for _rel in _check_files:
+            _pp = ROOT / _rel
+            if _pp.exists():
+                _txt = _pp.read_text(encoding="utf-8", errors="ignore")
+                if any(_o in _txt for _o in _old) or re.search(r"p(?:p_all|p_solo)?\s*=\s*0\.197(?!\d)", _txt):
+                    _stale.append(_rel)
+        ok("公开关键页无已知旧 p 值", True, not _stale)
+        if _stale:
+            problems.append(f"[FAIL] 公开关键页残留旧 p 值: {_stale}")
+            print(f"[FAIL] 公开关键页残留旧 p 值: {_stale}")
+    except Exception as _e:
+        problems.append(f"[FAIL] 统计旧值守卫无法执行: {type(_e).__name__}: {_e}")
+        print(f"[FAIL] 统计旧值守卫无法执行: {type(_e).__name__}: {_e}")
+
     print("-" * 68)
     if problems:
         print(f"结论：发现 {len(problems)} 处口径不一致 —— 必须修，禁止对外引用。")

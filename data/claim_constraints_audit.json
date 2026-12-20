@@ -1,0 +1,67 @@
+{
+ "schema": "claim_constraints_audit/v1",
+ "generated_at": "2026-12-20 13:51:26",
+ "summary": {
+  "constraints": 10,
+  "required_concepts": 41,
+  "evidence_direct_hit": "41/41",
+  "qa_applicable_coverage": "8/8",
+  "page_applicable_coverage": "18/18",
+  "all_pass": true
+ },
+ "problems": [],
+ "evidence": [
+  {
+   "id": "CONSTRAINT-VOCAL-SCOPE-001",
+   "required": 4,
+   "missing": []
+  },
+  {
+   "id": "CONSTRAINT-STATS-INFERENCE-001",
+   "required": 4,
+   "missing": []
+  },
+  {
+   "id": "CONSTRAINT-LIVE-COUNT-001",
+   "required": 6,
+   "missing": []
+  },
+  {
+   "id": "CONSTRAINT-SETLIST-REPEAT-001",
+   "required": 3,
+   "missing": []
+  },
+  {
+   "id": "CONSTRAINT-PLATFORM-METRIC-001",
+   "required": 4,
+   "missing": []
+  },
+  {
+   "id": "CONSTRAINT-PLATFORM-AUDIENCE-001",
+   "required": 4,
+   "missing": []
+  },
+  {
+   "id": "CONSTRAINT-EVIDENCE-LEVEL-001",
+   "required": 4,
+   "missing": []
+  },
+  {
+   "id": "CONSTRAINT-AUDIO-ATTRIBUTION-001",
+   "required": 4,
+   "missing": []
+  },
+  {
+   "id": "CONSTRAINT-CERTIFICATION-001",
+   "required": 4,
+   "missing": []
+  },
+  {
+   "id": "CONSTRAINT-CAUSALITY-001",
+   "required": 4,
+   "missing": []
+  }
+ ],
+ "qa_missing": [],
+ "page_missing": []
+}

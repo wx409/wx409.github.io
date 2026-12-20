@@ -16,6 +16,8 @@ import json
 import statistics as st
 from collections import Counter, defaultdict
 from pathlib import Path
+from stat_ref import p_all as _stats_pa, p_solo as _stats_ps, boundary as _stats_boundary
+
 
 SITE = Path(__file__).resolve().parent.parent
 D = SITE / "data"
@@ -122,7 +124,7 @@ if top_ln:
 # ── 8. 现场 vs 他人主导舞台（对照层）─────────────────────────────────
 stg = load(D / "archive_context_compare.json")
 add("能力·对照", "他的现场与「他人主导舞台」的最低音差异显著吗？",
-    "既有检验：差异不显著（p=0.197），提示差异更多来自情境而非能力",
+    f"既有检验：差异不显著（全样本 p={_stats_pa()}、仅独唱敏感性 p={_stats_ps()}），提示差异更多来自情境而非能力",
     {"p": (stg.get("low_stable") or {}).get("p") if isinstance(stg, dict) else None},
     0, "Mann–Whitney U（同管线）", "A 高")
 

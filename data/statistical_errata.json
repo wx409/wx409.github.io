@@ -1,0 +1,344 @@
+{
+ "schema_version": "1.0",
+ "claim_id": "STATS-ARCHIVE-LOW-STABLE-001",
+ "updated_at": "2026-12-20",
+ "note": "旧值按统计版本追溯分类；旧值只允许存在 data/statistical_value_history.json、本勘误记录、docs/ 历史说明中；公开页面与生成器不得再把旧值当当前值。",
+ "records": [
+  {
+   "errata_id": "ERRATA-STATS-001",
+   "claim_id": "STATS-ARCHIVE-LOW-STABLE-001",
+   "location": {
+    "path": "project_b/build_facts_section.py",
+    "generated": false
+   },
+   "observed": {
+    "value": "0.2131 / 0.1975"
+   },
+   "expected": {
+    "field": "p_all/p_solo",
+    "value": "0.8461 / 0.8898"
+   },
+   "classification": "stale_current_claim",
+   "action": "update_generator",
+   "status": "resolved",
+   "detail": "p_all=0.8461 / p_solo=0.8898；并区分同曲配对与情境对比",
+   "evidence": [
+    "data/statistical_claims.json",
+    "data/statistical_value_history.json"
+   ],
+   "updated_at": "2026-12-20"
+  },
+  {
+   "errata_id": "ERRATA-STATS-002",
+   "claim_id": "STATS-ARCHIVE-LOW-STABLE-001",
+   "location": {
+    "path": "project_b/build_compact.py",
+    "generated": false
+   },
+   "observed": {
+    "value": "p=0.197"
+   },
+   "expected": {
+    "field": "p_all/p_solo",
+    "value": "0.8461 / 0.8898"
+   },
+   "classification": "stale_current_claim",
+   "action": "update_generator",
+   "status": "resolved",
+   "detail": "统一从 stat_ref 读取",
+   "evidence": [
+    "data/statistical_claims.json",
+    "data/statistical_value_history.json"
+   ],
+   "updated_at": "2026-12-20"
+  },
+  {
+   "errata_id": "ERRATA-STATS-003",
+   "claim_id": "STATS-ARCHIVE-LOW-STABLE-001",
+   "location": {
+    "path": "project_b/build_calibers.py",
+    "generated": false
+   },
+   "observed": {
+    "value": "fallback 0.2131 / 0.1975"
+   },
+   "expected": {
+    "field": "p_all/p_solo",
+    "value": "0.8461 / 0.8898"
+   },
+   "classification": "stale_current_claim",
+   "action": "update_generator",
+   "status": "resolved",
+   "detail": "去掉旧兜底，读取 statistical_claims",
+   "evidence": [
+    "data/statistical_claims.json",
+    "data/statistical_value_history.json"
+   ],
+   "updated_at": "2026-12-20"
+  },
+  {
+   "errata_id": "ERRATA-STATS-004",
+   "claim_id": "STATS-ARCHIVE-LOW-STABLE-001",
+   "location": {
+    "path": "project_b/build_explore_findings.py",
+    "generated": false
+   },
+   "observed": {
+    "value": "p=0.197"
+   },
+   "expected": {
+    "field": "p_all/p_solo",
+    "value": "0.8461 / 0.8898"
+   },
+   "classification": "stale_current_claim",
+   "action": "update_generator",
+   "status": "resolved",
+   "detail": "统一从 stat_ref 读取",
+   "evidence": [
+    "data/statistical_claims.json",
+    "data/statistical_value_history.json"
+   ],
+   "updated_at": "2026-12-20"
+  },
+  {
+   "errata_id": "ERRATA-STATS-005",
+   "claim_id": "STATS-ARCHIVE-LOW-STABLE-001",
+   "location": {
+    "path": "project_b/build_stage_page.py",
+    "generated": false
+   },
+   "observed": {
+    "value": "p=0.197"
+   },
+   "expected": {
+    "field": "p_all/p_solo",
+    "value": "0.8461 / 0.8898"
+   },
+   "classification": "stale_current_claim",
+   "action": "update_generator",
+   "status": "resolved",
+   "detail": "统一从 stat_ref 读取并保留边界",
+   "evidence": [
+    "data/statistical_claims.json",
+    "data/statistical_value_history.json"
+   ],
+   "updated_at": "2026-12-20"
+  },
+  {
+   "errata_id": "ERRATA-STATS-006",
+   "claim_id": "STATS-ARCHIVE-LOW-STABLE-001",
+   "location": {
+    "path": "project_b/build_ammo.py",
+    "generated": false
+   },
+   "observed": {
+    "value": "p=0.197（3 处）"
+   },
+   "expected": {
+    "field": "p_all/p_solo",
+    "value": "0.8461 / 0.8898"
+   },
+   "classification": "stale_current_claim",
+   "action": "update_generator",
+   "status": "resolved",
+   "detail": "统一从 stat_ref 读取",
+   "evidence": [
+    "data/statistical_claims.json",
+    "data/statistical_value_history.json"
+   ],
+   "updated_at": "2026-12-20"
+  },
+  {
+   "errata_id": "ERRATA-STATS-007",
+   "claim_id": "STATS-ARCHIVE-LOW-STABLE-001",
+   "location": {
+    "path": "project_b/build_why.py",
+    "generated": false
+   },
+   "observed": {
+    "value": "p=0.197（3 处）"
+   },
+   "expected": {
+    "field": "p_all/p_solo",
+    "value": "0.8461 / 0.8898"
+   },
+   "classification": "stale_current_claim",
+   "action": "update_generator",
+   "status": "resolved",
+   "detail": "统一从 stat_ref 读取；错误示例改为不显著≠证明",
+   "evidence": [
+    "data/statistical_claims.json",
+    "data/statistical_value_history.json"
+   ],
+   "updated_at": "2026-12-20"
+  },
+  {
+   "errata_id": "ERRATA-STATS-008",
+   "claim_id": "STATS-ARCHIVE-LOW-STABLE-001",
+   "location": {
+    "path": "project_b/trend_watch.py",
+    "generated": false
+   },
+   "observed": {
+    "value": "p=0.197（2 处）"
+   },
+   "expected": {
+    "field": "p_all/p_solo",
+    "value": "0.8461 / 0.8898"
+   },
+   "classification": "stale_current_claim",
+   "action": "update_generator",
+   "status": "resolved",
+   "detail": "统一从 stat_ref 读取",
+   "evidence": [
+    "data/statistical_claims.json",
+    "data/statistical_value_history.json"
+   ],
+   "updated_at": "2026-12-20"
+  },
+  {
+   "errata_id": "ERRATA-STATS-009",
+   "claim_id": "STATS-ARCHIVE-LOW-STABLE-001",
+   "location": {
+    "path": "project_b/build_article_cards.py",
+    "generated": false
+   },
+   "observed": {
+    "value": "注释 0.2131 / 0.1975"
+   },
+   "expected": {
+    "field": "p_all/p_solo",
+    "value": "0.8461 / 0.8898"
+   },
+   "classification": "stale_current_claim",
+   "action": "update_generator",
+   "status": "resolved",
+   "detail": "改为从 statistical_claims 读取；重新生成卡片",
+   "evidence": [
+    "data/statistical_claims.json",
+    "data/statistical_value_history.json"
+   ],
+   "updated_at": "2026-12-20"
+  },
+  {
+   "errata_id": "ERRATA-STATS-010",
+   "claim_id": "STATS-ARCHIVE-LOW-STABLE-001",
+   "location": {
+    "path": "data/share/cards/card_pair_54.json",
+    "generated": false
+   },
+   "observed": {
+    "value": "0.1973 / 0.1834"
+   },
+   "expected": {
+    "field": "p_all/p_solo",
+    "value": "0.8461 / 0.8898"
+   },
+   "classification": "verified_historical_value",
+   "action": "update_generator",
+   "status": "resolved",
+   "detail": "与 commit 040f6cc19 的 2026-10-24 数据版本吻合；按当前 cctx 重生成后为 0.8461 / 0.8898",
+   "evidence": [
+    "data/statistical_claims.json",
+    "data/statistical_value_history.json"
+   ],
+   "updated_at": "2026-12-20"
+  },
+  {
+   "errata_id": "ERRATA-STATS-011",
+   "claim_id": "STATS-ARCHIVE-LOW-STABLE-001",
+   "location": {
+    "path": "data/vocal_lineage.json",
+    "generated": false
+   },
+   "observed": {
+    "value": "p=0.197"
+   },
+   "expected": {
+    "field": "p_all/p_solo",
+    "value": "0.8461 / 0.8898"
+   },
+   "classification": "stale_current_claim",
+   "action": "update_source_data",
+   "status": "resolved",
+   "detail": "更新为当前 p_all/p_solo 并保留样本有限边界",
+   "evidence": [
+    "data/statistical_claims.json",
+    "data/statistical_value_history.json"
+   ],
+   "updated_at": "2026-12-20"
+  },
+  {
+   "errata_id": "ERRATA-STATS-012",
+   "claim_id": "STATS-ARCHIVE-LOW-STABLE-001",
+   "location": {
+    "path": "E:/wx/论文素材_王晰作传/基线口径/generate_llms.py",
+    "generated": false
+   },
+   "observed": {
+    "value": "p=0.197；n=102 / 33"
+   },
+   "expected": {
+    "field": "p_all/p_solo；n=243/33",
+    "value": "0.8461 / 0.8898"
+   },
+   "classification": "stale_current_claim",
+   "action": "update_generator",
+   "status": "resolved",
+   "detail": "从 statistical_claims 动态派生",
+   "evidence": [
+    "data/statistical_claims.json",
+    "data/statistical_value_history.json"
+   ],
+   "updated_at": "2026-12-20"
+  },
+  {
+   "errata_id": "ERRATA-STATS-013",
+   "claim_id": "STATS-ARCHIVE-LOW-STABLE-001",
+   "location": {
+    "path": "E:/wx/论文素材_王晰作传/基线口径/generate_voice_page.py",
+    "generated": false
+   },
+   "observed": {
+    "value": "p=0.197"
+   },
+   "expected": {
+    "field": "p_all/p_solo",
+    "value": "0.8461 / 0.8898"
+   },
+   "classification": "stale_current_claim",
+   "action": "update_generator",
+   "status": "resolved",
+   "detail": "从 statistical_claims 动态派生",
+   "evidence": [
+    "data/statistical_claims.json",
+    "data/statistical_value_history.json"
+   ],
+   "updated_at": "2026-12-20"
+  },
+  {
+   "errata_id": "ERRATA-STATS-014",
+   "claim_id": "STATS-ARCHIVE-LOW-STABLE-001",
+   "location": {
+    "path": "public generated pages",
+    "generated": true
+   },
+   "observed": {
+    "value": "index/research/why/stage/vocal/voice/ammo/share/series/singing/llms"
+   },
+   "expected": {
+    "field": "p_all/p_solo",
+    "value": "0.8461 / 0.8898"
+   },
+   "classification": "stale_current_claim",
+   "action": "update_generator",
+   "status": "resolved",
+   "detail": "由修复后的生成器重新生成；已扫描无旧值残留",
+   "evidence": [
+    "data/statistical_claims.json",
+    "data/statistical_value_history.json"
+   ],
+   "updated_at": "2026-12-20"
+  }
+ ]
+}

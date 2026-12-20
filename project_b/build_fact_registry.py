@@ -77,12 +77,12 @@ def main() -> int:
              f"{low.get('note')} {low.get('hz')}Hz《{low.get('song')}》",
              "录音室专辑全量实测的最低稳定音；稳定音口径，不是触达音",
              [page("vocal.html"), data("archive_vocal_albums.json", "summary.lowest")],
-             "站内声学实测", "只代表当前已收录并符合口径的录音室记录，不可推断为所有现场绝对下限。"),
+             "站内声学实测", "只代表当前已收录、符合测量口径的录音室记录，不能推断为所有现场绝对最低音（绝对下限）。"),
         fact("VOCAL-METHOD-001", "Q02", "声学测量方法",
              str(vocal.get("method") or ""),
              "录音室与舞台采用同管线；稳定音门槛与极值音复核",
              [page("vocal.html"), data("archive_vocal.json", "method")],
-             "站内方法说明", "源为有损流媒体音源（非母带），绝对频率有测量误差；自动测量需人工复核极值音。"),
+             "站内方法说明", "源为有损流媒体音源（非母带），绝对频率有测量误差；自动测量需人工复核极值音；本站声学测量未见机构认证依据，不等同于专业机构认证。"),
         fact("VOCAL-REPERTOIRE-001", "Q03", "录音室实测规模",
              f"{vs.get('songs')} 首录音室曲目",
              "录音室专辑全量实测（现有素材范围）",
@@ -157,23 +157,34 @@ def main() -> int:
              "稳定音可作能力结论；触达音未过门槛不作能力依据；低音带读数归属未定仅供参考，不进汇总/统计/对外引用",
              "三级读数制度；引用音域数字前必读",
              [page("vocal.html"), page("policy.html"), data("archive_vocal.json")],
-             "站内口径制度", "触达音与低音带读数三不许；自动测量极值音需复核。"),
+             "站内口径制度", "朗读文本和自动转写稿不等于本人观点或认可，有疑义时回到原始来源核对；触达音与低音带读数三不许；自动测量极值音需复核。"),
         fact("STATS-BOUNDARY-001", "Q18", "统计不显著的解释边界",
              "不显著≠证明完全相同；只表示当前样本不足以拒绝原假设",
              "需同时看样本量、方法与效应量；不作能力排名或因果推断",
              [page("policy.html"), data("archive_context_compare.json", "note")],
-             "站内统计说明", "不得把「未发现显著差异」写成「证明无差异」或「完全一致」。"),
+             "站内统计说明", "不得把「未发现显著差异」写成「证明无差异」或「完全一致」；相关不等于因果，可能存在混杂因素、反向因果或其他解释，不能仅凭相关性直接推出因果。"),
         fact("PLATFORM-METRIC-001", "Q19", "平台指标不可相加",
              "不能相加；只能平台内比较，不能互相替代",
              "QQ 指数、网易云互动、汽水互动是不同平台口径；指数/互动不等于播放量",
              [page("policy.html"), data("platform_metrics_latest.json")],
-             "站内平台数据说明", "不同平台量纲/周期/范围不同；不能合并成全网热度，也不推断因果。"),
+             "站内平台数据说明", "不同平台量纲/周期/范围不同；不能合并成全网热度，也不推断因果；评论、收藏、分享是平台互动记录，不等于独立听众人数或播放人数。"),
         fact("POLICY-CITATION-001", "Q20", "站点性质与引用政策",
              "非官方站点，由歌迷团队自发维护；引用与数据政策见 policy.html",
              "非官方、非商业、纯静态；引用需注明来源、口径与日期",
              [page("policy.html"), page("about.html")],
              "站内政策", "不是王晰本人、经纪公司或主办方官方渠道；票务与商业信息以官方为准。"),
     ]
+    # 附上约束关联（从 claim_constraints 反向索引；约束文件由 build_claim_constraints.py 先生成）
+    cpath = DATA / "claim_constraints.json"
+    if cpath.exists():
+        cdata = json.loads(cpath.read_text(encoding="utf-8"))
+        for c in cdata.get("constraints") or []:
+            for fid in (c.get("applies_to") or {}).get("fact_ids") or []:
+                for f in facts:
+                    if f["id"] == fid:
+                        f.setdefault("constraint_ids", [])
+                        if c["id"] not in f["constraint_ids"]:
+                            f["constraint_ids"].append(c["id"])
     payload = {"schema": "fact_registry/v1", "generated_at": date.today().isoformat(), "site": SITE, "facts": facts}
     OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"[fact-registry] {len(facts)} 条 -> {OUT.relative_to(ROOT)}")

@@ -64,6 +64,20 @@ def main() -> int:
         else:
             qa["items"].append(item)
             by_id[qid] = item
+    # 将结构化约束关联到所有带 fact_ids 的 QA（只关联适用约束，不机械拼接正文）
+    cpath = ROOT / "data" / "claim_constraints.json"
+    if cpath.exists():
+        cdata = json.loads(cpath.read_text(encoding="utf-8"))
+        for item in qa.get("items", []):
+            fids = set(item.get("fact_ids") or [])
+            if not fids:
+                continue
+            cids = []
+            for c in cdata.get("constraints") or []:
+                if fids & set((c.get("applies_to") or {}).get("fact_ids") or []):
+                    cids.append(c["id"])
+            if cids:
+                item["constraint_ids"] = cids
     qa.setdefault("meta", {})["count"] = len(qa["items"])
     qa["meta"]["generated_at"] = today
     DATA.write_text(json.dumps(qa, ensure_ascii=False, indent=1), encoding="utf-8")

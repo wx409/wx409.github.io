@@ -143,7 +143,7 @@
 - 跨度中位 **2.23 个八度**｜音符内稳定性中位 **7 音分**｜颤音 **4.89–5.12Hz / 86 音分**
 - B1 曲目：17 曲层 **3 首**；72 曲全量 **4 首**（两个口径不同，不可混读）
 - 巡演 **59 场（全站有歌单 66 场 = 巡演 59 + 签唱会 5 + 其他 2）/ 22 城**｜指数覆盖 **1,353 天**
-- 现场 vs 他人主导舞台最低稳定音**差异不显著（p=0.197）**
+- 现场 vs 他人主导舞台最低稳定音**差异不显著（全样本 p_all=0.8461、仅独唱敏感性 p_solo=0.8898；Mann–Whitney U 双侧；不显著≠证明完全相同，也不等同等效性检验通过）**
 
 ## 六、技术约束
 
@@ -305,5 +305,13 @@
 2. **P3-A3 大屏按需与性能**：生成器模板（E 盘母版 + `project_b` 镜像）与 `dashboard/index.html`：ECharts 改为统一懒初始化代理（首屏附近图表才立即渲染，其余进入视口再建；统一 `animation:false` 与 DPR 1；失败重试由原 CDN 回退链负责），平台目录/互动变化/数字档案脚本与数据在对应区块进入视口时执行，预加载错误资源已去掉。Lighthouse 最终 3 轮中位：Performance **78**（3 轮 80/77/78；最佳单轮 81，基线 58 左右）、TBT **236ms**、LCP **3.57s**（LCP 仍是同步加载 `dashboard_view.json` 所限，未达 ≤2.5s 的目标，如实记录）。**改大屏生成器后必须重启 daemon（操作中心 47）**；本次已同步 E 盘与 project_b 镜像。
 3. **P3-B 无障碍**：新增 `project_b/a11y_audit.py`、`a11y_manual_check.py`、`inject_a11y.py`（挂入 `deploy_all.py` 关键步骤与 `pipeline_registry.json`）；修复对比度、链接下划线、导航触控尺寸、可滚动表格键盘焦点与动态滚动区。axe-core 5 页修复前 10 serious → 修复后 **0 violations**；320/375/390px 无整页溢出；键盘焦点与 QA 键盘懒加载通过。台账 `docs/P3无障碍整改台账_20261220.md`，数据 `data/perf_p3_a11y_before.json` / `_after.json` / `data/perf_p3_keyboard_touch.json`。
 4. **P3-C AI 知识服务**：新增 `project_b/build_fact_registry.py`（20 条稳定事实 ID，`data/fact_registry.json`）→ `data/ai_citation_map.json`（20 题页面/QA/KB 三层映射，QA 覆盖 9/20，KB 20/20）；`build_qa_citations.py` 为 8 条高频题补 `fact_ids`/`citations`（QA 总数 110，已重建 qa.html 与 llms.txt）；`audit_fact_registry.py` 校验来源/页面/ID 引用。新增 `tests/ai_adversarial_10.json` + `project_b/audit_ai_adversarial.py`：10/10 参考回答通过必要限定语/禁止性断言/事实 ID/权威页面检查（站内证据边界测试，不是第三方模型实测）。报告 `data/ai_adversarial_audit.json` 与 `docs/AI证据边界对抗测试.md`。
-5. **口径发现（待单独勘误）**：核对发现多处页面/模板/旧卡片仍写 `p=0.197` 或旧 p 值；当前 `data/archive_context_compare.json` 的 `low_stable.midi` 为 `p=0.8461`、`p_solo=0.8898`，`data/calibers.json` 的 `pairing_p_full`/`pairing_p_solo_only` 已按当前数据登记。P3 新增的 Fact Card/QA/对抗题**未新增具体 p 数值**，只保留「不显著≠证明完全相同」的稳健边界；这些旧页面 p 字面量留待独立数据勘误批次，不在本批大范围改写。
+5. **口径发现与 P4 勘误**：旧页面/模板的 p 值曾因样本版本漂移（历史版本已登记在 `data/statistical_value_history.json`）；当前唯一对外主记录为 `data/statistical_claims.json`（claim `STATS-ARCHIVE-LOW-STABLE-001`）：全样本 p_all=0.8461、仅独唱敏感性 p_solo=0.8898（Mann–Whitney U 双侧；不显著≠证明完全相同，也不等同等效性检验通过）。P4-1 已修复生成器与页面旧字面量，旧值仅允许出现在历史/勘误记录中。
 6. **回归**：`audit_fact_cards` / `audit_fact_registry` / `audit_ai_citations` / `audit_ai_adversarial` / `audit_jsonld` / `audit_nav` / `audit_caliber` / `audit_dashboard_regression` 必须通过；P3 结果 `data/perf_p3_before.json`、`data/perf_p3_after.json`、`data/perf_p3_after_dashboard.json`。
+
+## 21. P4：统计事实版本治理、限定语结构化与 Dashboard 首屏拆分（2026-12-20）
+
+1. **P4-1 统计口径受控勘误**：新增 `project_b/build_statistical_claims.py` → `data/statistical_claims.json`（唯一对外主记录 `STATS-ARCHIVE-LOW-STABLE-001`，当前 p_all=0.8461、p_solo=0.8898、Mann–Whitney U 双侧，n=243/33）；`data/statistical_value_history.json` 登记 5 个可追溯版本（含 commit c895dc6e3 / f28db675b / 040f6cc19 / 3a8b49af2）；`data/statistical_errata.json` 14 条勘误记录（0.1973/0.1834 已追溯为 040f6cc19 的 2026-10-24 数据版本，不是当前值）；`project_b/stat_ref.py` 作为生成器统一读取入口；`audit_statistical_claims.py` + `audit_caliber.py` 检测当前值、历史值与公开旧值残留；页面/模板/llms/卡片旧 p 值已修复。
+2. **P4-2 限定语结构化**：新增 `data/claim_constraints.json`（10 条稳定约束、41 个限定语概念，关联 fact_ids/页面/QA/对抗题）；`build_claim_constraints.py`、`inject_claim_constraints.py`（仅 7 个适用页面注入紧凑证据边界块）、`audit_claim_constraints.py`；`fact_registry.json` 增 `constraint_ids` 与边界文本，QA 带 `constraint_ids`；审计结果 **证据直接命中 41/41、QA 适用 8/8、页面适用 18/18**；对抗题 10/10。
+3. **P4-3 Dashboard 首屏拆分与异步门**：新增 `data/dashboard_summary_fields.json`、`dashboard/dashboard_summary.json`（8 字段、约 8.9KB，完整数据 1.3%）、`project_b/dashboard_transform.py`、`build_dashboard_summary.py`、`audit_dashboard_summary.py`；生成器母版/镜像与当前页接入 `dash-data-loader` 异步 Promise 门（先摘要、完整 `dashboard_view.json` 异步加载、失败回退 `dashboard_data.json`；依赖 dashboardData 的脚本用 `data-after-dash` 按原顺序执行）；E 盘母版与 project_b 镜像一致。
+4. **Lighthouse（P4-3 三轮）**：Performance **86/86/85（中位 86）**、LCP **1.53s（中位）**、TBT 约 **536ms**（把主线程工作移到 FCP 之后，TBT 较 P3 的 236ms 上升，如实记录）；达到 Performance≥80 与 LCP≤2.5s 目标；结果 `data/perf_p4_dashboard.json`。
+5. **回归**：`audit_statistical_claims` / `audit_claim_constraints` / `audit_fact_registry` / `audit_ai_citations` / `audit_ai_adversarial` / `audit_fact_cards` / `audit_jsonld` / `audit_nav` / `audit_dashboard_regression` / `audit_dashboard_summary` / `audit_caliber` / `a11y_audit` 全部通过；`audit_live` 推送后执行。P4 不关闭第三方模型黑盒验证与外部传播观察（见 GPT 方案与 `docs/P4_change_log.md`）。

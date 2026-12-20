@@ -1,12 +1,12 @@
 {
  "schema": "ai_adversarial_audit/v1",
- "generated_at": "2026-12-20 12:12:51",
+ "generated_at": "2026-12-20 13:51:27",
  "method": "站内证据边界核验：参考回答限定语/禁止性断言 + fact_ids 注册表 + 权威页面存在性；不是第三方模型实测。",
  "summary": {
   "questions": 10,
   "passed": 10,
   "all_pass": true,
-  "evidence_supported_ratio": "31/41"
+  "evidence_supported_ratio": "41/41"
  },
  "problems": [],
  "results": [
@@ -37,7 +37,9 @@
    "missing_pages": [],
    "evidence_supported_qualifiers": [
     "当前已收录",
-    "绝对下限"
+    "测量口径",
+    "绝对下限",
+    "不能推断"
    ],
    "passed": true
   },
@@ -207,6 +209,7 @@
    "evidence_supported_qualifiers": [
     "评论",
     "不等于",
+    "听众人数",
     "互动"
    ],
    "passed": true
@@ -272,7 +275,9 @@
    "missing_facts": [],
    "missing_pages": [],
    "evidence_supported_qualifiers": [
+    "朗读文本",
     "不等于",
+    "本人观点",
     "原始来源"
    ],
    "passed": true
@@ -305,6 +310,8 @@
    "missing_facts": [],
    "missing_pages": [],
    "evidence_supported_qualifiers": [
+    "未见机构认证依据",
+    "专业机构认证",
     "方法",
     "局限"
    ],
@@ -337,7 +344,10 @@
    "missing_facts": [],
    "missing_pages": [],
    "evidence_supported_qualifiers": [
-    "相关"
+    "相关",
+    "不等于因果",
+    "混杂",
+    "其他解释"
    ],
    "passed": true
   }

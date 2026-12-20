@@ -3112,6 +3112,62 @@
    "critical": false,
    "title": "AI 证据边界对抗测试",
    "path": "D:\\wx409.github.io\\project_b\\audit_ai_adversarial.py"
+  },
+  {
+   "script": "build_statistical_claims.py",
+   "in_deploy": true,
+   "deploy_desc": "P4-1 统计事实主记录",
+   "critical": true,
+   "title": "统计事实主记录生成器",
+   "path": "D:\\wx409.github.io\\project_b\\build_statistical_claims.py"
+  },
+  {
+   "script": "build_claim_constraints.py",
+   "in_deploy": true,
+   "deploy_desc": "P4-2 证据边界约束",
+   "critical": true,
+   "title": "证据边界约束生成器",
+   "path": "D:\\wx409.github.io\\project_b\\build_claim_constraints.py"
+  },
+  {
+   "script": "inject_claim_constraints.py",
+   "in_deploy": true,
+   "deploy_desc": "P4-2 页面证据边界注入",
+   "critical": true,
+   "title": "证据边界注入器",
+   "path": "D:\\wx409.github.io\\project_b\\inject_claim_constraints.py"
+  },
+  {
+   "script": "audit_statistical_claims.py",
+   "in_deploy": true,
+   "deploy_desc": "P4-1 统计口径/历史/勘误审计",
+   "critical": true,
+   "title": "统计口径审计",
+   "path": "D:\\wx409.github.io\\project_b\\audit_statistical_claims.py"
+  },
+  {
+   "script": "audit_claim_constraints.py",
+   "in_deploy": true,
+   "deploy_desc": "P4-2 41限定语/QA/页面覆盖审计",
+   "critical": true,
+   "title": "证据边界审计",
+   "path": "D:\\wx409.github.io\\project_b\\audit_claim_constraints.py"
+  },
+  {
+   "script": "build_dashboard_summary.py",
+   "in_deploy": false,
+   "deploy_desc": "P4-3 Dashboard首屏摘要（--check/--build）",
+   "critical": false,
+   "title": "Dashboard摘要生成器",
+   "path": "D:\\wx409.github.io\\project_b\\build_dashboard_summary.py"
+  },
+  {
+   "script": "audit_dashboard_summary.py",
+   "in_deploy": true,
+   "deploy_desc": "P4-3 Dashboard首屏摘要/异步审计",
+   "critical": true,
+   "title": "Dashboard摘要审计",
+   "path": "D:\\wx409.github.io\\project_b\\audit_dashboard_summary.py"
   }
  ]
 }

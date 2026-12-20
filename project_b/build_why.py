@@ -6,6 +6,8 @@ from __future__ import annotations
 import html
 import json
 from pathlib import Path
+from stat_ref import p_all as _stats_pa, p_solo as _stats_ps, boundary as _stats_boundary
+
 
 ROOT = Path(r"D:\wx409.github.io")
 OUT = ROOT / "why.html"
@@ -88,7 +90,7 @@ a{{color:#a8323d;text-decoration:none}}
 <p><span class="tag">事实</span><b>低音主区 {esc(vocal.get('main_range'))}</b>，整体低于男低音参考音 E2（82.4Hz）。</p>
 <p><span class="tag">事实</span><b>单曲跨度中位 {median} 个八度</b>，最大 {maxspan} 个八度；<b>音符内稳定性中位 {stab} 音分</b>。</p>
 <p><span class="tag">事实</span><b>全站 {shows_all} 场 = 六轮巡演 {shows_tour} 场 + 签唱会 5 场</b>，覆盖 {cities} 城。</p>
-<p><span class="tag">事实</span>现有对照样本里，<b>专辑层与“他人主导舞台”的最低稳定音差异不显著（p=0.197）</b>。注意：这不是“现场 vs 录音室”的检验，样本也有限，只能说明“未发现显著差异”。</p>
+<p><span class="tag">事实</span>现有对照样本里，<b>专辑层与“他人主导舞台”的最低稳定音差异不显著（p_all={_stats_pa()}、p_solo={_stats_ps()}）</b>。注意：这不是“现场 vs 录音室”的检验，样本也有限，只能说明“未发现显著差异”。</p>
 </div>
 <p class="small">出处：<a href="/vocal.html">音域实测</a>、<a href="/voice.html">B1 是什么概念</a>、<a href="/research.html">研究索引</a>。</p>
 
@@ -106,7 +108,7 @@ a{{color:#a8323d;text-decoration:none}}
 <p>很多男低音低得下去，但会糊、会闷、听不清字。频率越低，共鸣腔的共振峰间距越窄，元音区分越难——这是声乐里公认的硬难题。王晰同时拿着“低”和“清楚”两个互相打架的属性，这才是他真正难被复制的地方。</p>
 
 <h3>4）现场与录音室：不是“完全一样”，是“没有显著落差”</h3>
-<p>现有对照里，他的专辑层与“他人主导舞台”的最低稳定音差异不显著（p=0.197）。这不能被写成“他现场和录音室完全一样”，更不能写成“证明了一套抗干扰技术体系”。准确说法是：<b>在现有样本里，没有发现显著的能力落差。</b></p>
+<p>现有对照里，他的专辑层与“他人主导舞台”的最低稳定音差异不显著（p_all={_stats_pa()}、p_solo={_stats_ps()}）。这不能被写成“他现场和录音室完全一样”，更不能写成“证明了一套抗干扰技术体系”。准确说法是：<b>在现有样本里，没有发现显著的能力落差。</b></p>
 
 <h2>三、判断：他更适合什么赛道</h2>
 <p><span class="tag">判断</span>如果继续用“流行男歌手 / 短视频爆款”的尺子量他，结论永远是“可惜”。但他真正值钱的场景，可能是另一组：</p>
@@ -127,7 +129,7 @@ a{{color:#a8323d;text-decoration:none}}
 <div class="fact">
 <p><b>❌ “64 场巡演”</b>：全站 {shows_all} 场 = 巡演 {shows_tour} + 签唱会 5。写“64 场演出”可以，写“64 场巡演”是错的。</p>
 <p><b>❌ “3.5 个八度是常态”</b>：单曲跨度中位 {median} 个八度；最大 {maxspan} 是极值，不是大多数歌的样子。</p>
-<p><b>❌ “p=0.197 证明现场和录音室一样”</b>：它检验的是专辑层 vs 他人主导舞台，且是“未发现显著差异”，不是“证明无差异”。</p>
+<p><b>❌ “p 值不显著就证明现场和录音室一样”</b>：它检验的是专辑层 vs 他人主导舞台，且是“未发现显著差异”，不是“证明无差异”。</p>
 <p><b>❌ “男低音的歌男高音唱不了”</b>：唱得了旋律，唱不出那个物理质感。准确说法是“可唱，但不可替代”。</p>
 <p><b>❌ “61.5Hz 先被身体听到”</b>：需要足够声压；手机外放上你连基频都听不到。体感是有条件的。</p>
 </div>

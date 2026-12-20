@@ -16,6 +16,8 @@ import math
 import re
 import sys
 from pathlib import Path
+from stat_ref import p_all as _stats_pa, p_solo as _stats_ps, boundary as _stats_boundary
+
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -972,7 +974,7 @@ def main() -> None:
 
 <h2>五、与「王晰主导」的对照</h2>
 <div class="hl">
-<strong>⚠️ 注意：</strong>「最低稳定音」的组间差异<strong>不显著</strong>（p=0.197）——两组在低音能力上没有统计意义上的差别。<br>
+<strong>⚠️ 注意：</strong>「最低稳定音」的组间差异<strong>不显著</strong>（全样本 p={_stats_pa()}、仅独唱敏感性 p={_stats_ps()}）——仅说明当前样本未发现显著差异，不等于证明完全相同，也不做能力排名。<br>
 <strong>稳健的差异在「使用模式」而非「能力极限」</strong>：低音区（&lt;C3）占比 <strong>{reg['low_lt_C3']['self']} → {reg['low_lt_C3']['other']}（逐曲中位）</strong>、
 高音区（≥C4）占比 <strong>{reg['high_ge_C4']['self']} → {reg['high_ge_C4']['other']}（逐曲中位）</strong>、最高音中位 <strong>F#4 → E5</strong>、跨度中位 <strong>{span['self']} → {span['other']} 个八度</strong>。
 <span style="color:#8a7f6d">（此处为「逐曲中位」口径；上方声区分布卡片是「按时长加权的全组平均」，两者统计对象不同：本组加权平均高音区 {s['register_mean']['high_ge_C4']*100:.0f}%、低音区 {s['register_mean']['low_lt_C3']*100:.0f}%，不可与逐曲中位混读。）</span>

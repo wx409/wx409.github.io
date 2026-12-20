@@ -1,0 +1,94 @@
+{
+ "schema_version": "1.0",
+ "claim_id": "STATS-ARCHIVE-LOW-STABLE-001",
+ "updated_at": "2026-12-20",
+ "note": "历史值按 Git 中 archive_context_compare.json 的实际生成内容登记；p 值随样本版本变化，不得跨版本混用。current 条目的值由 data/statistical_claims.json 的审计与当前 archive_context_compare.json 逐字段比对。",
+ "history": [
+  {
+   "version_id": "v2026-09-15",
+   "commit": "c895dc6e3",
+   "archive_generated_at": "2026-09-15 14:01",
+   "sample_size": {
+    "self": 102,
+    "other": 33
+   },
+   "values": {
+    "p_all": 0.2674573164388101,
+    "p_solo": 0.24945416721232205,
+    "p": 0.2675,
+    "self": 39.85,
+    "other": 39.9
+   },
+   "status": "historical_verified"
+  },
+  {
+   "version_id": "v2026-09-17",
+   "commit": "f28db675b",
+   "archive_generated_at": "2026-09-17 00:06",
+   "sample_size": {
+    "self": 107,
+    "other": 33
+   },
+   "values": {
+    "p_all": 0.2131142784818295,
+    "p_solo": 0.19749939692908214,
+    "p": 0.2131,
+    "self": 39.1,
+    "other": 39.9
+   },
+   "status": "historical_verified"
+  },
+  {
+   "version_id": "v2026-10-24",
+   "commit": "040f6cc19",
+   "archive_generated_at": "2026-10-24 17:01",
+   "sample_size": {
+    "self": 107,
+    "other": 33
+   },
+   "values": {
+    "p_all": 0.19732379444677028,
+    "p_solo": 0.1834117137773803,
+    "p": 0.1973,
+    "self": 39.1,
+    "other": 39.9
+   },
+   "status": "historical_verified"
+  },
+  {
+   "version_id": "v2026-11-15",
+   "commit": "3a8b49af2",
+   "archive_generated_at": "2026-11-15 17:05",
+   "sample_size": {
+    "self": 189,
+    "other": 33
+   },
+   "values": {
+    "p_all": 0.990621968576544,
+    "p_solo": 0.964114093568861,
+    "p": 0.9906,
+    "self": 40.1,
+    "other": 39.9
+   },
+   "status": "historical_verified"
+  },
+  {
+   "version_id": "v2026-11-19-current",
+   "commit": null,
+   "archive_generated_at": "2026-11-19 19:11",
+   "source": "data/archive_context_compare.json",
+   "sample_size": {
+    "self": 243,
+    "other": 33
+   },
+   "values": {
+    "p_all": 0.846066584076986,
+    "p_solo": 0.8898227570778972,
+    "p": 0.8461,
+    "self": 40.6,
+    "other": 39.9
+   },
+   "status": "current"
+  }
+ ]
+}

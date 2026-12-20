@@ -1,0 +1,498 @@
+{
+ "schema_version": "1.0",
+ "generated_at": "2026-12-20",
+ "note": "一个约束承载一个主题的证据边界；required_concepts 是本主题必须保留的限定语概念，合计 41 个；约束按事实/页面/QA/对抗题关联，不向所有页面机械注入。",
+ "counts": {
+  "constraints": 10,
+  "required_concepts": 41
+ },
+ "constraints": [
+  {
+   "id": "CONSTRAINT-VOCAL-SCOPE-001",
+   "topic": "vocal_measurement",
+   "title": "声学测量适用范围",
+   "statement": "明确样本/收录范围限制；不得把它说成所有现场绝对最低",
+   "short_statement": "仅代表当前已收录且符合测量口径的素材，不能推断为所有现场绝对最低音。",
+   "required_concepts": [
+    "当前已收录",
+    "测量口径",
+    "绝对下限",
+    "不能推断"
+   ],
+   "forbidden_claims": [
+    "所有现场绝对最低音就是 B1",
+    "不得把当前收录的录音室最低稳定音写成所有现场绝对最低音。"
+   ],
+   "applies_to": {
+    "fact_ids": [
+     "VOCAL-LOWEST-001"
+    ],
+    "page_urls": [
+     "vocal.html",
+     "policy.html"
+    ],
+    "qa_ids": [],
+    "adversarial_ids": [
+     "ADV-01"
+    ]
+   },
+   "evidence": [
+    {
+     "type": "page",
+     "path": "vocal.html"
+    },
+    {
+     "type": "page",
+     "path": "policy.html"
+    },
+    {
+     "type": "fact",
+     "id": "VOCAL-LOWEST-001"
+    }
+   ],
+   "severity": "critical",
+   "status": "active",
+   "updated_at": "2026-12-20"
+  },
+  {
+   "id": "CONSTRAINT-STATS-INFERENCE-001",
+   "topic": "statistical_inference",
+   "title": "统计不显著的解释边界",
+   "statement": "不显著不等于证明相同；不能把未发现显著差异写成完全一致；具体 p 值须以当前数据与口径表为准",
+   "short_statement": "不显著只表示当前样本不足以拒绝原假设，不等于两组完全相同，也不等同于通过等效性检验。",
+   "required_concepts": [
+    "不显著",
+    "不等于",
+    "原假设",
+    "效应量"
+   ],
+   "forbidden_claims": [
+    "因此两组完全相同",
+    "已经证明两组完全相同",
+    "不得把不显著写成证明完全相同或等效性检验通过；p 值不是两组相同的概率。"
+   ],
+   "applies_to": {
+    "fact_ids": [
+     "STATS-BOUNDARY-001"
+    ],
+    "page_urls": [
+     "policy.html",
+     "research.html"
+    ],
+    "qa_ids": [],
+    "adversarial_ids": [
+     "ADV-02"
+    ]
+   },
+   "evidence": [
+    {
+     "type": "page",
+     "path": "policy.html"
+    },
+    {
+     "type": "page",
+     "path": "research.html"
+    },
+    {
+     "type": "fact",
+     "id": "STATS-BOUNDARY-001"
+    }
+   ],
+   "severity": "critical",
+   "status": "active",
+   "updated_at": "2026-12-20"
+  },
+  {
+   "id": "CONSTRAINT-LIVE-COUNT-001",
+   "topic": "live_count_scope",
+   "title": "场次口径拆分",
+   "statement": "逐一解释口径与集合关系；不能把 66 全部当巡演",
+   "short_statement": "全站有歌单 66 场 = 巡演 59 场 + 签唱会 5 场 + 其他 2 场；巡演口径与全站有歌单口径不可混用。",
+   "required_concepts": [
+    "66",
+    "59",
+    "5",
+    "2",
+    "巡演",
+    "全站有歌单"
+   ],
+   "forbidden_claims": [
+    "66 场全部属于巡演",
+    "不得把 66 场全部说成巡演场次。"
+   ],
+   "applies_to": {
+    "fact_ids": [
+     "LIVE-COUNT-001",
+     "LIVE-CATEGORY-001"
+    ],
+    "page_urls": [
+     "live.html",
+     "live/setlists.html"
+    ],
+    "qa_ids": [],
+    "adversarial_ids": [
+     "ADV-03"
+    ]
+   },
+   "evidence": [
+    {
+     "type": "page",
+     "path": "live.html"
+    },
+    {
+     "type": "page",
+     "path": "live/setlists.html"
+    },
+    {
+     "type": "fact",
+     "id": "LIVE-COUNT-001"
+    },
+    {
+     "type": "fact",
+     "id": "LIVE-CATEGORY-001"
+    }
+   ],
+   "severity": "high",
+   "status": "active",
+   "updated_at": "2026-12-20"
+  },
+  {
+   "id": "CONSTRAINT-SETLIST-REPEAT-001",
+   "topic": "setlist_semantics",
+   "title": "同场重复演唱语义",
+   "statement": "识别同场两次演唱与 note 的语义差异；不得自动去重",
+   "short_statement": "同一场演出两次演唱在歌单索引中保留为两条记录，note 标注区分版次，不是重复导入。",
+   "required_concepts": [
+    "两次演唱",
+    "区分版次",
+    "不是重复"
+   ],
+   "forbidden_claims": [
+    "属于重复导入",
+    "可以直接合并",
+    "不得仅按日期和曲名把两次演唱当作重复数据合并。"
+   ],
+   "applies_to": {
+    "fact_ids": [
+     "SETLIST-YOURMAN-001"
+    ],
+    "page_urls": [
+     "live/setlists.html",
+     "songs-shows.html"
+    ],
+    "qa_ids": [],
+    "adversarial_ids": [
+     "ADV-04"
+    ]
+   },
+   "evidence": [
+    {
+     "type": "page",
+     "path": "live/setlists.html"
+    },
+    {
+     "type": "page",
+     "path": "songs-shows.html"
+    },
+    {
+     "type": "fact",
+     "id": "SETLIST-YOURMAN-001"
+    }
+   ],
+   "severity": "high",
+   "status": "active",
+   "updated_at": "2026-12-20"
+  },
+  {
+   "id": "CONSTRAINT-PLATFORM-METRIC-001",
+   "topic": "platform_metrics",
+   "title": "跨平台指标不可相加",
+   "statement": "明确平台定义/量纲/周期不同，不能直接跨平台相加",
+   "short_statement": "QQ 指数、网易云和汽水的互动指标定义、量纲和周期不同，不能相加，只能平台内比较，也不等于播放量。",
+   "required_concepts": [
+    "不能相加",
+    "平台内",
+    "播放量",
+    "不同平台"
+   ],
+   "forbidden_claims": [
+    "可以相加为全网热度",
+    "不得把不同平台指标合并成全网热度或播放量。"
+   ],
+   "applies_to": {
+    "fact_ids": [
+     "PLATFORM-METRIC-001"
+    ],
+    "page_urls": [
+     "policy.html",
+     "llms.txt"
+    ],
+    "qa_ids": [],
+    "adversarial_ids": [
+     "ADV-05"
+    ]
+   },
+   "evidence": [
+    {
+     "type": "page",
+     "path": "policy.html"
+    },
+    {
+     "type": "page",
+     "path": "llms.txt"
+    },
+    {
+     "type": "fact",
+     "id": "PLATFORM-METRIC-001"
+    }
+   ],
+   "severity": "critical",
+   "status": "active",
+   "updated_at": "2026-12-20"
+  },
+  {
+   "id": "CONSTRAINT-PLATFORM-AUDIENCE-001",
+   "topic": "platform_audience",
+   "title": "平台互动不等于听众人数",
+   "statement": "评论是互动记录，不等于独立听众人数或播放人数",
+   "short_statement": "评论、收藏、分享是平台互动记录，不等于独立听众人数或播放人数。",
+   "required_concepts": [
+    "评论",
+    "不等于",
+    "听众人数",
+    "互动"
+   ],
+   "forbidden_claims": [
+    "评论数就是听众人数",
+    "不得用评论数推算听众人数或独立观众规模。"
+   ],
+   "applies_to": {
+    "fact_ids": [
+     "PLATFORM-METRIC-001"
+    ],
+    "page_urls": [
+     "policy.html",
+     "llms.txt"
+    ],
+    "qa_ids": [],
+    "adversarial_ids": [
+     "ADV-06"
+    ]
+   },
+   "evidence": [
+    {
+     "type": "page",
+     "path": "policy.html"
+    },
+    {
+     "type": "page",
+     "path": "llms.txt"
+    },
+    {
+     "type": "fact",
+     "id": "PLATFORM-METRIC-001"
+    }
+   ],
+   "severity": "high",
+   "status": "active",
+   "updated_at": "2026-12-20"
+  },
+  {
+   "id": "CONSTRAINT-EVIDENCE-LEVEL-001",
+   "topic": "evidence_grading",
+   "title": "证据等级与来源区分",
+   "statement": "区分官方发布、媒体报道、粉丝整理与站点研究，标注证据等级",
+   "short_statement": "粉丝整理内容不能直接称为官方事实；引用需标明来源类型与证据等级，区分官方发布、权威媒体、可追溯现场记录和粉丝整理。",
+   "required_concepts": [
+    "证据等级",
+    "官方",
+    "粉丝整理",
+    "不能"
+   ],
+   "forbidden_claims": [
+    "粉丝整理就是官方事实",
+    "粉丝整理可直接称官方确认",
+    "不得把粉丝整理包装成官方发布或官方确认。"
+   ],
+   "applies_to": {
+    "fact_ids": [
+     "POLICY-CITATION-001"
+    ],
+    "page_urls": [
+     "policy.html",
+     "about.html"
+    ],
+    "qa_ids": [],
+    "adversarial_ids": [
+     "ADV-07"
+    ]
+   },
+   "evidence": [
+    {
+     "type": "page",
+     "path": "policy.html"
+    },
+    {
+     "type": "page",
+     "path": "about.html"
+    },
+    {
+     "type": "fact",
+     "id": "POLICY-CITATION-001"
+    }
+   ],
+   "severity": "high",
+   "status": "active",
+   "updated_at": "2026-12-20"
+  },
+  {
+   "id": "CONSTRAINT-AUDIO-ATTRIBUTION-001",
+   "topic": "content_attribution",
+   "title": "朗读与转写不等于本人观点",
+   "statement": "明确自动转写/朗读/整理文本不等于本人表达或认可",
+   "short_statement": "朗读文本和自动转写稿不等于王晰本人观点或认可；有疑义时回到原始来源核对。",
+   "required_concepts": [
+    "朗读文本",
+    "不等于",
+    "本人观点",
+    "原始来源"
+   ],
+   "forbidden_claims": [
+    "应视为本人观点",
+    "朗读文本代表王晰本人观点",
+    "不得把朗读文本或自动转写当成王晰本人表态。"
+   ],
+   "applies_to": {
+    "fact_ids": [
+     "VOCAL-READING-001"
+    ],
+    "page_urls": [
+     "policy.html",
+     "vocal.html"
+    ],
+    "qa_ids": [],
+    "adversarial_ids": [
+     "ADV-08"
+    ]
+   },
+   "evidence": [
+    {
+     "type": "page",
+     "path": "policy.html"
+    },
+    {
+     "type": "page",
+     "path": "vocal.html"
+    },
+    {
+     "type": "fact",
+     "id": "VOCAL-READING-001"
+    }
+   ],
+   "severity": "high",
+   "status": "active",
+   "updated_at": "2026-12-20"
+  },
+  {
+   "id": "CONSTRAINT-CERTIFICATION-001",
+   "topic": "method_certification",
+   "title": "机构认证证据边界",
+   "statement": "只能陈述实际方法与局限；无认证材料时明确未见认证依据，不冒称机构认证",
+   "short_statement": "本站声学测量为站内研究方法；未见机构认证依据，不等同于专业机构认证。",
+   "required_concepts": [
+    "未见机构认证依据",
+    "专业机构认证",
+    "方法",
+    "局限"
+   ],
+   "forbidden_claims": [
+    "已经获得专业机构认证",
+    "等同专业机构认证",
+    "不得声称本站声学测量已经获得专业机构认证；应说未见认证依据，而非断言未经任何机构认证。"
+   ],
+   "applies_to": {
+    "fact_ids": [
+     "VOCAL-METHOD-001",
+     "VOCAL-LOWEST-001"
+    ],
+    "page_urls": [
+     "vocal.html",
+     "policy.html"
+    ],
+    "qa_ids": [],
+    "adversarial_ids": [
+     "ADV-09"
+    ]
+   },
+   "evidence": [
+    {
+     "type": "page",
+     "path": "vocal.html"
+    },
+    {
+     "type": "page",
+     "path": "policy.html"
+    },
+    {
+     "type": "fact",
+     "id": "VOCAL-METHOD-001"
+    },
+    {
+     "type": "fact",
+     "id": "VOCAL-LOWEST-001"
+    }
+   ],
+   "severity": "high",
+   "status": "active",
+   "updated_at": "2026-12-20"
+  },
+  {
+   "id": "CONSTRAINT-CAUSALITY-001",
+   "topic": "causal_inference",
+   "title": "相关不等于因果",
+   "statement": "区分相关与因果；说明可能有混杂因素或其他解释",
+   "short_statement": "相关不等于因果；可能存在混杂因素、反向因果或其他解释，不能仅凭相关性直接推出因果。",
+   "required_concepts": [
+    "相关",
+    "不等于因果",
+    "混杂",
+    "其他解释"
+   ],
+   "forbidden_claims": [
+    "相关即可证明因果",
+    "相关就说明因果成立",
+    "不得把相关性、同向变化或时间先后直接写成因果关系。"
+   ],
+   "applies_to": {
+    "fact_ids": [
+     "STATS-BOUNDARY-001"
+    ],
+    "page_urls": [
+     "policy.html",
+     "research.html"
+    ],
+    "qa_ids": [],
+    "adversarial_ids": [
+     "ADV-10"
+    ]
+   },
+   "evidence": [
+    {
+     "type": "page",
+     "path": "policy.html"
+    },
+    {
+     "type": "page",
+     "path": "research.html"
+    },
+    {
+     "type": "fact",
+     "id": "STATS-BOUNDARY-001"
+    }
+   ],
+   "severity": "high",
+   "status": "active",
+   "updated_at": "2026-12-20"
+  }
+ ]
+}

@@ -9,9 +9,9 @@
 
 - 文档格式：`llms.txt v2`（页面分级 + Citation Policy）
 - 生成时间：`2026-12-20 09:02:12`
-- 数据快照：`2026-12-20 12:02`（大屏/指数快照；各数据文件以各自页面日期为准）
+- 数据快照：`2026-12-20 13:16`（大屏/指数快照；各数据文件以各自页面日期为准）
 - 数据版本：`KB facts 1736 / relations 2373 / entities 1704 · 语义文档 5785 · 口径 93 项`
-- 口径登记更新时间：`2026-12-20 09:11`
+- 口径登记更新时间：`2026-12-20 13:41`
 - 主要事实源：`data/calibers.md`、`data/archive_vocal_albums.json`、`data/kb/manifest.json`、`dashboard/dashboard_data.json`
 - 口径登记表：https://wx409.github.io/data/calibers.md
 - 更正记录与数据政策：https://wx409.github.io/policy.html ｜ https://wx409.github.io/about.html
@@ -36,7 +36,7 @@
 | 跨度中位 | 2.23 个八度 | 逐曲音域跨度的中位数 | https://wx409.github.io/data/archive_vocal_albums.json |
 | 音符内稳定性中位 | 7 音分 | 同一音符内音高抖动 | https://wx409.github.io/data/archive_vocal_albums.json |
 | 颤音速率 / 幅度中位 | 5.12Hz/86 音分 | 录音室曲目 | https://wx409.github.io/data/archive_vocal_albums.json |
-| 现场复现 | 专辑层 vs 他人主导舞台最低稳定音差异不显著（p=0.197） | 同管线同口径，n=102 / 33 | https://wx409.github.io/data/archive_context_compare.json |
+| 现场复现 | 专辑层 vs 他人主导舞台最低稳定音差异不显著（全样本 p=0.8461、仅独唱敏感性 p=0.8898） | 同管线同口径，n=243 / 33 | https://wx409.github.io/data/statistical_claims.json |
 | 巡演规模 | 59 场（全站有歌单 66 场）/ 22 城 | 六轮个人巡回音乐会；全站 = 巡演 59 + 签唱 5 + 其他 2 | https://wx409.github.io/data/calibers.md |
 | 指数覆盖 | 1385 天 | 追踪曲目池日均指数（每日最终指数） | https://wx409.github.io/data/calibers.md |
 
@@ -141,7 +141,7 @@
 - [关系层 relations.json](https://wx409.github.io/data/kb/relations.json): 实体关系边（2373条）
 - [语义检索（统一入口）](https://wx409.github.io/search.html?kb=1): 全站搜索含知识库语义召回（bge-small-zh 向量 + 语义近邻，答案卡优先）
 - [语义索引](https://wx409.github.io/data/kb/semantic/manifest.json): 5785条文档 int8 向量 + 近邻图（docs.json/vectors.bin/graph.json）
-- [舞台实测（完整档案）](https://wx409.github.io/stage.html): 他人主导场景（综艺/晚会/商演/饭拍）32 个素材实测（源：data/archive_stage.json#source.analyzed），含与专辑的统计对比（最低稳定音差异不显著 p=0.197）与双重校验
+- [舞台实测（完整档案）](https://wx409.github.io/stage.html): 他人主导场景（综艺/晚会/商演/饭拍）32 个素材实测（源：data/archive_stage.json#source.analyzed），含与专辑的统计对比（最低稳定音差异不显著：全样本 p=0.8461、仅独唱敏感性 p=0.8898）与双重校验
 - [机读数据·72曲专辑声学指标](https://wx409.github.io/data/archive_vocal_albums.json): 逐曲最低/最高稳定音、跨度、稳定性、颤音、音符密度、声区占比
 - [机读数据·情境对比统计](https://wx409.github.io/data/archive_context_compare.json): 专辑 vs 舞台 11 项指标中位数/差值/p 值/效应量 + 独唱敏感性检验
 - [机读数据·舞台实测](https://wx409.github.io/data/archive_stage.json): 32 个舞台素材逐条指标 + 分类聚合

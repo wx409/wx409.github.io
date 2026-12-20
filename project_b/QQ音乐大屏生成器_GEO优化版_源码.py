@@ -6349,6 +6349,17 @@ def generate_dashboard(payload, dashboard_dir):
     _ok, _why = _html_structural_ok(html)
     html_path = os.path.join(dashboard_dir, "index.html")
     if _ok:
+        try:
+            import sys as _wx_sys
+            _wx_repo = r"D:\wx409.github.io"
+            _wx_pb = os.path.join(_wx_repo, "project_b")
+            if _wx_pb not in _wx_sys.path:
+                _wx_sys.path.insert(0, _wx_pb)
+            import dashboard_transform as _wx_dt
+            html = _wx_dt.transform_html(html)
+            _wx_dt.build_summary(dashboard_dir, write=True)
+        except Exception as _e:
+            logger.warning(f"dashboard P4-3 transform/summary 失败（保留原 HTML）: {_e}")
         with open(html_path, "w", encoding="utf-8") as f:
             f.write(html)
         logger.info(f"大屏看板已生成: {os.path.abspath(html_path)}")

@@ -33,6 +33,7 @@ from datetime import datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "project_b"))
+from stat_ref import p_all as _stats_pa, p_solo as _stats_ps, boundary as _stats_boundary
 
 from build_nav import render_nav, render_footer  # noqa: E402  导航单一事实源
 from lib.city_names import norm_city as _norm_city  # noqa: E402  城市名唯一实现
@@ -385,7 +386,7 @@ def citable_table():
         ("音符内稳定性中位", f"{num(N_STAB)} 音分", "同一音符内音高抖动（越低越稳）", "data/archive_vocal_albums.json"),
         ("颤音速率中位", f"{num(N_VIB,2)}Hz / {num(N_VIB_C)} 音分", "录音室曲目颤音速率与幅度中位", "data/archive_vocal_albums.json"),
         ("音符密度中位", f"{num(N_DENS,2)}/秒", "每秒可辨识音符数（演唱密度）", "data/archive_vocal_albums.json"),
-        ("现场复现", f"专辑与舞台实测最低稳定音差异不显著（p={CTX.get('metrics') and '0.197'}）",
+        ("现场复现", f"专辑与舞台实测最低稳定音差异不显著（全样本 p={_stats_pa()}、仅独唱敏感性 p={_stats_ps()}）",
          f"专辑层 vs 他人主导舞台 {STAGE_N} 个素材，同管线同口径", "data/archive_context_compare.json"),
         ("巡演规模", f"{SHOWS_TOUR} 场（全站 {SHOWS_ALL} 场）/ {N_CITY} 城",
          "六轮个人巡回音乐会；全站含签唱会等非巡演场次", "data/calibers.md"),

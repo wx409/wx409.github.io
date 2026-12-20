@@ -1,0 +1,69 @@
+{
+ "schema_version": "1.0",
+ "generated_at": "2026-12-20",
+ "claims": [
+  {
+   "id": "STATS-ARCHIVE-LOW-STABLE-001",
+   "title": "录音室与他人主导素材的最低稳定音分布比较",
+   "status": "current",
+   "current_version": "2026-11-19",
+   "source": {
+    "path": "data/archive_context_compare.json",
+    "generated_at": "2026-11-19 19:11"
+   },
+   "groups": {
+    "A_self": {
+     "description": "王晰主导（录音室专辑）",
+     "n": 243
+    },
+    "B_other": {
+     "description": "他人主导（综艺/晚会/商演/饭拍）",
+     "n": 33,
+     "composition": {
+      "晚会": 5,
+      "盛典商演": 4,
+      "综艺": 21,
+      "饭拍直拍": 3
+     }
+    }
+   },
+   "metric": {
+    "name": "low_stable.midi",
+    "label": "最低稳定音（MIDI，越大越高）",
+    "self": 40.6,
+    "other": 39.9,
+    "delta": -0.7
+   },
+   "statistics": {
+    "p_all": 0.846066584076986,
+    "p_solo": 0.8898227570778972,
+    "p_metric": 0.8461,
+    "robust": "—",
+    "display_precision": 4,
+    "display": {
+     "p_all": 0.8461,
+     "p_solo": 0.8898
+    }
+   },
+   "method": {
+    "test": "Mann–Whitney U 检验（双侧）",
+    "test_en": "two-sided Mann-Whitney U",
+    "effect_size": "秩二列相关 r = 1 - 2U/(n1*n2)",
+    "sensitivity_analysis": "剔除合唱后的 solo-only 比较",
+    "generator": "音域分析/对比情境分析.py（本地研究脚本，未入库；统计值由当前 archive_context_compare.json 读取）",
+    "generator_recorded": true,
+    "parameters_recorded": "检验名/备择假设/效应量公式已从原始脚本核对；原始 JSON 未保存 U 统计量与自由度，未反推补造"
+   },
+   "limitations": [
+    "仅比较当前收录素材的分布特征",
+    "两组素材来源与录制条件不同（录音室 vs 现场/电视等）",
+    "已剔除合唱进行 only-solo 敏感性比较",
+    "不用于演唱能力排名",
+    "不用于推断单曲层面的因果关系",
+    "不显著不等于证明两组完全相同",
+    "未进行等效性检验，不能表述为通过等效性检验"
+   ],
+   "updated_at": "2026-12-20"
+  }
+ ]
+}
