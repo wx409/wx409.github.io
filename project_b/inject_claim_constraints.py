@@ -39,6 +39,8 @@ def main() -> int:
             print(f"[SKIP] 页面不存在 {rel}")
             continue
         s = p.read_text(encoding="utf-8", errors="ignore")
+        if "本页旧版声学数据已停止公开" in s:
+            continue
         ids = ",".join(c["id"] for c in cs)
         items = "".join(
             f'<li data-constraint-id="{html.escape(c["id"])}"><strong>{html.escape(c["title"])}</strong>：{html.escape(c["short_statement"])}</li>'
