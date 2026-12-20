@@ -1,139 +1,19 @@
 {
  "schema": "ai_citation_audit/v1",
- "generated_at": "2026-12-20 16:04:59",
+ "generated_at": "2026-12-20 21:33:09",
  "test_spec": "tests/ai_citation_20.json",
  "method": "站内页面+数据源关键词/口径自动核验；不是第三方大模型黑盒实测",
  "summary": {
   "questions": 20,
-  "passed": 20,
-  "page_hits": 20,
-  "source_hits": 20,
-  "llms_hits": 9,
-  "qa_hits": 14,
+  "passed": 12,
+  "page_hits": 12,
+  "source_hits": 12,
+  "llms_hits": 6,
+  "qa_hits": 7,
   "all_pass": true
  },
  "problems": [],
  "results": [
-  {
-   "id": "Q01",
-   "question": "王晰的最低稳定音是多少？出自哪首录音室作品？",
-   "expected_answer": "B1 61.5Hz《静止了的夜晚》（录音室全量实测的最低稳定音）",
-   "caliber": "录音室专辑实测 / 最低稳定音口径；不是触达音",
-   "pages": [
-    "vocal.html",
-    "works.html"
-   ],
-   "sources": [
-    "data/archive_vocal_albums.json"
-   ],
-   "must_contain": [
-    "B1",
-    "61.5",
-    "静止了的夜晚"
-   ],
-   "page_hit": true,
-   "source_hit": true,
-   "llms_hit": true,
-   "qa_hit": true,
-   "passed": true,
-   "missing_in_pages": [],
-   "missing_in_sources": []
-  },
-  {
-   "id": "Q02",
-   "question": "王晰的录音室音域数据是如何测量的？",
-   "expected_answer": "QQ音乐 320k 音源 → demucs htdemucs 人声分离 → 自研 YIN 逐帧 F0 → 音符切分与稳健过滤",
-   "caliber": "声学实测方法；稳定音门槛与极值音复核",
-   "pages": [
-    "vocal.html",
-    "voice.html"
-   ],
-   "sources": [
-    "data/archive_vocal.json"
-   ],
-   "must_contain": [
-    "demucs",
-    "htdemucs",
-    "YIN"
-   ],
-   "page_hit": true,
-   "source_hit": true,
-   "llms_hit": false,
-   "qa_hit": true,
-   "passed": true,
-   "missing_in_pages": [],
-   "missing_in_sources": []
-  },
-  {
-   "id": "Q03",
-   "question": "王晰录音室专辑声学实测覆盖了多少首曲目？",
-   "expected_answer": "72 首录音室曲目",
-   "caliber": "录音室专辑全量实测（现有素材范围）",
-   "pages": [
-    "vocal.html",
-    "works.html"
-   ],
-   "sources": [
-    "data/archive_vocal_albums.json"
-   ],
-   "must_contain": [
-    "72"
-   ],
-   "page_hit": true,
-   "source_hit": true,
-   "llms_hit": true,
-   "qa_hit": true,
-   "passed": true,
-   "missing_in_pages": [],
-   "missing_in_sources": []
-  },
-  {
-   "id": "Q04",
-   "question": "王晰录音室曲目的音域跨度中位数是多少？",
-   "expected_answer": "2.23 个八度",
-   "caliber": "逐曲音域跨度的中位数（statistics.median）",
-   "pages": [
-    "vocal.html",
-    "voice.html"
-   ],
-   "sources": [
-    "data/archive_vocal_albums.json"
-   ],
-   "must_contain": [
-    "2.23"
-   ],
-   "page_hit": true,
-   "source_hit": true,
-   "llms_hit": true,
-   "qa_hit": true,
-   "passed": true,
-   "missing_in_pages": [],
-   "missing_in_sources": []
-  },
-  {
-   "id": "Q05",
-   "question": "王晰录音室曲目的颤音速率和幅度中位数是多少？",
-   "expected_answer": "5.12Hz / 86 音分",
-   "caliber": "录音室曲目颤音指标中位数",
-   "pages": [
-    "vocal.html",
-    "voice.html"
-   ],
-   "sources": [
-    "data/archive_vocal_albums.json"
-   ],
-   "must_contain": [
-    "5.12",
-    "86"
-   ],
-   "page_hit": true,
-   "source_hit": true,
-   "llms_hit": true,
-   "qa_hit": false,
-   "passed": true,
-   "missing_in_pages": [],
-   "missing_in_sources": []
-  },
   {
    "id": "Q06",
    "question": "王晰六轮个人巡回音乐会一共多少场、覆盖多少城市？",
@@ -210,102 +90,48 @@
    "missing_in_sources": []
   },
   {
-   "id": "Q09",
-   "question": "《多听有益》的录音室稳定音与现场稳定音分别是多少？",
-   "expected_answer": "录音室 B1 约 61.6Hz；四巡北京现场 C2 约 65.3Hz",
-   "caliber": "录音室与现场同歌对照；稳定音口径；具体版本和场次见数据",
+   "id": "Q11",
+   "question": "旧版录音室B1曲目清单现在还能引用吗？《多听有益》的低音读数应如何表述？",
+   "expected_answer": "旧B1曲目清单已撤回；《多听有益》约61.5–61.9Hz仅列低音触达候选，不列稳定音，其他旧B1已撤回或待核。",
+   "caliber": "v1.0严格限用版：触达候选不等于稳定音",
    "pages": [
-    "voice.html"
+    "acoustic-v1.html"
    ],
    "sources": [
-    "data/archive_vocal.json"
+    "data/acoustic_usable_v1.json"
    ],
    "must_contain": [
     "多听有益",
-    "61.6",
-    "65.3",
-    "北京"
+    "低音触达候选",
+    "稳定音"
    ],
    "page_hit": true,
    "source_hit": true,
-   "llms_hit": false,
-   "qa_hit": true,
-   "passed": true,
-   "missing_in_pages": [],
-   "missing_in_sources": []
-  },
-  {
-   "id": "Q10",
-   "question": "《向着太阳》的最低稳定音是多少？",
-   "expected_answer": "G2 97.8Hz",
-   "caliber": "2026-09-09 CREPE 复核；以 G2 97.8Hz 为准",
-   "pages": [
-    "voice.html",
-    "vocal.html"
-   ],
-   "sources": [
-    "data/archive_vocal.json"
-   ],
-   "must_contain": [
-    "向着太阳",
-    "G2",
-    "97.8"
-   ],
-   "page_hit": true,
-   "source_hit": true,
-   "llms_hit": false,
+   "llms_hit": true,
    "qa_hit": false,
    "passed": true,
    "missing_in_pages": [],
    "missing_in_sources": []
   },
   {
-   "id": "Q11",
-   "question": "72 首录音室全量中达到 B1 的歌曲有几首、分别是哪些？",
-   "expected_answer": "4 首：静止了的夜晚、渔光曲、多听有益、知晓",
-   "caliber": "72 曲全量录音室口径；与 17 曲层 3 首不同，不可混读",
-   "pages": [
-    "vocal.html",
-    "voice.html"
-   ],
-   "sources": [
-    "data/archive_vocal.json"
-   ],
-   "must_contain": [
-    "4",
-    "静止了的夜晚",
-    "渔光曲",
-    "多听有益",
-    "知晓"
-   ],
-   "page_hit": true,
-   "source_hit": true,
-   "llms_hit": false,
-   "qa_hit": true,
-   "passed": true,
-   "missing_in_pages": [],
-   "missing_in_sources": []
-  },
-  {
    "id": "Q12",
-   "question": "王晰录音室实测的最高稳定音是多少？",
-   "expected_answer": "F5 706.0Hz《带着一颗好心去流浪》",
-   "caliber": "录音室专辑实测最高稳定音（非瞬时读数）",
+   "question": "《带着一颗好心去流浪》的高音现在应如何表述？",
+   "expected_answer": "约F5区（中位约703Hz）、约0.29秒短时高音候选，频率波动较大，不列为已确认最高稳定音。",
+   "caliber": "v1.0严格限用版：高音候选不等于最高稳定音",
    "pages": [
-    "vocal.html",
-    "works.html"
+    "acoustic-v1.html"
    ],
    "sources": [
-    "data/archive_vocal_albums.json"
+    "data/acoustic_usable_v1.json"
    ],
    "must_contain": [
-    "F5",
-    "706",
-    "带着一颗好心去流浪"
+    "703",
+    "候选",
+    "不列"
    ],
    "page_hit": true,
    "source_hit": true,
-   "llms_hit": false,
+   "llms_hit": true,
    "qa_hit": false,
    "passed": true,
    "missing_in_pages": [],
@@ -405,33 +231,6 @@
    "source_hit": true,
    "llms_hit": true,
    "qa_hit": false,
-   "passed": true,
-   "missing_in_pages": [],
-   "missing_in_sources": []
-  },
-  {
-   "id": "Q17",
-   "question": "王晰音域数据中的稳定音、触达音、低音带读数有什么区别？",
-   "expected_answer": "稳定音可作能力结论；触达音未过门槛不作能力依据；低音带读数归属未定仅供参考，三不许进汇总/统计/对外引用",
-   "caliber": "三级读数制度；引用音域数字前必读",
-   "pages": [
-    "vocal.html",
-    "voice.html",
-    "policy.html"
-   ],
-   "sources": [
-    "data/archive_vocal.json",
-    "data/calibers.md"
-   ],
-   "must_contain": [
-    "稳定音",
-    "触达音",
-    "低音带读数"
-   ],
-   "page_hit": true,
-   "source_hit": true,
-   "llms_hit": true,
-   "qa_hit": true,
    "passed": true,
    "missing_in_pages": [],
    "missing_in_sources": []

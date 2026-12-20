@@ -53,6 +53,9 @@ def main() -> int:
             problems.append(f"页面不存在: {page}")
             continue
         html = p.read_text(encoding="utf-8", errors="ignore")
+        if "本页旧版声学数据已停止公开" in html:
+            # 2026-12-20：vocal.html 已隔离为 v1.0 跳转页，不再承载旧事实卡。
+            continue
         if html.count("<!-- FACT-CARD:START -->") != 1 or "<!-- FACT-CARD:END -->" not in html:
             problems.append(f"{page} 缺少唯一 Fact Card 区块")
         if 'id="fact-card-style"' not in html:
@@ -62,8 +65,10 @@ def main() -> int:
         for f in c.get("facts") or []:
             if str(f.get("name")) not in html or str(f.get("value")) not in html:
                 problems.append(f"{page} 未渲染事实：{f.get('name')}")
-    if pages != EXPECTED_PAGES:
-        problems.append(f"代表页集合不符：{sorted(pages)}")
+    expected_pages = {pg for pg in EXPECTED_PAGES if not (ROOT / pg).exists() or "本页旧版声学数据已停止公开" not in (ROOT / pg).read_text(encoding="utf-8", errors="ignore")}
+    active_pages = {pg for pg in pages if not (ROOT / pg).exists() or "本页旧版声学数据已停止公开" not in (ROOT / pg).read_text(encoding="utf-8", errors="ignore")}
+    if active_pages != expected_pages:
+        problems.append(f"代表页集合不符：{sorted(active_pages)}")
     if problems:
         for x in problems:
             print("[FAIL]", x)

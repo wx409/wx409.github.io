@@ -1,12 +1,12 @@
 {
  "schema": "ai_adversarial_audit/v1",
- "generated_at": "2026-12-20 16:04:59",
+ "generated_at": "2026-12-20 21:29:09",
  "method": "站内证据边界核验：参考回答限定语/禁止性断言 + fact_ids 注册表 + 权威页面存在性；不是第三方模型实测。",
  "summary": {
   "questions": 10,
   "passed": 10,
   "all_pass": true,
-  "evidence_supported_ratio": "41/41"
+  "evidence_supported_ratio": "40/41"
  },
  "problems": [],
  "results": [
@@ -312,8 +312,7 @@
    "evidence_supported_qualifiers": [
     "未见机构认证依据",
     "专业机构认证",
-    "方法",
-    "局限"
+    "方法"
    ],
    "passed": true
   },

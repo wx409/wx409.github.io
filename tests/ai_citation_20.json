@@ -186,40 +186,36 @@
   },
   {
    "id": "Q11",
-   "question": "72 首录音室全量中达到 B1 的歌曲有几首、分别是哪些？",
-   "expected_answer": "4 首：静止了的夜晚、渔光曲、多听有益、知晓",
-   "caliber": "72 曲全量录音室口径；与 17 曲层 3 首不同，不可混读",
+   "question": "旧版录音室B1曲目清单现在还能引用吗？《多听有益》的低音读数应如何表述？",
+   "expected_answer": "旧B1曲目清单已撤回；《多听有益》约61.5–61.9Hz仅列低音触达候选，不列稳定音，其他旧B1已撤回或待核。",
+   "caliber": "v1.0严格限用版：触达候选不等于稳定音",
    "pages": [
-    "vocal.html",
-    "voice.html"
+    "acoustic-v1.html"
    ],
    "sources": [
-    "data/archive_vocal.json"
+    "data/acoustic_usable_v1.json"
    ],
    "must_contain": [
-    "4",
-    "静止了的夜晚",
-    "渔光曲",
     "多听有益",
-    "知晓"
+    "低音触达候选",
+    "稳定音"
    ]
   },
   {
    "id": "Q12",
-   "question": "王晰录音室实测的最高稳定音是多少？",
-   "expected_answer": "F5 706.0Hz《带着一颗好心去流浪》",
-   "caliber": "录音室专辑实测最高稳定音（非瞬时读数）",
+   "question": "《带着一颗好心去流浪》的高音现在应如何表述？",
+   "expected_answer": "约F5区（中位约703Hz）、约0.29秒短时高音候选，频率波动较大，不列为已确认最高稳定音。",
+   "caliber": "v1.0严格限用版：高音候选不等于最高稳定音",
    "pages": [
-    "vocal.html",
-    "works.html"
+    "acoustic-v1.html"
    ],
    "sources": [
-    "data/archive_vocal_albums.json"
+    "data/acoustic_usable_v1.json"
    ],
    "must_contain": [
-    "F5",
-    "706",
-    "带着一颗好心去流浪"
+    "703",
+    "候选",
+    "不列"
    ]
   },
   {

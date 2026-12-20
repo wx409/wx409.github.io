@@ -121,6 +121,10 @@ def main() -> int:
                 problems.append(f"关键对外文件不存在：{rel}")
                 continue
             t = p.read_text(encoding="utf-8", errors="ignore")
+            if "本页旧版声学数据已停止公开" in t:
+                # 2026-12-20：旧声学详情页已隔离为 v1.0 跳转页；统计主记录仍在
+                # data/statistical_claims.json 与未隔离页面中校验，不再要求旧页渲染 p 值。
+                continue
             if pa not in t or ps not in t:
                 problems.append(f"{rel} 未同时显示当前 p_all={pa} 与 p_solo={ps}")
     if problems:

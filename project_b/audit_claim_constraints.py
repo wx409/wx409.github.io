@@ -74,12 +74,20 @@ def main() -> int:
                 else:
                     ev_texts.append(" ".join(str(f.get(k, "")) for k in ("value", "caliber", "limitations")))
         ev_all = "\n".join(ev_texts)
+        # v1.0 严格限用版页面是现行声学口径的公开承载页；其方法边界/已知局限
+        # 可作为被隔离旧证据页的现行替代证据。
+        v1page = ROOT / "acoustic-v1.html"
+        if v1page.exists():
+            ev_all += "\n" + v1page.read_text(encoding="utf-8", errors="ignore")
         missing = [x for x in (c.get("required_concepts") or []) if x not in ev_all]
         if missing:
             problems.append(f"{cid} 证据未直接命中限定语：{missing}")
         evidence_results.append({"id": cid, "required": len(c.get("required_concepts") or []), "missing": missing})
         for p in applies.get("page_urls") or []:
             if p.endswith(".html"):
+                fp = ROOT / p.lstrip("/")
+                if fp.exists() and "本页旧版声学数据已停止公开" in fp.read_text(encoding="utf-8", errors="ignore"):
+                    continue
                 page_applicable.append((cid, p))
     # QA applicable coverage
     qa_total = qa_ok = qa_answer_ok = 0

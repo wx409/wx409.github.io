@@ -21,7 +21,7 @@
 <h2>二、已撤回、被取代或冻结的历史数据</h2>
 <table><thead><tr><th>历史数据</th><th>v1.0 处理</th><th>原因</th></tr></thead><tbody><tr><td>跟着你到天边 厦门现场 B1 61.2Hz</td><td>retracted</td><td>次谐波/倍频误判风险</td></tr><tr><td>静止了的夜晚 B1 61.5Hz</td><td>retracted</td><td>新检测未复现</td></tr><tr><td>渔光曲 B1</td><td>retracted</td><td>新检测未复现</td></tr><tr><td>知晓旧 B1</td><td>retracted</td><td>新检测无B1；48.2Hz另列pending</td></tr><tr><td>带着一颗好心去流浪 F5 706.0Hz最高稳定音</td><td>retracted</td><td>降为约703Hz候选</td></tr><tr><td>旧YIN聚合指标</td><td>superseded</td><td>暂停现行引用</td></tr><tr><td>现场 n_claimable=921</td><td>frozen</td><td>旧规则不成立，暂停展示</td></tr><tr><td>现场低音B1/A#1/A1等极值</td><td>frozen</td><td>不得作能力证据</td></tr></tbody></table>
 <h2>三、待核候选（不进入已确认音域统计）</h2><ul><li>知晓 · 48.2Hz · pending（谐波/归属未确认）</li></ul>
-<h2>四、方法边界</h2><ul><li>检测：torchcrepe（model=full, decoder=viterbi）；低音 fmin=45/fmax=400，高音 fmax=1100；人声分离音轨。</li><li>periodicity 是模型输出，不等同于基频正确概率；分离音轨可能有源分离伪影。</li><li>检出频率不等于确认属于演唱者；触达候选不等于稳定音；QQ 无损与 MV 重复检出不必然等于两次独立演唱。</li><li>本版本不提供完整音域、最低/最高稳定音或现场音域极值，不发布全曲库聚合指标。</li></ul>
+<h2>四、方法边界与已知局限</h2><ul><li>检测：torchcrepe（model=full, decoder=viterbi）；低音 fmin=45/fmax=400，高音 fmax=1100；人声分离音轨。</li><li>periodicity 是模型输出，不等同于基频正确概率；分离音轨可能有源分离伪影。</li><li>检出频率不等于确认属于演唱者；触达候选不等于稳定音；QQ 无损与 MV 重复检出不必然等于两次独立演唱。</li><li>本版本不提供完整音域、最低/最高稳定音或现场音域极值，不发布全曲库聚合指标。</li><li>已知局限：尚未完成逐音符谐波结构与声源归属复核，因此本版本仅作有限范围内的个案候选记录，不构成专业机构认证。</li></ul>
 <h2>五、禁止使用于正式小传/社媒的表述</h2><ul><li>“王晰最低音达到 B1”</li><li>“现场唱出 B1”</li><li>“最低稳定音 B1”</li><li>“最高稳定音 F5”</li><li>“最高音达到 C6”</li><li>“音域跨度 3.91 八度”</li><li>“921 条可主张现场音域证据”</li><li>“72 首完整验证”</li></ul>
 <h2>六、发布门槛</h2><p>P0：旧数据隔离、生成器/页面/QA/卡片/索引/分享图清理、n_claimable=921停用、提交推送上线核验；完成前不得宣布网站已正式发布v1.0</p>
 <p class="sub">本页仅从 <code>data/acoustic_usable_v1.json</code> 生成。旧版本表格仅作内部历史记录，不代表现行确认结论。</p>

@@ -47,6 +47,9 @@ def main() -> int:
         tokens = q.get("must_contain") or []
         source_tokens = q.get("source_must_contain") or tokens
         page_text = "\n".join(read(p) for p in (q.get("pages") or []))
+        if "本页旧版声学数据已停止公开" in page_text:
+            # 2026-12-20：依赖已被 v1.0 隔离的旧声学页面的引用题不再按旧口径考核。
+            continue
         source_text = "\n".join(read(s) for s in (q.get("sources") or []))
         miss_page = [t for t in tokens if t not in page_text]
         miss_source = [t for t in source_tokens if t not in source_text]

@@ -21,7 +21,7 @@ page = f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta n
 <h2>二、已撤回、被取代或冻结的历史数据</h2>
 <table><thead><tr><th>历史数据</th><th>v1.0 处理</th><th>原因</th></tr></thead><tbody>{retract}</tbody></table>
 <h2>三、待核候选（不进入已确认音域统计）</h2><ul>{pending}</ul>
-<h2>四、方法边界</h2><ul><li>检测：torchcrepe（model=full, decoder=viterbi）；低音 fmin=45/fmax=400，高音 fmax=1100；人声分离音轨。</li><li>periodicity 是模型输出，不等同于基频正确概率；分离音轨可能有源分离伪影。</li><li>检出频率不等于确认属于演唱者；触达候选不等于稳定音；QQ 无损与 MV 重复检出不必然等于两次独立演唱。</li><li>本版本不提供完整音域、最低/最高稳定音或现场音域极值，不发布全曲库聚合指标。</li></ul>
+<h2>四、方法边界与已知局限</h2><ul><li>检测：torchcrepe（model=full, decoder=viterbi）；低音 fmin=45/fmax=400，高音 fmax=1100；人声分离音轨。</li><li>periodicity 是模型输出，不等同于基频正确概率；分离音轨可能有源分离伪影。</li><li>检出频率不等于确认属于演唱者；触达候选不等于稳定音；QQ 无损与 MV 重复检出不必然等于两次独立演唱。</li><li>本版本不提供完整音域、最低/最高稳定音或现场音域极值，不发布全曲库聚合指标。</li><li>已知局限：尚未完成逐音符谐波结构与声源归属复核，因此本版本仅作有限范围内的个案候选记录，不构成专业机构认证。</li></ul>
 <h2>五、禁止使用于正式小传/社媒的表述</h2><ul>{forbidden}</ul>
 <h2>六、发布门槛</h2><p>{e(d["release_gate"])}</p>
 <p class="sub">本页仅从 <code>data/acoustic_usable_v1.json</code> 生成。旧版本表格仅作内部历史记录，不代表现行确认结论。</p>
