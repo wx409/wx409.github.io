@@ -209,7 +209,8 @@
     var input = document.getElementById('searchInput');
     var btn = document.getElementById('searchBtn');
     if (!input) return;
-    loadIndex();
+    // P3-A2：首屏不预取索引；用户输入或提交搜索时才加载
+    input.addEventListener('input', loadIndex, {once: true});
     function go() { runSearch(input.value); }
     input.addEventListener('keydown', function (e) { if (e.key === 'Enter') go(); });
     if (btn) btn.addEventListener('click', go);

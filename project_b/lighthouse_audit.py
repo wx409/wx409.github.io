@@ -28,6 +28,7 @@ TX = timezone(timedelta(hours=8))
 LH_DIR = ROOT / "temp" / "lighthouse_tool"
 CLI = LH_DIR / "node_modules" / "lighthouse" / "cli" / "index.js"
 CHROME = Path(r"C:\Users\yezhe\AppData\Local\ms-playwright\chromium-1234\chrome-win64\chrome.exe")
+NODE = Path(r"D:\node24\node-v24.24.0-win-x64\node.exe")
 OUT_JSON = ROOT / "data" / "lighthouse_audit_20261220.json"
 OUT_MD = ROOT / "docs" / "Lighthouse实测_20261220.md"
 PAGES = [
@@ -84,7 +85,7 @@ def main() -> int:
         out_file = ROOT / "temp" / f"lh_{rel.replace('/', '_').replace('.', '_')}.json"
         url = f"{BASE}/{rel}"
         cmd = [
-            "node", str(CLI), url,
+            str(NODE), str(CLI), url,
             "--output=json", f"--output-path={out_file}",
             "--only-categories=performance,accessibility",
             "--quiet", "--chrome-flags=--headless=new --no-sandbox --disable-gpu",

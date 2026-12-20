@@ -1,0 +1,57 @@
+{
+ "schema": "perf_regression/v1",
+ "generated_at": "2026-12-20 11:50:06",
+ "label": "after_search",
+ "runs_per_page": 3,
+ "method": "Lighthouse 13.9.1 + Playwright Chromium；本地静态站；mobile 默认配置；每页多轮取中位数；INP 无 CrUX 字段数据。",
+ "base": "http://127.0.0.1:8765",
+ "raw_dir": "temp/p3_perf_after_search",
+ "pages": [
+  {
+   "label": "知识库/检索",
+   "path": "search.html",
+   "runs": [
+    {
+     "run": 1,
+     "performance": 100,
+     "accessibility": 98.0,
+     "lcp_ms": 1201.722,
+     "cls": 0,
+     "tbt_ms": 9,
+     "fcp_ms": 1201.722,
+     "speed_index": 1358.585620396393,
+     "inp": null
+    },
+    {
+     "run": 2,
+     "performance": 100,
+     "accessibility": 98.0,
+     "lcp_ms": 1201.508,
+     "cls": 0,
+     "tbt_ms": 0,
+     "fcp_ms": 1201.508,
+     "speed_index": 1201.508,
+     "inp": null
+    },
+    {
+     "run": 3,
+     "performance": 93.0,
+     "accessibility": 98.0,
+     "lcp_ms": 1201.622,
+     "cls": 0,
+     "tbt_ms": 302,
+     "fcp_ms": 1201.622,
+     "speed_index": 1283.25227790885,
+     "inp": null
+    }
+   ],
+   "performance_median": 100,
+   "accessibility_median": 98.0,
+   "lcp_ms_median": 1201.622,
+   "cls_median": 0,
+   "tbt_ms_median": 9,
+   "fcp_ms_median": 1201.622,
+   "speed_index_median": 1283.2523
+  }
+ ]
+}
