@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import html
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -55,7 +56,10 @@ def main() -> int:
         if START in s and END in s:
             a = s.index(START)
             b = s.index(END, a) + len(END)
-            new = s[:a] + block + s[b:]
+            s = s[:a] + s[b:]
+        h1 = re.search(r"<h1\b[^>]*>.*?</h1>", s, re.S)
+        if h1:
+            new = s[:h1.end()] + "\n" + block + s[h1.end():]
         elif "<!-- FOOTER_NAV_START -->" in s:
             new = s.replace("<!-- FOOTER_NAV_START -->", block + "\n<!-- FOOTER_NAV_START -->", 1)
         elif "</body>" in s:

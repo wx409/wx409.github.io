@@ -1,12 +1,14 @@
 {
  "schema": "claim_constraints_audit/v1",
- "generated_at": "2026-12-20 14:01:29",
+ "generated_at": "2026-12-20 16:04:59",
  "summary": {
   "constraints": 10,
   "required_concepts": 41,
   "evidence_direct_hit": "41/41",
   "qa_applicable_coverage": "8/8",
+  "qa_answer_coverage": "8/8",
   "page_applicable_coverage": "18/18",
+  "page_top_placement": "18/18",
   "all_pass": true
  },
  "problems": [],

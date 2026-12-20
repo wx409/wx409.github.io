@@ -82,8 +82,9 @@ def main() -> int:
             if p.endswith(".html"):
                 page_applicable.append((cid, p))
     # QA applicable coverage
-    qa_total = qa_ok = 0
+    qa_total = qa_ok = qa_answer_ok = 0
     qa_missing = []
+    qa_answer_missing = []
     for item in qa:
         fids = set(item.get("fact_ids") or [])
         if not fids:
@@ -96,10 +97,24 @@ def main() -> int:
             qa_missing.append({"qa": item.get("id"), "missing": miss})
         else:
             qa_ok += 1
+        answer = str(item.get("answer") or "")
+        cmap = {c["id"]: c for c in cs}
+        amiss = []
+        for cid in applicable:
+            miss_terms = [x for x in (cmap[cid].get("required_concepts") or []) if x not in answer]
+            if miss_terms:
+                amiss.append({"constraint": cid, "missing_terms": miss_terms})
+        if amiss:
+            qa_answer_missing.append({"qa": item.get("id"), "missing": amiss})
+        else:
+            qa_answer_ok += 1
     if qa_missing:
         problems.append(f"QA 适用约束未覆盖：{qa_missing}")
+    if qa_answer_missing:
+        problems.append(f"QA 回答正文未带出适用限定语：{qa_answer_missing}")
     # page applicable coverage
     page_ok = 0
+    page_top_ok = 0
     page_missing = []
     for cid, p in page_applicable:
         fp = ROOT / p
@@ -110,6 +125,8 @@ def main() -> int:
         m = re.search(r'data-constraint-ids="([^"]*)"', t)
         if m and cid in m.group(1).split(","):
             page_ok += 1
+            if m.start() <= len(t) * 0.35:
+                page_top_ok += 1
         else:
             page_missing.append({"constraint": cid, "page": p, "reason": "not_injected"})
     if page_missing:
@@ -121,7 +138,9 @@ def main() -> int:
         "constraints": len(cs), "required_concepts": total_concepts,
         "evidence_direct_hit": f"{total_hit}/{total_required}",
         "qa_applicable_coverage": f"{qa_ok}/{qa_total}",
+        "qa_answer_coverage": f"{qa_answer_ok}/{qa_total}",
         "page_applicable_coverage": f"{page_ok}/{len(page_applicable)}",
+        "page_top_placement": f"{page_top_ok}/{len(page_applicable)}",
         "all_pass": not problems,
     }
     payload = {"schema": "claim_constraints_audit/v1", "generated_at": datetime.now(TZ).strftime("%Y-%m-%d %H:%M:%S"),
@@ -133,7 +152,7 @@ def main() -> int:
             print("[FAIL]", p)
         print(f"结论：{len(problems)} 项问题；{summary}")
         return 1
-    print(f"[OK] 约束 {summary['constraints']} 条 / 限定语 {summary['required_concepts']} 个；证据直接命中 {summary['evidence_direct_hit']}；QA {summary['qa_applicable_coverage']}；页面 {summary['page_applicable_coverage']}")
+    print(f"[OK] 约束 {summary['constraints']} 条 / 限定语 {summary['required_concepts']} 个；证据直接命中 {summary['evidence_direct_hit']}；QA 关联 {summary['qa_applicable_coverage']}、正文带出 {summary['qa_answer_coverage']}；页面 {summary['page_applicable_coverage']}、首屏附近 {summary['page_top_placement']}")
     return 0
 
 

@@ -26,10 +26,10 @@ def main() -> int:
         return [{"label": p, "url": f"{SITE}/{p}"} for p in pages]
     entries = [
         ("qa_fact_lowest", "王晰的最低稳定音是多少？", ["最低稳定音多少", "最低音 B1"], f("VOCAL-LOWEST-001"),
-         f"{f('VOCAL-LOWEST-001')}。口径：{facts['VOCAL-LOWEST-001']['caliber']}。注意：{facts['VOCAL-LOWEST-001']['limitations']}",
+         f"{f('VOCAL-LOWEST-001')}。口径：{facts['VOCAL-LOWEST-001']['caliber']}。注意：{facts['VOCAL-LOWEST-001']['limitations']} 本站声学测量未见机构认证依据，不等同于专业机构认证；引用需带方法与局限。",
          ["VOCAL-LOWEST-001"], cite("vocal.html", "policy.html")),
         ("qa_fact_method", "王晰录音室声学数据是怎么测量的？", ["音域怎么测", "测量方法 demucs YIN"], f("VOCAL-METHOD-001"),
-         f"{f('VOCAL-METHOD-001')}。边界：{facts['VOCAL-METHOD-001']['limitations']}",
+         f"{f('VOCAL-METHOD-001')}。边界：{facts['VOCAL-METHOD-001']['limitations']} 引用需带方法与局限。",
          ["VOCAL-METHOD-001"], cite("vocal.html", "voice.html", "policy.html")),
         ("qa_fact_live_count", "王晰六轮巡演多少场、全站有歌单多少场？", ["59 场还是 66 场", "巡演场次口径"], f("LIVE-CATEGORY-001"),
          f"六轮个人巡演 {f('LIVE-COUNT-001')}。全站有歌单 {f('LIVE-CATEGORY-001')}。两者范围不同：巡演 59 场不是全站总量，activity_dates 全部公开活动日期也不与之混用。",
@@ -41,13 +41,13 @@ def main() -> int:
          f"{f('VOCAL-B1-001')}。口径：{facts['VOCAL-B1-001']['caliber']}。",
          ["VOCAL-B1-001"], cite("vocal.html", "voice.html")),
         ("qa_fact_policy", "王晰数字档案站是官方站点吗？引用时要注意什么？", ["是官方站吗", "引用政策", "非官方"], f("POLICY-CITATION-001"),
-         f"{f('POLICY-CITATION-001')}。引用音域数字使用稳定音口径；平台指标不可跨平台相加；不显著不等于证明完全相同；具体见政策页。",
+         f"{f('POLICY-CITATION-001')}。引用时：不同平台指标定义/量纲不同，不能相加，只能平台内比较，也不等于播放量；评论、收藏、分享是互动记录，不等于独立听众人数；粉丝整理不能直接称官方事实，须标明证据等级；朗读文本和自动转写不等于本人观点，应回到原始来源核对；音域数字使用稳定音口径；不显著不等于证明完全相同。具体见政策页。",
          ["POLICY-CITATION-001", "VOCAL-READING-001", "PLATFORM-METRIC-001"], cite("policy.html", "about.html")),
         ("qa_fact_platform", "QQ音乐指数、网易云和汽水的互动指标可以直接相加吗？", ["指数能相加吗", "全网热度", "平台指标"], f("PLATFORM-METRIC-001"),
-         f"{f('PLATFORM-METRIC-001')}。不同平台定义/量纲/周期不同，指数与互动不等于播放量；只做平台内比较，不推断因果。",
+         f"{f('PLATFORM-METRIC-001')}。不同平台定义/量纲/周期不同，不能相加，指数与互动不等于播放量；只做平台内比较，不推断因果。评论、收藏、分享是互动记录，不等于独立听众人数或播放人数。",
          ["PLATFORM-METRIC-001"], cite("policy.html", "dashboard/")),
         ("qa_fact_reading", "朗读文本能当作王晰本人观点吗？", ["朗读是不是本人观点", "自动转写"], f("VOCAL-READING-001"),
-         "不能。自动转写、朗读或整理文本不等于王晰本人亲自表达或认可；其中相当比例为朗读文本，应回到原始来源核对，并按稳定音/触达音/低音带读数三级制度使用音域数字。",
+         "不能。朗读文本和自动转写、整理文本不等于王晰本人观点或亲自表达认可；其中相当比例为朗读文本，应回到原始来源核对，并按稳定音/触达音/低音带读数三级制度使用音域数字。",
          ["VOCAL-READING-001"], cite("policy.html", "vocal.html")),
     ]
     today = date.today().isoformat()
