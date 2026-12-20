@@ -21,5 +21,9 @@
  "span_max": 3.41,
  "measured_rows": 1399,
  "live_measured_rows": 1138,
- "live_measured_songs": 529
+ "live_measured_songs": 529,
+ "acoustic_review_20261220": {
+  "status": "legacy_derived_not_current",
+  "note": "含旧 YIN/旧口径字段的派生数据；声学现行口径只读 data/acoustic_usable_v1.json 与 acoustic-v1.html"
+ }
 }

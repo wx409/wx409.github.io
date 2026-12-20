@@ -2,7 +2,13 @@
  "schema": "publishable/v2",
  "generated_at": "2026-10-25",
  "principle": "可引用句只能从本文件取；本文件必须绑定 claim_id 与版本；主张暂停/撤回则本条目自动失效。",
- "fields": ["quote", "source", "object", "boundary", "status"],
+ "fields": [
+  "quote",
+  "source",
+  "object",
+  "boundary",
+  "status"
+ ],
  "cases": [
   {
    "id": "P1-duoting-c2",
@@ -15,8 +21,18 @@
    "status_note": "已撤下「65.2–65.4Hz」与「五场合计只差 5 音分」两类表述",
    "claim_id": "C1-duoting-c2-repro",
    "claim_version": 3,
-   "allowed_numbers": ["C2", "五份", "20 音分"],
-   "forbidden_phrases": ["65.2", "65.4", "5 音分", "所有现场", "每一场"],
+   "allowed_numbers": [
+    "C2",
+    "五份",
+    "20 音分"
+   ],
+   "forbidden_phrases": [
+    "65.2",
+    "65.4",
+    "5 音分",
+    "所有现场",
+    "每一场"
+   ],
    "date": "2026-10-25"
   },
   {
@@ -31,7 +47,12 @@
    "claim_id": null,
    "claim_version": null,
    "allowed_numbers": [],
-   "forbidden_phrases": ["两倍", "2.14", "6.6", "6.6 字"],
+   "forbidden_phrases": [
+    "两倍",
+    "2.14",
+    "6.6",
+    "6.6 字"
+   ],
    "date": "2026-10-25"
   },
   {
@@ -45,9 +66,22 @@
    "status_note": "已把「最低」限定为整曲已测段落，并注明敏感性未做",
    "claim_id": "C2-jingzhi-b1",
    "claim_version": 3,
-   "allowed_numbers": ["B1", "61.5", "C2", "72"],
-   "forbidden_phrases": ["生理极限", "A1 能唱", "所有作品"],
+   "allowed_numbers": [
+    "B1",
+    "61.5",
+    "C2",
+    "72"
+   ],
+   "forbidden_phrases": [
+    "生理极限",
+    "A1 能唱",
+    "所有作品"
+   ],
    "date": "2026-10-25"
   }
- ]
+ ],
+ "acoustic_review_20261220": {
+  "status": "legacy_derived_not_current",
+  "note": "含旧 YIN/旧口径字段的派生数据；声学现行口径只读 data/acoustic_usable_v1.json 与 acoustic-v1.html"
+ }
 }

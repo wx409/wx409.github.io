@@ -511,5 +511,9 @@
    "a": "按站内现场实测：《Come to Me》（成都 2019-11-28） 最低音 C2 65.3Hz，出现在 3:15，持续 0.26 秒，原视频 https://www.bilibili.com/video/BV1nJ41197Je。",
    "dynamic": false
   }
- ]
+ ],
+ "acoustic_review_20261220": {
+  "status": "legacy_derived_not_current",
+  "note": "含旧 YIN/旧口径字段的派生数据；声学现行口径只读 data/acoustic_usable_v1.json 与 acoustic-v1.html"
+ }
 }

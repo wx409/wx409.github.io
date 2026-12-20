@@ -3421,5 +3421,9 @@
    "how": "谱列解释度接近（YIN 1.00 / CREPE 0.94），无一候选能解释全部谱峰",
    "source": "album_verify_status"
   }
- ]
+ ],
+ "acoustic_review_20261220": {
+  "status": "legacy_derived_not_current",
+  "note": "含旧 YIN/旧口径字段的派生数据；声学现行口径只读 data/acoustic_usable_v1.json 与 acoustic-v1.html"
+ }
 }
