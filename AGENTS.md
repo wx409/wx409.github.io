@@ -297,4 +297,13 @@
 3. **P2 AI 引用质量测试（20 题）**：
    - `tests/ai_citation_20.json` + `project_b/audit_ai_citations.py`；20/20 通过（页面 20/20、数据源 20/20；llms 命中 9/20、QA 命中 7/20，说明 llms/QA 还不是所有细粒度事实的覆盖层）。
    - 产物：`data/ai_citation_audit.json`、`docs/AI引用质量测试_20261220.md`；这是站内页面+数据源可引用性自动核验，不等同于第三方大模型黑盒实测。
-4. **未做**：一级导航重构、全站 Fact Card 铺开、search/dashboard 按需加载优化、audit_pipeline 22 项历史债务；这些均按用户意见暂缓或留待下一阶段。
+4. **未做**：一级导航重构、全站 Fact Card 铺开、audit_pipeline 22 项历史债务；这些均按用户意见暂缓或留待下一阶段。
+
+## 20. P3：性能优化、无障碍整改与 AI 证据边界（2026-12-20）
+
+1. **P3-A1/A2 搜索页按需加载**：`search.html` 首屏不再加载 `kb_semantic.js`、`qa_engine.js`、ECharts 与 `dashboard_lite.json`；QA 点击/键盘展开时加载，搜索输入时才加载 `site_search_index.json`，直接数据查询只在用户滚动到区块或操作控件后加载。Lighthouse（3 轮中位）：Performance **97**、LCP **1.20s**、TBT **185ms**（基线 67 / 25.5s）。
+2. **P3-A3 大屏按需与性能**：生成器模板（E 盘母版 + `project_b` 镜像）与 `dashboard/index.html`：ECharts 改为统一懒初始化代理（首屏附近图表才立即渲染，其余进入视口再建；统一 `animation:false` 与 DPR 1；失败重试由原 CDN 回退链负责），平台目录/互动变化/数字档案脚本与数据在对应区块进入视口时执行，预加载错误资源已去掉。Lighthouse 最终 3 轮中位：Performance **78**（3 轮 80/77/78；最佳单轮 81，基线 58 左右）、TBT **236ms**、LCP **3.57s**（LCP 仍是同步加载 `dashboard_view.json` 所限，未达 ≤2.5s 的目标，如实记录）。**改大屏生成器后必须重启 daemon（操作中心 47）**；本次已同步 E 盘与 project_b 镜像。
+3. **P3-B 无障碍**：新增 `project_b/a11y_audit.py`、`a11y_manual_check.py`、`inject_a11y.py`（挂入 `deploy_all.py` 关键步骤与 `pipeline_registry.json`）；修复对比度、链接下划线、导航触控尺寸、可滚动表格键盘焦点与动态滚动区。axe-core 5 页修复前 10 serious → 修复后 **0 violations**；320/375/390px 无整页溢出；键盘焦点与 QA 键盘懒加载通过。台账 `docs/P3无障碍整改台账_20261220.md`，数据 `data/perf_p3_a11y_before.json` / `_after.json` / `data/perf_p3_keyboard_touch.json`。
+4. **P3-C AI 知识服务**：新增 `project_b/build_fact_registry.py`（20 条稳定事实 ID，`data/fact_registry.json`）→ `data/ai_citation_map.json`（20 题页面/QA/KB 三层映射，QA 覆盖 9/20，KB 20/20）；`build_qa_citations.py` 为 8 条高频题补 `fact_ids`/`citations`（QA 总数 110，已重建 qa.html 与 llms.txt）；`audit_fact_registry.py` 校验来源/页面/ID 引用。新增 `tests/ai_adversarial_10.json` + `project_b/audit_ai_adversarial.py`：10/10 参考回答通过必要限定语/禁止性断言/事实 ID/权威页面检查（站内证据边界测试，不是第三方模型实测）。报告 `data/ai_adversarial_audit.json` 与 `docs/AI证据边界对抗测试.md`。
+5. **口径发现（待单独勘误）**：核对发现多处页面/模板/旧卡片仍写 `p=0.197` 或旧 p 值；当前 `data/archive_context_compare.json` 的 `low_stable.midi` 为 `p=0.8461`、`p_solo=0.8898`，`data/calibers.json` 的 `pairing_p_full`/`pairing_p_solo_only` 已按当前数据登记。P3 新增的 Fact Card/QA/对抗题**未新增具体 p 数值**，只保留「不显著≠证明完全相同」的稳健边界；这些旧页面 p 字面量留待独立数据勘误批次，不在本批大范围改写。
+6. **回归**：`audit_fact_cards` / `audit_fact_registry` / `audit_ai_citations` / `audit_ai_adversarial` / `audit_jsonld` / `audit_nav` / `audit_caliber` / `audit_dashboard_regression` 必须通过；P3 结果 `data/perf_p3_before.json`、`data/perf_p3_after.json`、`data/perf_p3_after_dashboard.json`。

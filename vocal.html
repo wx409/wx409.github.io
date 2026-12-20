@@ -137,7 +137,7 @@ font-size:13px;color:#666;line-height:2}
 .fact-card-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:8px 16px;margin-bottom:10px}
 .fact-card-eyebrow{font-size:12px;color:#a8323d;font-weight:700;letter-spacing:.04em}
 .fact-card h2{font-size:19px;margin:3px 0 0;color:#2f2a24}
-.fact-card-updated{font-size:12px;color:#777}
+.fact-card-updated{font-size:12px;color:#5a5146}
 .fact-card-scroll{overflow-x:auto;border:1px solid #e7ddcf;border-radius:8px;background:#fff}
 .fact-card table{border-collapse:collapse;width:100%;min-width:880px;font-size:13.5px}
 .fact-card caption{text-align:left;padding:9px 12px;color:#6b5b49;font-size:12.5px;background:#f7f1e7}
@@ -173,6 +173,7 @@ font-size:13px;color:#666;line-height:2}
 </head>
 <body>
 <!-- NAV_START -->
+<style id="nav-a11y-style">.nav a{display:inline-flex;align-items:center;min-height:24px;padding:1px 2px;box-sizing:border-box}</style>
 <div class="nav">
     <a href="/index.html">🏠 首页</a>
     <a href="/works.html">🎵 作品</a>
@@ -210,7 +211,7 @@ font-size:13px;color:#666;line-height:2}
 <h2>低音区动态范围实测</h2>
 <p>对<strong>已过复核门槛</strong>的音级（A1/A#1 未复核，不进此表），复用已测素材的人声分离轨逐音符短时 RMS，
 按音级聚合全部出现、取 P5/P95 作 pp/mf 端点：</p>
-<table>
+<table tabindex="0" aria-label="可滚动数据表">
 <tr><th>音级</th><th>最弱 P5(dBFS)</th><th>最强 P95(dBFS)</th><th>动态范围(dB)</th><th>出现次数</th><th>曲目数</th><th>状态</th></tr>
 <tr><td>B1</td><td class="n">-22.0</td><td class="n">-10.6</td><td class="n"><strong>11.4</strong></td><td class="n">8</td><td class="n">5</td><td class="src">已实测</td></tr>
 <tr><td>C2</td><td class="n">-35.0</td><td class="n">-13.7</td><td class="n"><strong>21.3</strong></td><td class="n">38</td><td class="n">16</td><td class="src">已实测</td></tr>
@@ -234,7 +235,7 @@ font-size:13px;color:#666;line-height:2}
 </div>
 
 <h2>二、七维度实测值</h2>
-<table>
+<table tabindex="0" aria-label="可滚动数据表">
 <tr><th>维度</th><th>实测值</th><th>说明</th></tr>
 <tr><td>最低稳定音（全量录音室）</td><td class="n"><strong>B1 61.5Hz</strong></td><td class="src">《静止了的夜晚》</td></tr>
 <tr><td>最高稳定音（全量录音室）</td><td class="n"><strong>F5 706.0Hz</strong></td><td class="src">《带着一颗好心去流浪》（含伴唱/和声风险，需听辨）</td></tr>
@@ -249,7 +250,7 @@ font-size:13px;color:#666;line-height:2}
 <p class="sub">本层由规则从数据派生（极值集 / 跨语境对照集 / 复核特例集），曲目随素材增减自动进出，不是手挑名单。
 43 曲中共 4 首最低稳定音达 B1；全量录音室 72 首中为 4 首
 （知晓、渔光曲、多听有益、静止了的夜晚）。两处统计对象不同，请勿混读。</p>
-<table>
+<table tabindex="0" aria-label="可滚动数据表">
 <tr><th>曲目</th><th>最低稳定音</th><th>Hz</th><th>复核状态</th><th>触达音（不作能力依据）</th><th>语境</th></tr>
 <tr><td>跟着你到天边</td><td class="n"><strong>B1</strong></td><td class="n">61.2</td><td class="n">人耳确认（听辨）</td><td>—</td><td class="src">巡演现场</td></tr>
 <tr><td>静止了的夜晚</td><td class="n"><strong>B1</strong></td><td class="n">61.5</td><td class="n">🟡 已取证</td><td>—</td><td class="src">录音室、巡演现场</td></tr>
@@ -297,7 +298,7 @@ font-size:13px;color:#666;line-height:2}
 </table>
 
 <h2>四、低音现场复现（取证状态）</h2>
-<table>
+<table tabindex="0" aria-label="可滚动数据表">
 <tr><th>版本</th><th>音级</th><th>Hz</th><th>时间点</th><th>素材</th><th>说明</th></tr>
 <tr><td>录音室版（MV）</td><td class="n">B1</td><td class="n">61.6</td><td class="n">153.3s</td><td>BV1zG411f72T</td><td class="src">官方音源 + 人声分离实测</td></tr>
 <tr><td>杭州站现场（4K 直拍）</td><td class="n">C2</td><td class="n">65.2</td><td class="n">114.7s</td><td>BV1ArKxe7E8H</td><td class="src">0.9s 台地；比录音室高 1 个半音；混音谐波列复核 + A3 触达候选 65.1Hz 双引擎一致</td></tr>
@@ -310,7 +311,7 @@ font-size:13px;color:#666;line-height:2}
 <h2>五、与他人对照（同管线同口径）</h2>
 <p class="sub">仅呈现数值与测量条件，不做主观结论。两组曲目不同，差异同时包含曲目与使用方式，
 因此不做单曲级因果或能力排名。</p>
-<table>
+<table tabindex="0" aria-label="可滚动数据表">
 <tr><th>指标</th><th>专辑层中位</th><th>他人主导舞台中位</th><th>差值</th><th>p 值</th><th>n（专辑/舞台）</th></tr>
 <tr><td>最低稳定音（MIDI，越大越高）</td><td class="n">40.60</td><td class="n">39.90</td><td class="n">-0.70</td><td class="n">0.846</td><td class="n">243 / 33</td></tr>
 <tr><td>最高稳定音（MIDI）</td><td class="n">70.00</td><td class="n">76.10</td><td class="n">6.10</td><td class="n">0.000</td><td class="n">243 / 33</td></tr>
@@ -331,7 +332,7 @@ p 值为组间检验结果，差值列的符号含义见各行指标名（"越�
 <p class="sub">把<strong>不同来源对同一件事的说法并列</strong>，不合并成单一数字 ——
 脉络的价值恰恰在于显示各来源的差异与收敛。共 19 条
 （本站实测 6 ／ 外部来源 11）。</p>
-<table>
+<table tabindex="0" aria-label="可滚动数据表">
 <tr><th>端点</th><th>范围</th><th>读数</th><th>曲目／场景</th><th>来源</th><th>状态</th><th>说明</th></tr>
 <tr><td>最低·稳定音</td><td>录音室</td><td><strong>B1 <span class="hz">61.5 Hz</span></strong></td><td>静止了的夜晚</td><td>本站 72 曲录音室全量实测</td><td class="lv-ok">✅ 已复核</td><td class="src">全站主口径的能力下限；B1 稳定音共 4 首（知晓/渔光曲/多听有益/静止了的夜晚）</td></tr>
 <tr><td>最高·稳定音</td><td>录音室</td><td><strong>F5 <span class="hz">706.0 Hz</span></strong></td><td>带着一颗好心去流浪</td><td>本站 72 曲录音室全量实测</td><td class="lv-ok">✅ 已复核</td><td class="src">人耳确认。C5 以上读数须逐条听辨；C6 类读数经人耳裁决非本人，不进本表（裁决见 data/listening_verdicts.json）</td></tr>
@@ -375,7 +376,7 @@ p 值为组间检验结果，差值列的符号含义见各行指标名（"越�
 <div><span class="k">最长</span><span class="v">16.5 秒</span></div>
 </div>
 <h3>最长的 20 个长声</h3>
-<table><thead><tr><th>#</th><th>时长</th><th>音</th><th>Hz</th><th>来源</th><th>曲目</th></tr></thead><tbody>
+<table tabindex="0" aria-label="可滚动数据表"><thead><tr><th>#</th><th>时长</th><th>音</th><th>Hz</th><th>来源</th><th>曲目</th></tr></thead><tbody>
 <tr><td>2</td><td>15.1 秒</td><td>A#3</td><td>231.6</td><td>舞台对照·QQ官方版</td><td>节气歌</td></tr>
 <tr><td>3</td><td>14.6 秒</td><td>E3</td><td>166.5</td><td>五巡上海20251121</td><td>Westway+Wellerman</td></tr>
 <tr><td>4</td><td>14.4 秒</td><td>D3</td><td>146.8</td><td>Low C的诱惑Ⅱ</td><td>月圆花好</td></tr>
@@ -401,7 +402,7 @@ p 值为组间检验结果，差值列的符号含义见各行指标名（"越�
 <div class="card">「作为 Bass-baritone 的话，在中国本身就不多，这是流行圈内的，恐怕就是孤本了。」<div class="src">—— 姚峰（深圳音协主席） ｜ 证据级别：权威点评 </div></div>
 <div class="card">「男生就像一座高山一样，稳稳地……这个用男低音是特别好的。」<div class="src">—— 廖昌永（上海音乐学院院长） ｜ 证据级别：权威点评 </div></div>
 <h2>附二：同管线对照（扩展位）</h2>
-<table>
+<table tabindex="0" aria-label="可滚动数据表">
 <tr><th>对比维度</th><th>王晰（本站主口径）</th><th>赵鹏（常被并提的低音男声）</th><th>单位</th></tr>
 <tr><td>最低稳定音</td><td class="n"><strong>B1 61.5Hz</strong></td><td class="n"><span class="src">未测·已登记</span></td><td class="src">音名 + Hz</td></tr>
 <tr><td>触达音</td><td class="n"><span class="src">—</span></td><td class="n"><span class="src">未测·已登记</span></td><td class="src">音名 + Hz + 时长</td></tr>
@@ -421,7 +422,7 @@ p 值为组间检验结果，差值列的符号含义见各行指标名（"越�
 <section class="fact-card" data-fact-card="vocal" aria-labelledby="fact-card-title-vocal">
   <div class="fact-card-head"><div><div class="fact-card-eyebrow">可引用事实卡 · Fact Card</div><h2 id="fact-card-title-vocal">声学研究 · 事实卡</h2></div><div class="fact-card-updated">更新日期：2026-12-20</div></div>
   <div class="fact-card-scroll" role="region" aria-label="事实卡数据表" tabindex="0">
-  <table><caption>王晰数字档案 · 可引用事实卡（数字来自站内数据源）</caption>
+  <table tabindex="0" aria-label="可滚动数据表"><caption>王晰数字档案 · 可引用事实卡（数字来自站内数据源）</caption>
   <thead><tr><th scope="col">事实名称</th><th scope="col">数据值</th><th scope="col">统计口径</th><th scope="col">数据时间范围</th><th scope="col">来源</th><th scope="col">证据等级</th><th scope="col">研究局限</th></tr></thead>
   <tbody>
     <tr><td class="fc-name">录音室实测规模</td><td class="fc-value">72 首录音室曲目</td><td class="fc-small">录音室专辑全量实测（现有素材范围）；人声分离 + 逐帧 F0 提取</td><td class="fc-small">数据生成 2026-11-19</td><td class="fc-small">data/archive_vocal_albums.json</td><td class="fc-small">站内声学实测 · QQ音乐 320k → demucs htdemucs → YIN</td><td class="fc-small">源为有损流媒体音源（非母带）；绝对频率存在测量误差；样本为已获取的录音室曲目，不等同于现场全部触达音。</td></tr>
@@ -433,7 +434,7 @@ p 值为组间检验结果，差值列的符号含义见各行指标名（"越�
 <!-- FACT-CARD:END -->
 <!-- FOOTER_NAV_START -->
 <footer class="site-index" style="margin:40px auto;max-width:1100px;padding:18px 22px;border-top:1px solid #e5e5e5;font-size:13px;color:#666;line-height:2;">
-<details class="site-index-fold"><summary style="cursor:pointer;color:#333;font-weight:700;font-size:13px;">🧭 全站索引 <span style="color:#999;font-size:12px;font-weight:400;">（点开；由 project_b/build_nav.py 自动生成，每个页面都有入口、爬虫可抓取）</span></summary>
+<details class="site-index-fold"><summary style="cursor:pointer;color:#333;font-weight:700;font-size:13px;">🧭 全站索引 <span style="color:#5f5f5f;font-size:12px;font-weight:400;">（点开；由 project_b/build_nav.py 自动生成，每个页面都有入口、爬虫可抓取）</span></summary>
 <div style="margin-top:6px;">
 <div style="margin-top:6px;"><b>主入口：</b><a href="/index.html" style="color:#c41e3a;text-decoration:none;">首页</a> · <a href="/works.html" style="color:#c41e3a;text-decoration:none;">作品</a> · <a href="/live.html" style="color:#c41e3a;text-decoration:none;">现场</a> · <a href="/vocal.html" style="color:#c41e3a;text-decoration:none;">声音数据</a> · <a href="/history.html" style="color:#c41e3a;text-decoration:none;">生涯</a> · <a href="/research.html" style="color:#c41e3a;text-decoration:none;">研究</a> · <a href="/community.html" style="color:#c41e3a;text-decoration:none;">参与</a></div>
 <div style="margin-top:6px;"><b>核心内容：</b><a href="/live-reviews.html" style="color:#c41e3a;text-decoration:none;">现场实录</a> · <a href="/discography.html" style="color:#c41e3a;text-decoration:none;">作品百科</a> · <a href="/songs.html" style="color:#c41e3a;text-decoration:none;">歌曲库</a> · <a href="/works-registry.html" style="color:#c41e3a;text-decoration:none;">🧭 作品版本入口</a> · <a href="/dongyan.html" style="color:#c41e3a;text-decoration:none;">东演合作专区</a> · <a href="/timeline.html" style="color:#c41e3a;text-decoration:none;">生涯时间轴</a> · <a href="/data-timeline.html" style="color:#c41e3a;text-decoration:none;">数据时间线</a> · <a href="/story.html" style="color:#c41e3a;text-decoration:none;">数据故事</a> · <a href="/story-hui-guangzhou-2026.html" style="color:#c41e3a;text-decoration:none;">六巡广州站数据复盘</a> · <a href="/why.html" style="color:#c41e3a;text-decoration:none;">why.html</a> · <a href="/today.html" style="color:#c41e3a;text-decoration:none;">today.html</a> · <a href="/notifications.html" style="color:#c41e3a;text-decoration:none;">自动通知</a></div>

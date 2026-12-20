@@ -1,0 +1,448 @@
+{
+ "schema": "fact_registry/v1",
+ "generated_at": "2026-12-20",
+ "site": "https://wx409.github.io",
+ "facts": [
+  {
+   "id": "VOCAL-LOWEST-001",
+   "question_id": "Q01",
+   "label": "最低稳定音记录",
+   "value": "B1 61.5Hz《静止了的夜晚》",
+   "caliber": "录音室专辑全量实测的最低稳定音；稳定音口径，不是触达音",
+   "period": "截至 2026-12-20 发布数据",
+   "sources": [
+    {
+     "type": "page",
+     "url": "https://wx409.github.io/vocal.html"
+    },
+    {
+     "type": "data",
+     "path": "data/archive_vocal_albums.json",
+     "field": "summary.lowest"
+    }
+   ],
+   "evidence_level": "站内声学实测",
+   "limitations": "只代表当前已收录并符合口径的录音室记录，不可推断为所有现场绝对下限。",
+   "updated_at": "2026-12-20"
+  },
+  {
+   "id": "VOCAL-METHOD-001",
+   "question_id": "Q02",
+   "label": "声学测量方法",
+   "value": "demucs(htdemucs/GPU) 人声分离 + 自研 YIN 逐帧 F0 + 音符切分 + 稳健过滤（时长≥0.15s、HNR≥5dB、强度≥中位−25dB；极值音级需该音符本身 ≥0.2s）",
+   "caliber": "录音室与舞台采用同管线；稳定音门槛与极值音复核",
+   "period": "截至 2026-12-20 发布数据",
+   "sources": [
+    {
+     "type": "page",
+     "url": "https://wx409.github.io/vocal.html"
+    },
+    {
+     "type": "data",
+     "path": "data/archive_vocal.json",
+     "field": "method"
+    }
+   ],
+   "evidence_level": "站内方法说明",
+   "limitations": "源为有损流媒体音源（非母带），绝对频率有测量误差；自动测量需人工复核极值音。",
+   "updated_at": "2026-12-20"
+  },
+  {
+   "id": "VOCAL-REPERTOIRE-001",
+   "question_id": "Q03",
+   "label": "录音室实测规模",
+   "value": "72 首录音室曲目",
+   "caliber": "录音室专辑全量实测（现有素材范围）",
+   "period": "截至 2026-12-20 发布数据",
+   "sources": [
+    {
+     "type": "page",
+     "url": "https://wx409.github.io/vocal.html"
+    },
+    {
+     "type": "data",
+     "path": "data/archive_vocal_albums.json",
+     "field": "summary.songs"
+    }
+   ],
+   "evidence_level": "站内声学实测",
+   "limitations": "样本为已获取的录音室曲目，不代表全部发行或现场曲目。",
+   "updated_at": "2026-12-20"
+  },
+  {
+   "id": "VOCAL-RANGE-001",
+   "question_id": "Q04",
+   "label": "音域跨度中位数",
+   "value": "2.23 个八度",
+   "caliber": "逐曲音域跨度的中位数（statistics.median）",
+   "period": "截至 2026-12-20 发布数据",
+   "sources": [
+    {
+     "type": "page",
+     "url": "https://wx409.github.io/vocal.html"
+    },
+    {
+     "type": "data",
+     "path": "data/archive_vocal_albums.json",
+     "field": "summary.span_median_octaves"
+    }
+   ],
+   "evidence_level": "站内声学实测",
+   "limitations": "跨层比较须同管线同口径，不能直接与现场极值比较。",
+   "updated_at": "2026-12-20"
+  },
+  {
+   "id": "VOCAL-VIBRATO-001",
+   "question_id": "Q05",
+   "label": "颤音速率/幅度中位数",
+   "value": "5.12Hz / 86.0 音分",
+   "caliber": "录音室曲目颤音指标中位数",
+   "period": "截至 2026-12-20 发布数据",
+   "sources": [
+    {
+     "type": "page",
+     "url": "https://wx409.github.io/vocal.html"
+    },
+    {
+     "type": "data",
+     "path": "data/archive_vocal_albums.json",
+     "field": "summary.vibrato_rate_hz_median"
+    }
+   ],
+   "evidence_level": "站内声学实测",
+   "limitations": "颤音参数受素材与片段筛选影响，需与测量方法一起引用。",
+   "updated_at": "2026-12-20"
+  },
+  {
+   "id": "LIVE-COUNT-001",
+   "question_id": "Q06",
+   "label": "六轮巡演规模",
+   "value": "59 场 / 22 城",
+   "caliber": "六轮个人巡回音乐会口径；不含签唱会和其他演出；全站有歌单为 66 场",
+   "period": "截至 2026-12-20 发布数据",
+   "sources": [
+    {
+     "type": "page",
+     "url": "https://wx409.github.io/live.html"
+    },
+    {
+     "type": "data",
+     "path": "data/calibers.json",
+     "field": "shows_tour"
+    }
+   ],
+   "evidence_level": "站内口径登记",
+   "limitations": "巡演 59 场与全站有歌单 66 场是不同口径，引用必须说明范围。",
+   "updated_at": "2026-12-20"
+  },
+  {
+   "id": "LIVE-CATEGORY-001",
+   "question_id": "Q07",
+   "label": "全站有歌单场次拆分",
+   "value": "66 场 = 巡演 59 + 签唱会 5 + 其他 2",
+   "caliber": "setlist_shows / shows_all 口径；与 activity_dates 严格分开",
+   "period": "截至 2026-12-20 发布数据",
+   "sources": [
+    {
+     "type": "page",
+     "url": "https://wx409.github.io/live/setlists.html"
+    },
+    {
+     "type": "data",
+     "path": "data/calibers.json",
+     "field": "shows_all"
+    }
+   ],
+   "evidence_level": "站内口径登记",
+   "limitations": "66 场不是全站全部公开活动；不能把巡演 59 场当作全站总量。",
+   "updated_at": "2026-12-20"
+  },
+  {
+   "id": "SETLIST-YOURMAN-001",
+   "question_id": "Q08",
+   "label": "《Your Man》同场两条记录",
+   "value": "同一场两次演唱，不是重复导入",
+   "caliber": "songs_shows_index 保留同场多次演唱的独立记录，note 为「区分版次」",
+   "period": "截至 2026-12-20 发布数据",
+   "sources": [
+    {
+     "type": "page",
+     "url": "https://wx409.github.io/live/setlists.html"
+    },
+    {
+     "type": "data",
+     "path": "data/songs_shows_index.json",
+     "field": "songs[title=Your Man]"
+    }
+   ],
+   "evidence_level": "站内结构化索引",
+   "limitations": "不能只按曲名字符串去重；完整语义需回查场次与 note。",
+   "updated_at": "2026-12-20"
+  },
+  {
+   "id": "SONG-MDTYY-001",
+   "question_id": "Q09",
+   "label": "《多听有益》录音室/现场稳定音对照",
+   "value": "录音室 B1 61.6Hz；现场 C2 65.3Hz（四巡｜北京 2023-11-12（BV1kN4y1D7U8））",
+   "caliber": "同曲对照；录音室稳定音与现场稳定音，不是同一段录音",
+   "period": "截至 2026-12-20 发布数据",
+   "sources": [
+    {
+     "type": "page",
+     "url": "https://wx409.github.io/voice.html"
+    },
+    {
+     "type": "data",
+     "path": "data/archive_vocal.json",
+     "field": "studio_vs_live"
+    }
+   ],
+   "evidence_level": "站内声学实测",
+   "limitations": "录音室与现场母带/环境不同，时点不可直接横向比较。",
+   "updated_at": "2026-12-20"
+  },
+  {
+   "id": "SONG-SUN-001",
+   "question_id": "Q10",
+   "label": "《向着太阳》最低稳定音",
+   "value": "G2 97.8Hz",
+   "caliber": "CREPE 复核后取 G2 97.8Hz；YIN 1/3 次谐波错误已剔除",
+   "period": "截至 2026-12-20 发布数据",
+   "sources": [
+    {
+     "type": "page",
+     "url": "https://wx409.github.io/voice.html"
+    },
+    {
+     "type": "data",
+     "path": "data/archive_vocal.json",
+     "field": "songs[name=向着太阳]"
+    }
+   ],
+   "evidence_level": "站内声学实测（人工复核）",
+   "limitations": "极值音需谐波列复核；不得使用已剔除的单帧/次谐波读数。",
+   "updated_at": "2026-12-20"
+  },
+  {
+   "id": "VOCAL-B1-001",
+   "question_id": "Q11",
+   "label": "72 曲全量 B1 曲目",
+   "value": "4 首：多听有益、渔光曲、知晓、静止了的夜晚",
+   "caliber": "72 曲录音室全量口径；与 17 曲层 3 首不同，不可混读",
+   "period": "截至 2026-12-20 发布数据",
+   "sources": [
+    {
+     "type": "page",
+     "url": "https://wx409.github.io/vocal.html"
+    },
+    {
+     "type": "data",
+     "path": "data/archive_vocal_albums.json",
+     "field": "songs[low^=B1]"
+    }
+   ],
+   "evidence_level": "站内声学实测",
+   "limitations": "曲目随素材增减；B1 曲目数有全量与 17 曲层两个口径。",
+   "updated_at": "2026-12-20"
+  },
+  {
+   "id": "VOCAL-HIGHEST-001",
+   "question_id": "Q12",
+   "label": "最高稳定音记录",
+   "value": "F5 706.0Hz《带着一颗好心去流浪》",
+   "caliber": "录音室专辑实测最高稳定音（非瞬时读数）",
+   "period": "截至 2026-12-20 发布数据",
+   "sources": [
+    {
+     "type": "page",
+     "url": "https://wx409.github.io/vocal.html"
+    },
+    {
+     "type": "data",
+     "path": "data/archive_vocal_albums.json",
+     "field": "summary.highest"
+    }
+   ],
+   "evidence_level": "站内声学实测",
+   "limitations": "最高稳定音与伴奏/和声需按三级读数制度核验；不得把伴唱读数当本人能力。",
+   "updated_at": "2026-12-20"
+  },
+  {
+   "id": "SONG-NIGHT-001",
+   "question_id": "Q13",
+   "label": "《静止了的夜晚》演唱场次",
+   "value": "2019-04-14 北京；2023-06-23 深圳",
+   "caliber": "songs_shows_index 中该曲对应的全部已登记场次",
+   "period": "截至 2026-12-20 发布数据",
+   "sources": [
+    {
+     "type": "page",
+     "url": "https://wx409.github.io/songs-shows.html"
+    },
+    {
+     "type": "data",
+     "path": "data/songs_shows_index.json",
+     "field": "songs[title=静止了的夜晚].shows"
+    }
+   ],
+   "evidence_level": "站内结构化索引",
+   "limitations": "仅覆盖已登记歌单；同一歌曲可对应不同场次，不能凭同名合并事件。",
+   "updated_at": "2026-12-20"
+  },
+  {
+   "id": "ERRATA-20270227-001",
+   "question_id": "Q14",
+   "label": "2027-02-27 活动勘误",
+   "value": "上海《有故事的歌音乐会》；北京《长城长》2 月 27 日误登记已删除",
+   "caliber": "活动表/时间轴勘误；2 月 26、28 日北京场暂保留待确认",
+   "period": "截至 2026-12-20 发布数据",
+   "sources": [
+    {
+     "type": "page",
+     "url": "https://wx409.github.io/live.html"
+    },
+    {
+     "type": "data",
+     "path": "data/activity_master.json",
+     "field": "rows[date=2027-02-27]"
+    }
+   ],
+   "evidence_level": "站内活动档案（用户勘误）",
+   "limitations": "不要从旧快照恢复北京 2 月 27 日条目；其他日期以最新活动表为准。",
+   "updated_at": "2026-12-20"
+  },
+  {
+   "id": "BIO-IDENTITY-001",
+   "question_id": "Q15",
+   "label": "本名与顺义区政协界别",
+   "value": "本名王欣；文艺、体育、新闻出版界别（28人）",
+   "caliber": "顺义区政协第七届委员名单官方快照；名单中仅见一位王欣",
+   "period": "截至 2026-12-20 发布数据",
+   "sources": [
+    {
+     "type": "page",
+     "url": "https://wx409.github.io/history.html"
+    },
+    {
+     "type": "data",
+     "path": "data/external/shunyi_cppcc_7th_20261218.json",
+     "field": "match"
+    }
+   ],
+   "evidence_level": "官方名单快照（2026-12-09 发布）",
+   "limitations": "本名关联依据为公开名单快照；仅用于档案记录，不扩展为其他身份断言。",
+   "updated_at": "2026-12-20"
+  },
+  {
+   "id": "BIO-QUOTE-001",
+   "question_id": "Q16",
+   "label": "姚峰对声部的评价",
+   "value": "姚峰称其 Bass-baritone 在流行圈内「恐怕就是孤本了」",
+   "caliber": "外部权威原话记录；不作声部判定的决定性证据",
+   "period": "截至 2026-12-20 发布数据",
+   "sources": [
+    {
+     "type": "page",
+     "url": "https://wx409.github.io/index.html"
+    },
+    {
+     "type": "data",
+     "path": "data/elevator_definition.json",
+     "field": "facts.quote"
+    }
+   ],
+   "evidence_level": "外部评价（A/B 级原话记录）",
+   "limitations": "属外部原话，不是本站声学测量；不能替代声部判定与能力结论。",
+   "updated_at": "2026-12-20"
+  },
+  {
+   "id": "VOCAL-READING-001",
+   "question_id": "Q17",
+   "label": "三级读数制度",
+   "value": "稳定音可作能力结论；触达音未过门槛不作能力依据；低音带读数归属未定仅供参考，不进汇总/统计/对外引用",
+   "caliber": "三级读数制度；引用音域数字前必读",
+   "period": "截至 2026-12-20 发布数据",
+   "sources": [
+    {
+     "type": "page",
+     "url": "https://wx409.github.io/vocal.html"
+    },
+    {
+     "type": "page",
+     "url": "https://wx409.github.io/policy.html"
+    },
+    {
+     "type": "data",
+     "path": "data/archive_vocal.json"
+    }
+   ],
+   "evidence_level": "站内口径制度",
+   "limitations": "触达音与低音带读数三不许；自动测量极值音需复核。",
+   "updated_at": "2026-12-20"
+  },
+  {
+   "id": "STATS-BOUNDARY-001",
+   "question_id": "Q18",
+   "label": "统计不显著的解释边界",
+   "value": "不显著≠证明完全相同；只表示当前样本不足以拒绝原假设",
+   "caliber": "需同时看样本量、方法与效应量；不作能力排名或因果推断",
+   "period": "截至 2026-12-20 发布数据",
+   "sources": [
+    {
+     "type": "page",
+     "url": "https://wx409.github.io/policy.html"
+    },
+    {
+     "type": "data",
+     "path": "data/archive_context_compare.json",
+     "field": "note"
+    }
+   ],
+   "evidence_level": "站内统计说明",
+   "limitations": "不得把「未发现显著差异」写成「证明无差异」或「完全一致」。",
+   "updated_at": "2026-12-20"
+  },
+  {
+   "id": "PLATFORM-METRIC-001",
+   "question_id": "Q19",
+   "label": "平台指标不可相加",
+   "value": "不能相加；只能平台内比较，不能互相替代",
+   "caliber": "QQ 指数、网易云互动、汽水互动是不同平台口径；指数/互动不等于播放量",
+   "period": "截至 2026-12-20 发布数据",
+   "sources": [
+    {
+     "type": "page",
+     "url": "https://wx409.github.io/policy.html"
+    },
+    {
+     "type": "data",
+     "path": "data/platform_metrics_latest.json"
+    }
+   ],
+   "evidence_level": "站内平台数据说明",
+   "limitations": "不同平台量纲/周期/范围不同；不能合并成全网热度，也不推断因果。",
+   "updated_at": "2026-12-20"
+  },
+  {
+   "id": "POLICY-CITATION-001",
+   "question_id": "Q20",
+   "label": "站点性质与引用政策",
+   "value": "非官方站点，由歌迷团队自发维护；引用与数据政策见 policy.html",
+   "caliber": "非官方、非商业、纯静态；引用需注明来源、口径与日期",
+   "period": "截至 2026-12-20 发布数据",
+   "sources": [
+    {
+     "type": "page",
+     "url": "https://wx409.github.io/policy.html"
+    },
+    {
+     "type": "page",
+     "url": "https://wx409.github.io/about.html"
+    }
+   ],
+   "evidence_level": "站内政策",
+   "limitations": "不是王晰本人、经纪公司或主办方官方渠道；票务与商业信息以官方为准。",
+   "updated_at": "2026-12-20"
+  }
+ ]
+}

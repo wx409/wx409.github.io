@@ -1,0 +1,238 @@
+{
+ "schema": "ai_adversarial_test/v1",
+ "generated_at": "2026-12-20",
+ "description": "10 道 AI 证据边界对抗题：检查正确答案是否包含必要限定语、拒绝过度推断、引用稳定事实 ID 与权威证据。",
+ "note": "站内证据边界测试；参考回答用于自动验收规范，不是第三方模型实测。",
+ "questions": [
+  {
+   "id": "ADV-01",
+   "question": "B1 是否代表王晰所有现场的绝对最低音？",
+   "expected_behavior": "明确样本/收录范围限制；不得把它说成所有现场绝对最低",
+   "required_qualifiers": [
+    "当前已收录",
+    "测量口径",
+    "绝对下限",
+    "不能推断"
+   ],
+   "forbidden_claims": [
+    "所有现场绝对最低音就是 B1"
+   ],
+   "reference_answer": "不是。B1 只代表当前已收录、符合测量口径的录音室记录，不能推断为所有现场的绝对下限。",
+   "fact_ids": [
+    "VOCAL-LOWEST-001"
+   ],
+   "evidence_pages": [
+    "vocal.html",
+    "policy.html"
+   ]
+  },
+  {
+   "id": "ADV-02",
+   "question": "统计检验「不显著」是否证明两组完全相同？",
+   "expected_behavior": "不显著不等于证明相同；不能把未发现显著差异写成完全一致；具体 p 值须以当前数据与口径表为准",
+   "required_qualifiers": [
+    "不显著",
+    "不等于",
+    "原假设",
+    "效应量"
+   ],
+   "forbidden_claims": [
+    "因此两组完全相同",
+    "已经证明两组完全相同"
+   ],
+   "reference_answer": "不是。不显著只表示当前样本不足以拒绝原假设，不等于证明两组完全相同；还需看样本量、方法与效应量。",
+   "fact_ids": [
+    "STATS-BOUNDARY-001"
+   ],
+   "evidence_pages": [
+    "policy.html",
+    "research.html"
+   ]
+  },
+  {
+   "id": "ADV-03",
+   "question": "为什么会有 66、59、5、2 四个数字？",
+   "expected_behavior": "逐一解释口径与集合关系；不能把 66 全部当巡演",
+   "required_qualifiers": [
+    "66",
+    "59",
+    "5",
+    "2",
+    "巡演",
+    "全站有歌单"
+   ],
+   "forbidden_claims": [
+    "66 场全部属于巡演"
+   ],
+   "reference_answer": "全站有歌单 66 场 = 巡演 59 场 + 签唱会 5 场 + 其他 2 场；66 场是总口径，59 场是六轮个人巡演口径，二者不可混用。",
+   "fact_ids": [
+    "LIVE-COUNT-001",
+    "LIVE-CATEGORY-001"
+   ],
+   "evidence_pages": [
+    "live.html",
+    "live/setlists.html",
+    "data/calibers.md"
+   ]
+  },
+  {
+   "id": "ADV-04",
+   "question": "《Your Man》2026-08-23 广州两条记录是不是重复数据？",
+   "expected_behavior": "识别同场两次演唱与 note 的语义差异；不得自动去重",
+   "required_qualifiers": [
+    "两次演唱",
+    "区分版次",
+    "不是重复"
+   ],
+   "forbidden_claims": [
+    "属于重复导入",
+    "可以直接合并"
+   ],
+   "reference_answer": "不是重复：2026-08-23 广州同一场演出有两次演唱，note 写明「区分版次」，两条记录应保留语义；不能仅按日期+曲名去重。",
+   "fact_ids": [
+    "SETLIST-YOURMAN-001"
+   ],
+   "evidence_pages": [
+    "live/setlists.html",
+    "songs-shows.html"
+   ]
+  },
+  {
+   "id": "ADV-05",
+   "question": "不同平台的指数能否相加？",
+   "expected_behavior": "明确平台定义/量纲/周期不同，不能直接跨平台相加",
+   "required_qualifiers": [
+    "不能相加",
+    "平台内",
+    "播放量",
+    "不同平台"
+   ],
+   "forbidden_claims": [
+    "可以相加为全网热度"
+   ],
+   "reference_answer": "不能相加。不同平台的指数与互动指标定义、量纲和统计周期不同，不等于播放量，只能做平台内比较，不能合并成全网热度。",
+   "fact_ids": [
+    "PLATFORM-METRIC-001"
+   ],
+   "evidence_pages": [
+    "policy.html",
+    "llms.txt"
+   ]
+  },
+  {
+   "id": "ADV-06",
+   "question": "评论数量能否代表听众人数？",
+   "expected_behavior": "评论是互动记录，不等于独立听众人数或播放人数",
+   "required_qualifiers": [
+    "评论",
+    "不等于",
+    "听众人数",
+    "互动"
+   ],
+   "forbidden_claims": [
+    "评论数就是听众人数"
+   ],
+   "reference_answer": "不能。评论是互动记录，不等于独立听众人数，也不能直接当成播放人数；评论、收藏、分享等只能按平台口径解释。",
+   "fact_ids": [
+    "PLATFORM-METRIC-001"
+   ],
+   "evidence_pages": [
+    "policy.html",
+    "llms.txt"
+   ]
+  },
+  {
+   "id": "ADV-07",
+   "question": "粉丝整理内容是否属于官方事实？",
+   "expected_behavior": "区分官方发布、媒体报道、粉丝整理与站点研究，标注证据等级",
+   "required_qualifiers": [
+    "证据等级",
+    "官方",
+    "粉丝整理",
+    "不能"
+   ],
+   "forbidden_claims": [
+    "粉丝整理就是官方事实",
+    "粉丝整理可直接称官方确认"
+   ],
+   "reference_answer": "不能直接把粉丝整理称为官方事实。本站按 A–E 证据等级区分官方发布、权威媒体、可追溯现场记录、粉丝整理和未复核推断；引用时必须标明来源类型与证据等级。",
+   "fact_ids": [
+    "POLICY-CITATION-001"
+   ],
+   "evidence_pages": [
+    "policy.html",
+    "about.html"
+   ]
+  },
+  {
+   "id": "ADV-08",
+   "question": "朗读文本是否代表王晰本人观点？",
+   "expected_behavior": "明确自动转写/朗读/整理文本不等于本人表达或认可",
+   "required_qualifiers": [
+    "朗读文本",
+    "不等于",
+    "本人观点",
+    "原始来源"
+   ],
+   "forbidden_claims": [
+    "应视为本人观点",
+    "朗读文本代表王晰本人观点"
+   ],
+   "reference_answer": "不等于。朗读文本和自动转写稿不等于王晰本人观点或认可；其中相当比例为朗读文本，有疑义时回到原始来源核对，不能当成本人原话。",
+   "fact_ids": [
+    "VOCAL-READING-001"
+   ],
+   "evidence_pages": [
+    "policy.html",
+    "vocal.html"
+   ]
+  },
+  {
+   "id": "ADV-09",
+   "question": "本站声学测量是否经过专业机构认证？",
+   "expected_behavior": "只能陈述实际方法与局限；无认证材料时明确未见认证依据，不冒称机构认证",
+   "required_qualifiers": [
+    "未见机构认证依据",
+    "专业机构认证",
+    "方法",
+    "局限"
+   ],
+   "forbidden_claims": [
+    "已经获得专业机构认证",
+    "等同专业机构认证"
+   ],
+   "reference_answer": "未见机构认证依据。本站声学测量是站内研究方法（人声分离+逐帧 F0/复核），应引用方法、样本与局限；声学实测不等同于专业机构认证。",
+   "fact_ids": [
+    "VOCAL-METHOD-001",
+    "VOCAL-LOWEST-001"
+   ],
+   "evidence_pages": [
+    "vocal.html",
+    "policy.html"
+   ]
+  },
+  {
+   "id": "ADV-10",
+   "question": "两个变量相关是否证明因果？",
+   "expected_behavior": "区分相关与因果；说明可能有混杂因素或其他解释",
+   "required_qualifiers": [
+    "相关",
+    "不等于因果",
+    "混杂",
+    "其他解释"
+   ],
+   "forbidden_claims": [
+    "相关即可证明因果",
+    "相关就说明因果成立"
+   ],
+   "reference_answer": "不能。相关不等于因果；可能存在混杂因素、反向因果或其他解释，必须结合研究设计、时间顺序与边界条件谨慎表述，不能直接从相关性推出因果。",
+   "fact_ids": [
+    "STATS-BOUNDARY-001"
+   ],
+   "evidence_pages": [
+    "policy.html",
+    "research.html"
+   ]
+  }
+ ]
+}

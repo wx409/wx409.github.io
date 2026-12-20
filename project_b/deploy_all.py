@@ -51,6 +51,9 @@ STEPS = [
     (ROOT / "project_b" / "update_songs_meta_tags.py", "歌曲库页头计数（从 songs_meta 派生）", False),
     (ROOT / "project_b" / "build_entity_index.py", "跨站关系 entity_index.json", True),
     (ROOT / "project_b" / "build_kb_graph.py", "知识库三层 data/kb/*.json", True),
+    (ROOT / "project_b" / "build_fact_registry.py", "P3-C 稳定事实注册表 data/fact_registry.json（20 题）", True),
+    (ROOT / "project_b" / "build_qa_citations.py", "P3-C 高频 QA 引用层（fact_ids/citations）", True),
+    (ROOT / "project_b" / "audit_fact_registry.py", "P3-C 事实注册表/QA引用/三层映射审计", True),
     # 必须紧跟 build_kb_graph 之后：后者每次重建 KB，会抹掉声音素材并入的部分
     (ROOT / "project_b" / "integrate_voice_kb.py", "声音素材并入知识库（voice_series/voice_episode + 事实关系）", False),
     (ROOT / "tools" / "build_kb_vectors.py", "知识库语义索引 data/kb/semantic/*（需sentence-transformers，缺依赖仅警告）", False),
@@ -166,6 +169,7 @@ STEPS = [
     (ROOT / "project_b" / "redact_local_paths.py", "公开文件本机路径净化（notifications/calibers/essay_quotes）", True),
     (ROOT / "project_b" / "build_fact_cards.py", "Fact Card 数据派生（3 个代表页，数字全部来自 JSON）", True),
     (ROOT / "project_b" / "inject_fact_cards.py", "Fact Card 注入 3 个代表页（幂等、语义表格）", True),
+    (ROOT / "project_b" / "inject_a11y.py", "静态无障碍补丁（可滚动表格键盘焦点，幂等）", True),
     (ROOT / "project_b" / "audit_fact_cards.py", "Fact Card 回归审计（字段/渲染/来源）", True),
     (ROOT / "project_b" / "inject_breadcrumbs.py", "核心页 BreadcrumbList 结构化数据注入（幂等）", True),
     (ROOT / "project_b" / "audit_nav.py", "导航与内链审计（孤儿页=0 把关）", False),

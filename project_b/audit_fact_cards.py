@@ -57,7 +57,7 @@ def main() -> int:
             problems.append(f"{page} 缺少唯一 Fact Card 区块")
         if 'id="fact-card-style"' not in html:
             problems.append(f"{page} 缺少 Fact Card 样式")
-        if "<table>" not in html or "<caption>" not in html or 'scope="col"' not in html:
+        if not re.search(r"<table\b", html) or "<caption>" not in html or 'scope="col"' not in html:
             problems.append(f"{page} Fact Card 缺少语义表格（table/caption/th scope）")
         for f in c.get("facts") or []:
             if str(f.get("name")) not in html or str(f.get("value")) not in html:

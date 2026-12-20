@@ -102,8 +102,8 @@ h3{{color:#444;margin:18px 0 8px;}}
 .songs li:last-child{{border-bottom:none;}}
 .s-order{{color:#c41e3a;font-weight:700;font-size:12px;min-width:22px;text-align:right;}}
 .s-title{{font-weight:600;}}
-.s-note{{color:#888;font-size:12px;}}
-.footnote{{color:#888;font-size:12px;margin-top:30px;border-top:1px solid #eee;padding-top:12px;}}
+.s-note{{color:#5f5f5f;font-size:12px;}}
+.footnote{{color:#5f5f5f;font-size:12px;margin-top:30px;border-top:1px solid #eee;padding-top:12px;}}
 @media (max-width:600px){{.s-note{{display:block;margin-left:32px;}}}}
 </style>
 </head>

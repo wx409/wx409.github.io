@@ -1,0 +1,63 @@
+{
+ "schema": "a11y_audit/v1",
+ "tag": "after",
+ "generated_at": "2026-12-20 12:13:32",
+ "method": "Playwright Chromium 390x844 mobile；axe-core WCAG 2.0/2.1/2.2 A+AA；记录 target/html/failureSummary 与全页截图",
+ "pages": [
+  {
+   "page": "index",
+   "path": "index.html",
+   "url": "http://127.0.0.1:8765/index.html",
+   "screenshot": "temp/p3_a11y_after/index.png",
+   "violation_count": 0,
+   "critical": 0,
+   "serious": 0,
+   "total_nodes": 0,
+   "violations": []
+  },
+  {
+   "page": "setlists",
+   "path": "live/setlists.html",
+   "url": "http://127.0.0.1:8765/live/setlists.html",
+   "screenshot": "temp/p3_a11y_after/setlists.png",
+   "violation_count": 0,
+   "critical": 0,
+   "serious": 0,
+   "total_nodes": 0,
+   "violations": []
+  },
+  {
+   "page": "vocal",
+   "path": "vocal.html",
+   "url": "http://127.0.0.1:8765/vocal.html",
+   "screenshot": "temp/p3_a11y_after/vocal.png",
+   "violation_count": 0,
+   "critical": 0,
+   "serious": 0,
+   "total_nodes": 0,
+   "violations": []
+  },
+  {
+   "page": "search",
+   "path": "search.html",
+   "url": "http://127.0.0.1:8765/search.html",
+   "screenshot": "temp/p3_a11y_after/search.png",
+   "violation_count": 0,
+   "critical": 0,
+   "serious": 0,
+   "total_nodes": 0,
+   "violations": []
+  },
+  {
+   "page": "dashboard",
+   "path": "dashboard/index.html",
+   "url": "http://127.0.0.1:8765/dashboard/index.html",
+   "screenshot": "temp/p3_a11y_after/dashboard.png",
+   "violation_count": 0,
+   "critical": 0,
+   "serious": 0,
+   "total_nodes": 0,
+   "violations": []
+  }
+ ]
+}

@@ -31,7 +31,7 @@ CSS = """<style id="fact-card-style">
 .fact-card-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:8px 16px;margin-bottom:10px}
 .fact-card-eyebrow{font-size:12px;color:#a8323d;font-weight:700;letter-spacing:.04em}
 .fact-card h2{font-size:19px;margin:3px 0 0;color:#2f2a24}
-.fact-card-updated{font-size:12px;color:#777}
+.fact-card-updated{font-size:12px;color:#5a5146}
 .fact-card-scroll{overflow-x:auto;border:1px solid #e7ddcf;border-radius:8px;background:#fff}
 .fact-card table{border-collapse:collapse;width:100%;min-width:880px;font-size:13.5px}
 .fact-card caption{text-align:left;padding:9px 12px;color:#6b5b49;font-size:12.5px;background:#f7f1e7}

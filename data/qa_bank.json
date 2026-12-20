@@ -2,9 +2,9 @@
  "meta": {
   "name": "王晰 AI 问答库",
   "version": "0.1",
-  "generated_at": "2026-08-22 13:54:07",
+  "generated_at": "2026-12-20",
   "说明": "预生成问答库，前端 search.html 语义检索匹配。支持按用户提问增量扩充（人机协作闭环）。",
-  "count": 102,
+  "count": 110,
   "data_fingerprint": "90a6343d99cf8e1be17278fe565a7c2a"
  },
  "items": [
@@ -2086,6 +2086,285 @@
    "answer": "2023-11-12 北京 肆益；2023-12-10 广州 肆益；2023-12-31 上海 肆益；2024-01-27 南京 肆益；2024-03-30 重庆 肆益；2024-04-06 上海 肆益；2024-05-25 杭州 肆益；2024-08-16 北京 肆益；2024-09-16 武汉 肆益",
    "category": "知识库自动生成",
    "source": "data/kb/facts.json",
+   "generated_at": "2026-12-20"
+  },
+  {
+   "id": "qa_fact_lowest",
+   "question": "王晰的最低稳定音是多少？",
+   "aliases": [
+    "最低稳定音多少",
+    "最低音 B1"
+   ],
+   "category": "事实卡引用",
+   "keywords": [
+    "稳定音",
+    "引用",
+    "边界"
+   ],
+   "answer": "B1 61.5Hz《静止了的夜晚》。口径：录音室专辑全量实测的最低稳定音；稳定音口径，不是触达音。注意：只代表当前已收录并符合口径的录音室记录，不可推断为所有现场绝对下限。",
+   "sources": [
+    "https://wx409.github.io/vocal.html",
+    "https://wx409.github.io/policy.html"
+   ],
+   "fact_ids": [
+    "VOCAL-LOWEST-001"
+   ],
+   "citations": [
+    {
+     "label": "vocal.html",
+     "url": "https://wx409.github.io/vocal.html"
+    },
+    {
+     "label": "policy.html",
+     "url": "https://wx409.github.io/policy.html"
+    }
+   ],
+   "generated_at": "2026-12-20"
+  },
+  {
+   "id": "qa_fact_method",
+   "question": "王晰录音室声学数据是怎么测量的？",
+   "aliases": [
+    "音域怎么测",
+    "测量方法 demucs YIN"
+   ],
+   "category": "事实卡引用",
+   "keywords": [
+    "稳定音",
+    "引用",
+    "边界"
+   ],
+   "answer": "demucs(htdemucs/GPU) 人声分离 + 自研 YIN 逐帧 F0 + 音符切分 + 稳健过滤（时长≥0.15s、HNR≥5dB、强度≥中位−25dB；极值音级需该音符本身 ≥0.2s）。边界：源为有损流媒体音源（非母带），绝对频率有测量误差；自动测量需人工复核极值音。",
+   "sources": [
+    "https://wx409.github.io/vocal.html",
+    "https://wx409.github.io/voice.html",
+    "https://wx409.github.io/policy.html"
+   ],
+   "fact_ids": [
+    "VOCAL-METHOD-001"
+   ],
+   "citations": [
+    {
+     "label": "vocal.html",
+     "url": "https://wx409.github.io/vocal.html"
+    },
+    {
+     "label": "voice.html",
+     "url": "https://wx409.github.io/voice.html"
+    },
+    {
+     "label": "policy.html",
+     "url": "https://wx409.github.io/policy.html"
+    }
+   ],
+   "generated_at": "2026-12-20"
+  },
+  {
+   "id": "qa_fact_live_count",
+   "question": "王晰六轮巡演多少场、全站有歌单多少场？",
+   "aliases": [
+    "59 场还是 66 场",
+    "巡演场次口径"
+   ],
+   "category": "事实卡引用",
+   "keywords": [
+    "口径",
+    "引用",
+    "边界"
+   ],
+   "answer": "六轮个人巡演 59 场 / 22 城。全站有歌单 66 场 = 巡演 59 + 签唱会 5 + 其他 2。两者范围不同：巡演 59 场不是全站总量，activity_dates 全部公开活动日期也不与之混用。",
+   "sources": [
+    "https://wx409.github.io/live.html",
+    "https://wx409.github.io/live/setlists.html",
+    "https://wx409.github.io/data/calibers.md"
+   ],
+   "fact_ids": [
+    "LIVE-COUNT-001",
+    "LIVE-CATEGORY-001"
+   ],
+   "citations": [
+    {
+     "label": "live.html",
+     "url": "https://wx409.github.io/live.html"
+    },
+    {
+     "label": "live/setlists.html",
+     "url": "https://wx409.github.io/live/setlists.html"
+    },
+    {
+     "label": "data/calibers.md",
+     "url": "https://wx409.github.io/data/calibers.md"
+    }
+   ],
+   "generated_at": "2026-12-20"
+  },
+  {
+   "id": "qa_fact_yourman",
+   "question": "《Your Man》2026-08-23 广州两条记录是重复数据吗？",
+   "aliases": [
+    "Your Man 重复",
+    "同场两次演唱"
+   ],
+   "category": "事实卡引用",
+   "keywords": [
+    "口径",
+    "引用",
+    "边界"
+   ],
+   "answer": "不是重复导入：同一场两次演唱，不是重复导入（2026-08-23 广州，note 为「区分版次」）。同场两次演唱应保留语义，不能只按曲名字符串去重。",
+   "sources": [
+    "https://wx409.github.io/live/setlists.html",
+    "https://wx409.github.io/songs-shows.html"
+   ],
+   "fact_ids": [
+    "SETLIST-YOURMAN-001"
+   ],
+   "citations": [
+    {
+     "label": "live/setlists.html",
+     "url": "https://wx409.github.io/live/setlists.html"
+    },
+    {
+     "label": "songs-shows.html",
+     "url": "https://wx409.github.io/songs-shows.html"
+    }
+   ],
+   "generated_at": "2026-12-20"
+  },
+  {
+   "id": "qa_fact_b1",
+   "question": "录音室全量达到 B1 的歌曲有几首？",
+   "aliases": [
+    "B1 有哪几首",
+    "B1 曲目"
+   ],
+   "category": "事实卡引用",
+   "keywords": [
+    "稳定音",
+    "引用",
+    "边界"
+   ],
+   "answer": "4 首：多听有益、渔光曲、知晓、静止了的夜晚。口径：72 曲录音室全量口径；与 17 曲层 3 首不同，不可混读。",
+   "sources": [
+    "https://wx409.github.io/vocal.html",
+    "https://wx409.github.io/voice.html"
+   ],
+   "fact_ids": [
+    "VOCAL-B1-001"
+   ],
+   "citations": [
+    {
+     "label": "vocal.html",
+     "url": "https://wx409.github.io/vocal.html"
+    },
+    {
+     "label": "voice.html",
+     "url": "https://wx409.github.io/voice.html"
+    }
+   ],
+   "generated_at": "2026-12-20"
+  },
+  {
+   "id": "qa_fact_policy",
+   "question": "王晰数字档案站是官方站点吗？引用时要注意什么？",
+   "aliases": [
+    "是官方站吗",
+    "引用政策",
+    "非官方"
+   ],
+   "category": "事实卡引用",
+   "keywords": [
+    "稳定音",
+    "引用",
+    "边界"
+   ],
+   "answer": "非官方站点，由歌迷团队自发维护；引用与数据政策见 policy.html。引用音域数字使用稳定音口径；平台指标不可跨平台相加；不显著不等于证明完全相同；具体见政策页。",
+   "sources": [
+    "https://wx409.github.io/policy.html",
+    "https://wx409.github.io/about.html"
+   ],
+   "fact_ids": [
+    "POLICY-CITATION-001",
+    "VOCAL-READING-001",
+    "PLATFORM-METRIC-001"
+   ],
+   "citations": [
+    {
+     "label": "policy.html",
+     "url": "https://wx409.github.io/policy.html"
+    },
+    {
+     "label": "about.html",
+     "url": "https://wx409.github.io/about.html"
+    }
+   ],
+   "generated_at": "2026-12-20"
+  },
+  {
+   "id": "qa_fact_platform",
+   "question": "QQ音乐指数、网易云和汽水的互动指标可以直接相加吗？",
+   "aliases": [
+    "指数能相加吗",
+    "全网热度",
+    "平台指标"
+   ],
+   "category": "事实卡引用",
+   "keywords": [
+    "口径",
+    "引用",
+    "边界"
+   ],
+   "answer": "不能相加；只能平台内比较，不能互相替代。不同平台定义/量纲/周期不同，指数与互动不等于播放量；只做平台内比较，不推断因果。",
+   "sources": [
+    "https://wx409.github.io/policy.html",
+    "https://wx409.github.io/dashboard/"
+   ],
+   "fact_ids": [
+    "PLATFORM-METRIC-001"
+   ],
+   "citations": [
+    {
+     "label": "policy.html",
+     "url": "https://wx409.github.io/policy.html"
+    },
+    {
+     "label": "dashboard/",
+     "url": "https://wx409.github.io/dashboard/"
+    }
+   ],
+   "generated_at": "2026-12-20"
+  },
+  {
+   "id": "qa_fact_reading",
+   "question": "朗读文本能当作王晰本人观点吗？",
+   "aliases": [
+    "朗读是不是本人观点",
+    "自动转写"
+   ],
+   "category": "事实卡引用",
+   "keywords": [
+    "稳定音",
+    "引用",
+    "边界"
+   ],
+   "answer": "不能。自动转写、朗读或整理文本不等于王晰本人亲自表达或认可；其中相当比例为朗读文本，应回到原始来源核对，并按稳定音/触达音/低音带读数三级制度使用音域数字。",
+   "sources": [
+    "https://wx409.github.io/policy.html",
+    "https://wx409.github.io/vocal.html"
+   ],
+   "fact_ids": [
+    "VOCAL-READING-001"
+   ],
+   "citations": [
+    {
+     "label": "policy.html",
+     "url": "https://wx409.github.io/policy.html"
+    },
+    {
+     "label": "vocal.html",
+     "url": "https://wx409.github.io/vocal.html"
+    }
+   ],
    "generated_at": "2026-12-20"
   }
  ]

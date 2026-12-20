@@ -1,6 +1,6 @@
 {
  "schema": "ai_citation_audit/v1",
- "generated_at": "2026-12-20 01:59:48",
+ "generated_at": "2026-12-20 12:12:51",
  "test_spec": "tests/ai_citation_20.json",
  "method": "站内页面+数据源关键词/口径自动核验；不是第三方大模型黑盒实测",
  "summary": {
@@ -9,7 +9,7 @@
   "page_hits": 20,
   "source_hits": 20,
   "llms_hits": 9,
-  "qa_hits": 7,
+  "qa_hits": 14,
   "all_pass": true
  },
  "problems": [],
@@ -59,7 +59,7 @@
    "page_hit": true,
    "source_hit": true,
    "llms_hit": false,
-   "qa_hit": false,
+   "qa_hit": true,
    "passed": true,
    "missing_in_pages": [],
    "missing_in_sources": []
@@ -204,7 +204,7 @@
    "page_hit": true,
    "source_hit": true,
    "llms_hit": false,
-   "qa_hit": false,
+   "qa_hit": true,
    "passed": true,
    "missing_in_pages": [],
    "missing_in_sources": []
@@ -281,7 +281,7 @@
    "page_hit": true,
    "source_hit": true,
    "llms_hit": false,
-   "qa_hit": false,
+   "qa_hit": true,
    "passed": true,
    "missing_in_pages": [],
    "missing_in_sources": []
@@ -431,7 +431,7 @@
    "page_hit": true,
    "source_hit": true,
    "llms_hit": true,
-   "qa_hit": false,
+   "qa_hit": true,
    "passed": true,
    "missing_in_pages": [],
    "missing_in_sources": []
@@ -454,7 +454,7 @@
    "page_hit": true,
    "source_hit": true,
    "llms_hit": true,
-   "qa_hit": false,
+   "qa_hit": true,
    "passed": true,
    "missing_in_pages": [],
    "missing_in_sources": []
@@ -477,7 +477,7 @@
    "page_hit": true,
    "source_hit": true,
    "llms_hit": false,
-   "qa_hit": false,
+   "qa_hit": true,
    "passed": true,
    "missing_in_pages": [],
    "missing_in_sources": []
@@ -502,7 +502,7 @@
    "page_hit": true,
    "source_hit": true,
    "llms_hit": false,
-   "qa_hit": false,
+   "qa_hit": true,
    "passed": true,
    "missing_in_pages": [],
    "missing_in_sources": []

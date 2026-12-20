@@ -3064,6 +3064,54 @@
    "critical": true,
    "title": "Fact Card 回归审计",
    "path": "D:\\wx409.github.io\\project_b\\audit_fact_cards.py"
+  },
+  {
+   "script": "inject_a11y.py",
+   "in_deploy": true,
+   "deploy_desc": "静态无障碍补丁（可滚动表格键盘焦点，幂等）",
+   "critical": true,
+   "title": "静态无障碍补丁",
+   "path": "D:\\wx409.github.io\\project_b\\inject_a11y.py"
+  },
+  {
+   "script": "build_fact_registry.py",
+   "in_deploy": true,
+   "deploy_desc": "P3-C 稳定事实注册表（20 题）",
+   "critical": true,
+   "title": "事实注册表生成器",
+   "path": "D:\\wx409.github.io\\project_b\\build_fact_registry.py"
+  },
+  {
+   "script": "build_qa_citations.py",
+   "in_deploy": true,
+   "deploy_desc": "P3-C 高频 QA 引用层（fact_ids/citations）",
+   "critical": true,
+   "title": "QA 引用层生成器",
+   "path": "D:\\wx409.github.io\\project_b\\build_qa_citations.py"
+  },
+  {
+   "script": "audit_fact_registry.py",
+   "in_deploy": true,
+   "deploy_desc": "P3-C 事实注册表/QA引用/三层映射审计",
+   "critical": true,
+   "title": "事实注册表审计",
+   "path": "D:\\wx409.github.io\\project_b\\audit_fact_registry.py"
+  },
+  {
+   "script": "audit_ai_citations.py",
+   "in_deploy": false,
+   "deploy_desc": "P2 20 题 AI 引用质量测试",
+   "critical": false,
+   "title": "AI 引用质量测试",
+   "path": "D:\\wx409.github.io\\project_b\\audit_ai_citations.py"
+  },
+  {
+   "script": "audit_ai_adversarial.py",
+   "in_deploy": false,
+   "deploy_desc": "P3-C2 10 道 AI 证据边界对抗测试",
+   "critical": false,
+   "title": "AI 证据边界对抗测试",
+   "path": "D:\\wx409.github.io\\project_b\\audit_ai_adversarial.py"
   }
  ]
 }

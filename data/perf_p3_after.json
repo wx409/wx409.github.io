@@ -1,0 +1,242 @@
+{
+ "schema": "perf_regression/v1",
+ "generated_at": "2026-12-20 12:06:10",
+ "label": "after",
+ "runs_per_page": 3,
+ "method": "Lighthouse 13.9.1 + Playwright Chromium；本地静态站；mobile 默认配置；每页多轮取中位数；INP 无 CrUX 字段数据。",
+ "base": "http://127.0.0.1:8765",
+ "raw_dir": "temp/p3_perf_after",
+ "pages": [
+  {
+   "label": "首页",
+   "path": "index.html",
+   "runs": [
+    {
+     "run": 1,
+     "performance": 95.0,
+     "accessibility": 98.0,
+     "lcp_ms": 757.1665,
+     "cls": 0.04429599377119324,
+     "tbt_ms": 251,
+     "fcp_ms": 757.1665,
+     "speed_index": 757.1665,
+     "inp": null
+    },
+    {
+     "run": 2,
+     "performance": 95.0,
+     "accessibility": 98.0,
+     "lcp_ms": 759.613,
+     "cls": 0.04429599377119324,
+     "tbt_ms": 247.5,
+     "fcp_ms": 759.613,
+     "speed_index": 786.9160859879971,
+     "inp": null
+    },
+    {
+     "run": 3,
+     "performance": 95.0,
+     "accessibility": 98.0,
+     "lcp_ms": 758.5995,
+     "cls": 0.04429599377119324,
+     "tbt_ms": 259.5,
+     "fcp_ms": 758.5995,
+     "speed_index": 781.6708979611874,
+     "inp": null
+    }
+   ],
+   "performance_median": 95.0,
+   "accessibility_median": 98.0,
+   "lcp_ms_median": 758.5995,
+   "cls_median": 0.0443,
+   "tbt_ms_median": 251,
+   "fcp_ms_median": 758.5995,
+   "speed_index_median": 781.6709
+  },
+  {
+   "label": "大型歌单索引",
+   "path": "live/setlists.html",
+   "runs": [
+    {
+     "run": 1,
+     "performance": 90.0,
+     "accessibility": 98.0,
+     "lcp_ms": 1517.057,
+     "cls": 0,
+     "tbt_ms": 404.4999999999999,
+     "fcp_ms": 1517.057,
+     "speed_index": 1517.057,
+     "inp": null
+    },
+    {
+     "run": 2,
+     "performance": 91.0,
+     "accessibility": 98.0,
+     "lcp_ms": 1529.1655,
+     "cls": 0,
+     "tbt_ms": 379.5,
+     "fcp_ms": 1529.1655,
+     "speed_index": 1529.1655,
+     "inp": null
+    },
+    {
+     "run": 3,
+     "performance": 87.0,
+     "accessibility": 98.0,
+     "lcp_ms": 1525.092,
+     "cls": 0,
+     "tbt_ms": 502,
+     "fcp_ms": 1525.092,
+     "speed_index": 1525.092,
+     "inp": null
+    }
+   ],
+   "performance_median": 90.0,
+   "accessibility_median": 98.0,
+   "lcp_ms_median": 1525.092,
+   "cls_median": 0,
+   "tbt_ms_median": 404.5,
+   "fcp_ms_median": 1525.092,
+   "speed_index_median": 1525.092
+  },
+  {
+   "label": "声学研究",
+   "path": "vocal.html",
+   "runs": [
+    {
+     "run": 1,
+     "performance": 92.0,
+     "accessibility": 98.0,
+     "lcp_ms": 939,
+     "cls": 0,
+     "tbt_ms": 357,
+     "fcp_ms": 939,
+     "speed_index": 983.047819981575,
+     "inp": null
+    },
+    {
+     "run": 2,
+     "performance": 93.0,
+     "accessibility": 98.0,
+     "lcp_ms": 910.03,
+     "cls": 0,
+     "tbt_ms": 308,
+     "fcp_ms": 910.03,
+     "speed_index": 910.03,
+     "inp": null
+    },
+    {
+     "run": 3,
+     "performance": 96.0,
+     "accessibility": 98.0,
+     "lcp_ms": 911.346,
+     "cls": 0,
+     "tbt_ms": 238.5,
+     "fcp_ms": 911.346,
+     "speed_index": 911.346,
+     "inp": null
+    }
+   ],
+   "performance_median": 93.0,
+   "accessibility_median": 98.0,
+   "lcp_ms_median": 911.346,
+   "cls_median": 0,
+   "tbt_ms_median": 308,
+   "fcp_ms_median": 911.346,
+   "speed_index_median": 911.346
+  },
+  {
+   "label": "知识库/检索",
+   "path": "search.html",
+   "runs": [
+    {
+     "run": 1,
+     "performance": 97.0,
+     "accessibility": 98.0,
+     "lcp_ms": 1201.188,
+     "cls": 0,
+     "tbt_ms": 195,
+     "fcp_ms": 1201.188,
+     "speed_index": 1201.188,
+     "inp": null
+    },
+    {
+     "run": 2,
+     "performance": 97.0,
+     "accessibility": 98.0,
+     "lcp_ms": 1201.234,
+     "cls": 0,
+     "tbt_ms": 185,
+     "fcp_ms": 1201.234,
+     "speed_index": 1201.234,
+     "inp": null
+    },
+    {
+     "run": 3,
+     "performance": 100,
+     "accessibility": 98.0,
+     "lcp_ms": 1200.508,
+     "cls": 0,
+     "tbt_ms": 0,
+     "fcp_ms": 1200.508,
+     "speed_index": 1200.508,
+     "inp": null
+    }
+   ],
+   "performance_median": 97.0,
+   "accessibility_median": 98.0,
+   "lcp_ms_median": 1201.188,
+   "cls_median": 0,
+   "tbt_ms_median": 185,
+   "fcp_ms_median": 1201.188,
+   "speed_index_median": 1201.188
+  },
+  {
+   "label": "数据图表大屏",
+   "path": "dashboard/index.html",
+   "runs": [
+    {
+     "run": 1,
+     "performance": 80.0,
+     "accessibility": 97.0,
+     "lcp_ms": 3557.1319999999996,
+     "cls": 0,
+     "tbt_ms": 196.34199999999987,
+     "fcp_ms": 3557.1319999999996,
+     "speed_index": 3557.1319999999996,
+     "inp": null
+    },
+    {
+     "run": 2,
+     "performance": 77.0,
+     "accessibility": 97.0,
+     "lcp_ms": 3572.0060000000003,
+     "cls": 0,
+     "tbt_ms": 267.74850000000004,
+     "fcp_ms": 3572.0060000000003,
+     "speed_index": 3572.0060000000003,
+     "inp": null
+    },
+    {
+     "run": 3,
+     "performance": 78.0,
+     "accessibility": 97.0,
+     "lcp_ms": 3571.3779999999997,
+     "cls": 0,
+     "tbt_ms": 236.28049999999996,
+     "fcp_ms": 3571.3779999999997,
+     "speed_index": 3571.3779999999997,
+     "inp": null
+    }
+   ],
+   "performance_median": 78.0,
+   "accessibility_median": 97.0,
+   "lcp_ms_median": 3571.378,
+   "cls_median": 0,
+   "tbt_ms_median": 236.2805,
+   "fcp_ms_median": 3571.378,
+   "speed_index_median": 3571.378
+  }
+ ],
+ "note": "dashboard 页以 data/perf_p3_after_dashboard.json 最终 3 轮结果合并；其余页为同批次 3 轮结果。"
+}

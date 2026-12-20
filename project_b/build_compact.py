@@ -157,7 +157,7 @@ def share_promo(single_quote: bool = False) -> str:
            f"background:#a8323d;color:#fff;padding:10px 20px;border-radius:8px;"
            f"font-weight:700;font-size:15px;text-decoration:none{q}>"
            f"素材与引用 →</a>")
-    hint = (f"<span style={q}color:#8a7f6d;font-size:12.5px;margin-left:10px{q}>"
+    hint = (f"<span style={q}color:#5e5545;font-size:12.5px;margin-left:10px{q}>"
             f"直达 <code>wx409.github.io/share/</code></span>")
     return (f"<div style={q}background:#fffbe8;border-left:3px solid #d9c46a;padding:12px 14px;"
             f"margin:12px 0{q}>🧰 <b>素材与引用</b>：{n} 张专题卡（{names}）＋ 单曲 TOP10 ＋ "

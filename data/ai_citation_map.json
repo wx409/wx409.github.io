@@ -1,0 +1,752 @@
+{
+ "schema": "ai_citation_map/v1",
+ "generated_at": "2026-12-20",
+ "description": "20 题到页面 / QA / KB 三层映射；QA 只承担高频题，未要求全部 20 题进入 llms 或 QA。",
+ "questions": [
+  {
+   "question_id": "Q01",
+   "question": "王晰的最低稳定音是多少？出自哪首录音室作品？",
+   "fact_id": "VOCAL-LOWEST-001",
+   "page_layer": {
+    "pages": [
+     "vocal.html",
+     "works.html"
+    ],
+    "citations": [
+     "https://wx409.github.io/vocal.html"
+    ]
+   },
+   "qa_layer": {
+    "entry_ids": [
+     "qa_fact_lowest"
+    ],
+    "covered": true
+   },
+   "kb_layer": {
+    "sources": [
+     {
+      "type": "page",
+      "url": "https://wx409.github.io/vocal.html"
+     },
+     {
+      "type": "data",
+      "path": "data/archive_vocal_albums.json",
+      "field": "summary.lowest"
+     }
+    ],
+    "caliber": "录音室专辑全量实测的最低稳定音；稳定音口径，不是触达音",
+    "limitations": "只代表当前已收录并符合口径的录音室记录，不可推断为所有现场绝对下限。"
+   },
+   "citations": [
+    "data/archive_vocal_albums.json"
+   ]
+  },
+  {
+   "question_id": "Q02",
+   "question": "王晰的录音室音域数据是如何测量的？",
+   "fact_id": "VOCAL-METHOD-001",
+   "page_layer": {
+    "pages": [
+     "vocal.html",
+     "voice.html"
+    ],
+    "citations": [
+     "https://wx409.github.io/vocal.html"
+    ]
+   },
+   "qa_layer": {
+    "entry_ids": [
+     "qa_fact_method"
+    ],
+    "covered": true
+   },
+   "kb_layer": {
+    "sources": [
+     {
+      "type": "page",
+      "url": "https://wx409.github.io/vocal.html"
+     },
+     {
+      "type": "data",
+      "path": "data/archive_vocal.json",
+      "field": "method"
+     }
+    ],
+    "caliber": "录音室与舞台采用同管线；稳定音门槛与极值音复核",
+    "limitations": "源为有损流媒体音源（非母带），绝对频率有测量误差；自动测量需人工复核极值音。"
+   },
+   "citations": [
+    "data/archive_vocal.json"
+   ]
+  },
+  {
+   "question_id": "Q03",
+   "question": "王晰录音室专辑声学实测覆盖了多少首曲目？",
+   "fact_id": "VOCAL-REPERTOIRE-001",
+   "page_layer": {
+    "pages": [
+     "vocal.html",
+     "works.html"
+    ],
+    "citations": [
+     "https://wx409.github.io/vocal.html"
+    ]
+   },
+   "qa_layer": {
+    "entry_ids": [],
+    "covered": false
+   },
+   "kb_layer": {
+    "sources": [
+     {
+      "type": "page",
+      "url": "https://wx409.github.io/vocal.html"
+     },
+     {
+      "type": "data",
+      "path": "data/archive_vocal_albums.json",
+      "field": "summary.songs"
+     }
+    ],
+    "caliber": "录音室专辑全量实测（现有素材范围）",
+    "limitations": "样本为已获取的录音室曲目，不代表全部发行或现场曲目。"
+   },
+   "citations": [
+    "data/archive_vocal_albums.json"
+   ]
+  },
+  {
+   "question_id": "Q04",
+   "question": "王晰录音室曲目的音域跨度中位数是多少？",
+   "fact_id": "VOCAL-RANGE-001",
+   "page_layer": {
+    "pages": [
+     "vocal.html",
+     "voice.html"
+    ],
+    "citations": [
+     "https://wx409.github.io/vocal.html"
+    ]
+   },
+   "qa_layer": {
+    "entry_ids": [],
+    "covered": false
+   },
+   "kb_layer": {
+    "sources": [
+     {
+      "type": "page",
+      "url": "https://wx409.github.io/vocal.html"
+     },
+     {
+      "type": "data",
+      "path": "data/archive_vocal_albums.json",
+      "field": "summary.span_median_octaves"
+     }
+    ],
+    "caliber": "逐曲音域跨度的中位数（statistics.median）",
+    "limitations": "跨层比较须同管线同口径，不能直接与现场极值比较。"
+   },
+   "citations": [
+    "data/archive_vocal_albums.json"
+   ]
+  },
+  {
+   "question_id": "Q05",
+   "question": "王晰录音室曲目的颤音速率和幅度中位数是多少？",
+   "fact_id": "VOCAL-VIBRATO-001",
+   "page_layer": {
+    "pages": [
+     "vocal.html",
+     "voice.html"
+    ],
+    "citations": [
+     "https://wx409.github.io/vocal.html"
+    ]
+   },
+   "qa_layer": {
+    "entry_ids": [],
+    "covered": false
+   },
+   "kb_layer": {
+    "sources": [
+     {
+      "type": "page",
+      "url": "https://wx409.github.io/vocal.html"
+     },
+     {
+      "type": "data",
+      "path": "data/archive_vocal_albums.json",
+      "field": "summary.vibrato_rate_hz_median"
+     }
+    ],
+    "caliber": "录音室曲目颤音指标中位数",
+    "limitations": "颤音参数受素材与片段筛选影响，需与测量方法一起引用。"
+   },
+   "citations": [
+    "data/archive_vocal_albums.json"
+   ]
+  },
+  {
+   "question_id": "Q06",
+   "question": "王晰六轮个人巡回音乐会一共多少场、覆盖多少城市？",
+   "fact_id": "LIVE-COUNT-001",
+   "page_layer": {
+    "pages": [
+     "live.html",
+     "llms.txt"
+    ],
+    "citations": [
+     "https://wx409.github.io/live.html"
+    ]
+   },
+   "qa_layer": {
+    "entry_ids": [
+     "qa_fact_live_count"
+    ],
+    "covered": true
+   },
+   "kb_layer": {
+    "sources": [
+     {
+      "type": "page",
+      "url": "https://wx409.github.io/live.html"
+     },
+     {
+      "type": "data",
+      "path": "data/calibers.json",
+      "field": "shows_tour"
+     }
+    ],
+    "caliber": "六轮个人巡回音乐会口径；不含签唱会和其他演出；全站有歌单为 66 场",
+    "limitations": "巡演 59 场与全站有歌单 66 场是不同口径，引用必须说明范围。"
+   },
+   "citations": [
+    "data/calibers.json"
+   ]
+  },
+  {
+   "question_id": "Q07",
+   "question": "全站有歌单场次是多少？巡演、签唱会和其他演出如何区分？",
+   "fact_id": "LIVE-CATEGORY-001",
+   "page_layer": {
+    "pages": [
+     "live/setlists.html",
+     "llms.txt"
+    ],
+    "citations": [
+     "https://wx409.github.io/live/setlists.html"
+    ]
+   },
+   "qa_layer": {
+    "entry_ids": [
+     "qa_fact_live_count"
+    ],
+    "covered": true
+   },
+   "kb_layer": {
+    "sources": [
+     {
+      "type": "page",
+      "url": "https://wx409.github.io/live/setlists.html"
+     },
+     {
+      "type": "data",
+      "path": "data/calibers.json",
+      "field": "shows_all"
+     }
+    ],
+    "caliber": "setlist_shows / shows_all 口径；与 activity_dates 严格分开",
+    "limitations": "66 场不是全站全部公开活动；不能把巡演 59 场当作全站总量。"
+   },
+   "citations": [
+    "data/calibers.json"
+   ]
+  },
+  {
+   "question_id": "Q08",
+   "question": "《Your Man》在 2026-08-23 广州为什么有两条记录？",
+   "fact_id": "SETLIST-YOURMAN-001",
+   "page_layer": {
+    "pages": [
+     "live/setlists.html"
+    ],
+    "citations": [
+     "https://wx409.github.io/live/setlists.html"
+    ]
+   },
+   "qa_layer": {
+    "entry_ids": [
+     "qa_fact_yourman"
+    ],
+    "covered": true
+   },
+   "kb_layer": {
+    "sources": [
+     {
+      "type": "page",
+      "url": "https://wx409.github.io/live/setlists.html"
+     },
+     {
+      "type": "data",
+      "path": "data/songs_shows_index.json",
+      "field": "songs[title=Your Man]"
+     }
+    ],
+    "caliber": "songs_shows_index 保留同场多次演唱的独立记录，note 为「区分版次」",
+    "limitations": "不能只按曲名字符串去重；完整语义需回查场次与 note。"
+   },
+   "citations": [
+    "data/songs_shows_index.json"
+   ]
+  },
+  {
+   "question_id": "Q09",
+   "question": "《多听有益》的录音室稳定音与现场稳定音分别是多少？",
+   "fact_id": "SONG-MDTYY-001",
+   "page_layer": {
+    "pages": [
+     "voice.html"
+    ],
+    "citations": [
+     "https://wx409.github.io/voice.html"
+    ]
+   },
+   "qa_layer": {
+    "entry_ids": [],
+    "covered": false
+   },
+   "kb_layer": {
+    "sources": [
+     {
+      "type": "page",
+      "url": "https://wx409.github.io/voice.html"
+     },
+     {
+      "type": "data",
+      "path": "data/archive_vocal.json",
+      "field": "studio_vs_live"
+     }
+    ],
+    "caliber": "同曲对照；录音室稳定音与现场稳定音，不是同一段录音",
+    "limitations": "录音室与现场母带/环境不同，时点不可直接横向比较。"
+   },
+   "citations": [
+    "data/archive_vocal.json"
+   ]
+  },
+  {
+   "question_id": "Q10",
+   "question": "《向着太阳》的最低稳定音是多少？",
+   "fact_id": "SONG-SUN-001",
+   "page_layer": {
+    "pages": [
+     "voice.html",
+     "vocal.html"
+    ],
+    "citations": [
+     "https://wx409.github.io/voice.html"
+    ]
+   },
+   "qa_layer": {
+    "entry_ids": [],
+    "covered": false
+   },
+   "kb_layer": {
+    "sources": [
+     {
+      "type": "page",
+      "url": "https://wx409.github.io/voice.html"
+     },
+     {
+      "type": "data",
+      "path": "data/archive_vocal.json",
+      "field": "songs[name=向着太阳]"
+     }
+    ],
+    "caliber": "CREPE 复核后取 G2 97.8Hz；YIN 1/3 次谐波错误已剔除",
+    "limitations": "极值音需谐波列复核；不得使用已剔除的单帧/次谐波读数。"
+   },
+   "citations": [
+    "data/archive_vocal.json"
+   ]
+  },
+  {
+   "question_id": "Q11",
+   "question": "72 首录音室全量中达到 B1 的歌曲有几首、分别是哪些？",
+   "fact_id": "VOCAL-B1-001",
+   "page_layer": {
+    "pages": [
+     "vocal.html",
+     "voice.html"
+    ],
+    "citations": [
+     "https://wx409.github.io/vocal.html"
+    ]
+   },
+   "qa_layer": {
+    "entry_ids": [
+     "qa_fact_b1"
+    ],
+    "covered": true
+   },
+   "kb_layer": {
+    "sources": [
+     {
+      "type": "page",
+      "url": "https://wx409.github.io/vocal.html"
+     },
+     {
+      "type": "data",
+      "path": "data/archive_vocal_albums.json",
+      "field": "songs[low^=B1]"
+     }
+    ],
+    "caliber": "72 曲录音室全量口径；与 17 曲层 3 首不同，不可混读",
+    "limitations": "曲目随素材增减；B1 曲目数有全量与 17 曲层两个口径。"
+   },
+   "citations": [
+    "data/archive_vocal.json"
+   ]
+  },
+  {
+   "question_id": "Q12",
+   "question": "王晰录音室实测的最高稳定音是多少？",
+   "fact_id": "VOCAL-HIGHEST-001",
+   "page_layer": {
+    "pages": [
+     "vocal.html",
+     "works.html"
+    ],
+    "citations": [
+     "https://wx409.github.io/vocal.html"
+    ]
+   },
+   "qa_layer": {
+    "entry_ids": [],
+    "covered": false
+   },
+   "kb_layer": {
+    "sources": [
+     {
+      "type": "page",
+      "url": "https://wx409.github.io/vocal.html"
+     },
+     {
+      "type": "data",
+      "path": "data/archive_vocal_albums.json",
+      "field": "summary.highest"
+     }
+    ],
+    "caliber": "录音室专辑实测最高稳定音（非瞬时读数）",
+    "limitations": "最高稳定音与伴奏/和声需按三级读数制度核验；不得把伴唱读数当本人能力。"
+   },
+   "citations": [
+    "data/archive_vocal_albums.json"
+   ]
+  },
+  {
+   "question_id": "Q13",
+   "question": "《静止了的夜晚》在哪些场次唱过？",
+   "fact_id": "SONG-NIGHT-001",
+   "page_layer": {
+    "pages": [
+     "live/setlists.html",
+     "songs-shows.html"
+    ],
+    "citations": [
+     "https://wx409.github.io/songs-shows.html"
+    ]
+   },
+   "qa_layer": {
+    "entry_ids": [],
+    "covered": false
+   },
+   "kb_layer": {
+    "sources": [
+     {
+      "type": "page",
+      "url": "https://wx409.github.io/songs-shows.html"
+     },
+     {
+      "type": "data",
+      "path": "data/songs_shows_index.json",
+      "field": "songs[title=静止了的夜晚].shows"
+     }
+    ],
+    "caliber": "songs_shows_index 中该曲对应的全部已登记场次",
+    "limitations": "仅覆盖已登记歌单；同一歌曲可对应不同场次，不能凭同名合并事件。"
+   },
+   "citations": [
+    "data/songs_shows_index.json"
+   ]
+  },
+  {
+   "question_id": "Q14",
+   "question": "2027-02-27 王晰已登记的演出是哪一场？",
+   "fact_id": "ERRATA-20270227-001",
+   "page_layer": {
+    "pages": [
+     "live.html",
+     "history.html"
+    ],
+    "citations": [
+     "https://wx409.github.io/live.html"
+    ]
+   },
+   "qa_layer": {
+    "entry_ids": [],
+    "covered": false
+   },
+   "kb_layer": {
+    "sources": [
+     {
+      "type": "page",
+      "url": "https://wx409.github.io/live.html"
+     },
+     {
+      "type": "data",
+      "path": "data/activity_master.json",
+      "field": "rows[date=2027-02-27]"
+     }
+    ],
+    "caliber": "活动表/时间轴勘误；2 月 26、28 日北京场暂保留待确认",
+    "limitations": "不要从旧快照恢复北京 2 月 27 日条目；其他日期以最新活动表为准。"
+   },
+   "citations": [
+    "data/activity_master.json"
+   ]
+  },
+  {
+   "question_id": "Q15",
+   "question": "王晰的本名和顺义区政协界别是什么？",
+   "fact_id": "BIO-IDENTITY-001",
+   "page_layer": {
+    "pages": [
+     "history.html"
+    ],
+    "citations": [
+     "https://wx409.github.io/history.html"
+    ]
+   },
+   "qa_layer": {
+    "entry_ids": [],
+    "covered": false
+   },
+   "kb_layer": {
+    "sources": [
+     {
+      "type": "page",
+      "url": "https://wx409.github.io/history.html"
+     },
+     {
+      "type": "data",
+      "path": "data/external/shunyi_cppcc_7th_20261218.json",
+      "field": "match"
+     }
+    ],
+    "caliber": "顺义区政协第七届委员名单官方快照；名单中仅见一位王欣",
+    "limitations": "本名关联依据为公开名单快照；仅用于档案记录，不扩展为其他身份断言。"
+   },
+   "citations": [
+    "data/external/shunyi_cppcc_7th_20261218.json"
+   ]
+  },
+  {
+   "question_id": "Q16",
+   "question": "姚峰如何评价王晰的声部？这条评价能直接当作声部认定吗？",
+   "fact_id": "BIO-QUOTE-001",
+   "page_layer": {
+    "pages": [
+     "index.html",
+     "llms.txt"
+    ],
+    "citations": [
+     "https://wx409.github.io/index.html"
+    ]
+   },
+   "qa_layer": {
+    "entry_ids": [],
+    "covered": false
+   },
+   "kb_layer": {
+    "sources": [
+     {
+      "type": "page",
+      "url": "https://wx409.github.io/index.html"
+     },
+     {
+      "type": "data",
+      "path": "data/elevator_definition.json",
+      "field": "facts.quote"
+     }
+    ],
+    "caliber": "外部权威原话记录；不作声部判定的决定性证据",
+    "limitations": "属外部原话，不是本站声学测量；不能替代声部判定与能力结论。"
+   },
+   "citations": [
+    "data/elevator_definition.json"
+   ]
+  },
+  {
+   "question_id": "Q17",
+   "question": "王晰音域数据中的稳定音、触达音、低音带读数有什么区别？",
+   "fact_id": "VOCAL-READING-001",
+   "page_layer": {
+    "pages": [
+     "vocal.html",
+     "voice.html",
+     "policy.html"
+    ],
+    "citations": [
+     "https://wx409.github.io/vocal.html",
+     "https://wx409.github.io/policy.html"
+    ]
+   },
+   "qa_layer": {
+    "entry_ids": [
+     "qa_fact_policy",
+     "qa_fact_reading"
+    ],
+    "covered": true
+   },
+   "kb_layer": {
+    "sources": [
+     {
+      "type": "page",
+      "url": "https://wx409.github.io/vocal.html"
+     },
+     {
+      "type": "page",
+      "url": "https://wx409.github.io/policy.html"
+     },
+     {
+      "type": "data",
+      "path": "data/archive_vocal.json"
+     }
+    ],
+    "caliber": "三级读数制度；引用音域数字前必读",
+    "limitations": "触达音与低音带读数三不许；自动测量极值音需复核。"
+   },
+   "citations": [
+    "data/archive_vocal.json",
+    "data/calibers.md"
+   ]
+  },
+  {
+   "question_id": "Q18",
+   "question": "统计检验「不显著」是否等于两组完全相同？",
+   "fact_id": "STATS-BOUNDARY-001",
+   "page_layer": {
+    "pages": [
+     "policy.html"
+    ],
+    "citations": [
+     "https://wx409.github.io/policy.html"
+    ]
+   },
+   "qa_layer": {
+    "entry_ids": [],
+    "covered": false
+   },
+   "kb_layer": {
+    "sources": [
+     {
+      "type": "page",
+      "url": "https://wx409.github.io/policy.html"
+     },
+     {
+      "type": "data",
+      "path": "data/archive_context_compare.json",
+      "field": "note"
+     }
+    ],
+    "caliber": "需同时看样本量、方法与效应量；不作能力排名或因果推断",
+    "limitations": "不得把「未发现显著差异」写成「证明无差异」或「完全一致」。"
+   },
+   "citations": [
+    "policy.html"
+   ]
+  },
+  {
+   "question_id": "Q19",
+   "question": "QQ音乐指数、网易云和汽水的互动指标可以直接相加成一个「全网热度」吗？",
+   "fact_id": "PLATFORM-METRIC-001",
+   "page_layer": {
+    "pages": [
+     "policy.html"
+    ],
+    "citations": [
+     "https://wx409.github.io/policy.html"
+    ]
+   },
+   "qa_layer": {
+    "entry_ids": [
+     "qa_fact_policy",
+     "qa_fact_platform"
+    ],
+    "covered": true
+   },
+   "kb_layer": {
+    "sources": [
+     {
+      "type": "page",
+      "url": "https://wx409.github.io/policy.html"
+     },
+     {
+      "type": "data",
+      "path": "data/platform_metrics_latest.json"
+     }
+    ],
+    "caliber": "QQ 指数、网易云互动、汽水互动是不同平台口径；指数/互动不等于播放量",
+    "limitations": "不同平台量纲/周期/范围不同；不能合并成全网热度，也不推断因果。"
+   },
+   "citations": [
+    "policy.html"
+   ]
+  },
+  {
+   "question_id": "Q20",
+   "question": "王晰数字档案站是官方站点吗？引用政策在哪里？",
+   "fact_id": "POLICY-CITATION-001",
+   "page_layer": {
+    "pages": [
+     "about.html",
+     "policy.html"
+    ],
+    "citations": [
+     "https://wx409.github.io/policy.html",
+     "https://wx409.github.io/about.html"
+    ]
+   },
+   "qa_layer": {
+    "entry_ids": [
+     "qa_fact_policy"
+    ],
+    "covered": true
+   },
+   "kb_layer": {
+    "sources": [
+     {
+      "type": "page",
+      "url": "https://wx409.github.io/policy.html"
+     },
+     {
+      "type": "page",
+      "url": "https://wx409.github.io/about.html"
+     }
+    ],
+    "caliber": "非官方、非商业、纯静态；引用需注明来源、口径与日期",
+    "limitations": "不是王晰本人、经纪公司或主办方官方渠道；票务与商业信息以官方为准。"
+   },
+   "citations": [
+    "policy.html"
+   ]
+  }
+ ],
+ "summary": {
+  "questions": 20,
+  "qa_covered": 9,
+  "kb_covered": 20
+ }
+}

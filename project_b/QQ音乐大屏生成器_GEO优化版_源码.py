@@ -2573,16 +2573,16 @@ CDN_LOADER = """<script>
     function noAnim(c){ try{ var so=c.setOption; c.setOption=function(o){ if(o && typeof o==='object' && o.animation===undefined) o.animation=false; return so.apply(c, arguments); }; }catch(e){} return c; }
     real.init = function(el, theme, opts){
       if(typeof el === 'string') el = document.getElementById(el);
-      if(!el) return realInit(el, theme, opts);
+      if(!el) return realInit(el, theme, Object.assign({}, opts || {}, {devicePixelRatio: Math.min(window.devicePixelRatio || 1, 1)}));
       var r = el.getBoundingClientRect ? el.getBoundingClientRect() : {top:0,bottom:0,width:1,height:1};
       var vh = window.innerHeight || document.documentElement.clientHeight || 800;
       var near = r.width > 0 && r.height > 0 && r.top < vh + 20 && r.bottom > -20;
-      if(near) return noAnim(realInit(el, theme, opts));
+      if(near) return noAnim(realInit(el, theme, Object.assign({}, opts || {}, {devicePixelRatio: Math.min(window.devicePixelRatio || 1, 1)})));
       var queued = [], realChart = null, made = false, disposed = false, obs = null;
       function make(){
         if(made || disposed) return;
         made = true;
-        realChart = noAnim(realInit(el, theme, opts));
+        realChart = noAnim(realInit(el, theme, Object.assign({}, opts || {}, {devicePixelRatio: Math.min(window.devicePixelRatio || 1, 1)})));
         queued.forEach(function(q){
           if(realChart && typeof realChart[q[0]] === 'function'){
             try { realChart[q[0]].apply(realChart, q.slice(1)); } catch(e){}

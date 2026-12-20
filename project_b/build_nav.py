@@ -172,7 +172,7 @@ def target_pages() -> list[Path]:
 
 
 def render_nav() -> str:
-    lines = [NAV_START, '<div class="nav">']
+    lines = [NAV_START, '<style id="nav-a11y-style">.nav a{display:inline-flex;align-items:center;min-height:24px;padding:1px 2px;box-sizing:border-box}</style>', '<div class="nav">']
     for href, label, style in NAV_ITEMS:
         st = f' style="{style}"' if style else ""
         lines.append(f'    <a href="{href}"{st}>{label}</a>')
@@ -188,7 +188,7 @@ def render_footer() -> str:
              # 2026-11-04：整块收进 <details>——DOM 仍在（爬虫照读），真人不必滚三屏。
              '<details class="site-index-fold">'
              '<summary style="cursor:pointer;color:#333;font-weight:700;font-size:13px;">'
-             '🧭 全站索引 <span style="color:#999;font-size:12px;font-weight:400;">'
+             '🧭 全站索引 <span style="color:#5f5f5f;font-size:12px;font-weight:400;">'
              '（点开；由 project_b/build_nav.py 自动生成，每个页面都有入口、爬虫可抓取）</span></summary>',
              '<div style="margin-top:6px;">']
     for name, items in FOOTER_GROUPS:

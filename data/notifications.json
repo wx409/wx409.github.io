@@ -1,29 +1,6 @@
 {
- "updated_at": "2026-12-20 08:01:02",
+ "updated_at": "2026-12-20 12:11:03",
  "items": [
-  {
-   "time": "2026-09-19 21:00:25",
-   "title": "📣 王晰-快懂百科",
-   "content": "王晰（Elvis Wang），别名王欣，1985年4月9日出生于辽宁省营口市，毕业于辽宁艺术职业学院，后就读于沈阳音乐学院，前中国人 …\n链接：https://m.baike.com/wikiid/7202824149176877114",
-   "category": "全网动态",
-   "source": "Bing聚合",
-   "url": "https://m.baike.com/wikiid/7202824149176877114"
-  },
-  {
-   "time": "2026-09-19 21:00:25",
-   "title": "📣 王晰「回&#215;重庆」20260613 回溯之巡 重逢之庆（全场纯享）",
-   "content": "王晰「回&#215;重庆」20260613 回溯之巡 重逢之庆（全场纯享）共计19条视频，包括：花儿为什么这样红、像雾像雨又像风、Yesterday …\n链接：https://www.bilibili.com/video/BV1KwJx6iEza/",
-   "category": "全网动态",
-   "source": "Bing聚合",
-   "url": "https://www.bilibili.com/video/BV1KwJx6iEza/"
-  },
-  {
-   "time": "2026-09-19 21:00:25",
-   "title": "自动更新聚合完成",
-   "content": "本轮新增：QQ 0 首 / 网易云 0 首 / 全网动态 2 条",
-   "category": "汇总",
-   "source": "auto_update"
-  },
   {
    "time": "2026-09-19 21:02:47",
    "title": "⚠️ 自动更新失败：deploy_all 出错",
@@ -13830,6 +13807,24 @@
    "time": "2026-12-20 08:01:02",
    "title": "⚠ 大屏数据超过 120 分钟未更新",
    "content": "daemon 进程在（PID [41176]），但 dashboard_data.json 已 357.7 分钟未更新。可能正在全量采集（约 4 分钟）或卡住，请查看 （本机日志）。",
+   "category": "通知"
+  },
+  {
+   "time": "2026-12-20 11:21:02",
+   "title": "⚠ 大屏数据超过 120 分钟未更新",
+   "content": "daemon 进程在（PID [41176]），但 dashboard_data.json 已 124.4 分钟未更新。可能正在全量采集（约 4 分钟）或卡住，请查看 （本机日志）。",
+   "category": "通知"
+  },
+  {
+   "time": "2026-12-20 12:01:03",
+   "title": "🔄 大屏 daemon 已被看门狗拉起",
+   "content": "检测到 daemon 不在运行，已用 pythonw 拉起（PID 14944）。此前 dashboard_data.json 距上次更新 5.9 分钟。",
+   "category": "通知"
+  },
+  {
+   "time": "2026-12-20 12:11:03",
+   "title": "🔄 大屏 daemon 已被看门狗拉起",
+   "content": "检测到 daemon 不在运行，已用 pythonw 拉起（PID 35520）。此前 dashboard_data.json 距上次更新 6.2 分钟。",
    "category": "通知"
   }
  ]

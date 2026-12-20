@@ -1,0 +1,1516 @@
+{
+ "schema": "a11y_manual_check/v1",
+ "generated_at": "2026-12-20 12:13:32",
+ "pages": [
+  {
+   "path": "index.html",
+   "viewports": [
+    {
+     "width": 320,
+     "innerWidth": 320,
+     "scrollWidth": 320,
+     "horizontalOverflow": false,
+     "touchTargetsLt24": [
+      {
+       "tag": "A",
+       "text": "现场实录",
+       "w": 56,
+       "h": 19
+      },
+      {
+       "tag": "A",
+       "text": "作品",
+       "w": 28,
+       "h": 19
+      },
+      {
+       "tag": "A",
+       "text": "现场",
+       "w": 28,
+       "h": 19
+      },
+      {
+       "tag": "A",
+       "text": "声音数据",
+       "w": 56,
+       "h": 19
+      },
+      {
+       "tag": "A",
+       "text": "长城长",
+       "w": 42,
+       "h": 19
+      },
+      {
+       "tag": "A",
+       "text": "有故事的歌音乐会",
+       "w": 112,
+       "h": 19
+      },
+      {
+       "tag": "A",
+       "text": "长城长",
+       "w": 42,
+       "h": 19
+      },
+      {
+       "tag": "A",
+       "text": "问答库 102 条",
+       "w": 86,
+       "h": 18
+      },
+      {
+       "tag": "A",
+       "text": "llms.txt（面向 AI 的摘要）",
+       "w": 162,
+       "h": 18
+      },
+      {
+       "tag": "A",
+       "text": "作品",
+       "w": 28,
+       "h": 19
+      },
+      {
+       "tag": "A",
+       "text": "现场",
+       "w": 28,
+       "h": 19
+      },
+      {
+       "tag": "A",
+       "text": "声音数据",
+       "w": 56,
+       "h": 19
+      }
+     ]
+    },
+    {
+     "width": 375,
+     "innerWidth": 375,
+     "scrollWidth": 375,
+     "horizontalOverflow": false,
+     "touchTargetsLt24": [
+      {
+       "tag": "A",
+       "text": "现场实录",
+       "w": 56,
+       "h": 19
+      },
+      {
+       "tag": "A",
+       "text": "B1 是什么概念",
+       "w": 91,
+       "h": 19
+      },
+      {
+       "tag": "A",
+       "text": "作品",
+       "w": 28,
+       "h": 19
+      },
+      {
+       "tag": "A",
+       "text": "现场",
+       "w": 28,
+       "h": 19
+      },
+      {
+       "tag": "A",
+       "text": "声音数据",
+       "w": 56,
+       "h": 19
+      },
+      {
+       "tag": "A",
+       "text": "长城长",
+       "w": 42,
+       "h": 19
+      },
+      {
+       "tag": "A",
+       "text": "有故事的歌音乐会",
+       "w": 112,
+       "h": 19
+      },
+      {
+       "tag": "A",
+       "text": "长城长",
+       "w": 42,
+       "h": 19
+      },
+      {
+       "tag": "A",
+       "text": "问答库 102 条",
+       "w": 86,
+       "h": 18
+      },
+      {
+       "tag": "A",
+       "text": "知识库摘要",
+       "w": 68,
+       "h": 18
+      },
+      {
+       "tag": "A",
+       "text": "作品",
+       "w": 28,
+       "h": 19
+      },
+      {
+       "tag": "A",
+       "text": "现场",
+       "w": 28,
+       "h": 19
+      }
+     ]
+    },
+    {
+     "width": 390,
+     "innerWidth": 390,
+     "scrollWidth": 390,
+     "horizontalOverflow": false,
+     "touchTargetsLt24": [
+      {
+       "tag": "A",
+       "text": "B1 是什么概念",
+       "w": 91,
+       "h": 19
+      },
+      {
+       "tag": "A",
+       "text": "作品",
+       "w": 28,
+       "h": 19
+      },
+      {
+       "tag": "A",
+       "text": "现场",
+       "w": 28,
+       "h": 19
+      },
+      {
+       "tag": "A",
+       "text": "声音数据",
+       "w": 56,
+       "h": 19
+      },
+      {
+       "tag": "A",
+       "text": "长城长",
+       "w": 42,
+       "h": 19
+      },
+      {
+       "tag": "A",
+       "text": "有故事的歌音乐会",
+       "w": 112,
+       "h": 19
+      },
+      {
+       "tag": "A",
+       "text": "长城长",
+       "w": 42,
+       "h": 19
+      },
+      {
+       "tag": "A",
+       "text": "问答库 102 条",
+       "w": 86,
+       "h": 18
+      },
+      {
+       "tag": "A",
+       "text": "知识库摘要",
+       "w": 68,
+       "h": 18
+      },
+      {
+       "tag": "A",
+       "text": "作品",
+       "w": 28,
+       "h": 19
+      },
+      {
+       "tag": "A",
+       "text": "现场",
+       "w": 28,
+       "h": 19
+      },
+      {
+       "tag": "A",
+       "text": "声音数据",
+       "w": 56,
+       "h": 19
+      }
+     ]
+    }
+   ],
+   "keyboard": {
+    "tab_sequence": [
+     {
+      "tag": "A",
+      "id": "",
+      "text": "🏠 首页",
+      "outline": "auto 1px"
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "text": "🎵 作品",
+      "outline": "auto 1px"
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "text": "🎤 现场",
+      "outline": "auto 1px"
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "text": "🎼 声音数据",
+      "outline": "auto 1px"
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "text": "📅 生涯",
+      "outline": "auto 1px"
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "text": "📚 研究",
+      "outline": "auto 1px"
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "text": "💬 参与",
+      "outline": "auto 1px"
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "text": "📅 今日新入库 · 2026-12-20 · 今天没有新的 B站视频",
+      "outline": "auto 1px"
+     }
+    ],
+    "focus_visible_count": 8
+   }
+  },
+  {
+   "path": "live/setlists.html",
+   "viewports": [
+    {
+     "width": 320,
+     "innerWidth": 320,
+     "scrollWidth": 320,
+     "horizontalOverflow": false,
+     "touchTargetsLt24": [
+      {
+       "tag": "A",
+       "text": "",
+       "w": 26,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "",
+       "w": 26,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "",
+       "w": 26,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "",
+       "w": 52,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "",
+       "w": 26,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "",
+       "w": 26,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "",
+       "w": 52,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "",
+       "w": 52,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "",
+       "w": 39,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "",
+       "w": 99,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "",
+       "w": 78,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "",
+       "w": 65,
+       "h": 17
+      }
+     ]
+    },
+    {
+     "width": 375,
+     "innerWidth": 375,
+     "scrollWidth": 375,
+     "horizontalOverflow": false,
+     "touchTargetsLt24": [
+      {
+       "tag": "A",
+       "text": "引用与数据政策",
+       "w": 84,
+       "h": 16
+      },
+      {
+       "tag": "A",
+       "text": "",
+       "w": 26,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "",
+       "w": 26,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "",
+       "w": 26,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "",
+       "w": 52,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "",
+       "w": 26,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "",
+       "w": 26,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "",
+       "w": 26,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "",
+       "w": 52,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "",
+       "w": 52,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "",
+       "w": 39,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "",
+       "w": 78,
+       "h": 17
+      }
+     ]
+    },
+    {
+     "width": 390,
+     "innerWidth": 390,
+     "scrollWidth": 390,
+     "horizontalOverflow": false,
+     "touchTargetsLt24": [
+      {
+       "tag": "A",
+       "text": "引用与数据政策",
+       "w": 84,
+       "h": 16
+      },
+      {
+       "tag": "A",
+       "text": "",
+       "w": 26,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "",
+       "w": 26,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "",
+       "w": 26,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "",
+       "w": 52,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "",
+       "w": 26,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "",
+       "w": 26,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "",
+       "w": 26,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "",
+       "w": 52,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "",
+       "w": 52,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "",
+       "w": 39,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "",
+       "w": 78,
+       "h": 17
+      }
+     ]
+    }
+   ],
+   "keyboard": {
+    "tab_sequence": [
+     {
+      "tag": "A",
+      "id": "",
+      "text": "🏠 首页",
+      "outline": "auto 1px"
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "text": "🎵 作品",
+      "outline": "auto 1px"
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "text": "🎤 现场",
+      "outline": "auto 1px"
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "text": "🎼 声音数据",
+      "outline": "auto 1px"
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "text": "📅 生涯",
+      "outline": "auto 1px"
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "text": "📚 研究",
+      "outline": "auto 1px"
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "text": "💬 参与",
+      "outline": "auto 1px"
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "text": "一巡（17场）",
+      "outline": "auto 1px"
+     }
+    ],
+    "focus_visible_count": 8
+   }
+  },
+  {
+   "path": "vocal.html",
+   "viewports": [
+    {
+     "width": 320,
+     "innerWidth": 320,
+     "scrollWidth": 320,
+     "horizontalOverflow": false,
+     "touchTargetsLt24": [
+      {
+       "tag": "A",
+       "text": "《王晰声学全量报告》",
+       "w": 140,
+       "h": 19
+      },
+      {
+       "tag": "A",
+       "text": "🎼 音域实测页",
+       "w": 107,
+       "h": 21
+      },
+      {
+       "tag": "A",
+       "text": "archive_dynamic_range.json",
+       "w": 166,
+       "h": 16
+      },
+      {
+       "tag": "A",
+       "text": "vocal_lineage.json",
+       "w": 108,
+       "h": 16
+      },
+      {
+       "tag": "A",
+       "text": "作品页",
+       "w": 41,
+       "h": 18
+      },
+      {
+       "tag": "A",
+       "text": "archive_vocal_albums.json",
+       "w": 168,
+       "h": 18
+      },
+      {
+       "tag": "A",
+       "text": "comparison_schema.json",
+       "w": 149,
+       "h": 16
+      },
+      {
+       "tag": "A",
+       "text": "引用与数据政策",
+       "w": 84,
+       "h": 16
+      },
+      {
+       "tag": "A",
+       "text": "",
+       "w": 26,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "",
+       "w": 26,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "",
+       "w": 26,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "",
+       "w": 52,
+       "h": 17
+      }
+     ]
+    },
+    {
+     "width": 375,
+     "innerWidth": 375,
+     "scrollWidth": 375,
+     "horizontalOverflow": false,
+     "touchTargetsLt24": [
+      {
+       "tag": "A",
+       "text": "🎼 音域实测页",
+       "w": 107,
+       "h": 21
+      },
+      {
+       "tag": "A",
+       "text": "archive_dynamic_range.json",
+       "w": 166,
+       "h": 16
+      },
+      {
+       "tag": "A",
+       "text": "vocal_lineage.json",
+       "w": 108,
+       "h": 16
+      },
+      {
+       "tag": "A",
+       "text": "作品页",
+       "w": 41,
+       "h": 18
+      },
+      {
+       "tag": "A",
+       "text": "archive_vocal_albums.json",
+       "w": 168,
+       "h": 18
+      },
+      {
+       "tag": "A",
+       "text": "comparison_schema.json",
+       "w": 149,
+       "h": 16
+      },
+      {
+       "tag": "A",
+       "text": "引用与数据政策",
+       "w": 84,
+       "h": 16
+      },
+      {
+       "tag": "A",
+       "text": "",
+       "w": 26,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "",
+       "w": 26,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "",
+       "w": 26,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "",
+       "w": 52,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "",
+       "w": 26,
+       "h": 17
+      }
+     ]
+    },
+    {
+     "width": 390,
+     "innerWidth": 390,
+     "scrollWidth": 390,
+     "horizontalOverflow": false,
+     "touchTargetsLt24": [
+      {
+       "tag": "A",
+       "text": "archive_dynamic_range.json",
+       "w": 166,
+       "h": 16
+      },
+      {
+       "tag": "A",
+       "text": "vocal_lineage.json",
+       "w": 108,
+       "h": 16
+      },
+      {
+       "tag": "A",
+       "text": "作品页",
+       "w": 41,
+       "h": 18
+      },
+      {
+       "tag": "A",
+       "text": "archive_vocal_albums.json",
+       "w": 168,
+       "h": 18
+      },
+      {
+       "tag": "A",
+       "text": "comparison_schema.json",
+       "w": 149,
+       "h": 16
+      },
+      {
+       "tag": "A",
+       "text": "引用与数据政策",
+       "w": 84,
+       "h": 16
+      },
+      {
+       "tag": "A",
+       "text": "",
+       "w": 26,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "",
+       "w": 26,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "",
+       "w": 26,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "",
+       "w": 52,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "",
+       "w": 26,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "",
+       "w": 26,
+       "h": 17
+      }
+     ]
+    }
+   ],
+   "keyboard": {
+    "tab_sequence": [
+     {
+      "tag": "A",
+      "id": "",
+      "text": "🏠 首页",
+      "outline": "auto 1px"
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "text": "🎵 作品",
+      "outline": "auto 1px"
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "text": "🎤 现场",
+      "outline": "auto 1px"
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "text": "🎼 声音数据",
+      "outline": "auto 1px"
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "text": "📅 生涯",
+      "outline": "auto 1px"
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "text": "📚 研究",
+      "outline": "auto 1px"
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "text": "💬 参与",
+      "outline": "auto 1px"
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "text": "《王晰声学全量报告》",
+      "outline": "auto 1px"
+     }
+    ],
+    "focus_visible_count": 8
+   }
+  },
+  {
+   "path": "search.html",
+   "viewports": [
+    {
+     "width": 320,
+     "innerWidth": 320,
+     "scrollWidth": 320,
+     "horizontalOverflow": false,
+     "touchTargetsLt24": [
+      {
+       "tag": "A",
+       "text": "",
+       "w": 26,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "",
+       "w": 26,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "",
+       "w": 26,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "",
+       "w": 52,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "",
+       "w": 26,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "",
+       "w": 26,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "",
+       "w": 52,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "",
+       "w": 52,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "",
+       "w": 39,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "",
+       "w": 99,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "",
+       "w": 78,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "",
+       "w": 65,
+       "h": 17
+      }
+     ]
+    },
+    {
+     "width": 375,
+     "innerWidth": 375,
+     "scrollWidth": 375,
+     "horizontalOverflow": false,
+     "touchTargetsLt24": [
+      {
+       "tag": "A",
+       "text": "",
+       "w": 26,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "",
+       "w": 26,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "",
+       "w": 26,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "",
+       "w": 52,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "",
+       "w": 26,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "",
+       "w": 26,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "",
+       "w": 26,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "",
+       "w": 52,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "",
+       "w": 52,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "",
+       "w": 39,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "",
+       "w": 78,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "",
+       "w": 65,
+       "h": 17
+      }
+     ]
+    },
+    {
+     "width": 390,
+     "innerWidth": 390,
+     "scrollWidth": 390,
+     "horizontalOverflow": false,
+     "touchTargetsLt24": [
+      {
+       "tag": "A",
+       "text": "",
+       "w": 26,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "",
+       "w": 26,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "",
+       "w": 26,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "",
+       "w": 52,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "",
+       "w": 26,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "",
+       "w": 26,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "",
+       "w": 26,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "",
+       "w": 52,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "",
+       "w": 52,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "",
+       "w": 39,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "",
+       "w": 78,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "",
+       "w": 65,
+       "h": 17
+      }
+     ]
+    }
+   ],
+   "keyboard": {
+    "tab_sequence": [
+     {
+      "tag": "BUTTON",
+      "id": "searchBtn",
+      "text": "搜索",
+      "outline": "auto 1px"
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "text": "导出搜索日志",
+      "outline": "auto 1px"
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "text": "王晰",
+      "outline": "auto 1px"
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "text": "重庆",
+      "outline": "auto 1px"
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "text": "一生中最爱",
+      "outline": "auto 1px"
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "text": "施光南大剧院",
+      "outline": "auto 1px"
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "text": "观演指南",
+      "outline": "auto 1px"
+     },
+     {
+      "tag": "BUTTON",
+      "id": "qaLazyBtn",
+      "text": "展开问答助手（按需加载）",
+      "outline": "auto 1px"
+     }
+    ],
+    "focus_visible_count": 8,
+    "qa_keyboard_loaded": true
+   }
+  },
+  {
+   "path": "dashboard/index.html",
+   "viewports": [
+    {
+     "width": 320,
+     "innerWidth": 402,
+     "scrollWidth": 402,
+     "horizontalOverflow": false,
+     "touchTargetsLt24": [
+      {
+       "tag": "A",
+       "text": "📖 数据故事 ↗",
+       "w": 91,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "📅 月度事件脉络 ↗",
+       "w": 117,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "开放数据 JSON ↗",
+       "w": 107,
+       "h": 17
+      },
+      {
+       "tag": "BUTTON",
+       "text": "🔍 查看数据",
+       "w": 84,
+       "h": 23
+      },
+      {
+       "tag": "BUTTON",
+       "text": "🔍 查看数据",
+       "w": 84,
+       "h": 23
+      },
+      {
+       "tag": "BUTTON",
+       "text": "🔍 查看数据",
+       "w": 84,
+       "h": 23
+      },
+      {
+       "tag": "BUTTON",
+       "text": "🔍 查看数据",
+       "w": 84,
+       "h": 23
+      },
+      {
+       "tag": "BUTTON",
+       "text": "🔍 查看数据",
+       "w": 84,
+       "h": 23
+      },
+      {
+       "tag": "BUTTON",
+       "text": "🔍 查看数据",
+       "w": 84,
+       "h": 23
+      },
+      {
+       "tag": "BUTTON",
+       "text": "🔍 查看数据",
+       "w": 84,
+       "h": 23
+      },
+      {
+       "tag": "A",
+       "text": "dashboard_data.json",
+       "w": 136,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "dashboard_data.json",
+       "w": 119,
+       "h": 16
+      }
+     ]
+    },
+    {
+     "width": 375,
+     "innerWidth": 402,
+     "scrollWidth": 402,
+     "horizontalOverflow": false,
+     "touchTargetsLt24": [
+      {
+       "tag": "A",
+       "text": "📖 数据故事 ↗",
+       "w": 91,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "📅 月度事件脉络 ↗",
+       "w": 117,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "开放数据 JSON ↗",
+       "w": 107,
+       "h": 17
+      },
+      {
+       "tag": "BUTTON",
+       "text": "🔍 查看数据",
+       "w": 84,
+       "h": 23
+      },
+      {
+       "tag": "BUTTON",
+       "text": "🔍 查看数据",
+       "w": 84,
+       "h": 23
+      },
+      {
+       "tag": "BUTTON",
+       "text": "🔍 查看数据",
+       "w": 84,
+       "h": 23
+      },
+      {
+       "tag": "BUTTON",
+       "text": "🔍 查看数据",
+       "w": 84,
+       "h": 23
+      },
+      {
+       "tag": "BUTTON",
+       "text": "🔍 查看数据",
+       "w": 84,
+       "h": 23
+      },
+      {
+       "tag": "BUTTON",
+       "text": "🔍 查看数据",
+       "w": 84,
+       "h": 23
+      },
+      {
+       "tag": "BUTTON",
+       "text": "🔍 查看数据",
+       "w": 84,
+       "h": 23
+      },
+      {
+       "tag": "A",
+       "text": "见完整页（含归因表）→",
+       "w": 154,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "dashboard_data.json",
+       "w": 136,
+       "h": 17
+      }
+     ]
+    },
+    {
+     "width": 390,
+     "innerWidth": 402,
+     "scrollWidth": 402,
+     "horizontalOverflow": false,
+     "touchTargetsLt24": [
+      {
+       "tag": "A",
+       "text": "📖 数据故事 ↗",
+       "w": 91,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "📅 月度事件脉络 ↗",
+       "w": 117,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "开放数据 JSON ↗",
+       "w": 107,
+       "h": 17
+      },
+      {
+       "tag": "BUTTON",
+       "text": "🔍 查看数据",
+       "w": 84,
+       "h": 23
+      },
+      {
+       "tag": "BUTTON",
+       "text": "🔍 查看数据",
+       "w": 84,
+       "h": 23
+      },
+      {
+       "tag": "BUTTON",
+       "text": "🔍 查看数据",
+       "w": 84,
+       "h": 23
+      },
+      {
+       "tag": "BUTTON",
+       "text": "🔍 查看数据",
+       "w": 84,
+       "h": 23
+      },
+      {
+       "tag": "BUTTON",
+       "text": "🔍 查看数据",
+       "w": 84,
+       "h": 23
+      },
+      {
+       "tag": "BUTTON",
+       "text": "🔍 查看数据",
+       "w": 84,
+       "h": 23
+      },
+      {
+       "tag": "BUTTON",
+       "text": "🔍 查看数据",
+       "w": 84,
+       "h": 23
+      },
+      {
+       "tag": "A",
+       "text": "见完整页（含归因表）→",
+       "w": 154,
+       "h": 17
+      },
+      {
+       "tag": "A",
+       "text": "dashboard_data.json",
+       "w": 136,
+       "h": 17
+      }
+     ]
+    }
+   ],
+   "keyboard": {
+    "tab_sequence": [
+     {
+      "tag": "A",
+      "id": "",
+      "text": "📖 数据故事 ↗",
+      "outline": "auto 1px"
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "text": "📅 月度事件脉络 ↗",
+      "outline": "auto 1px"
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "text": "开放数据 JSON ↗",
+      "outline": "auto 1px"
+     },
+     {
+      "tag": "SUMMARY",
+      "id": "",
+      "text": "📦 歌曲生态深度监测 （竞争格局/生命周期/时间偏好/老歌复活/排名",
+      "outline": "auto 1px"
+     },
+     {
+      "tag": "SUMMARY",
+      "id": "",
+      "text": "数据谱系 · 清洗日志 （点击展开 · 供 AI/研究者核验数据可信度",
+      "outline": "auto 1px"
+     },
+     {
+      "tag": "INPUT",
+      "id": "searchInput",
+      "text": "数据知识库搜索：输入歌名或数据问题",
+      "outline": "none 3px"
+     },
+     {
+      "tag": "BUTTON",
+      "id": "searchBtn",
+      "text": "搜索",
+      "outline": "auto 1px"
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "text": "📈 涨幅最大",
+      "outline": "auto 3px"
+     }
+    ],
+    "focus_visible_count": 8,
+    "selects": [
+     {
+      "id": "histSongSelect",
+      "ariaLabel": "选择收听历史对比曲目"
+     },
+     {
+      "id": "",
+      "ariaLabel": "选择收听历史对比曲目"
+     },
+     {
+      "id": "selSongA",
+      "ariaLabel": "选择对比歌曲 A"
+     },
+     {
+      "id": "selSongB",
+      "ariaLabel": "选择对比歌曲 B"
+     }
+    ],
+    "focusable_scroll_regions": 7
+   }
+  }
+ ]
+}
