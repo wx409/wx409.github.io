@@ -19,7 +19,7 @@ import subprocess
 import sys
 from datetime import date
 from pathlib import Path
-from urllib.parse import unquote
+from urllib.parse import quote, unquote
 from xml.etree import ElementTree as ET
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -134,7 +134,14 @@ def main() -> int:
             continue
         if _sf is not None and (page.name in _sf.SKIP or _sf.is_noindex(page)):
             continue  # 2026-11-04：noindex 页 与 无 <head> 的嵌入片段（social_wall 等）都不许补登记
-        loc = BASE + page.name
+        # Google Search Console 验证文件后缀是 .html，但不是页面，不进 sitemap
+        if page.name.startswith("google"):
+            try:
+                if "google-site-verification" in page.read_text(encoding="utf-8", errors="ignore")[:200]:
+                    continue
+            except OSError:
+                pass
+        loc = BASE + quote(page.name)
         if loc in have:
             continue
         rel = page.name
