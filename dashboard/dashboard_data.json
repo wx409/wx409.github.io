@@ -1,6 +1,6 @@
 {
-  "timestamp": "2026-12-20 02:01",
-  "total": 318615,
+  "timestamp": "2026-12-20 08:07",
+  "total": 318618,
   "success": 59057,
   "complete_rate": 18.5,
   "index_rate": 18.5,
@@ -161718,7 +161718,7 @@
     }
   ],
   "daily_new_today": [],
-  "last_update": "2026-12-20 02:01",
+  "last_update": "2026-12-20 08:07",
   "today_batches": 1385,
   "daily_new_records": 0,
   "recent_7days": [
@@ -161776,22 +161776,22 @@
   },
   "lineage": {
     "nonsong_filtered": {
-      "rows": 0,
+      "rows": 133,
       "pct": 0.0
     },
     "excel_files": {
-      "total": 5397,
-      "success": 5397,
+      "total": 5398,
+      "success": 5398,
       "failed": []
     },
     "link_registry": 10754,
     "intraday_merged": {
-      "before": 2343758,
-      "after": 329175
+      "before": 2344358,
+      "after": 329178
     },
     "index_calibration": {
       "rows": 43304,
-      "total": 329175,
+      "total": 329178,
       "pct": 13.2
     },
     "wangxi_filter": {
@@ -161799,7 +161799,7 @@
       "rule": "独唱非王晰删；合唱不含王晰删；无歌手信息保留"
     },
     "dataset": {
-      "records": 318615,
+      "records": 318618,
       "date_range": "2023-01-01 ~ 2026-12-20",
       "tracked_uids": 1067
     },
@@ -162068,7 +162068,7 @@
     ]
   },
   "analysis": {
-    "generated_at": "2026-12-20 02:01",
+    "generated_at": "2026-12-20 08:07",
     "overview": "共 100 场活动 / 3237 个歌曲观测，正涨幅 1319（41%），显著带动≥20% 占 13%，平均 +0.4%、中位 -3.7%。",
     "morph_best": "歌舞剧·音乐剧（平均 +20.2%）",
     "morph_worst": "签唱会（平均 -17.5%）",
