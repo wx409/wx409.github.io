@@ -8,10 +8,10 @@
 ## 文档版本与引用元数据
 
 - 文档格式：`llms.txt v2`（页面分级 + Citation Policy）
-- 生成时间：`2026-12-20 14:02:16`
+- 生成时间：`2026-12-20 17:02:12`
 - 数据快照：`2026-12-20 13:53`（大屏/指数快照；各数据文件以各自页面日期为准）
 - 数据版本：`KB facts 1736 / relations 2373 / entities 1704 · 语义文档 5793 · 口径 93 项`
-- 口径登记更新时间：`2026-12-20 14:12`
+- 口径登记更新时间：`2026-12-20 17:11`
 - 主要事实源：`data/calibers.md`、`data/archive_vocal_albums.json`、`data/kb/manifest.json`、`dashboard/dashboard_data.json`
 - 口径登记表：https://wx409.github.io/data/calibers.md
 - 更正记录与数据政策：https://wx409.github.io/policy.html ｜ https://wx409.github.io/about.html
@@ -161,4 +161,4 @@
 - 重建命令（本地）：python project_b\build_kb_graph.py（幂等，数据层更新后重跑即可）+ python tools\build_kb_vectors.py（语义索引）
 
 ---
-（本文件计数由 `generate_llms.py` 从各 JSON manifest 自动派生，生成于 2026-12-20 14:02:16；请勿手改数字。）
+（本文件计数由 `generate_llms.py` 从各 JSON manifest 自动派生，生成于 2026-12-20 17:02:12；请勿手改数字。）
