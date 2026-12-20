@@ -1,6 +1,6 @@
 {
  "schema": "ai_citation_map/v1",
- "generated_at": "2026-12-20",
+ "generated_at": "2026-12-21",
  "description": "20 题到页面 / QA / KB 三层映射；QA 只承担高频题，未要求全部 20 题进入 llms 或 QA。",
  "questions": [
   {
@@ -373,12 +373,11 @@
   },
   {
    "question_id": "Q11",
-   "question": "72 首录音室全量中达到 B1 的歌曲有几首、分别是哪些？",
+   "question": "旧版录音室B1曲目清单现在还能引用吗？《多听有益》的低音读数应如何表述？",
    "fact_id": "VOCAL-B1-001",
    "page_layer": {
     "pages": [
-     "vocal.html",
-     "voice.html"
+     "acoustic-v1.html"
     ],
     "citations": [
      "https://wx409.github.io/vocal.html"
@@ -406,17 +405,16 @@
     "limitations": "曲目随素材增减；B1 曲目数有全量与 17 曲层两个口径。"
    },
    "citations": [
-    "data/archive_vocal.json"
+    "data/acoustic_usable_v1.json"
    ]
   },
   {
    "question_id": "Q12",
-   "question": "王晰录音室实测的最高稳定音是多少？",
+   "question": "《带着一颗好心去流浪》的高音现在应如何表述？",
    "fact_id": "VOCAL-HIGHEST-001",
    "page_layer": {
     "pages": [
-     "vocal.html",
-     "works.html"
+     "acoustic-v1.html"
     ],
     "citations": [
      "https://wx409.github.io/vocal.html"
@@ -442,7 +440,7 @@
     "limitations": "最高稳定音与伴奏/和声需按三级读数制度核验；不得把伴唱读数当本人能力。"
    },
    "citations": [
-    "data/archive_vocal_albums.json"
+    "data/acoustic_usable_v1.json"
    ]
   },
   {

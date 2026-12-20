@@ -697,11 +697,60 @@
       "delta_pct_post7_vs_pre7": -3.6,
       "delta_pct_post3_vs_pre3": -4.7
      }
+    },
+    {
+     "kind": "开演",
+     "date": "2026-12-20",
+     "source": "",
+     "source_label": "已开演核实",
+     "stats": {
+      "date": "2026-12-20",
+      "windows": {
+       "pre7": {
+        "n_days": 6,
+        "mean_index": 374.7,
+        "median_index": 364.9,
+        "avg_tracked_songs": 10.8,
+        "complete": false
+       },
+       "pre3": {
+        "n_days": 2,
+        "mean_index": 380.9,
+        "median_index": 380.9,
+        "avg_tracked_songs": 11,
+        "complete": false
+       },
+       "d0": {
+        "n_days": 0,
+        "mean_index": null,
+        "median_index": null,
+        "avg_tracked_songs": null,
+        "complete": false
+       },
+       "post3": {
+        "n_days": 0,
+        "mean_index": null,
+        "median_index": null,
+        "avg_tracked_songs": null,
+        "complete": false
+       },
+       "post7": {
+        "n_days": 0,
+        "mean_index": null,
+        "median_index": null,
+        "avg_tracked_songs": null,
+        "complete": false
+       }
+      },
+      "n_days": 1384,
+      "delta_pct_post7_vs_pre7": null,
+      "delta_pct_post3_vs_pre3": null
+     }
     }
    ]
   }
  ],
- "generated_at": "2026-12-20 17:10",
+ "generated_at": "2026-12-20 23:35",
  "caliber": "追踪曲目池日均（每日最终指数；口径同 data/archive_baseline.json）",
  "index_days_local": 1384
 }

@@ -1,0 +1,930 @@
+{
+ "schema": 1,
+ "version": "1.1",
+ "edition": "72首录音室保守自动复核版（候选稿，待GPT验收）",
+ "review_date": "2026-12-20",
+ "status": "internal_draft_pending_gpt_review_not_published",
+ "title": "王晰声学数据可用版 v1.0（严格限用版）",
+ "positioning": "有限范围可用：仅收录短时音高候选事件及证据边界，不构成完整音域测定，不确认最低音、最高音、最高稳定音或现场音域极值。",
+ "allowed_claims": [
+  {
+   "id": "V1-TOUCH-B1-DUOTING",
+   "song": "多听有益",
+   "note": "B1区低音触达候选",
+   "hz_range": [
+    61.5,
+    61.9
+   ],
+   "events": [
+    {
+     "source": "QQ无损",
+     "start_s": 160.08,
+     "duration_s": 0.34,
+     "median_hz": 61.53
+    },
+    {
+     "source": "QQ无损",
+     "start_s": 205.25,
+     "duration_s": 0.31,
+     "median_hz": 61.87
+    },
+    {
+     "source": "官方MV",
+     "start_s": 153.02,
+     "duration_s": 0.31,
+     "median_hz": 61.69
+    },
+    {
+     "source": "官方MV",
+     "start_s": 198.19,
+     "duration_s": 0.34,
+     "median_hz": 61.9
+    }
+   ],
+   "safe_text": "在《多听有益》的 QQ 无损与官方 MV 两个版本的人声分离音轨中，均检测到约 61.5–61.9Hz（B1 区）的短时低音候选事件，单次持续约 0.31–0.34 秒。该结果列为低音触达候选，不列为已确认稳定音。现有检测尚未完成谐波结构和原始混音中的人声归属复核，因此不据此认定为已确认的最低演唱音。",
+   "grade": "C+",
+   "stable": false,
+   "confirmed_minimum": false
+  },
+  {
+   "id": "V1-CAND-HIGH-F5",
+   "song": "带着一颗好心去流浪",
+   "note": "F5区短时高音候选",
+   "hz_median": 703.02,
+   "duration_s": 0.29,
+   "safe_text": "《带着一颗好心去流浪》的人声分离音轨中，检测到约 F5 区的短时高音候选事件，中位频率约 703Hz，持续约 0.29 秒。该事件频率波动较大，目前仅作为高音候选记录，不列为已确认最高音或最高稳定音。",
+   "grade": "C",
+   "stable": false,
+   "confirmed_maximum": false
+  }
+ ],
+ "retracted_or_frozen": [
+  {
+   "item": "跟着你到天边 厦门现场 B1 61.2Hz",
+   "status": "retracted",
+   "reason": "次谐波/倍频误判风险"
+  },
+  {
+   "item": "静止了的夜晚 B1 61.5Hz",
+   "status": "retracted",
+   "reason": "新检测未复现"
+  },
+  {
+   "item": "渔光曲 B1",
+   "status": "retracted",
+   "reason": "新检测未复现"
+  },
+  {
+   "item": "知晓旧 B1",
+   "status": "retracted",
+   "reason": "新检测无B1；48.2Hz另列pending"
+  },
+  {
+   "item": "带着一颗好心去流浪 F5 706.0Hz最高稳定音",
+   "status": "retracted",
+   "reason": "降为约703Hz候选"
+  },
+  {
+   "item": "旧YIN聚合指标",
+   "status": "superseded",
+   "reason": "暂停现行引用"
+  },
+  {
+   "item": "现场 n_claimable=921",
+   "status": "frozen",
+   "reason": "旧规则不成立，暂停展示"
+  },
+  {
+   "item": "现场低音B1/A#1/A1等极值",
+   "status": "frozen",
+   "reason": "不得作能力证据"
+  }
+ ],
+ "pending_candidates": [
+  {
+   "song": "知晓",
+   "hz": 48.2,
+   "status": "pending",
+   "reason": "谐波/归属未确认"
+  }
+ ],
+ "forbidden_phrases": [
+  "王晰最低音达到 B1",
+  "现场唱出 B1",
+  "最低稳定音 B1",
+  "最高稳定音 F5",
+  "最高音达到 C6",
+  "音域跨度 3.91 八度",
+  "921 条可主张现场音域证据",
+  "72 首完整验证"
+ ],
+ "method": {
+  "detector": "torchcrepe model=full decoder=viterbi",
+  "low_fmin": 45,
+  "low_fmax": 400,
+  "high_fmax": 1100,
+  "note": "periodicity是模型输出，不等于基频正确概率；分离音轨可能有伪影；触达候选不等于稳定音；两版本重复检出不必然代表两次独立演唱"
+ },
+ "release_gate": "P0：旧数据隔离、生成器/页面/QA/卡片/索引/分享图清理、n_claimable=921停用、提交推送上线核验；完成前不得宣布网站已正式发布v1.0",
+ "review_summary": {
+  "songs": 72,
+  "low_screened_pass": 1,
+  "low_pending": 28,
+  "high_pending": "all raw high candidates pending backing/harmonic/identity review",
+  "formal_aggregates": "withheld: no new aggregate values published; old YIN and new provisional values both not for public use"
+ },
+ "screening_rows": [
+  {
+   "album": "B面图景",
+   "title": "知晓",
+   "status": "no_claimable_low_candidate_in_crepe_screen",
+   "grade": "D",
+   "raw_low_hz": 108.1,
+   "raw_low_note": "A2",
+   "raw_high_hz": 330.7,
+   "raw_high_note": "E4",
+   "note": "raw high candidates all pending backing/harmonic/identity review; raw metrics not published"
+  },
+  {
+   "album": "B面图景",
+   "title": "倒叙",
+   "status": "no_claimable_low_candidate_in_crepe_screen",
+   "grade": "D",
+   "raw_low_hz": 98.2,
+   "raw_low_note": "G2",
+   "raw_high_hz": 286.6,
+   "raw_high_note": "D4",
+   "note": "raw high candidates all pending backing/harmonic/identity review; raw metrics not published"
+  },
+  {
+   "album": "B面图景",
+   "title": "哑光",
+   "status": "no_claimable_low_candidate_in_crepe_screen",
+   "grade": "D",
+   "raw_low_hz": 86.6,
+   "raw_low_note": "F2",
+   "raw_high_hz": 262.0,
+   "raw_high_note": "C4",
+   "note": "raw high candidates all pending backing/harmonic/identity review; raw metrics not published"
+  },
+  {
+   "album": "B面图景",
+   "title": "悬念",
+   "status": "no_claimable_low_candidate_in_crepe_screen",
+   "grade": "D",
+   "raw_low_hz": 87.9,
+   "raw_low_note": "F2",
+   "raw_high_hz": 286.1,
+   "raw_high_note": "D4",
+   "note": "raw high candidates all pending backing/harmonic/identity review; raw metrics not published"
+  },
+  {
+   "album": "B面图景",
+   "title": "分岔",
+   "status": "no_claimable_low_candidate_in_crepe_screen",
+   "grade": "D",
+   "raw_low_hz": 87.1,
+   "raw_low_note": "F2",
+   "raw_high_hz": 261.5,
+   "raw_high_note": "C4",
+   "note": "raw high candidates all pending backing/harmonic/identity review; raw metrics not published"
+  },
+  {
+   "album": "B面图景",
+   "title": "惑许",
+   "status": "no_claimable_low_candidate_in_crepe_screen",
+   "grade": "D",
+   "raw_low_hz": 91.2,
+   "raw_low_note": "F#2",
+   "raw_high_hz": 554.4,
+   "raw_high_note": "C#5",
+   "note": "raw high candidates all pending backing/harmonic/identity review; raw metrics not published"
+  },
+  {
+   "album": "B面图景",
+   "title": "时空",
+   "status": "no_claimable_low_candidate_in_crepe_screen",
+   "grade": "D",
+   "raw_low_hz": 90.8,
+   "raw_low_note": "F#2",
+   "raw_high_hz": 278.1,
+   "raw_high_note": "C#4",
+   "note": "raw high candidates all pending backing/harmonic/identity review; raw metrics not published"
+  },
+  {
+   "album": "B面图景",
+   "title": "游离",
+   "status": "no_claimable_low_candidate_in_crepe_screen",
+   "grade": "D",
+   "raw_low_hz": 86.6,
+   "raw_low_note": "F2",
+   "raw_high_hz": 296.8,
+   "raw_high_note": "D4",
+   "note": "raw high candidates all pending backing/harmonic/identity review; raw metrics not published"
+  },
+  {
+   "album": "B面图景",
+   "title": "玩笑",
+   "status": "no_claimable_low_candidate_in_crepe_screen",
+   "grade": "D",
+   "raw_low_hz": 103.3,
+   "raw_low_note": "G#2",
+   "raw_high_hz": 326.6,
+   "raw_high_note": "E4",
+   "note": "raw high candidates all pending backing/harmonic/identity review; raw metrics not published"
+  },
+  {
+   "album": "B面图景",
+   "title": "轻信",
+   "status": "no_claimable_low_candidate_in_crepe_screen",
+   "grade": "D",
+   "raw_low_hz": 97.0,
+   "raw_low_note": "G2",
+   "raw_high_hz": 295.0,
+   "raw_high_note": "D4",
+   "note": "raw high candidates all pending backing/harmonic/identity review; raw metrics not published"
+  },
+  {
+   "album": "Low C的诱惑",
+   "title": "渔光曲",
+   "status": "pending_harmonic_attribution_review",
+   "grade": "D",
+   "raw_low_hz": 81.6,
+   "raw_low_note": "E2",
+   "raw_high_hz": 186.3,
+   "raw_high_note": "F#3",
+   "note": "raw high candidates all pending backing/harmonic/identity review; raw metrics not published"
+  },
+  {
+   "album": "Low C的诱惑",
+   "title": "忘不了",
+   "status": "no_claimable_low_candidate_in_crepe_screen",
+   "grade": "D",
+   "raw_low_hz": 96.8,
+   "raw_low_note": "G2",
+   "raw_high_hz": 292.9,
+   "raw_high_note": "D4",
+   "note": "raw high candidates all pending backing/harmonic/identity review; raw metrics not published"
+  },
+  {
+   "album": "Low C的诱惑",
+   "title": "千言万语",
+   "status": "pending_harmonic_attribution_review",
+   "grade": "D",
+   "raw_low_hz": 71.6,
+   "raw_low_note": "D2",
+   "raw_high_hz": 221.3,
+   "raw_high_note": "A3",
+   "note": "raw high candidates all pending backing/harmonic/identity review; raw metrics not published"
+  },
+  {
+   "album": "Low C的诱惑",
+   "title": "夜半歌声",
+   "status": "pending_harmonic_attribution_review",
+   "grade": "D",
+   "raw_low_hz": 78.0,
+   "raw_low_note": "D#2",
+   "raw_high_hz": 221.1,
+   "raw_high_note": "A3",
+   "note": "raw high candidates all pending backing/harmonic/identity review; raw metrics not published"
+  },
+  {
+   "album": "Low C的诱惑",
+   "title": "当爱已成往事",
+   "status": "pending_harmonic_attribution_review",
+   "grade": "D",
+   "raw_low_hz": 81.3,
+   "raw_low_note": "E2",
+   "raw_high_hz": 643.9,
+   "raw_high_note": "E5",
+   "note": "raw high candidates all pending backing/harmonic/identity review; raw metrics not published"
+  },
+  {
+   "album": "Low C的诱惑",
+   "title": "爱情",
+   "status": "pending_harmonic_attribution_review",
+   "grade": "D",
+   "raw_low_hz": 73.4,
+   "raw_low_note": "D2",
+   "raw_high_hz": 235.0,
+   "raw_high_note": "A#3",
+   "note": "raw high candidates all pending backing/harmonic/identity review; raw metrics not published"
+  },
+  {
+   "album": "Low C的诱惑",
+   "title": "绿岛小夜曲",
+   "status": "pending_harmonic_attribution_review",
+   "grade": "D",
+   "raw_low_hz": 73.6,
+   "raw_low_note": "D2",
+   "raw_high_hz": 292.6,
+   "raw_high_note": "D4",
+   "note": "raw high candidates all pending backing/harmonic/identity review; raw metrics not published"
+  },
+  {
+   "album": "Low C的诱惑",
+   "title": "南屏晚钟",
+   "status": "pending_harmonic_attribution_review",
+   "grade": "D",
+   "raw_low_hz": 77.3,
+   "raw_low_note": "D#2",
+   "raw_high_hz": 311.7,
+   "raw_high_note": "D#4",
+   "note": "raw high candidates all pending backing/harmonic/identity review; raw metrics not published"
+  },
+  {
+   "album": "Low C的诱惑",
+   "title": "我的心里只有你没有他",
+   "status": "pending_harmonic_attribution_review",
+   "grade": "D",
+   "raw_low_hz": 77.6,
+   "raw_low_note": "D#2",
+   "raw_high_hz": 350.4,
+   "raw_high_note": "F4",
+   "note": "raw high candidates all pending backing/harmonic/identity review; raw metrics not published"
+  },
+  {
+   "album": "Low C的诱惑",
+   "title": "至少还有你",
+   "status": "pending_harmonic_attribution_review",
+   "grade": "D",
+   "raw_low_hz": 81.7,
+   "raw_low_note": "E2",
+   "raw_high_hz": 368.9,
+   "raw_high_note": "F#4",
+   "note": "raw high candidates all pending backing/harmonic/identity review; raw metrics not published"
+  },
+  {
+   "album": "Low C的诱惑",
+   "title": "再回首",
+   "status": "no_claimable_low_candidate_in_crepe_screen",
+   "grade": "D",
+   "raw_low_hz": 86.6,
+   "raw_low_note": "F2",
+   "raw_high_hz": 198.3,
+   "raw_high_note": "G3",
+   "note": "raw high candidates all pending backing/harmonic/identity review; raw metrics not published"
+  },
+  {
+   "album": "Low C的诱惑",
+   "title": "晚风",
+   "status": "no_claimable_low_candidate_in_crepe_screen",
+   "grade": "D",
+   "raw_low_hz": 85.4,
+   "raw_low_note": "F2",
+   "raw_high_hz": 291.9,
+   "raw_high_note": "D4",
+   "note": "raw high candidates all pending backing/harmonic/identity review; raw metrics not published"
+  },
+  {
+   "album": "Low C的诱惑Ⅱ",
+   "title": "乌兰巴托的夜晚",
+   "status": "pending_harmonic_attribution_review",
+   "grade": "D",
+   "raw_low_hz": 69.3,
+   "raw_low_note": "C#2",
+   "raw_high_hz": 197.4,
+   "raw_high_note": "G3",
+   "note": "raw high candidates all pending backing/harmonic/identity review; raw metrics not published"
+  },
+  {
+   "album": "Low C的诱惑Ⅱ",
+   "title": "几多愁",
+   "status": "pending_harmonic_attribution_review",
+   "grade": "D",
+   "raw_low_hz": 70.7,
+   "raw_low_note": "C#2",
+   "raw_high_hz": 801.5,
+   "raw_high_note": "G5",
+   "note": "raw high candidates all pending backing/harmonic/identity review; raw metrics not published"
+  },
+  {
+   "album": "Low C的诱惑Ⅱ",
+   "title": "葬心",
+   "status": "pending_harmonic_attribution_review",
+   "grade": "D",
+   "raw_low_hz": 70.0,
+   "raw_low_note": "C#2",
+   "raw_high_hz": 1051.6,
+   "raw_high_note": "C6",
+   "note": "raw high candidates all pending backing/harmonic/identity review; raw metrics not published"
+  },
+  {
+   "album": "Low C的诱惑Ⅱ",
+   "title": "贝加尔湖畔",
+   "status": "pending_harmonic_attribution_review",
+   "grade": "D",
+   "raw_low_hz": 71.2,
+   "raw_low_note": "C#2",
+   "raw_high_hz": 220.6,
+   "raw_high_note": "A3",
+   "note": "raw high candidates all pending backing/harmonic/identity review; raw metrics not published"
+  },
+  {
+   "album": "Low C的诱惑Ⅱ",
+   "title": "他不爱我",
+   "status": "no_claimable_low_candidate_in_crepe_screen",
+   "grade": "D",
+   "raw_low_hz": 82.7,
+   "raw_low_note": "E2",
+   "raw_high_hz": 175.1,
+   "raw_high_note": "F3",
+   "note": "raw high candidates all pending backing/harmonic/identity review; raw metrics not published"
+  },
+  {
+   "album": "Low C的诱惑Ⅱ",
+   "title": "如梦令",
+   "status": "pending_harmonic_attribution_review",
+   "grade": "D",
+   "raw_low_hz": 72.7,
+   "raw_low_note": "D2",
+   "raw_high_hz": 1050.4,
+   "raw_high_note": "C6",
+   "note": "raw high candidates all pending backing/harmonic/identity review; raw metrics not published"
+  },
+  {
+   "album": "Low C的诱惑Ⅱ",
+   "title": "月光",
+   "status": "pending_harmonic_attribution_review",
+   "grade": "D",
+   "raw_low_hz": 71.5,
+   "raw_low_note": "D2",
+   "raw_high_hz": 834.3,
+   "raw_high_note": "G#5",
+   "note": "raw high candidates all pending backing/harmonic/identity review; raw metrics not published"
+  },
+  {
+   "album": "Low C的诱惑Ⅱ",
+   "title": "月圆花好",
+   "status": "pending_harmonic_attribution_review",
+   "grade": "D",
+   "raw_low_hz": 78.1,
+   "raw_low_note": "D#2",
+   "raw_high_hz": 216.8,
+   "raw_high_note": "A3",
+   "note": "raw high candidates all pending backing/harmonic/identity review; raw metrics not published"
+  },
+  {
+   "album": "Low C的诱惑Ⅱ",
+   "title": "叶塞尼亚",
+   "status": "pending_harmonic_attribution_review",
+   "grade": "D",
+   "raw_low_hz": 77.3,
+   "raw_low_note": "D#2",
+   "raw_high_hz": 392.8,
+   "raw_high_note": "G4",
+   "note": "raw high candidates all pending backing/harmonic/identity review; raw metrics not published"
+  },
+  {
+   "album": "Low C的诱惑Ⅱ",
+   "title": "重庆野玫瑰",
+   "status": "pending_harmonic_attribution_review",
+   "grade": "D",
+   "raw_low_hz": 80.4,
+   "raw_low_note": "E2",
+   "raw_high_hz": 199.8,
+   "raw_high_note": "G3",
+   "note": "raw high candidates all pending backing/harmonic/identity review; raw metrics not published"
+  },
+  {
+   "album": "Low C的诱惑Ⅱ",
+   "title": "微风细雨",
+   "status": "no_claimable_low_candidate_in_crepe_screen",
+   "grade": "D",
+   "raw_low_hz": 89.6,
+   "raw_low_note": "F2",
+   "raw_high_hz": 955.4,
+   "raw_high_note": "A#5",
+   "note": "raw high candidates all pending backing/harmonic/identity review; raw metrics not published"
+  },
+  {
+   "album": "Low C的诱惑Ⅱ",
+   "title": "多年以后",
+   "status": "no_claimable_low_candidate_in_crepe_screen",
+   "grade": "D",
+   "raw_low_hz": 86.7,
+   "raw_low_note": "F2",
+   "raw_high_hz": 393.6,
+   "raw_high_note": "G4",
+   "note": "raw high candidates all pending backing/harmonic/identity review; raw metrics not published"
+  },
+  {
+   "album": "X自选集",
+   "title": "多听有益",
+   "status": "low_touch_candidate_screened_pending_final",
+   "grade": "C+",
+   "raw_low_hz": 61.9,
+   "raw_low_note": "B1",
+   "raw_high_hz": 490.2,
+   "raw_high_note": "B4",
+   "note": "raw high candidates all pending backing/harmonic/identity review; raw metrics not published"
+  },
+  {
+   "album": "X自选集",
+   "title": "Crystal Store",
+   "status": "no_claimable_low_candidate_in_crepe_screen",
+   "grade": "D",
+   "raw_low_hz": 87.0,
+   "raw_low_note": "F2",
+   "raw_high_hz": 441.4,
+   "raw_high_note": "A4",
+   "note": "raw high candidates all pending backing/harmonic/identity review; raw metrics not published"
+  },
+  {
+   "album": "X自选集",
+   "title": "小河",
+   "status": "no_claimable_low_candidate_in_crepe_screen",
+   "grade": "D",
+   "raw_low_hz": 87.0,
+   "raw_low_note": "F2",
+   "raw_high_hz": 262.2,
+   "raw_high_note": "C4",
+   "note": "raw high candidates all pending backing/harmonic/identity review; raw metrics not published"
+  },
+  {
+   "album": "X自选集",
+   "title": "猫模狗样",
+   "status": "no_claimable_low_candidate_in_crepe_screen",
+   "grade": "D",
+   "raw_low_hz": 91.8,
+   "raw_low_note": "F#2",
+   "raw_high_hz": 371.9,
+   "raw_high_note": "F#4",
+   "note": "raw high candidates all pending backing/harmonic/identity review; raw metrics not published"
+  },
+  {
+   "album": "X自选集",
+   "title": "不需要结果",
+   "status": "no_claimable_low_candidate_in_crepe_screen",
+   "grade": "D",
+   "raw_low_hz": 88.1,
+   "raw_low_note": "F2",
+   "raw_high_hz": 493.6,
+   "raw_high_note": "B4",
+   "note": "raw high candidates all pending backing/harmonic/identity review; raw metrics not published"
+  },
+  {
+   "album": "X自选集",
+   "title": "微醺23点08分",
+   "status": "no_claimable_low_candidate_in_crepe_screen",
+   "grade": "D",
+   "raw_low_hz": 86.1,
+   "raw_low_note": "F2",
+   "raw_high_hz": 350.1,
+   "raw_high_note": "F4",
+   "note": "raw high candidates all pending backing/harmonic/identity review; raw metrics not published"
+  },
+  {
+   "album": "X自选集",
+   "title": "是你",
+   "status": "no_claimable_low_candidate_in_crepe_screen",
+   "grade": "D",
+   "raw_low_hz": 86.8,
+   "raw_low_note": "F2",
+   "raw_high_hz": 416.5,
+   "raw_high_note": "G#4",
+   "note": "raw high candidates all pending backing/harmonic/identity review; raw metrics not published"
+  },
+  {
+   "album": "X自选集",
+   "title": "朝凤",
+   "status": "no_claimable_low_candidate_in_crepe_screen",
+   "grade": "D",
+   "raw_low_hz": 98.3,
+   "raw_low_note": "G2",
+   "raw_high_hz": 419.4,
+   "raw_high_note": "G#4",
+   "note": "raw high candidates all pending backing/harmonic/identity review; raw metrics not published"
+  },
+  {
+   "album": "X自选集",
+   "title": "偏偏",
+   "status": "pending_harmonic_attribution_review",
+   "grade": "D",
+   "raw_low_hz": 65.4,
+   "raw_low_note": "C2",
+   "raw_high_hz": 329.6,
+   "raw_high_note": "E4",
+   "note": "raw high candidates all pending backing/harmonic/identity review; raw metrics not published"
+  },
+  {
+   "album": "不说",
+   "title": "勿扰",
+   "status": "pending_harmonic_attribution_review",
+   "grade": "D",
+   "raw_low_hz": 72.0,
+   "raw_low_note": "D2",
+   "raw_high_hz": 353.0,
+   "raw_high_note": "F4",
+   "note": "raw high candidates all pending backing/harmonic/identity review; raw metrics not published"
+  },
+  {
+   "album": "不说",
+   "title": "鹅毛信",
+   "status": "pending_harmonic_attribution_review",
+   "grade": "D",
+   "raw_low_hz": 73.6,
+   "raw_low_note": "D2",
+   "raw_high_hz": 347.8,
+   "raw_high_note": "F4",
+   "note": "raw high candidates all pending backing/harmonic/identity review; raw metrics not published"
+  },
+  {
+   "album": "不说",
+   "title": "住口",
+   "status": "no_claimable_low_candidate_in_crepe_screen",
+   "grade": "D",
+   "raw_low_hz": 88.6,
+   "raw_low_note": "F2",
+   "raw_high_hz": 367.0,
+   "raw_high_note": "F#4",
+   "note": "raw high candidates all pending backing/harmonic/identity review; raw metrics not published"
+  },
+  {
+   "album": "不说",
+   "title": "在路上",
+   "status": "pending_harmonic_attribution_review",
+   "grade": "D",
+   "raw_low_hz": 77.0,
+   "raw_low_note": "D#2",
+   "raw_high_hz": 661.7,
+   "raw_high_note": "E5",
+   "note": "raw high candidates all pending backing/harmonic/identity review; raw metrics not published"
+  },
+  {
+   "album": "不说",
+   "title": "无尽的夜里",
+   "status": "no_claimable_low_candidate_in_crepe_screen",
+   "grade": "D",
+   "raw_low_hz": 85.8,
+   "raw_low_note": "F2",
+   "raw_high_hz": 369.9,
+   "raw_high_note": "F#4",
+   "note": "raw high candidates all pending backing/harmonic/identity review; raw metrics not published"
+  },
+  {
+   "album": "不说",
+   "title": "祝我们随遇而安",
+   "status": "no_claimable_low_candidate_in_crepe_screen",
+   "grade": "D",
+   "raw_low_hz": 89.2,
+   "raw_low_note": "F2",
+   "raw_high_hz": 330.3,
+   "raw_high_note": "E4",
+   "note": "raw high candidates all pending backing/harmonic/identity review; raw metrics not published"
+  },
+  {
+   "album": "不说",
+   "title": "雷美替胺",
+   "status": "no_claimable_low_candidate_in_crepe_screen",
+   "grade": "D",
+   "raw_low_hz": 94.7,
+   "raw_low_note": "F#2",
+   "raw_high_hz": 494.4,
+   "raw_high_note": "B4",
+   "note": "raw high candidates all pending backing/harmonic/identity review; raw metrics not published"
+  },
+  {
+   "album": "不说",
+   "title": "明白",
+   "status": "no_claimable_low_candidate_in_crepe_screen",
+   "grade": "D",
+   "raw_low_hz": 115.5,
+   "raw_low_note": "A#2",
+   "raw_high_hz": 347.7,
+   "raw_high_note": "F4",
+   "note": "raw high candidates all pending backing/harmonic/identity review; raw metrics not published"
+  },
+  {
+   "album": "回望",
+   "title": "无人岛上",
+   "status": "pending_harmonic_attribution_review",
+   "grade": "D",
+   "raw_low_hz": 77.5,
+   "raw_low_note": "D#2",
+   "raw_high_hz": 248.0,
+   "raw_high_note": "B3",
+   "note": "raw high candidates all pending backing/harmonic/identity review; raw metrics not published"
+  },
+  {
+   "album": "回望",
+   "title": "不能靠近的朋友",
+   "status": "no_claimable_low_candidate_in_crepe_screen",
+   "grade": "D",
+   "raw_low_hz": 98.2,
+   "raw_low_note": "G2",
+   "raw_high_hz": 495.5,
+   "raw_high_note": "B4",
+   "note": "raw high candidates all pending backing/harmonic/identity review; raw metrics not published"
+  },
+  {
+   "album": "回望",
+   "title": "微光之名",
+   "status": "no_claimable_low_candidate_in_crepe_screen",
+   "grade": "D",
+   "raw_low_hz": 136.1,
+   "raw_low_note": "C#3",
+   "raw_high_hz": 366.2,
+   "raw_high_note": "F#4",
+   "note": "raw high candidates all pending backing/harmonic/identity review; raw metrics not published"
+  },
+  {
+   "album": "歌颂",
+   "title": "偏执",
+   "status": "no_claimable_low_candidate_in_crepe_screen",
+   "grade": "D",
+   "raw_low_hz": 95.8,
+   "raw_low_note": "G2",
+   "raw_high_hz": 495.7,
+   "raw_high_note": "B4",
+   "note": "raw high candidates all pending backing/harmonic/identity review; raw metrics not published"
+  },
+  {
+   "album": "歌颂",
+   "title": "雪地里寄不出的求救信",
+   "status": "no_claimable_low_candidate_in_crepe_screen",
+   "grade": "D",
+   "raw_low_hz": 109.2,
+   "raw_low_note": "A2",
+   "raw_high_hz": 330.5,
+   "raw_high_note": "E4",
+   "note": "raw high candidates all pending backing/harmonic/identity review; raw metrics not published"
+  },
+  {
+   "album": "歌颂",
+   "title": "云一定知道",
+   "status": "pending_harmonic_attribution_review",
+   "grade": "D",
+   "raw_low_hz": 77.9,
+   "raw_low_note": "D#2",
+   "raw_high_hz": 468.1,
+   "raw_high_note": "A#4",
+   "note": "raw high candidates all pending backing/harmonic/identity review; raw metrics not published"
+  },
+  {
+   "album": "歌颂",
+   "title": "Come to Me",
+   "status": "no_claimable_low_candidate_in_crepe_screen",
+   "grade": "D",
+   "raw_low_hz": 82.8,
+   "raw_low_note": "E2",
+   "raw_high_hz": 623.5,
+   "raw_high_note": "D#5",
+   "note": "raw high candidates all pending backing/harmonic/identity review; raw metrics not published"
+  },
+  {
+   "album": "歌颂",
+   "title": "你",
+   "status": "pending_harmonic_attribution_review",
+   "grade": "D",
+   "raw_low_hz": 76.5,
+   "raw_low_note": "D#2",
+   "raw_high_hz": 322.9,
+   "raw_high_note": "E4",
+   "note": "raw high candidates all pending backing/harmonic/identity review; raw metrics not published"
+  },
+  {
+   "album": "歌颂",
+   "title": "怂",
+   "status": "no_claimable_low_candidate_in_crepe_screen",
+   "grade": "D",
+   "raw_low_hz": 110.3,
+   "raw_low_note": "A2",
+   "raw_high_hz": 346.0,
+   "raw_high_note": "F4",
+   "note": "raw high candidates all pending backing/harmonic/identity review; raw metrics not published"
+  },
+  {
+   "album": "歌颂",
+   "title": "歌颂",
+   "status": "no_claimable_low_candidate_in_crepe_screen",
+   "grade": "D",
+   "raw_low_hz": 92.4,
+   "raw_low_note": "F#2",
+   "raw_high_hz": 295.3,
+   "raw_high_note": "D4",
+   "note": "raw high candidates all pending backing/harmonic/identity review; raw metrics not published"
+  },
+  {
+   "album": "歌颂",
+   "title": "王牌就是我",
+   "status": "no_claimable_low_candidate_in_crepe_screen",
+   "grade": "D",
+   "raw_low_hz": 97.2,
+   "raw_low_note": "G2",
+   "raw_high_hz": 395.3,
+   "raw_high_note": "G4",
+   "note": "raw high candidates all pending backing/harmonic/identity review; raw metrics not published"
+  },
+  {
+   "album": "歌颂",
+   "title": "等一等昨天",
+   "status": "no_claimable_low_candidate_in_crepe_screen",
+   "grade": "D",
+   "raw_low_hz": 116.3,
+   "raw_low_note": "A#2",
+   "raw_high_hz": 311.0,
+   "raw_high_note": "D#4",
+   "note": "raw high candidates all pending backing/harmonic/identity review; raw metrics not published"
+  },
+  {
+   "album": "歌颂",
+   "title": "双鱼",
+   "status": "no_claimable_low_candidate_in_crepe_screen",
+   "grade": "D",
+   "raw_low_hz": 129.1,
+   "raw_low_note": "C3",
+   "raw_high_hz": 262.6,
+   "raw_high_note": "C4",
+   "note": "raw high candidates all pending backing/harmonic/identity review; raw metrics not published"
+  },
+  {
+   "album": "重游往昔",
+   "title": "静止了的夜晚",
+   "status": "pending_harmonic_attribution_review",
+   "grade": "D",
+   "raw_low_hz": 77.2,
+   "raw_low_note": "D#2",
+   "raw_high_hz": 294.2,
+   "raw_high_note": "D4",
+   "note": "raw high candidates all pending backing/harmonic/identity review; raw metrics not published"
+  },
+  {
+   "album": "重游往昔",
+   "title": "晚风暖暖",
+   "status": "no_claimable_low_candidate_in_crepe_screen",
+   "grade": "D",
+   "raw_low_hz": 96.4,
+   "raw_low_note": "G2",
+   "raw_high_hz": 262.2,
+   "raw_high_note": "C4",
+   "note": "raw high candidates all pending backing/harmonic/identity review; raw metrics not published"
+  },
+  {
+   "album": "重游往昔",
+   "title": "下沉",
+   "status": "pending_harmonic_attribution_review",
+   "grade": "D",
+   "raw_low_hz": 68.5,
+   "raw_low_note": "C#2",
+   "raw_high_hz": 330.3,
+   "raw_high_note": "E4",
+   "note": "raw high candidates all pending backing/harmonic/identity review; raw metrics not published"
+  },
+  {
+   "album": "重游往昔",
+   "title": "茕茕",
+   "status": "pending_harmonic_attribution_review",
+   "grade": "D",
+   "raw_low_hz": 77.7,
+   "raw_low_note": "D#2",
+   "raw_high_hz": 785.0,
+   "raw_high_note": "G5",
+   "note": "raw high candidates all pending backing/harmonic/identity review; raw metrics not published"
+  },
+  {
+   "album": "重游往昔",
+   "title": "重游往昔",
+   "status": "no_claimable_low_candidate_in_crepe_screen",
+   "grade": "D",
+   "raw_low_hz": 88.4,
+   "raw_low_note": "F2",
+   "raw_high_hz": 278.1,
+   "raw_high_note": "C#4",
+   "note": "raw high candidates all pending backing/harmonic/identity review; raw metrics not published"
+  },
+  {
+   "album": "重游往昔",
+   "title": "你要忘了我",
+   "status": "no_claimable_low_candidate_in_crepe_screen",
+   "grade": "D",
+   "raw_low_hz": 82.5,
+   "raw_low_note": "E2",
+   "raw_high_hz": 415.7,
+   "raw_high_note": "G#4",
+   "note": "raw high candidates all pending backing/harmonic/identity review; raw metrics not published"
+  },
+  {
+   "album": "重游往昔",
+   "title": "好好说再见",
+   "status": "no_claimable_low_candidate_in_crepe_screen",
+   "grade": "D",
+   "raw_low_hz": 103.3,
+   "raw_low_note": "G#2",
+   "raw_high_hz": 310.7,
+   "raw_high_note": "D#4",
+   "note": "raw high candidates all pending backing/harmonic/identity review; raw metrics not published"
+  },
+  {
+   "album": "重游往昔",
+   "title": "带着一颗好心去流浪",
+   "status": "no_claimable_low_candidate_in_crepe_screen",
+   "grade": "D",
+   "raw_low_hz": 96.6,
+   "raw_low_note": "G2",
+   "raw_high_hz": 622.2,
+   "raw_high_note": "D#5",
+   "note": "raw high candidates all pending backing/harmonic/identity review; raw metrics not published"
+  }
+ ]
+}

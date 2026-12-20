@@ -15647,6 +15647,71 @@
  },
  {
   "id": "f1205",
+  "subject": "show:2026-12-20-chongqing",
+  "property": "audience_comments_total",
+  "value": 124,
+  "valid_from": "2026-12-20",
+  "valid_to": "",
+  "source": "analyze_audience_comments",
+  "batch": "〔批次 2026-12-20_重庆.json｜n=124｜收紧口径〕",
+  "source_url": "https://wx409.github.io/live-reviews.html",
+  "source_type": "站内数据·观众评论分析",
+  "confidence": 0.8
+ },
+ {
+  "id": "f1206",
+  "subject": "show:2026-12-20-chongqing",
+  "property": "audience_dim_top",
+  "value": "嗓音/低音(43)、现场体验(41)、舞台/造型(20)",
+  "valid_from": "2026-12-20",
+  "valid_to": "",
+  "source": "analyze_audience_comments",
+  "batch": "〔批次 2026-12-20_重庆.json｜n=124｜收紧口径〕",
+  "source_url": "https://wx409.github.io/live-reviews.html",
+  "source_type": "站内数据·观众评论分析",
+  "confidence": 0.8
+ },
+ {
+  "id": "f1207",
+  "subject": "show:2026-12-20-chongqing",
+  "property": "audience_dim_dist",
+  "value": "嗓音/低音 43；现场体验 41；舞台/造型 20；互动/氛围 18；选曲/歌单 17；情怀/回忆 12；唱功/技术 12〔批次 2026-12-20_重庆.json｜n=124｜收紧口径〕",
+  "valid_from": "2026-12-20",
+  "valid_to": "",
+  "source": "analyze_audience_comments",
+  "batch": "〔批次 2026-12-20_重庆.json｜n=124｜收紧口径〕",
+  "source_url": "https://wx409.github.io/live-reviews.html",
+  "source_type": "站内数据·观众评论分析",
+  "confidence": 0.8
+ },
+ {
+  "id": "f1208",
+  "subject": "show:2026-12-20-chongqing",
+  "property": "audience_song_top",
+  "value": "让她降落(22次)、我要你(20次)、一生守候(14次)、橄榄树(12次)、心动(11次)",
+  "valid_from": "2026-12-20",
+  "valid_to": "",
+  "source": "analyze_audience_comments",
+  "batch": "〔批次 2026-12-20_重庆.json｜n=124｜收紧口径〕",
+  "source_url": "https://wx409.github.io/live-reviews.html",
+  "source_type": "站内数据·观众评论分析",
+  "confidence": 0.8
+ },
+ {
+  "id": "f1209",
+  "subject": "show:2026-12-20-chongqing",
+  "property": "audience_platforms",
+  "value": "微博 1；小红书 115；小红书(精选) 8",
+  "valid_from": "2026-12-20",
+  "valid_to": "",
+  "source": "analyze_audience_comments",
+  "batch": "〔批次 2026-12-20_重庆.json｜n=124｜收紧口径〕",
+  "source_url": "https://wx409.github.io/live-reviews.html",
+  "source_type": "站内数据·观众评论分析",
+  "confidence": 0.8
+ },
+ {
+  "id": "f1210",
   "subject": "person:wangxi",
   "property": "member_of",
   "value": "海政文工团",
@@ -15659,7 +15724,7 @@
   "confidence": 0.95
  },
  {
-  "id": "f1206",
+  "id": "f1211",
   "subject": "person:wangxi",
   "property": "member_of",
   "value": "乐华娱乐",
@@ -15672,7 +15737,7 @@
   "confidence": 0.95
  },
  {
-  "id": "f1207",
+  "id": "f1212",
   "subject": "person:wangxi",
   "property": "member_of",
   "value": "中国东方演艺集团",

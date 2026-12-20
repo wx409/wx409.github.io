@@ -1,0 +1,272 @@
+{
+ "generated_at": "2026-12-20",
+ "version": "1.1-screening-draft",
+ "status": "internal_screening_not_published",
+ "rule": "low screening: 60-66Hz & dur>=0.30s & periodicity>=0.85; no harmonic/identity verification yet; high candidates all pending identity/backing review",
+ "low_candidates_passing_screen": [
+  {
+   "song": "多听有益",
+   "album": "X自选集",
+   "candidate_note": "B1",
+   "candidate_hz": 61.9,
+   "duration_s": 0.34,
+   "periodicity": 0.857,
+   "status": "low_touch_candidate_pass_screening"
+  }
+ ],
+ "low_candidates_pending": [
+  {
+   "song": "渔光曲",
+   "album": "Low C的诱惑",
+   "candidate_note": "E2",
+   "candidate_hz": 81.6,
+   "duration_s": 0.34,
+   "periodicity": 0.856,
+   "status": "pending_harmonic_or_attribution_not_confirmed"
+  },
+  {
+   "song": "千言万语",
+   "album": "Low C的诱惑",
+   "candidate_note": "D2",
+   "candidate_hz": 71.6,
+   "duration_s": 0.26,
+   "periodicity": 0.776,
+   "status": "pending_harmonic_or_attribution_not_confirmed"
+  },
+  {
+   "song": "夜半歌声",
+   "album": "Low C的诱惑",
+   "candidate_note": "D#2",
+   "candidate_hz": 78.0,
+   "duration_s": 0.2,
+   "periodicity": 0.828,
+   "status": "pending_harmonic_or_attribution_not_confirmed"
+  },
+  {
+   "song": "当爱已成往事",
+   "album": "Low C的诱惑",
+   "candidate_note": "E2",
+   "candidate_hz": 81.3,
+   "duration_s": 0.32,
+   "periodicity": 0.795,
+   "status": "pending_harmonic_or_attribution_not_confirmed"
+  },
+  {
+   "song": "爱情",
+   "album": "Low C的诱惑",
+   "candidate_note": "D2",
+   "candidate_hz": 73.4,
+   "duration_s": 0.21,
+   "periodicity": 0.742,
+   "status": "pending_harmonic_or_attribution_not_confirmed"
+  },
+  {
+   "song": "绿岛小夜曲",
+   "album": "Low C的诱惑",
+   "candidate_note": "D2",
+   "candidate_hz": 73.6,
+   "duration_s": 0.22,
+   "periodicity": 0.74,
+   "status": "pending_harmonic_or_attribution_not_confirmed"
+  },
+  {
+   "song": "南屏晚钟",
+   "album": "Low C的诱惑",
+   "candidate_note": "D#2",
+   "candidate_hz": 77.3,
+   "duration_s": 0.53,
+   "periodicity": 0.831,
+   "status": "pending_harmonic_or_attribution_not_confirmed"
+  },
+  {
+   "song": "我的心里只有你没有他",
+   "album": "Low C的诱惑",
+   "candidate_note": "D#2",
+   "candidate_hz": 77.6,
+   "duration_s": 0.47,
+   "periodicity": 0.886,
+   "status": "pending_harmonic_or_attribution_not_confirmed"
+  },
+  {
+   "song": "至少还有你",
+   "album": "Low C的诱惑",
+   "candidate_note": "E2",
+   "candidate_hz": 81.7,
+   "duration_s": 0.2,
+   "periodicity": 0.802,
+   "status": "pending_harmonic_or_attribution_not_confirmed"
+  },
+  {
+   "song": "乌兰巴托的夜晚",
+   "album": "Low C的诱惑Ⅱ",
+   "candidate_note": "C#2",
+   "candidate_hz": 69.3,
+   "duration_s": 0.24,
+   "periodicity": 0.863,
+   "status": "pending_harmonic_or_attribution_not_confirmed"
+  },
+  {
+   "song": "几多愁",
+   "album": "Low C的诱惑Ⅱ",
+   "candidate_note": "C#2",
+   "candidate_hz": 70.7,
+   "duration_s": 0.23,
+   "periodicity": 0.769,
+   "status": "pending_harmonic_or_attribution_not_confirmed"
+  },
+  {
+   "song": "葬心",
+   "album": "Low C的诱惑Ⅱ",
+   "candidate_note": "C#2",
+   "candidate_hz": 70.0,
+   "duration_s": 0.3,
+   "periodicity": 0.777,
+   "status": "pending_harmonic_or_attribution_not_confirmed"
+  },
+  {
+   "song": "贝加尔湖畔",
+   "album": "Low C的诱惑Ⅱ",
+   "candidate_note": "C#2",
+   "candidate_hz": 71.2,
+   "duration_s": 0.2,
+   "periodicity": 0.781,
+   "status": "pending_harmonic_or_attribution_not_confirmed"
+  },
+  {
+   "song": "如梦令",
+   "album": "Low C的诱惑Ⅱ",
+   "candidate_note": "D2",
+   "candidate_hz": 72.7,
+   "duration_s": 0.7,
+   "periodicity": 0.818,
+   "status": "pending_harmonic_or_attribution_not_confirmed"
+  },
+  {
+   "song": "月光",
+   "album": "Low C的诱惑Ⅱ",
+   "candidate_note": "D2",
+   "candidate_hz": 71.5,
+   "duration_s": 0.26,
+   "periodicity": 0.807,
+   "status": "pending_harmonic_or_attribution_not_confirmed"
+  },
+  {
+   "song": "月圆花好",
+   "album": "Low C的诱惑Ⅱ",
+   "candidate_note": "D#2",
+   "candidate_hz": 78.1,
+   "duration_s": 0.23,
+   "periodicity": 0.899,
+   "status": "pending_harmonic_or_attribution_not_confirmed"
+  },
+  {
+   "song": "叶塞尼亚",
+   "album": "Low C的诱惑Ⅱ",
+   "candidate_note": "D#2",
+   "candidate_hz": 77.3,
+   "duration_s": 0.45,
+   "periodicity": 0.858,
+   "status": "pending_harmonic_or_attribution_not_confirmed"
+  },
+  {
+   "song": "重庆野玫瑰",
+   "album": "Low C的诱惑Ⅱ",
+   "candidate_note": "E2",
+   "candidate_hz": 80.4,
+   "duration_s": 0.25,
+   "periodicity": 0.848,
+   "status": "pending_harmonic_or_attribution_not_confirmed"
+  },
+  {
+   "song": "偏偏",
+   "album": "X自选集",
+   "candidate_note": "C2",
+   "candidate_hz": 65.4,
+   "duration_s": 0.2,
+   "periodicity": 0.884,
+   "status": "pending_harmonic_or_attribution_not_confirmed"
+  },
+  {
+   "song": "勿扰",
+   "album": "不说",
+   "candidate_note": "D2",
+   "candidate_hz": 72.0,
+   "duration_s": 0.24,
+   "periodicity": 0.86,
+   "status": "pending_harmonic_or_attribution_not_confirmed"
+  },
+  {
+   "song": "鹅毛信",
+   "album": "不说",
+   "candidate_note": "D2",
+   "candidate_hz": 73.6,
+   "duration_s": 0.45,
+   "periodicity": 0.847,
+   "status": "pending_harmonic_or_attribution_not_confirmed"
+  },
+  {
+   "song": "在路上",
+   "album": "不说",
+   "candidate_note": "D#2",
+   "candidate_hz": 77.0,
+   "duration_s": 0.29,
+   "periodicity": 0.895,
+   "status": "pending_harmonic_or_attribution_not_confirmed"
+  },
+  {
+   "song": "无人岛上",
+   "album": "回望",
+   "candidate_note": "D#2",
+   "candidate_hz": 77.5,
+   "duration_s": 0.4,
+   "periodicity": 0.862,
+   "status": "pending_harmonic_or_attribution_not_confirmed"
+  },
+  {
+   "song": "云一定知道",
+   "album": "歌颂",
+   "candidate_note": "D#2",
+   "candidate_hz": 77.9,
+   "duration_s": 0.27,
+   "periodicity": 0.876,
+   "status": "pending_harmonic_or_attribution_not_confirmed"
+  },
+  {
+   "song": "你",
+   "album": "歌颂",
+   "candidate_note": "D#2",
+   "candidate_hz": 76.5,
+   "duration_s": 0.21,
+   "periodicity": 0.915,
+   "status": "pending_harmonic_or_attribution_not_confirmed"
+  },
+  {
+   "song": "静止了的夜晚",
+   "album": "重游往昔",
+   "candidate_note": "D#2",
+   "candidate_hz": 77.2,
+   "duration_s": 0.2,
+   "periodicity": 0.803,
+   "status": "pending_harmonic_or_attribution_not_confirmed"
+  },
+  {
+   "song": "下沉",
+   "album": "重游往昔",
+   "candidate_note": "C#2",
+   "candidate_hz": 68.5,
+   "duration_s": 0.22,
+   "periodicity": 0.794,
+   "status": "pending_harmonic_or_attribution_not_confirmed"
+  },
+  {
+   "song": "茕茕",
+   "album": "重游往昔",
+   "candidate_note": "D#2",
+   "candidate_hz": 77.7,
+   "duration_s": 0.33,
+   "periodicity": 0.754,
+   "status": "pending_harmonic_or_attribution_not_confirmed"
+  }
+ ],
+ "note": "仅内部筛查草稿，不是v1.1正式发布；待核项不计入任何正式统计"
+}

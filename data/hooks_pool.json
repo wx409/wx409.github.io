@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-20T21:30:19",
+ "generated_at": "2026-12-21T00:00:18",
  "what": "钩子候选池（规则化抽取 + 离线评分；宁缺勿滥）",
  "rules": {
   "时间标记": {
@@ -466,9 +466,5 @@
    "raw_noise_reasons": []
   }
  ],
- "discipline": "平台机制表述为经验性认知（非官方）；禁写爆火/引爆全网/上热点；绝不写入逝者/私域信息（命中即拦下）；音视频不入 git、不上页面。",
- "acoustic_review_20261220": {
-  "status": "legacy_derived_not_current",
-  "note": "含旧 YIN/旧口径字段的派生数据；声学现行口径只读 data/acoustic_usable_v1.json 与 acoustic-v1.html"
- }
+ "discipline": "平台机制表述为经验性认知（非官方）；禁写爆火/引爆全网/上热点；绝不写入逝者/私域信息（命中即拦下）；音视频不入 git、不上页面。"
 }
