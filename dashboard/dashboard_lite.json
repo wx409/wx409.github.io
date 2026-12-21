@@ -1,6 +1,6 @@
 {
- "timestamp": "2026-12-21 00:09",
- "last_update": "2026-12-21 00:09",
+ "timestamp": "2026-12-21 08:07",
+ "last_update": "2026-12-21 08:07",
  "date_range": "2023-01-01 ~ 2026-12-21",
  "total": 319219,
  "complete_rate": 18.5,
@@ -208,7 +208,7 @@
   35.1,
   21.8,
   11.2,
-  6.7
+  6.9
  ],
  "top_songs": [
   {
@@ -276,58 +276,42 @@
   {
    "rank": 1,
    "song": "黎明前的黑暗",
-   "share_pct": 52.7,
-   "raw": 273.0,
-   "trend_pct": -39.9,
-   "trend_label": "down"
+   "share_pct": 86.6,
+   "raw": 515.0,
+   "trend_pct": 88.6,
+   "trend_label": "up"
   },
   {
    "rank": 2,
-   "song": "一生中最爱",
-   "share_pct": 18.9,
-   "raw": 98.0,
-   "trend_pct": 12.6,
-   "trend_label": "up"
+   "song": "月弯弯",
+   "share_pct": 3.9,
+   "raw": 23.0,
+   "trend_pct": -36.1,
+   "trend_label": "down"
   },
   {
    "rank": 3,
-   "song": "山楂树",
-   "share_pct": 8.1,
-   "raw": 42.0,
-   "trend_pct": 7.7,
-   "trend_label": "up"
+   "song": "在路上",
+   "share_pct": 3.5,
+   "raw": 21.0,
+   "trend_pct": 0.0,
+   "trend_label": "flat"
   },
   {
    "rank": 4,
-   "song": "月弯弯",
-   "share_pct": 6.9,
-   "raw": 36.0,
-   "trend_pct": -23.4,
+   "song": "山楂树",
+   "share_pct": 3.2,
+   "raw": 19.0,
+   "trend_pct": -54.8,
    "trend_label": "down"
   },
   {
    "rank": 5,
-   "song": "哭砂",
-   "share_pct": 5.2,
-   "raw": 27.0,
-   "trend_pct": 12.5,
-   "trend_label": "up"
-  },
-  {
-   "rank": 6,
-   "song": "在路上",
-   "share_pct": 4.1,
-   "raw": 21.0,
-   "trend_pct": -16.0,
-   "trend_label": "down"
-  },
-  {
-   "rank": 7,
    "song": "谁",
-   "share_pct": 4.1,
-   "raw": 21.0,
-   "trend_pct": -4.5,
-   "trend_label": "flat"
+   "share_pct": 2.9,
+   "raw": 17.0,
+   "trend_pct": -19.0,
+   "trend_label": "down"
   }
  ],
  "daily_anomalies": [],
@@ -8885,12 +8869,6 @@
  ],
  "recent_7days": [
   {
-   "date": "2026-12-14",
-   "avg_index": 356.8,
-   "total_songs": 600,
-   "complete": true
-  },
-  {
    "date": "2026-12-15",
    "avg_index": 324.4,
    "total_songs": 600,
@@ -8924,6 +8902,12 @@
    "date": "2026-12-20",
    "avg_index": 566.4,
    "total_songs": 601,
+   "complete": true
+  },
+  {
+   "date": "2026-12-21",
+   "avg_index": 187.0,
+   "total_songs": 600,
    "complete": true
   }
  ],

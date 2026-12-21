@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-21 00:09",
+  "timestamp": "2026-12-21 08:07",
   "total": 319219,
   "success": 59068,
   "complete_rate": 18.5,
@@ -184,7 +184,7 @@
     35.1,
     21.8,
     11.2,
-    6.7
+    6.9
   ],
   "listener_labels": [
     "2025-01",
@@ -161728,10 +161728,10 @@
     }
   ],
   "daily_listen_overview": {
-    "active_count": 7,
+    "active_count": 5,
     "total_tracked": 733,
-    "concentration_top3": 79.7,
-    "as_of": "2026-12-20",
+    "concentration_top3": 93.9,
+    "as_of": "2026-12-21",
     "too_small": true,
     "sample_tier": "small",
     "recent7_median_n": 10.0
@@ -161740,71 +161740,49 @@
     {
       "rank": 1,
       "song": "黎明前的黑暗",
-      "share_pct": 52.7,
-      "raw": 273.0,
-      "trend_pct": -39.9,
-      "trend_label": "down"
+      "share_pct": 86.6,
+      "raw": 515.0,
+      "trend_pct": 88.6,
+      "trend_label": "up"
     },
     {
       "rank": 2,
-      "song": "一生中最爱",
-      "share_pct": 18.9,
-      "raw": 98.0,
-      "trend_pct": 12.6,
-      "trend_label": "up"
+      "song": "月弯弯",
+      "share_pct": 3.9,
+      "raw": 23.0,
+      "trend_pct": -36.1,
+      "trend_label": "down"
     },
     {
       "rank": 3,
-      "song": "山楂树",
-      "share_pct": 8.1,
-      "raw": 42.0,
-      "trend_pct": 7.7,
-      "trend_label": "up"
+      "song": "在路上",
+      "share_pct": 3.5,
+      "raw": 21.0,
+      "trend_pct": 0.0,
+      "trend_label": "flat"
     },
     {
       "rank": 4,
-      "song": "月弯弯",
-      "share_pct": 6.9,
-      "raw": 36.0,
-      "trend_pct": -23.4,
+      "song": "山楂树",
+      "share_pct": 3.2,
+      "raw": 19.0,
+      "trend_pct": -54.8,
       "trend_label": "down"
     },
     {
       "rank": 5,
-      "song": "哭砂",
-      "share_pct": 5.2,
-      "raw": 27.0,
-      "trend_pct": 12.5,
-      "trend_label": "up"
-    },
-    {
-      "rank": 6,
-      "song": "在路上",
-      "share_pct": 4.1,
-      "raw": 21.0,
-      "trend_pct": -16.0,
-      "trend_label": "down"
-    },
-    {
-      "rank": 7,
       "song": "谁",
-      "share_pct": 4.1,
-      "raw": 21.0,
-      "trend_pct": -4.5,
-      "trend_label": "flat"
+      "share_pct": 2.9,
+      "raw": 17.0,
+      "trend_pct": -19.0,
+      "trend_label": "down"
     }
   ],
   "daily_new_today": [],
-  "last_update": "2026-12-21 00:09",
+  "last_update": "2026-12-21 08:07",
   "today_batches": 1386,
-  "daily_new_records": 1,
+  "daily_new_records": 0,
   "recent_7days": [
-    {
-      "date": "2026-12-14",
-      "avg_index": 356.8,
-      "total_songs": 600,
-      "complete": true
-    },
     {
       "date": "2026-12-15",
       "avg_index": 324.4,
@@ -161840,6 +161818,12 @@
       "avg_index": 566.4,
       "total_songs": 601,
       "complete": true
+    },
+    {
+      "date": "2026-12-21",
+      "avg_index": 187.0,
+      "total_songs": 600,
+      "complete": true
     }
   ],
   "latest_anomaly": null,
@@ -161853,17 +161837,17 @@
   },
   "lineage": {
     "nonsong_filtered": {
-      "rows": 0,
+      "rows": 133,
       "pct": 0.0
     },
     "excel_files": {
-      "total": 5413,
-      "success": 5413,
+      "total": 5414,
+      "success": 5414,
       "failed": []
     },
     "link_registry": 10754,
     "intraday_merged": {
-      "before": 2353305,
+      "before": 2353905,
       "after": 329779
     },
     "index_calibration": {
@@ -162139,7 +162123,7 @@
     ]
   },
   "analysis": {
-    "generated_at": "2026-12-21 00:09",
+    "generated_at": "2026-12-21 08:07",
     "overview": "共 100 场活动 / 3237 个歌曲观测，正涨幅 1319（41%），显著带动≥20% 占 13%，平均 +0.4%、中位 -3.7%。",
     "morph_best": "歌舞剧·音乐剧（平均 +20.2%）",
     "morph_worst": "签唱会（平均 -17.5%）",
@@ -162158,10 +162142,10 @@
     "dual_2026": "重庆精准型 全站+4.2%；广州出圈型 全站+13.2%",
     "insights": [
       {
-        "title": "最近 7 天：追踪曲目池 +58.7%",
-        "text": "从 2026-12-14 的 356.8 到 2026-12-20 的 566.4，最近一个完整观测日平均指数变化；样本为追踪曲目池，非全站。",
-        "evidence": "数据：data/recent_7days（avg_index）；变化 +58.7%",
-        "drill": "2026-12-20"
+        "title": "最近 7 天：追踪曲目池 -42.4%",
+        "text": "从 2026-12-15 的 324.4 到 2026-12-21 的 187.0，最近一个完整观测日平均指数变化；样本为追踪曲目池，非全站。",
+        "evidence": "数据：data/recent_7days（avg_index）；变化 -42.4%",
+        "drill": "2026-12-21"
       },
       {
         "title": "巡演是品牌蓄能期（效应回归区间·非流失）",
