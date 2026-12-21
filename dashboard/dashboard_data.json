@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-21 20:42",
+  "timestamp": "2026-12-21 21:09",
   "total": 319352,
   "success": 59068,
   "complete_rate": 18.5,
@@ -155220,7 +155220,7 @@
         29.8,
         28.0,
         37.1,
-        40.3,
+        34.7,
         33.5,
         36.4,
         28.6,
@@ -155556,7 +155556,7 @@
       "哭砂"
     ],
     "values": [
-      153.9,
+      154.9,
       147.6,
       117.1
     ],
@@ -163473,7 +163473,7 @@
   "daily_listen_overview": {
     "active_count": 7,
     "total_tracked": 733,
-    "concentration_top3": 89.5,
+    "concentration_top3": 90.7,
     "as_of": "2026-12-21",
     "too_small": true,
     "sample_tier": "small",
@@ -163491,9 +163491,9 @@
     {
       "rank": 2,
       "song": "一生中最爱",
-      "share_pct": 14.5,
-      "raw": 104.0,
-      "trend_pct": 6.1,
+      "share_pct": 15.6,
+      "raw": 112.0,
+      "trend_pct": 14.3,
       "trend_label": "up"
     },
     {
@@ -163522,23 +163522,23 @@
     },
     {
       "rank": 6,
-      "song": "火光",
-      "share_pct": 2.5,
-      "raw": 18.0,
-      "trend_pct": null,
-      "trend_label": "new"
-    },
-    {
-      "rank": 7,
       "song": "谁",
       "share_pct": 2.4,
       "raw": 17.0,
       "trend_pct": -19.0,
       "trend_label": "down"
+    },
+    {
+      "rank": 7,
+      "song": "火光",
+      "share_pct": 1.4,
+      "raw": 10.0,
+      "trend_pct": null,
+      "trend_label": "new"
     }
   ],
   "daily_new_today": [],
-  "last_update": "2026-12-21 20:42",
+  "last_update": "2026-12-21 21:09",
   "today_batches": 1386,
   "daily_new_records": 132,
   "recent_7days": [
@@ -163596,17 +163596,17 @@
   },
   "lineage": {
     "nonsong_filtered": {
-      "rows": 151,
+      "rows": 133,
       "pct": 0.0
     },
     "excel_files": {
-      "total": 5424,
-      "success": 5424,
+      "total": 5425,
+      "success": 5425,
       "failed": []
     },
     "link_registry": 10754,
     "intraday_merged": {
-      "before": 2360124,
+      "before": 2360723,
       "after": 329912
     },
     "index_calibration": {
@@ -163882,7 +163882,7 @@
     ]
   },
   "analysis": {
-    "generated_at": "2026-12-21 20:42",
+    "generated_at": "2026-12-21 21:09",
     "overview": "共 100 场活动 / 3237 个歌曲观测，正涨幅 1319（41%），显著带动≥20% 占 13%，平均 +0.4%、中位 -3.7%。",
     "morph_best": "歌舞剧·音乐剧（平均 +20.2%）",
     "morph_worst": "签唱会（平均 -17.5%）",
