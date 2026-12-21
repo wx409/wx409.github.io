@@ -12,6 +12,7 @@ PAGES = [
     "singing.html", "singing-social.html", "insight.html", "growth.html",
     "series-low-line.html", "series-vibrato.html", "topic-vibrato.html", "versions.html",
     "live-intonation.html", "live-long-phrase.html",
+    "share/index.html",
 ]
 STUB = '''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>声学数据已迁移至《王晰声学数据可用版 v1.0（严格限用版）》</title>
@@ -37,6 +38,7 @@ def main():
         if txt == STUB.format():
             continue
         b = BACKUP / name
+        b.parent.mkdir(parents=True, exist_ok=True)
         if not b.exists():
             shutil.copy2(p, b)
         p.write_text(STUB.format(), encoding="utf-8")

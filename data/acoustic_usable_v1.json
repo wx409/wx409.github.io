@@ -3,7 +3,7 @@
  "version": "1.0",
  "edition": "严格限用版",
  "review_date": "2026-12-20",
- "status": "content_approved_pending_site_p0",
+ "status": "p0_passed_published_20261221",
  "title": "王晰声学数据可用版 v1.0（严格限用版）",
  "positioning": "有限范围可用：仅收录短时音高候选事件及证据边界，不构成完整音域测定，不确认最低音、最高音、最高稳定音或现场音域极值。",
  "allowed_claims": [
@@ -125,5 +125,5 @@
   "high_fmax": 1100,
   "note": "periodicity是模型输出，不等于基频正确概率；分离音轨可能有伪影；触达候选不等于稳定音；两版本重复检出不必然代表两次独立演唱"
  },
- "release_gate": "P0：旧数据隔离、生成器/页面/QA/卡片/索引/分享图清理、n_claimable=921停用、提交推送上线核验；完成前不得宣布网站已正式发布v1.0"
+ "release_gate": "v1.0 P0 已由 GPT 验收通过（2026-12-21）；线上核验通过。"
 }
