@@ -181,6 +181,7 @@ STEPS = [
     (ROOT / "project_b" / "quarantine_legacy_acoustic_pages.py", "旧声学详情页降为跳转页（统一导向 acoustic-v1.html，原文本地备份）", True),
     (ROOT / "project_b" / "build_nav.py", "导航归一化（隔离跳转页后重新注入统一导航）", True),
     (ROOT / "project_b" / "inject_claim_constraints.py", "P4-2 复跑：build_nav 会重写页面，必须在导航归一化后重新注入证据边界块", True),
+    (ROOT / "project_b" / "phase3_cleanup.py", "第三阶段3A：自动重建后清回旧声学表/推论/llms摘要（幂等）", True),
     (ROOT / "project_b" / "audit_nav.py", "导航与内链审计（孤儿页=0 把关）", False),
     (ROOT / "project_b" / "audit_jsonld.py", "结构化数据审计（JSON-LD 语法/必备类型/纪律用词）", False),
     (ROOT / "project_b" / "audit_bat.py", "批处理体检（GBK/BEL/双回车/goto 目标）", False),
