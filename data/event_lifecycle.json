@@ -58,7 +58,7 @@
         "complete": true
        }
       },
-      "n_days": 1384,
+      "n_days": 1386,
       "delta_pct_post7_vs_pre7": -5.6,
       "delta_pct_post3_vs_pre3": 1.3
      }
@@ -107,7 +107,7 @@
         "complete": true
        }
       },
-      "n_days": 1384,
+      "n_days": 1386,
       "delta_pct_post7_vs_pre7": -19.3,
       "delta_pct_post3_vs_pre3": -19.1
      }
@@ -156,7 +156,7 @@
         "complete": true
        }
       },
-      "n_days": 1384,
+      "n_days": 1386,
       "delta_pct_post7_vs_pre7": -12.9,
       "delta_pct_post3_vs_pre3": -13.5
      }
@@ -227,7 +227,7 @@
         "complete": true
        }
       },
-      "n_days": 1384,
+      "n_days": 1386,
       "delta_pct_post7_vs_pre7": -8.1,
       "delta_pct_post3_vs_pre3": -16.2
      }
@@ -288,7 +288,7 @@
         "complete": true
        }
       },
-      "n_days": 1384,
+      "n_days": 1386,
       "delta_pct_post7_vs_pre7": -3.0,
       "delta_pct_post3_vs_pre3": 7.2
      }
@@ -349,7 +349,7 @@
         "complete": false
        }
       },
-      "n_days": 1384,
+      "n_days": 1386,
       "delta_pct_post7_vs_pre7": null,
       "delta_pct_post3_vs_pre3": null
      }
@@ -410,7 +410,7 @@
         "complete": true
        }
       },
-      "n_days": 1384,
+      "n_days": 1386,
       "delta_pct_post7_vs_pre7": -7.8,
       "delta_pct_post3_vs_pre3": -5.0
      }
@@ -471,7 +471,7 @@
         "complete": true
        }
       },
-      "n_days": 1384,
+      "n_days": 1386,
       "delta_pct_post7_vs_pre7": -6.5,
       "delta_pct_post3_vs_pre3": -10.3
      }
@@ -532,7 +532,7 @@
         "complete": true
        }
       },
-      "n_days": 1384,
+      "n_days": 1386,
       "delta_pct_post7_vs_pre7": -7.1,
       "delta_pct_post3_vs_pre3": -7.0
      }
@@ -575,15 +575,15 @@
         "complete": true
        },
        "post7": {
-        "n_days": 6,
-        "mean_index": 374.7,
-        "median_index": 364.9,
-        "avg_tracked_songs": 10.8,
-        "complete": false
+        "n_days": 7,
+        "mean_index": 420.1,
+        "median_index": 375.2,
+        "avg_tracked_songs": 9.9,
+        "complete": true
        }
       },
-      "n_days": 1384,
-      "delta_pct_post7_vs_pre7": -1.7,
+      "n_days": 1386,
+      "delta_pct_post7_vs_pre7": 10.3,
       "delta_pct_post3_vs_pre3": 0.1
      }
     }
@@ -644,7 +644,7 @@
         "complete": true
        }
       },
-      "n_days": 1384,
+      "n_days": 1386,
       "delta_pct_post7_vs_pre7": 7.0,
       "delta_pct_post3_vs_pre3": 2.9
      }
@@ -693,7 +693,7 @@
         "complete": true
        }
       },
-      "n_days": 1384,
+      "n_days": 1386,
       "delta_pct_post7_vs_pre7": -3.6,
       "delta_pct_post3_vs_pre3": -4.7
      }
@@ -707,25 +707,25 @@
       "date": "2026-12-20",
       "windows": {
        "pre7": {
-        "n_days": 6,
-        "mean_index": 374.7,
-        "median_index": 364.9,
-        "avg_tracked_songs": 10.8,
-        "complete": false
+        "n_days": 7,
+        "mean_index": 420.1,
+        "median_index": 375.2,
+        "avg_tracked_songs": 9.9,
+        "complete": true
        },
        "pre3": {
-        "n_days": 2,
-        "mean_index": 380.9,
-        "median_index": 380.9,
-        "avg_tracked_songs": 11,
-        "complete": false
+        "n_days": 3,
+        "mean_index": 484.8,
+        "median_index": 427.9,
+        "avg_tracked_songs": 8.7,
+        "complete": true
        },
        "d0": {
-        "n_days": 0,
-        "mean_index": null,
-        "median_index": null,
-        "avg_tracked_songs": null,
-        "complete": false
+        "n_days": 1,
+        "mean_index": 239.0,
+        "median_index": 239.0,
+        "avg_tracked_songs": 3,
+        "complete": true
        },
        "post3": {
         "n_days": 0,
@@ -742,7 +742,7 @@
         "complete": false
        }
       },
-      "n_days": 1384,
+      "n_days": 1386,
       "delta_pct_post7_vs_pre7": null,
       "delta_pct_post3_vs_pre3": null
      }
@@ -750,7 +750,7 @@
    ]
   }
  ],
- "generated_at": "2026-12-20 23:35",
+ "generated_at": "2026-12-21 09:10",
  "caliber": "追踪曲目池日均（每日最终指数；口径同 data/archive_baseline.json）",
- "index_days_local": 1384
+ "index_days_local": 1386
 }

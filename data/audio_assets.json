@@ -1,10 +1,10 @@
 {
  "summary": {
-  "generated_at": "2026-12-20T17:10:10",
-  "since": "2026-12-20",
+  "generated_at": "2026-12-21T09:10:41",
+  "since": "2026-12-21",
   "batches": 494,
-  "files": 3609,
-  "gb": 111.97,
+  "files": 3618,
+  "gb": 112.35,
   "new_files": 0,
   "new_mb": 0.0,
   "stats_total": 1913,
@@ -123,12 +123,12 @@
   },
   {
    "batch": "Low C的诱惑",
-   "files": 37,
-   "mb": 972.8,
+   "files": 38,
+   "mb": 1020.2,
    "stats": 25,
    "new_files": 0,
    "new_mb": 0.0,
-   "newest": "2026-09-11"
+   "newest": "2026-12-20"
   },
   {
    "batch": "歌颂",
@@ -302,6 +302,15 @@
    "newest": "2026-10-10"
   },
   {
+   "batch": "重游往昔",
+   "files": 21,
+   "mb": 524.9,
+   "stats": 16,
+   "new_files": 0,
+   "new_mb": 0.0,
+   "newest": "2026-12-20"
+  },
+  {
    "batch": "wav_鄂尔多斯2022",
    "files": 23,
    "mb": 414.9,
@@ -390,15 +399,6 @@
    "new_files": 0,
    "new_mb": 0.0,
    "newest": "2026-09-21"
-  },
-  {
-   "batch": "重游往昔",
-   "files": 13,
-   "mb": 187.4,
-   "stats": 16,
-   "new_files": 0,
-   "new_mb": 0.0,
-   "newest": "2026-11-20"
   },
   {
    "batch": "佛山全场",
@@ -4459,9 +4459,5 @@
    "new_mb": 0.0,
    "newest": "2026-10-22"
   }
- ],
- "acoustic_review_20261220": {
-  "status": "legacy_derived_not_current",
-  "note": "含旧 YIN/旧口径字段的派生数据；声学现行口径只读 data/acoustic_usable_v1.json 与 acoustic-v1.html"
- }
+ ]
 }

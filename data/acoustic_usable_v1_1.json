@@ -3,7 +3,7 @@
  "version": "1.1",
  "edition": "72首录音室保守自动复核版（候选稿，待GPT验收）",
  "review_date": "2026-12-20",
- "status": "internal_draft_pending_gpt_review_not_published",
+ "status": "internal_draft_evidence_complete_pending_gpt_review_not_published",
  "title": "王晰声学数据可用版 v1.0（严格限用版）",
  "positioning": "有限范围可用：仅收录短时音高候选事件及证据边界，不构成完整音域测定，不确认最低音、最高音、最高稳定音或现场音域极值。",
  "allowed_claims": [
@@ -131,7 +131,12 @@
   "low_screened_pass": 1,
   "low_pending": 28,
   "high_pending": "all raw high candidates pending backing/harmonic/identity review",
-  "formal_aggregates": "withheld: no new aggregate values published; old YIN and new provisional values both not for public use"
+  "formal_aggregates": "withheld: no new aggregate values published; old YIN and new provisional values both not for public use",
+  "low_harmonic_rows": 29,
+  "low_harmonic_confirmed": 0,
+  "high_rows": 72,
+  "high_confirmed": 0,
+  "note": "全部高音候选保持pending；低音除多听有益触达候选外全部pending；无新增可确认项；正式聚合继续不发布"
  },
  "screening_rows": [
   {
@@ -926,5 +931,9 @@
    "raw_high_note": "D#5",
    "note": "raw high candidates all pending backing/harmonic/identity review; raw metrics not published"
   }
- ]
+ ],
+ "evidence_files": {
+  "low_harmonic": "data/v1_1_low_harmonic_review_20261221.json",
+  "high_review": "data/v1_1_high_review_20261221.json"
+ }
 }

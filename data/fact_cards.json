@@ -1,6 +1,6 @@
 {
  "schema": "fact_card/v1",
- "generated_at": "2026-12-20 17:15:17",
+ "generated_at": "2026-12-21 09:17:40",
  "cards": [
   {
    "key": "history",
@@ -27,7 +27,7 @@
      "limitation": "范围端点取决于当前已登记节点；新增/勘误节点会改变范围。"
     }
    ],
-   "updated_at": "2026-12-20"
+   "updated_at": "2026-12-21"
   },
   {
    "key": "setlists",
@@ -54,7 +54,7 @@
      "limitation": "记录包含同场两次演唱、嘉宾独唱/合唱、串烧等，不能只按曲名字符串判重；具体场次需回查原表与备注。"
     }
    ],
-   "updated_at": "2026-12-20"
+   "updated_at": "2026-12-21"
   },
   {
    "key": "vocal",
@@ -90,11 +90,7 @@
      "limitation": "跨录音室/现场/他人主导舞台比较时须使用同管线同口径，并查看样本与检验结果。"
     }
    ],
-   "updated_at": "2026-12-20"
+   "updated_at": "2026-12-21"
   }
- ],
- "acoustic_review_20261220": {
-  "status": "legacy_derived_not_current",
-  "note": "含旧 YIN/旧口径字段的派生数据；声学现行口径只读 data/acoustic_usable_v1.json 与 acoustic-v1.html"
- }
+ ]
 }
