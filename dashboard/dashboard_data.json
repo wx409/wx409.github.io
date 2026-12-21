@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-21 12:03",
+  "timestamp": "2026-12-21 12:22",
   "total": 319219,
   "success": 59068,
   "complete_rate": 18.5,
@@ -184,7 +184,7 @@
     35.1,
     21.8,
     11.2,
-    6.9
+    7.0
   ],
   "listener_labels": [
     "2025-01",
@@ -153813,7 +153813,7 @@
       "哭砂"
     ],
     "values": [
-      156.2,
+      158.4,
       147.6,
       117.1
     ],
@@ -161740,17 +161740,17 @@
     {
       "rank": 1,
       "song": "黎明前的黑暗",
-      "share_pct": 69.4,
-      "raw": 458.0,
-      "trend_pct": 67.8,
+      "share_pct": 66.8,
+      "raw": 441.0,
+      "trend_pct": 61.5,
       "trend_label": "up"
     },
     {
       "rank": 2,
       "song": "一生中最爱",
-      "share_pct": 18.5,
-      "raw": 122.0,
-      "trend_pct": 24.5,
+      "share_pct": 21.1,
+      "raw": 139.0,
+      "trend_pct": 41.8,
       "trend_label": "up"
     },
     {
@@ -161787,7 +161787,7 @@
     }
   ],
   "daily_new_today": [],
-  "last_update": "2026-12-21 12:03",
+  "last_update": "2026-12-21 12:22",
   "today_batches": 1386,
   "daily_new_records": 0,
   "recent_7days": [
@@ -161849,13 +161849,13 @@
       "pct": 0.0
     },
     "excel_files": {
-      "total": 5418,
-      "success": 5418,
+      "total": 5419,
+      "success": 5419,
       "failed": []
     },
     "link_registry": 10754,
     "intraday_merged": {
-      "before": 2356305,
+      "before": 2356905,
       "after": 329779
     },
     "index_calibration": {
@@ -162060,8 +162060,8 @@
       },
       {
         "song": "一生中最爱",
-        "peak": 136,
-        "peak_at": "2026-12-17 18:05"
+        "peak": 139,
+        "peak_at": "2026-12-21 12:21"
       },
       {
         "song": "山楂树",
@@ -162131,7 +162131,7 @@
     ]
   },
   "analysis": {
-    "generated_at": "2026-12-21 12:03",
+    "generated_at": "2026-12-21 12:22",
     "overview": "共 100 场活动 / 3237 个歌曲观测，正涨幅 1319（41%），显著带动≥20% 占 13%，平均 +0.4%、中位 -3.7%。",
     "morph_best": "歌舞剧·音乐剧（平均 +20.2%）",
     "morph_worst": "签唱会（平均 -17.5%）",
