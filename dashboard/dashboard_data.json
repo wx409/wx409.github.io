@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-21 18:37",
+  "timestamp": "2026-12-21 19:11",
   "total": 319352,
   "success": 59068,
   "complete_rate": 18.5,
@@ -163530,7 +163530,7 @@
     }
   ],
   "daily_new_today": [],
-  "last_update": "2026-12-21 18:37",
+  "last_update": "2026-12-21 19:11",
   "today_batches": 1386,
   "daily_new_records": 132,
   "recent_7days": [
@@ -163588,17 +163588,17 @@
   },
   "lineage": {
     "nonsong_filtered": {
-      "rows": 0,
+      "rows": 2,
       "pct": 0.0
     },
     "excel_files": {
-      "total": 5421,
-      "success": 5421,
+      "total": 5422,
+      "success": 5422,
       "failed": []
     },
     "link_registry": 10754,
     "intraday_merged": {
-      "before": 2358223,
+      "before": 2358946,
       "after": 329912
     },
     "index_calibration": {
@@ -163874,7 +163874,7 @@
     ]
   },
   "analysis": {
-    "generated_at": "2026-12-21 18:37",
+    "generated_at": "2026-12-21 19:11",
     "overview": "共 100 场活动 / 3237 个歌曲观测，正涨幅 1319（41%），显著带动≥20% 占 13%，平均 +0.4%、中位 -3.7%。",
     "morph_best": "歌舞剧·音乐剧（平均 +20.2%）",
     "morph_worst": "签唱会（平均 -17.5%）",
