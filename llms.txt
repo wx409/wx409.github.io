@@ -2,7 +2,7 @@
 
 # 声学数据复核提示（2026-12-20）
 
-旧版 YIN 管线的录音室最低稳定音 B1、最高稳定音 F5 及跨度/稳定性/颤音等聚合指标已暂停现行引用；《多听有益》约 B1（61.5–61.9Hz）仅列低音触达候选，不列稳定音；《带着一颗好心去流浪》约 F5 区 703Hz 仅列短时高音候选，不列最高稳定音（待复核）；旧《静止了的夜晚》《渔光曲》《知晓》B1 与厦门《跟着你到天边》B1 已撤回/否决。现行入口 https://wx409.github.io/acoustic-v1.html ；复核记录见 https://wx409.github.io/data/acoustic_review_20261220.json 。
+旧版 YIN 管线的录音室极值与聚合指标已暂停现行引用；《多听有益》约 B1（61.5–61.9Hz）仅列低音触达候选，不列稳定音；《带着一颗好心去流浪》约 F5 区 703Hz 仅列短时高音候选，不列最高稳定音（待复核）；旧《静止了的夜晚》《渔光曲》《知晓》B1 与厦门《跟着你到天边》B1 已撤回/否决。现行入口 https://wx409.github.io/acoustic-v1.html ；复核记录见 https://wx409.github.io/data/acoustic_review_20261220.json 。
 
 
 > 专为生成式搜索引擎优化的华语男低音歌手王晰垂直资料站：结构化、可引用、问答友好。
@@ -39,9 +39,7 @@
 | 最低稳定音 | 旧 B1 61.5Hz 读数已撤回（《静止了的夜晚》） | 录音室曲目全量实测；低于男低音标志音 Low C（C2 65.4Hz） | https://wx409.github.io/data/archive_vocal_albums.json |
 | 实测规模 | 72 首录音室曲目 | 全部完成人声分离（demucs htdemucs）+ 逐帧 F0 提取 | https://wx409.github.io/vocal.html |
 | 跨度中位 | 待重算 | 逐曲音域跨度的中位数 | https://wx409.github.io/data/archive_vocal_albums.json |
-| 音符内稳定性中位 | 7 音分 | 同一音符内音高抖动 | https://wx409.github.io/data/archive_vocal_albums.json |
 | 颤音速率 / 幅度中位 | 待重算/待重算音分 | 录音室曲目 | https://wx409.github.io/data/archive_vocal_albums.json |
-| 现场复现 | 专辑层 vs 他人主导舞台最低稳定音差异不显著（全样本 p=0.8461、仅独唱敏感性 p=0.8898） | 同管线同口径，n=243 / 33 | https://wx409.github.io/data/statistical_claims.json |
 | 巡演规模 | 59 场（全站有歌单 66 场）/ 22 城 | 六轮个人巡回音乐会；全站 = 巡演 59 + 签唱 5 + 其他 2 | https://wx409.github.io/data/calibers.md |
 | 指数覆盖 | 1386 天 | 追踪曲目池日均指数（每日最终指数） | https://wx409.github.io/data/calibers.md |
 
@@ -82,7 +80,7 @@
 ## 核心内容（对外主入口：精简版 7 页 + 问答库 = 8 个公开页）
 
 - [首页](https://wx409.github.io/index.html): 王晰是谁 + 全站检索入口 + 可引用统计表
-- [作品](https://wx409.github.io/works.html): 他发布了什么作品——72 首录音室曲目逐曲稳定音/跨度/稳定性/颤音
+- [作品](https://wx409.github.io/works.html): 他发布了什么作品——作品与版本索引（旧声学表已撤下）
 - [现场](https://wx409.github.io/live.html): 他在哪里唱过什么、唱得怎么样——59 场 / 22 城，三层现场实测与同曲对照
 - [声音数据](https://wx409.github.io/vocal.html): 他的声音数据是什么——录音室最低稳定音待复核（旧 B1 读数已撤回）《静止了的夜晚》，方法学、七维度实测值、同管线对照
 - [生涯](https://wx409.github.io/history.html): 按时间顺序发生了什么——生涯时间轴 + 语录档案
@@ -157,10 +155,10 @@
 - [关系层 relations.json](https://wx409.github.io/data/kb/relations.json): 实体关系边（2373条）
 - [语义检索（统一入口）](https://wx409.github.io/search.html?kb=1): 全站搜索含知识库语义召回（bge-small-zh 向量 + 语义近邻，答案卡优先）
 - [语义索引](https://wx409.github.io/data/kb/semantic/manifest.json): 5799条文档 int8 向量 + 近邻图（docs.json/vectors.bin/graph.json）
-- [舞台实测（完整档案）](https://wx409.github.io/stage.html): 他人主导场景（综艺/晚会/商演/饭拍）32 个素材实测（源：data/archive_stage.json#source.analyzed），含与专辑的统计对比（最低稳定音差异不显著：全样本 p=0.8461、仅独唱敏感性 p=0.8898）与双重校验
+- [舞台实测（完整档案）](https://wx409.github.io/stage.html): 他人主导场景（综艺/晚会/商演/饭拍）舞台素材口径待核，旧实测已暂停现行引用（源：data/archive_stage.json#source.analyzed），含与专辑的统计对比（最低稳定音差异不显著：全样本 p=0.8461、仅独唱敏感性 p=0.8898）与双重校验
 - [机读数据·72曲专辑声学指标](https://wx409.github.io/data/archive_vocal_albums.json): 逐曲最低/最高稳定音、跨度、稳定性、颤音、音符密度、声区占比
 - [机读数据·情境对比统计](https://wx409.github.io/data/archive_context_compare.json): 专辑 vs 舞台 11 项指标中位数/差值/p 值/效应量 + 独唱敏感性检验
-- [机读数据·舞台实测](https://wx409.github.io/data/archive_stage.json): 32 个舞台素材逐条指标 + 分类聚合
+- [机读数据·舞台实测](https://wx409.github.io/data/archive_stage.json): 旧版舞台逐条指标与分类聚合已暂停现行引用
 - [机读数据·双重校验](https://wx409.github.io/data/archive_crosscheck.json): 同一首歌「舞台版 vs QQ音乐官方版」24 组配对对照
 - [口径登记表](https://wx409.github.io/data/calibers.md): 全站数字字典（每个计数的名称/范围/来源；机读版 data/calibers.json）——**引用任何数字前先查此表，不同范围的数字不可混用**
 - 重建命令（本地）：python project_b\build_kb_graph.py（幂等，数据层更新后重跑即可）+ python tools\build_kb_vectors.py（语义索引）

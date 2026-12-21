@@ -1,21 +1,6 @@
 {
- "updated_at": "2026-12-21 21:02:01",
+ "updated_at": "2026-12-21 22:00:06",
  "items": [
-  {
-   "time": "2026-09-25 17:00:27",
-   "title": "自动更新聚合完成",
-   "content": "本轮新增：QQ 0 首 / 网易云 1 首 / 全网动态 0 条",
-   "category": "汇总",
-   "source": "auto_update"
-  },
-  {
-   "time": "2026-09-26 14:00:31",
-   "title": "📣 中国低音响彻国际！那个用低音炮“统一”审美的男人，要开 ...",
-   "content": "2025年11月3日&ensp;&#0183;&ensp;在剧院的声场环境作用下，王晰醇厚的低音更显其成熟与性感，也能让观众更为近距离、沉浸地感受王晰的低音中所 …阅读更多\n链接：https://www.sohu.com/a/950494911_121124743",
-   "category": "全网动态",
-   "source": "Bing聚合",
-   "url": "https://www.sohu.com/a/950494911_121124743"
-  },
   {
    "time": "2026-09-26 14:00:31",
    "title": "📣 大转盘之王晰_哔哩哔哩_bilibili",
@@ -13765,6 +13750,19 @@
    "time": "2026-12-21 21:02:01",
    "title": "⚠️ 自动更新失败：deploy_all 出错",
    "content": "详情见 logs/ 目录",
+   "category": "通知"
+  },
+  {
+   "time": "2026-12-21 21:46:19",
+   "title": "热点雷达：命中 1 条（王晰相关）",
+   "content": "<p><b>抖音 · 第42</b>：这届网友开始自己手搓春晚短片<br><span style='color:#666'>王晰多次参与央视/卫视晚会。</span><br><a href='https://www.douyin.com/search/%E8%BF%99%E5%B1%8A%E7%BD%91%E5%8F%8B%E5%BC%80%E5%A7%8B%E8%87%AA%E5%B7%B1%E6%89%8B%E6%90%93%E6%98%A5%E6%99%9A%E7%9F%AD%E7%89%87'>查看热点</a></p><p style='color:#888'>规则：热词含「王晰」或桥接词（音乐剧/男低音/OST/央视/新疆/苏州…）；只提醒，不自动发。</p>",
+   "category": "热点雷达",
+   "source": "trend_watch"
+  },
+  {
+   "time": "2026-12-21 22:00:06",
+   "title": "🔄 大屏 daemon 已被看门狗拉起",
+   "content": "检测到 daemon 不在运行，已用 pythonw 拉起（PID 62396）。此前 dashboard_data.json 距上次更新 18.8 分钟。",
    "category": "通知"
   }
  ],
