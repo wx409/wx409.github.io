@@ -1,18 +1,19 @@
 {
- "generated_at": "2026-12-21",
- "note": "公开发布的听赏线索只包含经来源核对、明确标注为编辑线索的条目；不含未核时间码、不含本站独立复听结论",
+ "generated_at": "2026-12-22",
+ "note": "公开发布的听赏线索只包含来源已核对、明确标注为编辑线索的条目；不含未核时间码、不含本站独立复听结论",
  "stats": {
   "planned_total": 100,
-  "published_editorial_guides": 1,
+  "published_editorial_guides": 3,
   "independent_reviews": 0
  },
  "items": [
   {
    "id": "G001",
    "song": "歌颂",
+   "theme": "expression",
    "kind": "editorial_guide",
    "level": "L1",
-   "label": "编辑听赏线索（L1）",
+   "status": "published",
    "source_verified": true,
    "listening_url": "https://tv.cctv.com/2020/12/18/VIDEBzEFY8HGnIRi6Wgj7XLm201218.shtml",
    "review_author": "静观",
@@ -24,8 +25,47 @@
    "acoustic_claim": false,
    "bio_claim": false,
    "public_label": "编辑听赏线索（L1）· 非独立复听结论",
-   "prompt": "如果听到同一句再次出现，留意两次的“颂”字，分别是怎样收住的？",
-   "boundary": "这是编辑整理的听赏线索，不是本站独立复听结论；不提供未核对的秒数，不作声学或传记能力结论。"
+   "prompt": "如果听到同一句再次出现，留意两次的“颂”字，分别是怎样收住的？"
+  },
+  {
+   "id": "G002",
+   "song": "是你",
+   "theme": "clear",
+   "kind": "editorial_guide",
+   "level": "L1",
+   "status": "published",
+   "source_verified": true,
+   "listening_url": "https://y.qq.com/n/ryqq/search?w=%E6%98%AF%E4%BD%A0%20%E7%8E%8B%E6%99%B0",
+   "review_author": "静观",
+   "review_title": "吹过我生命溪谷的那阵风，是你",
+   "review_version_match": "unknown",
+   "listened": false,
+   "timing_verified": false,
+   "segments": [],
+   "acoustic_claim": false,
+   "bio_claim": false,
+   "public_label": "编辑听赏线索（L1）· 非独立复听结论",
+   "prompt": "留意句尾收住时的咬字：不看歌词，你还能听清哪些字？"
+  },
+  {
+   "id": "G003",
+   "song": "Come to Me",
+   "theme": "light",
+   "kind": "editorial_guide",
+   "level": "L1",
+   "status": "published",
+   "source_verified": true,
+   "listening_url": "https://y.qq.com/n/ryqq/search?w=Come%20to%20Me%20%E7%8E%8B%E6%99%B0",
+   "review_author": "编辑组",
+   "review_title": "发行资料与歌词线索（编辑拟题）",
+   "review_version_match": "unknown",
+   "listened": false,
+   "timing_verified": false,
+   "segments": [],
+   "acoustic_claim": false,
+   "bio_claim": false,
+   "public_label": "编辑听赏线索（L1）· 非独立复听结论",
+   "prompt": "听声音怎样轻轻收住：低沉也可以亲近、松弛。注意录音混音与话筒距离的影响。"
   }
  ]
 }

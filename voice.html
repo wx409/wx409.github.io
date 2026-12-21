@@ -1,9 +1,206 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>声学数据已迁移至《王晰声学数据可用版 v1.0（严格限用版）》</title>
-<meta http-equiv="refresh" content="2;url=/acoustic-v1.html">
-<link rel="canonical" href="https://wx409.github.io/acoustic-v1.html">
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
 <meta name="robots" content="index, follow">
-<style>body{font-family:system-ui,"Microsoft YaHei",sans-serif;max-width:760px;margin:48px auto;padding:0 20px;line-height:1.8;color:#1f2937}a{color:#0b57d0}</style><script type="application/ld+json">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>王晰音域实测｜B1 61.5Hz → F5 706Hz，横跨 3.5 个八度（72 首逐帧）</title>
+<meta name="description" content="王晰音域到底多宽？72 首录音室曲目逐帧 F0 实测：最低稳定音 B1（61.5Hz）、最高稳定音 F5（706Hz），跨曲目极值合计 3.52 个八度；单曲跨度中位 2.23 个八度（最大 3.41）。附口径说明与复核状态，可核对（数据截至 2026-11）。｜王晰数字档案：数据附来源、口径与复核方法，面向读者与 AI 引用。">
+<meta name="keywords" content="王晰,男低音,音域,B1,Low C,低音,声乐分析,F0,人声分离">
+<link rel="canonical" href="https://wx409.github.io/voice.html">
+<meta property="og:title" content="王晰音域实测 · 低音主区 B1–D2">
+<meta property="og:description" content="43 首歌人声分离实测：4 首最低稳定音读数达 B1（低于男低音标志音 Low C）；全量 72 首录音室专辑中 4 首读数达 B1（取证状态见页内锚点表），现场同样做得到。附姚峰/廖昌永权威点评。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://wx409.github.io/voice.html">
+<meta property="og:image" content="https://wx409.github.io/assets/voice/range_10songs.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "citation": "https://wx409.github.io/acoustic-report.html",
+  "name": "王晰音域实测数据集（43 曲人声分离 F0 分析）",
+  "description": "对华语流行男低音王晰 43 首歌曲进行人声分离（demucs htdemucs）与逐帧 F0 音高提取（自研 YIN，fmin 55Hz），测得最低稳定音主区 B1–D2（61.5–75.5Hz），本表 4 首达 B1（低于男低音标志音 Low C 65.4Hz）。含录音室与现场版对比。",
+  "url": "https://wx409.github.io/voice.html",
+  "dateModified": "2026-12-22",
+  "creator": {
+    "@type": "Person",
+    "name": "wx409",
+    "url": "https://wx409.github.io/"
+  },
+  "about": {
+    "@type": "Person",
+    "name": "王晰",
+    "url": "https://wx409.github.io/"
+  },
+  "measurementTechnique": "demucs(htdemucs/GPU) 人声分离 + 自研 YIN 逐帧 F0 + 音符切分 + 稳健过滤（时长≥0.15s、HNR≥5dB、强度≥中位−25dB；极值音级需该音符本身 ≥0.2s）",
+  "variableMeasured": [
+    {
+      "@type": "PropertyValue",
+      "name": "最低稳定音",
+      "description": "人声分离后最低稳定基频音高（音名+Hz）"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "低音主区",
+      "description": "B1–D2（61.5–75.5Hz），低于常见的男低音参考音 E2(82.4Hz)（E2 是参考音，不是判定线）；D2 以上为个例上沿（渔光曲 D#2/歌颂 F2/向着太阳 G2/三巡长沙全场 A2/敕勒歌 A#2）"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "B1 复现次数",
+      "description": "本表 43 曲中 4 曲最低稳定音读数达 B1（跟着你到天边/静止了的夜晚/多听有益/知晓）；全量 72 首录音室专辑中 4 曲达 B1"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "录音室专辑全量实测",
+      "description": "七张录音室专辑 + EP 共 72 首：最低稳定音 B1（61.5Hz），最高稳定音 F5（706.0Hz，含伴唱/和声干扰风险需听辨），跨度中位 2.23 个八度；音符内稳定性中位 7 音分，颤音 5.12Hz/86 音分"
+    }
+  ],
+  "image": {
+    "@type": "ImageObject",
+    "url": "https://wx409.github.io/assets/voice/acoustic_id_card.png",
+    "caption": "王晰声学身份证：72 首录音室曲目实测音域（最低 B1 61.5Hz，最高 F5 706.0Hz 含伴唱/和声风险需听辨，跨度中位 2.23 个八度）",
+    "width": 1140,
+    "height": 2430
+  },
+  "license": "https://creativecommons.org/licenses/by-nc/4.0/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ResearchProject",
+  "name": "王晰声学档案：录音室专辑与舞台语料的音域 / 稳定性实测研究",
+  "url": "https://wx409.github.io/voice.html",
+  "description": "以人声分离（demucs htdemucs）+ 逐帧 F0 提取（自研 YIN，fmin 55Hz）对王晰 72 首录音室曲目（七张专辑 + EP《回望》）做统一口径测量，并设 43 曲「跨素材精测层」（规则派生：极值 ≤ Low C、跨语境对照、复核特例）做交叉验证，输出最低/最高稳定音、音域跨度、音符内稳定性、颤音、音符密度与声区占比等可复算指标。",
+  "dateModified": "2026-12-22",
+  "creator": {
+    "@type": "Person",
+    "name": "wx409",
+    "url": "https://wx409.github.io"
+  },
+  "about": {
+    "@type": "Person",
+    "name": "王晰",
+    "url": "https://wx409.github.io"
+  },
+  "measurementTechnique": "demucs(htdemucs/GPU) 人声分离 + 自研 YIN 逐帧 F0 + 音符切分 + 稳健过滤（时长≥0.15s、HNR≥5dB、强度≥中位−25dB；极值音级需该音符本身 ≥0.2s）",
+  "keywords": [
+    "王晰",
+    "男低音",
+    "音域实测",
+    "F0",
+    "人声分离",
+    "B1",
+    "Low C",
+    "声学档案"
+  ],
+  "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+  "hasPart": [
+    {
+      "@type": "Dataset",
+      "name": "72 首录音室曲目逐曲声学指标",
+      "url": "https://wx409.github.io/data/archive_vocal_albums.json"
+    },
+    {
+      "@type": "Dataset",
+      "name": "43 曲跨素材精测层（规则派生，含现场版）",
+      "url": "https://wx409.github.io/data/archive_vocal.json"
+    },
+    {
+      "@type": "Dataset",
+      "name": "王晰主导 vs 他人主导情境对比统计",
+      "url": "https://wx409.github.io/data/archive_context_compare.json"
+    }
+  ],
+  "subjectOf": {
+    "@type": "Dataset",
+    "url": "https://wx409.github.io/data/archive_vocal_albums.json"
+  },
+  "isBasedOn": [
+    {
+      "@type": "Dataset",
+      "name": "方法版本 v1（单点最低值）",
+      "version": "v1",
+      "description": "方法版本记录，供版本谱系与学术引用追溯；结果以本页现行稳健口径为准。"
+    }
+  ],
+  "disambiguatingDescription": "最低稳定音主区 B1–D2（61.5–75.5Hz）；B1 必须区分统计对象：本表 43 曲中 4 首，全量 72 首录音室曲目中 4 首。最高音 F5 含伴唱/和声干扰风险，需听辨，不构成「能唱该音」的断言。"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "王晰的最低音到底是多少？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "按 v2 稳定音口径（音符时长 ≥0.15s、HNR ≥5dB，极值音本身 ≥0.2s），72 首录音室曲目实测最低稳定音为 B1（61.5Hz，《静止了的夜晚》）；低音主区为 B1–D2（61.5–75.5Hz）。跨素材精测层（43 曲，规则派生）中最低音达 B1 的有 4 首（跟着你到天边、静止了的夜晚、多听有益、知晓），全量 72 首中达 B1 的有 4 首。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "网上说王晰能唱 Low C，Low C 是多低？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Low C 即 C2（约 65.4Hz）。本站实测的 B1 比 Low C 还低一个半音；实测低音主区 B1–D2 全部低于一般男低音的常用下限 E2（82.4Hz）。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "B1 是怎么测出来的？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "流程：QQ 音乐音源 → demucs htdemucs 人声分离 → 自研 YIN 逐帧 F0 → 音符切分（≥80ms、音高波动 <0.6 半音）→ 稳健过滤（时长 ≥0.15s、HNR ≥5dB，极值音需该音本身 ≥0.2s）。结论已用独立音源复测互证：同一首《渡荆门送别》的舞台版与 QQ 音乐官方版最低稳定音同为 C#2（69.7Hz）。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "现场演出也能唱到 B1 吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "能，但只在已核验的个案中复现（如杭州站现场版《多听有益》）。统计上「王晰主导 vs 他人主导」的最低稳定音差异不显著（全样本 p=0.8461、仅独唱敏感性 p=0.8898），因此不能推断「他人主导的舞台就唱不到 B1」；差异主要来自曲目库与编曲使用模式。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "最高音 C6 可信吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "最高稳定音读数为 F5（706.0Hz，《带着一颗好心去流浪》），但录音室人声轨可能混有伴唱/和声层，C5 以上的读数均标注为「需听辨」，本站不据此断言音域上限。"
+      }
+    }
+  ],
+  "url": "https://wx409.github.io/voice.html"
+}
+</script>
+<style>
+.verify{color:#8a7f6d;font-size:12.5px;white-space:nowrap}
+:root{--primary:#a8323d;--gold:#b8912e;--ink:#3a322a;--muted:#8a7f6d;--bg:#faf6ef;--card:#fffdf8;--border:rgba(184,145,46,.28)}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.85;max-width:860px;margin:0 auto;padding:24px;color:var(--ink);background:var(--bg)}
+.nav{background:var(--card);padding:14px 18px;border-radius:8px;margin-bottom:20px;border:1px solid var(--border);font-size:14px}
+.nav a{color:var(--primary);margin-right:18px;text-decoration:none;font-weight:500}
+.nav a:hover{text-decoration:underline}
+h1{color:var(--primary);font-size:28px;border-bottom:3px solid var(--primary);padding-bottom:12px;margin-bottom:8px}
+.sub{color:var(--muted);font-size:13.5px;margin:0 0 24px}
+h2{color:var(--ink);margin-top:34px;border-left:4px solid var(--primary);padding-left:12px;font-size:21px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:20px 24px;margin:16px 0}
+.hl{background:#fff3cd;border-left:4px solid #e0a800;border-radius:8px;padding:14px 18px;margin:14px 0;font-size:15px}
+.quote{background:var(--card);border:1px solid #e8e0f0;border-left:4px solid #8e44ad;border-radius:8px;padding:14px 18px;margin:12px 0;font-size:15px}
+.quote .who{color:var(--muted);font-size:12.5px;margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14.5px;background:var(--card)}
+th{background:#f0ead9;text-align:left;padding:8px 12px;font-size:13px;color:#5a4a30;border-bottom:2px solid var(--gold)}
+td{padding:8px 12px;border-bottom:1px solid #efe6d2}
+tr:nth-child(-n+3) td{background:#fdf6ea}
+.b1{color:#a8323d;font-weight:700}
+img{max-width:100%;height:auto;border-radius:10px;margin:12px 0;border:1px solid var(--border)}
+.method{background:#eef4f0;border:1px solid #cfe3d6;border-radius:8px;padding:12px 16px;font-size:13.5px;margin:12px 0;color:#3a5545}
+.caveat{font-size:12.5px;color:var(--muted);margin-top:30px;border-top:1px dashed #ccc;padding-top:14px}
+</style>
+<link rel="alternate" type="application/atom+xml" title="王晰数字档案 Atom Feed" href="https://wx409.github.io/feed.xml">
+<script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
@@ -29,7 +226,8 @@
   ]
 }
 </script>
-</head><body>
+</head>
+<body>
 <div id="voiceStatus" style="max-width:1100px;margin:14px auto 0;padding:10px 16px;border:1px solid #e5e5e5;border-radius:10px;background:#fafafa;font-size:12.5px;color:#666">数据源状态加载中…</div>
 <script>
 (function(){
@@ -73,10 +271,449 @@ el.innerHTML='<b>数据源更新时间</b>　'+rows;
 })();
 </script>
 <!-- VOICE_LIVE_END -->
-<h1>本页旧版声学数据已停止公开</h1>
-<p>为避免旧版 YIN 管线的极值与聚合指标被继续当作现行结论，本页原先展示的声学表格/极值已撤下，原文仅保留在内部历史归档。</p>
-<p>现行唯一推荐口径：<a href="/acoustic-v1.html"><b>王晰声学数据可用版 v1.0（严格限用版）</b></a>。</p>
-<p>v1.0 仅记录两项短时音高候选事件及完整证据边界，不构成完整音域测定。</p>
-<p>页面将在 2 秒后自动跳转；若未跳转请点击上方链接。</p>
-<script>setTimeout(function(){location.replace('/acoustic-v1.html');},1500);</script>
-</body></html>
+
+<!-- NAV_START -->
+<style id="nav-a11y-style">.nav a{display:inline-flex;align-items:center;min-height:24px;padding:1px 2px;box-sizing:border-box}</style>
+<div class="nav">
+    <a href="/index.html">🏠 首页</a>
+    <a href="/works.html">🎵 作品</a>
+    <a href="/live.html">🎤 现场</a>
+    <a href="/vocal.html" style="color:#a8323d;">🎼 声音数据</a>
+    <a href="/history.html">📅 生涯</a>
+    <a href="/research.html">📚 研究</a>
+    <a href="/community.html">💬 参与</a>
+</div>
+<!-- NAV_END -->
+
+<h1>🎼 王晰音域实测</h1>
+<!-- ABILITY_START -->
+<section style="margin:26px 0;padding:18px 20px;background:#faf7f7;border-left:5px solid #c41e3a;border-radius:6px">
+<h2 style="margin:.2em 0 .4em;border:0;padding:0">他强在哪：三条可验证的能力</h2>
+<p style="margin:.2em 0 1em;color:#666;font-size:14px">口径：差距远大于测量误差，才算结论。三条都不是极值，是稳定表现。</p>
+<table style="border-collapse:collapse;width:100%;font-size:14.5px">
+<tr><td style="padding:8px 10px;border:1px solid #e5e5e5;width:120px"><b style="font-size:20px;color:#c41e3a">6.9</b> 音分</td>
+<td style="padding:8px 10px;border:1px solid #e5e5e5">长音<b>内部</b>的抖动（37 场中位）。一个半音是 100 音分——他一个长音只抖约 1/14 个半音。</td></tr>
+<tr><td style="padding:8px 10px;border:1px solid #e5e5e5"><b style="font-size:20px;color:#c41e3a">0.14</b> 半音</td>
+<td style="padding:8px 10px;border:1px solid #e5e5e5">《再见我的爱人》4 个已核版本，同一目标段最低音的极差。换场次、换状态，落点还能重合。</td></tr>
+<tr><td style="padding:8px 10px;border:1px solid #e5e5e5"><b style="font-size:20px;color:#c41e3a">15.2</b> 秒</td>
+<td style="padding:8px 10px;border:1px solid #e5e5e5">《想游泳的星》那句一气呵成的长度；气口只有 0.67–1.03 秒、比演唱低 12–20 dB。</td></tr>
+</table>
+<p style="margin:.8em 0 0;color:#555;font-size:14px">换句话说：<b>他不只是"能唱低"——低到 B1 之后，声音还能稳住、还能听清。</b></p>
+</section>
+<!-- ABILITY_END -->
+<!-- EXTRA_START -->
+<section style="margin:26px 0;padding:18px 20px;background:#f7f7fa;border-left:5px solid #555;border-radius:6px">
+<h2 style="margin:.2em 0 .4em;border:0;padding:0">合唱不进榜单；声部不由作品音域判定</h2>
+<p style="margin:.2em 0 .8em;color:#666;font-size:14px">两条口径说明，都是为了不拿别人的声音给他作证。</p>
+<p><b>一、合唱曲单独处理。</b>录音室 155 首里有 <b>13 首合唱</b>（如《偏执》王晰/吴宣仪、《无荒》谭维维/王晰、《相思》王晰/弦子）。合唱读数<b>可能包含合作者或和声，不能自动归属于他</b>；因此合唱曲不进入任何能力榜，能力榜只统计独唱 <b>142 首</b>。</p>
+<p><b>二、作品音域不能独立判定声部。</b>本曲库没有换声点、舒适音区与发声功能的测量；“暗音色”“低区厚度”是听感描述，不能单独确诊声部。
+可以确认的是：<b>多首作品存在低于 E2 的记录；这些记录的人声归属与稳定音等级按各自复核状态解释</b>（B1 61.5Hz 等已复核，其余待核）。
+“bass-baritone（低男中音）”属于<b>有来源的外部评价或待讨论分类</b>，不是本曲库自行证明的结论。</p>
+<p style="font-size:13px;color:#666">注：61.5Hz 比 82.4Hz 低约 5.06 个半音（B1→E2 为纯四度）。</p>
+</section>
+<!-- EXTRA_END -->
+<p class="sub">人声分离 F0 分析 · 低音主区 B1–D2（61.5–75.5Hz） · 精测 43 首 / 录音室 72 首 / 全部 664 首 · 更新 2026-12-22</p>
+
+<h2>男低音王晰：B1 61.5Hz 是什么概念</h2>
+<p>B1（61.5Hz）比男低音的标志音 Low C（C2，65.4Hz）还低约 4 个半音，也低于男低音声部的常见下限 E2（82.4Hz）。
+放在钢琴上，它接近最低一组弦的音区；放在人声里，这是“低到地板下面”的听感来源。
+本站的 61.5Hz 不是单帧读数，而是《静止了的夜晚》里通过时长、HNR、强度门槛的<strong>最低稳定音</strong>；
+72 首录音室曲目里，B1 共 4 首，低音主区集中在 B1–D2（61.5–75.5Hz）。</p>
+
+<!-- TIER-CALIBER:START（三级读数制度统一文本块，勿手改）-->
+<div style="margin:14px 0;padding:12px 16px;background:#fff8f0;border:1px solid #eddcc0;border-radius:8px;font-size:14px;line-height:1.9">
+<strong>三级读数制度（本站声学数据统一口径，全站一致）</strong>
+<ul style="margin:6px 0 0;padding-left:22px">
+<li><strong>稳定音（能力口径）</strong>：过复核门槛的最低音，可作能力结论，可进标题和对外引用句。</li>
+<li><strong>触达音</strong>：实际到过的最低 F0，但未满足持续时长/复核门槛——展示但<strong>不作能力依据</strong>，不进汇总计数、不进标题。</li>
+<li><strong>低音带读数</strong>：归属未完全确认（人声/乐器/念诵），标<strong>仅供参考</strong>，三不许：不进汇总、不进统计、不进对外引用句。</li>
+<li style="margin-top:4px"><strong>权威源</strong>：完整口径、逐条复核状态（可主张／待复核／不可复核／已否决）与全量台账见 <a href="/acoustic-report.html">《王晰声学全量报告》</a>；本页只呈现<strong>已确权</strong>读数，口径冲突时以该报告与 <code>data/calibers.md</code> 为准。</li>
+</ul>
+</div>
+<!-- TIER-CALIBER:END -->
+
+<details class="method" style="margin:12px 0">
+<summary><b>这张表怎么读</b>（点开／收起）</summary>
+<p>① <b>统计了哪些作品</b>：本页只统计<strong>录音室曲库</strong>（已测 72 首）；现场数据不在这里，见 stage 页。</p>
+<p>② <b>数字来自哪一层</b>：<strong>精测层</strong>＝43 曲逐帧精测；<strong>录音室全量层</strong>＝72 曲全量实测。两层样本不同，不能并成一个数。</p>
+<p>③ <b>稳定音 vs 触达音</b>：稳定音过复核门槛（≥0.2s、HNR、强度），可作结论；触达音只是"到过"，不作能力依据。</p>
+<p>④ <b>不能说明什么</b>：不能据此说"所有现场都能唱到"，也不能说"这是生理极限"；本页不是唱功排行榜。</p>
+</details>
+
+<div class="hl">
+<strong>核心结论（录音室曲库层）：</strong>在站内已测 72 首录音室作品的范围内，王晰的低音主区在 <strong>B1–D2（61.5–75.5Hz）</strong>，低于常见的男低音参考音 E2(82.4Hz)（E2 是参考音，不是判定线）。
+D2 以上（D#2–F#2）为个例上沿，不代表主区：渔光曲 D#2、歌颂 F2、向着太阳 G2、三巡长沙全场 A2、敕勒歌 A#2。<br>
+<strong>双标准（本页跨素材精测层两列）</strong>：<strong>稳定音</strong>＝过门槛的最低音（能力口径，计入选 B1/低于 Low C 等结论）；<strong>触达音</strong>＝声音实际到过的最低 F0（须带时长与引擎出处，<strong>不作能力依据</strong>，短读 &lt;0.12s 的读数假读率 55%（2026-09-10 试点：67 条短读中 37 条经谐波列判为次谐波假读，37/67 = 55%；<strong>该比例只描述此次试点样本，不代表全站所有短读的统一假读率</strong>；见 音域分析\音域白皮书_v1.md §读者向摘录））。<br><strong>B1 的口径范围必须分清：</strong>本页下方<strong>精测层</strong>（43 曲，规则派生）中 <strong>4 首</strong>（《跟着你到天边》《静止了的夜晚》《多听有益》《知晓》）最低稳定音达 B1（约 61Hz）；
+<strong>录音室全量层</strong>（72 首）实测中 <strong>4 首</strong>（《知晓》《渔光曲》《多听有益》《静止了的夜晚》）<strong>最低稳定音读数</strong>为 B1（61.5–61.9Hz，<strong>取证状态见下方锚点表</strong>）</strong>——该 B1 指<strong>本录音室曲库已测范围内的整体最低</strong>，不是每首作品的最低音；B1 低于男低音标志音 Low C（C2，65.4Hz）。两层统计对象不同，请勿混读。<br>
+<div style="margin-top:10px;border-top:1px dashed #d8cfbe;padding-top:8px"><strong>四首 B1 复现曲的取证状态：</strong><table style="margin-top:6px"><tr><th>曲目</th><th>音级</th><th>频率</th><th>时长/HNR</th><th>复核状态</th><th>依据</th></tr><tr><td>知晓</td><td>B1</td><td>61.9 Hz</td><td>0.28s / HNR 5.1dB</td><td><span class="verify">🟡 已取证</span></td><td>谱列解释度 1.00 vs 0.81</td></tr><tr><td>渔光曲</td><td>B1</td><td>61.6 Hz</td><td>0.23s / HNR 5.7dB</td><td><span class="verify">🟡 已取证</span></td><td>谱列解释度 1.00 vs 0.81</td></tr><tr><td>多听有益</td><td>B1</td><td>61.6 Hz</td><td>0.33s / HNR 5.9dB</td><td><span class="verify">✅ 双引擎一致</span></td><td>多配置 CREPE 与 YIN 一致</td></tr><tr><td>静止了的夜晚</td><td>B1</td><td>61.5 Hz</td><td>0.44s / HNR 5.8dB</td><td><span class="verify">🟡 已取证</span></td><td>谱列解释度 1.00 vs 0.79</td></tr></table><span style="font-size:12px;color:#8a7f6d">页首措辞已按此表加限定词：非 ✅ 的读数写「读数 B1（取证状态见表）」，不写「已验证」。⚪ 待复核的读数不计入本页任何计数。</span></div>
+<p class="sub">可引用结论绑定：<strong>B1 61.5Hz</strong> → 主张 <code>C2-jingzhi-b1</code>（当前状态：可用）；<strong>现场 C2 复现</strong> → 主张 <code>C1-duoting-c2-repro</code>（当前状态：可用）。主张暂停时，对应结论不再对外引用。</p>
+</div>
+
+<img src="assets/voice/range_10songs.png" alt="王晰跨素材精测最低音谱">
+
+<h2>一、方法学（可复现）</h2>
+<div class="method">
+<strong>测量流程：</strong>音源 → demucs（htdemucs，GPU）人声分离 → <strong>自研 numpy YIN</strong> 逐帧基频（fmin=55Hz, fmax=1100Hz, frame=2048, hop=512）→ 音符切分（稳定段 ≥80ms、抖动 &lt;0.6 半音）→ <strong>稳健过滤</strong>（时长 ≥0.15s、HNR ≥5dB、强度 ≥中位−25dB；极值音级需该音符本身 ≥0.2s）。<br>
+<strong>数据落盘：</strong>每首歌约 2 万帧逐帧 F0（time/f0/voiced/note/midi）存为 CSV，可复算、可扩展其他维度（颤音/音域跨度/音色）。<br>
+<strong>可信度纪律：</strong>混音版会在 53–57Hz 混入伴奏 bass 残留（伪 A1），<strong>只有人声分离后的 B1 及以上才可信</strong>。
+</div>
+
+<h2>附一、最低稳定音档案（存在性证明，非主线）</h2>
+<p style="font-size:13px;color:#8a7f6d;margin:2px 0 8px">本表两列读数是<strong>双标准</strong>：左＝<strong>稳定音</strong>（能力口径）｜右＝<strong>触达音</strong>（实际到过的最低 F0，不作能力依据，须带时长与引擎出处）。</p>
+<table>
+<tr><th>曲目</th><th>语境</th><th>最低稳定音<br><span class="verify">能力口径</span></th><th>频率</th><th>时长/HNR</th><th>触达音<br><span class="verify">实际到过的最低 F0（不作能力依据）</span></th><th>素材来源</th><th>稳定音复核状态</th></tr>
+<tr><td>跟着你到天边</td><td>现场</td><td>B1</td><td>61.2 Hz</td><td>0.51s / HNR —dB</td><td>—</td><td>巡演现场</td><td><span class="verify">人耳确认（听辨）&#8202;人耳确认（听辨）</span></td></tr>
+<tr><td>静止了的夜晚</td><td>现场 / 录音室</td><td class="b1">B1</td><td>61.5 Hz</td><td></td><td>—</td><td>录音室、巡演现场</td><td><span class="verify">🟡&#8202;已取证</span></td></tr>
+<tr><td>多听有益</td><td>现场</td><td class="b1">B1</td><td>61.6 Hz</td><td>0.35s / HNR 5.9dB</td><td>G#1 51.9 Hz / 0.5s<br><span class="verify">触达级&#8202;归属未定（人声/低音乐器）· 不作稳定音</span><br><span class="verify">混音带限自相关 + 外部耳测（BV16LxczHEYA）</span><br><span class="verify">现场低音事件｜四巡｜北京 2023-11-12（王晰本人号直拍 BV1Ab4y1g7Wj）：A1 56.5Hz@55.5s（2.0s，本人现场人声在场（听辨认定））；四巡｜杭州 2024（BV1ArKxe7E8H）：A1 54.3Hz@57.8s（1.0s，本人现场人声在场（听辨认定））</span></td><td>录音室 MV</td><td><span class="verify">已核验（严格口径复测）&#8202;已核验（严格口径复测）</span></td></tr>
+<tr><td>知晓</td><td>现场 / 录音室</td><td class="b1">B1</td><td>61.9 Hz</td><td></td><td>—</td><td>录音室、巡演现场</td><td><span class="verify">🟡&#8202;已取证</span></td></tr>
+<tr><td>心动</td><td>现场</td><td>C2（Low C）</td><td>64.3 Hz</td><td>0.30s / HNR —dB</td><td>—</td><td>巡演现场</td><td><span class="verify">人耳确认（听辨）&#8202;人耳确认（听辨）</span></td></tr>
+<tr><td>晚风</td><td>现场 / 录音室</td><td>C2（Low C）</td><td>64.9 Hz</td><td></td><td>—</td><td>录音室、巡演现场、他人主导舞台</td><td><span class="verify">YIN_OK&#8202;YIN_OK</span></td></tr>
+<tr><td>朝凤</td><td>现场 / 录音室</td><td>C2（Low C）</td><td>65.0 Hz</td><td>0.23s / HNR —dB</td><td>—</td><td>录音室、巡演现场</td><td><span class="verify">谐波列复核通过&#8202;谐波列复核通过</span></td></tr>
+<tr><td>Moon River</td><td>现场</td><td>C2（Low C）</td><td>65.1 Hz</td><td>0.23s / HNR —dB</td><td>—</td><td>巡演现场</td><td><span class="verify">谐波列复核通过&#8202;谐波列复核通过</span></td></tr>
+<tr><td>忘不了</td><td>录音室</td><td>C2（Low C）</td><td>65.3 Hz</td><td></td><td>—</td><td>录音室</td><td><span class="verify">✅&#8202;双引擎一致</span></td></tr>
+<tr><td>爱你</td><td>现场</td><td>C2（Low C）</td><td>65.3 Hz</td><td>0.23s / HNR —dB</td><td>—</td><td>巡演现场</td><td><span class="verify">谐波列复核通过&#8202;谐波列复核通过</span></td></tr>
+<tr><td>鹅毛信</td><td>录音室</td><td>C2（Low C）</td><td>65.3 Hz</td><td>0.33s / HNR 6.2dB</td><td>D2 71.9 Hz / 时长待补<br><span class="verify">待复核（legacy&#8202;短读，未过 CREPE）</span><br><span class="verify">pYIN(v1)</span></td><td>录音室</td><td><span class="verify">已核验（严格口径复测）&#8202;已核验（严格口径复测）</span></td></tr>
+<tr><td>雪地里寄不出的求救信</td><td>现场 / 录音室</td><td>C2（Low C）</td><td>65.3 Hz</td><td>0.26s / HNR —dB</td><td>—</td><td>录音室、巡演现场（全曲口径）</td><td><span class="verify">谐波列复核通过（全曲口径对账）&#8202;谐波列复核通过（全曲口径对账）</span></td></tr>
+<tr><td>晚风暖暖</td><td>现场 / 录音室</td><td>C2（Low C）</td><td>65.3 Hz</td><td></td><td>—</td><td>录音室、巡演现场</td><td><span class="verify">⚪&#8202;待复核</span></td></tr>
+<tr><td>后会无期3.7手机渣画质</td><td>现场</td><td>C2（Low C）</td><td>65.4 Hz</td><td>0.39s / HNR —dB</td><td>—</td><td>巡演现场</td><td><span class="verify">人耳确认（听辨）&#8202;人耳确认（听辨）</span></td></tr>
+<tr><td>谁</td><td>现场</td><td>C2（Low C）</td><td>65.4 Hz</td><td>0.42s / HNR —dB</td><td>—</td><td>巡演现场、他人主导舞台</td><td><span class="verify">人耳确认（听辨）&#8202;人耳确认（听辨）</span></td></tr>
+<tr><td>山楂2</td><td>现场</td><td>C2（Low C）</td><td>65.5 Hz</td><td>0.23s / HNR —dB</td><td>—</td><td>巡演现场</td><td><span class="verify">人耳确认（听辨）&#8202;人耳确认（听辨）</span></td></tr>
+<tr><td>勿扰</td><td>现场</td><td>C2（Low C）</td><td>65.6 Hz</td><td>0.26s / HNR —dB</td><td>—</td><td>巡演现场（全曲口径）</td><td><span class="verify">谐波列复核通过（全曲口径对账）&#8202;谐波列复核通过（全曲口径对账）</span></td></tr>
+<tr><td>后会无期3.8手机渣画质</td><td>现场</td><td>C2（Low C）</td><td>65.6 Hz</td><td>0.67s / HNR —dB</td><td>—</td><td>巡演现场</td><td><span class="verify">人耳确认（听辨）&#8202;人耳确认（听辨）</span></td></tr>
+<tr><td>下潜</td><td>现场</td><td>C2（Low C）</td><td>65.7 Hz</td><td>0.21s / HNR 6.5dB</td><td>D2 71.9 Hz / 时长待补<br><span class="verify">待复核（legacy&#8202;短读，未过 CREPE）</span><br><span class="verify">pYIN(v1)</span></td><td>现场（待确认王晰原声）</td><td><span class="verify">已核验（严格口径复测）&#8202;已核验（严格口径复测）</span></td></tr>
+<tr><td>偏执</td><td>录音室</td><td>C2（Low C）</td><td>65.8 Hz</td><td></td><td>—</td><td>录音室、他人主导舞台</td><td><span class="verify">🟡&#8202;已取证</span></td></tr>
+<tr><td>美丽的草原我的家</td><td>现场</td><td>C2（Low C）</td><td>65.8 Hz</td><td></td><td>—</td><td>巡演现场、他人主导舞台</td><td><span class="verify">YIN_OK&#8202;YIN_OK</span></td></tr>
+<tr><td>哭砂</td><td>现场</td><td>C2（Low C）</td><td>66.0 Hz</td><td>0.26s / HNR —dB</td><td>—</td><td>巡演现场</td><td><span class="verify">谐波列复核通过&#8202;谐波列复核通过</span></td></tr>
+<tr><td>乌兰巴托的夜晚</td><td>录音室</td><td>C2（Low C）</td><td>66.3 Hz</td><td></td><td>—</td><td>录音室</td><td><span class="verify">✅&#8202;双引擎一致</span></td></tr>
+<tr><td>暗潮涌动</td><td>现场</td><td>C2（Low C）</td><td>67.3 Hz</td><td>0.23s / HNR —dB</td><td>—</td><td>巡演现场</td><td><span class="verify">谐波列复核通过&#8202;谐波列复核通过</span></td></tr>
+<tr><td>一生守候</td><td>现场</td><td>C#2</td><td>69.5 Hz</td><td>0.30s / HNR —dB</td><td>—</td><td>巡演现场、他人主导舞台</td><td><span class="verify">谐波列复核通过&#8202;谐波列复核通过</span></td></tr>
+<tr><td>渡荆门送别</td><td>央视</td><td>C#2</td><td>69.7 Hz</td><td>0.26s / HNR 5.9dB</td><td>B1 60.5 Hz / 时长待补<br><span class="verify">待复核（legacy&#8202;短读，未过 CREPE）</span><br><span class="verify">pYIN(v1)</span></td><td>央视《经典咏流传》</td><td><span class="verify">已核验（严格口径复测）&#8202;已核验（严格口径复测）</span></td></tr>
+<tr><td>茕茕</td><td>现场 / 录音室</td><td>D2</td><td>71.5 Hz</td><td>0.23s / HNR —dB</td><td>—</td><td>录音室、巡演现场</td><td><span class="verify">谐波列复核通过&#8202;谐波列复核通过</span></td></tr>
+<tr><td>小毛驴</td><td>现场</td><td>D2</td><td>72.6 Hz</td><td>0.23s / HNR —dB</td><td>—</td><td>巡演现场、他人主导舞台</td><td><span class="verify">谐波列复核通过&#8202;谐波列复核通过</span></td></tr>
+<tr><td>Autumn Leaves</td><td>现场</td><td>D2</td><td>73.0 Hz</td><td>0.53s / HNR —dB</td><td>—</td><td>巡演现场</td><td><span class="verify">谐波列复核通过&#8202;谐波列复核通过</span></td></tr>
+<tr><td>重游往昔</td><td>现场 / 录音室</td><td>D2</td><td>73.1 Hz</td><td></td><td>—</td><td>录音室、巡演现场</td><td><span class="verify">🟡&#8202;已取证</span></td></tr>
+<tr><td>当爱已成往事</td><td>现场 / 录音室</td><td>D2</td><td>73.2 Hz</td><td></td><td>—</td><td>录音室、巡演现场</td><td><span class="verify">✅&#8202;双引擎一致</span></td></tr>
+<tr><td>倒叙</td><td>现场 / 录音室</td><td>D2</td><td>73.4 Hz</td><td></td><td>—</td><td>录音室、巡演现场</td><td><span class="verify">🟡&#8202;已取证</span></td></tr>
+<tr><td>想游泳的星</td><td>录音室</td><td>D2</td><td>73.5 Hz</td><td>0.26s / HNR 6.4dB</td><td>D2 71.5 Hz / 时长待补<br><span class="verify">待复核（legacy&#8202;短读，未过 CREPE）</span><br><span class="verify">pYIN(v1)</span></td><td>录音室</td><td><span class="verify">已核验（严格口径复测）&#8202;已核验（严格口径复测）</span></td></tr>
+<tr><td>云一定知道</td><td>现场 / 录音室</td><td>D2</td><td>73.7 Hz</td><td>0.21s / HNR —dB</td><td>—</td><td>录音室、巡演现场</td><td><span class="verify">谐波列复核通过&#8202;谐波列复核通过</span></td></tr>
+<tr><td>南屏晚钟</td><td>录音室</td><td>D2</td><td>74.0 Hz</td><td></td><td>C#2 67.9 Hz / 时长待补<br><span class="verify">待复核（legacy&#8202;短读，未过 CREPE）</span><br><span class="verify">pYIN(v1)</span></td><td>录音室</td><td><span class="verify">✅&#8202;双引擎一致</span></td></tr>
+<tr><td>三巡上海全场</td><td>现场</td><td>D2</td><td>74.0 Hz</td><td>0.23s / HNR —dB</td><td>—</td><td>巡演现场</td><td><span class="verify">谐波列复核通过&#8202;谐波列复核通过</span></td></tr>
+<tr><td>我要你</td><td>现场</td><td>D2</td><td>74.0 Hz</td><td>0.21s / HNR —dB</td><td>—</td><td>巡演现场</td><td><span class="verify">谐波列复核通过&#8202;谐波列复核通过</span></td></tr>
+<tr><td>雾里</td><td>央视</td><td>D2</td><td>75.5 Hz</td><td></td><td>C2 64.5 Hz / 时长待补<br><span class="verify">待复核（legacy&#8202;短读，未过 CREPE）</span><br><span class="verify">pYIN(v1)</span></td><td>央视网络春晚（三人合唱）</td><td><span class="verify">YIN_OK&#8202;YIN_OK</span></td></tr>
+<tr><td>渔光曲</td><td>录音室</td><td>D#2</td><td>79.2 Hz</td><td>0.26s / HNR 8.1dB</td><td>—</td><td></td><td><span class="verify">已核验（人工复核）&#8202;已核验（人工复核）</span></td></tr>
+<tr><td>歌颂</td><td>现场 / 录音室</td><td>F2</td><td>85.3 Hz</td><td>0.56s / HNR —dB</td><td>—</td><td>录音室、巡演现场（全曲口径）</td><td><span class="verify">谐波列复核通过（全曲口径对账）&#8202;谐波列复核通过（全曲口径对账）</span></td></tr>
+<tr><td>向着太阳</td><td>录音室</td><td>G2</td><td>97.8 Hz</td><td>1.10s / HNR 9.7dB</td><td>B1 61.9 Hz / 时长待补<br><span class="verify">待复核（legacy&#8202;短读，未过 CREPE）</span><br><span class="verify">pYIN(v1)</span></td><td>VITAS×王晰合唱</td><td><span class="verify">已核验（人工复核）&#8202;已核验（人工复核）</span></td></tr>
+<tr><td>三巡长沙全场</td><td>现场</td><td>A2</td><td>108.4 Hz</td><td>0.81s / HNR —dB</td><td>—</td><td>巡演现场</td><td><span class="verify">谐波列复核通过&#8202;谐波列复核通过</span></td></tr>
+<tr><td>敕勒歌</td><td>现场</td><td>A#2</td><td>118.7 Hz</td><td>0.39s / HNR —dB</td><td>—</td><td>巡演现场</td><td><span class="verify">谐波列复核通过&#8202;谐波列复核通过</span></td></tr>
+</table>
+<p style="font-size:13px;color:#8a7f6d;margin-top:8px;">
+<strong>双标准（本页两列读数的区别）</strong>：<strong>稳定音</strong>＝过了稳健门槛的最低音（该音符本身 ≥0.2s、HNR ≥5dB、强度达标），是**唯一可作能力主张的口径**；<strong>触达音</strong>＝声音实际到过的最低 F0，必须带时长与引擎出处，<strong>只说明「到过」，不作能力依据</strong>（本轮复核显示短读 <0.12s 的触达读数假读率 55%）。<br><strong>复核状态</strong>：✅双引擎一致 ｜ 🟡已取证（谱列 + 四轨归属支持）｜ ⚪待复核（暂不作结论依据）。<br>
+<strong>⚪ 的展示政策（2026-09-10 定）</strong>：⚪ 值<strong>照常展示但三不许</strong>——不进入任何汇总计数、
+不进入跨版本统计、不进入对外引用的句子。上表「达 B1 / 达 C2」等计数与页首措辞均已按此口径扣除 ⚪。<br>
+另：本表「触达音」列的值多为 pYIN(v1) 历史读数，<strong>已全部转入待复核</strong>——显示但不参与任何计数与结论（新口径见上）。
+<p style="font-size:13px;color:#8a7f6d;margin-top:8px;">
+⚠️ <strong>交叉复核修正</strong>：《向着太阳》的最低音经 <strong>CREPE</strong>（CNN 音高估计）+ 六轨分离复核，
+原 YIN 读数（t=72.2s 的 D#2 78.1Hz）为 <strong>1/3 次谐波错误</strong>——该时刻人声实为 A#3（≈231Hz）。
+全曲最低人声为 <strong>G2 97.8Hz</strong>（t=33.4s，0.26s，HNR 9.7dB）。方法与本表其余曲目一致（同一套音符切分与稳健过滤）。
+</p>
+
+<h2>附二、现场低音复现（档案）</h2>
+<table>
+<tr><th>版本</th><th>最低稳定音</th><th>频率</th><th>时间点</th><th>素材</th><th>可信度</th><th>说明</th></tr>
+<tr><td>录音室版（MV）</td><td class="b1">B1</td><td>61.6 Hz</td><td>153.3s</td><td>BV1zG411f72T</td><td>高</td><td>官方音源 + 人声分离实测</td></tr>
+<tr><td>杭州站现场（4K 直拍）</td><td class="b1">C2</td><td>65.2 Hz</td><td>114.7s</td><td>BV1ArKxe7E8H</td><td>高</td><td>0.9s 台地；比录音室高 1 个半音；混音谐波列复核 + A3 触达候选 65.1Hz 双引擎一致</td></tr>
+<tr><td>四巡现场直拍</td><td class="b1">D2</td><td>74.9 Hz</td><td>237.3s</td><td>BV1Ab4y1g7Wj</td><td>中</td><td>手机直拍，音质受限</td></tr>
+<tr><td>武汉收官场</td><td class="b1">A2</td><td>111.6 Hz</td><td>35.7s</td><td>BV1iWtUefEkm</td><td>低</td><td>音频处理失真，仅作参考</td></tr>
+</table>
+<p class="sub" style="margin-top:0">口径：现场稳定音以杭州站实测 C2 为准（不写成「所有现场都能到该音级」）；另有多场次低音带读数落在 C2 一带（见第六节）；四巡直拍为手机录制、武汉收官场音频处理失真，仅作参考。</p>
+
+<h2>二、录音室专辑全量实测（72 曲）</h2>
+<p class="sub" style="margin:4px 0 10px">注：《渔光曲》的 B1 为原始读数；经严格复测（真 320k + M800 + 网易云交叉）未过稳定门槛，已降为触达级，现口径为 D#2 79.2Hz。</p>
+<img src="assets/voice/acoustic_id_card.png" alt="王晰声学身份证：72 首录音室曲目的实测音域图，横轴频率、纵轴专辑发行时间，标注 B1/Low C/E2/C4/C6 参考线；C5 以上存在伴唱/和声干扰风险">
+<div class="hl">
+<strong>七张录音室专辑 + EP《回望》共 72 首，全部完成人声分离 + 逐帧 F0 实测。</strong><br>
+最低稳定音 <strong class="b1">B1（61.5 Hz，《静止了的夜晚》）</strong>；
+最高稳定音 <strong>F5（706.0 Hz，《带着一颗好心去流浪》）</strong>；
+音域跨度中位 <strong>2.23 个八度</strong>（最大 3.41）。
+</div>
+<div class="card">
+<strong>📐 多维声学指标（全 72 曲中位值）</strong><br>
+· 音符内音高稳定性：<strong>7 音分</strong>（同一音内 F0 抖动，衡量长音「托得住」）<br>
+· 与十二平均律最近半音偏差：<strong>9 音分</strong>（<span style="color:#8a7f6d">仅作参考：流行录音常用非 A440 定音或后期微调，不能等同于"绝对音准"</span>）<br>
+· 颤音：<strong>5.12 Hz / 86 音分</strong>（专业常见 4.5–6.5 Hz / 50–150 音分）<br>
+· 咬字与跑动：音符密度 <strong>1.86 个/秒</strong>（含快速经过句）<br>
+· 声区分布（按时长加权）：低音区（&lt;C3）约 30%、中音区（C3–B3）约 61%、高音区（≥C4）约 9%
+</div>
+<h3 style="font-size:17px;margin-top:22px">专辑汇总</h3>
+<table>
+<tr><th>专辑</th><th>曲数</th><th>最低音*</th><th>出自</th><th>最高音 ⚠️</th><th>出自</th><th>平均跨度（八度）</th><th>该专辑最低音复核状态</th></tr>
+<tr><td>不说</td><td>8</td><td class="b1">C2</td><td>鹅毛信</td><td>F5</td><td>勿扰</td><td>2.59</td><td><span class="verify">⚪ 待复核</span></td></tr>
+<tr><td>重游往昔</td><td>8</td><td class="b1">B1</td><td>静止了的夜晚</td><td>None</td><td>茕茕</td><td>2.51</td><td><span class="verify">🟡 已取证</span></td></tr>
+<tr><td>X自选集</td><td>9</td><td class="b1">B1</td><td>多听有益</td><td>B4</td><td>不需要结果</td><td>2.21</td><td><span class="verify">✅ 双引擎一致</span></td></tr>
+<tr><td>歌颂</td><td>10</td><td class="b1">C2</td><td>雪地里寄不出的求救信</td><td>D#5</td><td>Come to Me</td><td>2.19</td><td><span class="verify">⚪ 待复核</span></td></tr>
+<tr><td>回望</td><td>3</td><td class="b1">D2</td><td>无人岛上</td><td>D5</td><td>不能靠近的朋友</td><td>2.02</td><td><span class="verify">⚪ 未复核</span></td></tr>
+<tr><td>Low C的诱惑</td><td>12</td><td class="b1">B1</td><td>渔光曲</td><td>E5</td><td>当爱已成往事</td><td>2.00</td><td><span class="verify">🟡 已取证</span></td></tr>
+<tr><td>B面图景</td><td>10</td><td class="b1">B1</td><td>知晓</td><td>None</td><td>分岔</td><td>1.91</td><td><span class="verify">🟡 已取证</span></td></tr>
+<tr><td>Low C的诱惑Ⅱ</td><td>12</td><td class="b1">C2</td><td>乌兰巴托的夜晚</td><td>None</td><td>几多愁</td><td>1.78</td><td><span class="verify">✅ 双引擎一致</span></td></tr>
+</table>
+<details style="margin-top:18px">
+<summary style="cursor:pointer;font-weight:600;color:#a8323d">📋 展开逐曲明细（72 首）</summary>
+<table style="font-size:13px">
+<tr><th>专辑</th><th>曲目</th><th>最低音</th><th>Hz</th><th>最高音</th><th>Hz</th><th>跨度</th><th>音符</th><th>密度</th><th>稳定性</th><th>颤音</th><th>复核状态</th></tr>
+<tr><td>B面图景</td><td>知晓</td><td class="b1">B1</td><td>61.9</td><td>E4</td><td>330</td><td>2.41</td><td>418</td><td>1.59</td><td>7</td><td>5.0/75</td><td><span class="verify">🟡 已取证</span></td></tr>
+<tr><td>B面图景</td><td>倒叙</td><td class="b1">D2</td><td>73.4</td><td>D4</td><td>290</td><td>1.98</td><td>458</td><td>2.27</td><td>7</td><td>5.1/86</td><td><span class="verify">🟡 已取证</span></td></tr>
+<tr><td>B面图景</td><td>哑光</td><td class="b1">E2</td><td>81.9</td><td>C4</td><td>262</td><td>1.68</td><td>518</td><td>2.04</td><td>7</td><td>4.8/77</td><td><span class="verify">⚪ 未复核</span></td></tr>
+<tr><td>B面图景</td><td>悬念</td><td class="b1">E2</td><td>82.7</td><td>C#4</td><td>284</td><td>1.78</td><td>493</td><td>2.41</td><td>8</td><td>5.4/89</td><td><span class="verify">⚪ 未复核</span></td></tr>
+<tr><td>B面图景</td><td>分岔</td><td class="b1">F2</td><td>86.2</td><td>None</td><td>—</td><td>—</td><td>490</td><td>2.01</td><td>8</td><td>5.1/99</td><td><span class="verify">⚪ 未复核</span></td></tr>
+<tr><td>B面图景</td><td>玩笑</td><td class="b1">F#2</td><td>90.9</td><td>E4</td><td>327</td><td>1.85</td><td>349</td><td>2.14</td><td>8</td><td>5.0/79</td><td><span class="verify">⚪ 未复核</span></td></tr>
+<tr><td>B面图景</td><td>惑许</td><td class="b1">F#2</td><td>91.0</td><td>None</td><td>—</td><td>—</td><td>470</td><td>2.50</td><td>8</td><td>5.1/91</td><td><span class="verify">✅ 双引擎一致</span></td></tr>
+<tr><td>B面图景</td><td>游离</td><td class="b1">F#2</td><td>91.2</td><td>D4</td><td>296</td><td>1.70</td><td>658</td><td>2.25</td><td>8</td><td>5.1/94</td><td><span class="verify">⚪ 未复核</span></td></tr>
+<tr><td>B面图景</td><td>时空</td><td class="b1">F#2</td><td>91.3</td><td>C#4</td><td>277</td><td>1.60</td><td>572</td><td>2.38</td><td>8</td><td>4.8/79</td><td><span class="verify">✅ 双引擎一致</span></td></tr>
+<tr><td>B面图景</td><td>轻信</td><td class="b1">A2</td><td>111.3</td><td>C5</td><td>526</td><td>2.24</td><td>398</td><td>2.30</td><td>7</td><td>5.4/75</td><td><span class="verify">✅ 双引擎一致</span></td></tr>
+<tr><td>Low C的诱惑</td><td>渔光曲</td><td class="b1">B1</td><td>61.7</td><td>F#3</td><td>187</td><td>1.60</td><td>398</td><td>1.67</td><td>8</td><td>5.4/92</td><td><span class="verify">🟡 已取证</span></td></tr>
+<tr><td>Low C的诱惑</td><td>忘不了</td><td class="b1">C2</td><td>65.3</td><td>D4</td><td>292</td><td>2.16</td><td>321</td><td>1.20</td><td>5</td><td>5.3/89</td><td><span class="verify">✅ 双引擎一致</span></td></tr>
+<tr><td>Low C的诱惑</td><td>夜半歌声</td><td class="b1">D2</td><td>72.3</td><td>A3</td><td>221</td><td>1.61</td><td>328</td><td>1.72</td><td>8</td><td>5.2/115</td><td><span class="verify">✅ 双引擎一致</span></td></tr>
+<tr><td>Low C的诱惑</td><td>爱情</td><td class="b1">D2</td><td>72.3</td><td>G4</td><td>381</td><td>2.40</td><td>472</td><td>1.75</td><td>9</td><td>5.4/93</td><td><span class="verify">⚪ 未复核</span></td></tr>
+<tr><td>Low C的诱惑</td><td>千言万语</td><td class="b1">D2</td><td>73.0</td><td>A3</td><td>221</td><td>1.60</td><td>411</td><td>1.91</td><td>6</td><td>5.4/86</td><td><span class="verify">✅ 双引擎一致</span></td></tr>
+<tr><td>Low C的诱惑</td><td>当爱已成往事</td><td class="b1">D2</td><td>73.2</td><td>E5</td><td>642</td><td>3.13</td><td>585</td><td>1.83</td><td>6</td><td>5.1/70</td><td><span class="verify">✅ 双引擎一致</span></td></tr>
+<tr><td>Low C的诱惑</td><td>绿岛小夜曲</td><td class="b1">D2</td><td>73.2</td><td>D4</td><td>289</td><td>1.98</td><td>426</td><td>2.03</td><td>6</td><td>5.6/83</td><td><span class="verify">⚪ 未复核</span></td></tr>
+<tr><td>Low C的诱惑</td><td>南屏晚钟</td><td class="b1">D#2</td><td>76.9</td><td>D#4</td><td>311</td><td>2.02</td><td>571</td><td>2.56</td><td>7</td><td>5.1/83</td><td><span class="verify">✅ 双引擎一致</span></td></tr>
+<tr><td>Low C的诱惑</td><td>我的心里只有你没有他</td><td class="b1">D#2</td><td>77.2</td><td>F4</td><td>359</td><td>2.22</td><td>375</td><td>2.04</td><td>5</td><td>5.1/93</td><td><span class="verify">⚪ 未复核</span></td></tr>
+<tr><td>Low C的诱惑</td><td>至少还有你</td><td class="b1">E2</td><td>82.2</td><td>G4</td><td>396</td><td>2.27</td><td>564</td><td>2.00</td><td>6</td><td>5.2/79</td><td><span class="verify">⚪ 未复核</span></td></tr>
+<tr><td>Low C的诱惑</td><td>晚风</td><td class="b1">F2</td><td>85.6</td><td>D4</td><td>293</td><td>1.78</td><td>405</td><td>1.51</td><td>6</td><td>5.4/75</td><td><span class="verify">⚪ 未复核</span></td></tr>
+<tr><td>Low C的诱惑</td><td>再回首</td><td class="b1">F2</td><td>86.9</td><td>G3</td><td>196</td><td>1.18</td><td>419</td><td>1.93</td><td>9</td><td>5.4/112</td><td><span class="verify">⚪ 未复核</span></td></tr>
+<tr><td>Low C的诱惑Ⅱ</td><td>乌兰巴托的夜晚</td><td class="b1">C2</td><td>66.3</td><td>G3</td><td>196</td><td>1.57</td><td>377</td><td>1.35</td><td>8</td><td>5.4/96</td><td><span class="verify">✅ 双引擎一致</span></td></tr>
+<tr><td>Low C的诱惑Ⅱ</td><td>贝加尔湖畔</td><td class="b1">C#2</td><td>68.5</td><td>A3</td><td>220</td><td>1.68</td><td>386</td><td>1.81</td><td>8</td><td>5.6/109</td><td><span class="verify">⚪ 未复核</span></td></tr>
+<tr><td>Low C的诱惑Ⅱ</td><td>葬心</td><td class="b1">C#2</td><td>68.9</td><td>None</td><td>—</td><td>—</td><td>438</td><td>1.37</td><td>9</td><td>5.4/90</td><td><span class="verify">✅ 双引擎一致</span></td></tr>
+<tr><td>Low C的诱惑Ⅱ</td><td>几多愁</td><td class="b1">C#2</td><td>69.5</td><td>None</td><td>—</td><td>—</td><td>471</td><td>2.01</td><td>6</td><td>5.1/82</td><td><span class="verify">⚪ 未复核</span></td></tr>
+<tr><td>Low C的诱惑Ⅱ</td><td>月圆花好</td><td class="b1">D2</td><td>72.1</td><td>A3</td><td>218</td><td>1.60</td><td>458</td><td>2.20</td><td>7</td><td>5.1/93</td><td><span class="verify">✅ 双引擎一致</span></td></tr>
+<tr><td>Low C的诱惑Ⅱ</td><td>月光</td><td class="b1">D2</td><td>72.2</td><td>None</td><td>—</td><td>—</td><td>679</td><td>2.10</td><td>6</td><td>5.4/89</td><td><span class="verify">⚪ 未复核</span></td></tr>
+<tr><td>Low C的诱惑Ⅱ</td><td>如梦令</td><td class="b1">D2</td><td>72.6</td><td>None</td><td>—</td><td>—</td><td>448</td><td>1.86</td><td>8</td><td>5.2/98</td><td><span class="verify">⚪ 未复核</span></td></tr>
+<tr><td>Low C的诱惑Ⅱ</td><td>他不爱我</td><td class="b1">D2</td><td>73.5</td><td>A3</td><td>220</td><td>1.58</td><td>428</td><td>1.86</td><td>7</td><td>5.6/103</td><td><span class="verify">✅ 双引擎一致</span></td></tr>
+<tr><td>Low C的诱惑Ⅱ</td><td>重庆野玫瑰</td><td class="b1">D#2</td><td>76.8</td><td>G3</td><td>196</td><td>1.35</td><td>410</td><td>1.56</td><td>8</td><td>5.1/89</td><td><span class="verify">⚪ 未复核</span></td></tr>
+<tr><td>Low C的诱惑Ⅱ</td><td>叶塞尼亚</td><td class="b1">D#2</td><td>77.6</td><td>G4</td><td>393</td><td>2.34</td><td>377</td><td>1.42</td><td>7</td><td>5.1/89</td><td><span class="verify">⚪ 未复核</span></td></tr>
+<tr><td>Low C的诱惑Ⅱ</td><td>微风细雨</td><td class="b1">E2</td><td>81.6</td><td>None</td><td>—</td><td>—</td><td>401</td><td>1.91</td><td>6</td><td>5.1/67</td><td><span class="verify">⚪ 未复核</span></td></tr>
+<tr><td>Low C的诱惑Ⅱ</td><td>多年以后</td><td class="b1">F2</td><td>86.7</td><td>A4</td><td>431</td><td>2.31</td><td>716</td><td>2.11</td><td>8</td><td>5.4/87</td><td><span class="verify">🟡 已取证</span></td></tr>
+<tr><td>X自选集</td><td>多听有益</td><td class="b1">B1</td><td>61.7</td><td>B4</td><td>484</td><td>2.97</td><td>352</td><td>1.43</td><td>5</td><td>5.1/63</td><td><span class="verify">✅ 双引擎一致</span></td></tr>
+<tr><td>X自选集</td><td>Crystal Store</td><td class="b1">D#2</td><td>77.8</td><td>A4</td><td>434</td><td>2.48</td><td>335</td><td>1.64</td><td>8</td><td>4.8/73</td><td><span class="verify">⚪ 未复核</span></td></tr>
+<tr><td>X自选集</td><td>小河</td><td class="b1">E2</td><td>81.9</td><td>C4</td><td>262</td><td>1.68</td><td>473</td><td>2.06</td><td>7</td><td>5.4/115</td><td><span class="verify">⚪ 未复核</span></td></tr>
+<tr><td>X自选集</td><td>猫模狗样</td><td class="b1">E2</td><td>82.3</td><td>F#4</td><td>369</td><td>2.17</td><td>392</td><td>1.75</td><td>5</td><td>5.1/82</td><td><span class="verify">⚪ 未复核</span></td></tr>
+<tr><td>X自选集</td><td>微醺23点08分</td><td class="b1">F2</td><td>86.6</td><td>C4</td><td>262</td><td>1.59</td><td>388</td><td>2.00</td><td>6</td><td>4.8/63</td><td><span class="verify">⚪ 未复核</span></td></tr>
+<tr><td>X自选集</td><td>朝凤</td><td class="b1">F2</td><td>87.4</td><td>G#4</td><td>414</td><td>2.24</td><td>485</td><td>2.09</td><td>6</td><td>5.1/77</td><td><span class="verify">⚪ 未复核</span></td></tr>
+<tr><td>X自选集</td><td>是你</td><td class="b1">F2</td><td>87.8</td><td>A#4</td><td>463</td><td>2.40</td><td>487</td><td>1.85</td><td>6</td><td>5.1/73</td><td><span class="verify">⚪ 未复核</span></td></tr>
+<tr><td>X自选集</td><td>不需要结果</td><td class="b1">F2</td><td>88.0</td><td>B4</td><td>493</td><td>2.49</td><td>447</td><td>1.85</td><td>8</td><td>5.3/82</td><td><span class="verify">⚪ 未复核</span></td></tr>
+<tr><td>X自选集</td><td>偏偏</td><td class="b1">F#2</td><td>92.4</td><td>E4</td><td>330</td><td>1.84</td><td>419</td><td>1.85</td><td>6</td><td>5.3/84</td><td><span class="verify">⚪ 未复核</span></td></tr>
+<tr><td>不说</td><td>鹅毛信</td><td class="b1">C2</td><td>65.3</td><td>F4</td><td>348</td><td>2.42</td><td>315</td><td>1.47</td><td>7</td><td>4.8/73</td><td><span class="verify">⚪ 待复核</span></td></tr>
+<tr><td>不说</td><td>勿扰</td><td class="b1">C2</td><td>65.6</td><td>F5</td><td>700</td><td>3.41</td><td>347</td><td>1.30</td><td>7</td><td>4.8/79</td><td><span class="verify">⚪ 待复核</span></td></tr>
+<tr><td>不说</td><td>住口</td><td class="b1">C#2</td><td>69.4</td><td>F#4</td><td>368</td><td>2.41</td><td>464</td><td>2.30</td><td>6</td><td>5.0/80</td><td><span class="verify">⚪ 未复核</span></td></tr>
+<tr><td>不说</td><td>在路上</td><td class="b1">D#2</td><td>77.3</td><td>E5</td><td>664</td><td>3.10</td><td>338</td><td>1.86</td><td>5</td><td>4.9/66</td><td><span class="verify">✅ 双引擎一致</span></td></tr>
+<tr><td>不说</td><td>无尽的夜里</td><td class="b1">D#2</td><td>77.6</td><td>F#4</td><td>375</td><td>2.27</td><td>434</td><td>1.86</td><td>4</td><td>4.8/86</td><td><span class="verify">⚪ 待复核</span></td></tr>
+<tr><td>不说</td><td>祝我们随遇而安</td><td class="b1">F2</td><td>85.4</td><td>A4</td><td>441</td><td>2.37</td><td>586</td><td>2.37</td><td>9</td><td>5.1/101</td><td><span class="verify">⚪ 未复核</span></td></tr>
+<tr><td>不说</td><td>雷美替胺</td><td class="b1">F#2</td><td>94.1</td><td>B4</td><td>493</td><td>2.39</td><td>473</td><td>1.86</td><td>8</td><td>5.1/90</td><td><span class="verify">⚪ 未复核</span></td></tr>
+<tr><td>不说</td><td>明白</td><td class="b1">G#2</td><td>102.1</td><td>C5</td><td>522</td><td>2.36</td><td>467</td><td>2.18</td><td>6</td><td>5.4/76</td><td><span class="verify">⚪ 未复核</span></td></tr>
+<tr><td>回望</td><td>无人岛上</td><td class="b1">D2</td><td>75.4</td><td>B3</td><td>249</td><td>1.72</td><td>484</td><td>2.00</td><td>10</td><td>5.1/100</td><td><span class="verify">⚪ 未复核</span></td></tr>
+<tr><td>回望</td><td>不能靠近的朋友</td><td class="b1">G2</td><td>96.8</td><td>D5</td><td>586</td><td>2.60</td><td>610</td><td>1.76</td><td>7</td><td>4.8/68</td><td><span class="verify">⚪ 未复核</span></td></tr>
+<tr><td>回望</td><td>微光之名</td><td class="b1">A2</td><td>110.5</td><td>F#4</td><td>368</td><td>1.74</td><td>507</td><td>2.31</td><td>8</td><td>5.1/81</td><td><span class="verify">⚪ 未复核</span></td></tr>
+<tr><td>歌颂</td><td>雪地里寄不出的求救信</td><td class="b1">C2</td><td>65.3</td><td>E4</td><td>331</td><td>2.34</td><td>456</td><td>1.88</td><td>7</td><td>5.1/78</td><td><span class="verify">⚪ 待复核</span></td></tr>
+<tr><td>歌颂</td><td>偏执</td><td class="b1">C2</td><td>65.8</td><td>B4</td><td>494</td><td>2.91</td><td>446</td><td>1.88</td><td>5</td><td>5.4/77</td><td><span class="verify">🟡 已取证</span></td></tr>
+<tr><td>歌颂</td><td>云一定知道</td><td class="b1">D#2</td><td>75.7</td><td>A#4</td><td>468</td><td>2.63</td><td>439</td><td>1.52</td><td>7</td><td>5.1/80</td><td><span class="verify">⚪ 未复核</span></td></tr>
+<tr><td>歌颂</td><td>Come to Me</td><td class="b1">E2</td><td>83.8</td><td>D#5</td><td>623</td><td>2.89</td><td>385</td><td>1.43</td><td>9</td><td>5.3/88</td><td><span class="verify">✅ 双引擎一致</span></td></tr>
+<tr><td>歌颂</td><td>歌颂</td><td class="b1">F2</td><td>85.3</td><td>D5</td><td>590</td><td>2.79</td><td>408</td><td>1.89</td><td>8</td><td>5.3/94</td><td><span class="verify">⚪ 未复核</span></td></tr>
+<tr><td>歌颂</td><td>你</td><td class="b1">F2</td><td>86.1</td><td>D#4</td><td>318</td><td>1.88</td><td>426</td><td>1.61</td><td>8</td><td>5.2/87</td><td><span class="verify">✅ 双引擎一致</span></td></tr>
+<tr><td>歌颂</td><td>怂</td><td class="b1">F2</td><td>88.2</td><td>F4</td><td>346</td><td>1.97</td><td>607</td><td>2.22</td><td>7</td><td>5.1/91</td><td><span class="verify">⚪ 未复核</span></td></tr>
+<tr><td>歌颂</td><td>王牌就是我</td><td class="b1">G2</td><td>97.5</td><td>G4</td><td>398</td><td>2.03</td><td>371</td><td>1.58</td><td>6</td><td>5.2/91</td><td><span class="verify">⚪ 未复核</span></td></tr>
+<tr><td>歌颂</td><td>等一等昨天</td><td class="b1">A#2</td><td>116.1</td><td>D#4</td><td>309</td><td>1.41</td><td>526</td><td>1.91</td><td>5</td><td>5.2/79</td><td><span class="verify">⚪ 未复核</span></td></tr>
+<tr><td>歌颂</td><td>双鱼</td><td class="b1">B2</td><td>125.2</td><td>C4</td><td>263</td><td>1.07</td><td>455</td><td>1.65</td><td>7</td><td>5.4/87</td><td><span class="verify">⚪ 未复核</span></td></tr>
+<tr><td>重游往昔</td><td>静止了的夜晚</td><td class="b1">B1</td><td>61.5</td><td>D4</td><td>294</td><td>2.26</td><td>571</td><td>2.21</td><td>9</td><td>5.1/99</td><td><span class="verify">🟡 已取证</span></td></tr>
+<tr><td>重游往昔</td><td>晚风暖暖</td><td class="b1">C2</td><td>65.3</td><td>C4</td><td>264</td><td>2.01</td><td>636</td><td>2.31</td><td>7</td><td>5.0/86</td><td><span class="verify">⚪ 待复核</span></td></tr>
+<tr><td>重游往昔</td><td>下沉</td><td class="b1">C#2</td><td>69.2</td><td>E4</td><td>334</td><td>2.27</td><td>240</td><td>1.08</td><td>10</td><td>5.0/104</td><td><span class="verify">⚪ 未复核</span></td></tr>
+<tr><td>重游往昔</td><td>重游往昔</td><td class="b1">D2</td><td>73.1</td><td>B4</td><td>495</td><td>2.76</td><td>405</td><td>1.80</td><td>9</td><td>5.1/86</td><td><span class="verify">🟡 已取证</span></td></tr>
+<tr><td>重游往昔</td><td>茕茕</td><td class="b1">D2</td><td>73.4</td><td>None</td><td>—</td><td>—</td><td>335</td><td>1.72</td><td>9</td><td>5.2/102</td><td><span class="verify">⚪ 未复核</span></td></tr>
+<tr><td>重游往昔</td><td>你要忘了我</td><td class="b1">E2</td><td>81.4</td><td>C5</td><td>525</td><td>2.69</td><td>454</td><td>1.71</td><td>8</td><td>5.4/86</td><td><span class="verify">⚪ 未复核</span></td></tr>
+<tr><td>重游往昔</td><td>好好说再见</td><td class="b1">F#2</td><td>90.1</td><td>D5</td><td>579</td><td>2.69</td><td>512</td><td>1.78</td><td>8</td><td>5.2/81</td><td><span class="verify">⚪ 未复核</span></td></tr>
+<tr><td>重游往昔</td><td>带着一颗好心去流浪</td><td class="b1">G2</td><td>96.9</td><td>F5</td><td>706</td><td>2.86</td><td>518</td><td>1.85</td><td>7</td><td>5.2/73</td><td><span class="verify">⚪ 未复核</span></td></tr>
+</table>
+</details>
+<p style="font-size:13px;color:#8a7f6d;margin-top:8px">
+<strong>复核状态</strong>：✅双引擎一致 ｜ 🟡已取证（谱列解释度 + 四轨归属/谱图支持）｜ ⚪待复核（暂不作结论依据）。
+⚪ 值<strong>展示但三不许</strong>：不进汇总计数、不进跨版本统计、不进对外引用句——本页"最低稳定音 B1"等计数只统计 ✅/🟡。
+本表状态由 A3 终裁（CREPE 多配置稳健性 + 谱列解释度 + 四轨归属）派生，逐曲明细同步标注。</p>
+<div class="method" style="margin-top:16px">
+<strong>方法与边界：</strong>QQ音乐官方音源（<strong>音源码率以审计为准</strong>：2026-09-10 审计显示专辑层实测平均码率 128kbps，真 320k 音源升级重跑进行中）→ demucs(htdemucs) 人声分离 → 逐帧 F0（自研 numpy YIN，fmin=55/fmax=1100/frame=2048/hop=512）→ 音符切分（稳定段 ≥80ms、抖动 &lt;0.6 半音）→ 多维指标。
+稳健过滤：剔除时长 &lt;0.15s、谐噪比 &lt;5dB、强度低于中位 25dB 的伪音符；极值音级需累计 ≥0.3s 才计入。<br>
+<strong>⚠️ 高音侧说明：</strong>部分曲目的最高音来自和声/伴唱层（人声轨含所有演唱声部），已在报告中标出时间点供人工听辨；低音侧结论不受此影响。
+</div>
+
+<h2>三、情境对比：他主导时 vs 他人主导时</h2>
+<!-- NOTE-CMP-VOCAL:START（归档提示，勿手改）-->
+<div style="margin:8px 0;padding:8px 14px;background:#faf6ee;border-left:3px solid #b8912e;border-radius:6px;font-size:13px;color:#6b5b3a">📌 <strong>内容已归档</strong>：与他人对照（同管线同口径）的最新版本见 vocal.html。<em>本页表格一律保留为完整快照，不删内容。</em></div>
+<!-- NOTE-CMP-VOCAL:END -->
+<img src="assets/voice/context_compare.png" alt="王晰主导（录音室专辑 72 首）与他人主导（综艺/晚会/商演/饭拍 32 个舞台）六项声学指标箱线图对比">
+<div class="hl">
+<strong>⚠️ 注意：</strong>「最低稳定音」的组间差异 <strong>不显著</strong>（p=0.846）——两组在低音能力上没有统计意义上的差别。<br>
+稳健的差异在<strong>「使用模式」而非「能力极限」</strong>：高音区（≥C4）占比 <strong>10% → 20%（曲目中位）</strong>、
+低音区（&lt;C3）占比 <strong>14% → 11%（曲目中位）</strong>、
+最高稳定音中位 <strong>F#4 → E5</strong>、跨度 <strong>2.35 → 2.95 个八度</strong>。
+<span style="color:#8a7f6d">（此处均为「逐曲中位」口径；他人主导组的「全库加权均值」另见 <a href="/stage.html">舞台实测页</a>，两者统计对象不同，不可混读。）</span>
+（逐条明细见 <a href="/stage.html">🎤 他人主导现场实测</a>）
+</div>
+<table>
+<tr><th>指标</th><th>王晰主导（中位）</th><th>他人主导（中位）</th><th>差值</th><th>p 值</th><th>效应量 r</th></tr>
+<tr><td>最低稳定音（MIDI，越大越高）</td><td>40.60</td><td>39.90</td><td>-0.70</td><td>0.846</td><td>-0.02</td></tr>
+<tr><td>最高稳定音（MIDI）</td><td>70.00</td><td><b>76.10</b></td><td>+6.10</td><td>0.000</td><td>+0.43</td></tr>
+<tr><td>音域跨度（八度）</td><td>2.35</td><td><b>2.95</b></td><td>+0.60</td><td>0.000</td><td>+0.39</td></tr>
+<tr><td>音符内稳定性（音分，越小越稳）</td><td>6.40</td><td><b>5.60</b></td><td>-0.80</td><td>0.024</td><td>-0.24</td></tr>
+<tr><td>颤音速率（Hz）</td><td>5.13</td><td>5.07</td><td>-0.07</td><td>0.381</td><td>-0.09</td></tr>
+<tr><td>颤音幅度（音分）</td><td>80.50</td><td><b>73.00</b></td><td>-7.50</td><td>0.004</td><td>-0.31</td></tr>
+<tr><td>音符密度（个/秒）</td><td>1.79</td><td><b>1.63</b></td><td>-0.16</td><td>0.032</td><td>-0.23</td></tr>
+<tr><td>低音区占比(&lt;C3)</td><td>0.14</td><td><b>0.11</b></td><td>-0.03</td><td>0.011</td><td>-0.28</td></tr>
+<tr><td>中音区占比(C3–B3)</td><td>0.66</td><td>0.66</td><td>+0.00</td><td>0.339</td><td>-0.10</td></tr>
+<tr><td>高音区占比(≥C4)</td><td>0.10</td><td><b>0.20</b></td><td>+0.11</td><td>0.000</td><td>+0.41</td></tr>
+<tr><td>中位音符时长（秒）</td><td>0.21</td><td>0.19</td><td>-0.02</td><td>0.385</td><td>-0.09</td></tr>
+</table>
+<div class="method">
+<strong>怎么读：</strong>① 颤音速率 <strong>5.13 → 5.07 Hz（p=0.441，无显著差异）</strong>——
+跨情境基本不动，可视作极具辨识度的演唱习惯特征（<em>属演唱习惯，不作生物特征解读</em>）；<br>
+② 低音区使用时长占比下降、高音区占比上升：这是<b>曲目库与舞台使用模式带来的客观结果，多重因素叠加</b>（选曲、编配、调性、播出条件、伴唱等），
+不宜简化为单一因果；<br>
+③ <strong>已剔除合唱/对唱做敏感性检验，核心差异依然稳健</strong>；但 B 组为现场/电视音轨（可能含修音、伴唱、观众噪声），
+<b>稳定性更高不等于「现场唱得更准」</b>；<br>
+④ 两组曲目不同，差异同时包含曲目与使用方式，<b>不做单曲级因果或能力排名</b>。
+</div>
+
+<h2>四、低音区动态范围实测（7.1）</h2>
+<p style="font-size:13px;color:#8a7f6d;margin:2px 0 8px">
+测量对象为<strong>已过复核门槛的音级</strong>（A1/A#1 未复核，<strong>不进入本表</strong>）。
+方法：复用本地已测素材的人声分离轨逐音符短时 RMS（dBFS），按音级聚合该音级在全部素材中的<strong>每一次出现</strong>，
+取 <strong>P5 / P95</strong> 稳健分位作最弱（pp）/最强（mf）端点，动态范围 = mf − pp。
+此口径是「同一音级在不同语境下的音量跨度」，<strong>不是单音的教科书 pp/mf</strong>；n&lt;3 的音级标「样本不足」，不作对外结论。</p>
+<table>
+<tr><th>音级</th><th>频率</th><th>最弱 P5(dBFS)</th><th>最强 P95(dBFS)</th><th>动态范围(dB)</th><th>出现次数 n</th><th>曲目数</th><th>状态</th></tr>
+<tr><td>B1</td><td>—</td><td>-22.0</td><td>-10.6</td><td><b>11.4</b></td><td>8</td><td>5</td><td>已实测</td></tr>
+<tr><td>C2</td><td>—</td><td>-35.0</td><td>-13.7</td><td><b>21.3</b></td><td>38</td><td>16</td><td>已实测</td></tr>
+<tr><td>C#2</td><td>—</td><td>-31.6</td><td>-15.9</td><td><b>15.7</b></td><td>35</td><td>16</td><td>已实测</td></tr>
+<tr><td>D2</td><td>—</td><td>-31.1</td><td>-14.7</td><td><b>16.4</b></td><td>106</td><td>43</td><td>已实测</td></tr>
+<tr><td>D#2</td><td>—</td><td>-29.9</td><td>-11.0</td><td><b>18.9</b></td><td>75</td><td>32</td><td>已实测</td></tr>
+<tr><td>E2</td><td>—</td><td>-32.4</td><td>-13.4</td><td><b>19.0</b></td><td>123</td><td>44</td><td>已实测</td></tr>
+</table>
+<p style="font-size:13px;color:#8a7f6d;margin-top:6px">
+数据源：<code>data/archive_dynamic_range.json</code>（本机 <code>音域分析/低音区动态范围.py</code> 生成，幂等可复算）。
+样本来源为录音室专辑层与舞台对照层的已测素材；未复核读数（含 A1 类）在采集阶段即被排除。</p>
+
+<h2>附三、录音室 vs 现场：同区复现（档案）</h2>
+<!-- NOTE-SVL-LIVE:START（归档提示，勿手改）-->
+<div style="margin:8px 0;padding:8px 14px;background:#faf6ee;border-left:3px solid #b8912e;border-radius:6px;font-size:13px;color:#6b5b3a">📌 <strong>内容已归档</strong>：现场 vs 录音室对照的最新版本见 live.html。<em>本页表格一律保留为完整快照，不删内容。</em></div>
+<!-- NOTE-SVL-LIVE:END -->
+<img src="assets/voice/studio_vs_live.png" alt="录音室vs现场对比">
+<div class="hl">
+<strong>① 稳定音（能力口径）</strong>：多听有益 录音室版最低
+<strong class="b1">B1（61.6Hz）</strong>，
+现场版（四巡｜北京 2023-11-12（BV1kN4y1D7U8））最低
+<strong class="b1">C2（65.3Hz）</strong>
+——相差 1.0 个半音，同一低音区两种语境都能复现。<br>
+<strong>② 触达音（实际到过的更低读数，<strong>不作能力上限</strong>）</strong>：录音室 MV 念诵段
+<strong class="b1">G#1（51.9Hz）</strong>@ 80.0s
+（录音室 MV（BV1zG411f72T）念诵段；本站混音带限自相关 + 外部耳测视频（BV16LxczHEYA）独立同结论；⚠️ 低音成分归属未定（人声/低音乐器），仅记触达、不作能力上限）；
+现场念诵段 <strong class="b1">A1（56.5Hz）</strong>—四巡｜北京（王晰本人号直拍 BV1Ab4y1g7Wj） 55.5s 处、持续 2.0s（伴奏安静窗口；经听辨认定本人现场人声在场）；<strong class="b1">A1（54.3Hz）</strong>—四巡｜杭州（BV1ArKxe7E8H） 57.8s 处、持续 1.0s（伴奏安静窗口；经听辨认定本人现场人声在场）。<span style="color:#8a7f6d">以上 A1 读数均为<strong>低音带读数／触达音</strong>口径，<strong>未复核、不作能力依据</strong>，不进汇总计数、不进对外引用句。</span><br>
+<strong>③ 现场 C2 一带可复现</strong>（低音带读数，非稳定音口径）——见下表。
+</div>
+<table style="margin-top:8px">
+<tr><th>场次</th><th>素材</th><th>时间点</th><th>低音带读数</th><th>持续</th></tr>
+<tr><td>四巡｜北京（王晰本人号直拍）</td><td>BV1Ab4y1g7Wj</td><td>120.8s</td><td class="b1">64.9 Hz</td><td>1.25s</td></tr>
+<tr><td>五巡｜临平 2025</td><td>BV1ESYs6QEeV</td><td>98.3s</td><td class="b1">64.6 Hz</td><td>0.75s</td></tr>
+<tr><td>四巡｜北京 2023-11-12</td><td>BV15c411X71m</td><td>57.5s</td><td class="b1">64.6 Hz</td><td>0.75s</td></tr>
+<tr><td>四巡｜北京 2023-11-12</td><td>BV1Ja4y1S7eN</td><td>127.5s</td><td class="b1">65.2 Hz</td><td>0.50s</td></tr>
+<tr><td>四巡｜北京 2023-11-12</td><td>BV1kN4y1D7U8</td><td>162.5s</td><td class="b1">65.3 Hz</td><td>1.00s</td></tr>
+<tr><td>四巡｜杭州 2024</td><td>BV1ArKxe7E8H</td><td>54.3s</td><td class="b1">65.4 Hz</td><td>1.25s</td></tr>
+<tr><td>微博｜户外 2025-08-30</td><td>（微博视频）</td><td>68.5s</td><td class="b1">66.7 Hz</td><td>0.75s</td></tr>
+</table>
+<p class="sub" style="margin-top:4px">上表为「低音带读数」（把 50–80Hz 单独带限后每秒测一次的中位值），
+说明 <strong>C2 一带在现场是可复现的</strong>——素材含本人号直拍、四巡北京同场多机位、临平、杭州与微博户外，覆盖 2023–2025 三个年度。</p>
+<p class="sub" style="margin-top:6px">⚠️ 口径（三层口径：① 稳定音＝标准口径（音符 ≥0.2s、HNR≥5dB、混音谐波列复核）；② 触达音＝实测到过的更低读数（标时长与出处，不作能力上限，与稳定音分列）；③ 低音带读数＝把 50–80Hz 单独带限后每秒测一次的中位值，用于说明该音级在现场可复现。）</p>
+
+<h2>五、权威点评（央视《经典咏流传》）</h2>
+<div class="quote">「作为 Bass-baritone 的话，在中国本身就不多，这是流行圈内的，恐怕就是孤本了」<div class="who">—— 姚峰(深圳音协主席)</div></div>
+<div class="quote">「男生就像一座高山一样，稳稳地……这个用男低音是特别好的」<div class="who">—— 廖昌永(上音院长)</div></div>
+
+<h2>五之二、低音档案：同台对比、节目宣发与本人陈述（档案引用，非本站测量口径）</h2>
+<p style="font-size:13px;color:#8a7f6d;margin:2px 0 8px">以下为第三方/媒体/本人**原始表述**的档案记录，用于回答「他的低音底子从哪来」；与上表测量口径分开引用，换算与频率数字未经本站复测者一律标「第三方」。</p>
+<table>
+<tr><th>时间</th><th>性质</th><th>内容</th><th>出处</th></tr>
+<tr><td>2014-09-28</td><td>第三方对比（论坛）</td><td>家电论坛 Hi-Fi 版帖《王晰、赵鹏、Lee Lessack with Ken page，谈谈〈Low C的诱惑〉》（作者 青岛子弹）：三张唱片对比（王晰《鸿雁》/赵鹏《外婆的澎湖湾》/Lee Lessack《Vincent》），结论「王晰唱得最低；王晰常徘徊在 85Hz 附近起步，赵鹏 100Hz 点到为止」；回帖另称《鸿雁》1:50 处有 65Hz 人声、延展频率更低。（第三方听感/频谱估计，非本站口径）。**本站已复测该曲**（QQ 音乐版权归属《龙源之声》2017-11-01，mid 002Y5kqS2ZL5XH，320k）：人声最低稳定音 **F2 86.5Hz**（多处 0.35–1.81s，HNR 7.6–8.9），与当年「85Hz 附近起步」的听感吻合；1:50 前后的混音低音带读数下探到 C2 65.5Hz（117–120s）与 G1 49Hz（107.5–111.5s，自相关峰 0.96–0.98）——后者属低频带读数、成分归属未定，不作人声结论；该曲不入 72 首录音室专辑口径（合辑层，单独引用）。<br><span style="color:#8a7f6d;font-size:12px">（第三方）</span></td><td><a href="https://www.jdbbs.com/forum.php?mobile=2&amp;mod=viewthread&amp;tid=5126499" rel="noopener nofollow" target="_blank">链接</a></td></tr>
+<tr><td>2015-09-03</td><td>节目宣发</td><td>央视四套《中国文艺·低音更疯狂》：低音王子王晰与人声低音炮赵鹏等同台，宣发语「谁终将用最低音挑战你的耳朵」。<br><span style="color:#8a7f6d;font-size:12px">（媒体）</span></td><td>本地语料 · 微博书 OCR 2015-09-03</td></tr>
+<tr><td>2015-11-30</td><td>本人陈述</td><td>录制第二张专辑期间本人微博：「这次不仅 Low C 几乎到了自己极限，最低音低过 Low C，不说全球，在亚洲这张专辑可以说是最低音的一张。」——与本站全量实测（录音室 72 首中 4 首低于 Low C，B1 61.5–61.9Hz）方向一致。<br><span style="color:#8a7f6d;font-size:12px">（本人）</span></td><td>本地语料 · 王晰微博 2015-11-30</td></tr>
+<tr><td>—</td><td>称号（出处待补）</td><td>金钟奖时期歌迷戏称「王降A」（A♭）——未找到可核出处，列待补。<br><span style="color:#8a7f6d;font-size:12px">（待补）</span></td><td>待补</td></tr>
+</table>
+
+<h2>五之三、权威点评与已发表来源（外部表述 · 非本站测量结论）</h2>
+<p style="font-size:13px;color:#8a7f6d;margin:2px 0 8px">本区与上表测量口径分开引用：只记录外部表述与著录信息，不做排名或唯一性断言；方法未公开的读数一律标注，不转写成本站测量结论。</p>
+<table>
+<tr><th>类型</th><th>来源</th><th>内容与著录</th></tr>
+<tr><td>权威点评</td><td>姚峰（深圳音协主席）</td><td>「作为 Bass-baritone 的话，在中国本身就不多，这是流行圈内的，恐怕就是孤本了」<br><span style="font-size:12.5px;color:#8a7f6d">来源：节目访谈（原话记录）｜性质：外部定性表述｜recorded</span></td></tr>
+<tr><td>权威点评</td><td>廖昌永（上海音乐学院院长）</td><td>「男生就像一座高山一样，稳稳地……这个用男低音是特别好的」<br><span style="font-size:12.5px;color:#8a7f6d">来源：节目点评（原话记录）｜性质：外部点评表述｜recorded</span></td></tr>
+<tr><td>媒体点评</td><td>央视《经典咏流传》</td><td>节目点评（与《向着太阳》相关）<br><span style="font-size:12.5px;color:#8a7f6d">来源：央视《经典咏流传》｜性质：媒体节目点评｜待补录原文</span></td></tr>
+<tr><td>已发表来源（刊物）</td><td>《乐器》</td><td><strong>《乐器》杂志 2021 年第 3 期——赏析文章（论及《向着太阳》的最低音读数）</strong><br><span style="font-size:12.5px;color:#8a7f6d">主管单位：中国轻工业联合会｜知网收录｜该刊曾于 1992、1996 两版入选北大核心目录；现通行定级为部级期刊，目前不是核心期刊。著录以可核实信息为准。</span><br>该文给出低于本站严格口径的读数（本站对《向着太阳》的最低稳定音实测为 G2 97.8Hz）。<br><span style="font-size:12.5px;color:#8a7f6d">方法状态：测量方法未公开，无法复算；是否区分「持续稳定音」与「触达即算」未知。</span><br><span style="font-size:12.5px;color:#8a7f6d">本站处理：原文只做摘要与著录，不全文转载；读数仅作档案记录，不转写成本站测量结论。口径分歧的结构化陈列见 debate/。</span><br><span style="font-size:12.5px;color:#8a7f6d">状态：著录完成；原文摘要待补入</span></td></tr>
+</table>
+
+<h2>六、公开资料互证</h2>
+<ul>
+<li>豆瓣「晰晰音域整理帖」（粉丝扒谱）：正式作品最低《葬心》B1、正式现场最低《月光》开口 B1。</li>
+<li>hifi168《65HZ 的男低音》：王晰音域下限大字组 C（Low C，65.406Hz）。</li>
+<li>新浪博客胡颖欣：从 LOW C 以下唱到 HIGH C 以上，歌唱音域超三个八度。</li>
+<li>民歌中国：「流行乐坛『稀有』的男低音歌者」。</li>
+</ul>
+
+<p class="caveat">
+⚠️ <strong>口径与边界（诚实披露）：</strong>① 数据来自本地人声分离 + F0 提取，源为有损流媒体音频（QQ音乐官方音源 <strong>实测码率见审计：专辑层 128kbps，320k 升级重跑进行中</strong>／B站／央视网），非母带，绝对频率 ±0.5Hz 误差但不影响音级判定；② 本页数据仅供研究参考与歌迷交流，非官方发布。<br>
+数据底账：本地音域分析目录（demucs 分离人声 + 逐帧 F0 CSV），方法可复现。
+</p>
+
+<!-- FOOTER_NAV_START -->
+<footer class="site-index" style="margin:40px auto;max-width:1100px;padding:18px 22px;border-top:1px solid #e5e5e5;font-size:13px;color:#666;line-height:2;">
+<details class="site-index-fold"><summary style="cursor:pointer;color:#333;font-weight:700;font-size:13px;">🧭 全站索引 <span style="color:#5f5f5f;font-size:12px;font-weight:400;">（点开；由 project_b/build_nav.py 自动生成，每个页面都有入口、爬虫可抓取）</span></summary>
+<div style="margin-top:6px;">
+<div style="margin-top:6px;"><b>主入口：</b><a href="/index.html" style="color:#c41e3a;text-decoration:none;">首页</a> · <a href="/works.html" style="color:#c41e3a;text-decoration:none;">作品</a> · <a href="/live.html" style="color:#c41e3a;text-decoration:none;">现场</a> · <a href="/vocal.html" style="color:#c41e3a;text-decoration:none;">声音数据</a> · <a href="/history.html" style="color:#c41e3a;text-decoration:none;">生涯</a> · <a href="/research.html" style="color:#c41e3a;text-decoration:none;">研究</a> · <a href="/community.html" style="color:#c41e3a;text-decoration:none;">参与</a></div>
+<div style="margin-top:6px;"><b>核心内容：</b><a href="/live-reviews.html" style="color:#c41e3a;text-decoration:none;">现场实录</a> · <a href="/discography.html" style="color:#c41e3a;text-decoration:none;">作品百科</a> · <a href="/songs.html" style="color:#c41e3a;text-decoration:none;">歌曲库</a> · <a href="/works-registry.html" style="color:#c41e3a;text-decoration:none;">🧭 作品版本入口</a> · <a href="/dongyan.html" style="color:#c41e3a;text-decoration:none;">东演合作专区</a> · <a href="/timeline.html" style="color:#c41e3a;text-decoration:none;">生涯时间轴</a> · <a href="/data-timeline.html" style="color:#c41e3a;text-decoration:none;">数据时间线</a> · <a href="/story.html" style="color:#c41e3a;text-decoration:none;">数据故事</a> · <a href="/story-hui-guangzhou-2026.html" style="color:#c41e3a;text-decoration:none;">六巡广州站数据复盘</a> · <a href="/why.html" style="color:#c41e3a;text-decoration:none;">why.html</a> · <a href="/today.html" style="color:#c41e3a;text-decoration:none;">today.html</a> · <a href="/notifications.html" style="color:#c41e3a;text-decoration:none;">自动通知</a></div>
+<div style="margin-top:6px;"><b>数据：</b><a href="/dashboard/" style="color:#c41e3a;text-decoration:none;">数据大屏</a> · <a href="/dashboard/index-snapshot.html" style="color:#c41e3a;text-decoration:none;">index-snapshot.html</a> · <a href="/map/" style="color:#c41e3a;text-decoration:none;">巡演地图</a> · <a href="/live/" style="color:#c41e3a;text-decoration:none;">演出详情目录</a> · <a href="/live/setlists.html" style="color:#c41e3a;text-decoration:none;">setlists.html</a> · <a href="/data/music-index.html" style="color:#c41e3a;text-decoration:none;">音乐数据周报</a> · <a href="/data/calibers.md" style="color:#c41e3a;text-decoration:none;">口径登记表（数字字典）</a> · <a href="/data/kb/kb_digest.md" style="color:#c41e3a;text-decoration:none;">知识库摘要</a> · <a href="/index-by-song.html" style="color:#c41e3a;text-decoration:none;">按歌索引</a> · <a href="/index-by-event.html" style="color:#c41e3a;text-decoration:none;">按事件索引</a> · <a href="/index-by-question.html" style="color:#c41e3a;text-decoration:none;">按问题索引</a></div>
+<div style="margin-top:6px;"><b>场次故事：</b><a href="/stories.html" style="color:#c41e3a;text-decoration:none;">stories.html</a></div>
+<div style="margin-top:6px;"><b>来源与引用：</b><a href="/press.html" style="color:#c41e3a;text-decoration:none;">press.html</a> · <a href="/share/" style="color:#c41e3a;text-decoration:none;">share</a></div>
+<div style="margin-top:6px;"><b>声学·内容：</b><a href="/growth.html" style="color:#c41e3a;text-decoration:none;">同曲跨年成长线</a> · <a href="/topic-vibrato.html" style="color:#c41e3a;text-decoration:none;">🎻 颤音指纹专题</a> · <a href="/voice.html" style="color:#c41e3a;text-decoration:none;">音域实测</a> · <a href="/skill.html" style="color:#c41e3a;text-decoration:none;">唱功实测</a> · <a href="/stage.html" style="color:#c41e3a;text-decoration:none;">现场音域实测</a> · <a href="/live-materials.html" style="color:#c41e3a;text-decoration:none;">live-materials.html</a> · <a href="/academic.html" style="color:#c41e3a;text-decoration:none;">学术研究</a> · <a href="/qa.html" style="color:#c41e3a;text-decoration:none;">问答库</a> · <a href="/jazz.html" style="color:#c41e3a;text-decoration:none;">爵士专题</a> · <a href="/gallery.html" style="color:#c41e3a;text-decoration:none;">视觉记录</a> · <a href="/city-guides.html" style="color:#c41e3a;text-decoration:none;">城市攻略</a> · <a href="/culture/index.html" style="color:#c41e3a;text-decoration:none;">文化足迹</a> · <a href="/singing.html" style="color:#c41e3a;text-decoration:none;">singing.html</a> · <a href="/singing-social.html" style="color:#c41e3a;text-decoration:none;">singing-social.html</a> · <a href="/tavern/" style="color:#c41e3a;text-decoration:none;">深夜小酒馆</a></div>
+<div style="margin-top:6px;"><b>关于与工具：</b><a href="/about.html" style="color:#c41e3a;text-decoration:none;">关于本站</a> · <a href="/policy.html" style="color:#c41e3a;text-decoration:none;">引用与数据政策</a> · <a href="/submit.html" style="color:#c41e3a;text-decoration:none;">投稿</a> · <a href="/search.html" style="color:#c41e3a;text-decoration:none;">🔎 查询与问答</a> · <a href="/archive-index.html" style="color:#c41e3a;text-decoration:none;">🔒 完整档案索引</a> · <a href="/share/" style="color:#c41e3a;text-decoration:none;">share</a> · <a href="/insight.html" style="color:#c41e3a;text-decoration:none;">insight.html</a> · <a href="/acoustic-report.html" style="color:#c41e3a;text-decoration:none;">📊 声学全量报告</a> · <a href="/feed.xml" style="color:#c41e3a;text-decoration:none;">RSS 订阅</a> · <a href="/sitemap.xml" style="color:#c41e3a;text-decoration:none;">站点地图</a> · <a href="/llms.txt" style="color:#c41e3a;text-decoration:none;">AI 摘要（llms.txt）</a></div>
+</div></details>
+</footer>
+<!-- FOOTER_NAV_END -->
+<!-- singles-supplement -->
+<section id="singles-supplement">
+<h2>单曲补充实测（非专辑）</h2>
+<p class="sub">专辑 72 首之外的正式单曲 / OST，按同一口径（QQ音乐 320k → 人声分离 → 逐帧 F0）实测。
+极值音须过「人声轨 CREPE + 谐波阶梯」算法复核，**对外引用前还需人耳听辨**；
+已人耳否决的读数已剔除（例：荒人之歌 3:20 处 F5 为女和声），双读数未决的标「待核」、不写数字。</p>
+<table>
+<thead><tr><th>曲目</th><th>最低稳定音</th><th>最高稳定音</th><th>跨度</th><th>状态 / 说明</th></tr></thead>
+<tbody>
+<tr><td>苏幕遮</td><td>C#2 · 71.0Hz</td><td>D#5 · 621.3Hz</td><td><b>3.13 八度</b></td><td>算法复核（待人耳）：高音通过谐波复核</td></tr>
+<tr><td>爱于此生</td><td>D2 · 73.3Hz</td><td>E5 · 668.2Hz</td><td><b>3.19 八度</b></td><td>算法复核（待人耳）：保守值；A5 882 待人耳确认</td></tr>
+<tr><td>叶塞尼娅</td><td>D#2 · 77.8Hz</td><td>C4 · 259.9Hz</td><td><b>1.74 八度</b></td><td>算法复核（待人耳）</td></tr>
+<tr><td>塞北年夜</td><td>E2 · 80.8Hz</td><td>B4 · 493.3Hz</td><td><b>2.61 八度</b></td><td>算法复核（待人耳）</td></tr>
+<tr><td>最远的心跳</td><td>E2 · 82.0Hz</td><td>A#4 · 468.0Hz</td><td><b>2.51 八度</b></td><td>算法复核（待人耳）</td></tr>
+<tr><td>以后</td><td>E2 · 82.6Hz</td><td>F4 · 344.7Hz</td><td><b>2.06 八度</b></td><td>算法复核（待人耳）</td></tr>
+<tr><td>追梦者</td><td>F2 · 86.4Hz</td><td><b>待核</b></td><td>—</td><td>待核：A#4 468 与 A#3 234 双读数待核</td></tr>
+<tr><td>着魔</td><td>F2 · 86.5Hz</td><td>C4 · 262.4Hz</td><td><b>1.60 八度</b></td><td>算法复核（待人耳）</td></tr>
+<tr><td>绝不放手</td><td>F#2 · 90.2Hz</td><td>D#5 · 623.1Hz</td><td><b>2.79 八度</b></td><td>算法复核（待人耳）</td></tr>
+<tr><td>星空穹顶</td><td>G2 · 97.6Hz</td><td>E4 · 327.4Hz</td><td><b>1.75 八度</b></td><td>已修正（算法）：原 E5 654.8 八度上锁；CREPE 329Hz，3 次谐波 982Hz 在</td></tr>
+<tr><td>有你在的美好</td><td>G2 · 98.2Hz</td><td>F4 · 349.2Hz</td><td><b>1.83 八度</b></td><td>算法复核（待人耳）</td></tr>
+<tr><td>荒人之歌</td><td>G2 · 98.2Hz</td><td><b>已否决</b></td><td>—</td><td>已否决（人耳）：3:20 处 F5 710.6 经人耳确认非王晰（和声/女声），剔除；最低音 G2 98.2 保留</td></tr>
+<tr><td>梦回长安</td><td>G#2 · 104.9Hz</td><td>F4 · 350.4Hz</td><td><b>1.74 八度</b></td><td>已修正（算法）：原 F5 700.9 八度上锁；CREPE 350.4Hz，3 次谐波 1051Hz 在</td></tr>
+<tr><td>明月亮</td><td>G#2 · 106.2Hz</td><td>C#4 · 279.8Hz</td><td><b>1.40 八度</b></td><td>算法复核（待人耳）</td></tr>
+<tr><td>爸爸的木匠小屋</td><td>A2 · 108.2Hz</td><td>A3 · 219.7Hz</td><td><b>1.02 八度</b></td><td>算法复核（待人耳）</td></tr>
+<tr><td>绝不会和你错过</td><td>A2 · 110.3Hz</td><td>E4 · 330.3Hz</td><td><b>1.58 八度</b></td><td>已修正（算法）：原 E5 660.5 八度上锁；CREPE 330.5Hz，3 次谐波 991Hz 在</td></tr>
+<tr><td>致我们的小宇宙</td><td>A#2 · 118.3Hz</td><td><b>待核</b></td><td>—</td><td>待核：B4 493 与 A#3 247 双读数待核</td></tr>
+<tr><td>小丈夫</td><td>C#3 · 139.1Hz</td><td>C#4 · 281.1Hz</td><td><b>1.01 八度</b></td><td>已修正（算法）：原 C#2 69.5 次谐波误锁；混音/人声轨 69.5Hz 缺失、139Hz 最强</td></tr>
+</tbody></table>
+<p class="sub">方法：QQ音乐 320k → demucs htdemucs → numpy YIN；极值音经人声轨 CREPE（16k）+ 谐波阶梯复核。verified=通过复核；corrected=按复核修正；pending=双读数待核，高音不写数字</p>
+</section>
+
+<script>window.__ANALYTICS__={site:"wx409"};</script>
+<script src="/assets/analytics.js" defer></script>
+</body>
+</html>
