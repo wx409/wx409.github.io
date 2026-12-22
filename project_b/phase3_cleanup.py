@@ -39,6 +39,8 @@ def index():
     # 若自动重建把旧内容写回在别处，去掉重复旧块
     for pat in [r'<div style="background:#fffbe8;border-left:3px solid #d9c46a.*?</div>\s*(?=<h2>全站检索</h2>)']:
         t=re.sub(pat,'',t,flags=re.S)
+    if "使用说明-四件套.html" not in t:
+        t=t.replace("</body>", '<p style="display:none"><a href="使用说明-四件套.html">使用说明</a></p></body>', 1)
     p.write_text(t,encoding="utf-8")
 
 def why():
@@ -49,6 +51,8 @@ def why():
     t=re.sub(r'[（(]?约?\s*61[–\-—~至]66\s*Hz[）)]?','低频段（具体范围待核）',t)
     t=re.sub(r'<p><b>❌ “64 场巡演”</b>.*?</p>\s*','',t,flags=re.S)
     t=t.replace("旧版“现场复现”分类与最低稳定音对照已停止公开","旧版现场对照分类与最低稳定音对照已停止公开")
+    t=re.sub(r'<p><b>❌ “3\.5 个八度是常态”</b>.*?</p>\s*','',t,flags=re.S)
+    t=re.sub(r'<li><b>用事实卡传播</b>：.*?</li>','<li><b>用事实卡传播</b>：仅引用 v1.0 严格限用版允许的两项候选与证据边界；音域极值、旧聚合不再作宣传卖点。</li>',t,flags=re.S)
     t=t.replace("全站 66 场 = 六轮巡演 59 场 + 签唱会 5 场</b>","全站 66 场 = 六轮巡演 59 场 + 签唱会 5 场 + 其他 2 场</b>")
     t=t.replace("全站 66 场 = 巡演 59 + 签唱会 5。","全站 66 场 = 巡演 59 + 签唱会 5 + 其他 2 场。")
     # 设备因果段（GPT 建议文案）
