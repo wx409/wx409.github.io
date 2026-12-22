@@ -1,6 +1,6 @@
 # 自动生成的事实清单
 
-> 生成时间 2026-12-21 09:14；数据根源 `data\vocal_measurements.json`（1399 行 / 664 曲，sha256 `3bf5bb36a735…`）。
+> 生成时间 2026-12-22 09:14；数据根源 `data\vocal_measurements.json`（1399 行 / 664 曲，sha256 `eb63f0e2e3af…`）。
 > **本文件由 `analysis/render_claims.py` 生成，勿手改。** 页面与大屏结论都读同一份 JSON。
 
 ## 一、演出效应（同场 DiD，事件级 bootstrap）
