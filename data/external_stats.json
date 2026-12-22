@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-22 00:15",
+ "generated_at": "2026-12-23 00:15",
  "weibo": {
-  "followers": 5011327,
+  "followers": 5011302,
   "following": 487,
   "posts": 1948,
   "name": "王晰",
@@ -16,21 +16,24 @@
    {
     "text": "传递真相，为史存证！#一起传递南京大屠杀真相##南京大屠杀惨案89周年#",
     "created": "Sat Dec 12 20:22:41 +0800 2026",
-    "reposts": 31,
+    "reposts": 50,
     "comments": 3072,
-    "likes": 3305
+    "likes": 3306
    },
    {
     "text": "2月27日#有故事的歌音乐会#📍\n上海，等你来听！现场见！ ​​​",
     "created": "Thu Dec 10 14:33:51 +0800 2026",
-    "reposts": 5213,
-    "comments": 5208,
-    "likes": 6289
+    "reposts": 5214,
+    "comments": 5212,
+    "likes": 6291
    }
   ]
  },
  "bili": {
-  "followers": 27929,
+  "followers": 27930,
+  "name": null,
+  "level": null,
+  "sign": "",
   "videos": [
    {
     "bvid": "BV1uT421D7ro",
@@ -59,45 +62,45 @@
   ]
  },
  "qq": {
-  "date": "2026-12-22",
-  "songs": 8,
-  "terms": 131,
+  "date": "2026-12-23",
+  "songs": 12,
+  "terms": 160,
   "best_rank": 1,
   "top": [
    {
     "song": "黎明前的黑暗",
-    "index": 1904.0,
-    "rank": null,
+    "index": 1966.0,
+    "rank": 5043.0,
     "year": null,
     "album": null
    },
    {
     "song": "一生中最爱",
-    "index": 456.0,
-    "rank": 11644.0,
+    "index": 442.0,
+    "rank": 11765.0,
+    "year": null,
+    "album": null
+   },
+   {
+    "song": "山楂树",
+    "index": 251.0,
+    "rank": 15394.0,
     "year": null,
     "album": null
    },
    {
     "song": "哭砂",
-    "index": 132.0,
-    "rank": 16838.0,
+    "index": 161.0,
+    "rank": 16505.0,
     "year": null,
     "album": null
    },
    {
-    "song": "火光",
-    "index": 112.0,
-    "rank": 19583.0,
-    "year": "2026",
-    "album": "火光"
-   },
-   {
-    "song": "火光",
-    "index": 112.0,
-    "rank": 19583.0,
-    "year": "2026",
-    "album": "火光"
+    "song": "Sound of Silence",
+    "index": 156.0,
+    "rank": 16449.0,
+    "year": null,
+    "album": null
    }
   ],
   "best1": [
@@ -127,8 +130,8 @@
   "detail": [
    {
     "song": "黎明前的黑暗",
-    "index": 1904.0,
-    "rank": null,
+    "index": 1966.0,
+    "rank": 5043.0,
     "album": null,
     "release": null,
     "year": null,
@@ -170,8 +173,8 @@
    },
    {
     "song": "一生中最爱",
-    "index": 456.0,
-    "rank": 11644.0,
+    "index": 442.0,
+    "rank": 11765.0,
     "album": null,
     "release": null,
     "year": null,
@@ -192,13 +195,36 @@
     "long_tail": false
    },
    {
-    "song": "哭砂",
-    "index": 132.0,
-    "rank": 16838.0,
+    "song": "山楂树",
+    "index": 251.0,
+    "rank": 15394.0,
     "album": null,
     "release": null,
     "year": null,
     "boards": [
+     {
+      "board": "流行指数榜",
+      "terms": 7,
+      "best": 34
+     }
+    ],
+    "terms": 7,
+    "best_rank": 34,
+    "long_tail": false
+   },
+   {
+    "song": "哭砂",
+    "index": 161.0,
+    "rank": 16505.0,
+    "album": null,
+    "release": null,
+    "year": null,
+    "boards": [
+     {
+      "board": "流行指数榜",
+      "terms": 7,
+      "best": 14
+     },
      {
       "board": "内地榜",
       "terms": 2,
@@ -220,11 +246,6 @@
       "best": 6
      },
      {
-      "board": "流行指数榜",
-      "terms": 7,
-      "best": 14
-     },
-     {
       "board": "当期排名52",
       "terms": 6,
       "best": 9
@@ -235,33 +256,63 @@
     "long_tail": true
    },
    {
-    "song": "火光",
-    "index": 112.0,
-    "rank": 19583.0,
-    "album": "火光",
-    "release": "2026-10",
-    "year": "2026",
-    "boards": [],
-    "terms": 0,
-    "best_rank": null,
+    "song": "Sound of Silence",
+    "index": 156.0,
+    "rank": 16449.0,
+    "album": null,
+    "release": null,
+    "year": null,
+    "boards": [
+     {
+      "board": "流行指数榜",
+      "terms": 7,
+      "best": 31
+     }
+    ],
+    "terms": 7,
+    "best_rank": 31,
     "long_tail": false
    },
    {
-    "song": "火光",
-    "index": 112.0,
-    "rank": 19583.0,
-    "album": "火光",
-    "release": "2026-10",
-    "year": "2026",
-    "boards": [],
-    "terms": 0,
-    "best_rank": null,
+    "song": "月弯弯",
+    "index": 145.0,
+    "rank": 17886.0,
+    "album": null,
+    "release": null,
+    "year": null,
+    "boards": [
+     {
+      "board": "流行指数榜",
+      "terms": 7,
+      "best": 34
+     }
+    ],
+    "terms": 7,
+    "best_rank": 34,
+    "long_tail": false
+   },
+   {
+    "song": "再叙",
+    "index": 140.0,
+    "rank": 21684.0,
+    "album": null,
+    "release": null,
+    "year": null,
+    "boards": [
+     {
+      "board": "当期排名97",
+      "terms": 3,
+      "best": 75
+     }
+    ],
+    "terms": 3,
+    "best_rank": 75,
     "long_tail": false
    },
    {
     "song": "在路上",
-    "index": 108.0,
-    "rank": null,
+    "index": 126.0,
+    "rank": 16821.0,
     "album": "不说",
     "release": "2024-12",
     "year": "2024",
@@ -282,9 +333,27 @@
     "long_tail": false
    },
    {
+    "song": "谁",
+    "index": 125.0,
+    "rank": 17263.0,
+    "album": null,
+    "release": null,
+    "year": null,
+    "boards": [
+     {
+      "board": "流行指数榜",
+      "terms": 5,
+      "best": 42
+     }
+    ],
+    "terms": 5,
+    "best_rank": 42,
+    "long_tail": false
+   },
+   {
     "song": "亲密爱人",
-    "index": 107.0,
-    "rank": 18891.0,
+    "index": 111.0,
+    "rank": 17171.0,
     "album": null,
     "release": null,
     "year": null,
@@ -295,8 +364,8 @@
    },
    {
     "song": "她真漂亮",
-    "index": 104.0,
-    "rank": 17529.0,
+    "index": 105.0,
+    "rank": 17821.0,
     "album": null,
     "release": null,
     "year": null,
@@ -309,6 +378,18 @@
     ],
     "terms": 7,
     "best_rank": 75,
+    "long_tail": false
+   },
+   {
+    "song": "火光",
+    "index": 101.0,
+    "rank": 19341.0,
+    "album": "火光",
+    "release": "2026-10",
+    "year": "2026",
+    "boards": [],
+    "terms": 0,
+    "best_rank": null,
     "long_tail": false
    }
   ]

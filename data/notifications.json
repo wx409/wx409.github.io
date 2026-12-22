@@ -1,35 +1,6 @@
 {
- "updated_at": "2026-12-22 22:26:14",
+ "updated_at": "2026-12-23 00:15:02",
  "items": [
-  {
-   "time": "2026-09-30 09:00:32",
-   "title": "自动更新聚合完成",
-   "content": "本轮新增：QQ 0 首 / 网易云 0 首 / 全网动态 1 条",
-   "category": "汇总",
-   "source": "auto_update"
-  },
-  {
-   "time": "2026-10-08 14:00:03",
-   "title": "⚠️ 大屏采集漏批：2026-10-08",
-   "content": "应当完成但缺产出的批次：\n缺 8:05 quick\n缺 8:15 quick\n缺 8:25 quick\n\n守护进程判定：True（进程存在（CIM命令行匹配=在(匹配 1 个)；pythonw计数=在(pythonw 1 个)；tasklist=在(命中)）；日志 46.7 分钟前）\n处置：alert-only \n要立刻把它补回来（不必等下个计划批次）：\n  python project_b\\run_batch_now.py --mode full   （或操作中心 109）\n排查：（本机日志） / logs\\watchdog_20261008.log",
-   "category": "运维告警"
-  },
-  {
-   "time": "2026-10-08 14:00:28",
-   "title": "📣 【王晰】点歌：《四季歌》4K字幕 | 王晰2021-2023『图景 ...",
-   "content": "2026年10月1日&ensp;&#0183;&ensp;【王晰】点歌：《四季歌》4K字幕 | 王晰2021-2023『图景』个人巡回音乐会 | 20220624 长沙 长沙音乐厅\n链接：https://www.bilibili.com/video/BV1RGaz6JEES/",
-   "category": "全网动态",
-   "source": "Bing聚合",
-   "url": "https://www.bilibili.com/video/BV1RGaz6JEES/"
-  },
-  {
-   "time": "2026-10-08 14:00:28",
-   "title": "📣 微博",
-   "content": "王晰超话，阅读数:41.5亿、帖子数:18.9万、粉丝数:31.9万，王晰 男低音歌唱家 国家二级演员 音乐家协会会员 乐华娱乐旗下艺人 主要 …\n链接：https://weibo.com/p/100808a425cb81fcda647a9556adf6206b3417",
-   "category": "全网动态",
-   "source": "Bing聚合",
-   "url": "https://weibo.com/p/100808a425cb81fcda647a9556adf6206b3417"
-  },
   {
    "time": "2026-10-08 14:00:28",
    "title": "📣 王晰 - 歌手 - 网易云音乐",
@@ -13724,6 +13695,32 @@
    "content": "<p><b>B站 · 第15</b>：苏州人的拷冬酿酒是什么<br><span style='color:#666'>2026-11-20/21 苏州湾大剧院《草原之夜》。</span><br><a href='https://search.bilibili.com/all?keyword=%E8%8B%8F%E5%B7%9E%E4%BA%BA%E7%9A%84%E6%8B%B7%E5%86%AC%E9%85%BF%E9%85%92%E6%98%AF%E4%BB%80%E4%B9%88'>查看热点</a></p><p style='color:#888'>规则：热词含「王晰」或桥接词（音乐剧/男低音/OST/央视/新疆/苏州…）；只提醒，不自动发。</p>",
    "category": "热点雷达",
    "source": "trend_watch"
+  },
+  {
+   "time": "2026-12-22 23:06:06",
+   "title": "热点雷达：命中 1 条（王晰相关）",
+   "content": "<p><b>B站 · 第16</b>：苏州人的拷冬酿酒是什么<br><span style='color:#666'>2026-11-20/21 苏州湾大剧院《草原之夜》。</span><br><a href='https://search.bilibili.com/all?keyword=%E8%8B%8F%E5%B7%9E%E4%BA%BA%E7%9A%84%E6%8B%B7%E5%86%AC%E9%85%BF%E9%85%92%E6%98%AF%E4%BB%80%E4%B9%88'>查看热点</a></p><p style='color:#888'>规则：热词含「王晰」或桥接词（音乐剧/男低音/OST/央视/新疆/苏州…）；只提醒，不自动发。</p>",
+   "category": "热点雷达",
+   "source": "trend_watch"
+  },
+  {
+   "time": "2026-12-22 23:36:12",
+   "title": "热点雷达：命中 1 条（王晰相关）",
+   "content": "<p><b>B站 · 第18</b>：苏州人的拷冬酿酒是什么<br><span style='color:#666'>2026-11-20/21 苏州湾大剧院《草原之夜》。</span><br><a href='https://search.bilibili.com/all?keyword=%E8%8B%8F%E5%B7%9E%E4%BA%BA%E7%9A%84%E6%8B%B7%E5%86%AC%E9%85%BF%E9%85%92%E6%98%AF%E4%BB%80%E4%B9%88'>查看热点</a></p><p style='color:#888'>规则：热词含「王晰」或桥接词（音乐剧/男低音/OST/央视/新疆/苏州…）；只提醒，不自动发。</p>",
+   "category": "热点雷达",
+   "source": "trend_watch"
+  },
+  {
+   "time": "2026-12-23 00:11:49",
+   "title": "指数缺日已自动补齐：2026-12-22",
+   "content": "原缺 2026-12-22；补录后长表末日期 2026-12-22（rc=1）",
+   "category": "通知"
+  },
+  {
+   "time": "2026-12-23 00:15:02",
+   "title": "指数关注：《在路上》指数更新：126 分 ↑18，排名 16821",
+   "content": "《在路上》指数更新：126 分 ↑18，排名 16821",
+   "category": "通知"
   }
  ],
  "acoustic_review_20261220": {
