@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22 09:12",
+ "generated_at": "2026-12-22 21:14",
  "count": 93,
  "calibers": [
   {
@@ -733,8 +733,8 @@
   {
    "id": "listeners_peak_daily",
    "label": "收听峰值覆盖（曲目×日）",
-   "value": 2097,
-   "scope": "2227 个批次文件 / 148 天（（本机 E 盘）指数vs）",
+   "value": 2101,
+   "scope": "2234 个批次文件 / 148 天（（本机 E 盘）指数vs）",
    "source": "project_b/QQ音乐大屏生成器_GEO优化版_源码.py → dashboard_data.json",
    "note": "每日取当天全部批次的最大收听，并记录峰值出现时间（peak_at）；实测 18 点占 69%、18 点后合计 96%，其余 4% 出现在上午 8–13 点"
   },
