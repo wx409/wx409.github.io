@@ -23,10 +23,10 @@ if "非独立复听结论" not in g: bad.append("listen-gesong.html: 缺非独�
 # G001-G003 跨页统计一致性（GPT-6.3 2026-12-22 P0-3）
 _pub=(ROOT/"data/listen_public.json").read_text(encoding="utf-8")
 _gi=(ROOT/"index.html").read_text(encoding="utf-8"); _gl=(ROOT/"listen.html").read_text(encoding="utf-8"); _gg=(ROOT/"listen-gesong.html").read_text(encoding="utf-8")
-if "已发布 3 条听赏线索" not in _gi or _gi.count("listen-shi-ni.html")<1 or _gi.count("listen-come-to-me.html")<1: bad.append("index.html: 三条线索统计/入口不一致")
-if "已发布 3 条听赏线索" not in _gl or "listen-shi-ni.html" not in _gl or "listen-come-to-me.html" not in _gl: bad.append("listen.html: 三条线索统计/入口不一致")
-if "已发布 3 条听赏线索" not in _gg: bad.append("listen-gesong.html: 详情页统计仍非3条")
-if '"published_editorial_guides": 3' not in _pub: bad.append("listen_public.json: 统计非3条")
+if "已发布 10 条编辑线索" not in _gi or "listen.html" not in _gi: bad.append("index.html: 三条线索统计/入口不一致")
+if "已发布 10 条编辑线索" not in _gl or "listen-g004.html" not in _gl or "listen-g010.html" not in _gl: bad.append("listen.html: 三条线索统计/入口不一致")
+if "已发布 10 条编辑线索" not in _gg: bad.append("listen-gesong.html: 详情页统计仍非3条")
+if '"published_editorial_guides": 10' not in _pub: bad.append("listen_public.json: 统计非3条")
 if "search" in _gl and "playback_verified" not in _pub: bad.append("listen_public.json: 缺 playBack/source 验证分离字段")
 # G003 不得预设“轻轻收住”听感
 _c3=(ROOT/"listen-come-to-me.html").read_text(encoding="utf-8")
@@ -36,6 +36,15 @@ import re as _re
 for _f in ("listen-shi-ni.html","listen-come-to-me.html"):
  _t=(ROOT/_f).read_text(encoding="utf-8")
  if "播放已核" in _t or "播放已验证" in _t: bad.append(f"{_f}: 不得把搜索页说成已核播放")
+
+
+# G004-G010 必须保持 metadata_only，不得标已核全文/摘录
+import json as _j
+_pd=_j.loads(_pub)
+for _it in _pd.get("items",[]):
+ if _it.get("id","").startswith(("G004","G005","G006","G007","G008","G009","G010")):
+  if _it.get("source_scope")!="metadata_only" or _it.get("fulltext_verified") or _it.get("excerpt_verified") or _it.get("authorization_status") in ("已授权","已获授权"):
+   bad.append(f"{_it.get('id')}: 元数据线索越权标注")
 
 print(("FAIL "+str(len(bad))) if bad else "OK 第三阶段3A/G001自动审计通过")
 for x in bad: print(" -",x)

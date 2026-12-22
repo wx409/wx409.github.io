@@ -12,13 +12,14 @@
 ## 文档版本与引用元数据
 
 - 文档格式：`llms.txt v2`（页面分级 + Citation Policy）
-- 生成时间：`2026-12-22 21:02:41`
-- 数据快照：`2026-12-22 21:07`（大屏/指数快照；各数据文件以各自页面日期为准）
+- 生成时间：`2026-12-23 00:13:17`
+- 数据快照：`2026-12-23 00:09`（大屏/指数快照；各数据文件以各自页面日期为准）
 - 数据版本：`KB facts 1741 / relations 2373 / entities 1705 · 语义文档 5799 · 口径 93 项`
-- 口径登记更新时间：`2026-12-22 21:14`
+- 口径登记更新时间：`2026-12-23 00:24`
 - 主要事实源：`data/calibers.md`、`data/acoustic_usable_v1.json`、`data/kb/manifest.json`、`dashboard/dashboard_data.json`
 - 口径登记表：https://wx409.github.io/data/calibers.md
 - 更正记录与数据政策：https://wx409.github.io/policy.html ｜ https://wx409.github.io/about.html
+
 
 > 声学数据复核提示（2026-12-20）（v1.0 严格限用版）：旧版 YIN 极值与聚合指标暂停现行引用；《多听有益》约 B1（61.5–61.9Hz）仅列低音触达候选，不列稳定音；《带着一颗好心去流浪》约 F5 区 703Hz 仅列短时高音候选，不列最高稳定音（待复核）。现行入口 acoustic-v1.html。
 
@@ -38,7 +39,7 @@
 | 指标 | 数值 | 口径说明 | 数据源 |
 |---|---|---|---|
 | 巡演规模 | 59 场（全站有歌单 66 场）/ 22 城 | 六轮个人巡回音乐会；全站 = 巡演 59 + 签唱 5 + 其他 2 | https://wx409.github.io/data/calibers.md |
-| 指数覆盖 | 1387 天 | 追踪曲目池日均指数（每日最终指数） | https://wx409.github.io/data/calibers.md |
+| 指数覆盖 | 1388 天 | 追踪曲目池日均指数（每日最终指数） | https://wx409.github.io/data/calibers.md |
 
 ## 声学数据引用口径
 
@@ -154,4 +155,4 @@
 - 重建命令（本地）：python project_b\build_kb_graph.py（幂等，数据层更新后重跑即可）+ python tools\build_kb_vectors.py（语义索引）
 
 ---
-（本文件计数由 `generate_llms.py` 从各 JSON manifest 自动派生，生成于 2026-12-22 21:02:41；请勿手改数字。）
+（本文件计数由 `generate_llms.py` 从各 JSON manifest 自动派生，生成于 2026-12-23 00:13:17；请勿手改数字。）

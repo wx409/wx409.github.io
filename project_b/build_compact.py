@@ -690,6 +690,7 @@ def build_index():
 {citable_table()}
 
 <h2>全站检索</h2>
+<p><a href="/inspiration.html"><strong>灵感素材库 →</strong></a>　从一个问题出发，对读年表、作品、现场和听众反应，摘录出处。</p>
 <p>输入关键词（歌名 / 城市 / 场馆 / 年份），到检索页查看结果：</p>
 <form action="/search.html" method="get" style="margin:10px 0">
 <input type="search" name="q" placeholder="例如：多听有益 / 杭州 / 2024" aria-label="全站检索"
