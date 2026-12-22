@@ -1,6 +1,6 @@
 {
  "schema": "fact_registry/v1",
- "generated_at": "2026-12-22",
+ "generated_at": "2026-12-23",
  "site": "https://wx409.github.io",
  "facts": [
   {
@@ -23,7 +23,7 @@
    ],
    "evidence_level": "站内声学实测",
    "limitations": "只代表当前已收录、符合测量口径的录音室记录，不能推断为所有现场绝对最低音（绝对下限）。",
-   "updated_at": "2026-12-22",
+   "updated_at": "2026-12-23",
    "constraint_ids": [
     "CONSTRAINT-VOCAL-SCOPE-001",
     "CONSTRAINT-CERTIFICATION-001"
@@ -49,7 +49,7 @@
    ],
    "evidence_level": "站内方法说明",
    "limitations": "源为有损流媒体音源（非母带），绝对频率有测量误差；自动测量需人工复核极值音；本站声学测量未见机构认证依据，不等同于专业机构认证。",
-   "updated_at": "2026-12-22",
+   "updated_at": "2026-12-23",
    "constraint_ids": [
     "CONSTRAINT-CERTIFICATION-001"
    ]
@@ -74,7 +74,7 @@
    ],
    "evidence_level": "站内声学实测",
    "limitations": "样本为已获取的录音室曲目，不代表全部发行或现场曲目。",
-   "updated_at": "2026-12-22"
+   "updated_at": "2026-12-23"
   },
   {
    "id": "VOCAL-RANGE-001",
@@ -96,7 +96,7 @@
    ],
    "evidence_level": "站内声学实测",
    "limitations": "跨层比较须同管线同口径，不能直接与现场极值比较。",
-   "updated_at": "2026-12-22"
+   "updated_at": "2026-12-23"
   },
   {
    "id": "VOCAL-VIBRATO-001",
@@ -118,7 +118,7 @@
    ],
    "evidence_level": "站内声学实测",
    "limitations": "颤音参数受素材与片段筛选影响，需与测量方法一起引用。",
-   "updated_at": "2026-12-22"
+   "updated_at": "2026-12-23"
   },
   {
    "id": "LIVE-COUNT-001",
@@ -140,7 +140,7 @@
    ],
    "evidence_level": "站内口径登记",
    "limitations": "巡演 59 场与全站有歌单 66 场是不同口径，引用必须说明范围。",
-   "updated_at": "2026-12-22",
+   "updated_at": "2026-12-23",
    "constraint_ids": [
     "CONSTRAINT-LIVE-COUNT-001"
    ]
@@ -165,7 +165,7 @@
    ],
    "evidence_level": "站内口径登记",
    "limitations": "66 场不是全站全部公开活动；不能把巡演 59 场当作全站总量。",
-   "updated_at": "2026-12-22",
+   "updated_at": "2026-12-23",
    "constraint_ids": [
     "CONSTRAINT-LIVE-COUNT-001"
    ]
@@ -190,7 +190,7 @@
    ],
    "evidence_level": "站内结构化索引",
    "limitations": "不能只按曲名字符串去重；完整语义需回查场次与 note。",
-   "updated_at": "2026-12-22",
+   "updated_at": "2026-12-23",
    "constraint_ids": [
     "CONSTRAINT-SETLIST-REPEAT-001"
    ]
@@ -215,7 +215,7 @@
    ],
    "evidence_level": "站内声学实测",
    "limitations": "录音室与现场母带/环境不同，时点不可直接横向比较。",
-   "updated_at": "2026-12-22"
+   "updated_at": "2026-12-23"
   },
   {
    "id": "SONG-SUN-001",
@@ -237,7 +237,7 @@
    ],
    "evidence_level": "站内声学实测（人工复核）",
    "limitations": "极值音需谐波列复核；不得使用已剔除的单帧/次谐波读数。",
-   "updated_at": "2026-12-22"
+   "updated_at": "2026-12-23"
   },
   {
    "id": "VOCAL-B1-001",
@@ -259,7 +259,7 @@
    ],
    "evidence_level": "站内声学实测",
    "limitations": "曲目随素材增减；B1 曲目数有全量与 17 曲层两个口径。",
-   "updated_at": "2026-12-22"
+   "updated_at": "2026-12-23"
   },
   {
    "id": "VOCAL-HIGHEST-001",
@@ -281,7 +281,7 @@
    ],
    "evidence_level": "站内声学实测",
    "limitations": "最高稳定音与伴奏/和声需按三级读数制度核验；不得把伴唱读数当本人能力。",
-   "updated_at": "2026-12-22"
+   "updated_at": "2026-12-23"
   },
   {
    "id": "SONG-NIGHT-001",
@@ -303,7 +303,7 @@
    ],
    "evidence_level": "站内结构化索引",
    "limitations": "仅覆盖已登记歌单；同一歌曲可对应不同场次，不能凭同名合并事件。",
-   "updated_at": "2026-12-22"
+   "updated_at": "2026-12-23"
   },
   {
    "id": "ERRATA-20270227-001",
@@ -325,7 +325,7 @@
    ],
    "evidence_level": "站内活动档案（用户勘误）",
    "limitations": "不要从旧快照恢复北京 2 月 27 日条目；其他日期以最新活动表为准。",
-   "updated_at": "2026-12-22"
+   "updated_at": "2026-12-23"
   },
   {
    "id": "BIO-IDENTITY-001",
@@ -347,7 +347,7 @@
    ],
    "evidence_level": "官方名单快照（2026-12-09 发布）",
    "limitations": "本名关联依据为公开名单快照；仅用于档案记录，不扩展为其他身份断言。",
-   "updated_at": "2026-12-22"
+   "updated_at": "2026-12-23"
   },
   {
    "id": "BIO-QUOTE-001",
@@ -369,7 +369,7 @@
    ],
    "evidence_level": "外部评价（A/B 级原话记录）",
    "limitations": "属外部原话，不是本站声学测量；不能替代声部判定与能力结论。",
-   "updated_at": "2026-12-22"
+   "updated_at": "2026-12-23"
   },
   {
    "id": "VOCAL-READING-001",
@@ -394,7 +394,7 @@
    ],
    "evidence_level": "站内口径制度",
    "limitations": "朗读文本和自动转写稿不等于本人观点或认可，有疑义时回到原始来源核对；触达音与低音带读数三不许；自动测量极值音需复核。",
-   "updated_at": "2026-12-22",
+   "updated_at": "2026-12-23",
    "constraint_ids": [
     "CONSTRAINT-AUDIO-ATTRIBUTION-001"
    ]
@@ -419,7 +419,7 @@
    ],
    "evidence_level": "站内统计说明",
    "limitations": "不得把「未发现显著差异」写成「证明无差异」或「完全一致」；相关不等于因果，可能存在混杂因素、反向因果或其他解释，不能仅凭相关性直接推出因果。",
-   "updated_at": "2026-12-22",
+   "updated_at": "2026-12-23",
    "constraint_ids": [
     "CONSTRAINT-STATS-INFERENCE-001",
     "CONSTRAINT-CAUSALITY-001"
@@ -444,7 +444,7 @@
    ],
    "evidence_level": "站内平台数据说明",
    "limitations": "不同平台量纲/周期/范围不同；不能合并成全网热度，也不推断因果；评论、收藏、分享是平台互动记录，不等于独立听众人数或播放人数。",
-   "updated_at": "2026-12-22",
+   "updated_at": "2026-12-23",
    "constraint_ids": [
     "CONSTRAINT-PLATFORM-METRIC-001",
     "CONSTRAINT-PLATFORM-AUDIENCE-001"
@@ -469,7 +469,7 @@
    ],
    "evidence_level": "站内政策",
    "limitations": "不是王晰本人、经纪公司或主办方官方渠道；票务与商业信息以官方为准。",
-   "updated_at": "2026-12-22",
+   "updated_at": "2026-12-23",
    "constraint_ids": [
     "CONSTRAINT-EVIDENCE-LEVEL-001"
    ]
