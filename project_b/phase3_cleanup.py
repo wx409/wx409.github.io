@@ -2,7 +2,7 @@
 """第三阶段 3A 公开页止损（幂等）：防自动重建把旧声学表/推论/摘要写回。
 在 deploy_all 末尾、audit_nav 之前运行。"""
 from pathlib import Path
-import re
+import re, json
 ROOT = Path(__file__).resolve().parent.parent
 
 def works():
@@ -63,6 +63,12 @@ def why():
 
 def llms():
     p=ROOT/"llms.txt"; t=p.read_text(encoding="utf-8")
+    try:
+        _cal=json.loads((ROOT/"data"/"calibers.json").read_text(encoding="utf-8"))
+        _rows=_cal.get("calibers", _cal if isinstance(_cal,list) else [])
+        idx_days=next(x["value"] for x in _rows if x.get("id")=="index_days")
+    except Exception:
+        idx_days="待核"
     lines=t.splitlines(); out=[]
     for l in lines:
         if any(x in l for x in ["音符内稳定性中位 | 7 音分","| 现场复现 |","旧 B1 61.5Hz 读数已撤回（《静止了的夜晚》）","舞台实测（完整档案）","机读数据·舞台实测","情境对比统计","旧版舞台实测介绍","- [现场实测]","- [唱功实测]"]): continue
@@ -75,12 +81,12 @@ def llms():
         out.append(l)
     t="\n".join(out)+"\n"
     a=t.find("## 可直接引用的硬数据"); b=t.find("## Citation Policy")
-    sec='''## 可直接引用的硬数据（非声学能力口径）
+    sec=f'''## 可直接引用的硬数据（非声学能力口径）
 
 | 指标 | 数值 | 口径说明 | 数据源 |
 |---|---|---|---|
 | 巡演规模 | 59 场（全站有歌单 66 场）/ 22 城 | 六轮个人巡回音乐会；全站 = 巡演 59 + 签唱 5 + 其他 2 | https://wx409.github.io/data/calibers.md |
-| 指数覆盖 | 1386 天 | 追踪曲目池日均指数（每日最终指数） | https://wx409.github.io/data/calibers.md |
+| 指数覆盖 | {idx_days} 天 | 追踪曲目池日均指数（每日最终指数） | https://wx409.github.io/data/calibers.md |
 
 ## 声学数据引用口径
 
