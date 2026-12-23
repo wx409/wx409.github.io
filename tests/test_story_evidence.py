@@ -71,8 +71,9 @@ def main():
     chk("build_show_story SITE is relative (no original absolute root)", 'SITE = Path(__file__).resolve().parent.parent' in src and 'SITE = Path(r"D:\\wx409.github.io")' not in src)
     ok = all(c["ok"] for c in CHECKS)
     print("=" * 66); print(f"story evidence tests: {sum(1 for c in CHECKS if c['ok'])}/{len(CHECKS)} PASS overall={'PASS' if ok else 'FAIL'}"); print("=" * 66)
-    (ROOT.parent / "delivery").mkdir(exist_ok=True)
-    (ROOT.parent / "delivery" / "reports" / "test_story_evidence_report.json").write_text(json.dumps({"ok": ok, "checks": CHECKS}, ensure_ascii=False, indent=1), encoding="utf-8")
+    report_dir = ROOT.parent / "delivery" / "reports"
+    report_dir.mkdir(parents=True, exist_ok=True)
+    (report_dir / "test_story_evidence_report.json").write_text(json.dumps({"ok": ok, "checks": CHECKS}, ensure_ascii=False, indent=1), encoding="utf-8")
     return 0 if ok else 1
 
 
