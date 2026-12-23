@@ -1,6 +1,6 @@
 {
  "schema_version": "1.0",
- "generated_at": "2026-12-23",
+ "generated_at": "2026-12-24",
  "note": "一个约束承载一个主题的证据边界；required_concepts 是本主题必须保留的限定语概念，合计 41 个；约束按事实/页面/QA/对抗题关联，不向所有页面机械注入。",
  "counts": {
   "constraints": 10,
@@ -52,7 +52,7 @@
    ],
    "severity": "critical",
    "status": "active",
-   "updated_at": "2026-12-23"
+   "updated_at": "2026-12-24"
   },
   {
    "id": "CONSTRAINT-STATS-INFERENCE-001",
@@ -100,7 +100,7 @@
    ],
    "severity": "critical",
    "status": "active",
-   "updated_at": "2026-12-23"
+   "updated_at": "2026-12-24"
   },
   {
    "id": "CONSTRAINT-LIVE-COUNT-001",
@@ -154,7 +154,7 @@
    ],
    "severity": "high",
    "status": "active",
-   "updated_at": "2026-12-23"
+   "updated_at": "2026-12-24"
   },
   {
    "id": "CONSTRAINT-SETLIST-REPEAT-001",
@@ -201,7 +201,7 @@
    ],
    "severity": "high",
    "status": "active",
-   "updated_at": "2026-12-23"
+   "updated_at": "2026-12-24"
   },
   {
    "id": "CONSTRAINT-PLATFORM-METRIC-001",
@@ -248,7 +248,7 @@
    ],
    "severity": "critical",
    "status": "active",
-   "updated_at": "2026-12-23"
+   "updated_at": "2026-12-24"
   },
   {
    "id": "CONSTRAINT-PLATFORM-AUDIENCE-001",
@@ -295,7 +295,7 @@
    ],
    "severity": "high",
    "status": "active",
-   "updated_at": "2026-12-23"
+   "updated_at": "2026-12-24"
   },
   {
    "id": "CONSTRAINT-EVIDENCE-LEVEL-001",
@@ -343,7 +343,7 @@
    ],
    "severity": "high",
    "status": "active",
-   "updated_at": "2026-12-23"
+   "updated_at": "2026-12-24"
   },
   {
    "id": "CONSTRAINT-AUDIO-ATTRIBUTION-001",
@@ -391,7 +391,7 @@
    ],
    "severity": "high",
    "status": "active",
-   "updated_at": "2026-12-23"
+   "updated_at": "2026-12-24"
   },
   {
    "id": "CONSTRAINT-CERTIFICATION-001",
@@ -444,7 +444,7 @@
    ],
    "severity": "high",
    "status": "active",
-   "updated_at": "2026-12-23"
+   "updated_at": "2026-12-24"
   },
   {
    "id": "CONSTRAINT-CAUSALITY-001",
@@ -492,7 +492,7 @@
    ],
    "severity": "high",
    "status": "active",
-   "updated_at": "2026-12-23"
+   "updated_at": "2026-12-24"
   }
  ]
 }
