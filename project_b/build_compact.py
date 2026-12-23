@@ -141,9 +141,12 @@ def show_details_block(today=None) -> str:
     def _notice_source(note):
         ann = [h.strip() for h in re.findall(r"公告\s*[：:]\s*([^；;。\n]+)", note) if h.strip()]
         if ann:
-            return ann[-1]
-        src = [h.strip() for h in re.findall(r"来源\s*[：:]\s*([^；;。\n]+)", note) if h.strip()]
-        return src[-1] if src else ""
+            got = ann[-1]
+        else:
+            src = [h.strip() for h in re.findall(r"来源\s*[：:]\s*([^；;。\n]+)", note) if h.strip()]
+            got = src[-1] if src else ""
+        # 公开旧页只保留通用来源，不把运营账号 handle 渲染进 HTML
+        return re.sub(r"(?:微博|小红书)?@跟随歌声探索中国", "主办方公开渠道", got)
 
     def one(x, with_note=True):
         raw = (x["note"] or "").replace("\n", " ")

@@ -19,7 +19,7 @@ checks pass. On failure the previous valid outputs stay untouched and temp/vnext
 No machine paths, private archives/accounts, unauthorized images or audio are emitted into public output.
 """
 from __future__ import annotations
-import argparse, datetime, hashlib, html, io, json, os, re, subprocess, sys
+import argparse, datetime, hashlib, html, io, json, os, re, shutil, subprocess, sys, tempfile, time
 from collections import defaultdict
 from pathlib import Path
 from xml.etree import ElementTree as ET
@@ -279,7 +279,7 @@ def build(mode: str, commit: str | None, out_root: Path, fixture_dir: Path | Non
             (out_root / "temp").mkdir(parents=True, exist_ok=True)
             (out_root / "temp" / "vnext_build_error.json").write_text(json.dumps({
                 "ok": False, "generated_at": datetime.datetime.now().isoformat(timespec="seconds"),
-                "mode": mode, "error": str(e), "note": "previous valid VNext outputs were left untouched"
+                "mode": mode, "error": str(e), "note": "previous valid VNext outputs were left untouched or restored byte-for-byte from the pre-commit backup"
             }, ensure_ascii=False, indent=1), encoding="utf-8")
         except Exception:
             pass
@@ -770,27 +770,137 @@ def _updated_llms(out_root: Path, toks: dict) -> bytes:
 
 def _write_atomic(out_root: Path, out: dict) -> None:
     out_root.mkdir(parents=True, exist_ok=True)
-    # stage all temp files first, then replace; on staging failure remove temps and keep old outputs
-    staged = []
+    temp_dir = out_root / "temp"
+    temp_dir.mkdir(parents=True, exist_ok=True)
+    lock = temp_dir / "vnext_write.lock"
+    # Cross-process build mutex: only one builder may stage/replace a given output root at a time.
+    deadline = time.monotonic() + float(os.environ.get("WX409_VNEXT_LOCK_TIMEOUT", "10"))
+    lock_fd = None
+    owns_lock = False
     try:
-        for rel, b in out.items():
-            p = out_root / rel
-            p.parent.mkdir(parents=True, exist_ok=True)
-            tmp = p.with_name(p.name + ".vnext.tmp")
-            tmp.write_bytes(b)
-            if tmp.stat().st_size != len(b) or tmp.read_bytes() != b:
-                raise BuildError(f"staged output verification failed: {rel}")
-            staged.append((tmp, p))
-        # preserve legacy-home.html unchanged; manifest already includes its hash when present
-        for tmp, p in staged:
-            os.replace(tmp, p)
-    except Exception:
-        for tmp, _ in staged:
+        while True:
             try:
-                if tmp.exists(): tmp.unlink()
+                lock_fd = os.open(str(lock), os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+                owns_lock = True
+                os.write(lock_fd, f"pid={os.getpid()} at={datetime.datetime.now().isoformat(timespec='seconds')}\n".encode("utf-8"))
+                break
+            except FileExistsError:
+                if time.monotonic() >= deadline:
+                    raise BuildError(f"另一个 build_vnext 正在写入（锁 {lock.name} 未释放），本次放弃")
+                time.sleep(0.05)
+            except Exception as e:
+                raise BuildError(f"无法获取构建写锁 {lock.name}: {e}")
+        staged = []
+        backup_dir = None
+        backup_map = {}
+        replaced = []
+        keep_backup = False
+        try:
+            # 1) stage all temp files and verify bytes before touching any live output
+            for rel, b in out.items():
+                p = out_root / rel
+                p.parent.mkdir(parents=True, exist_ok=True)
+                tmp = p.with_name(p.name + ".vnext.tmp")
+                tmp.write_bytes(b)
+                if tmp.stat().st_size != len(b) or tmp.read_bytes() != b:
+                    raise BuildError(f"staged output verification failed: {rel}")
+                staged.append((rel, tmp, p))
+            # 2) full pre-commit backup of every existing target (byte-verified) before any os.replace
+            backup_dir = Path(tempfile.mkdtemp(prefix="vnext_rollback_", dir=str(temp_dir)))
+            for idx, (rel, tmp, p) in enumerate(staged, 1):
+                if p.exists():
+                    if not p.is_file():
+                        raise BuildError(f"existing output target is not a regular file: {rel}")
+                    bkp = backup_dir / f"b{idx:04d}.bak"
+                    shutil.copy2(p, bkp)
+                    if bkp.read_bytes() != p.read_bytes():
+                        raise BuildError(f"pre-commit backup verification failed: {rel}")
+                    backup_map[idx] = bkp
+                else:
+                    backup_map[idx] = None
+            # 3) sequential os.replace with rollback on any mid-commit failure (including injected test failure)
+            fail_on = int(os.environ.get("WX409_VNEXT_TEST_FAIL_REPLACE", "0") or 0)
+            commit_idx = 0
+            try:
+                for idx, (rel, tmp, p) in enumerate(staged, 1):
+                    commit_idx = idx
+                    if fail_on and idx == fail_on:
+                        raise OSError(f"injected replace failure at #{idx}: {rel}")
+                    os.replace(str(tmp), str(p))
+                    replaced.append((idx, p))
+            except Exception as commit_err:
+                rollback_errors = []
+                for idx, p in reversed(replaced):
+                    bkp = backup_map.get(idx)
+                    rb_tmp = p.with_name(p.name + ".vnext.rollback.tmp")
+                    try:
+                        if bkp is not None:
+                            rb_tmp.write_bytes(bkp.read_bytes())
+                            os.replace(str(rb_tmp), str(p))
+                            if p.read_bytes() != bkp.read_bytes():
+                                raise OSError("restored bytes differ from backup")
+                        else:
+                            if p.exists():
+                                p.unlink()
+                    except Exception as re_err:
+                        rollback_errors.append(f"{p.name}: {re_err}")
+                    finally:
+                        try:
+                            if rb_tmp.exists():
+                                rb_tmp.unlink()
+                        except Exception:
+                            pass
+                if rollback_errors:
+                    # keep backup_dir for manual recovery if rollback itself failed
+                    keep_backup = True
+                    raise BuildError(f"写入中途失败且回滚不完整: {commit_err}; rollback_errors={rollback_errors[:3]}; 备份保留在 {backup_dir}") from commit_err
+                raise BuildError(f"写入第 {commit_idx} 个产物失败；已从备份逐字节回滚 {len(replaced)} 个已替换产物，上一有效版本保持: {commit_err}") from commit_err
+            except BaseException:
+                # KeyboardInterrupt/SystemExit mid-commit also goes through rollback above only for Exception; handle explicitly
+                rollback_errors = []
+                for idx, p in reversed(replaced):
+                    bkp = backup_map.get(idx)
+                    rb_tmp = p.with_name(p.name + ".vnext.rollback.tmp")
+                    try:
+                        if bkp is not None:
+                            rb_tmp.write_bytes(bkp.read_bytes())
+                            os.replace(str(rb_tmp), str(p))
+                        elif p.exists():
+                            p.unlink()
+                    except Exception as re_err:
+                        rollback_errors.append(f"{p.name}: {re_err}")
+                    finally:
+                        try:
+                            if rb_tmp.exists(): rb_tmp.unlink()
+                        except Exception:
+                            pass
+                if rollback_errors:
+                    keep_backup = True
+                    raise BuildError(f"写入被中断且回滚不完整: {rollback_errors[:3]}; 备份保留在 {backup_dir}")
+                raise
+        finally:
+            # remove any staged/rollback temp files; keep backup only on incomplete-rollback error path
+            for rel, tmp, p in staged:
+                for candidate in (tmp, p.with_name(p.name + ".vnext.rollback.tmp")):
+                    try:
+                        if candidate.exists():
+                            candidate.unlink()
+                    except Exception:
+                        pass
+            if backup_dir is not None and backup_dir.exists() and not keep_backup:
+                shutil.rmtree(backup_dir, ignore_errors=True)
+    finally:
+        if lock_fd is not None:
+            try:
+                os.close(lock_fd)
             except Exception:
                 pass
-        raise
+        if owns_lock:
+            try:
+                if lock.exists():
+                    lock.unlink()
+            except Exception:
+                pass
     print(f"[VNEXT][OK] mode={os.environ.get('VNEXT_MODE','production')} files={len(out)} root={out_root.name}")
 
 

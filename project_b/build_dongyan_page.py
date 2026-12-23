@@ -11,6 +11,7 @@
 from __future__ import annotations
 
 import json
+import re
 from datetime import date
 from pathlib import Path
 
@@ -201,7 +202,10 @@ for p in proj.get("projects", []):
                                for m in ms))
     if p.get("pending"):
         parts.append('<div class="pending">%s</div>' % esc(p["pending"]))
-    parts.append('<p class="meta">出处：%s</p>' % esc("；".join(p.get("sources", []))))
+    srcs = p.get("sources", [])
+    if any(re.search(r"(?:[A-Za-z]:[\\/]|\\\\[A-Za-z0-9]|file://)", str(s)) for s in srcs):
+        raise SystemExit("[dongyan] sources 含本机路径；请改为通用表名/公开来源，勿把本机绝对路径渲染到公开页")
+    parts.append('<p class="meta">出处：%s</p>' % esc("；".join(srcs)))
 
 jsonld = {
     "@context": "https://schema.org", "@type": "CollectionPage",
