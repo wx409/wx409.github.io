@@ -131,6 +131,20 @@
       "allow_event_inference": false
     },
     {
+      "id": "milestone:jinzhong",
+      "public_summary": "年表记载王晰获第八届中国音乐金钟奖男子组金奖。",
+      "evidence_level": "registry",
+      "source_ids": [
+        "time-jinzhong"
+      ],
+      "uncertainty": "仅据站内年表，未独立核原始公告。日期不外推至任期、录制或具体签约日。",
+      "date": "2011",
+      "date_role": "career_record",
+      "date_precision": "year",
+      "type": "milestone",
+      "title": "金钟奖"
+    },
+    {
       "id": "milestone:competition",
       "public_summary": "年表记载王晰获得第十五届青歌赛流行唱法总冠军。",
       "evidence_level": "registry",
@@ -431,6 +445,21 @@
       "type": "topic_only",
       "to": "work:花儿为什么这样红",
       "transitive": false
+    },
+    {
+      "id": "person:jinzhong",
+      "public_summary": "年表记载王晰获第八届中国音乐金钟奖男子组金奖。",
+      "evidence_level": "registry",
+      "source_ids": [
+        "time-jinzhong"
+      ],
+      "uncertainty": "仅据站内年表，未独立核原始公告。日期不外推至任期、录制或具体签约日。",
+      "date": "2011",
+      "date_role": "career_record",
+      "date_precision": "year",
+      "from": "person:wangxi",
+      "type": "has_milestone",
+      "to": "milestone:jinzhong"
     },
     {
       "id": "person:competition",
@@ -1097,6 +1126,18 @@
         "edition",
         "status",
         "review_date"
+      ]
+    },
+    {
+      "id": "time-jinzhong",
+      "url": "https://wx409.github.io/history.html",
+      "data_url": "https://wx409.github.io/data/timeline.json",
+      "pointer": "/3",
+      "fields": [
+        "date",
+        "type",
+        "title",
+        "stage"
       ]
     },
     {
