@@ -65,12 +65,16 @@ def _data_updated() -> str:
 UPDATED = _data_updated()
 
 
-def show_details_block() -> str:
-    """「四、演出详情与歌单」：从活动表 + 巡演长表动态生成（不再写死）"""
+def show_details_block(today=None) -> str:
+    """「四、演出详情与歌单」：从活动表 + 巡演长表动态生成（不再写死）
+
+    延期/取消只认备注里的明确状态标记，与日期是否已过无关；原定日期保留，不推测新日期。
+    `today` 只供回归测试注入，生产调用不传参。
+    """
     import datetime as _dt
     from pathlib import Path
     from openpyxl import load_workbook
-    today = _dt.date.today()
+    today = today or _dt.date.today()
     rows = []
     # 活动表（含巡演之外的演出）
     try:
@@ -108,9 +112,39 @@ def show_details_block() -> str:
     if not rows:
         return "<p>暂无数据</p>"
     rows.sort(key=lambda x: x["date"])
-    postponed = [x for x in rows if x["date"] >= today and any(k in (x["note"] or "") for k in ("延期", "取消"))]
-    upcoming = [x for x in rows if x["date"] >= today and x not in postponed]
-    past = [x for x in rows if x["date"] < today][-6:]
+
+    # 仅识别明确状态标记：标题或普通备注里出现“延期/取消”字样不算（防误判）。
+    _STATUS_TAG_RE = re.compile(r"【\s*(延期|取消)\s*(?:通知|公告)?(?:\s*[^】]*)?】")
+    _STATUS_DONE_RE = re.compile(r"(?<![不未非无])已(延期|取消)(?=$|[；;。，,｜|\s])")
+
+    def _status_of(x):
+        note = str(x.get("note") or "")
+        found = [(m.start(), m.group(1)) for m in _STATUS_TAG_RE.finditer(note)]
+        found += [(m.start(), m.group(1)) for m in _STATUS_DONE_RE.finditer(note)]
+        return sorted(found)[-1][1] if found else ""
+
+    for x in rows:
+        x["_status"] = _status_of(x)
+    postponed = [x for x in rows if x["_status"]]
+    upcoming = [x for x in rows if not x["_status"] and x["date"] >= today]
+    past = [x for x in rows if not x["_status"] and x["date"] < today][-6:]
+
+    def _notice_date(note):
+        for pat in (r"【\s*(?:延期|取消)\s*(?:通知|公告)?\s*((?:19|20)\d{2}-\d{2}-\d{2})[^】]*】",
+                    r"(?:通知|公告)[^；;。\n]{0,30}?((?:19|20)\d{2}-\d{2}-\d{2})",
+                    r"((?:19|20)\d{2}-\d{2}-\d{2})\s*(?:通知|公告)"):
+            m = re.search(pat, note)
+            if m:
+                return m.group(1)
+        return ""
+
+    def _notice_source(note):
+        ann = [h.strip() for h in re.findall(r"公告\s*[：:]\s*([^；;。\n]+)", note) if h.strip()]
+        if ann:
+            return ann[-1]
+        src = [h.strip() for h in re.findall(r"来源\s*[：:]\s*([^；;。\n]+)", note) if h.strip()]
+        return src[-1] if src else ""
+
     def one(x, with_note=True):
         raw = (x["note"] or "").replace("\n", " ")
         # 只取前两段，避免把整段备注塞进列表
@@ -128,9 +162,17 @@ def show_details_block() -> str:
     if postponed:
         h += '<h3 id="延期公告">延期 / 取消公告</h3><ul>'
         for x in postponed:
-            orig = "2026-12-19–20" if ("19日" in (x["note"] or "") or "12月19" in (x["note"] or "")) else x["date"].isoformat()
-            h += (f'<li><strong>{esc(x["name"])}</strong> ｜ 原定 {orig} ｜ {esc(x["city"])}'
-                  f' ｜ <span class="src">已延期，票款与补偿见官方公告</span></li>')
+            raw = (x["note"] or "").replace("\n", " ")
+            label = "已延期" if x["_status"] == "延期" else "已取消"
+            detail = label
+            nd = _notice_date(raw)
+            src = _notice_source(raw)
+            if nd:
+                detail += f" ｜ 公告日期 {nd}"
+            if src:
+                detail += f" ｜ 来源：{src}"
+            h += (f'<li><strong>{esc(x["name"])}</strong> ｜ 原定 {x["date"].isoformat()} ｜ {esc(x["city"])}'
+                  f' ｜ <span class="src">{esc(detail)}</span></li>')
         h += "</ul>"
     if past:
         h += "<h3>最近场次</h3><ul>" + "".join(one(x) for x in reversed(past)) + "</ul>"
