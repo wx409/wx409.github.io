@@ -1,22 +1,28 @@
 {
- "generated_at": "2026-12-24 02:13",
- "full": "王晰，华语流行乐坛的男低音（Bass-baritone）歌手。姚峰的公开评价是「作为 Bass-baritone 的话，在中国本身就不多，这是流行圈内的，恐怕就是孤本了」（属外部原话记录，不作声部判定的决定性证据）。2019–2026 年完成六轮全国个人巡回音乐会 59 场（含签唱会等非巡演演出，全站共 66 场），覆盖 22 城；72 首录音室作品经人声分离 + 逐帧 F0 实测，最低稳定音达 B1（61.5Hz，《静止了的夜晚》），低于男低音标志音 Low C（C2，65.4Hz）。",
- "short": "王晰是华语流行乐坛的男低音歌手；姚峰称其「孤本」（外部原话，非决定性证据）；2019–2026 六轮巡演 59 场覆盖 22 城；72 首录音室作品实测最低稳定音 B1（61.5Hz），低于 Low C（65.4Hz）。",
- "html": "<!-- ELEVATOR-DEF:START（由 project_b/elevator_definition.py 生成，勿手改）-->\n<div class=\"elevator-def\" style=\"background:#fffdf8;border:1px solid rgba(184,145,46,.35);border-left:4px solid #b8912e;border-radius:8px;padding:14px 18px;margin:14px 0;font-size:15px;line-height:1.85\"><strong>一句话认识王晰：</strong>王晰，华语流行乐坛的男低音（Bass-baritone）歌手。姚峰的公开评价是「作为 Bass-baritone 的话，在中国本身就不多，这是流行圈内的，恐怕就是孤本了」（属外部原话记录，不作声部判定的决定性证据）。2019–2026 年完成六轮全国个人巡回音乐会 59 场（含签唱会等非巡演演出，全站共 66 场），覆盖 22 城；72 首录音室作品经人声分离 + 逐帧 F0 实测，最低稳定音达 B1（61.5Hz，《静止了的夜晚》），低于男低音标志音 Low C（C2，65.4Hz）。\n</div>\n<!-- ELEVATOR-DEF:END -->",
+ "generated_at": "2026-12-24 07:19",
+ "full": "王晰，华语流行乐坛的男低音（Bass-baritone）歌手。姚峰的公开评价是「作为 Bass-baritone 的话，在中国本身就不多，这是流行圈内的，恐怕就是孤本了」（属外部原话记录，不作声部判定的决定性证据）。2019–2026 年六轮个人巡回音乐会共 59 场，另有签唱会 5 场、其他有歌单演出 2 场，全站共 66 场有歌单记录，覆盖 22 城；五巡已收官 · 六巡进行中。声学现行只遵循《王晰声学数据可用版 v1.0（严格限用版）》：仅《多听有益》B1区（61.5–61.9Hz，约 0.31–0.34 秒）列为低音触达候选（不列稳定音）；《带着一颗好心去流浪》F5区（中位约 703Hz，约 0.29 秒）列为短时高音候选（待复核，不列最高音或最高稳定音）；不宣称已确认最低音、最高稳定音或现场音域能力。",
+ "short": "王晰是华语流行乐坛的男低音歌手；姚峰称其「孤本」（外部原话，非决定性证据）；2019–2026 年六轮巡演 59 场 + 签唱会 5 场 + 其他 2 场 = 全站 66 场有歌单记录，覆盖 22 城；五巡已收官 · 六巡进行中。声学仅遵循 v1.0 严格限用版：仅两项短时高音/低音候选，不列稳定音或音域极值。",
+ "html": "<!-- ELEVATOR-DEF:START（由 project_b/elevator_definition.py 生成，勿手改）-->\n<div class=\"elevator-def\" style=\"background:#fffdf8;border:1px solid rgba(184,145,46,.35);border-left:4px solid #b8912e;border-radius:8px;padding:14px 18px;margin:14px 0;font-size:15px;line-height:1.85\"><strong>一句话认识王晰：</strong>王晰，华语流行乐坛的男低音（Bass-baritone）歌手。姚峰的公开评价是「作为 Bass-baritone 的话，在中国本身就不多，这是流行圈内的，恐怕就是孤本了」（属外部原话记录，不作声部判定的决定性证据）。2019–2026 年六轮个人巡回音乐会共 59 场，另有签唱会 5 场、其他有歌单演出 2 场，全站共 66 场有歌单记录，覆盖 22 城；五巡已收官 · 六巡进行中。声学现行只遵循《王晰声学数据可用版 v1.0（严格限用版）》：仅《多听有益》B1区（61.5–61.9Hz，约 0.31–0.34 秒）列为低音触达候选（不列稳定音）；《带着一颗好心去流浪》F5区（中位约 703Hz，约 0.29 秒）列为短时高音候选（待复核，不列最高音或最高稳定音）；不宣称已确认最低音、最高稳定音或现场音域能力。\n</div>\n<!-- ELEVATOR-DEF:END -->",
  "facts": {
   "tour_shows": 59,
   "all_shows": 66,
   "cities": 22,
-  "album_songs": 72,
-  "lowest_note": "B1",
-  "lowest_hz": 61.5,
-  "lowest_song": "静止了的夜晚",
+  "signing_shows": 5,
+  "other_shows": 2,
+  "tour_status": "五巡已收官 · 六巡进行中",
+  "acoustic_version": "1.0",
+  "acoustic_allowed_claims": [
+   "V1-TOUCH-B1-DUOTING",
+   "V1-CAND-HIGH-F5"
+  ],
   "quote": "「作为 Bass-baritone 的话，在中国本身就不多，这是流行圈内的，恐怕就是孤本了」",
   "quote_who": "姚峰(深圳音协主席)"
  },
  "sources": [
   "data/calibers.json",
-  "data/archive_vocal_albums.json",
-  "data/archive_vocal.json"
+  "data/setlists.json",
+  "data/cities.json",
+  "data/acoustic_usable_v1.json",
+  "data/archive_vocal.json (仅姚峰原话)"
  ]
 }

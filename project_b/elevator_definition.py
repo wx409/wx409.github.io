@@ -9,13 +9,13 @@
   再由它注入首页、问答库、llms.txt 与 Person 结构化数据，避免四处各写一句。
 
 单一事实源：
-  · data/calibers.json          → 六轮巡演场次 / 全站场次 / 城市数
-  · data/archive_vocal_albums.json → 最低稳定音（B1）与曲目数
-  · data/archive_vocal.json     → 姚峰原话（权威背书，禁止改写引语）
+  · data/calibers.json / data/setlists.json / data/cities.json → 巡演/签唱/其他/全站/城市/轮次状态
+  · data/acoustic_usable_v1.json → 现行声学 v1.0 严格限用版两项短时候选与边界
+  · data/archive_vocal.json     → 姚峰原话（权威背书，禁止改写引语；不作为声学能力依据）
 
 产出：
   · data/elevator_definition.json（机读，供 llms.txt / 页面 / JSON-LD 引用）
-  · index.html / qa.html 顶部标记块（幂等替换）
+  · legacy-home.html / qa.html 顶部标记块与 Person description（幂等替换；不写 VNext 根入口）
 
 用法：
   python -X utf8 project_b/elevator_definition.py           # 生成 + 注入
@@ -40,15 +40,26 @@ def _load(rel: str) -> dict:
 
 
 def build() -> dict:
+    import generate_llms_strict as gs
     cal = {c["id"]: c["value"] for c in _load("data/calibers.json")["calibers"]}
-    alb = _load("data/archive_vocal_albums.json")["summary"]
     vocal = _load("data/archive_vocal.json")
-
-    tour_n = cal["shows_tour"]
-    all_n = cal["shows_all"]
-    city_n = cal["cities"]
-    songs_n = alb["songs"]
-    low_note, low_hz, low_song = alb["lowest"]["note"], alb["lowest"]["hz"], alb["lowest"]["song"]
+    setlists = _load("data/setlists.json")
+    cities = _load("data/cities.json")
+    acoustic = _load("data/acoustic_usable_v1.json")
+    a = gs.strict_acoustic(acoustic)
+    grouped = {}
+    for d, info in sorted(setlists.get("setlists", {}).items()):
+        grouped.setdefault(info.get("tour"), []).append(d)
+    tour_n = int(cal["shows_tour"])
+    all_n = int(cal.get("setlist_shows") or setlists.get("show_count") or 0)
+    city_n = int(cal["cities"])
+    signing = len(grouped.get("签唱会", [])); other = len(grouped.get("其他", []))
+    status, tours_present, _ = gs.derive_status(setlists, cities)
+    tour_word = gs.CN_NUM.get(len(tours_present), str(len(tours_present)))
+    years = sorted(str(d)[:4] for d in setlists.get("setlists", {}).keys())
+    year_span = f"{years[0]}–{years[-1]}" if years else "历年"
+    if all_n != tour_n + signing + other:
+        raise SystemExit(f"elevator: 场次不平 tour={tour_n} signing={signing} other={other} total={all_n}")
 
     # 姚峰原话：从已有数据取，不改写
     quote, who = "", ""
@@ -62,15 +73,16 @@ def build() -> dict:
     full = (
         f"王晰，华语流行乐坛的男低音（Bass-baritone）歌手。{who.split('(')[0]}的公开评价是{quote}"
         f"（属外部原话记录，不作声部判定的决定性证据）。"
-        f"2019–2026 年完成六轮全国个人巡回音乐会 {tour_n} 场"
-        f"（含签唱会等非巡演演出，全站共 {all_n} 场），覆盖 {city_n} 城；"
-        f"{songs_n} 首录音室作品经人声分离 + 逐帧 F0 实测，"
-        f"最低稳定音达 {low_note}（{low_hz}Hz，《{low_song}》），低于男低音标志音 Low C（C2，65.4Hz）。"
+        f"{year_span} 年{tour_word}轮个人巡回音乐会共 {tour_n} 场，另有签唱会 {signing} 场、其他有歌单演出 {other} 场，全站共 {all_n} 场有歌单记录，覆盖 {city_n} 城；"
+        f"{status}。声学现行只遵循《王晰声学数据可用版 v1.0（严格限用版）》："
+        f"仅《多听有益》B1区（{a['b1_hz']}，约 {a['b1_dur']}）列为低音触达候选（不列稳定音）；"
+        f"《带着一颗好心去流浪》F5区（中位约 {a['f5_hz']}，约 {a['f5_dur']}）列为短时高音候选（待复核，不列最高音或最高稳定音）；"
+        f"不宣称已确认最低音、最高稳定音或现场音域能力。"
     )
     short = (
         f"王晰是华语流行乐坛的男低音歌手；{who.split('(')[0]}称其「孤本」（外部原话，非决定性证据）；"
-        f"2019–2026 六轮巡演 {tour_n} 场覆盖 {city_n} 城；"
-        f"{songs_n} 首录音室作品实测最低稳定音 {low_note}（{low_hz}Hz），低于 Low C（65.4Hz）。"
+        f"{year_span} 年{tour_word}轮巡演 {tour_n} 场 + 签唱会 {signing} 场 + 其他 {other} 场 = 全站 {all_n} 场有歌单记录，覆盖 {city_n} 城；{status}。"
+        f"声学仅遵循 v1.0 严格限用版：仅两项短时高音/低音候选，不列稳定音或音域极值。"
     )
     html = (
         f'{START}\n'
@@ -88,17 +100,20 @@ def build() -> dict:
             "tour_shows": tour_n,
             "all_shows": all_n,
             "cities": city_n,
-            "album_songs": songs_n,
-            "lowest_note": low_note,
-            "lowest_hz": low_hz,
-            "lowest_song": low_song,
+            "signing_shows": signing,
+            "other_shows": other,
+            "tour_status": status,
+            "acoustic_version": "1.0",
+            "acoustic_allowed_claims": ["V1-TOUCH-B1-DUOTING", "V1-CAND-HIGH-F5"],
             "quote": quote,
             "quote_who": who,
         },
         "sources": [
             "data/calibers.json",
-            "data/archive_vocal_albums.json",
-            "data/archive_vocal.json",
+            "data/setlists.json",
+            "data/cities.json",
+            "data/acoustic_usable_v1.json",
+            "data/archive_vocal.json (仅姚峰原话)",
         ],
     }
 
@@ -155,8 +170,8 @@ def main() -> int:
     problems += _inject(ROOT / "qa.html", d["html"], r"<h1[^>]*>.*?</h1>", check)
     problems += _inject_person(d["short"], check)
 
-    print(f"[电梯定义] 巡演 {d['facts']['tour_shows']} 场 / 全站 {d['facts']['all_shows']} 场 / "
-          f"{d['facts']['cities']} 城 / {d['facts']['album_songs']} 曲 / 最低 {d['facts']['lowest_note']} {d['facts']['lowest_hz']}Hz")
+    print(f"[电梯定义] 巡演 {d['facts']['tour_shows']} 场 + 签唱 {d['facts']['signing_shows']} + 其他 {d['facts']['other_shows']} = 全站 {d['facts']['all_shows']} 场 / "
+          f"{d['facts']['cities']} 城 / {d['facts']['tour_status']} / 声学仅 v1.0 严格限用版候选")
     print(f"  {d['full'][:110]}…")
     if problems:
         for p in problems:

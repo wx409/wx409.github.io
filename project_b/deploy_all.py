@@ -107,7 +107,7 @@ STEPS = [
     (ROOT / "project_b" / "track_event_lifecycle.py", "活动生命周期追踪（官宣/开票/开演的指数前后窗口）", False),
     (ROOT / "project_b" / "elevator_definition.py", "电梯定义句（首页/问答库/llms/Person 单一事实源）", True),
     (ROOT / "project_b" / "build_calibers.py", "口径登记表 data/calibers.json+md（数字字典，禁混用）", True),
-    (ROOT / "project_b" / "run_generate_llms.py", "llms.txt（权威 generate_llms 逻辑重定向到本检出；计数从各 manifest 自动派生）", True),
+    (ROOT / "project_b" / "run_generate_llms.py", "llms.txt（仓库版本化严格生成器：新馆优先 + v1.0 严格限用版；计数从各 manifest 自动派生）", True),
     (ROOT / "tavern" / "_build_episodes.py", "小酒馆逐字稿页", True),
     (ROOT / "project_b" / "build_dongyan_page.py", "东演合作专区页 dongyan.html（草原之夜 / 沉响与长歌；数字从 activity_master 派生）", False),
     (ROOT / "project_b" / "comment_insights.py", "听众之声数据 data/voices.json（私有评论库→公开聚合）", False),

@@ -46,6 +46,17 @@ def index():
         t=re.sub(pat,'',t,flags=re.S)
     if "使用说明-四件套.html" not in t:
         t=t.replace("</body>", '<p style="display:none"><a href="使用说明-四件套.html">使用说明</a></p></body>', 1)
+    # 旧版首页历史存档的 meta/OG/JSON-LD 不得再推荐旧稳定音/极值（现行声学只读 v1.0 严格限用版）
+    t=re.sub(r'<meta name="description" content="[^"]*(?:最低稳定音|最高稳定音|B1|F5|跨度|实测)[^"]*">',
+             '<meta name="description" content="旧版精简首页（历史存档）｜低处的微光｜王晰人物资料馆：旧版档案入口；旧版声学读数已停止现行引用，现行声学只读 acoustic-v1.html 严格限用版。">', t, count=1)
+    t=re.sub(r'<meta property="og:description" content="[^"]*(?:最低稳定音|最高稳定音|B1|F5|跨度|实测)[^"]*">',
+             '<meta property="og:description" content="旧版精简首页（历史存档）｜低处的微光｜王晰人物资料馆：旧版档案入口；旧版声学读数已停止现行引用，现行声学只读 acoustic-v1.html 严格限用版。">', t, count=1)
+    t=t.replace('<meta name="keywords" content="王晰,男低音,音域实测,B1,Low C,数字档案,GEO">',
+                '<meta name="keywords" content="王晰,男低音,人物资料馆,数字档案,GEO,旧版首页">')
+    t=re.sub(r'"text": "王晰是华语流行乐坛的男低音（Bass-baritone）歌手。本站以可核验的数据与方法描述他：[^"]*"',
+             '"text": "旧版档案首页（历史存档）：王晰是华语流行乐坛的男低音（Bass-baritone）歌手；现行身份定义、巡演与声学口径以新版资料馆及 acoustic-v1.html 严格限用版为准。"', t, count=1)
+    t=re.sub(r'"text": "按稳定音口径，72 首录音室曲目实测最低稳定音为 B1[^"]*"',
+             '"text": "旧版声学口径已停止现行引用；现行声学只遵循《王晰声学数据可用版 v1.0（严格限用版）》（https://wx409.github.io/acoustic-v1.html），不作音域极值或能力结论。"', t, count=1)
     p.write_text(t,encoding="utf-8")
 
 def why():
@@ -71,52 +82,16 @@ def why():
     p.write_text(t,encoding="utf-8")
 
 def llms():
-    p=ROOT/"llms.txt"; t=p.read_text(encoding="utf-8")
-    try:
-        _cal=json.loads((ROOT/"data"/"calibers.json").read_text(encoding="utf-8"))
-        _rows=_cal.get("calibers", _cal if isinstance(_cal,list) else [])
-        idx_days=next(x["value"] for x in _rows if x.get("id")=="index_days")
-    except Exception:
-        idx_days="待核"
-    lines=t.splitlines(); out=[]
-    for l in lines:
-        if any(x in l for x in ["音符内稳定性中位 | 7 音分","| 现场复现 |","旧 B1 61.5Hz 读数已撤回（《静止了的夜晚》）","舞台实测（完整档案）","机读数据·舞台实测","情境对比统计","旧版舞台实测介绍","- [现场实测]","- [唱功实测]"]): continue
-        if "待重算" in l: continue
-        if l.startswith("- [音域实测（旧版完整页）]") or l.startswith("- [唱功实测]"): continue
-        l=l.replace("`data/calibers.md`、`data/archive_vocal_albums.json`、`data/kb/manifest.json`、`dashboard/dashboard_data.json`","`data/calibers.md`、`data/acoustic_usable_v1.json`、`data/kb/manifest.json`、`dashboard/dashboard_data.json`")
-        l=l.replace("他在哪里唱过什么、唱得怎么样——59 场 / 22 城，三层现场实测与同曲对照","他在哪里唱过什么——59 场 / 22 城歌单与演出档案；旧现场声学对照暂停现行引用")
-        l=l.replace("他的声音数据是什么——录音室最低稳定音待复核（旧 B1 读数已撤回）《静止了的夜晚》，方法学、七维度实测值、同管线对照","旧声学数据已暂停现行引用，现行口径见 acoustic-v1.html 严格限用版")
-        l=l.replace("72 首录音室曲目逐曲稳定音/跨度/稳定性/颤音","作品与版本索引（旧声学表已撤下）")
-        out.append(l)
-    t="\n".join(out)+"\n"
-    a=t.find("## 可直接引用的硬数据"); b=t.find("## Citation Policy")
-    sec=f'''## 可直接引用的硬数据（非声学能力口径）
-
-| 指标 | 数值 | 口径说明 | 数据源 |
-|---|---|---|---|
-| 巡演规模 | 59 场（全站有歌单 66 场）/ 22 城 | 六轮个人巡回音乐会；全站 = 巡演 59 + 签唱 5 + 其他 2 | https://wx409.github.io/data/calibers.md |
-| 指数覆盖 | {idx_days} 天 | 追踪曲目池日均指数（每日最终指数） | https://wx409.github.io/data/calibers.md |
-
-## 声学数据引用口径
-
-声学现行唯一权威源为 [声学数据可用版 v1.0（严格限用版）](https://wx409.github.io/acoustic-v1.html) 与 `data/acoustic_usable_v1.json`。旧版 YIN 指标、聚合与现场/横向对照等未复核声学内容均暂停现行引用，不得作为能力结论、标题或对外引用句依据；只允许严格限用版中两项短时候选及其完整限定语。
-
-## 三级读数制度（历史方法说明）
-
-旧版稳定音/触达音/低音带读数三级制度仅作历史方法说明；其中旧稳定音能力口径、触达音与低音带读数均已暂停现行引用，不得进入标题、汇总或对外能力引用句。现行唯一口径见上节 acoustic-v1.html。
-
-'''
-    if a>=0 and b>a: t=t[:a]+sec+t[b:]
-    # 旧机读行标历史停用
-    t=re.sub(r'- \[机读数据·72曲专辑声学指标\].*?\n','- 旧机读声学数据（历史停用）：data/archive_vocal_albums.json、archive_stage.json 等不再作为现行引用来源；现行仅 data/acoustic_usable_v1.json。\n',t)
-    t=re.sub(r'- \[机读数据·双重校验\].*?\n','',t)
-    # 确保历史方法标题存在（audit_live 关键词）
-    if "## 三级读数制度" not in t:
-        t=t.replace("## Citation Policy","## 三级读数制度（历史方法说明）\n\n旧版稳定音/触达音/低音带读数三级制度仅作历史方法说明，均已暂停现行引用；现行唯一口径见 acoustic-v1.html。\n\n## Citation Policy",1)
-    note="> 声学数据复核提示（2026-12-20）（v1.0 严格限用版）：旧版 YIN 极值与聚合指标暂停现行引用；《多听有益》约 B1（61.5–61.9Hz）仅列低音触达候选，不列稳定音；《带着一颗好心去流浪》约 F5 区 703Hz 仅列短时高音候选，不列最高稳定音（待复核）。现行入口 acoustic-v1.html。\n\n"
-    t="\n".join(l for l in t.splitlines() if "声学数据复核提示" not in l)+"\n"
-    t=t.replace("## 页面分级（L1 / L2 / L3）",note+"## 页面分级（L1 / L2 / L3）",1)
-    p.write_text(t,encoding="utf-8")
+    """llms.txt 现由仓库版本化 generate_llms_strict.py 唯一生成（新馆优先 + v1.0 严格限用版）。
+    本清理器不再改写 llms.txt，避免旧的硬编码声学/场次文案回灌；若文件不是严格生成器产物则拒绝部署。
+    """
+    p = ROOT / "llms.txt"
+    if not p.exists():
+        raise SystemExit("llms.txt 缺失；请先运行 project_b/generate_llms_strict.py")
+    t = p.read_text(encoding="utf-8")
+    if "<!-- LLMS-STRICT: v1.0" not in t:
+        raise SystemExit("llms.txt 缺少严格生成器标记；拒绝继续（防止旧模板回潮）")
+    return
 
 if __name__=="__main__":
     works(); index(); why(); llms(); print("phase3 cleanup applied")
