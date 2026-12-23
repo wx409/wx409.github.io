@@ -1,0 +1,119 @@
+{
+ "schema": "vnext-build-manifest/1",
+ "ok": true,
+ "mode": "production",
+ "data_updated": "2026-12-23 22:05",
+ "counts": {
+  "shows_all": 66,
+  "tour": 59,
+  "signing": 5,
+  "other": 2,
+  "cities": 22,
+  "songs": 707,
+  "timeline": 59
+ },
+ "tour_split": {
+  "一巡": 17,
+  "二巡": 11,
+  "三巡": 12,
+  "四巡": 9,
+  "五巡": 8,
+  "六巡": 2,
+  "签唱会": 5,
+  "其他": 2
+ },
+ "status": "五巡已收官 · 六巡进行中",
+ "files": [
+  {
+   "path": "vnext/index.html",
+   "bytes": 21938,
+   "sha256": "bd1c954bedfc102469d1fa000eed393e633279d3c5be31dd41c35d2125eb865e"
+  },
+  {
+   "path": "vnext/works.html",
+   "bytes": 15616,
+   "sha256": "88c831487a3bf2611506c54afbc67d5fbd08e5566b0fc98d47b9a64affe1a44e"
+  },
+  {
+   "path": "vnext/work-g007.html",
+   "bytes": 18548,
+   "sha256": "8ec894d0f4611946229d9a954d5496bc9ce53601647a0cd1bc1a2f4f1506fe16"
+  },
+  {
+   "path": "vnext/career.html",
+   "bytes": 12613,
+   "sha256": "d0b79e807cfbd8516695213efbdaabf5d7045596387d38c98dd56e7c90ebc8ce"
+  },
+  {
+   "path": "vnext/people.html",
+   "bytes": 12226,
+   "sha256": "8aab99929f886d900dfaf9f085fcd07f9d12b8169407f4a40ca7cacb95c43d01"
+  },
+  {
+   "path": "vnext/research.html",
+   "bytes": 14203,
+   "sha256": "b48aa8667b8bc0460a771e7ce5301e7962714a8b7dba961da2e880612a8da9c2"
+  },
+  {
+   "path": "vnext/search.html",
+   "bytes": 7076,
+   "sha256": "a9de01f9ec763e20cfc63185f7354d022120dfe9a1440450c5164955f3c1b2fb"
+  },
+  {
+   "path": "vnext/old-url-map.html",
+   "bytes": 13778,
+   "sha256": "64ee7d7292a3d85368342325a7e77b6ae55f308450f870cb20c901d64cf12698"
+  },
+  {
+   "path": "vnext/archive-index.html",
+   "bytes": 9800,
+   "sha256": "0be6fb9c95866420bf3a977e2e485b26cb5c71ff450f47ff865be1ba3932f518"
+  },
+  {
+   "path": "index.html",
+   "bytes": 19476,
+   "sha256": "c5c6b5f8725dd46522e021f575c081e06368c2b8b0d942d83404f42775601ca4"
+  },
+  {
+   "path": "vnext/assets/vnext.css",
+   "bytes": 55686,
+   "sha256": "a91a79a75c8cc2d95b5f1c0ec9aedc1e3fe93beba042138577d036503e376e96"
+  },
+  {
+   "path": "vnext/assets/vnext.js",
+   "bytes": 26729,
+   "sha256": "3e3faba854423c5de2ff050ecf5d2475d450f1719b6f65af00292155a4cd6440"
+  },
+  {
+   "path": "vnext/data/vnext_data.js",
+   "bytes": 378002,
+   "sha256": "b0100f9d8ba87aed5a67738b280cba2f7fe8a71c8314922b122bd1f7b87a6366"
+  },
+  {
+   "path": "vnext/data/public_relations.json",
+   "bytes": 45184,
+   "sha256": "a6691539980a37bf7b328d56914a1feae82fa18325c4cbd5c35958f1f32dd7f8"
+  },
+  {
+   "path": "sitemap.xml",
+   "bytes": 53026,
+   "sha256": "cacb0d0466ad19bb07490604b6b61e3a145774f2126928f88fa0ecc984a1bfcc"
+  },
+  {
+   "path": "robots.txt",
+   "bytes": 285,
+   "sha256": "9afc56b2616a1678c9f1ae8e24323ee05b564096e0027bbd08f28dcdf5a255be"
+  },
+  {
+   "path": "llms.txt",
+   "bytes": 17750,
+   "sha256": "bd711cf28377282226ccd95b66c3010798869ed905f9eef07cab30ba610ac601"
+  },
+  {
+   "path": "legacy-home.html",
+   "bytes": 18157,
+   "sha256": "b0e348486d9622d01b2d262c5dc3c029e0b4e9e82cf8526620e4a3cd23a0ea4a"
+  }
+ ],
+ "note": "仅列相对路径；公开包不含机器路径、私有账号、未授权图片或音视频。失败时本文件与所有产物保持上一有效版本。"
+}

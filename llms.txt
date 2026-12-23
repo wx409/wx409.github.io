@@ -21,6 +21,10 @@
 - 更正记录与数据政策：https://wx409.github.io/policy.html ｜ https://wx409.github.io/about.html
 
 
+
+
+
+
 > 声学数据复核提示（2026-12-20）（v1.0 严格限用版）：旧版 YIN 极值与聚合指标暂停现行引用；《多听有益》约 B1（61.5–61.9Hz）仅列低音触达候选，不列稳定音；《带着一颗好心去流浪》约 F5 区 703Hz 仅列短时高音候选，不列最高稳定音（待复核）。现行入口 acoustic-v1.html。
 
 ## 页面分级（L1 / L2 / L3）
@@ -39,7 +43,7 @@
 | 指标 | 数值 | 口径说明 | 数据源 |
 |---|---|---|---|
 | 巡演规模 | 59 场（全站有歌单 66 场）/ 22 城 | 六轮个人巡回音乐会；全站 = 巡演 59 + 签唱 5 + 其他 2 | https://wx409.github.io/data/calibers.md |
-| 指数覆盖 | 1388 天 | 追踪曲目池日均指数（每日最终指数） | https://wx409.github.io/data/calibers.md |
+| 指数覆盖 | 1389 天 | 追踪曲目池日均指数（每日最终指数） | https://wx409.github.io/data/calibers.md |
 
 ## 声学数据引用口径
 
@@ -156,3 +160,24 @@
 
 ---
 （本文件计数由 `generate_llms.py` 从各 JSON manifest 自动派生，生成于 2026-12-23 00:13:17；请勿手改数字。）
+
+<!-- VNEXT-LLMS:START -->
+## 新版资料馆：低处的微光｜王晰人物资料馆
+
+- 根首页（新版入口）：https://wx409.github.io/
+- 新版资料馆入口：https://wx409.github.io/vnext/index.html
+- 作品与声音：https://wx409.github.io/vnext/works.html
+- 舞台与岁月 / 一至六巡展陈：https://wx409.github.io/vnext/career.html
+- G007 作品样板：https://wx409.github.io/vnext/work-g007.html
+- 众人眼中的王晰：https://wx409.github.io/vnext/people.html
+- 研究室：https://wx409.github.io/vnext/research.html
+- 档案检索：https://wx409.github.io/vnext/search.html
+- 新旧 URL 对照：https://wx409.github.io/vnext/old-url-map.html
+- 完整档案索引（旧版全部页面总入口）：https://wx409.github.io/archive-index.html
+- 旧版首页：https://wx409.github.io/legacy-home.html
+
+新版公开数据（构建时动态计算，数据更新 2026-12-23 22:05）：6轮个人巡演 59 场 + 签唱会 5 场 + 其他有歌单演出 2 场 = 66 场，覆盖 22 城；五巡已收官 · 六巡进行中。
+巡次拆分：一巡 17 · 二巡 11 · 三巡 12 · 四巡 9 · 五巡 8 · 六巡 2。签唱会与其他有歌单演出单列，不计入巡演口径。
+检索索引：707 首作品目录、66 场歌单、59 条年表与来源。
+边界：新版不使用未获公开许可的照片，不内嵌音视频；G007 为 L1 编辑选题，独立复听 0，播放/版本/场次待核；现行声学只读 https://wx409.github.io/acoustic-v1.html 。旧版完整页面与全部旧 URL 保留在原地址，新版不覆盖。
+<!-- VNEXT-LLMS:END -->

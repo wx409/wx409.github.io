@@ -1,0 +1,1453 @@
+{
+  "schema_version": "1.0.0",
+  "snapshot_commit": "7d0c79cb3f841c8e87380c7aaa9fea3f827aa9f3",
+  "source_base": "https://wx409.github.io/",
+  "subject_id": "person:wangxi",
+  "policy": {
+    "acoustic_version": "1.0",
+    "acoustic_source_id": "strict",
+    "acoustic_claims": [],
+    "inherit_evidence": false,
+    "transitive_links": false,
+    "performance_filter": {
+      "type": "performance",
+      "status": "completed",
+      "count_as_performed": true
+    },
+    "single_audience_upgrade": false
+  },
+  "evidence_levels": {
+    "L1": "编辑选题，仅核元数据",
+    "catalog": "目录身份",
+    "registry": "年表登记",
+    "editorial": "编辑分组",
+    "completed_record": "档案明载已举办",
+    "reported_performance": "公开报道明确演出",
+    "setlist": "歌单登记",
+    "single": "观众单源",
+    "media": "媒体观点",
+    "postponed": "延期登记"
+  },
+  "nodes": [
+    {
+      "id": "person:wangxi",
+      "public_summary": "歌手王晰的作品、演出与接受史。",
+      "evidence_level": "catalog",
+      "source_ids": [
+        "person"
+      ],
+      "uncertainty": "人物索引只用于识别主体。",
+      "date": null,
+      "date_role": "not_applicable",
+      "date_precision": "none",
+      "type": "person",
+      "title": "王晰"
+    },
+    {
+      "id": "work:花儿为什么这样红",
+      "public_summary": "《花儿为什么这样红》见站内曲目索引。",
+      "evidence_level": "catalog",
+      "source_ids": [
+        "flower"
+      ],
+      "uncertainty": "曲目键不区分具体录音、编配和演出版本。",
+      "date": null,
+      "date_role": "not_applicable",
+      "date_precision": "none",
+      "type": "work",
+      "title": "花儿为什么这样红"
+    },
+    {
+      "id": "work:跟着你到天边",
+      "public_summary": "《跟着你到天边》见站内曲目索引。",
+      "evidence_level": "catalog",
+      "source_ids": [
+        "horizon"
+      ],
+      "uncertainty": "曲目键不区分具体录音、编配和演出版本。",
+      "date": null,
+      "date_role": "not_applicable",
+      "date_precision": "none",
+      "type": "work",
+      "title": "跟着你到天边"
+    },
+    {
+      "id": "work:莫斯科郊外的晚上",
+      "public_summary": "《莫斯科郊外的晚上》见站内曲目索引。",
+      "evidence_level": "catalog",
+      "source_ids": [
+        "moscow"
+      ],
+      "uncertainty": "曲目键不区分具体录音、编配和演出版本。",
+      "date": null,
+      "date_role": "not_applicable",
+      "date_precision": "none",
+      "type": "work",
+      "title": "莫斯科郊外的晚上"
+    },
+    {
+      "id": "work:敕勒歌",
+      "public_summary": "《敕勒歌》见站内曲目索引。",
+      "evidence_level": "catalog",
+      "source_ids": [
+        "chile"
+      ],
+      "uncertainty": "曲目键不区分具体录音、编配和演出版本。",
+      "date": null,
+      "date_role": "not_applicable",
+      "date_precision": "none",
+      "type": "work",
+      "title": "敕勒歌"
+    },
+    {
+      "id": "G007",
+      "public_summary": "听赏选题参考，L1。本站独立复听 0 次。",
+      "evidence_level": "L1",
+      "source_ids": [
+        "guide",
+        "review-count"
+      ],
+      "uncertainty": "仅核索引元数据，未核原文或摘录。播放、版本、场次、时间码均待核，不支持听感、声学或生涯结论。",
+      "date": null,
+      "date_role": "unknown",
+      "date_precision": "none",
+      "type": "guide",
+      "title": "G007 · 花儿为什么这样红",
+      "source_scope": "metadata_only",
+      "independent_reviews": 0,
+      "playback_verified": false,
+      "version_verified": false,
+      "show_verified": false,
+      "timing_verified": false,
+      "listened": false,
+      "excerpt_verified": false,
+      "fulltext_verified": false,
+      "playback_url": null,
+      "version_id": null,
+      "show_id": null,
+      "segments": [],
+      "acoustic_claim": false,
+      "bio_claim": false,
+      "allow_event_inference": false
+    },
+    {
+      "id": "milestone:competition",
+      "public_summary": "年表记载王晰获得第十五届青歌赛流行唱法总冠军。",
+      "evidence_level": "registry",
+      "source_ids": [
+        "time-competition"
+      ],
+      "uncertainty": "仅据站内年表，未独立核原始公告。日期不外推至任期、录制或具体签约日。",
+      "date": "2013",
+      "date_role": "career_record",
+      "date_precision": "year",
+      "type": "milestone",
+      "title": "青歌赛"
+    },
+    {
+      "id": "milestone:television",
+      "public_summary": "年表将王晰参与《声入人心》记在 2018 年 11 月。",
+      "evidence_level": "registry",
+      "source_ids": [
+        "time-television"
+      ],
+      "uncertainty": "仅据站内年表，未独立核原始公告。日期不外推至任期、录制或具体签约日。",
+      "date": "2018-11",
+      "date_role": "career_record",
+      "date_precision": "month",
+      "type": "milestone",
+      "title": "《声入人心》"
+    },
+    {
+      "id": "milestone:tour1",
+      "public_summary": "一巡从杭州剧院启程。",
+      "evidence_level": "registry",
+      "source_ids": [
+        "time-tour1"
+      ],
+      "uncertainty": "仅据站内年表，未独立核原始公告。日期不外推至任期、录制或具体签约日。",
+      "date": "2019-06-07",
+      "date_role": "career_record",
+      "date_precision": "day",
+      "type": "milestone",
+      "title": "一巡首场"
+    },
+    {
+      "id": "milestone:tour2",
+      "public_summary": "二巡首场同样在杭州。",
+      "evidence_level": "registry",
+      "source_ids": [
+        "time-tour2"
+      ],
+      "uncertainty": "仅据站内年表，未独立核原始公告。日期不外推至任期、录制或具体签约日。",
+      "date": "2020-11-14",
+      "date_role": "career_record",
+      "date_precision": "day",
+      "type": "milestone",
+      "title": "二巡首场"
+    },
+    {
+      "id": "milestone:ensemble",
+      "public_summary": "站内年表将王晰加入中国东方演艺集团记在 2025 年。",
+      "evidence_level": "registry",
+      "source_ids": [
+        "time-ensemble"
+      ],
+      "uncertainty": "仅据站内年表，未独立核原始公告。日期不外推至任期、录制或具体签约日。",
+      "date": "2025",
+      "date_role": "career_record",
+      "date_precision": "year",
+      "type": "milestone",
+      "title": "东方演艺集团"
+    },
+    {
+      "id": "milestone:tour6",
+      "public_summary": "六巡「回」从重庆施光南大剧院启程。",
+      "evidence_level": "registry",
+      "source_ids": [
+        "time-tour6"
+      ],
+      "uncertainty": "仅据站内年表，未独立核原始公告。日期不外推至任期、录制或具体签约日。",
+      "date": "2026-06-13",
+      "date_role": "career_record",
+      "date_precision": "day",
+      "type": "milestone",
+      "title": "六巡首场"
+    },
+    {
+      "id": "phase:tour",
+      "public_summary": "以不同轮次的首场和歌单观察巡演曲目。",
+      "evidence_level": "editorial",
+      "source_ids": [
+        "time-tour1",
+        "time-tour2",
+        "time-tour6"
+      ],
+      "uncertainty": "编辑分组可交叠，不能推断任期、合作缘由或演出主办方。",
+      "date": null,
+      "date_role": "not_applicable",
+      "date_precision": "none",
+      "type": "phase",
+      "title": "个人巡回音乐会"
+    },
+    {
+      "id": "phase:ensemble",
+      "public_summary": "并读院团演唱会与跨国合作舞台。",
+      "evidence_level": "editorial",
+      "source_ids": [
+        "time-ensemble",
+        "cx-time",
+        "cmg-time"
+      ],
+      "uncertainty": "编辑分组可交叠，不能推断任期、合作缘由或演出主办方。",
+      "date": null,
+      "date_role": "not_applicable",
+      "date_precision": "none",
+      "type": "phase",
+      "title": "院团与合作舞台"
+    },
+    {
+      "id": "show:2019-06-07-hangzhou",
+      "public_summary": "一巡 · 杭州首场已举办。",
+      "evidence_level": "completed_record",
+      "source_ids": [
+        "time-tour1",
+        "hz19-held",
+        "key-hz19"
+      ],
+      "uncertainty": "站点场次记录与年表一致，不能据此确认每首歌的版本。",
+      "date": "2019-06-07",
+      "date_role": "performance_date",
+      "date_precision": "day",
+      "type": "performance",
+      "title": "一巡 · 杭州首场",
+      "status": "completed",
+      "count_as_performed": true
+    },
+    {
+      "id": "show:2020-11-14-hangzhou",
+      "public_summary": "二巡 · 杭州首场已举办。",
+      "evidence_level": "completed_record",
+      "source_ids": [
+        "time-tour2",
+        "hz20-held",
+        "key-hz20"
+      ],
+      "uncertainty": "站点场次记录与年表一致，不能据此确认每首歌的版本。",
+      "date": "2020-11-14",
+      "date_role": "performance_date",
+      "date_precision": "day",
+      "type": "performance",
+      "title": "二巡 · 杭州首场",
+      "status": "completed",
+      "count_as_performed": true
+    },
+    {
+      "id": "show:2026-08-23-guangzhou",
+      "public_summary": "六巡「回」· 广州站已举办。",
+      "evidence_level": "completed_record",
+      "source_ids": [
+        "time-gz",
+        "gz26-held",
+        "key-gz26"
+      ],
+      "uncertainty": "站点场次记录与年表一致，不能据此确认每首歌的版本。",
+      "date": "2026-08-23",
+      "date_role": "performance_date",
+      "date_precision": "day",
+      "type": "performance",
+      "title": "六巡「回」· 广州站",
+      "status": "completed",
+      "count_as_performed": true
+    },
+    {
+      "id": "reception:hz19:fan-video",
+      "public_summary": "杭州首场的接受史材料中，收有《跟着你到天边》的观众拍摄条目。",
+      "evidence_level": "single",
+      "source_ids": [
+        "hz19-audience",
+        "hz19-held",
+        "horizon"
+      ],
+      "uncertainty": "观众单源，仅反映这条材料。日期按所附场次，不推定发帖时间、群体评价、演唱能力或具体播放版本。",
+      "date": "2019-06-07",
+      "date_role": "associated_show_date",
+      "date_precision": "day",
+      "type": "reception",
+      "title": "观众记录 · 跟着你到天边",
+      "source_type": "audience",
+      "representative": false,
+      "independent_review": false
+    },
+    {
+      "id": "reception:gz26:flower",
+      "public_summary": "广州站的一条匿名观众记录提到《花儿为什么这样红》的低音带来的震撼感。",
+      "evidence_level": "single",
+      "source_ids": [
+        "gz26-audience",
+        "gz26-held",
+        "flower"
+      ],
+      "uncertainty": "观众单源，仅反映这条材料。日期按所附场次，不推定发帖时间、群体评价、演唱能力或具体播放版本。",
+      "date": "2026-08-23",
+      "date_role": "associated_show_date",
+      "date_precision": "day",
+      "type": "reception",
+      "title": "观众记录 · 花儿为什么这样红",
+      "source_type": "audience",
+      "representative": false,
+      "independent_review": false
+    },
+    {
+      "id": "show:2026-10-09-beijing",
+      "public_summary": "王晰与傲日其愣在北京同台演出《沉响与长歌》。",
+      "evidence_level": "completed_record",
+      "source_ids": [
+        "cx-time",
+        "cx-news",
+        "key-cx"
+      ],
+      "uncertainty": "年表定位首场，报道关联两晚，未逐首核演唱分工。",
+      "date": "2026-10-09",
+      "date_role": "performance_date",
+      "date_precision": "day",
+      "type": "performance",
+      "title": "《沉响与长歌》北京首场",
+      "status": "completed",
+      "count_as_performed": true
+    },
+    {
+      "id": "reception:xinhua-chenxiang-20261014",
+      "public_summary": "新华网报道关注两种声音如何相互呼应。",
+      "evidence_level": "media",
+      "source_ids": [
+        "cx-news"
+      ],
+      "uncertainty": "报道关联两晚，只作媒体视角，不能归为首晚专评或观众共识。",
+      "date": "2026-10-14",
+      "date_role": "publication_date",
+      "date_precision": "day",
+      "type": "reception",
+      "title": "媒体报道 · 沉响与长歌",
+      "source_type": "press",
+      "representative": false
+    },
+    {
+      "id": "show:2026-11-16-shenzhen",
+      "public_summary": "据央视新闻报道，王晰与李佳薇在深圳的 CMG 媒体之夜合唱亚太歌曲串烧。",
+      "evidence_level": "reported_performance",
+      "source_ids": [
+        "cmg-event",
+        "cmg-report",
+        "cmg-time",
+        "key-cmg"
+      ],
+      "uncertainty": "报道证实合唱串烧，具体场馆待核。年表及活动登记沿用同一报道。",
+      "date": "2026-11-16",
+      "date_role": "performance_date",
+      "date_precision": "day",
+      "type": "performance",
+      "title": "CMG媒体之夜 · 深圳",
+      "status": "completed",
+      "count_as_performed": true
+    },
+    {
+      "id": "show:2026-12-20-chongqing",
+      "public_summary": "王晰原定于 2026 年 12 月 20 日出演。12 月 11 日主办方公告延期，新日期待核。",
+      "evidence_level": "postponed",
+      "source_ids": [
+        "cq-notice",
+        "cq-original",
+        "cq-status",
+        "key-cq"
+      ],
+      "uncertainty": "原定日期不得作实演日期。新日期待核，不推定永久取消。",
+      "date": "2026-12-20",
+      "date_role": "original_scheduled_date",
+      "date_precision": "day",
+      "type": "schedule",
+      "title": "重庆《让快乐闪耀》· 已延期",
+      "notice_date": "2026-12-11",
+      "rescheduled_date": null,
+      "performed_date": null,
+      "status": "postponed",
+      "count_as_performed": false
+    }
+  ],
+  "relations": [
+    {
+      "id": "guide:G007:work",
+      "public_summary": "G007 按曲名归入《花儿为什么这样红》。",
+      "evidence_level": "L1",
+      "source_ids": [
+        "guide",
+        "flower"
+      ],
+      "uncertainty": "仅核索引元数据，未核原文或摘录。播放、版本、场次、时间码均待核，不支持听感、声学或生涯结论。",
+      "date": null,
+      "date_role": "not_applicable",
+      "date_precision": "none",
+      "from": "G007",
+      "type": "topic_only",
+      "to": "work:花儿为什么这样红",
+      "transitive": false
+    },
+    {
+      "id": "person:competition",
+      "public_summary": "年表记载王晰获得第十五届青歌赛流行唱法总冠军。",
+      "evidence_level": "registry",
+      "source_ids": [
+        "time-competition"
+      ],
+      "uncertainty": "仅据站内年表，未独立核原始公告。日期不外推至任期、录制或具体签约日。",
+      "date": "2013",
+      "date_role": "career_record",
+      "date_precision": "year",
+      "from": "person:wangxi",
+      "type": "has_milestone",
+      "to": "milestone:competition"
+    },
+    {
+      "id": "person:television",
+      "public_summary": "年表将王晰参与《声入人心》记在 2018 年 11 月。",
+      "evidence_level": "registry",
+      "source_ids": [
+        "time-television"
+      ],
+      "uncertainty": "仅据站内年表，未独立核原始公告。日期不外推至任期、录制或具体签约日。",
+      "date": "2018-11",
+      "date_role": "career_record",
+      "date_precision": "month",
+      "from": "person:wangxi",
+      "type": "has_milestone",
+      "to": "milestone:television"
+    },
+    {
+      "id": "person:tour1",
+      "public_summary": "一巡从杭州剧院启程。",
+      "evidence_level": "registry",
+      "source_ids": [
+        "time-tour1"
+      ],
+      "uncertainty": "仅据站内年表，未独立核原始公告。日期不外推至任期、录制或具体签约日。",
+      "date": "2019-06-07",
+      "date_role": "career_record",
+      "date_precision": "day",
+      "from": "person:wangxi",
+      "type": "has_milestone",
+      "to": "milestone:tour1"
+    },
+    {
+      "id": "person:tour2",
+      "public_summary": "二巡首场同样在杭州。",
+      "evidence_level": "registry",
+      "source_ids": [
+        "time-tour2"
+      ],
+      "uncertainty": "仅据站内年表，未独立核原始公告。日期不外推至任期、录制或具体签约日。",
+      "date": "2020-11-14",
+      "date_role": "career_record",
+      "date_precision": "day",
+      "from": "person:wangxi",
+      "type": "has_milestone",
+      "to": "milestone:tour2"
+    },
+    {
+      "id": "person:ensemble",
+      "public_summary": "站内年表将王晰加入中国东方演艺集团记在 2025 年。",
+      "evidence_level": "registry",
+      "source_ids": [
+        "time-ensemble"
+      ],
+      "uncertainty": "仅据站内年表，未独立核原始公告。日期不外推至任期、录制或具体签约日。",
+      "date": "2025",
+      "date_role": "career_record",
+      "date_precision": "year",
+      "from": "person:wangxi",
+      "type": "has_milestone",
+      "to": "milestone:ensemble"
+    },
+    {
+      "id": "person:tour6",
+      "public_summary": "六巡「回」从重庆施光南大剧院启程。",
+      "evidence_level": "registry",
+      "source_ids": [
+        "time-tour6"
+      ],
+      "uncertainty": "仅据站内年表，未独立核原始公告。日期不外推至任期、录制或具体签约日。",
+      "date": "2026-06-13",
+      "date_role": "career_record",
+      "date_precision": "day",
+      "from": "person:wangxi",
+      "type": "has_milestone",
+      "to": "milestone:tour6"
+    },
+    {
+      "id": "person:phase:tour",
+      "public_summary": "以不同轮次的首场和歌单观察巡演曲目。",
+      "evidence_level": "editorial",
+      "source_ids": [
+        "time-tour1",
+        "time-tour2",
+        "time-tour6"
+      ],
+      "uncertainty": "编辑分组可交叠，不能推断任期、合作缘由或演出主办方。",
+      "date": null,
+      "date_role": "not_applicable",
+      "date_precision": "none",
+      "from": "person:wangxi",
+      "type": "has_phase",
+      "to": "phase:tour"
+    },
+    {
+      "id": "phase:tour:tour1",
+      "public_summary": "个人巡回音乐会的生涯节点。",
+      "evidence_level": "editorial",
+      "source_ids": [
+        "time-tour1"
+      ],
+      "uncertainty": "编辑分组可交叠，不能推断任期、合作缘由或演出主办方。",
+      "date": null,
+      "date_role": "not_applicable",
+      "date_precision": "none",
+      "from": "phase:tour",
+      "type": "contains_milestone",
+      "to": "milestone:tour1"
+    },
+    {
+      "id": "phase:tour:tour2",
+      "public_summary": "个人巡回音乐会的生涯节点。",
+      "evidence_level": "editorial",
+      "source_ids": [
+        "time-tour2"
+      ],
+      "uncertainty": "编辑分组可交叠，不能推断任期、合作缘由或演出主办方。",
+      "date": null,
+      "date_role": "not_applicable",
+      "date_precision": "none",
+      "from": "phase:tour",
+      "type": "contains_milestone",
+      "to": "milestone:tour2"
+    },
+    {
+      "id": "phase:tour:tour6",
+      "public_summary": "个人巡回音乐会的生涯节点。",
+      "evidence_level": "editorial",
+      "source_ids": [
+        "time-tour6"
+      ],
+      "uncertainty": "编辑分组可交叠，不能推断任期、合作缘由或演出主办方。",
+      "date": null,
+      "date_role": "not_applicable",
+      "date_precision": "none",
+      "from": "phase:tour",
+      "type": "contains_milestone",
+      "to": "milestone:tour6"
+    },
+    {
+      "id": "person:phase:ensemble",
+      "public_summary": "并读院团演唱会与跨国合作舞台。",
+      "evidence_level": "editorial",
+      "source_ids": [
+        "time-ensemble",
+        "cx-time",
+        "cmg-time"
+      ],
+      "uncertainty": "编辑分组可交叠，不能推断任期、合作缘由或演出主办方。",
+      "date": null,
+      "date_role": "not_applicable",
+      "date_precision": "none",
+      "from": "person:wangxi",
+      "type": "has_phase",
+      "to": "phase:ensemble"
+    },
+    {
+      "id": "phase:ensemble:ensemble",
+      "public_summary": "院团与合作舞台的生涯节点。",
+      "evidence_level": "editorial",
+      "source_ids": [
+        "time-ensemble"
+      ],
+      "uncertainty": "编辑分组可交叠，不能推断任期、合作缘由或演出主办方。",
+      "date": null,
+      "date_role": "not_applicable",
+      "date_precision": "none",
+      "from": "phase:ensemble",
+      "type": "contains_milestone",
+      "to": "milestone:ensemble"
+    },
+    {
+      "id": "show:hz19:person",
+      "public_summary": "一巡 · 杭州首场已举办。",
+      "evidence_level": "completed_record",
+      "source_ids": [
+        "time-tour1",
+        "hz19-held"
+      ],
+      "uncertainty": "站点场次记录与年表一致，不能据此确认每首歌的版本。",
+      "date": "2019-06-07",
+      "date_role": "performance_date",
+      "date_precision": "day",
+      "from": "person:wangxi",
+      "type": "performed_at",
+      "to": "show:2019-06-07-hangzhou"
+    },
+    {
+      "id": "show:hz19:phase",
+      "public_summary": "按舞台类型关联到小传主题。",
+      "evidence_level": "editorial",
+      "source_ids": [
+        "time-tour1",
+        "hz19-held"
+      ],
+      "uncertainty": "仅作研究分组，不能推断职业因果。",
+      "date": null,
+      "date_role": "not_applicable",
+      "date_precision": "none",
+      "from": "show:2019-06-07-hangzhou",
+      "type": "in_phase",
+      "to": "phase:tour"
+    },
+    {
+      "id": "setlist:hz19:horizon",
+      "public_summary": "《跟着你到天边》列在一巡 · 杭州首场歌单第 4 位。",
+      "evidence_level": "setlist",
+      "source_ids": [
+        "horizon",
+        "hz19-list"
+      ],
+      "uncertainty": "仅证歌单登记。序号按原字段，不排除互动环节，不绑定听赏版本。",
+      "date": "2019-06-07",
+      "date_role": "setlist_event_date",
+      "date_precision": "day",
+      "from": "work:跟着你到天边",
+      "type": "listed_in_setlist",
+      "to": "show:2019-06-07-hangzhou",
+      "order": 4
+    },
+    {
+      "id": "anchor:hz19",
+      "public_summary": "首场节点与场次为同一事件。",
+      "evidence_level": "completed_record",
+      "source_ids": [
+        "time-tour1",
+        "hz19-held"
+      ],
+      "uncertainty": "节点不重复计场。",
+      "date": "2019-06-07",
+      "date_role": "performance_date",
+      "date_precision": "day",
+      "from": "milestone:tour1",
+      "type": "refers_to",
+      "to": "show:2019-06-07-hangzhou"
+    },
+    {
+      "id": "show:hz20:person",
+      "public_summary": "二巡 · 杭州首场已举办。",
+      "evidence_level": "completed_record",
+      "source_ids": [
+        "time-tour2",
+        "hz20-held"
+      ],
+      "uncertainty": "站点场次记录与年表一致，不能据此确认每首歌的版本。",
+      "date": "2020-11-14",
+      "date_role": "performance_date",
+      "date_precision": "day",
+      "from": "person:wangxi",
+      "type": "performed_at",
+      "to": "show:2020-11-14-hangzhou"
+    },
+    {
+      "id": "show:hz20:phase",
+      "public_summary": "按舞台类型关联到小传主题。",
+      "evidence_level": "editorial",
+      "source_ids": [
+        "time-tour2",
+        "hz20-held"
+      ],
+      "uncertainty": "仅作研究分组，不能推断职业因果。",
+      "date": null,
+      "date_role": "not_applicable",
+      "date_precision": "none",
+      "from": "show:2020-11-14-hangzhou",
+      "type": "in_phase",
+      "to": "phase:tour"
+    },
+    {
+      "id": "setlist:hz20:flower",
+      "public_summary": "《花儿为什么这样红》列在二巡 · 杭州首场歌单第 1 位。",
+      "evidence_level": "setlist",
+      "source_ids": [
+        "flower",
+        "hz20-list"
+      ],
+      "uncertainty": "仅证歌单登记。序号按原字段，不排除互动环节，不绑定听赏版本。",
+      "date": "2020-11-14",
+      "date_role": "setlist_event_date",
+      "date_precision": "day",
+      "from": "work:花儿为什么这样红",
+      "type": "listed_in_setlist",
+      "to": "show:2020-11-14-hangzhou",
+      "order": 1
+    },
+    {
+      "id": "anchor:hz20",
+      "public_summary": "首场节点与场次为同一事件。",
+      "evidence_level": "completed_record",
+      "source_ids": [
+        "time-tour2",
+        "hz20-held"
+      ],
+      "uncertainty": "节点不重复计场。",
+      "date": "2020-11-14",
+      "date_role": "performance_date",
+      "date_precision": "day",
+      "from": "milestone:tour2",
+      "type": "refers_to",
+      "to": "show:2020-11-14-hangzhou"
+    },
+    {
+      "id": "show:gz26:person",
+      "public_summary": "六巡「回」· 广州站已举办。",
+      "evidence_level": "completed_record",
+      "source_ids": [
+        "time-gz",
+        "gz26-held"
+      ],
+      "uncertainty": "站点场次记录与年表一致，不能据此确认每首歌的版本。",
+      "date": "2026-08-23",
+      "date_role": "performance_date",
+      "date_precision": "day",
+      "from": "person:wangxi",
+      "type": "performed_at",
+      "to": "show:2026-08-23-guangzhou"
+    },
+    {
+      "id": "show:gz26:phase",
+      "public_summary": "按舞台类型关联到小传主题。",
+      "evidence_level": "editorial",
+      "source_ids": [
+        "time-gz",
+        "gz26-held"
+      ],
+      "uncertainty": "仅作研究分组，不能推断职业因果。",
+      "date": null,
+      "date_role": "not_applicable",
+      "date_precision": "none",
+      "from": "show:2026-08-23-guangzhou",
+      "type": "in_phase",
+      "to": "phase:tour"
+    },
+    {
+      "id": "setlist:gz26:flower",
+      "public_summary": "《花儿为什么这样红》列在六巡「回」· 广州站歌单第 1 位。",
+      "evidence_level": "setlist",
+      "source_ids": [
+        "flower",
+        "gz26-list"
+      ],
+      "uncertainty": "仅证歌单登记。序号按原字段，不排除互动环节，不绑定听赏版本。",
+      "date": "2026-08-23",
+      "date_role": "setlist_event_date",
+      "date_precision": "day",
+      "from": "work:花儿为什么这样红",
+      "type": "listed_in_setlist",
+      "to": "show:2026-08-23-guangzhou",
+      "order": 1
+    },
+    {
+      "id": "audience:hz19:about_show",
+      "public_summary": "杭州首场的接受史材料中，收有《跟着你到天边》的观众拍摄条目。",
+      "evidence_level": "single",
+      "source_ids": [
+        "hz19-audience",
+        "hz19-held",
+        "horizon"
+      ],
+      "uncertainty": "观众单源，仅反映这条材料。日期按所附场次，不推定发帖时间、群体评价、演唱能力或具体播放版本。",
+      "date": "2019-06-07",
+      "date_role": "associated_show_date",
+      "date_precision": "day",
+      "from": "reception:hz19:fan-video",
+      "type": "about_show",
+      "to": "show:2019-06-07-hangzhou"
+    },
+    {
+      "id": "audience:hz19:about_work",
+      "public_summary": "杭州首场的接受史材料中，收有《跟着你到天边》的观众拍摄条目。",
+      "evidence_level": "single",
+      "source_ids": [
+        "hz19-audience",
+        "hz19-held",
+        "horizon"
+      ],
+      "uncertainty": "观众单源，仅反映这条材料。日期按所附场次，不推定发帖时间、群体评价、演唱能力或具体播放版本。",
+      "date": "2019-06-07",
+      "date_role": "associated_show_date",
+      "date_precision": "day",
+      "from": "reception:hz19:fan-video",
+      "type": "about_work",
+      "to": "work:跟着你到天边"
+    },
+    {
+      "id": "audience:gz26:about_show",
+      "public_summary": "广州站的一条匿名观众记录提到《花儿为什么这样红》的低音带来的震撼感。",
+      "evidence_level": "single",
+      "source_ids": [
+        "gz26-audience",
+        "gz26-held",
+        "flower"
+      ],
+      "uncertainty": "观众单源，仅反映这条材料。日期按所附场次，不推定发帖时间、群体评价、演唱能力或具体播放版本。",
+      "date": "2026-08-23",
+      "date_role": "associated_show_date",
+      "date_precision": "day",
+      "from": "reception:gz26:flower",
+      "type": "about_show",
+      "to": "show:2026-08-23-guangzhou"
+    },
+    {
+      "id": "audience:gz26:about_work",
+      "public_summary": "广州站的一条匿名观众记录提到《花儿为什么这样红》的低音带来的震撼感。",
+      "evidence_level": "single",
+      "source_ids": [
+        "gz26-audience",
+        "gz26-held",
+        "flower"
+      ],
+      "uncertainty": "观众单源，仅反映这条材料。日期按所附场次，不推定发帖时间、群体评价、演唱能力或具体播放版本。",
+      "date": "2026-08-23",
+      "date_role": "associated_show_date",
+      "date_precision": "day",
+      "from": "reception:gz26:flower",
+      "type": "about_work",
+      "to": "work:花儿为什么这样红"
+    },
+    {
+      "id": "show:cx:person",
+      "public_summary": "王晰与傲日其愣在北京同台演出《沉响与长歌》。",
+      "evidence_level": "completed_record",
+      "source_ids": [
+        "cx-time",
+        "cx-news"
+      ],
+      "uncertainty": "年表定位首场，报道关联两晚，未逐首核演唱分工。",
+      "date": "2026-10-09",
+      "date_role": "performance_date",
+      "date_precision": "day",
+      "from": "person:wangxi",
+      "type": "performed_at",
+      "to": "show:2026-10-09-beijing"
+    },
+    {
+      "id": "show:cx:phase",
+      "public_summary": "按舞台类型关联到小传主题。",
+      "evidence_level": "editorial",
+      "source_ids": [
+        "cx-time",
+        "cx-news"
+      ],
+      "uncertainty": "仅作研究分组，不能推断职业因果。",
+      "date": null,
+      "date_role": "not_applicable",
+      "date_precision": "none",
+      "from": "show:2026-10-09-beijing",
+      "type": "in_phase",
+      "to": "phase:ensemble"
+    },
+    {
+      "id": "setlist:cx:chile",
+      "public_summary": "整理歌单第六段把《敕勒歌》和《乌兰巴托的夜》列在一起。",
+      "evidence_level": "setlist",
+      "source_ids": [
+        "cx-list",
+        "cx-list-status",
+        "chile"
+      ],
+      "uncertainty": "整理歌单仍待核官方节目单，不能据此拆成两首独唱。",
+      "date": "2026-10-09",
+      "date_role": "setlist_event_date",
+      "date_precision": "day",
+      "from": "work:敕勒歌",
+      "type": "listed_in_setlist",
+      "to": "show:2026-10-09-beijing",
+      "order": 6
+    },
+    {
+      "id": "press:cx:first",
+      "public_summary": "新华网报道关注两种声音如何相互呼应。",
+      "evidence_level": "media",
+      "source_ids": [
+        "cx-news",
+        "cx-time"
+      ],
+      "uncertainty": "报道关联两晚，只作媒体视角，不能归为首晚专评或观众共识。",
+      "date": "2026-10-14",
+      "date_role": "publication_date",
+      "date_precision": "day",
+      "from": "reception:xinhua-chenxiang-20261014",
+      "type": "covers_show",
+      "to": "show:2026-10-09-beijing"
+    },
+    {
+      "id": "show:cmg:person",
+      "public_summary": "据央视新闻报道，王晰与李佳薇在深圳的 CMG 媒体之夜合唱亚太歌曲串烧。",
+      "evidence_level": "reported_performance",
+      "source_ids": [
+        "cmg-event",
+        "cmg-report",
+        "cmg-time"
+      ],
+      "uncertainty": "报道证实合唱串烧，具体场馆待核。年表及活动登记沿用同一报道。",
+      "date": "2026-11-16",
+      "date_role": "performance_date",
+      "date_precision": "day",
+      "from": "person:wangxi",
+      "type": "performed_at",
+      "to": "show:2026-11-16-shenzhen"
+    },
+    {
+      "id": "show:cmg:phase",
+      "public_summary": "按舞台类型关联到小传主题。",
+      "evidence_level": "editorial",
+      "source_ids": [
+        "cmg-event",
+        "cmg-report",
+        "cmg-time"
+      ],
+      "uncertainty": "仅作研究分组，不能推断职业因果。",
+      "date": null,
+      "date_role": "not_applicable",
+      "date_precision": "none",
+      "from": "show:2026-11-16-shenzhen",
+      "type": "in_phase",
+      "to": "phase:ensemble"
+    },
+    {
+      "id": "medley:cmg:moscow",
+      "public_summary": "央视新闻列出的串烧曲目包括《莫斯科郊外的晚上》。",
+      "evidence_level": "reported_performance",
+      "source_ids": [
+        "moscow",
+        "cmg-event",
+        "cmg-report",
+        "cmg-activity"
+      ],
+      "uncertainty": "曲目为串烧组成部分，不能推断单独完整演唱、独唱或每句的演唱者。",
+      "date": "2026-11-16",
+      "date_role": "performance_date",
+      "date_precision": "day",
+      "from": "work:莫斯科郊外的晚上",
+      "type": "performed_in_medley",
+      "to": "show:2026-11-16-shenzhen"
+    },
+    {
+      "id": "schedule:cq:notice",
+      "public_summary": "公告涉及原定 12 月 19 日和 20 日两场，王晰原列 20 日阵容。",
+      "evidence_level": "postponed",
+      "source_ids": [
+        "cq-notice",
+        "cq-original",
+        "cq-status"
+      ],
+      "uncertainty": "原定日期不得作实演日期。新日期待核，不推定永久取消。",
+      "date": "2026-12-11",
+      "date_role": "notice_date",
+      "date_precision": "day",
+      "from": "person:wangxi",
+      "type": "postponement_notice",
+      "to": "show:2026-12-20-chongqing"
+    }
+  ],
+  "sources": [
+    {
+      "id": "person",
+      "url": "https://wx409.github.io/history.html",
+      "data_url": "https://wx409.github.io/data/kb/entities.json",
+      "pointer": "/entities/person:wangxi",
+      "fields": [
+        "type",
+        "name"
+      ]
+    },
+    {
+      "id": "flower",
+      "url": "https://wx409.github.io/songs-shows.html",
+      "data_url": "https://wx409.github.io/data/songs_shows_index.json",
+      "pointer": "/songs/27",
+      "fields": [
+        "title",
+        "work_id",
+        "work_match"
+      ]
+    },
+    {
+      "id": "horizon",
+      "url": "https://wx409.github.io/songs-shows.html",
+      "data_url": "https://wx409.github.io/data/songs_shows_index.json",
+      "pointer": "/songs/14",
+      "fields": [
+        "title",
+        "work_id",
+        "work_match"
+      ]
+    },
+    {
+      "id": "moscow",
+      "url": "https://wx409.github.io/songs-shows.html",
+      "data_url": "https://wx409.github.io/data/songs_shows_index.json",
+      "pointer": "/songs/264",
+      "fields": [
+        "title",
+        "work_id",
+        "work_match"
+      ]
+    },
+    {
+      "id": "chile",
+      "url": "https://wx409.github.io/songs-shows.html",
+      "data_url": "https://wx409.github.io/data/songs_shows_index.json",
+      "pointer": "/songs/214",
+      "fields": [
+        "title",
+        "work_id",
+        "work_match"
+      ]
+    },
+    {
+      "id": "guide",
+      "url": "https://wx409.github.io/listen-g007.html",
+      "data_url": "https://wx409.github.io/data/listen_public.json",
+      "pointer": "/items/6",
+      "fields": [
+        "id",
+        "song",
+        "kind",
+        "level",
+        "status",
+        "source_scope",
+        "metadata_verified",
+        "excerpt_verified",
+        "fulltext_verified",
+        "playback_verified",
+        "review_version_match",
+        "listened",
+        "timing_verified",
+        "segments",
+        "acoustic_claim",
+        "bio_claim"
+      ]
+    },
+    {
+      "id": "review-count",
+      "url": "https://wx409.github.io/listen.html",
+      "data_url": "https://wx409.github.io/data/listen_public.json",
+      "pointer": "/stats",
+      "fields": [
+        "independent_reviews"
+      ]
+    },
+    {
+      "id": "strict",
+      "url": "https://wx409.github.io/acoustic-v1.html",
+      "data_url": "https://wx409.github.io/data/acoustic_usable_v1.json",
+      "pointer": "",
+      "fields": [
+        "version",
+        "edition",
+        "status",
+        "review_date"
+      ]
+    },
+    {
+      "id": "time-competition",
+      "url": "https://wx409.github.io/history.html",
+      "data_url": "https://wx409.github.io/data/timeline.json",
+      "pointer": "/6",
+      "fields": [
+        "date",
+        "type",
+        "title",
+        "stage"
+      ]
+    },
+    {
+      "id": "time-television",
+      "url": "https://wx409.github.io/history.html",
+      "data_url": "https://wx409.github.io/data/timeline.json",
+      "pointer": "/17",
+      "fields": [
+        "date",
+        "type",
+        "title",
+        "stage"
+      ]
+    },
+    {
+      "id": "time-tour1",
+      "url": "https://wx409.github.io/history.html",
+      "data_url": "https://wx409.github.io/data/timeline.json",
+      "pointer": "/19",
+      "fields": [
+        "date",
+        "type",
+        "title",
+        "stage"
+      ]
+    },
+    {
+      "id": "time-tour2",
+      "url": "https://wx409.github.io/history.html",
+      "data_url": "https://wx409.github.io/data/timeline.json",
+      "pointer": "/21",
+      "fields": [
+        "date",
+        "type",
+        "title",
+        "stage"
+      ]
+    },
+    {
+      "id": "time-ensemble",
+      "url": "https://wx409.github.io/history.html",
+      "data_url": "https://wx409.github.io/data/timeline.json",
+      "pointer": "/31",
+      "fields": [
+        "date",
+        "type",
+        "title",
+        "stage"
+      ]
+    },
+    {
+      "id": "time-tour6",
+      "url": "https://wx409.github.io/history.html",
+      "data_url": "https://wx409.github.io/data/timeline.json",
+      "pointer": "/40",
+      "fields": [
+        "date",
+        "type",
+        "title",
+        "stage"
+      ]
+    },
+    {
+      "id": "hz19-held",
+      "url": "https://wx409.github.io/live-reviews.html",
+      "selector": "article.history-item:has(time[datetime=\"2019-06-07\"])",
+      "fields": [
+        "data-status"
+      ]
+    },
+    {
+      "id": "hz19-list",
+      "url": "https://wx409.github.io/live/setlists.html",
+      "data_url": "https://wx409.github.io/data/setlists.json",
+      "pointer": "/setlists/2019-06-07/songs/3",
+      "fields": [
+        "title",
+        "order",
+        "note"
+      ]
+    },
+    {
+      "id": "key-hz19",
+      "url": "https://wx409.github.io/history.html",
+      "data_url": "https://wx409.github.io/data/kb/entities.json",
+      "pointer": "/entities/show:2019-06-07-hangzhou",
+      "fields": [
+        "type",
+        "name"
+      ]
+    },
+    {
+      "id": "hz20-held",
+      "url": "https://wx409.github.io/live-reviews.html",
+      "selector": "article.history-item:has(time[datetime=\"2020-11-14\"])",
+      "fields": [
+        "data-status"
+      ]
+    },
+    {
+      "id": "hz20-list",
+      "url": "https://wx409.github.io/live/setlists.html",
+      "data_url": "https://wx409.github.io/data/setlists.json",
+      "pointer": "/setlists/2020-11-14/songs/0",
+      "fields": [
+        "title",
+        "order",
+        "note"
+      ]
+    },
+    {
+      "id": "key-hz20",
+      "url": "https://wx409.github.io/history.html",
+      "data_url": "https://wx409.github.io/data/kb/entities.json",
+      "pointer": "/entities/show:2020-11-14-hangzhou",
+      "fields": [
+        "type",
+        "name"
+      ]
+    },
+    {
+      "id": "time-gz",
+      "url": "https://wx409.github.io/history.html",
+      "data_url": "https://wx409.github.io/data/timeline.json",
+      "pointer": "/41",
+      "fields": [
+        "date",
+        "type",
+        "title",
+        "stage"
+      ]
+    },
+    {
+      "id": "gz26-held",
+      "url": "https://wx409.github.io/live-reviews.html",
+      "selector": "article.history-item:has(time[datetime=\"2026-08-23\"])",
+      "fields": [
+        "data-status"
+      ]
+    },
+    {
+      "id": "gz26-list",
+      "url": "https://wx409.github.io/live/setlists.html",
+      "data_url": "https://wx409.github.io/data/setlists.json",
+      "pointer": "/setlists/2026-08-23/songs/1",
+      "fields": [
+        "title",
+        "order",
+        "note"
+      ]
+    },
+    {
+      "id": "key-gz26",
+      "url": "https://wx409.github.io/history.html",
+      "data_url": "https://wx409.github.io/data/kb/entities.json",
+      "pointer": "/entities/show:2026-08-23-guangzhou",
+      "fields": [
+        "type",
+        "name"
+      ]
+    },
+    {
+      "id": "hz19-audience",
+      "url": "https://wx409.github.io/live-reviews.html",
+      "selector": "li:has(a[href*=\"BV164411T75C\"]) .src-badge.single",
+      "fields": [
+        "text"
+      ]
+    },
+    {
+      "id": "gz26-audience",
+      "url": "https://wx409.github.io/live-reviews.html#xhs-audience-comments",
+      "selector": "#xhs-audience-comments > p.song-head:nth-of-type(16) + ul li .src-badge.single",
+      "fields": [
+        "text"
+      ]
+    },
+    {
+      "id": "cx-time",
+      "url": "https://wx409.github.io/history.html",
+      "data_url": "https://wx409.github.io/data/timeline.json",
+      "pointer": "/43",
+      "fields": [
+        "date",
+        "type",
+        "title",
+        "stage"
+      ]
+    },
+    {
+      "id": "cx-news",
+      "url": "https://wx409.github.io/press.html",
+      "data_url": "https://wx409.github.io/data/press.json",
+      "pointer": "/items/0",
+      "fields": [
+        "id",
+        "media",
+        "date",
+        "verified",
+        "related_shows",
+        "related_conclusion",
+        "url"
+      ],
+      "original_url": "https://www.xinhuanet.com/ent/20261014/29918f3f21f54c4bb7108852f781925d/c.html"
+    },
+    {
+      "id": "key-cx",
+      "url": "https://wx409.github.io/history.html",
+      "data_url": "https://wx409.github.io/data/kb/entities.json",
+      "pointer": "/entities/show:2026-10-09-beijing",
+      "fields": [
+        "type",
+        "name"
+      ]
+    },
+    {
+      "id": "cx-list",
+      "url": "https://wx409.github.io/data/show_setlists/2026-10-09_%E5%8C%97%E4%BA%AC.json",
+      "data_url": "https://wx409.github.io/data/show_setlists/2026-10-09_%E5%8C%97%E4%BA%AC.json",
+      "pointer": "/segment_list/5",
+      "fields": [
+        "no",
+        "song",
+        "songs",
+        "by"
+      ]
+    },
+    {
+      "id": "cx-list-status",
+      "url": "https://wx409.github.io/history.html",
+      "data_url": "https://wx409.github.io/data/show_setlists/2026-10-09_%E5%8C%97%E4%BA%AC.json",
+      "pointer": "",
+      "fields": [
+        "source_status"
+      ]
+    },
+    {
+      "id": "cmg-time",
+      "url": "https://wx409.github.io/history.html",
+      "data_url": "https://wx409.github.io/data/timeline.json",
+      "pointer": "/47",
+      "fields": [
+        "date",
+        "type",
+        "title",
+        "stage"
+      ]
+    },
+    {
+      "id": "cmg-event",
+      "url": "https://wx409.github.io/history.html",
+      "data_url": "https://wx409.github.io/data/event_evidence_2026-11-16_cmg_media_night.json",
+      "pointer": "/event",
+      "fields": [
+        "date",
+        "title",
+        "city",
+        "songs"
+      ]
+    },
+    {
+      "id": "cmg-report",
+      "url": "https://wx409.github.io/history.html",
+      "data_url": "https://wx409.github.io/data/event_evidence_2026-11-16_cmg_media_night.json",
+      "pointer": "/primary_source",
+      "fields": [
+        "created_at",
+        "excerpt"
+      ]
+    },
+    {
+      "id": "cmg-activity",
+      "url": "https://wx409.github.io/history.html",
+      "data_url": "https://wx409.github.io/data/activity_master.json",
+      "pointer": "/rows/462",
+      "fields": [
+        "date",
+        "title",
+        "city",
+        "songs"
+      ]
+    },
+    {
+      "id": "key-cmg",
+      "url": "https://wx409.github.io/history.html",
+      "data_url": "https://wx409.github.io/data/kb/entities.json",
+      "pointer": "/entities/show:2026-11-16-shenzhen",
+      "fields": [
+        "type",
+        "name"
+      ]
+    },
+    {
+      "id": "cq-notice",
+      "url": "https://wx409.github.io/history.html",
+      "data_url": "https://wx409.github.io/data/timeline.json",
+      "pointer": "/53",
+      "fields": [
+        "date",
+        "type",
+        "title",
+        "stage"
+      ]
+    },
+    {
+      "id": "cq-original",
+      "url": "https://wx409.github.io/history.html",
+      "data_url": "https://wx409.github.io/data/timeline.json",
+      "pointer": "/55",
+      "fields": [
+        "date",
+        "type",
+        "title",
+        "stage"
+      ]
+    },
+    {
+      "id": "cq-status",
+      "url": "https://wx409.github.io/history.html",
+      "data_url": "https://wx409.github.io/data/activity_master.json",
+      "pointer": "/rows/465",
+      "fields": [
+        "date",
+        "title",
+        "city",
+        "cancelled",
+        "status",
+        "note"
+      ]
+    },
+    {
+      "id": "key-cq",
+      "url": "https://wx409.github.io/history.html",
+      "data_url": "https://wx409.github.io/data/kb/entities.json",
+      "pointer": "/entities/show:2026-12-20-chongqing",
+      "fields": [
+        "type",
+        "name"
+      ]
+    }
+  ]
+}
