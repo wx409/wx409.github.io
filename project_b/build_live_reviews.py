@@ -89,12 +89,16 @@ def build():
             if cancelled:
                 html.append('<p class="cancel-note">官宣后未举办（票务/活动页佐证见下方链接）。</p>')
             if rlist:
-                official = [r for r in rlist if r.get("level") == "official"]
-                audience = [r for r in rlist if r.get("level") != "official"]
-                if official:
-                    html.append('<p class="src-group-title official">官方与媒体记录</p>')
+                from build_show_story import classify_repo
+                groups_ev = {"official": [], "audience_text": [], "public_video": [], "other": []}
+                for r in rlist:
+                    groups_ev[classify_repo(r)].append(r)
+                def _render_group(title, rows, css):
+                    if not rows:
+                        return
+                    html.append(f'<p class="src-group-title {css}">{title}</p>')
                     html.append('<ul class="repo-list">')
-                    for r in official:
+                    for r in rows:
                         lv = r.get("level", "single")
                         ntxt = (' <span class="repo-note">' + esc(r.get("note")) + '</span>') if r.get("note") else ""
                         html.append('<li><a href="%s" target="_blank" rel="noopener nofollow">%s</a> '
@@ -102,17 +106,11 @@ def build():
                                     % (esc(r.get("url")), esc(r.get("title")), esc(r.get("platform")),
                                        BADGE.get(lv, "src-badge single"), LEVEL_CN.get(lv, "单源"), ntxt))
                     html.append('</ul>')
-                if audience:
-                    html.append('<p class="src-group-title audience">观众反馈</p>')
-                    html.append('<ul class="repo-list">')
-                    for r in audience:
-                        lv = r.get("level", "single")
-                        ntxt = (' <span class="repo-note">' + esc(r.get("note")) + '</span>') if r.get("note") else ""
-                        html.append('<li><a href="%s" target="_blank" rel="noopener nofollow">%s</a> '
-                                    '<span class="tag">%s</span> <span class="%s">%s</span>%s</li>'
-                                    % (esc(r.get("url")), esc(r.get("title")), esc(r.get("platform")),
-                                       BADGE.get(lv, "src-badge single"), LEVEL_CN.get(lv, "单源"), ntxt))
-                    html.append('</ul>')
+                # 观众文本反馈与公开视频/官方图文分开：公开视频（饭拍/现场视频）与官方/媒体记录不计入独立观众评论。
+                _render_group("官方与媒体记录", groups_ev["official"], "official")
+                _render_group("观众反馈（观众文本 repo / 帖子）", groups_ev["audience_text"], "audience")
+                _render_group("现场视频 / 饭拍（公开视频，不计入独立观众评论）", groups_ev["public_video"], "video")
+                _render_group("其他公开线索", groups_ev["other"], "other")
             else:
                 html.append('<p class="pending-note">该场次记录待补充。如果你有现场歌单/听感记录，欢迎通过 '
                             '<a href="https://github.com/wx409/wx409.github.io/issues" target="_blank" rel="noopener nofollow">GitHub Issues</a> 投稿。</p>')
