@@ -21,7 +21,12 @@ def works():
     p.write_text(t,encoding="utf-8")
 
 def index():
-    p=ROOT/"index.html"; t=p.read_text(encoding="utf-8")
+    p=ROOT/"legacy-home.html"
+    if not p.exists():
+        return
+    t=p.read_text(encoding="utf-8")
+    if "VNEXT-ROOT-ENTRY" in t[:1000]:
+        return  # 根 index.html 受 VNext 生成器保护，不注入旧听赏/旧声学说明
     section='''<section id="listen-g001" style="margin:18px 0;padding:16px 18px;border:1px solid #e2bd6a;border-radius:12px;background:#fffaf0">
 <div style="font-size:13px;color:#7a5200;margin-bottom:6px">编辑听赏线索 · L1 · 非独立复听结论</div>
 <h2 style="margin:0 0 8px;font-size:22px">听王晰，从一句歌开始。</h2>

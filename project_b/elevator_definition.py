@@ -125,7 +125,9 @@ def _inject(path: Path, block: str, anchor_pat: str, check: bool) -> list[str]:
 
 def _inject_person(short: str, check: bool) -> list[str]:
     """首页 Person 结构化数据的 description 也用同一句定义（引擎读的是这一句）。"""
-    p = ROOT / "index.html"
+    p = ROOT / "legacy-home.html"
+    if not p.exists() or "VNEXT-ROOT-ENTRY" in p.read_text(encoding="utf-8", errors="ignore")[:500]:
+        return []  # 旧版首页快照缺失时跳过；根 index.html 由 VNext 生成器保护
     text = p.read_text(encoding="utf-8")
     pat = re.compile(r'("jobTitle":\s*"歌手",\s*"description":\s*")(.*?)(")')
     m = pat.search(text)
@@ -147,7 +149,9 @@ def main() -> int:
     if not check:
         OUT_JSON.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
 
-    problems += _inject(ROOT / "index.html", d["html"], r"<h1[^>]*>.*?</h1>", check)
+    legacy_home = ROOT / "legacy-home.html"
+    if legacy_home.exists():
+        problems += _inject(legacy_home, d["html"], r"<h1[^>]*>.*?</h1>", check)
     problems += _inject(ROOT / "qa.html", d["html"], r"<h1[^>]*>.*?</h1>", check)
     problems += _inject_person(d["short"], check)
 
@@ -158,7 +162,7 @@ def main() -> int:
         for p in problems:
             print("[FAIL]", p)
         return 1
-    print("[OK] 已写入 data/elevator_definition.json 并注入 index.html / qa.html")
+    print("[OK] 已写入 data/elevator_definition.json 并注入 legacy-home.html / qa.html")
     return 0
 
 

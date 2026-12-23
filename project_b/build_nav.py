@@ -42,7 +42,7 @@ NAV_ITEMS = [
     ("/index.html", "🏠 首页", ""),
     ("/works.html", "🎵 作品", ""),
     ("/live.html", "🎤 现场", ""),
-    ("/vocal.html", "🎼 声音数据", "color:#a8323d;"),
+    ("/acoustic-v1.html", "🎼 声学 v1.0", "color:#a8323d;"),
     ("/history.html", "📅 生涯", ""),
     ("/research.html", "📚 研究", ""),
     ("/community.html", "💬 参与", ""),
@@ -53,7 +53,7 @@ NAV_ITEMS = [
 # 2026-09-13（晚，据用户决策更正）：顶部主导航只放精简版 7 页；**底部全站索引恢复全量**，
 # 让「完整档案」页仍有站内直连入口（人点得到、爬虫也走得到）。
 FOOTER_GROUPS = [
-    ("主入口", ["index.html", "works.html", "live.html", "vocal.html",
+    ("主入口", ["index.html", "vnext/index.html", "legacy-home.html", "works.html", "live.html", "acoustic-v1.html",
                 "history.html", "research.html", "community.html"]),
     ("核心内容", ["live-reviews.html", "discography.html", "songs.html", "works-registry.html", "dongyan.html", "timeline.html",
                   "data-timeline.html", "story.html", "story-hui-guangzhou-2026.html",
@@ -64,18 +64,18 @@ FOOTER_GROUPS = [
               "index-by-song.html", "index-by-event.html", "index-by-question.html"]),
     ("场次故事", ["stories.html"]),
     ("来源与引用", ["press.html", "share/"]),
-    ("声学·内容", ["growth.html", "topic-vibrato.html", "voice.html", "skill.html", "stage.html", "live-materials.html", "academic.html", "qa.html",
+    ("声学·内容", ["growth.html", "topic-vibrato.html", "live-materials.html", "academic.html", "qa.html",
                     "jazz.html", "gallery.html", "city-guides.html", "culture/index.html",
                     # 演唱实测说明（2026-10-14 新增；文章版 + 可转发短句版。不进主导航）
                     "singing.html", "singing-social.html",
                     "tavern/"]),
-    ("关于与工具", ["about.html", "policy.html", "submit.html", "search.html", "archive-index.html",
+    ("关于与工具", ["about.html", "policy.html", "submit.html", "search.html", "archive-index.html", "使用说明-四件套.html",
                     # 2026-10-14：素材与引用**不进顶部主导航**（不稀释主站），
                     # 但必须在底部全站索引入口（可达性修复：此前只在 community 强链，用户找不到）
                     "share/",
                     # 2026-10-14：洞察层（结论＋成稿文案＋出处）同样不进主导航、进底部索引
                     "insight.html",
-                    "acoustic-report.html", "feed.xml", "sitemap.xml", "llms.txt"]),
+                    "feed.xml", "sitemap.xml", "llms.txt"]),
 ]
 
 # 顶部/底部导航不处理的页面：
@@ -112,12 +112,14 @@ ROBOTS_INDEX = '<meta name="robots" content="index, follow">'
 
 # 底部索引的显示名（未列出的用文件名）
 LABELS = {
-    "index.html": "首页", "works.html": "作品", "live.html": "现场",
+    "index.html": "首页（新版入口）", "vnext/index.html": "新版资料馆", "legacy-home.html": "旧版首页",
+    "使用说明-四件套.html": "使用说明（四件套）",
+    "works.html": "作品", "live.html": "现场",
     "growth.html": "同曲跨年成长线", "vocal.html": "声音数据", "history.html": "生涯", "research.html": "研究",
     "community.html": "参与", "voices.html": "听众之声",
     "policy.html": "引用与数据政策",
     "qa.html": "问答库", "notifications.html": "自动通知", "about.html": "关于本站",
-    "search.html": "🔎 查询与问答", "acoustic-report.html": "📊 声学全量报告", "dashboard/": "数据大屏", "map/": "巡演地图",
+    "search.html": "🔎 查询与问答", "acoustic-v1.html": "声学 v1.0 严格限用版", "dashboard/": "数据大屏", "map/": "巡演地图",
     "live/": "演出详情目录", "live.html#即将开演": "🎫 已开票：沉响与长歌（10/9-10/10）", "data/music-index.html": "音乐数据周报",
     "data/kb/kb_digest.md": "知识库摘要", "data/calibers.md": "口径登记表（数字字典）",
     "feed.xml": "RSS 订阅", "sitemap.xml": "站点地图", "llms.txt": "AI 摘要（llms.txt）",
@@ -149,7 +151,8 @@ def target_pages() -> list[Path]:
     out: list[Path] = []
     for g in PAGE_GLOBS:
         for p in sorted(ROOT.glob(g)):
-            if p.name in SKIP or ".bak" in p.name or p.name.endswith(".utf8"):
+            # 根 index.html 是受保护的 VNext 新馆入口（自己的品牌导航，不注入旧导航）；子目录的 index.html 照常处理。
+            if p.name in SKIP or (p.parent == ROOT and p.name == "index.html") or ".bak" in p.name or p.name.endswith(".utf8"):
                 continue
             # Google Search Console 的站点验证文件用 .html 结尾，但内容是纯文本
             # （google-site-verification: ...），不是网页；不注入导航/页脚。

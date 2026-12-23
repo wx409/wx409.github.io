@@ -19,14 +19,14 @@ try:
 except Exception:
     pass
 
-SITE = Path(r"D:\wx409.github.io")
+SITE = Path(__file__).resolve().parent.parent
 D = SITE / "data"
 KEEP_SLUG = {"2026-10-09": "chenxiang-20261009", "2026-10-10": "chenxiang-20261010"}
 PINYIN = {"北京": "beijing", "上海": "shanghai", "广州": "guangzhou", "深圳": "shenzhen",
           "杭州": "hangzhou", "南京": "nanjing", "武汉": "wuhan", "长沙": "changsha",
           "成都": "chengdu", "重庆": "chongqing", "西安": "xian", "郑州": "zhengzhou",
           "厦门": "xiamen", "珠海": "zhuhai", "太原": "taiyuan", "海口": "haikou",
-          "昆明": "kunming", "南昌": "nanchang", "青岛": "qingdao", "沈阳": "shenyang",
+          "大连": "dalian", "昆明": "kunming", "南昌": "nanchang", "青岛": "qingdao", "沈阳": "shenyang",
           "天津": "tianjin", "苏州": "suzhou", "宁波": "ningbo", "佛山": "foshan",
           "合肥": "hefei", "福州": "fuzhou", "贵阳": "guiyang", "南宁": "nanning"}
 
@@ -58,6 +58,53 @@ def bar_svg(items, color="#a8323d"):
     return f'<svg width="{w}" height="{len(items)*h+6}" role="img">' + "".join(rows) + "</svg>"
 
 
+def classify_repo(r: dict) -> str:
+    """Evidence typing for public repo entries.
+
+    - official: organizer / media / official studio graphics or reports
+    - public_video: public video clips (B站视频/饭拍, 微博视频), NOT audience comments
+    - audience_text: non-official textual audience repos/posts (豆瓣、B站专栏、微博/小红书/贴吧文本帖…)
+    - other: unknown non-official text (not counted unless classified)
+    """
+    level = str(r.get("level") or "")
+    plat = str(r.get("platform") or "")
+    url = str(r.get("url") or "")
+    title = str(r.get("title") or "")
+    if level == "official" or any(k in plat for k in ("媒体", "官方", "工作室", "CANALI", "央视", "新华")) or "（王晰）" in plat:
+        return "official"
+    is_video = ("bilibili.com/video" in url or "/tv/show/" in url or (("哔哩哔哩" in plat or "B站" in plat) and "专栏" not in plat)
+                or any(k in title for k in ("饭拍", "现场视频", "(视频)", "（视频）")))
+    if is_video:
+        return "public_video"
+    if any(k in plat for k in ("豆瓣", "专栏", "微博", "小红书", "贴吧", "新浪", "PICO社区", "B站", "哔哩哔哩")):
+        return "audience_text"
+    return "other"
+
+
+def public_platform_name(plat: str) -> str:
+    p = str(plat or "").strip()
+    if "豆瓣" in p:
+        return "豆瓣"
+    if "专栏" in p:
+        return "B站专栏"
+    if "哔哩哔哩" in p or "B站" in p:
+        return "B站"
+    if p.startswith("微博"):
+        return "微博"
+    return p or "公开文本"
+
+
+def evidence_for(date: str, repos: dict, structured_fb: dict):
+    rs = repos.get(date) or []
+    cls = Counter(classify_repo(r) for r in rs)
+    structured_total = int((structured_fb or {}).get("total") or 0)
+    audience_total = cls.get("audience_text", 0)
+    # Prefer curated structured feedback (with dimensions) when present; otherwise use non-official audience text only.
+    total = structured_total if structured_total else audience_total
+    mix = Counter(public_platform_name(r.get("platform")) for r in rs if classify_repo(r) == "audience_text")
+    return {"total": total, "audience_text": audience_total, "public_video": cls.get("public_video", 0), "official": cls.get("official", 0), "other": cls.get("other", 0), "structured": structured_total, "mix": dict(mix)}
+
+
 def main() -> int:
     setl = (load(D / "setlists.json", {}) or {}).get("setlists") or {}
     stage = load(D / "archive_stage_tour.json", {}) or {}
@@ -71,13 +118,15 @@ def main() -> int:
         m = re.search(r"(20\d{2})(\d{2})(\d{2})", f.name)
         if m:
             fb[f"{m.group(1)}-{m.group(2)}-{m.group(3)}"] = (load(f, {}) or {}).get("feedback") or {}
+    repos = (load(D / "live_repos.json", {}) or {}).get("repos") or {}
     shows = []
     for date, v in setl.items():
         songs = [x.get("title") if isinstance(x, dict) else x for x in (v.get("songs") or [])]
         songs = [x for x in songs if x]
+        ev = evidence_for(date, repos, fb.get(date) or {})
         shows.append({"date": date, "city": v.get("city") or "", "tour": v.get("tour") or "",
                       "venue": v.get("venue") or "", "songs": songs,
-                      "materials": mat.get(date, 0), "feedback": (fb.get(date) or {}).get("total") or 0})
+                      "materials": mat.get(date, 0), "feedback": ev["total"], "evidence": ev})
     shows.sort(key=lambda x: x["date"])
     gate = lambda s: len(s["songs"]) >= 10 and (s["materials"] >= 1 or s["feedback"] >= 1)
     ok = [s for s in shows if gate(s)]
@@ -154,15 +203,21 @@ def main() -> int:
                      "<a href=\"press.html\">媒体报道页</a>；"
                      "引文与链接状态见该页（未取得原文时标“引文待补”）。</p>")
         H.append("<h2>三 · 结尾</h2>")
-        if dims:
+        ev = s["evidence"]
+        mix_txt = "、".join(f"{k} {v}" for k, v in sorted(ev["mix"].items()))
+        if dims and ev["structured"]:
             items = sorted(dims.items(), key=lambda x: -x[1])[:6]
             H.append(f"<p>观众反馈共 <b>{f.get('total')}</b> 条，按维度最多的是"
                      f"「{html.escape(items[0][0])}」{items[0][1]} 条。</p>")
             H.append("<figure>" + bar_svg(items) +
                      "<figcaption>图 3：反馈维度分布。统计的是提到什么，不是评价好坏。</figcaption></figure>")
+        elif ev["total"]:
+            src_txt = f"文本来源：{mix_txt}；" if mix_txt else ""
+            extra_txt = (f"另有公开视频 <b>{ev['public_video']}</b> 条、官方/媒体记录 <b>{ev['official']}</b> 条；" if (ev["public_video"] or ev["official"]) else "")
+            H.append(f"<p>本场可核的观众文本反馈共 <b>{ev['total']}</b> 条（{src_txt}单条只作一条记录，不升级为群体结论）。{extra_txt}公开视频与官方图文不计入独立观众评论。</p>")
         else:
-            H.append("<p>本场未采集：没有按维度分类的观众反馈。</p>")
-        H.append(f"<p class=\"meta\">证据：show_blocks（{s['date']}）</p>")
+            H.append("<p>本场未采集：没有可核的观众文本反馈" + (f"（另有公开视频 {ev['public_video']} 条、官方/媒体记录 {ev['official']} 条，均不计入）" if (ev["public_video"] or ev["official"]) else "") + "。</p>")
+        H.append(f"<p class=\"meta\">证据：{'show_blocks / ' if ev['structured'] else ''}live_repos.json#{s['date']}（观众文本反馈；公开视频与官方/媒体记录不计入独立评论）</p>")
         same_city = [x for x in ok if x["city"] == s["city"] and x["date"] != s["date"]][:5]
         same_tour = [x for x in ok if x["tour"] == s["tour"] and x["city"] != s["city"]][:5]
         H.append("<h2>同城其它场次 / 同巡其它场</h2><ul>")
@@ -223,11 +278,28 @@ def main() -> int:
         if v["materials"] < 1:
             miss.append("无现场素材")
         if not v["feedback"]:
-            miss.append("无观众反馈")
+            miss.append("无观众文本反馈")
         I.append(f'<li>{v["date"]} {html.escape(v["city"])}<span class="meta">（缺：{"、".join(miss)}；'
                  '可补来源：B站分P / 现场录音 / 反馈抓取）</span></li>')
-    I.append("</ul></body></html>")
+    I.append("</ul><p class=\"meta story-disclaimer\">反馈口径：只把非官方的观众文字 repo/帖子计为观众文本反馈；公开视频（饭拍、现场视频）与官方/媒体图文单列，不计入独立观众评论；结构化反馈以 show_blocks 为准。</p></body></html>")
     (SITE / "stories.html").write_text("\n".join(I), encoding="utf-8")
+    # keep special topic pages cross-linked (idempotent, same markers as the phase-2 guard)
+    MARK = "<!-- VNEXT-STORY-CROSSLINKS -->"
+    special_blocks = {
+        "story-hui-guangzhou-2026.html": MARK + '<p class="meta story-cross" data-vnext-crosslinks="1"><a href="../stories.html">← 全部故事</a> · 同城：<a href="story-guangzhou-20260823.html">2026-08-23 广州</a> · 同巡：<a href="story-chongqing-20260613.html">2026-06-13 重庆</a> · <a href="../live/setlists.html">歌单索引</a> · <a href="../live-reviews.html">现场实录</a></p>',
+        "story-chenxiang-20261009.html": MARK + '<p class="meta story-cross" data-vnext-crosslinks="1">同系列：<a href="story-chenxiang-20261010.html">2026-10-10 北京</a> · <a href="../stories.html">← 全部故事</a> · <a href="../live/setlists.html">歌单索引</a> · <a href="../live-reviews.html">现场实录</a></p>',
+        "story-chenxiang-20261010.html": MARK + '<p class="meta story-cross" data-vnext-crosslinks="1">同系列：<a href="story-chenxiang-20261009.html">2026-10-09 北京</a> · <a href="../stories.html">← 全部故事</a> · <a href="../live/setlists.html">歌单索引</a> · <a href="../live-reviews.html">现场实录</a></p>',
+    }
+    for fn, block in special_blocks.items():
+        sp = SITE / "stories" / fn
+        if sp.exists():
+            st = sp.read_text(encoding="utf-8")
+            if 'data-vnext-crosslinks="1"' not in st:
+                if "<!-- FOOTER_NAV_START -->" in st:
+                    st = st.replace("<!-- FOOTER_NAV_START -->", block + "\n<!-- FOOTER_NAV_START -->", 1)
+                elif "</body>" in st:
+                    st = st.replace("</body>", block + "\n</body>", 1)
+                sp.write_text(st, encoding="utf-8")
     print(f"[ok] 生成 {len(built)} 页｜待补 {len(pend)} 场")
     for v in pend[:6]:
         print("  待补", v["date"], v["city"], "曲目", len(v["songs"]), "素材", v["materials"])

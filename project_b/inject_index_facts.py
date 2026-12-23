@@ -24,7 +24,8 @@ from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-TARGET = ROOT / "index.html"   # 2026-09-13 瘦身 2.0：事实块随完整版首页迁至私密入口页
+# 旧版首页事实块注入旧版首页快照；根 index.html 是受保护的 VNext 新馆入口。
+TARGET = ROOT / "legacy-home.html"
 COVERAGE_JSON = Path(r"E:\wx\wx_textmine_out\music_index_raw_coverage.json")
 LONG_CSV = Path(r"E:\wx\wx_textmine_out\music_index_long.csv")
 
@@ -129,6 +130,9 @@ def inject(text: str, block: str, start: str, end: str, fallback_pat: str) -> tu
 
 def main() -> int:
     check = "--check" in sys.argv
+    if not TARGET.exists():
+        print("[SKIP] legacy-home.html 不存在；根 index.html 由 VNext 生成器保护，跳过旧首页事实块注入。")
+        return 0
     b = build()
     text = TARGET.read_text(encoding="utf-8")
     new_text = text
@@ -143,9 +147,9 @@ def main() -> int:
     changed = new_text != text
     if check:
         if changed:
-            print("[FAIL] index.html 首页事实块与事实源不一致（重跑 inject_index_facts.py）")
+            print("[FAIL] legacy-home.html 旧版首页事实块与事实源不一致（重跑 inject_index_facts.py）")
             return 1
-        print("[OK] index.html 首页事实块与事实源一致")
+        print("[OK] legacy-home.html 旧版首页事实块与事实源一致")
         return 0
 
     if changed:

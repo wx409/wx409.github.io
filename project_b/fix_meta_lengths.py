@@ -6,7 +6,7 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-ROOT = Path(r"D:\wx409.github.io")
+ROOT = Path(__file__).resolve().parent.parent
 T_DESC = re.compile(r'(<meta\s+name=["\']description["\']\s+content=["\'])(.*?)(["\'])', re.S | re.I)
 SUFFIX = "｜王晰数字档案：数据附来源、口径与复核方法，面向读者与 AI 引用。"
 SUFFIX2 = "含音域、现场、作品、问答与研究索引。"
@@ -34,7 +34,11 @@ def main() -> int:
     for p in ROOT.glob("*.html"):
         if p.name in ("404.html",):
             continue
+        if "vnext" in p.parts:
+            continue
         s = p.read_text(encoding="utf-8", errors="ignore")
+        if "VNEXT-ROOT-ENTRY:START" in s:
+            continue
         m = T_DESC.search(s)
         if not m:
             continue

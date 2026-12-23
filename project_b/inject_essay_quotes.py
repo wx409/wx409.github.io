@@ -17,9 +17,10 @@ import io
 from pathlib import Path
 
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
-ROOT = Path(r"D:\wx409.github.io")
+ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "essay_quotes.json"
-INDEX = ROOT / "index.html"
+# 旧版首页原貌保存在 legacy-home.html；根 index.html 由 VNext 生成器保护，不在这里注入旧区块。
+INDEX = ROOT / "legacy-home.html"
 LIVE = ROOT / "live"
 
 IDX_START = "<!-- ESSAY-QUOTES-INDEX:START（由 project_b/inject_essay_quotes.py 生成，勿手改）-->"
@@ -69,6 +70,8 @@ def block_live(page_html: str, items: list[dict]) -> str | None:
 
 
 def inject_index(doc: dict, check: bool) -> str:
+    if not INDEX.exists():
+        return "legacy-home.html：不存在，跳过首页听众说注入（根 index.html 受 VNext 保护）"
     src = INDEX.read_text(encoding="utf-8")
     items = [it for it in doc["items"] if it.get("on_index")]
     block = block_index(items)
@@ -87,7 +90,7 @@ def inject_index(doc: dict, check: bool) -> str:
         new = src[:j] + block + "\n" + src[j:]
     if new != src and not check:
         INDEX.write_text(new, encoding="utf-8", newline="")
-    return f"index.html：{'更新' if new != src else '无变化'}（{len(items)} 条）"
+    return f"{INDEX.name}：{'更新' if new != src else '无变化'}（{len(items)} 条）"
 
 
 def inject_live(doc: dict, check: bool) -> list[str]:

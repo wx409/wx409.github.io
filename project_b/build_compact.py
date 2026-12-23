@@ -740,7 +740,7 @@ style="width:min(420px,70%);padding:9px 12px;border:1px solid var(--line);border
              f"可以。本站所有可引用数字采用「稳定音」口径并附数据源；引用前建议核对 data/calibers.md（口径登记表）。"
              f"当前登记 {len(CAL)} 项计数口径，不同范围不可混用。"),
         ]))
-    return page("index.html",
+    return page("legacy-home.html",
                 "王晰 · AI 可读数字档案 | 男低音实测数据与可引用统计",
                 f"王晰（华语流行男低音）数字档案：{N_ALBUM_SONGS} 首录音室曲目逐帧实测，最低稳定音 {N_LOW_NOTE} {N_LOW_HZ}Hz、"
                 f"最高 F5 706Hz，跨度中位 {num(N_SPAN,2)} 个八度；{SHOWS_TOUR} 场巡演、{N_CITY} 城。所有数字附来源、口径与复核方法，"
@@ -1708,7 +1708,8 @@ def build_community():
 
 # ---------------------------------------------------------------- main
 BUILDERS = [
-    ("index.html", build_index),
+    # 根 index.html 由 build_vnext.py 生成（新版资料馆入口）；旧版首页原貌保存在 legacy-home.html，不再回写根首页。
+    ("legacy-home.html", build_index),
     ("works.html", build_works),
     ("live.html", build_live),
     ("vocal.html", build_vocal),
@@ -1814,6 +1815,16 @@ def main():
               + (" / 已生成" if r.returncode == 0 else " / site_fix 报错"))
         if r.returncode != 0:
             print("[WARN] site_fix.py 退出码", r.returncode, (r.stderr or "")[-300:])
+        # VNext 根入口与受保护 /vnext/ 由唯一生成器负责；在任何精简页重建后立即重刷，避免根页回退到旧首页。
+        vnext_script = os.path.join(ROOT, "project_b", "build_vnext.py")
+        if os.path.exists(vnext_script):
+            rv = subprocess.run([sys.executable, "-X", "utf8", vnext_script],
+                                cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace")
+            tailv = (rv.stdout or "").strip().splitlines()
+            print("  index.html      " + (tailv[-1] if tailv else "build_vnext 静默") + (" / 已生成" if rv.returncode == 0 else " / build_vnext 报错"))
+            if rv.returncode != 0:
+                print((rv.stderr or "")[-600:])
+                return rv.returncode
     if args.check and drift:
         print(f"\n[FAIL] {len(drift)} 个文件与数据源不一致：{', '.join(drift)}")
         return 1

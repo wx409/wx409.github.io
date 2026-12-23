@@ -17,7 +17,7 @@ import argparse
 import re
 from pathlib import Path
 
-ROOT = Path(r"D:\wx409.github.io")
+ROOT = Path(__file__).resolve().parent.parent
 SKIP_DIRS = {".git", "temp", "temp_dl", "tmp", "logs", "assets", "docs", "project_b",
              "tools", "templates", "__pycache__", "repo", "migrate", "dsh-config-portable",
              ".github", "data"}
@@ -31,10 +31,14 @@ def main() -> int:
     a = ap.parse_args()
 
     changed = []
-    for p in ROOT.rglob("*.html"):
+    for p in list(ROOT.rglob("*.html")):
         if any(part in SKIP_DIRS for part in p.parts):
             continue
+        if "vnext" in p.parts or "dashboard" in p.parts:
+            continue
         s = p.read_text(encoding="utf-8", errors="ignore")
+        if "VNEXT-ROOT-ENTRY:START" in s:
+            continue
         if 'http-equiv="refresh"' in s:
             continue
         orig = s

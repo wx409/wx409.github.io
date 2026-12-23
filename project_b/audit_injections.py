@@ -32,7 +32,8 @@ def count(html: str, pat: str) -> int:
 
 
 def main() -> int:
-    idx = (ROOT / "index.html").read_text(encoding="utf-8")
+    legacy = ROOT / "legacy-home.html"
+    idx = (legacy if legacy.exists() else ROOT / "index.html").read_text(encoding="utf-8")
     voc = (ROOT / "vocal.html").read_text(encoding="utf-8")
     checks = [
         ("inject_index_facts → 首页巡演事实块",

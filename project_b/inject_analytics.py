@@ -6,7 +6,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-ROOT = Path(r"D:\wx409.github.io")
+ROOT = Path(__file__).resolve().parent.parent
 CFG = ROOT / "data" / "analytics.json"
 SKIP = {".git", "temp", "tmp", "logs", "node_modules", "__pycache__", "assets"}
 

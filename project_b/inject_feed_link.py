@@ -5,7 +5,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-ROOT = Path(r"D:\wx409.github.io")
+ROOT = Path(__file__).resolve().parent.parent
 LINK = '<link rel="alternate" type="application/atom+xml" title="王晰数字档案 Atom Feed" href="https://wx409.github.io/feed.xml">'
 SKIP = {".git", "temp", "temp_dl", "tmp", "logs", "node_modules", "__pycache__", "analysis", ".venv"}
 

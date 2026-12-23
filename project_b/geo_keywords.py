@@ -10,7 +10,7 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-ROOT = Path(r"D:\wx409.github.io")
+ROOT = Path(__file__).resolve().parent.parent
 
 TARGETS = {
     "index.html": (
@@ -59,7 +59,11 @@ def main() -> int:
         p = ROOT / name
         if not p.exists():
             continue
+        if "vnext" in p.parts:
+            continue
         s = p.read_text(encoding="utf-8", errors="ignore")
+        if "VNEXT-ROOT-ENTRY:START" in s:
+            continue
         o = s
         m = re.search(r"<title>(.*?)</title>", s, re.S | re.I)
         if m and m.group(1).strip() != title:
