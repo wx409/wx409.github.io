@@ -24,6 +24,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 import subprocess
 import sys
 from datetime import datetime
@@ -106,7 +107,7 @@ STEPS = [
     (ROOT / "project_b" / "track_event_lifecycle.py", "活动生命周期追踪（官宣/开票/开演的指数前后窗口）", False),
     (ROOT / "project_b" / "elevator_definition.py", "电梯定义句（首页/问答库/llms/Person 单一事实源）", True),
     (ROOT / "project_b" / "build_calibers.py", "口径登记表 data/calibers.json+md（数字字典，禁混用）", True),
-    (r"E:\wx\论文素材_王晰作传\基线口径\generate_llms.py", "llms.txt（计数从各 manifest 自动派生，禁手写）", True),
+    (ROOT / "project_b" / "run_generate_llms.py", "llms.txt（权威 generate_llms 逻辑重定向到本检出；计数从各 manifest 自动派生）", True),
     (ROOT / "tavern" / "_build_episodes.py", "小酒馆逐字稿页", True),
     (ROOT / "project_b" / "build_dongyan_page.py", "东演合作专区页 dongyan.html（草原之夜 / 沉响与长歌；数字从 activity_master 派生）", False),
     (ROOT / "project_b" / "comment_insights.py", "听众之声数据 data/voices.json（私有评论库→公开聚合）", False),
@@ -310,6 +311,9 @@ def indexnow_changed_targets() -> list[str]:
 
 def notify_indexnow() -> bool:
     """通过 IndexNow **批量 POST** 通知（一次请求覆盖全部 URL）。"""
+    if os.environ.get("WX409_NO_NOTIFY") == "1":
+        print("[NO-NOTIFY] 禁通知模式：跳过 IndexNow 通知。")
+        return True
     if not INDEXNOW_KEY_FILE.exists():
         print("[IndexNow] key 文件缺失，跳过")
         return False
@@ -339,6 +343,7 @@ def run(script, desc: str, critical: bool, extra: list[str] | None = None) -> bo
     script = Path(script)
     print(f"\n{'=' * 60}\n▶ {desc}\n   {script}\n{'=' * 60}")
     r = subprocess.run([PY, "-X", "utf8", str(script), *(extra or [])], cwd=ROOT, capture_output=True, text=True,
+                       env=dict(os.environ),
                        encoding="utf-8", errors="replace")
     # 输出可能含非 GBK 字符，写到日志
     log = ROOT / "temp" / "deploy_run.log"
@@ -366,11 +371,31 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="一键部署流水线")
     parser.add_argument("--commit", default=None, help="自定义 git commit 信息")
     parser.add_argument("--no-git", action="store_true", help="只跑生成，不提交")
+    parser.add_argument("--no-push", action="store_true", help="禁推：跳过 audit_git_sync 自动 push，并向子进程设置 WX409_NO_PUSH=1")
+    parser.add_argument("--no-notify", action="store_true", help="禁通知：不调用 IndexNow / 不执行 notify-only")
+    parser.add_argument("--safe-build", action="store_true", help="隔离安全构建：等价 --no-git --no-push --no-notify，并跳过外部根路径/联网/写外部 Excel 的步骤")
     parser.add_argument("--notify-only", action="store_true",
                         help="只发送 IndexNow 通知（供 auto_update.py 发布后调用）")
     args = parser.parse_args()
+    safe_build = args.safe_build
+    no_push = safe_build or args.no_push
+    no_notify = safe_build or args.no_notify
+    no_git = safe_build or args.no_git
+    if no_push:
+        os.environ["WX409_NO_PUSH"] = "1"
+    if no_notify:
+        os.environ["WX409_NO_NOTIFY"] = "1"
+    if safe_build:
+        os.environ["WX409_SANDBOX_BUILD"] = "1"
+    safe_skip_names = {
+        "audit_git_sync.py", "generate_cities_json.py", "generate_voice_page.py", "verify_album_dates.py",
+        "propagation_watch.py", "update_site_url_list.py", "audit_live.py",
+    }
 
     if args.notify_only:
+        if no_notify:
+            print("[NO-NOTIFY] 禁通知模式：跳过 notify-only。")
+            return
         print("--- IndexNow 通知（notify-only）---")
         ok = notify_indexnow()
         print("通知完成 ✅" if ok else "通知失败（不影响站点）")
@@ -395,13 +420,20 @@ def main() -> None:
     for step in STEPS:
         script, desc, critical = step[0], step[1], step[2]
         extra = list(step[3]) if len(step) > 3 and isinstance(step[3], (list, tuple)) else []
+        sname = Path(script).name
+        if no_push and sname == "audit_git_sync.py":
+            print(f"\n[NO-PUSH] 跳过 {sname}（禁止自动 git push）")
+            continue
+        if safe_build and sname in safe_skip_names:
+            print(f"\n[SAFE] 跳过 {sname}（隔离安全构建不运行外部根路径/联网/写外部 Excel 步骤）")
+            continue
         if not run(script, desc, critical, extra):
             print("\n[X] 流水线中止于关键步骤")
             sys.exit(2)
 
     # 3. git 提交
-    if args.no_git:
-        print("\n[--no-git] 跳过提交。")
+    if no_git:
+        print("\n[--no-git/--safe-build] 跳过提交。")
         return
     msg = args.commit or COMMIT_MSG.format(ts=datetime.now().strftime("%m-%d %H:%M"))
     git(["add", "-A"])
@@ -415,7 +447,10 @@ def main() -> None:
 
     # 4. IndexNow 通知（部署后即时抓取，需本机能联网；失败不阻塞）
     print("\n--- IndexNow 通知 ---")
-    notify_indexnow()
+    if no_notify:
+        print("[NO-NOTIFY] 禁通知模式：跳过 IndexNow 通知。")
+    else:
+        notify_indexnow()
 
     # 5. 提醒手动 push（沙箱无法 ssh）
     print("\n" + "=" * 60)
