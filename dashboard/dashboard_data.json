@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-23 18:21",
+  "timestamp": "2026-12-23 18:43",
   "total": 320692,
   "success": 59098,
   "complete_rate": 18.4,
@@ -164116,7 +164116,7 @@
     }
   ],
   "daily_new_today": [],
-  "last_update": "2026-12-23 18:21",
+  "last_update": "2026-12-23 18:43",
   "today_batches": 1388,
   "daily_new_records": 0,
   "recent_7days": [
@@ -164174,17 +164174,17 @@
   },
   "lineage": {
     "nonsong_filtered": {
-      "rows": 128,
+      "rows": 133,
       "pct": 0.0
     },
     "excel_files": {
-      "total": 5452,
-      "success": 5452,
+      "total": 5453,
+      "success": 5453,
       "failed": []
     },
     "link_registry": 10754,
     "intraday_merged": {
-      "before": 2377517,
+      "before": 2378117,
       "after": 331252
     },
     "index_calibration": {
@@ -164476,14 +164476,14 @@
         "peak_at": "2026-12-05 18:25"
       },
       {
+        "song": "亲密爱人",
+        "peak": 44,
+        "peak_at": "2026-12-23 18:42"
+      },
+      {
         "song": "谁",
         "peak": 39,
         "peak_at": "2026-12-10 18:39"
-      },
-      {
-        "song": "亲密爱人",
-        "peak": 36,
-        "peak_at": "2026-12-08 18:25"
       },
       {
         "song": "晚风暖暖",
@@ -164508,7 +164508,7 @@
     ]
   },
   "analysis": {
-    "generated_at": "2026-12-23 18:21",
+    "generated_at": "2026-12-23 18:43",
     "overview": "共 100 场活动 / 3237 个歌曲观测，正涨幅 1319（41%），显著带动≥20% 占 13%，平均 +0.4%、中位 -3.7%。",
     "morph_best": "歌舞剧·音乐剧（平均 +20.2%）",
     "morph_worst": "签唱会（平均 -17.5%）",
