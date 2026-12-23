@@ -1,8 +1,8 @@
 {
- "timestamp": "2026-12-23 22:01",
- "last_update": "2026-12-23 22:01",
+ "timestamp": "2026-12-23 23:25",
+ "last_update": "2026-12-23 23:25",
  "date_range": "2023-01-01 ~ 2026-12-23",
- "total": 320730,
+ "total": 320731,
  "complete_rate": 18.4,
  "total_songs": 733,
  "active_songs": 386,
@@ -106,7 +106,7 @@
   610.0,
   374.0,
   351.0,
-  359.0
+  356.0
  ],
  "song_count_trend": [
   197,
@@ -261,7 +261,7 @@
   },
   {
    "name": "南屏晚钟",
-   "trend": -17.7,
+   "trend": -18.0,
    "score": 25,
    "tag": "上涨"
   }
@@ -270,7 +270,7 @@
   {
    "rank": 1,
    "song": "黎明前的黑暗",
-   "share_pct": 46.9,
+   "share_pct": 48.7,
    "raw": 240.0,
    "trend_pct": 5.3,
    "trend_label": "up"
@@ -278,7 +278,7 @@
   {
    "rank": 2,
    "song": "山楂树",
-   "share_pct": 7.8,
+   "share_pct": 8.1,
    "raw": 40.0,
    "trend_pct": 0.0,
    "trend_label": "flat"
@@ -286,7 +286,7 @@
   {
    "rank": 3,
    "song": "一生中最爱",
-   "share_pct": 7.0,
+   "share_pct": 7.3,
    "raw": 36.0,
    "trend_pct": -5.3,
    "trend_label": "down"
@@ -294,7 +294,7 @@
   {
    "rank": 4,
    "song": "月弯弯",
-   "share_pct": 6.6,
+   "share_pct": 6.9,
    "raw": 34.0,
    "trend_pct": -38.2,
    "trend_label": "down"
@@ -302,7 +302,7 @@
   {
    "rank": 5,
    "song": "她真漂亮",
-   "share_pct": 4.9,
+   "share_pct": 5.1,
    "raw": 25.0,
    "trend_pct": 31.6,
    "trend_label": "up"
@@ -310,7 +310,7 @@
   {
    "rank": 6,
    "song": "Sound of Silence",
-   "share_pct": 4.1,
+   "share_pct": 4.3,
    "raw": 21.0,
    "trend_pct": null,
    "trend_label": "new"
@@ -318,58 +318,58 @@
   {
    "rank": 7,
    "song": "哭砂",
-   "share_pct": 3.9,
+   "share_pct": 4.1,
    "raw": 20.0,
    "trend_pct": 11.1,
    "trend_label": "up"
   },
   {
    "rank": 8,
-   "song": "南屏晚钟",
-   "share_pct": 3.9,
-   "raw": 20.0,
-   "trend_pct": null,
-   "trend_label": "new"
-  },
-  {
-   "rank": 9,
-   "song": "相思",
-   "share_pct": 3.7,
-   "raw": 19.0,
-   "trend_pct": null,
-   "trend_label": "new"
-  },
-  {
-   "rank": 10,
    "song": "谁",
-   "share_pct": 3.5,
+   "share_pct": 3.7,
    "raw": 18.0,
    "trend_pct": -14.3,
    "trend_label": "down"
   },
   {
-   "rank": 11,
+   "rank": 9,
+   "song": "南屏晚钟",
+   "share_pct": 2.8,
+   "raw": 14.0,
+   "trend_pct": null,
+   "trend_label": "new"
+  },
+  {
+   "rank": 10,
    "song": "在路上",
-   "share_pct": 2.5,
+   "share_pct": 2.6,
    "raw": 13.0,
    "trend_pct": -31.6,
    "trend_label": "down"
   },
   {
-   "rank": 12,
+   "rank": 11,
    "song": "亲密爱人",
-   "share_pct": 2.5,
+   "share_pct": 2.6,
    "raw": 13.0,
    "trend_pct": -7.1,
    "trend_label": "down"
   },
   {
-   "rank": 13,
+   "rank": 12,
    "song": "火光",
    "share_pct": 1.6,
    "raw": 8.0,
    "trend_pct": 166.7,
    "trend_label": "up"
+  },
+  {
+   "rank": 13,
+   "song": "相思",
+   "share_pct": 1.2,
+   "raw": 6.0,
+   "trend_pct": null,
+   "trend_label": "new"
   },
   {
    "rank": 14,
@@ -8782,7 +8782,7 @@
      "name": "黎明前的黑暗",
      "value": [
       -142.3,
-      42.95,
+      42.94,
       9.5,
       "经典沉淀期"
      ],
@@ -8792,7 +8792,7 @@
      "name": "一生中最爱",
      "value": [
       4124.9,
-      6.75,
+      6.74,
       7.6,
       "经典沉淀期"
      ],
@@ -8802,7 +8802,7 @@
      "name": "山楂树",
      "value": [
       510.8,
-      6.51,
+      6.5,
       18.7,
       "经典沉淀期"
      ],
@@ -8822,7 +8822,7 @@
      "name": "在路上",
      "value": [
       1414.4,
-      3.04,
+      3.03,
       16.6,
       "经典沉淀期"
      ],
@@ -8872,7 +8872,7 @@
      "name": "谁",
      "value": [
       -786.3,
-      2.39,
+      2.38,
       11.1,
       "上升期"
      ],
@@ -8882,7 +8882,7 @@
      "name": "她真漂亮",
      "value": [
       753.9,
-      2.37,
+      2.36,
       4.5,
       "经典沉淀期"
      ],
@@ -8966,14 +8966,14 @@
   },
   {
    "date": "2026-12-22",
-   "avg_index": 294.3,
+   "avg_index": 282.9,
    "total_songs": 733,
    "complete": true
   },
   {
    "date": "2026-12-23",
-   "avg_index": 319.1,
-   "total_songs": 645,
+   "avg_index": 289.5,
+   "total_songs": 646,
    "complete": true
   }
  ],
