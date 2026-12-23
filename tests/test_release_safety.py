@@ -64,9 +64,13 @@ def main():
     calls = []
     def fake_run(*a):
         calls.append(a)
+        class R:
+            pass
         if a[:2] == ("git", "status"):
-            class R: stdout = "## main...origin/main [ahead 2]\n"; return R()
-        class R2: stdout = ""; stderr = ""; returncode = 0; return R2()
+            R.stdout = "## main...origin/main [ahead 2]\n"
+            return R()
+        R.stdout = ""; R.stderr = ""; R.returncode = 0
+        return R()
     ags.run = fake_run
     oldenv = os.environ.get("WX409_NO_PUSH"); os.environ["WX409_NO_PUSH"] = "1"
     buf = io.StringIO()
@@ -86,7 +90,7 @@ def main():
     # load module under a name that matches its real path so its ROOT is correct
     spec = importlib.util.spec_from_file_location("deploy_all_test", str(PB / "deploy_all.py"))
     da = importlib.util.module_from_spec(spec); spec.loader.exec_module(da)
-    chk("deploy_all default STEPS uses safe llms wrapper (not E:\\ absolute)", any(Path(s[0]).name == "run_generate_llms.py" for s in da.STEPS) and not any("generate_llms.py" in str(s[0]) for s in da.STEPS))
+    chk("deploy_all default STEPS uses safe llms wrapper (not E:\\ absolute)", any(Path(s[0]).name == "run_generate_llms.py" for s in da.STEPS) and not any(Path(s[0]).name == "generate_llms.py" or "E:\\\\wx" in str(s[0]) for s in da.STEPS))
     # safe-build: skip audit_git_sync and never call notify
     old_steps, old_argv = da.STEPS, sys.argv[:]
     notified = {"called": False}
@@ -102,7 +106,7 @@ def main():
     except SystemExit as e:
         rc = e.code
     out = buf.getvalue()
-    chk("deploy_all --safe-build runs build_vnext, skips audit_git_sync & notify, no commit/push", rc is None and "[NO-PUSH]" in out and "[SAFE]" in out and "跳过提交" in out and not notified["called"] and "已提交:" not in out and "IndexNow 通知" not in out, out[-260:])
+    chk("deploy_all --safe-build runs build_vnext, skips audit_git_sync & notify, no commit/push", rc is None and "[NO-PUSH]" in out and "跳过 audit_git_sync.py" in out and "跳过提交" in out and not notified["called"] and "已提交:" not in out and "IndexNow 通知" not in out, out[-260:])
     # notify-only with --no-notify must not call notify_indexnow
     sys.argv = ["deploy_all.py", "--notify-only", "--no-notify"]
     buf = io.StringIO(); notified["called"] = False
@@ -142,7 +146,8 @@ def main():
             rc_bad = subprocess.run([sys.executable, "-X", "utf8", str(wt / "project_b/build_compact.py")], cwd=str(wt), capture_output=True, text=True, encoding="utf-8", errors="replace", env=env_bad, timeout=120)
             root_after = sha(wt / "index.html")
             errfile = wt / "temp" / "vnext_build_error.json"
-            chk("build_compact propagates build_vnext failure (exit 2), keeps root entry intact", rc_bad.returncode == 2 and root_before == root_after and errfile.exists() and "authoritative tour table" in errfile.read_text("utf-8", errors="ignore"), f"rc={rc_bad.returncode} root_same={root_before == root_after} err={errfile.exists()}")
+            err_text = errfile.read_text("utf-8", errors="ignore") if errfile.exists() else ""
+            chk("build_compact propagates build_vnext failure (exit 2), keeps root entry intact", rc_bad.returncode == 2 and root_before == root_after and errfile.exists() and '"ok": false' in err_text and ("xlsx" in err_text.lower() or "长表" in err_text), f"rc={rc_bad.returncode} root_same={root_before == root_after} err={errfile.exists()} text={err_text[:180]}")
             # success path
             env_ok = dict(os.environ); env_ok["PYTHONDONTWRITEBYTECODE"] = "1"
             rc_ok = subprocess.run([sys.executable, "-X", "utf8", str(wt / "project_b/build_compact.py")], cwd=str(wt), capture_output=True, text=True, encoding="utf-8", errors="replace", env=env_ok, timeout=120)

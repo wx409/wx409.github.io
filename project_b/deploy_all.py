@@ -347,6 +347,7 @@ def run(script, desc: str, critical: bool, extra: list[str] | None = None) -> bo
                        encoding="utf-8", errors="replace")
     # 输出可能含非 GBK 字符，写到日志
     log = ROOT / "temp" / "deploy_run.log"
+    log.parent.mkdir(parents=True, exist_ok=True)
     log.write_text(f"=== {script.name} ===\nstdout:\n{r.stdout}\nstderr:\n{r.stderr}\n", encoding="utf-8")
     if r.returncode != 0:
         print(f"[FAIL] {desc} 退出码 {r.returncode}，详见 {log}")
