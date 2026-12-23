@@ -1,7 +1,7 @@
 {
  "schema": "platform_metrics/v1",
- "date": "2026-12-22",
- "captured_at": "2026-12-22 23:13:24",
+ "date": "2026-12-23",
+ "captured_at": "2026-12-24 01:13:25",
  "note": "网易云 popularity 为平台 0-100 热度评分，comment_total 为累计评论；汽水三项为公开页面累计互动。均不是播放量；不可跨平台相加或与 QQ 指数混算。",
  "platforms": {
   "qqmusic": {
@@ -30,108 +30,17 @@
  },
  "errors": [
   {
-   "song_id": "502228436",
+   "song_id": "1870561008",
    "step": "detail",
    "error": "TimeoutError: The read operation timed out"
   },
   {
-   "song_id": "1381368907",
-   "step": "detail",
-   "error": "URLError: <urlopen error _ssl.c:980: The handshake operation timed out>"
-  },
-  {
-   "song_id": "509728251",
-   "step": "comments",
-   "error": "TimeoutError: The read operation timed out"
-  },
-  {
-   "song_id": "408277950",
+   "song_id": "1954667478",
    "step": "comments",
    "error": "URLError: <urlopen error _ssl.c:980: The handshake operation timed out>"
   },
   {
-   "song_id": "1452616859",
-   "step": "detail",
-   "error": "TimeoutError: The read operation timed out"
-  },
-  {
-   "song_id": "1371793760",
-   "step": "detail",
-   "error": "TimeoutError: The read operation timed out"
-  },
-  {
-   "song_id": "406086756",
-   "step": "detail",
-   "error": "TimeoutError: The read operation timed out"
-  },
-  {
-   "song_id": "35023259",
-   "step": "detail",
-   "error": "TimeoutError: The read operation timed out"
-  },
-  {
-   "song_id": "3410099186",
-   "step": "comments",
-   "error": "TimeoutError: The read operation timed out"
-  },
-  {
-   "song_id": "2105996620",
-   "step": "comments",
-   "error": "URLError: <urlopen error _ssl.c:980: The handshake operation timed out>"
-  },
-  {
-   "song_id": "2073407440",
-   "step": "comments",
-   "error": "URLError: <urlopen error _ssl.c:980: The handshake operation timed out>"
-  },
-  {
-   "song_id": "404746056",
-   "step": "detail",
-   "error": "TimeoutError: The read operation timed out"
-  },
-  {
-   "song_id": "502238426",
-   "step": "detail",
-   "error": "TimeoutError: The read operation timed out"
-  },
-  {
-   "song_id": "1907059522",
-   "step": "detail",
-   "error": "URLError: <urlopen error _ssl.c:980: The handshake operation timed out>"
-  },
-  {
-   "song_id": "409302109",
-   "step": "comments",
-   "error": "TimeoutError: The read operation timed out"
-  },
-  {
-   "song_id": "1895928618",
-   "step": "comments",
-   "error": "URLError: <urlopen error _ssl.c:980: The handshake operation timed out>"
-  },
-  {
-   "song_id": "2623886344",
-   "step": "detail",
-   "error": "TimeoutError: The read operation timed out"
-  },
-  {
-   "song_id": "1427666469",
-   "step": "detail",
-   "error": "URLError: <urlopen error _ssl.c:980: The handshake operation timed out>"
-  },
-  {
-   "song_id": "2159120599",
-   "step": "comments",
-   "error": "TimeoutError: The read operation timed out"
-  },
-  {
-   "song_id": "1907061502",
-   "step": "detail",
-   "error": "TimeoutError: The read operation timed out"
-  },
-  {
-   "song_id": "1301861737",
-   "step": "comments",
+   "song_id": "6842625104883484685",
    "error": "TimeoutError: The read operation timed out"
   }
  ],
@@ -143,7 +52,7 @@
    "artists": "王晰",
    "metrics": {
     "popularity": 85.0,
-    "comment_total": 5906
+    "comment_total": 5907
    },
    "metric_kind": {
     "popularity": "score",
@@ -202,7 +111,7 @@
    "parse_ok": true,
    "ranks": {
     "popularity": 4,
-    "comment_total": 64
+    "comment_total": 68
    }
   },
   {
@@ -225,7 +134,7 @@
    "parse_ok": true,
    "ranks": {
     "popularity": 34,
-    "comment_total": 28
+    "comment_total": 31
    }
   },
   {
@@ -248,7 +157,7 @@
    "parse_ok": true,
    "ranks": {
     "popularity": 12,
-    "comment_total": 115
+    "comment_total": 119
    }
   },
   {
@@ -271,7 +180,7 @@
    "parse_ok": true,
    "ranks": {
     "popularity": 27,
-    "comment_total": 48
+    "comment_total": 52
    }
   },
   {
@@ -303,22 +212,21 @@
    "title": "乌兰巴托的夜晚",
    "artists": "王晰",
    "metrics": {
-    "comment_total": 371,
-    "popularity": 55.0
+    "popularity": 55.0,
+    "comment_total": 371
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_502228436?limit=1&offset=0",
-    "https://music.163.com/api/song/detail/?id=502228436&ids=%5B502228436%5D"
+    "https://music.163.com/api/song/detail/?id=502228436&ids=%5B502228436%5D",
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_502228436?limit=1&offset=0"
    ],
-   "parse_ok": false,
-   "popularity_carried_forward": true,
+   "parse_ok": true,
    "ranks": {
     "popularity": 30,
-    "comment_total": 69
+    "comment_total": 73
    }
   },
   {
@@ -327,7 +235,7 @@
    "title": "叶塞尼亚",
    "artists": "王晰",
    "metrics": {
-    "popularity": 65.0,
+    "popularity": 70.0,
     "comment_total": 792
    },
    "metric_kind": {
@@ -340,8 +248,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 22,
-    "comment_total": 51
+    "popularity": 18,
+    "comment_total": 55
    }
   },
   {
@@ -364,7 +272,7 @@
    "parse_ok": true,
    "ranks": {
     "popularity": 9,
-    "comment_total": 45
+    "comment_total": 49
    }
   },
   {
@@ -373,22 +281,21 @@
    "title": "她真漂亮 (Live)",
    "artists": "王晰/高杨",
    "metrics": {
-    "comment_total": 1244,
-    "popularity": 85.0
+    "popularity": 85.0,
+    "comment_total": 1244
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_1381368907?limit=1&offset=0",
-    "https://music.163.com/api/song/detail/?id=1381368907&ids=%5B1381368907%5D"
+    "https://music.163.com/api/song/detail/?id=1381368907&ids=%5B1381368907%5D",
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_1381368907?limit=1&offset=0"
    ],
-   "parse_ok": false,
-   "popularity_carried_forward": true,
+   "parse_ok": true,
    "ranks": {
     "popularity": 10,
-    "comment_total": 35
+    "comment_total": 38
    }
   },
   {
@@ -410,8 +317,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 49,
-    "comment_total": 55
+    "popularity": 50,
+    "comment_total": 59
    }
   },
   {
@@ -456,8 +363,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 18,
-    "comment_total": 78
+    "popularity": 19,
+    "comment_total": 82
    }
   },
   {
@@ -489,18 +396,21 @@
    "title": "乌苏里船歌",
    "artists": "王晰",
    "metrics": {
-    "popularity": 25.0
+    "popularity": 25.0,
+    "comment_total": 1091
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/song/detail/?id=509728251&ids=%5B509728251%5D"
+    "https://music.163.com/api/song/detail/?id=509728251&ids=%5B509728251%5D",
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_509728251?limit=1&offset=0"
    ],
-   "parse_ok": false,
+   "parse_ok": true,
    "ranks": {
-    "popularity": 50
+    "popularity": 51,
+    "comment_total": 43
    }
   },
   {
@@ -522,8 +432,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 32,
-    "comment_total": 41
+    "popularity": 31,
+    "comment_total": 45
    }
   },
   {
@@ -555,18 +465,21 @@
    "title": "再见，我的爱人",
    "artists": "王晰",
    "metrics": {
-    "popularity": 45.0
+    "popularity": 45.0,
+    "comment_total": 1427
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/song/detail/?id=408277950&ids=%5B408277950%5D"
+    "https://music.163.com/api/song/detail/?id=408277950&ids=%5B408277950%5D",
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_408277950?limit=1&offset=0"
    ],
-   "parse_ok": false,
+   "parse_ok": true,
    "ranks": {
-    "popularity": 35
+    "popularity": 35,
+    "comment_total": 29
    }
   },
   {
@@ -589,7 +502,7 @@
    "parse_ok": true,
    "ranks": {
     "popularity": 11,
-    "comment_total": 34
+    "comment_total": 37
    }
   },
   {
@@ -611,8 +524,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 45,
-    "comment_total": 127
+    "popularity": 47,
+    "comment_total": 131
    }
   },
   {
@@ -634,8 +547,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 33,
-    "comment_total": 117
+    "popularity": 32,
+    "comment_total": 121
    }
   },
   {
@@ -657,8 +570,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 79,
-    "comment_total": 150
+    "popularity": 80,
+    "comment_total": 156
    }
   },
   {
@@ -680,8 +593,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 51,
-    "comment_total": 175
+    "popularity": 52,
+    "comment_total": 183
    }
   },
   {
@@ -703,8 +616,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 52,
-    "comment_total": 65
+    "popularity": 53,
+    "comment_total": 69
    }
   },
   {
@@ -726,8 +639,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 80,
-    "comment_total": 130
+    "popularity": 81,
+    "comment_total": 134
    }
   },
   {
@@ -736,22 +649,21 @@
    "title": "相思",
    "artists": "王晰/弦子",
    "metrics": {
-    "comment_total": 156,
-    "popularity": 60.0
+    "popularity": 60.0,
+    "comment_total": 156
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_1452616859?limit=1&offset=0",
-    "https://music.163.com/api/song/detail/?id=1452616859&ids=%5B1452616859%5D"
+    "https://music.163.com/api/song/detail/?id=1452616859&ids=%5B1452616859%5D",
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_1452616859?limit=1&offset=0"
    ],
-   "parse_ok": false,
-   "popularity_carried_forward": true,
+   "parse_ok": true,
    "ranks": {
     "popularity": 28,
-    "comment_total": 103
+    "comment_total": 107
    }
   },
   {
@@ -760,19 +672,18 @@
    "title": "生活该有的样子",
    "artists": "黄丽玲/王晰",
    "metrics": {
-    "comment_total": 9437,
-    "popularity": 75.0
+    "popularity": 75.0,
+    "comment_total": 9437
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_1371793760?limit=1&offset=0",
-    "https://music.163.com/api/song/detail/?id=1371793760&ids=%5B1371793760%5D"
+    "https://music.163.com/api/song/detail/?id=1371793760&ids=%5B1371793760%5D",
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_1371793760?limit=1&offset=0"
    ],
-   "parse_ok": false,
-   "popularity_carried_forward": true,
+   "parse_ok": true,
    "ranks": {
     "popularity": 15,
     "comment_total": 2
@@ -797,8 +708,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 41,
-    "comment_total": 44
+    "popularity": 40,
+    "comment_total": 48
    }
   },
   {
@@ -808,7 +719,7 @@
    "artists": "张韶涵/王晰",
    "metrics": {
     "popularity": 100.0,
-    "comment_total": 2481
+    "comment_total": 2482
    },
    "metric_kind": {
     "popularity": "score",
@@ -830,19 +741,18 @@
    "title": "Autumn Leaves",
    "artists": "王晰",
    "metrics": {
-    "comment_total": 1758,
-    "popularity": 65.0
+    "popularity": 65.0,
+    "comment_total": 1758
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_406086756?limit=1&offset=0",
-    "https://music.163.com/api/song/detail/?id=406086756&ids=%5B406086756%5D"
+    "https://music.163.com/api/song/detail/?id=406086756&ids=%5B406086756%5D",
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_406086756?limit=1&offset=0"
    ],
-   "parse_ok": false,
-   "popularity_carried_forward": true,
+   "parse_ok": true,
    "ranks": {
     "popularity": 23,
     "comment_total": 22
@@ -868,7 +778,7 @@
    "parse_ok": true,
    "ranks": {
     "popularity": 44,
-    "comment_total": 101
+    "comment_total": 105
    }
   },
   {
@@ -890,8 +800,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 42,
-    "comment_total": 120
+    "popularity": 41,
+    "comment_total": 124
    }
   },
   {
@@ -900,22 +810,21 @@
    "title": "千言万语",
    "artists": "王晰",
    "metrics": {
-    "comment_total": 456,
-    "popularity": 25.0
+    "popularity": 25.0,
+    "comment_total": 456
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_35023259?limit=1&offset=0",
-    "https://music.163.com/api/song/detail/?id=35023259&ids=%5B35023259%5D"
+    "https://music.163.com/api/song/detail/?id=35023259&ids=%5B35023259%5D",
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_35023259?limit=1&offset=0"
    ],
-   "parse_ok": false,
-   "popularity_carried_forward": true,
+   "parse_ok": true,
    "ranks": {
-    "popularity": 53,
-    "comment_total": 59
+    "popularity": 54,
+    "comment_total": 63
    }
   },
   {
@@ -938,7 +847,7 @@
    "parse_ok": true,
    "ranks": {
     "popularity": 16,
-    "comment_total": 63
+    "comment_total": 67
    }
   },
   {
@@ -960,8 +869,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 54,
-    "comment_total": 72
+    "popularity": 55,
+    "comment_total": 76
    }
   },
   {
@@ -970,18 +879,21 @@
    "title": "火光",
    "artists": "王晰",
    "metrics": {
-    "popularity": 25.0
+    "popularity": 25.0,
+    "comment_total": 33
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/song/detail/?id=3410099186&ids=%5B3410099186%5D"
+    "https://music.163.com/api/song/detail/?id=3410099186&ids=%5B3410099186%5D",
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_3410099186?limit=1&offset=0"
    ],
-   "parse_ok": false,
+   "parse_ok": true,
    "ranks": {
-    "popularity": 55
+    "popularity": 56,
+    "comment_total": 139
    }
   },
   {
@@ -1003,8 +915,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 19,
-    "comment_total": 76
+    "popularity": 20,
+    "comment_total": 80
    }
   },
   {
@@ -1013,18 +925,21 @@
    "title": "乌兰巴托的夜晚",
    "artists": "王晰",
    "metrics": {
-    "popularity": 25.0
+    "popularity": 25.0,
+    "comment_total": 7
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/song/detail/?id=2105996620&ids=%5B2105996620%5D"
+    "https://music.163.com/api/song/detail/?id=2105996620&ids=%5B2105996620%5D",
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_2105996620?limit=1&offset=0"
    ],
-   "parse_ok": false,
+   "parse_ok": true,
    "ranks": {
-    "popularity": 56
+    "popularity": 57,
+    "comment_total": 168
    }
   },
   {
@@ -1033,18 +948,21 @@
    "title": "把一切给明天",
    "artists": "王晰",
    "metrics": {
-    "popularity": 20.0
+    "popularity": 20.0,
+    "comment_total": 32
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/song/detail/?id=2073407440&ids=%5B2073407440%5D"
+    "https://music.163.com/api/song/detail/?id=2073407440&ids=%5B2073407440%5D",
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_2073407440?limit=1&offset=0"
    ],
-   "parse_ok": false,
+   "parse_ok": true,
    "ranks": {
-    "popularity": 81
+    "popularity": 82,
+    "comment_total": 140
    }
   },
   {
@@ -1066,8 +984,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 82,
-    "comment_total": 129
+    "popularity": 83,
+    "comment_total": 133
    }
   },
   {
@@ -1089,8 +1007,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 57,
-    "comment_total": 80
+    "popularity": 58,
+    "comment_total": 84
    }
   },
   {
@@ -1112,7 +1030,7 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 58,
+    "popularity": 59,
     "comment_total": 20
    }
   },
@@ -1122,7 +1040,7 @@
    "title": "双鱼",
    "artists": "王晰",
    "metrics": {
-    "popularity": 10.0,
+    "popularity": 5.0,
     "comment_total": 19
    },
    "metric_kind": {
@@ -1135,8 +1053,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 123,
-    "comment_total": 145
+    "popularity": 198,
+    "comment_total": 151
    }
   },
   {
@@ -1158,8 +1076,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 20,
-    "comment_total": 70
+    "popularity": 21,
+    "comment_total": 74
    }
   },
   {
@@ -1181,8 +1099,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 59,
-    "comment_total": 57
+    "popularity": 60,
+    "comment_total": 61
    }
   },
   {
@@ -1204,8 +1122,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 60,
-    "comment_total": 84
+    "popularity": 61,
+    "comment_total": 88
    }
   },
   {
@@ -1214,7 +1132,7 @@
    "title": "重庆野玫瑰",
    "artists": "王晰",
    "metrics": {
-    "popularity": 45.0,
+    "popularity": 40.0,
     "comment_total": 1515
    },
    "metric_kind": {
@@ -1227,7 +1145,7 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 36,
+    "popularity": 42,
     "comment_total": 27
    }
   },
@@ -1250,8 +1168,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 103,
-    "comment_total": 159
+    "popularity": 106,
+    "comment_total": 165
    }
   },
   {
@@ -1273,8 +1191,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 61,
-    "comment_total": 49
+    "popularity": 62,
+    "comment_total": 53
    }
   },
   {
@@ -1296,7 +1214,7 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 37,
+    "popularity": 36,
     "comment_total": 10
    }
   },
@@ -1306,7 +1224,7 @@
    "title": "野兽的花",
    "artists": "井柏然/龚俊/王晰/欧阳娜娜",
    "metrics": {
-    "popularity": 25.0,
+    "popularity": 30.0,
     "comment_total": 2272
    },
    "metric_kind": {
@@ -1319,7 +1237,7 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 62,
+    "popularity": 48,
     "comment_total": 14
    }
   },
@@ -1329,7 +1247,7 @@
    "title": "外婆",
    "artists": "张可盈/王晰",
    "metrics": {
-    "popularity": 15.0,
+    "popularity": 20.0,
     "comment_total": 223
    },
    "metric_kind": {
@@ -1342,8 +1260,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 104,
-    "comment_total": 88
+    "popularity": 84,
+    "comment_total": 92
    }
   },
   {
@@ -1365,8 +1283,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 105,
-    "comment_total": 133
+    "popularity": 107,
+    "comment_total": 137
    }
   },
   {
@@ -1388,8 +1306,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 83,
-    "comment_total": 86
+    "popularity": 85,
+    "comment_total": 90
    }
   },
   {
@@ -1411,8 +1329,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 84,
-    "comment_total": 141
+    "popularity": 86,
+    "comment_total": 147
    }
   },
   {
@@ -1434,8 +1352,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 106,
-    "comment_total": 136
+    "popularity": 108,
+    "comment_total": 142
    }
   },
   {
@@ -1457,8 +1375,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 85,
-    "comment_total": 79
+    "popularity": 87,
+    "comment_total": 83
    }
   },
   {
@@ -1480,8 +1398,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 107,
-    "comment_total": 66
+    "popularity": 109,
+    "comment_total": 70
    }
   },
   {
@@ -1503,7 +1421,7 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 86,
+    "popularity": 88,
     "comment_total": 15
    }
   },
@@ -1526,8 +1444,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 108,
-    "comment_total": 89
+    "popularity": 110,
+    "comment_total": 93
    }
   },
   {
@@ -1536,7 +1454,7 @@
    "title": "晚风",
    "artists": "王晰",
    "metrics": {
-    "popularity": 55.0,
+    "popularity": 50.0,
     "comment_total": 1660
    },
    "metric_kind": {
@@ -1549,7 +1467,7 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 31,
+    "popularity": 33,
     "comment_total": 23
    }
   },
@@ -1572,8 +1490,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 124,
-    "comment_total": 167
+    "popularity": 125,
+    "comment_total": 175
    }
   },
   {
@@ -1595,8 +1513,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 87,
-    "comment_total": 31
+    "popularity": 89,
+    "comment_total": 34
    }
   },
   {
@@ -1618,8 +1536,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 88,
-    "comment_total": 38
+    "popularity": 90,
+    "comment_total": 41
    }
   },
   {
@@ -1629,7 +1547,7 @@
    "artists": "王晰",
    "metrics": {
     "popularity": 25.0,
-    "comment_total": 1016
+    "comment_total": 1017
    },
    "metric_kind": {
     "popularity": "score",
@@ -1642,7 +1560,7 @@
    "parse_ok": true,
    "ranks": {
     "popularity": 63,
-    "comment_total": 43
+    "comment_total": 47
    }
   },
   {
@@ -1664,8 +1582,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 125,
-    "comment_total": 140
+    "popularity": 126,
+    "comment_total": 146
    }
   },
   {
@@ -1687,8 +1605,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 38,
-    "comment_total": 118
+    "popularity": 37,
+    "comment_total": 122
    }
   },
   {
@@ -1697,21 +1615,20 @@
    "title": "重来",
    "artists": "王晰",
    "metrics": {
-    "comment_total": 2676,
-    "popularity": 30.0
+    "popularity": 35.0,
+    "comment_total": 2676
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_404746056?limit=1&offset=0",
-    "https://music.163.com/api/song/detail/?id=404746056&ids=%5B404746056%5D"
+    "https://music.163.com/api/song/detail/?id=404746056&ids=%5B404746056%5D",
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_404746056?limit=1&offset=0"
    ],
-   "parse_ok": false,
-   "popularity_carried_forward": true,
+   "parse_ok": true,
    "ranks": {
-    "popularity": 46,
+    "popularity": 45,
     "comment_total": 11
    }
   },
@@ -1735,7 +1652,7 @@
    "parse_ok": true,
    "ranks": {
     "popularity": 43,
-    "comment_total": 110
+    "comment_total": 114
    }
   },
   {
@@ -1757,8 +1674,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 109,
-    "comment_total": 147
+    "popularity": 111,
+    "comment_total": 153
    }
   },
   {
@@ -1826,8 +1743,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 110,
-    "comment_total": 83
+    "popularity": 112,
+    "comment_total": 87
    }
   },
   {
@@ -1849,8 +1766,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 126,
-    "comment_total": 37
+    "popularity": 127,
+    "comment_total": 40
    }
   },
   {
@@ -1859,22 +1776,21 @@
    "title": "葬心",
    "artists": "王晰",
    "metrics": {
-    "comment_total": 202,
-    "popularity": 15.0
+    "popularity": 20.0,
+    "comment_total": 202
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_502238426?limit=1&offset=0",
-    "https://music.163.com/api/song/detail/?id=502238426&ids=%5B502238426%5D"
+    "https://music.163.com/api/song/detail/?id=502238426&ids=%5B502238426%5D",
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_502238426?limit=1&offset=0"
    ],
-   "parse_ok": false,
-   "popularity_carried_forward": true,
+   "parse_ok": true,
    "ranks": {
-    "popularity": 111,
-    "comment_total": 91
+    "popularity": 91,
+    "comment_total": 95
    }
   },
   {
@@ -1896,8 +1812,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 127,
-    "comment_total": 142
+    "popularity": 128,
+    "comment_total": 148
    }
   },
   {
@@ -1920,7 +1836,7 @@
    "parse_ok": true,
    "ranks": {
     "popularity": 66,
-    "comment_total": 30
+    "comment_total": 33
    }
   },
   {
@@ -1942,8 +1858,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 89,
-    "comment_total": 98
+    "popularity": 92,
+    "comment_total": 102
    }
   },
   {
@@ -1965,8 +1881,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 90,
-    "comment_total": 50
+    "popularity": 93,
+    "comment_total": 54
    }
   },
   {
@@ -1988,8 +1904,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 91,
-    "comment_total": 100
+    "popularity": 94,
+    "comment_total": 104
    }
   },
   {
@@ -2011,8 +1927,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 112,
-    "comment_total": 85
+    "popularity": 113,
+    "comment_total": 89
    }
   },
   {
@@ -2035,7 +1951,7 @@
    "parse_ok": true,
    "ranks": {
     "popularity": 67,
-    "comment_total": 148
+    "comment_total": 154
    }
   },
   {
@@ -2044,7 +1960,7 @@
    "title": "埋下记忆",
    "artists": "王晰",
    "metrics": {
-    "popularity": 15.0,
+    "popularity": 10.0,
     "comment_total": 28
    },
    "metric_kind": {
@@ -2057,8 +1973,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 113,
-    "comment_total": 138
+    "popularity": 129,
+    "comment_total": 144
    }
   },
   {
@@ -2081,7 +1997,7 @@
    "parse_ok": true,
    "ranks": {
     "popularity": 114,
-    "comment_total": 146
+    "comment_total": 152
    }
   },
   {
@@ -2103,8 +2019,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 128,
-    "comment_total": 135
+    "popularity": 130,
+    "comment_total": 141
    }
   },
   {
@@ -2126,8 +2042,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 92,
-    "comment_total": 73
+    "popularity": 95,
+    "comment_total": 77
    }
   },
   {
@@ -2150,7 +2066,7 @@
    "parse_ok": true,
    "ranks": {
     "popularity": 68,
-    "comment_total": 87
+    "comment_total": 91
    }
   },
   {
@@ -2195,8 +2111,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 93,
-    "comment_total": 108
+    "popularity": 96,
+    "comment_total": 112
    }
   },
   {
@@ -2241,8 +2157,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 129,
-    "comment_total": 60
+    "popularity": 131,
+    "comment_total": 64
    }
   },
   {
@@ -2251,22 +2167,21 @@
    "title": "轻信",
    "artists": "王晰",
    "metrics": {
-    "comment_total": 51,
-    "popularity": 20.0
+    "popularity": 15.0,
+    "comment_total": 51
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_1907059522?limit=1&offset=0",
-    "https://music.163.com/api/song/detail/?id=1907059522&ids=%5B1907059522%5D"
+    "https://music.163.com/api/song/detail/?id=1907059522&ids=%5B1907059522%5D",
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_1907059522?limit=1&offset=0"
    ],
-   "parse_ok": false,
-   "popularity_carried_forward": true,
+   "parse_ok": true,
    "ranks": {
-    "popularity": 94,
-    "comment_total": 126
+    "popularity": 115,
+    "comment_total": 130
    }
   },
   {
@@ -2288,8 +2203,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 130,
-    "comment_total": 143
+    "popularity": 132,
+    "comment_total": 149
    }
   },
   {
@@ -2311,7 +2226,7 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 95,
+    "popularity": 97,
     "comment_total": 16
    }
   },
@@ -2334,8 +2249,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 131,
-    "comment_total": 169
+    "popularity": 133,
+    "comment_total": 177
    }
   },
   {
@@ -2344,18 +2259,21 @@
    "title": "为你而唱 (开场秀)",
    "artists": "金志文/苏运莹/王晰",
    "metrics": {
-    "popularity": 25.0
+    "popularity": 25.0,
+    "comment_total": 1511
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/song/detail/?id=409302109&ids=%5B409302109%5D"
+    "https://music.163.com/api/song/detail/?id=409302109&ids=%5B409302109%5D",
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_409302109?limit=1&offset=0"
    ],
-   "parse_ok": false,
+   "parse_ok": true,
    "ranks": {
-    "popularity": 70
+    "popularity": 70,
+    "comment_total": 28
    }
   },
   {
@@ -2377,8 +2295,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 132,
-    "comment_total": 47
+    "popularity": 134,
+    "comment_total": 51
    }
   },
   {
@@ -2400,8 +2318,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 96,
-    "comment_total": 33
+    "popularity": 98,
+    "comment_total": 36
    }
   },
   {
@@ -2423,8 +2341,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 133,
-    "comment_total": 111
+    "popularity": 135,
+    "comment_total": 115
    }
   },
   {
@@ -2446,8 +2364,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 134,
-    "comment_total": 74
+    "popularity": 136,
+    "comment_total": 78
    }
   },
   {
@@ -2469,8 +2387,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 135,
-    "comment_total": 105
+    "popularity": 137,
+    "comment_total": 109
    }
   },
   {
@@ -2493,7 +2411,7 @@
    "parse_ok": true,
    "ranks": {
     "popularity": 71,
-    "comment_total": 46
+    "comment_total": 50
    }
   },
   {
@@ -2502,18 +2420,21 @@
    "title": "第二道光",
    "artists": "陈楚生/迪玛希Dimash/韩宇/姜潮/刘也/满江/那吾克热-NW/Nichkhun/秦奋/沙宝亮/尚九熙/王晰/吴建豪/吴镇宇/徐志贤BIE/杨和苏KeyNG/杨宗纬/张傲月/张卫健/张晓龙/周晓鸥",
    "metrics": {
-    "popularity": 65.0
+    "popularity": 65.0,
+    "comment_total": 1377
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/song/detail/?id=1895928618&ids=%5B1895928618%5D"
+    "https://music.163.com/api/song/detail/?id=1895928618&ids=%5B1895928618%5D",
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_1895928618?limit=1&offset=0"
    ],
-   "parse_ok": false,
+   "parse_ok": true,
    "ranks": {
-    "popularity": 24
+    "popularity": 24,
+    "comment_total": 30
    }
   },
   {
@@ -2522,22 +2443,21 @@
    "title": "剑心铸梦",
    "artists": "王晰",
    "metrics": {
-    "comment_total": 39,
-    "popularity": 10.0
+    "popularity": 10.0,
+    "comment_total": 39
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_2623886344?limit=1&offset=0",
-    "https://music.163.com/api/song/detail/?id=2623886344&ids=%5B2623886344%5D"
+    "https://music.163.com/api/song/detail/?id=2623886344&ids=%5B2623886344%5D",
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_2623886344?limit=1&offset=0"
    ],
-   "parse_ok": false,
-   "popularity_carried_forward": true,
+   "parse_ok": true,
    "ranks": {
-    "popularity": 136,
-    "comment_total": 132
+    "popularity": 138,
+    "comment_total": 136
    }
   },
   {
@@ -2546,7 +2466,7 @@
    "title": "信念",
    "artists": "王晰",
    "metrics": {
-    "popularity": 20.0,
+    "popularity": 25.0,
     "comment_total": 1203
    },
    "metric_kind": {
@@ -2559,8 +2479,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 97,
-    "comment_total": 36
+    "popularity": 72,
+    "comment_total": 39
    }
   },
   {
@@ -2582,8 +2502,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 98,
-    "comment_total": 96
+    "popularity": 99,
+    "comment_total": 100
    }
   },
   {
@@ -2605,8 +2525,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 137,
-    "comment_total": 81
+    "popularity": 139,
+    "comment_total": 85
    }
   },
   {
@@ -2615,21 +2535,22 @@
    "title": "时间",
    "artists": "王晰",
    "metrics": {
-    "popularity": 10.0,
-    "comment_total": 262
+    "comment_total": 262,
+    "popularity": 10.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/song/detail/?id=1870561008&ids=%5B1870561008%5D",
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_1870561008?limit=1&offset=0"
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_1870561008?limit=1&offset=0",
+    "https://music.163.com/api/song/detail/?id=1870561008&ids=%5B1870561008%5D"
    ],
-   "parse_ok": true,
+   "parse_ok": false,
+   "popularity_carried_forward": true,
    "ranks": {
-    "popularity": 138,
-    "comment_total": 82
+    "popularity": 140,
+    "comment_total": 86
    }
   },
   {
@@ -2651,8 +2572,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 139,
-    "comment_total": 151
+    "popularity": 141,
+    "comment_total": 157
    }
   },
   {
@@ -2661,22 +2582,21 @@
    "title": "黎明前的黑暗 (Live伴奏)",
    "artists": "张韶涵/王晰",
    "metrics": {
-    "comment_total": 8,
-    "popularity": 25.0
+    "popularity": 25.0,
+    "comment_total": 8
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_1427666469?limit=1&offset=0",
-    "https://music.163.com/api/song/detail/?id=1427666469&ids=%5B1427666469%5D"
+    "https://music.163.com/api/song/detail/?id=1427666469&ids=%5B1427666469%5D",
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_1427666469?limit=1&offset=0"
    ],
-   "parse_ok": false,
-   "popularity_carried_forward": true,
+   "parse_ok": true,
    "ranks": {
-    "popularity": 72,
-    "comment_total": 160
+    "popularity": 73,
+    "comment_total": 166
    }
   },
   {
@@ -2698,8 +2618,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 73,
-    "comment_total": 52
+    "popularity": 74,
+    "comment_total": 56
    }
   },
   {
@@ -2708,7 +2628,7 @@
    "title": "几多愁",
    "artists": "王晰",
    "metrics": {
-    "popularity": 10.0,
+    "popularity": 15.0,
     "comment_total": 142
    },
    "metric_kind": {
@@ -2721,8 +2641,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 140,
-    "comment_total": 107
+    "popularity": 116,
+    "comment_total": 111
    }
   },
   {
@@ -2744,8 +2664,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 141,
-    "comment_total": 116
+    "popularity": 142,
+    "comment_total": 120
    }
   },
   {
@@ -2767,8 +2687,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 142,
-    "comment_total": 42
+    "popularity": 143,
+    "comment_total": 46
    }
   },
   {
@@ -2790,8 +2710,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 74,
-    "comment_total": 62
+    "popularity": 75,
+    "comment_total": 66
    }
   },
   {
@@ -2800,7 +2720,7 @@
    "title": "游离",
    "artists": "王晰",
    "metrics": {
-    "popularity": 15.0,
+    "popularity": 20.0,
     "comment_total": 436
    },
    "metric_kind": {
@@ -2813,8 +2733,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 115,
-    "comment_total": 61
+    "popularity": 100,
+    "comment_total": 65
    }
   },
   {
@@ -2836,8 +2756,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 143,
-    "comment_total": 121
+    "popularity": 144,
+    "comment_total": 125
    }
   },
   {
@@ -2859,8 +2779,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 99,
-    "comment_total": 53
+    "popularity": 101,
+    "comment_total": 57
    }
   },
   {
@@ -2882,8 +2802,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 144,
-    "comment_total": 128
+    "popularity": 145,
+    "comment_total": 132
    }
   },
   {
@@ -2905,8 +2825,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 145,
-    "comment_total": 122
+    "popularity": 146,
+    "comment_total": 126
    }
   },
   {
@@ -2928,8 +2848,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 146,
-    "comment_total": 134
+    "popularity": 147,
+    "comment_total": 138
    }
   },
   {
@@ -2951,8 +2871,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 147,
-    "comment_total": 39
+    "popularity": 148,
+    "comment_total": 42
    }
   },
   {
@@ -2974,8 +2894,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 148,
-    "comment_total": 124
+    "popularity": 149,
+    "comment_total": 128
    }
   },
   {
@@ -2997,8 +2917,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 149,
-    "comment_total": 137
+    "popularity": 150,
+    "comment_total": 143
    }
   },
   {
@@ -3020,8 +2940,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 150,
-    "comment_total": 125
+    "popularity": 151,
+    "comment_total": 129
    }
   },
   {
@@ -3043,8 +2963,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 151,
-    "comment_total": 154
+    "popularity": 152,
+    "comment_total": 160
    }
   },
   {
@@ -3066,8 +2986,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 198,
-    "comment_total": 149
+    "popularity": 199,
+    "comment_total": 155
    }
   },
   {
@@ -3089,8 +3009,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 152,
-    "comment_total": 102
+    "popularity": 153,
+    "comment_total": 106
    }
   },
   {
@@ -3112,8 +3032,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 153,
-    "comment_total": 93
+    "popularity": 154,
+    "comment_total": 97
    }
   },
   {
@@ -3135,8 +3055,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 154,
-    "comment_total": 92
+    "popularity": 155,
+    "comment_total": 96
    }
   },
   {
@@ -3158,8 +3078,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 155,
-    "comment_total": 90
+    "popularity": 156,
+    "comment_total": 94
    }
   },
   {
@@ -3181,7 +3101,7 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 116,
+    "popularity": 117,
     "comment_total": 18
    }
   },
@@ -3204,8 +3124,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 156,
-    "comment_total": 119
+    "popularity": 157,
+    "comment_total": 123
    }
   },
   {
@@ -3214,7 +3134,7 @@
    "title": "亲爱的中国，我的爱 (伴奏)",
    "artists": "王晰",
    "metrics": {
-    "popularity": 15.0,
+    "popularity": 20.0,
     "comment_total": 61
    },
    "metric_kind": {
@@ -3227,8 +3147,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 117,
-    "comment_total": 123
+    "popularity": 102,
+    "comment_total": 127
    }
   },
   {
@@ -3250,8 +3170,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 157,
-    "comment_total": 176
+    "popularity": 158,
+    "comment_total": 184
    }
   },
   {
@@ -3273,8 +3193,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 75,
-    "comment_total": 29
+    "popularity": 76,
+    "comment_total": 32
    }
   },
   {
@@ -3296,8 +3216,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 158,
-    "comment_total": 189
+    "popularity": 159,
+    "comment_total": 197
    }
   },
   {
@@ -3319,8 +3239,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 159,
-    "comment_total": 170
+    "popularity": 160,
+    "comment_total": 178
    }
   },
   {
@@ -3342,8 +3262,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 160,
-    "comment_total": 139
+    "popularity": 161,
+    "comment_total": 145
    }
   },
   {
@@ -3365,8 +3285,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 161,
-    "comment_total": 183
+    "popularity": 162,
+    "comment_total": 191
    }
   },
   {
@@ -3388,8 +3308,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 162,
-    "comment_total": 155
+    "popularity": 163,
+    "comment_total": 161
    }
   },
   {
@@ -3411,8 +3331,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 76,
-    "comment_total": 161
+    "popularity": 77,
+    "comment_total": 167
    }
   },
   {
@@ -3434,8 +3354,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 77,
-    "comment_total": 75
+    "popularity": 78,
+    "comment_total": 79
    }
   },
   {
@@ -3457,8 +3377,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 100,
-    "comment_total": 67
+    "popularity": 103,
+    "comment_total": 71
    }
   },
   {
@@ -3480,8 +3400,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 78,
-    "comment_total": 97
+    "popularity": 79,
+    "comment_total": 101
    }
   },
   {
@@ -3504,7 +3424,7 @@
    "parse_ok": true,
    "ranks": {
     "popularity": 118,
-    "comment_total": 106
+    "comment_total": 110
    }
   },
   {
@@ -3527,7 +3447,7 @@
    "parse_ok": true,
    "ranks": {
     "popularity": 119,
-    "comment_total": 95
+    "comment_total": 99
    }
   },
   {
@@ -3550,7 +3470,7 @@
    "parse_ok": true,
    "ranks": {
     "popularity": 120,
-    "comment_total": 109
+    "comment_total": 113
    }
   },
   {
@@ -3559,7 +3479,7 @@
    "title": "你要忘了我",
    "artists": "王晰",
    "metrics": {
-    "popularity": 10.0,
+    "popularity": 15.0,
     "comment_total": 86
    },
    "metric_kind": {
@@ -3572,8 +3492,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 163,
-    "comment_total": 114
+    "popularity": 121,
+    "comment_total": 118
    }
   },
   {
@@ -3595,8 +3515,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 121,
-    "comment_total": 99
+    "popularity": 122,
+    "comment_total": 103
    }
   },
   {
@@ -3618,8 +3538,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 101,
-    "comment_total": 68
+    "popularity": 104,
+    "comment_total": 72
    }
   },
   {
@@ -3641,8 +3561,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 122,
-    "comment_total": 56
+    "popularity": 123,
+    "comment_total": 60
    }
   },
   {
@@ -3665,7 +3585,7 @@
    "parse_ok": true,
    "ranks": {
     "popularity": 164,
-    "comment_total": 131
+    "comment_total": 135
    }
   },
   {
@@ -3674,7 +3594,7 @@
    "title": "让她降落-Live",
    "artists": "王晰",
    "metrics": {
-    "popularity": 30.0,
+    "popularity": 35.0,
     "comment_total": 1071
    },
    "metric_kind": {
@@ -3687,8 +3607,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 47,
-    "comment_total": 40
+    "popularity": 46,
+    "comment_total": 44
    }
   },
   {
@@ -3697,7 +3617,7 @@
    "title": "跟着你到天边-Live",
    "artists": "王晰",
    "metrics": {
-    "popularity": 5.0,
+    "popularity": 10.0,
     "comment_total": 110
    },
    "metric_kind": {
@@ -3710,8 +3630,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 199,
-    "comment_total": 112
+    "popularity": 165,
+    "comment_total": 116
    }
   },
   {
@@ -3733,8 +3653,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 165,
-    "comment_total": 104
+    "popularity": 166,
+    "comment_total": 108
    }
   },
   {
@@ -3756,8 +3676,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 102,
-    "comment_total": 71
+    "popularity": 105,
+    "comment_total": 75
    }
   },
   {
@@ -3779,8 +3699,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 166,
-    "comment_total": 190
+    "popularity": 167,
+    "comment_total": 198
    }
   },
   {
@@ -3802,8 +3722,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 167,
-    "comment_total": 191
+    "popularity": 168,
+    "comment_total": 199
    }
   },
   {
@@ -3826,7 +3746,7 @@
    "parse_ok": true,
    "ranks": {
     "popularity": 200,
-    "comment_total": 192
+    "comment_total": 200
    }
   },
   {
@@ -3849,7 +3769,7 @@
    "parse_ok": true,
    "ranks": {
     "popularity": 201,
-    "comment_total": 193
+    "comment_total": 201
    }
   },
   {
@@ -3872,7 +3792,7 @@
    "parse_ok": true,
    "ranks": {
     "popularity": 202,
-    "comment_total": 194
+    "comment_total": 202
    }
   },
   {
@@ -3894,8 +3814,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 168,
-    "comment_total": 177
+    "popularity": 169,
+    "comment_total": 185
    }
   },
   {
@@ -3917,8 +3837,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 169,
-    "comment_total": 58
+    "popularity": 170,
+    "comment_total": 62
    }
   },
   {
@@ -3940,8 +3860,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 39,
-    "comment_total": 94
+    "popularity": 38,
+    "comment_total": 98
    }
   },
   {
@@ -3963,7 +3883,7 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 21,
+    "popularity": 22,
     "comment_total": 19
    }
   },
@@ -4009,8 +3929,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 40,
-    "comment_total": 77
+    "popularity": 39,
+    "comment_total": 81
    }
   },
   {
@@ -4033,7 +3953,7 @@
    "parse_ok": true,
    "ranks": {
     "popularity": 2,
-    "comment_total": 54
+    "comment_total": 58
    }
   },
   {
@@ -4055,8 +3975,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 170,
-    "comment_total": 152
+    "popularity": 171,
+    "comment_total": 158
    }
   },
   {
@@ -4101,8 +4021,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 48,
-    "comment_total": 32
+    "popularity": 49,
+    "comment_total": 35
    }
   },
   {
@@ -4125,7 +4045,7 @@
    "parse_ok": true,
    "ranks": {
     "popularity": 203,
-    "comment_total": 195
+    "comment_total": 203
    }
   },
   {
@@ -4148,7 +4068,7 @@
    "parse_ok": true,
    "ranks": {
     "popularity": 204,
-    "comment_total": 196
+    "comment_total": 204
    }
   },
   {
@@ -4171,7 +4091,7 @@
    "parse_ok": true,
    "ranks": {
     "popularity": 205,
-    "comment_total": 197
+    "comment_total": 205
    }
   },
   {
@@ -4194,7 +4114,7 @@
    "parse_ok": true,
    "ranks": {
     "popularity": 206,
-    "comment_total": 198
+    "comment_total": 206
    }
   },
   {
@@ -4217,7 +4137,7 @@
    "parse_ok": true,
    "ranks": {
     "popularity": 207,
-    "comment_total": 199
+    "comment_total": 207
    }
   },
   {
@@ -4240,7 +4160,7 @@
    "parse_ok": true,
    "ranks": {
     "popularity": 208,
-    "comment_total": 200
+    "comment_total": 208
    }
   },
   {
@@ -4249,18 +4169,21 @@
    "title": "叶塞尼娅",
    "artists": "王晰",
    "metrics": {
-    "popularity": 5.0
+    "popularity": 5.0,
+    "comment_total": 0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/song/detail/?id=2159120599&ids=%5B2159120599%5D"
+    "https://music.163.com/api/song/detail/?id=2159120599&ids=%5B2159120599%5D",
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_2159120599?limit=1&offset=0"
    ],
-   "parse_ok": false,
+   "parse_ok": true,
    "ranks": {
-    "popularity": 209
+    "popularity": 209,
+    "comment_total": 209
    }
   },
   {
@@ -4283,7 +4206,7 @@
    "parse_ok": true,
    "ranks": {
     "popularity": 210,
-    "comment_total": 201
+    "comment_total": 210
    }
   },
   {
@@ -4306,7 +4229,7 @@
    "parse_ok": true,
    "ranks": {
     "popularity": 211,
-    "comment_total": 202
+    "comment_total": 211
    }
   },
   {
@@ -4329,7 +4252,7 @@
    "parse_ok": true,
    "ranks": {
     "popularity": 212,
-    "comment_total": 203
+    "comment_total": 212
    }
   },
   {
@@ -4352,7 +4275,7 @@
    "parse_ok": true,
    "ranks": {
     "popularity": 213,
-    "comment_total": 204
+    "comment_total": 213
    }
   },
   {
@@ -4375,7 +4298,7 @@
    "parse_ok": true,
    "ranks": {
     "popularity": 214,
-    "comment_total": 205
+    "comment_total": 214
    }
   },
   {
@@ -4398,7 +4321,7 @@
    "parse_ok": true,
    "ranks": {
     "popularity": 215,
-    "comment_total": 206
+    "comment_total": 215
    }
   },
   {
@@ -4421,7 +4344,7 @@
    "parse_ok": true,
    "ranks": {
     "popularity": 216,
-    "comment_total": 207
+    "comment_total": 216
    }
   },
   {
@@ -4444,7 +4367,7 @@
    "parse_ok": true,
    "ranks": {
     "popularity": 217,
-    "comment_total": 208
+    "comment_total": 217
    }
   },
   {
@@ -4467,7 +4390,7 @@
    "parse_ok": true,
    "ranks": {
     "popularity": 218,
-    "comment_total": 209
+    "comment_total": 218
    }
   },
   {
@@ -4476,21 +4399,18 @@
    "title": "偏执 (伴奏)",
    "artists": "王晰/吴宣仪",
    "metrics": {
-    "popularity": 5.0,
-    "comment_total": 0
+    "popularity": 5.0
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/song/detail/?id=1954667478&ids=%5B1954667478%5D",
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_1954667478?limit=1&offset=0"
+    "https://music.163.com/api/song/detail/?id=1954667478&ids=%5B1954667478%5D"
    ],
-   "parse_ok": true,
+   "parse_ok": false,
    "ranks": {
-    "popularity": 219,
-    "comment_total": 210
+    "popularity": 219
    }
   },
   {
@@ -4513,7 +4433,7 @@
    "parse_ok": true,
    "ranks": {
     "popularity": 220,
-    "comment_total": 211
+    "comment_total": 219
    }
   },
   {
@@ -4536,7 +4456,7 @@
    "parse_ok": true,
    "ranks": {
     "popularity": 221,
-    "comment_total": 212
+    "comment_total": 220
    }
   },
   {
@@ -4559,7 +4479,7 @@
    "parse_ok": true,
    "ranks": {
     "popularity": 222,
-    "comment_total": 213
+    "comment_total": 221
    }
   },
   {
@@ -4581,8 +4501,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 171,
-    "comment_total": 214
+    "popularity": 172,
+    "comment_total": 222
    }
   },
   {
@@ -4604,8 +4524,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 172,
-    "comment_total": 215
+    "popularity": 173,
+    "comment_total": 223
    }
   },
   {
@@ -4628,7 +4548,7 @@
    "parse_ok": true,
    "ranks": {
     "popularity": 223,
-    "comment_total": 157
+    "comment_total": 163
    }
   },
   {
@@ -4650,8 +4570,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 173,
-    "comment_total": 144
+    "popularity": 174,
+    "comment_total": 150
    }
   },
   {
@@ -4673,8 +4593,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 174,
-    "comment_total": 171
+    "popularity": 175,
+    "comment_total": 179
    }
   },
   {
@@ -4697,7 +4617,7 @@
    "parse_ok": true,
    "ranks": {
     "popularity": 224,
-    "comment_total": 216
+    "comment_total": 224
    }
   },
   {
@@ -4719,8 +4639,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 175,
-    "comment_total": 184
+    "popularity": 176,
+    "comment_total": 192
    }
   },
   {
@@ -4742,8 +4662,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 176,
-    "comment_total": 217
+    "popularity": 177,
+    "comment_total": 225
    }
   },
   {
@@ -4765,8 +4685,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 177,
-    "comment_total": 185
+    "popularity": 178,
+    "comment_total": 193
    }
   },
   {
@@ -4788,8 +4708,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 178,
-    "comment_total": 218
+    "popularity": 179,
+    "comment_total": 226
    }
   },
   {
@@ -4811,8 +4731,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 179,
-    "comment_total": 186
+    "popularity": 180,
+    "comment_total": 194
    }
   },
   {
@@ -4834,8 +4754,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 180,
-    "comment_total": 164
+    "popularity": 181,
+    "comment_total": 172
    }
   },
   {
@@ -4845,7 +4765,7 @@
    "artists": "韦唯/周深/萧敬腾/郁可唯/王祖蓝/李亚男/刘敏涛/张天爱/沙宝亮/张云龙/刘雨昕XIN LIU/李小冉/王鸥/吴宣仪/李晨/孙怡/杜江/沈月/张紫宁/NINEONE#乃万/尚雯婕/马伯骞/周洁琼/安琥/白雪/李汶翰/郭俊辰/胡夏/黄子弘凡/炎明熹/郑棋元/段奥娟/吉克隽逸/于朦胧/钟丽缇/王晰/海陆/阿朵/毛晓彤/弦子/范丞丞/郭采洁/朱正廷/钟楚曦/唐艺昕/蒋依依/李振宁/王赫野/吕薇/赵让/张雨绮/锤娜丽莎/李治廷/陈贝儿/李慧珍/蔡程昱/江美琪/任胤蓬/品冠/温岚/姚安娜/姚琛/陆柯燃/蔡敏music/丁禹兮/马闻远/王晨艺/阚清子/井胧/梁洁/毕雯珺/赖美云/艾热/陈都灵/文淇/路滨琪/王勉/官鸿/林哲宇/邵浩帆/裘德/何昶希/武大靖/薛明/张慧雯/周旋",
    "metrics": {
     "popularity": 90.0,
-    "comment_total": 3988
+    "comment_total": 3992
    },
    "metric_kind": {
     "popularity": "score",
@@ -4868,7 +4788,7 @@
    "artists": "韦唯/周深/萧敬腾/郁可唯/王祖蓝/李亚男/刘敏涛/张天爱/沙宝亮/张云龙/刘雨昕XIN LIU/李小冉/王鸥/吴宣仪/李晨/孙怡/杜江/沈月/张紫宁/NINEONE#乃万/尚雯婕/马伯骞/周洁琼/安琥/白雪/李汶翰/郭俊辰/胡夏/黄子弘凡/炎明熹/郑棋元/段奥娟/吉克隽逸/于朦胧/钟丽缇/王晰/海陆/阿朵/毛晓彤/弦子/范丞丞/郭采洁/朱正廷/钟楚曦/唐艺昕/蒋依依/李振宁/王赫野/吕薇/赵让/张雨绮/锤娜丽莎/李治廷/陈贝儿/李慧珍/蔡程昱/江美琪/任胤蓬/品冠/温岚/姚安娜/姚琛/陆柯燃/蔡敏music/丁禹兮/马闻远/王晨艺/阚清子/井胧/梁洁/毕雯珺/赖美云/艾热/陈都灵/文淇/路滨琪/王勉/官鸿/林哲宇/邵浩帆/裘德/何昶希/武大靖/薛明/张慧雯/周旋",
    "metrics": {
     "popularity": 65.0,
-    "comment_total": 1544
+    "comment_total": 1545
    },
    "metric_kind": {
     "popularity": "score",
@@ -4904,7 +4824,7 @@
    "parse_ok": true,
    "ranks": {
     "popularity": 225,
-    "comment_total": 219
+    "comment_total": 227
    }
   },
   {
@@ -4926,8 +4846,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 181,
-    "comment_total": 172
+    "popularity": 182,
+    "comment_total": 180
    }
   },
   {
@@ -4949,8 +4869,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 182,
-    "comment_total": 173
+    "popularity": 183,
+    "comment_total": 181
    }
   },
   {
@@ -4973,7 +4893,7 @@
    "parse_ok": true,
    "ranks": {
     "popularity": 226,
-    "comment_total": 220
+    "comment_total": 228
    }
   },
   {
@@ -4995,8 +4915,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 183,
-    "comment_total": 156
+    "popularity": 184,
+    "comment_total": 162
    }
   },
   {
@@ -5018,8 +4938,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 184,
-    "comment_total": 178
+    "popularity": 185,
+    "comment_total": 186
    }
   },
   {
@@ -5041,8 +4961,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 185,
-    "comment_total": 179
+    "popularity": 186,
+    "comment_total": 187
    }
   },
   {
@@ -5064,8 +4984,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 186,
-    "comment_total": 162
+    "popularity": 187,
+    "comment_total": 169
    }
   },
   {
@@ -5087,8 +5007,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 187,
-    "comment_total": 174
+    "popularity": 188,
+    "comment_total": 182
    }
   },
   {
@@ -5110,8 +5030,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "popularity": 188,
-    "comment_total": 180
+    "popularity": 189,
+    "comment_total": 188
    }
   },
   {
@@ -5120,22 +5040,21 @@
    "title": "游离 (伴奏)",
    "artists": "王晰",
    "metrics": {
-    "comment_total": 5,
-    "popularity": 10.0
+    "popularity": 15.0,
+    "comment_total": 5
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/v1/resource/comments/R_SO_4_1907061502?limit=1&offset=0",
-    "https://music.163.com/api/song/detail/?id=1907061502&ids=%5B1907061502%5D"
+    "https://music.163.com/api/song/detail/?id=1907061502&ids=%5B1907061502%5D",
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_1907061502?limit=1&offset=0"
    ],
-   "parse_ok": false,
-   "popularity_carried_forward": true,
+   "parse_ok": true,
    "ranks": {
-    "popularity": 189,
-    "comment_total": 165
+    "popularity": 124,
+    "comment_total": 173
    }
   },
   {
@@ -5158,7 +5077,7 @@
    "parse_ok": true,
    "ranks": {
     "popularity": 227,
-    "comment_total": 187
+    "comment_total": 195
    }
   },
   {
@@ -5181,7 +5100,7 @@
    "parse_ok": true,
    "ranks": {
     "popularity": 190,
-    "comment_total": 221
+    "comment_total": 229
    }
   },
   {
@@ -5204,7 +5123,7 @@
    "parse_ok": true,
    "ranks": {
     "popularity": 191,
-    "comment_total": 181
+    "comment_total": 189
    }
   },
   {
@@ -5227,7 +5146,7 @@
    "parse_ok": true,
    "ranks": {
     "popularity": 192,
-    "comment_total": 168
+    "comment_total": 176
    }
   },
   {
@@ -5250,7 +5169,7 @@
    "parse_ok": true,
    "ranks": {
     "popularity": 228,
-    "comment_total": 182
+    "comment_total": 190
    }
   },
   {
@@ -5273,7 +5192,7 @@
    "parse_ok": true,
    "ranks": {
     "popularity": 229,
-    "comment_total": 188
+    "comment_total": 196
    }
   },
   {
@@ -5283,7 +5202,7 @@
    "artists": "陈令韬/刘维/王晰/刘宇宁/丁爽/段奥娟",
    "metrics": {
     "popularity": 10.0,
-    "comment_total": 88
+    "comment_total": 89
    },
    "metric_kind": {
     "popularity": "score",
@@ -5296,7 +5215,7 @@
    "parse_ok": true,
    "ranks": {
     "popularity": 193,
-    "comment_total": 113
+    "comment_total": 117
    }
   },
   {
@@ -5319,7 +5238,7 @@
    "parse_ok": true,
    "ranks": {
     "popularity": 194,
-    "comment_total": 163
+    "comment_total": 171
    }
   },
   {
@@ -5342,7 +5261,7 @@
    "parse_ok": true,
    "ranks": {
     "popularity": 230,
-    "comment_total": 166
+    "comment_total": 174
    }
   },
   {
@@ -5365,7 +5284,7 @@
    "parse_ok": true,
    "ranks": {
     "popularity": 195,
-    "comment_total": 158
+    "comment_total": 164
    }
   },
   {
@@ -5388,7 +5307,7 @@
    "parse_ok": true,
    "ranks": {
     "popularity": 196,
-    "comment_total": 153
+    "comment_total": 159
    }
   },
   {
@@ -5411,7 +5330,7 @@
    "parse_ok": true,
    "ranks": {
     "popularity": 231,
-    "comment_total": 222
+    "comment_total": 230
    }
   },
   {
@@ -5434,7 +5353,7 @@
    "parse_ok": true,
    "ranks": {
     "popularity": 232,
-    "comment_total": 223
+    "comment_total": 231
    }
   },
   {
@@ -5457,7 +5376,7 @@
    "parse_ok": true,
    "ranks": {
     "popularity": 233,
-    "comment_total": 224
+    "comment_total": 232
    }
   },
   {
@@ -5480,7 +5399,7 @@
    "parse_ok": true,
    "ranks": {
     "popularity": 234,
-    "comment_total": 225
+    "comment_total": 233
    }
   },
   {
@@ -5503,7 +5422,7 @@
    "parse_ok": true,
    "ranks": {
     "popularity": 235,
-    "comment_total": 226
+    "comment_total": 234
    }
   },
   {
@@ -5526,7 +5445,7 @@
    "parse_ok": true,
    "ranks": {
     "popularity": 236,
-    "comment_total": 227
+    "comment_total": 235
    }
   },
   {
@@ -5549,7 +5468,7 @@
    "parse_ok": true,
    "ranks": {
     "popularity": 237,
-    "comment_total": 228
+    "comment_total": 236
    }
   },
   {
@@ -5572,7 +5491,7 @@
    "parse_ok": true,
    "ranks": {
     "popularity": 238,
-    "comment_total": 229
+    "comment_total": 237
    }
   },
   {
@@ -5595,7 +5514,7 @@
    "parse_ok": true,
    "ranks": {
     "popularity": 239,
-    "comment_total": 230
+    "comment_total": 238
    }
   },
   {
@@ -5604,18 +5523,21 @@
    "title": "夜",
    "artists": "王晰",
    "metrics": {
-    "popularity": 10.0
+    "popularity": 10.0,
+    "comment_total": 7
    },
    "metric_kind": {
     "popularity": "score",
     "comment_total": "cumulative"
    },
    "source_urls": [
-    "https://music.163.com/api/song/detail/?id=1301861737&ids=%5B1301861737%5D"
+    "https://music.163.com/api/song/detail/?id=1301861737&ids=%5B1301861737%5D",
+    "https://music.163.com/api/v1/resource/comments/R_SO_4_1301861737?limit=1&offset=0"
    ],
-   "parse_ok": false,
+   "parse_ok": true,
    "ranks": {
-    "popularity": 197
+    "popularity": 197,
+    "comment_total": 170
    }
   },
   {
@@ -5624,7 +5546,7 @@
    "title": "火光",
    "artists": "王晰 (Elvis Wang)",
    "metrics": {
-    "count_collected": 575,
+    "count_collected": 576,
     "count_comment": 33,
     "count_shared": 9
    },
@@ -5640,7 +5562,7 @@
    "ranks": {
     "count_collected": 10,
     "count_comment": 6,
-    "count_shared": 18
+    "count_shared": 17
    }
   },
   {
@@ -5659,7 +5581,7 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "count_collected": 34
+    "count_collected": 33
    }
   },
   {
@@ -5682,9 +5604,9 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "count_collected": 29,
+    "count_collected": 28,
     "count_comment": 26,
-    "count_shared": 25
+    "count_shared": 24
    }
   },
   {
@@ -5709,7 +5631,7 @@
    "ranks": {
     "count_collected": 5,
     "count_comment": 14,
-    "count_shared": 20
+    "count_shared": 19
    }
   },
   {
@@ -5743,7 +5665,7 @@
    "title": "南屏晚钟",
    "artists": "王晰 (Elvis Wang)",
    "metrics": {
-    "count_collected": 15388,
+    "count_collected": 15390,
     "count_comment": 42,
     "count_shared": 734
    },
@@ -5809,7 +5731,7 @@
    "ranks": {
     "count_collected": 23,
     "count_comment": 21,
-    "count_shared": 21
+    "count_shared": 20
    }
   },
   {
@@ -5909,7 +5831,7 @@
    "ranks": {
     "count_collected": 27,
     "count_comment": 28,
-    "count_shared": 29
+    "count_shared": 28
    }
   },
   {
@@ -5959,7 +5881,7 @@
    "ranks": {
     "count_collected": 22,
     "count_comment": 17,
-    "count_shared": 26
+    "count_shared": 25
    }
   },
   {
@@ -5978,7 +5900,7 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "count_collected": 30
+    "count_collected": 29
    }
   },
   {
@@ -6024,8 +5946,8 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "count_collected": 33,
-    "count_shared": 24
+    "count_collected": 32,
+    "count_shared": 23
    }
   },
   {
@@ -6050,32 +5972,7 @@
    "ranks": {
     "count_collected": 20,
     "count_comment": 27,
-    "count_shared": 19
-   }
-  },
-  {
-   "platform": "qishui",
-   "platform_song_id": "6842625104883484685",
-   "title": "爱我吗",
-   "artists": "王晰 (Elvis Wang)",
-   "metrics": {
-    "count_collected": 71,
-    "count_comment": 1,
-    "count_shared": 11
-   },
-   "metric_kind": {
-    "count_collected": "cumulative",
-    "count_comment": "cumulative",
-    "count_shared": "cumulative"
-   },
-   "source_urls": [
-    "https://www.douyin.com/qishui/song/6842625104883484685"
-   ],
-   "parse_ok": true,
-   "ranks": {
-    "count_collected": 28,
-    "count_comment": 29,
-    "count_shared": 15
+    "count_shared": 18
    }
   },
   {
@@ -6100,7 +5997,7 @@
    "ranks": {
     "count_collected": 26,
     "count_comment": 20,
-    "count_shared": 30
+    "count_shared": 29
    }
   },
   {
@@ -6144,7 +6041,7 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "count_collected": 31
+    "count_collected": 30
    }
   },
   {
@@ -6169,7 +6066,7 @@
    "ranks": {
     "count_collected": 18,
     "count_comment": 12,
-    "count_shared": 22
+    "count_shared": 21
    }
   },
   {
@@ -6178,7 +6075,7 @@
    "title": "在路上",
    "artists": "王晰 (Elvis Wang)",
    "metrics": {
-    "count_collected": 17318,
+    "count_collected": 17325,
     "count_comment": 169,
     "count_shared": 1870
    },
@@ -6213,7 +6110,7 @@
    ],
    "parse_ok": true,
    "ranks": {
-    "count_collected": 32
+    "count_collected": 31
    }
   },
   {
@@ -6238,7 +6135,7 @@
    "ranks": {
     "count_collected": 21,
     "count_comment": 16,
-    "count_shared": 16
+    "count_shared": 15
    }
   },
   {
@@ -6247,7 +6144,7 @@
    "title": "一声阿爸（《阿坝一家人》电视剧插曲）",
    "artists": "王晰 (Elvis Wang)",
    "metrics": {
-    "count_collected": 207,
+    "count_collected": 208,
     "count_comment": 20,
     "count_shared": 2
    },
@@ -6263,7 +6160,7 @@
    "ranks": {
     "count_collected": 24,
     "count_comment": 13,
-    "count_shared": 27
+    "count_shared": 26
    }
   },
   {
@@ -6272,7 +6169,7 @@
    "title": "千言万语",
    "artists": "王晰 (Elvis Wang)",
    "metrics": {
-    "count_collected": 3855,
+    "count_collected": 3857,
     "count_comment": 43,
     "count_shared": 389
    },
@@ -6297,7 +6194,7 @@
    "title": "时空",
    "artists": "王晰 (Elvis Wang)",
    "metrics": {
-    "count_collected": 615,
+    "count_collected": 616,
     "count_comment": 47,
     "count_shared": 12
    },
@@ -6363,7 +6260,7 @@
    "ranks": {
     "count_collected": 14,
     "count_comment": 7,
-    "count_shared": 17
+    "count_shared": 16
    }
   },
   {
@@ -6372,7 +6269,7 @@
    "title": "叶塞尼亚",
    "artists": "王晰 (Elvis Wang)",
    "metrics": {
-    "count_collected": 2005,
+    "count_collected": 2007,
     "count_comment": 19,
     "count_shared": 150
    },
@@ -6413,7 +6310,7 @@
    "ranks": {
     "count_collected": 13,
     "count_comment": 11,
-    "count_shared": 23
+    "count_shared": 22
    }
   },
   {
@@ -6438,7 +6335,7 @@
    "ranks": {
     "count_collected": 17,
     "count_comment": 8,
-    "count_shared": 28
+    "count_shared": 27
    }
   }
  ]
