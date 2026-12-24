@@ -415,8 +415,9 @@ def read_links(excel_path):
     return links
 
 # ==================== 文件名生成 ====================
-def get_output_filename(mode, run_time_str):
-    now = datetime.now()
+def get_output_filename(mode, run_time_str, batch_started_at=None):
+    # 跨午夜结束仍用批次开始日期。
+    now = batch_started_at or datetime.now()
     date_str = now.strftime("%Y.%m.%d")
     if mode == "quick":
         return f"{date_str}_{now.strftime('%H%M')}_quick.xlsx"
@@ -603,6 +604,28 @@ def standardize_df(df, filename):
     df_std = df_std[~df_std["song_name"].str.contains("名称|歌名", na=False) & (df_std["song_name"].str.len() <= 40)]
     return df_std
 
+# 2026-12-23 23:55 FULL 日志确认跨午夜、两份原件同 SHA256。只校正记录日期，不改 Excel。
+_VERIFIED_BATCH_DATE = {"11f34cdeb207d59bc285288f307461fe52c68fc3511d155f14409fb9be445282": "2026-12-23"}
+def verified_batch_date(fpath):
+    if os.path.basename(fpath) != "2026.12.24.xlsx":
+        return None
+    import hashlib
+    try:
+        with open(fpath, "rb") as f:
+            return _VERIFIED_BATCH_DATE.get(hashlib.sha256(f.read()).hexdigest())
+    except OSError:
+        return None
+
+def apply_verified_batch_dates(frame):
+    if frame is None or frame.empty or "_src_path" not in frame.columns:
+        return frame
+    paths = frame.loc[frame["_src_path"].astype(str).str.endswith("2026.12.24.xlsx"), "_src_path"].unique()
+    for p in paths:
+        day = verified_batch_date(p)
+        if day:
+            frame.loc[frame["_src_path"].eq(p), "data_date"] = pd.Timestamp(day)
+    return frame
+
 def read_one_excel(fpath):
     fname = os.path.basename(fpath)
     try:
@@ -611,6 +634,9 @@ def read_one_excel(fpath):
         if df_raw.empty:
             return None, "空文件"
         df_std = standardize_df(df_raw, fname)
+        verified = verified_batch_date(fpath)
+        if verified:
+            df_std["data_date"] = verified
         if df_std.empty:
             return None, "标准化后无数据"
         return df_std, None
@@ -721,10 +747,10 @@ def load_all_history(dirs, use_cache=True):
     use_base = use_cache and cache_payload and cached_raw is not None
     if use_base:
         base = cached_raw
-        if removed_paths:
+        if removed_paths or need_read:
             src_col = [c for c in base.columns if c.startswith("_src_")]
             if src_col:
-                base = base[~base[src_col[0]].isin(removed_paths)]
+                base = base[~base[src_col[0]].isin(removed_paths + need_read)]
                 logger.info(f"缓存剔除已删除文件")
         frames.append(base)
         if need_read:
@@ -749,7 +775,7 @@ def load_all_history(dirs, use_cache=True):
 
     # 统一清洗：data_date 解析 + 剔除非歌曲（对增量帧与缓存帧幂等）
     if frames:
-        df_all = pd.concat(frames, ignore_index=True)
+        df_all = apply_verified_batch_dates(pd.concat(frames, ignore_index=True))
         df_all["data_date"] = pd.to_datetime(df_all["data_date"], errors="coerce")
         df_all = df_all[df_all["data_date"].notna()]
         before = len(df_all)
@@ -866,7 +892,7 @@ def extract_listener_from_dirs(scan_dirs, use_cache=True):
             with open(MERGE_CACHE_PATH, "rb") as f:
                 _payload = pickle.load(f)
             if _payload.get("version") == MERGE_CACHE_VERSION:
-                raw = _payload.get("raw")
+                raw = apply_verified_batch_dates(_payload.get("raw"))
         except Exception:
             raw = None
     all_data = []
@@ -1424,7 +1450,7 @@ def compute_timeline_narrative(df_all, song_info, top_n=15, max_months=48):
 
 def compute_daily_listen(df_all, total_songs, min_active=5, top_n=500, min_display=10):
     """今日收听态势：活跃歌曲池份额集中度 + 环比趋势（全部为比率/计数，无绝对收听人数）。
-    口径：活跃池 = 当日 max(listeners) > 0 的歌曲；份额分母 = 当日活跃池峰值总和。
+    口径：活跃池 = 当日合并后 listeners > 0 的歌曲；份额分母 = 当日活跃池最新有效值总和。
     数据完整日回退：最新采集日活跃 < min_active（采集未完成，如凌晨批次仅 2 首）时，
     自动回退到最近一个活跃 >= min_active 的日期，并在 as_of 标注实际数据日期，避免份额失真。
     min_display：当日活跃歌曲数低于该阈值时视为"样本过小"，trend 返回空、
@@ -1476,6 +1502,10 @@ def compute_daily_listen(df_all, total_songs, min_active=5, top_n=500, min_displ
     yesterday = cur_date - pd.Timedelta(days=1)
     y_peak = daily[daily["data_date"] == yesterday].set_index("uid")["listeners"]
     uid2disp = df.groupby("uid")["display_name"].last().to_dict()
+    # 最近有效日展示当日实际采集曲名，不让旧注册表别名覆盖。
+    if "song_name" in df.columns:
+        current_names = df.loc[df["data_date"].eq(cur_date) & df["listeners"].gt(0), ["uid", "song_name"]].dropna()
+        uid2disp.update(current_names.groupby("uid")["song_name"].last().to_dict())
 
     trend = []
     for rank, (_, r) in enumerate(active.head(top_n).iterrows(), 1):
@@ -1507,7 +1537,8 @@ def compute_daily_listen(df_all, total_songs, min_active=5, top_n=500, min_displ
     trend_uids = {t["song"] for t in trend}
     new_today = []
     seen_song = set()
-    for uid, r in active.sort_values("peak", ascending=False).iterrows():
+    for _, r in active.sort_values("peak", ascending=False).iterrows():
+        uid = r["uid"]
         prev = y_peak.get(uid)
         if prev is None or pd.isna(prev) or prev <= 0:
             song = str(uid2disp.get(uid, uid))
@@ -3274,7 +3305,7 @@ __GEO_SUMMARY__
       <div class="pulse-overview">
         <span class="pulse-title">📡 收听态势 · 最近有效日</span>
         <span class="pulse-meta">
-          <strong id="activeCount">--</strong> / <span id="totalTracked">--</span> 首作品出现收听
+          <strong id="activeCount">--</strong> / <span id="totalTracked">--</span> 首作品有有效收听读数
           · 集中度 <strong id="concentration">--</strong>%
           · 截至 <span id="asOf">--</span>
         </span>
@@ -3282,7 +3313,7 @@ __GEO_SUMMARY__
     </div>
     <div class="daily-duo">
       <div class="daily-trend-card" id="dailyTrendCard">
-        <div class="daily-trend-header">最近有效日收听份额（QQ音乐 · 全量 · 含🆕新上榜）</div>
+        <div class="daily-trend-header">最近有效日收听份额（QQ音乐 · 日内最新有效读数）</div>
         <div class="daily-trend-list" id="dailyTrendList"></div>
         <div id="dailySampleCtx" style="display:none;color:#8b96ad;font-size:12px;margin:4px 0 2px"></div><div id="dailySampleTag" style="display:none;color:#e0b95a;font-size:12px;margin:2px 0 6px"></div><div class="daily-trend-empty" id="dailyTrendEmpty" style="display:none;color:#5a6b8c;padding:12px;font-size:12px;text-align:center;">最近有效日活跃歌曲样本过小（&lt;10 首），份额结构无统计意义，暂不展示。</div>
       </div>
@@ -6996,7 +7027,8 @@ def rebuild_dashboard():
 # ============================================================
 # 第四部分：主采集流程 + 定时调度
 # ============================================================
-def main(mode="full", run_time_str=""):
+def main(mode="full", run_time_str="", batch_started_at=None):
+    batch_started_at = batch_started_at or datetime.now()
     if not HAS_DRISSION:
         logger.error("未安装 DrissionPage，无法执行浏览器监测。请运行: pip install DrissionPage")
         return
@@ -7053,7 +7085,7 @@ def main(mode="full", run_time_str=""):
     col_order = [c for c in col_order if c in df_out.columns]
     df_out = df_out[col_order]
 
-    out_name = get_output_filename(mode, run_time_str)
+    out_name = get_output_filename(mode, run_time_str, batch_started_at)
 
     # 归档路由：23:55 终批同时写入 download 与增补数据库；其余批次写入 指数vs
     if mode == "full" and run_time_str == "23:55":
@@ -7198,7 +7230,7 @@ def run_scheduler():
 
         logger.info(f">>> 开始执行 {run_time_str} {mode.upper()} 批次 <<<")
         try:
-            main(mode=mode, run_time_str=run_time_str)
+            main(mode=mode, run_time_str=run_time_str, batch_started_at=next_run)
         except Exception as e:
             logger.error(f"监测异常: {e}", exc_info=True)
 
