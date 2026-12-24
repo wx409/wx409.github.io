@@ -20,9 +20,9 @@ def main():
     rel = next((r for r in pr["relations"] if r["id"] == "person:jinzhong"), None)
     src = next((s for s in pr["sources"] if s["id"] == "time-jinzhong"), None)
     chk("milestone:jinzhong node exists", bool(node) and node.get("title") == "金钟奖" and node.get("date") == "2011" and node.get("date_precision") == "year", node)
-    chk("jinzhong summary comes from timeline award record (year precision, no extrapolation)", bool(node) and node.get("public_summary") == "年表记载王晰获第八届中国音乐金钟奖男子组金奖。" and "不外推" in node.get("uncertainty", ""), node.get("public_summary") if node else "")
+    chk("jinzhong summary comes from timeline award record (year precision, no extrapolation)", bool(node) and node.get("public_summary") == "王晰获第八届中国音乐金钟奖流行音乐大赛男子组金奖。" and node.get("award_ceremony_date") == "2011-09-10" and node.get("evidence_level") == "award_report", node.get("public_summary") if node else "")
     chk("jinzhong source pointer /3 matches timeline award entry", bool(src) and src.get("pointer") == "/3" and tl[3]["date"] == "2011" and tl[3]["type"] == "award" and "金钟奖" in tl[3]["title"] and "金奖" in tl[3]["title"], src)
-    chk("person:jinzhong relation links person to milestone with same source", bool(rel) and rel.get("from") == "person:wangxi" and rel.get("to") == "milestone:jinzhong" and rel.get("type") == "has_milestone" and rel.get("source_ids") == ["time-jinzhong"])
+    chk("person:jinzhong relation links person to milestone with same source", bool(rel) and rel.get("from") == "person:wangxi" and rel.get("to") == "milestone:jinzhong" and rel.get("type") == "has_milestone" and rel.get("source_ids") == node.get("source_ids") == ["time-jinzhong", "award11", "both-awards"])
     tpl = (ROOT / "project_b/vnext_templates/career.html").read_text("utf-8")
     chk("career template fallback has 金钟奖 before 青歌赛", tpl.find("<h3>金钟奖</h3>") != -1 and tpl.find("<h3>青歌赛</h3>") != -1 and tpl.find("<h3>金钟奖</h3>") < tpl.find("<h3>青歌赛</h3>"), "")
     # avoid adding the commentary sentence the user asked not to write
