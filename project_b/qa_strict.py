@@ -18,9 +18,11 @@ def apply(bank,spec):
     high=claims["V1-CAND-HIGH-F5"]["safe_text"]
     no="现有资料不能确定最低稳定音。旧版 YIN 汇总读数已停止引用。"
     stage="严格版未确认现场音域极值。现场收音可能混入伴奏、合声和观众声音，不能据旧版读数给场次排名。"
+    qualifiers=policy["citation_qualifiers"]
+    constraints=load("data/claim_constraints.json")["constraints"]
     answers={
-      "qa_fact_lowest": no+low,
-      "qa_fact_method":"本站曾用人声分离和 YIN 逐帧估算基频，旧版汇总已停用。短时信号还要核对原始混音、谐波和声音归属。"+policy["positioning"],
+      "qa_fact_lowest": no+qualifiers["scope"]+qualifiers["certification"]+low,
+      "qa_fact_method":"本站曾用人声分离和 YIN 逐帧估算基频，旧版汇总已停用。短时信号还要核对原始混音、谐波和声音归属。"+policy["positioning"]+qualifiers["certification"],
       "qa_fact_b1":"不能给出首数。《静止了的夜晚》《渔光曲》《知晓》的旧 B1 结论均已撤回。"+low,
       "qa_disamb_03":policy["positioning"]+low+high,
       "qa_stage_04":"旧版自动标记不能证明弱唱。判断一段现场的力度与唱法，需要先核对原始音视频、话筒距离、扩声和伴奏。",
@@ -56,7 +58,10 @@ def apply(bank,spec):
         row.update(answer=answer,category="声学证据边界",aliases=[row["question"]],keywords=["声学","严格限用"],verified=False,confidence="limited",sources=[SOURCE],citations=[dict(label="严格限用版 v1.0",url="https://wx409.github.io"+SOURCE)])
         for field in ("fact_ids","constraint_ids"):row.pop(field,None)
         links={"qa_fact_lowest":["VOCAL-LOWEST-001"],"qa_fact_b1":["VOCAL-B1-001"],"qa_fact_method":["VOCAL-METHOD-001"],"qa_disamb_03":["VOCAL-RANGE-001","VOCAL-HIGHEST-001"],"qa_claim_02":["SONG-MDTYY-001"]}
-        if key in links:row["fact_ids"]=links[key]
+        if key in links:
+            row["fact_ids"]=links[key]
+            cids=[c["id"] for c in constraints if set(row["fact_ids"]) & set((c.get("applies_to") or {}).get("fact_ids") or [])]
+            if cids:row["constraint_ids"]=cids
         mapping[question]=row
         mapping[row["question"]]=row
     for r in spec["items"]:

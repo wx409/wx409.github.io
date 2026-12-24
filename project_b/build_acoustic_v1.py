@@ -15,7 +15,7 @@ page = f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta n
 <p><a href="/index.html">← 返回王晰数字档案</a></p>
 <h1>王晰声学数据可用版 v1.0 <small>严格限用版</small></h1>
 <p class="sub">2026 年 12 月 20 日复核 · 有限范围可用 · 状态：{e(d["status"])}</p>
-<p class="note">{e(d["positioning"])}</p>
+<p class="note">{e(d["positioning"])}{e(d["citation_qualifiers"]["scope"])}{e(d["citation_qualifiers"]["certification"])}</p>
 <h2>一、当前允许引用的两项候选记录</h2>
 {''.join(parts)}
 <h2>二、已撤回、被取代或冻结的历史数据</h2>

@@ -18,4 +18,27 @@ def test_public_qa():
         assert sem['qa:'+str(i)]==(x['question']+' '+x['answer'])[:300]
         assert x['sources']==['/data/acoustic_usable_v1.json']
     assert '判伪' in next(x['answer'] for x in bank if x['id']=='qa_stage_05')
-if __name__=='__main__':test_public_qa()
+def test_strict_constraint_regeneration():
+    import sys, copy
+    sys.path.insert(0,str(root/'project_b'))
+    import qa_strict
+    bank=qa_strict.load('data/qa_bank.json')
+    spec=qa_strict.load('data/qa_spec.json')
+    constraints=qa_strict.load('data/claim_constraints.json')['constraints']
+    for row in bank['items']:
+        if row.get('id') in ('qa_fact_lowest','qa_fact_method'):
+            row['constraint_ids']=['stale']
+            row['answer']='stale'
+    qa_strict.apply(bank,spec)
+    for qid in ('qa_fact_lowest','qa_fact_method'):
+        row=next(r for r in bank['items'] if r['id']==qid)
+        applicable=[c for c in constraints if set(row['fact_ids']) & set(c['applies_to']['fact_ids'])]
+        assert set(row['constraint_ids'])=={c['id'] for c in applicable}
+        assert all(term in row['answer'] for c in applicable for term in c['required_concepts'])
+        assert not row['verified'] and row['confidence']=='limited'
+    b,s=copy.deepcopy(bank),copy.deepcopy(spec)
+    qa_strict.apply(bank,spec)
+    assert bank==b and spec==s
+if __name__=='__main__':
+    test_public_qa()
+    test_strict_constraint_regeneration()
