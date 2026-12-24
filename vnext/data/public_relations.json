@@ -26,7 +26,8 @@
     "setlist": "歌单登记",
     "single": "观众单源",
     "media": "媒体观点",
-    "postponed": "延期登记"
+    "postponed": "延期登记",
+    "award_report": "公开赛事资料及报道"
   },
   "nodes": [
     {
@@ -132,26 +133,32 @@
     },
     {
       "id": "milestone:jinzhong",
-      "public_summary": "年表记载王晰获第八届中国音乐金钟奖男子组金奖。",
-      "evidence_level": "registry",
+      "public_summary": "王晰获第八届中国音乐金钟奖流行音乐大赛男子组金奖。",
+      "evidence_level": "award_report",
       "source_ids": [
-        "time-jinzhong"
+        "time-jinzhong",
+        "award11",
+        "both-awards"
       ],
-      "uncertainty": "仅据站内年表，未独立核原始公告。日期不外推至任期、录制或具体签约日。",
+      "uncertainty": "9 月 10 日颁奖。",
       "date": "2011",
       "date_role": "career_record",
       "date_precision": "year",
       "type": "milestone",
-      "title": "金钟奖"
+      "title": "金钟奖",
+      "award_ceremony_date": "2011-09-10"
     },
     {
       "id": "milestone:competition",
-      "public_summary": "年表记载王晰获得第十五届青歌赛流行唱法总冠军。",
-      "evidence_level": "registry",
+      "public_summary": "王晰获第十五届青歌赛流行唱法总冠军。",
+      "evidence_level": "award_report",
       "source_ids": [
-        "time-competition"
+        "time-competition",
+        "award13",
+        "award13news",
+        "both-awards"
       ],
-      "uncertainty": "仅据站内年表，未独立核原始公告。日期不外推至任期、录制或具体签约日。",
+      "uncertainty": "第十五届 CCTV 青年歌手电视大奖赛。",
       "date": "2013",
       "date_role": "career_record",
       "date_precision": "year",
@@ -448,27 +455,33 @@
     },
     {
       "id": "person:jinzhong",
-      "public_summary": "年表记载王晰获第八届中国音乐金钟奖男子组金奖。",
-      "evidence_level": "registry",
+      "public_summary": "王晰获第八届中国音乐金钟奖流行音乐大赛男子组金奖。",
+      "evidence_level": "award_report",
       "source_ids": [
-        "time-jinzhong"
+        "time-jinzhong",
+        "award11",
+        "both-awards"
       ],
-      "uncertainty": "仅据站内年表，未独立核原始公告。日期不外推至任期、录制或具体签约日。",
+      "uncertainty": "9 月 10 日颁奖。",
       "date": "2011",
       "date_role": "career_record",
       "date_precision": "year",
       "from": "person:wangxi",
       "type": "has_milestone",
-      "to": "milestone:jinzhong"
+      "to": "milestone:jinzhong",
+      "award_ceremony_date": "2011-09-10"
     },
     {
       "id": "person:competition",
-      "public_summary": "年表记载王晰获得第十五届青歌赛流行唱法总冠军。",
-      "evidence_level": "registry",
+      "public_summary": "王晰获第十五届青歌赛流行唱法总冠军。",
+      "evidence_level": "award_report",
       "source_ids": [
-        "time-competition"
+        "time-competition",
+        "award13",
+        "award13news",
+        "both-awards"
       ],
-      "uncertainty": "仅据站内年表，未独立核原始公告。日期不外推至任期、录制或具体签约日。",
+      "uncertainty": "第十五届 CCTV 青年歌手电视大奖赛。",
       "date": "2013",
       "date_role": "career_record",
       "date_precision": "year",
@@ -1489,6 +1502,46 @@
         "type",
         "name"
       ]
+    },
+    {
+      "id": "award11",
+      "url": "https://www.cflac.org.cn/wywzt/yy/yysh/yyjzj/201110/t20111028_15407.htm",
+      "label": "中国文艺网 · 颁奖报道",
+      "fields": [
+        "award",
+        "year"
+      ],
+      "status": "公开资料已核"
+    },
+    {
+      "id": "award13",
+      "url": "https://www.cntv.cn/qgs/",
+      "label": "央视 · 青歌赛专题",
+      "fields": [
+        "award",
+        "year"
+      ],
+      "status": "公开资料已核"
+    },
+    {
+      "id": "award13news",
+      "url": "https://www.cflac.org.cn/wywzt/2013/15qinggesai/meiti/201306/t20130605_195648.html",
+      "label": "中国文艺网转载新华网",
+      "fields": [
+        "award",
+        "year"
+      ],
+      "status": "公开资料已核"
+    },
+    {
+      "id": "both-awards",
+      "url": "https://ent.people.com.cn/n1/2018/1212/c1012-30462452.html",
+      "label": "人民网 · 两项荣誉",
+      "fields": [
+        "award",
+        "year"
+      ],
+      "status": "公开资料已核"
     }
   ]
 }

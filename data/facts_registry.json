@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-09-10 15:16",
+ "generated_at": "2026-12-24 10:36",
  "note": "反复出错的事实字段登记表（与 calibers.json 并列）。生成文稿/报告/指令前先跑 project_b/check_facts_preflight.py。每条含 value/source/checked/wrong。",
  "facts": [
   {
@@ -29,9 +29,9 @@
   {
    "id": "awards",
    "label": "赛事与奖项",
-   "value": "2011 第八届中国音乐金钟奖男子组金奖；2013 第十五届 CCTV 青年歌手电视大奖赛流行唱法总冠军；2016《我是歌手》第四季踢馆夺冠",
-   "source": "百度百科 + 新华网 2016-02-20（《我是歌手》逆袭的低音炮）",
-   "checked": "2026-09-10",
+   "value": "2011 第八届中国音乐金钟奖流行音乐大赛男子组金奖；2013 第十五届 CCTV 青年歌手电视大奖赛流行唱法总冠军；2016《我是歌手》第四季踢馆夺冠",
+   "source": "2011、2013 · https://www.cflac.org.cn/wywzt/yy/yysh/yyjzj/201110/t20111028_15407.htm · https://www.cntv.cn/qgs/ · https://www.cflac.org.cn/wywzt/2013/15qinggesai/meiti/201306/t20130605_195648.html · https://ent.people.com.cn/n1/2018/1212/c1012-30462452.html。2016 · 新华网 2016-02-20（《我是歌手》逆袭的低音炮）",
+   "checked": "2026-12-24",
    "wrong": [
     "把「踢馆夺冠」写成「补位夺冠」",
     "把金钟奖写成「金奖第一名（终身）」等加码说法"
