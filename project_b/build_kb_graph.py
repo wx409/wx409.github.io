@@ -362,7 +362,7 @@ def build_digest(kb):
         L += ["", "## 已核实金句精选"]
         for f in vq[:12]:
             L.append("- %s（%s）" % (f["value"], f["valid_from"]))
-    L += ["", "## 数据资产", "- 平台指数日频 143.5万行；微博语料 1522+1059 条；巡演歌单单一事实源；详见 E:\\wx 索引"]
+    L += ["", "## 数据资产", "- 平台指数日频 143.5万行；微博语料 1522+1059 条；巡演歌单单一事实源"]
     (OUT / "kb_digest.md").write_text("\n".join(L), encoding="utf-8")
     print("[写] kb_digest.md（%d 行）" % len(L))
 

@@ -75,10 +75,10 @@ CURATED = [
     },
     {
         "id": "moscow_2025", "label": "2025 莫斯科相关",
-        "value": "2025-09-17 赴莫斯科格涅辛音乐学院参加中国流行音乐艺术交流；2025-09-20 代表中国参加「国际视界」国际音乐大赛（23 国参赛）",
-        "source": "新华社/中新网报道（见 kb_digest.md 里程碑）；具体名次未在本地核实 → 不写名次",
-        "checked": "2026-09-10",
-        "wrong": ["写「获得冠军/亚军」等名次（本地无核实）"],
+        "value": "2025-09-16 格涅辛音乐学院交流，9月17日报道。2025-09-20 代表中国参加国际视界音乐大赛，328分、第9名。",
+        "source": "格涅辛音乐学院2025年报第115、124页、中新网、赛事主办方 · https://gnesin-academy.ru/upload/iblock/37e/0dsdie7u0fnu5f2op46ageempi50c263/Samoobsledovanie_2025.pdf#page=115 · https://www.chinanews.com.cn/cul/2025/09-17/10484052.shtml · https://intervision.world/en/participants-en/china-en/",
+        "checked": "2026-12-24",
+        "wrong": ["将报道日期写成当地活动日", "把个人排名当作官方名次"],
     },
     {
         "id": "medal_2013", "label": "2013 随海军赴俄联演",

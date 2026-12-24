@@ -52,13 +52,48 @@ def block_index(items: list[dict]) -> str:
     return "\n".join(rows)
 
 
-def block_live(page_html: str, items: list[dict]) -> str | None:
-    hits = [it for it in items if f'《{it["song"]}》' in page_html or it["song"] in page_html]
+def normalized(title):
+    import unicodedata
+    text = unicodedata.normalize("NFKC", title).strip()
+    if text.startswith("《") and text.endswith("》") and text.count("《")==1:
+        text=text[1:-1].strip()
+    return " ".join(text.casefold().split())
+
+
+def page_map(shows):
+    by_file = {"hui-回-广州-2026.html":"2026-08-23", "hui-回-重庆-2026.html":"2026-06-13"}
+    for path in LIVE.glob("t*-*.html"):
+        match = re.fullmatch(r"t(\d+)-(.+)-(\d{4})(\d\d)(\d\d)\.html",path.name)
+        if not match:
+            continue
+        tour,city,y,m,d=match.groups()
+        date=f"{y}-{m}-{d}"
+        row=shows.get(date,{})
+        if row.get("city")==city and row.get("tour")=="一二三四五六"[int(tour)-1]+"巡":
+            by_file[path.name]=date
+    for name,date in by_file.items():
+        if date not in shows or not (LIVE/name).is_file() or shows[date]["city"] not in name:
+            raise ValueError("Unresolved live page "+name)
+    return by_file
+
+
+def eligible(item,titles):
+    key=normalized(item["song"])
+    # No substring, album, category or component-of-medley inference.
+    if not key or key in ("夜","“慢系列”","专辑b面图景"):
+        return False
+    if item.get("version_id") or item.get("work_id"):
+        return False  # requires a separately reviewed identity join
+    return key in {normalized(t) for t in titles}
+
+
+def block_live(titles: list[str], items: list[dict]) -> str | None:
+    hits = [it for it in items if eligible(it,titles)]
     if not hits:
         return None
     rows = [LIVE_START, '<h2>📖 曲目赏析摘录（歌迷评论）</h2>',
-            '<p style="font-size:13px;color:#777;">本场歌单中曲目的歌迷赏析摘录（作者授权引用，全文仅本地留存、本站不转载）。'
-            '与本站声学实测互证见 <a href="../voice.html">音域实测页</a>。</p>', '<ul>']
+            '<p style="font-size:13px;color:#777;">以下为同名作品的一般赏析，未核定为本场演唱版本或到场反馈。'
+            '仅选录获授权片段。</p>', '<ul>']
     for it in hits:
         pub = f' · {esc(it["published"])}' if it.get("published") else ""
         rows.append(f'<li>《{esc(it["song"])}》—— «{esc(it["quote"])}»'
@@ -95,9 +130,11 @@ def inject_index(doc: dict, check: bool) -> str:
 
 def inject_live(doc: dict, check: bool) -> list[str]:
     out = []
-    for p in sorted(LIVE.glob("*.html")):
+    shows=json.loads((ROOT/"data/setlists.json").read_text(encoding="utf8"))["setlists"]
+    for filename,date in sorted(page_map(shows).items()):
+        p=LIVE/filename
         src = p.read_text(encoding="utf-8")
-        block = block_live(src, doc["items"])
+        block = block_live([x["title"] for x in shows[date]["songs"]], doc["items"])
         if block is None:
             if LIVE_START in src:
                 new = re.sub(re.escape(LIVE_START) + r".*?" + re.escape(LIVE_END), "", src, flags=re.S)
