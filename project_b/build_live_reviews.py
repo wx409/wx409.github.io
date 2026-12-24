@@ -40,6 +40,13 @@ def fmt_date(d):
 def build():
     cities = json.loads(CITIES.read_text(encoding="utf-8"))["cities"]
     repos = json.loads(REPOS.read_text(encoding="utf-8"))["repos"]
+    # 2026-12-24: uploader's description line 27, not the upload date or song title.
+    # https://www.bilibili.com/list/438328208?bvid=BV1oS4y1F7Vz&oid=681795823
+    matches = [date for date, rows in repos.items() for row in rows
+               if re.search(r"av681795823\b|BV1oS4y1F7Vz|oid=681795823\b", row.get("url", ""))]
+    if matches != ["2019-12-28"]:
+        raise ValueError("Check Your Man video 681795823: Taiyuan 2019-12-28, formerly misfiled under Xiamen")
+
 
     shows = []
     for name, v in cities.items():
