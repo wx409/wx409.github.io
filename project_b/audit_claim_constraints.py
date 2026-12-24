@@ -154,7 +154,8 @@ def main() -> int:
     payload = {"schema": "claim_constraints_audit/v1", "generated_at": datetime.now(TZ).strftime("%Y-%m-%d %H:%M:%S"),
                "summary": summary, "problems": problems, "evidence": evidence_results,
                "qa_missing": qa_missing, "page_missing": page_missing}
-    OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
+    if "--check-only" not in sys.argv:
+        OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
     if problems:
         for p in problems:
             print("[FAIL]", p)

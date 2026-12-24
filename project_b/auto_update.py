@@ -229,6 +229,11 @@ def main():
     ap.add_argument("--no-watchdog", action="store_true", help="跳过漏批看门狗（调试）")
     ap.add_argument("--no-index-refresh", action="store_true", help="跳过指数长表+基线刷新（调试）")
     args = ap.parse_args()
+    def check_constraints():
+        # Fail before collection or bulk regeneration. Keep the post-build audit.
+        timed([sys.executable, str(ROOT / "project_b" / "audit_claim_constraints.py"), "--check-only"],
+              cwd=ROOT, check=True, timeout=90)
+    check_constraints()
     if args.no_push or os.environ.get("WX409_NO_PUSH")=="1":
         from release_guard import verify
         verify()
@@ -245,6 +250,7 @@ def main():
     # 说明：已取消双机错峰（此前 laptop 周末/desktop 工作日互相跳过）。
     # 现在统一由笔记本每天自动更新 + push + IndexNow，无需换班。
     log("=== 开始自动更新（%s，每天执行）===" % args.machine)
+    check_constraints()
     before = snapshot()
 
     # 0. 指数长表 + 基线刷新（每日一次；失败非致命）
@@ -293,6 +299,7 @@ def main():
             run([sys.executable, str(_p)])
 
     # 2. 构建（deploy_all 自带敏感文件扫描；内部已含 commit）
+    check_constraints()
     log("-- deploy_all --")
     if timed(['git','rev-parse','HEAD'],cwd=ROOT,capture_output=True,check=True).stdout.strip()!=base:
         raise SystemExit('Concurrent commit during collection')
