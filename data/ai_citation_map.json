@@ -9,11 +9,10 @@
    "fact_id": "VOCAL-LOWEST-001",
    "page_layer": {
     "pages": [
-     "vocal.html",
-     "works.html"
+     "acoustic-v1.html"
     ],
     "citations": [
-     "https://wx409.github.io/vocal.html"
+     "https://wx409.github.io/acoustic-v1.html"
     ]
    },
    "qa_layer": {
@@ -26,19 +25,19 @@
     "sources": [
      {
       "type": "page",
-      "url": "https://wx409.github.io/vocal.html"
+      "url": "https://wx409.github.io/acoustic-v1.html"
      },
      {
       "type": "data",
-      "path": "data/archive_vocal_albums.json",
-      "field": "summary.lowest"
+      "path": "data/acoustic_usable_v1.json",
+      "field": "positioning"
      }
     ],
-    "caliber": "录音室专辑全量实测的最低稳定音；稳定音口径，不是触达音",
-    "limitations": "只代表当前已收录、符合测量口径的录音室记录，不能推断为所有现场绝对最低音（绝对下限）。"
+    "caliber": "有限范围可用：仅收录短时音高候选事件及证据边界，不构成完整音域测定，不确认最低音、最高音、最高稳定音或现场音域极值。",
+    "limitations": "只引用候选事件，不作能力结论。"
    },
    "citations": [
-    "data/archive_vocal_albums.json"
+    "data/acoustic_usable_v1.json"
    ]
   },
   {
@@ -47,11 +46,10 @@
    "fact_id": "VOCAL-METHOD-001",
    "page_layer": {
     "pages": [
-     "vocal.html",
-     "voice.html"
+     "acoustic-v1.html"
     ],
     "citations": [
-     "https://wx409.github.io/vocal.html"
+     "https://wx409.github.io/acoustic-v1.html"
     ]
    },
    "qa_layer": {
@@ -64,19 +62,19 @@
     "sources": [
      {
       "type": "page",
-      "url": "https://wx409.github.io/vocal.html"
+      "url": "https://wx409.github.io/acoustic-v1.html"
      },
      {
       "type": "data",
-      "path": "data/archive_vocal.json",
-      "field": "method"
+      "path": "data/acoustic_usable_v1.json",
+      "field": "positioning"
      }
     ],
-    "caliber": "录音室与舞台采用同管线；稳定音门槛与极值音复核",
-    "limitations": "源为有损流媒体音源（非母带），绝对频率有测量误差；自动测量需人工复核极值音；本站声学测量未见机构认证依据，不等同于专业机构认证。"
+    "caliber": "有限范围可用：仅收录短时音高候选事件及证据边界，不构成完整音域测定，不确认最低音、最高音、最高稳定音或现场音域极值。",
+    "limitations": "只引用候选事件，不作能力结论。"
    },
    "citations": [
-    "data/archive_vocal.json"
+    "data/acoustic_usable_v1.json"
    ]
   },
   {
@@ -85,11 +83,10 @@
    "fact_id": "VOCAL-REPERTOIRE-001",
    "page_layer": {
     "pages": [
-     "vocal.html",
-     "works.html"
+     "acoustic-v1.html"
     ],
     "citations": [
-     "https://wx409.github.io/vocal.html"
+     "https://wx409.github.io/acoustic-v1.html"
     ]
    },
    "qa_layer": {
@@ -100,19 +97,19 @@
     "sources": [
      {
       "type": "page",
-      "url": "https://wx409.github.io/vocal.html"
+      "url": "https://wx409.github.io/acoustic-v1.html"
      },
      {
       "type": "data",
-      "path": "data/archive_vocal_albums.json",
-      "field": "summary.songs"
+      "path": "data/acoustic_usable_v1.json",
+      "field": "positioning"
      }
     ],
-    "caliber": "录音室专辑全量实测（现有素材范围）",
-    "limitations": "样本为已获取的录音室曲目，不代表全部发行或现场曲目。"
+    "caliber": "有限范围可用：仅收录短时音高候选事件及证据边界，不构成完整音域测定，不确认最低音、最高音、最高稳定音或现场音域极值。",
+    "limitations": "只引用候选事件，不作能力结论。"
    },
    "citations": [
-    "data/archive_vocal_albums.json"
+    "data/acoustic_usable_v1.json"
    ]
   },
   {
@@ -121,34 +118,35 @@
    "fact_id": "VOCAL-RANGE-001",
    "page_layer": {
     "pages": [
-     "vocal.html",
-     "voice.html"
+     "acoustic-v1.html"
     ],
     "citations": [
-     "https://wx409.github.io/vocal.html"
+     "https://wx409.github.io/acoustic-v1.html"
     ]
    },
    "qa_layer": {
-    "entry_ids": [],
-    "covered": false
+    "entry_ids": [
+     "qa_disamb_03"
+    ],
+    "covered": true
    },
    "kb_layer": {
     "sources": [
      {
       "type": "page",
-      "url": "https://wx409.github.io/vocal.html"
+      "url": "https://wx409.github.io/acoustic-v1.html"
      },
      {
       "type": "data",
-      "path": "data/archive_vocal_albums.json",
-      "field": "summary.span_median_octaves"
+      "path": "data/acoustic_usable_v1.json",
+      "field": "positioning"
      }
     ],
-    "caliber": "逐曲音域跨度的中位数（statistics.median）",
-    "limitations": "跨层比较须同管线同口径，不能直接与现场极值比较。"
+    "caliber": "有限范围可用：仅收录短时音高候选事件及证据边界，不构成完整音域测定，不确认最低音、最高音、最高稳定音或现场音域极值。",
+    "limitations": "只引用候选事件，不作能力结论。"
    },
    "citations": [
-    "data/archive_vocal_albums.json"
+    "data/acoustic_usable_v1.json"
    ]
   },
   {
@@ -157,11 +155,10 @@
    "fact_id": "VOCAL-VIBRATO-001",
    "page_layer": {
     "pages": [
-     "vocal.html",
-     "voice.html"
+     "acoustic-v1.html"
     ],
     "citations": [
-     "https://wx409.github.io/vocal.html"
+     "https://wx409.github.io/acoustic-v1.html"
     ]
    },
    "qa_layer": {
@@ -172,19 +169,19 @@
     "sources": [
      {
       "type": "page",
-      "url": "https://wx409.github.io/vocal.html"
+      "url": "https://wx409.github.io/acoustic-v1.html"
      },
      {
       "type": "data",
-      "path": "data/archive_vocal_albums.json",
-      "field": "summary.vibrato_rate_hz_median"
+      "path": "data/acoustic_usable_v1.json",
+      "field": "positioning"
      }
     ],
-    "caliber": "录音室曲目颤音指标中位数",
-    "limitations": "颤音参数受素材与片段筛选影响，需与测量方法一起引用。"
+    "caliber": "有限范围可用：仅收录短时音高候选事件及证据边界，不构成完整音域测定，不确认最低音、最高音、最高稳定音或现场音域极值。",
+    "limitations": "只引用候选事件，不作能力结论。"
    },
    "citations": [
-    "data/archive_vocal_albums.json"
+    "data/acoustic_usable_v1.json"
    ]
   },
   {
@@ -306,33 +303,35 @@
    "fact_id": "SONG-MDTYY-001",
    "page_layer": {
     "pages": [
-     "voice.html"
+     "acoustic-v1.html"
     ],
     "citations": [
-     "https://wx409.github.io/voice.html"
+     "https://wx409.github.io/acoustic-v1.html"
     ]
    },
    "qa_layer": {
-    "entry_ids": [],
-    "covered": false
+    "entry_ids": [
+     "qa_claim_02"
+    ],
+    "covered": true
    },
    "kb_layer": {
     "sources": [
      {
       "type": "page",
-      "url": "https://wx409.github.io/voice.html"
+      "url": "https://wx409.github.io/acoustic-v1.html"
      },
      {
       "type": "data",
-      "path": "data/archive_vocal.json",
-      "field": "studio_vs_live"
+      "path": "data/acoustic_usable_v1.json",
+      "field": "positioning"
      }
     ],
-    "caliber": "同曲对照；录音室稳定音与现场稳定音，不是同一段录音",
-    "limitations": "录音室与现场母带/环境不同，时点不可直接横向比较。"
+    "caliber": "有限范围可用：仅收录短时音高候选事件及证据边界，不构成完整音域测定，不确认最低音、最高音、最高稳定音或现场音域极值。",
+    "limitations": "只引用候选事件，不作能力结论。"
    },
    "citations": [
-    "data/archive_vocal.json"
+    "data/acoustic_usable_v1.json"
    ]
   },
   {
@@ -341,11 +340,10 @@
    "fact_id": "SONG-SUN-001",
    "page_layer": {
     "pages": [
-     "voice.html",
-     "vocal.html"
+     "acoustic-v1.html"
     ],
     "citations": [
-     "https://wx409.github.io/voice.html"
+     "https://wx409.github.io/acoustic-v1.html"
     ]
    },
    "qa_layer": {
@@ -356,19 +354,19 @@
     "sources": [
      {
       "type": "page",
-      "url": "https://wx409.github.io/voice.html"
+      "url": "https://wx409.github.io/acoustic-v1.html"
      },
      {
       "type": "data",
-      "path": "data/archive_vocal.json",
-      "field": "songs[name=向着太阳]"
+      "path": "data/acoustic_usable_v1.json",
+      "field": "positioning"
      }
     ],
-    "caliber": "CREPE 复核后取 G2 97.8Hz；YIN 1/3 次谐波错误已剔除",
-    "limitations": "极值音需谐波列复核；不得使用已剔除的单帧/次谐波读数。"
+    "caliber": "有限范围可用：仅收录短时音高候选事件及证据边界，不构成完整音域测定，不确认最低音、最高音、最高稳定音或现场音域极值。",
+    "limitations": "只引用候选事件，不作能力结论。"
    },
    "citations": [
-    "data/archive_vocal.json"
+    "data/acoustic_usable_v1.json"
    ]
   },
   {
@@ -380,7 +378,7 @@
      "acoustic-v1.html"
     ],
     "citations": [
-     "https://wx409.github.io/vocal.html"
+     "https://wx409.github.io/acoustic-v1.html"
     ]
    },
    "qa_layer": {
@@ -393,16 +391,16 @@
     "sources": [
      {
       "type": "page",
-      "url": "https://wx409.github.io/vocal.html"
+      "url": "https://wx409.github.io/acoustic-v1.html"
      },
      {
       "type": "data",
-      "path": "data/archive_vocal_albums.json",
-      "field": "songs[low^=B1]"
+      "path": "data/acoustic_usable_v1.json",
+      "field": "positioning"
      }
     ],
-    "caliber": "72 曲录音室全量口径；与 17 曲层 3 首不同，不可混读",
-    "limitations": "曲目随素材增减；B1 曲目数有全量与 17 曲层两个口径。"
+    "caliber": "有限范围可用：仅收录短时音高候选事件及证据边界，不构成完整音域测定，不确认最低音、最高音、最高稳定音或现场音域极值。",
+    "limitations": "只引用候选事件，不作能力结论。"
    },
    "citations": [
     "data/acoustic_usable_v1.json"
@@ -417,27 +415,29 @@
      "acoustic-v1.html"
     ],
     "citations": [
-     "https://wx409.github.io/vocal.html"
+     "https://wx409.github.io/acoustic-v1.html"
     ]
    },
    "qa_layer": {
-    "entry_ids": [],
-    "covered": false
+    "entry_ids": [
+     "qa_disamb_03"
+    ],
+    "covered": true
    },
    "kb_layer": {
     "sources": [
      {
       "type": "page",
-      "url": "https://wx409.github.io/vocal.html"
+      "url": "https://wx409.github.io/acoustic-v1.html"
      },
      {
       "type": "data",
-      "path": "data/archive_vocal_albums.json",
-      "field": "summary.highest"
+      "path": "data/acoustic_usable_v1.json",
+      "field": "positioning"
      }
     ],
-    "caliber": "录音室专辑实测最高稳定音（非瞬时读数）",
-    "limitations": "最高稳定音与伴奏/和声需按三级读数制度核验；不得把伴唱读数当本人能力。"
+    "caliber": "有限范围可用：仅收录短时音高候选事件及证据边界，不构成完整音域测定，不确认最低音、最高音、最高稳定音或现场音域极值。",
+    "limitations": "只引用候选事件，不作能力结论。"
    },
    "citations": [
     "data/acoustic_usable_v1.json"
@@ -592,13 +592,10 @@
    "fact_id": "VOCAL-READING-001",
    "page_layer": {
     "pages": [
-     "vocal.html",
-     "voice.html",
-     "policy.html"
+     "acoustic-v1.html"
     ],
     "citations": [
-     "https://wx409.github.io/vocal.html",
-     "https://wx409.github.io/policy.html"
+     "https://wx409.github.io/acoustic-v1.html"
     ]
    },
    "qa_layer": {
@@ -612,23 +609,19 @@
     "sources": [
      {
       "type": "page",
-      "url": "https://wx409.github.io/vocal.html"
-     },
-     {
-      "type": "page",
-      "url": "https://wx409.github.io/policy.html"
+      "url": "https://wx409.github.io/acoustic-v1.html"
      },
      {
       "type": "data",
-      "path": "data/archive_vocal.json"
+      "path": "data/acoustic_usable_v1.json",
+      "field": "positioning"
      }
     ],
-    "caliber": "三级读数制度；引用音域数字前必读",
-    "limitations": "朗读文本和自动转写稿不等于本人观点或认可，有疑义时回到原始来源核对；触达音与低音带读数三不许；自动测量极值音需复核。"
+    "caliber": "有限范围可用：仅收录短时音高候选事件及证据边界，不构成完整音域测定，不确认最低音、最高音、最高稳定音或现场音域极值。",
+    "limitations": "只引用候选事件，不作能力结论。"
    },
    "citations": [
-    "data/archive_vocal.json",
-    "data/calibers.md"
+    "data/acoustic_usable_v1.json"
    ]
   },
   {
@@ -744,7 +737,7 @@
  ],
  "summary": {
   "questions": 20,
-  "qa_covered": 9,
+  "qa_covered": 12,
   "kb_covered": 20
  }
 }

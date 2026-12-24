@@ -19,7 +19,9 @@ from pathlib import Path
 os.environ.setdefault("HF_ENDPOINT", "https://hf-mirror.com")
 os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
 
-ROOT = Path(r"D:\wx409.github.io")
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/"project_b"))
+import qa_strict
 KB = ROOT / "data" / "kb"
 SEM = KB / "semantic"
 
@@ -64,6 +66,7 @@ def build_docs():
     return docs
 
 def main():
+    qa_strict.main()
     if sys.stdout and getattr(sys.stdout, "buffer", None):
         try:
             sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")

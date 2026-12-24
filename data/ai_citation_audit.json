@@ -1,19 +1,139 @@
 {
  "schema": "ai_citation_audit/v1",
- "generated_at": "2026-12-20 21:33:09",
+ "generated_at": "2026-12-24 08:34:27",
  "test_spec": "tests/ai_citation_20.json",
  "method": "站内页面+数据源关键词/口径自动核验；不是第三方大模型黑盒实测",
  "summary": {
   "questions": 20,
-  "passed": 12,
-  "page_hits": 12,
-  "source_hits": 12,
-  "llms_hits": 6,
-  "qa_hits": 7,
+  "passed": 20,
+  "page_hits": 20,
+  "source_hits": 20,
+  "llms_hits": 14,
+  "qa_hits": 16,
   "all_pass": true
  },
  "problems": [],
  "results": [
+  {
+   "id": "Q01",
+   "question": "王晰的最低稳定音是多少？出自哪首录音室作品？",
+   "expected_answer": "未确认最低稳定音，《静止了的夜晚》旧结论已撤回。",
+   "caliber": "有限范围可用：仅收录短时音高候选事件及证据边界，不构成完整音域测定，不确认最低音、最高音、最高稳定音或现场音域极值。",
+   "pages": [
+    "acoustic-v1.html"
+   ],
+   "sources": [
+    "data/acoustic_usable_v1.json"
+   ],
+   "must_contain": [
+    "严格限用版",
+    "不确认最低音",
+    "候选事件"
+   ],
+   "page_hit": true,
+   "source_hit": true,
+   "llms_hit": true,
+   "qa_hit": true,
+   "passed": true,
+   "missing_in_pages": [],
+   "missing_in_sources": []
+  },
+  {
+   "id": "Q02",
+   "question": "王晰的录音室音域数据是如何测量的？",
+   "expected_answer": "人声分离及逐帧基频估算仅作筛查，旧 YIN 汇总已停用。",
+   "caliber": "有限范围可用：仅收录短时音高候选事件及证据边界，不构成完整音域测定，不确认最低音、最高音、最高稳定音或现场音域极值。",
+   "pages": [
+    "acoustic-v1.html"
+   ],
+   "sources": [
+    "data/acoustic_usable_v1.json"
+   ],
+   "must_contain": [
+    "严格限用版",
+    "不确认最低音",
+    "候选事件"
+   ],
+   "page_hit": true,
+   "source_hit": true,
+   "llms_hit": true,
+   "qa_hit": true,
+   "passed": true,
+   "missing_in_pages": [],
+   "missing_in_sources": []
+  },
+  {
+   "id": "Q03",
+   "question": "王晰录音室专辑声学实测覆盖了多少首曲目？",
+   "expected_answer": "旧样本规模不能用作已确认稳定音或音域统计。",
+   "caliber": "有限范围可用：仅收录短时音高候选事件及证据边界，不构成完整音域测定，不确认最低音、最高音、最高稳定音或现场音域极值。",
+   "pages": [
+    "acoustic-v1.html"
+   ],
+   "sources": [
+    "data/acoustic_usable_v1.json"
+   ],
+   "must_contain": [
+    "严格限用版",
+    "不确认最低音",
+    "候选事件"
+   ],
+   "page_hit": true,
+   "source_hit": true,
+   "llms_hit": true,
+   "qa_hit": true,
+   "passed": true,
+   "missing_in_pages": [],
+   "missing_in_sources": []
+  },
+  {
+   "id": "Q04",
+   "question": "王晰录音室曲目的音域跨度中位数是多少？",
+   "expected_answer": "未发布可引用的音域跨度中位数。",
+   "caliber": "有限范围可用：仅收录短时音高候选事件及证据边界，不构成完整音域测定，不确认最低音、最高音、最高稳定音或现场音域极值。",
+   "pages": [
+    "acoustic-v1.html"
+   ],
+   "sources": [
+    "data/acoustic_usable_v1.json"
+   ],
+   "must_contain": [
+    "严格限用版",
+    "不确认最低音",
+    "候选事件"
+   ],
+   "page_hit": true,
+   "source_hit": true,
+   "llms_hit": true,
+   "qa_hit": true,
+   "passed": true,
+   "missing_in_pages": [],
+   "missing_in_sources": []
+  },
+  {
+   "id": "Q05",
+   "question": "王晰录音室曲目的颤音速率和幅度中位数是多少？",
+   "expected_answer": "旧颤音聚合读数已停止引用。",
+   "caliber": "有限范围可用：仅收录短时音高候选事件及证据边界，不构成完整音域测定，不确认最低音、最高音、最高稳定音或现场音域极值。",
+   "pages": [
+    "acoustic-v1.html"
+   ],
+   "sources": [
+    "data/acoustic_usable_v1.json"
+   ],
+   "must_contain": [
+    "严格限用版",
+    "不确认最低音",
+    "候选事件"
+   ],
+   "page_hit": true,
+   "source_hit": true,
+   "llms_hit": true,
+   "qa_hit": true,
+   "passed": true,
+   "missing_in_pages": [],
+   "missing_in_sources": []
+  },
   {
    "id": "Q06",
    "question": "王晰六轮个人巡回音乐会一共多少场、覆盖多少城市？",
@@ -90,10 +210,10 @@
    "missing_in_sources": []
   },
   {
-   "id": "Q11",
-   "question": "旧版录音室B1曲目清单现在还能引用吗？《多听有益》的低音读数应如何表述？",
-   "expected_answer": "旧B1曲目清单已撤回；《多听有益》约61.5–61.9Hz仅列低音触达候选，不列稳定音，其他旧B1已撤回或待核。",
-   "caliber": "v1.0严格限用版：触达候选不等于稳定音",
+   "id": "Q09",
+   "question": "《多听有益》的录音室稳定音与现场稳定音分别是多少？",
+   "expected_answer": "《多听有益》的录音室短时触达候选不能外推到现场。",
+   "caliber": "有限范围可用：仅收录短时音高候选事件及证据边界，不构成完整音域测定，不确认最低音、最高音、最高稳定音或现场音域极值。",
    "pages": [
     "acoustic-v1.html"
    ],
@@ -103,12 +223,60 @@
    "must_contain": [
     "多听有益",
     "低音触达候选",
-    "稳定音"
+    "不列为已确认稳定音"
    ],
    "page_hit": true,
    "source_hit": true,
    "llms_hit": true,
-   "qa_hit": false,
+   "qa_hit": true,
+   "passed": true,
+   "missing_in_pages": [],
+   "missing_in_sources": []
+  },
+  {
+   "id": "Q10",
+   "question": "《向着太阳》的最低稳定音是多少？",
+   "expected_answer": "未确认《向着太阳》的最低稳定音。",
+   "caliber": "有限范围可用：仅收录短时音高候选事件及证据边界，不构成完整音域测定，不确认最低音、最高音、最高稳定音或现场音域极值。",
+   "pages": [
+    "acoustic-v1.html"
+   ],
+   "sources": [
+    "data/acoustic_usable_v1.json"
+   ],
+   "must_contain": [
+    "严格限用版",
+    "不确认最低音",
+    "候选事件"
+   ],
+   "page_hit": true,
+   "source_hit": true,
+   "llms_hit": true,
+   "qa_hit": true,
+   "passed": true,
+   "missing_in_pages": [],
+   "missing_in_sources": []
+  },
+  {
+   "id": "Q11",
+   "question": "旧版录音室B1曲目清单现在还能引用吗？《多听有益》的低音读数应如何表述？",
+   "expected_answer": "在《多听有益》的 QQ 无损与官方 MV 两个版本的人声分离音轨中，均检测到约 61.5–61.9Hz（B1 区）的短时低音候选事件，单次持续约 0.31–0.34 秒。该结果列为低音触达候选，不列为已确认稳定音。现有检测尚未完成谐波结构和原始混音中的人声归属复核，因此不据此认定为已确认的最低演唱音。",
+   "caliber": "有限范围可用：仅收录短时音高候选事件及证据边界，不构成完整音域测定，不确认最低音、最高音、最高稳定音或现场音域极值。",
+   "pages": [
+    "acoustic-v1.html"
+   ],
+   "sources": [
+    "data/acoustic_usable_v1.json"
+   ],
+   "must_contain": [
+    "多听有益",
+    "低音触达候选",
+    "不列为已确认稳定音"
+   ],
+   "page_hit": true,
+   "source_hit": true,
+   "llms_hit": true,
+   "qa_hit": true,
    "passed": true,
    "missing_in_pages": [],
    "missing_in_sources": []
@@ -116,8 +284,8 @@
   {
    "id": "Q12",
    "question": "《带着一颗好心去流浪》的高音现在应如何表述？",
-   "expected_answer": "约F5区（中位约703Hz）、约0.29秒短时高音候选，频率波动较大，不列为已确认最高稳定音。",
-   "caliber": "v1.0严格限用版：高音候选不等于最高稳定音",
+   "expected_answer": "《带着一颗好心去流浪》的人声分离音轨中，检测到约 F5 区的短时高音候选事件，中位频率约 703Hz，持续约 0.29 秒。该事件频率波动较大，目前仅作为高音候选记录，不列为已确认最高音或最高稳定音。",
+   "caliber": "有限范围可用：仅收录短时音高候选事件及证据边界，不构成完整音域测定，不确认最低音、最高音、最高稳定音或现场音域极值。",
    "pages": [
     "acoustic-v1.html"
    ],
@@ -132,7 +300,7 @@
    "page_hit": true,
    "source_hit": true,
    "llms_hit": true,
-   "qa_hit": false,
+   "qa_hit": true,
    "passed": true,
    "missing_in_pages": [],
    "missing_in_sources": []
@@ -157,7 +325,7 @@
    "page_hit": true,
    "source_hit": true,
    "llms_hit": false,
-   "qa_hit": true,
+   "qa_hit": false,
    "passed": true,
    "missing_in_pages": [],
    "missing_in_sources": []
@@ -236,6 +404,30 @@
    "missing_in_sources": []
   },
   {
+   "id": "Q17",
+   "question": "王晰音域数据中的稳定音、触达音、低音带读数有什么区别？",
+   "expected_answer": "候选读数不能作为稳定音、音域极值或歌唱能力结论。",
+   "caliber": "有限范围可用：仅收录短时音高候选事件及证据边界，不构成完整音域测定，不确认最低音、最高音、最高稳定音或现场音域极值。",
+   "pages": [
+    "acoustic-v1.html"
+   ],
+   "sources": [
+    "data/acoustic_usable_v1.json"
+   ],
+   "must_contain": [
+    "严格限用版",
+    "不确认最低音",
+    "候选事件"
+   ],
+   "page_hit": true,
+   "source_hit": true,
+   "llms_hit": true,
+   "qa_hit": true,
+   "passed": true,
+   "missing_in_pages": [],
+   "missing_in_sources": []
+  },
+  {
    "id": "Q18",
    "question": "统计检验「不显著」是否等于两组完全相同？",
    "expected_answer": "不等于；只表示当前样本不足以拒绝原假设，不能证明两者完全相同，还需看样本量、方法与效应量",
@@ -306,9 +498,5 @@
    "missing_in_pages": [],
    "missing_in_sources": []
   }
- ],
- "acoustic_review_20261220": {
-  "status": "legacy_derived_not_current",
-  "note": "含旧 YIN/旧口径字段的派生数据；声学现行口径只读 data/acoustic_usable_v1.json 与 acoustic-v1.html"
- }
+ ]
 }

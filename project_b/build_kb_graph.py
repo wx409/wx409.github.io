@@ -23,7 +23,7 @@ import sys as _sys
 _sys.path.insert(0, str(Path(__file__).resolve().parent))
 from song_names import canon  # noqa: E402
 
-ROOT = Path(r"D:\wx409.github.io")
+ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 OUT = DATA / "kb"
 CITY_PY = {"重庆": "chongqing", "北京": "beijing", "上海": "shanghai", "广州": "guangzhou",
@@ -429,6 +429,8 @@ def expand_qa(kb):
         added += 1
     qa["items"] = items
     qa["meta"]["count"] = len(items)
+    from qa_strict import apply
+    apply(qa, load(DATA / "qa_spec.json", {"items":[]}))
     (DATA / "qa_bank.json").write_text(json.dumps(qa, ensure_ascii=False, indent=1), encoding="utf-8")
     print("[QA] 新增 %d 条（累计 %d 条）-> data/qa_bank.json" % (added, len(items)))
 

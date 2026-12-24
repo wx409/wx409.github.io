@@ -19,7 +19,9 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-ROOT = Path(r"D:\wx409.github.io")
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/"project_b"))
+import qa_strict
 SITE = "https://wx409.github.io"
 
 
@@ -31,7 +33,7 @@ def source_of(it):
     """给每条问答补一个可回溯的数据源链接（用 category 判定，不写死具体内容）。"""
     cat = it.get("category") or ""
     if "巡演有哪些场次" in (it.get("question") or ""):
-        return "data/setlists.json（全站 64 场歌单）", "/songs-shows.html"
+        return "data/setlists.json（全站歌单）", "/songs-shows.html"
     if cat == "知识库自动生成":
         return "data/kb/facts.json", "/data/kb/facts.json"
     if it.get("sources"):
@@ -46,6 +48,7 @@ def source_of(it):
 
 
 def main():
+    qa_strict.main()
     if sys.stdout and getattr(sys.stdout, "buffer", None):
         try:
             sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
@@ -127,8 +130,20 @@ a{color:#c41e3a}
         "ld": json.dumps(faq, ensure_ascii=False),
         "n": len(items),
         "body": "\n".join(body),
-        "ts": datetime.now().strftime("%Y-%m-%d %H:%M"),
+        "ts": qa["meta"]["generated_at"],
     }
+    # Preserve the navigation, analytics and metadata already managed by the site.
+    import re
+    page=ROOT/"qa.html"
+    if page.exists():
+        old=page.read_text(encoding="utf-8")
+        ld=r'<script type="application/ld\+json">\{[^\n]*?"FAQPage".*?</script>'
+        if re.search(ld,old) and "<h1>王晰问答库" in old and "<!-- FOOTER_NAV_START -->" in old:
+            head=old.split("<h1>王晰问答库",1)[0]
+            newld=re.search(ld,html).group(0)
+            head=re.sub(ld,lambda _:newld,head,count=1)
+            body=html[html.index("<h1>王晰问答库"):html.index("<!-- FOOTER_NAV_START -->")]
+            html=head+body+old[old.index("<!-- FOOTER_NAV_START -->"):]
     (ROOT / "qa.html").write_text(html, encoding="utf-8")
     print("[QA页] qa.html 已生成：%d 条问答（FAQPage %d 条，%.0fKB）"
           % (len(items), len(faq_items), len(html.encode("utf-8")) / 1024))
