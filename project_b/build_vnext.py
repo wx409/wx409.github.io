@@ -497,27 +497,28 @@ def _build_payload(src: Source, c: Checks, mode: str, commit: str | None, fixtur
     # ---------------- release facts for museum name story ----------------
     albums = albums_doc.get("albums") or []
     story, release_rows = [], []
-    for title in ("重游往昔", "微光之名", "哑光"):
+    releases = json.loads((ROOT/"data/vnext/track_dates.json").read_text(encoding="utf-8"))
+    for title in sorted(releases,key=lambda k: releases[k]["date"]):
         hit = None
         for a in albums:
             for s in (a.get("songs") or []):
-                if isinstance(s, dict) and s.get("title") == title:
+                if isinstance(s, dict) and s.get("title") == title and s.get("mid") == releases[title]["mid"]:
                     hit = (a, s)
         c.add(f"album release entry {title}", hit is not None)
         a, s = hit
         cr = s.get("credits") or {}
-        rd = a.get("release_date") or ""
+        rd = releases[title]["date"]
         c.add(f"release date {title}", bool(re.match(r"^\d{4}-\d{2}-\d{2}$", rd)), rd)
-        item = {"title": title, "album": a.get("name"), "kind": a.get("kind") or "专辑", "release_date": rd, "lyricist": cr.get("lyricist") or "", "composer": cr.get("composer") or "", "arranger": cr.get("arranger") or "", "producer": cr.get("producer") or "", "release_source": "公开站 data/albums.json（QQ音乐 publicTime 匹配）", "release_verified_at": a.get("release_verified_at") or ""}
+        item = {"title": title, "album": a.get("name"), "kind": a.get("kind") or "专辑", "release_date": rd, "lyricist": cr.get("lyricist") or "", "composer": cr.get("composer") or "", "arranger": cr.get("arranger") or "", "producer": cr.get("producer") or "", "release_source": releases[title]["source"], "release_verified_at": "2026-12-24"}
         story.append(item)
         credits = " · ".join(x for x in [f"作词 {item['lyricist']}" if item["lyricist"] else "", f"作曲 {item['composer']}" if item["composer"] else "", f"编曲 {item['arranger']}" if item["arranger"] else "", f"制作 {item['producer']}" if item["producer"] else ""] if x)
         kind_word = "EP" if item["kind"] == "ep" else "专辑"
-        release_rows.append(f'<div class="release-row"><h3>《{html.escape(title)}》</h3><span class="rr-date">{html.escape(rd)}</span><div class="rr-album">收录于{kind_word}《{html.escape(str(item["album"]))}》</div><div class="rr-credits">{html.escape(credits)}</div></div>')
+        release_rows.append(f'<div class="release-row"><h3>《{html.escape(title)}》</h3><a class="rr-date" href="{html.escape(releases[title]["source"])}">{html.escape(rd)}</a><div class="rr-album">收录于{kind_word}《{html.escape(str(item["album"]))}》</div><div class="rr-credits">{html.escape(credits)}</div></div>')
     name_story = {
         "title": "低处的微光｜王晰人物资料馆",
-        "editorial_note": "「低处的微光」是一个编辑联想：『低处』是这把声音常被安放的位置，『微光』来自歌名里的光感——从《重游往昔》的回望，到《微光之名》的微光，再到《哑光》不刺眼的光泽。三首歌各有自己的专辑与发行日期；这只是编者的命名联想，不是王晰本人对创作意图的说明，也不是说它们是同一主题的创作计划。",
+        "editorial_note": "从歌词里的日常细节认识作品。单曲日期按逐曲资料排列，不代表创作先后。",
         "songs": story,
-        "source": "公开站 data/albums.json（QQ音乐 publicTime 匹配）与站内署名资料；仅作发行资料与编辑联想，不推断艺人意图。",
+        "source": "发行日取酷狗单曲资料，署名按专辑曲目 ID 核对。",
     }
 
     # ---------------- catalog for complete search ----------------
