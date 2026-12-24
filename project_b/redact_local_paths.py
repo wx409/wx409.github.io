@@ -24,6 +24,25 @@ from notify import redact  # noqa: E402  同一套规则（单一事实源）
 TARGETS = ["data/notifications.json", "data/calibers.json", "data/essay_quotes.json"]
 
 
+import re
+PUBLIC_LINKS = ("data/notifications.json", "data/xhs_watch.json", "data/live_repos.json", "live-reviews.html")
+def strip_shares(text):
+    return re.sub(r'(https://www\.xiaohongshu\.com/(?:explore|discovery/item)/[0-9a-fA-F]{24})\?[^"\s<>]*xsec_token=[^"\s<>]*', r'\1', text)
+
+def clean_public_links(root,check):
+    changed = 0
+    for rel in PUBLIC_LINKS:
+        path=os.path.join(root,rel)
+        if not os.path.exists(path):continue
+        with open(path,"rb") as f: old=f.read().decode("utf8")
+        new=strip_shares(old)
+        if old!=new:
+            changed+=1
+            if rel.endswith(".json"):json.loads(new)
+            if not check:
+                with open(path,"wb") as f:f.write(new.encode("utf8"))
+    return changed
+
 def walk(obj):
     if isinstance(obj, str):
         return redact(obj)
@@ -38,7 +57,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
     args = ap.parse_args()
-    dirty = 0
+    dirty = clean_public_links(ROOT,args.check)
     for rel in TARGETS:
         p = os.path.join(ROOT, rel.replace("/", os.sep))
         if not os.path.exists(p):
