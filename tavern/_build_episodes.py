@@ -278,7 +278,7 @@ def build_episode_page(key, ep, prev_key=None, next_key=None):
         '<h2 class="blk">相关数据（可交叉核对）</h2>'
         '<ul class="rel">'
         f'<li><a href="{SITE}/works.html">作品与曲目库</a> —— 本期提到的歌在站内的作品页</li>'
-        f'<li><a href="{SITE}/voice.html">音域实测</a> —— 录音室 72 首逐帧 F0（最低稳定音 B1 61.5Hz）</li>'
+        f'<li><a href="{SITE}/acoustic-v1.html">声音资料</a> —— 两处短时音高候选及其证据边界</li>'
         f'<li><a href="{SITE}/stage.html#stage-query">现场条件检索</a> —— 按最低音/长音/弱唱筛巡演素材</li>'
         f'<li><a href="{SITE}/quotes.html">可引用金句总表</a> —— 全部 278 条，带时间码</li>'
         '</ul>'
