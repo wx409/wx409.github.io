@@ -111,7 +111,7 @@ __REST__
     def repl(mm):
         attrs = mm.group(1) or ""
         body = mm.group(2)
-        if 'application/ld+json' in attrs or 'type="text/plain"' in attrs or 'data-after-dash' in attrs:
+        if 'application/ld+json' in attrs or 'type="text/plain"' in attrs or 'data-after-dash' in attrs or 'id="dash-lazy-loader"' in attrs:
             return mm.group(0)
         src = re.search(r'src="([^"]+)"', attrs)
         if src:

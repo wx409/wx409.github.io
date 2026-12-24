@@ -2526,10 +2526,10 @@ else{
   ]).then(function(res){
     var pd=res[0], pm=res[1];
     var cov=document.getElementById('pdCoverage');
-    if(!pd){body.innerHTML='<p style="color:#8fa0bb">平台目录暂不可用。</p>'; if(cov) cov.innerHTML='<p style="color:#8fa0bb">平台目录暂不可用。</p>'; return;}
-    var c=pd.counts||{};
+    var catalogReady=!!(pd && Array.isArray(pd.rows) && pd.counts);
+    var c=catalogReady?pd.counts:{};
     var catMap={};
-    (pd.rows||[]).forEach(function(r){catMap[r.platform+'|'+String(r.platform_song_id)]=r;});
+    ((catalogReady&&pd.rows)||[]).forEach(function(r){catMap[r.platform+'|'+String(r.platform_song_id)]=r;});
     var labels={qqmusic:'QQ音乐',netease:'网易云',kugou:'酷狗',qishui:'汽水'};
     var covNotes={qqmusic:'指数与收听见上方第一区',netease:'互动快照见下方第三区',kugou:'暂无公开每日指标',qishui:'仅已知 seed，非全量'};
     var cards='';
@@ -2537,15 +2537,16 @@ else{
       var x=c[p]||{};
       cards+='<div class="pd-cov"><b>'+labels[p]+'</b><div><strong>'+num(x.rows)+'</strong><span>目录行</span></div><small>站内匹配 '+num(x.site_matched)+' · 补充 '+num(x.extras)+'<br>'+covNotes[p]+'</small></div>';
     });
-    if(cov) cov.innerHTML='<div class="pd-cov-grid">'+cards+'</div><p class="pd-note">目录收录是平台歌曲/版本目录行数，不是播放量或热度；汽水仅已知 seed、酷狗无公开每日指标，四个数字不可当成同一热度榜。</p>';
-    var isSolo=function(r){return soloStudio(r,catMap);};
+    if(cov) cov.innerHTML=catalogReady?'<div class="pd-cov-grid">'+cards+'</div><p class="pd-note">目录收录是平台歌曲/版本目录行数，不是播放量或热度；汽水仅已知 seed、酷狗无公开每日指标，四个数字不可当成同一热度榜。</p>':'<p>平台目录暂不可用；互动快照独立加载，不影响已采集数据。</p>';
+    if(!pm || !Array.isArray(pm.rows)){body.innerHTML='<p>平台互动快照暂不可用，请稍后刷新；目录数据与快照分开。</p>';return;}
+    var isSolo=function(r){return catalogReady && !!catMap[r.platform+'|'+String(r.platform_song_id)] && soloStudio(r,catMap);};
     var ne=topRows(pm,'netease','popularity',10);
     var neSolo=topRows(pm,'netease','popularity',10,isSolo);
     var qs=topRows(pm,'qishui','count_collected',10);
     var qsSolo=topRows(pm,'qishui','count_collected',10,isSolo);
     var h4='<h4 style="margin:14px 0 3px;font-size:13px;color:#f3d27a">王晰专辑 / OST · 前10</h4><p style="margin:0 0 6px;color:#8fa0bb;font-size:11px;line-height:1.6">独唱、双人、三人合唱均可；排除 Live、伴奏与群星（4人及以上）合作。</p>';
-    var neHtml='<p>当前前10 · 按平台热度分（0–100）降序；缺失热度分不参与排序。</p>'+neTable(ne)+h4+neTable(neSolo);
-    var qsHtml='<p>当前前10 · 按累计收藏排序；收藏 / 评论 / 分享均为公开页累计互动。</p>'+qsTable(qs)+h4+qsTable(qsSolo);
+    var neHtml='<p>当前前10 · 按平台热度分（0–100）降序；缺失热度分不参与排序。</p>'+neTable(ne)+(catalogReady?h4+neTable(neSolo):'<p>目录暂不可用，专辑 / OST 榜暂不分类。</p>');
+    var qsHtml='<p>当前前10 · 按累计收藏排序；收藏 / 评论 / 分享均为公开页累计互动。</p>'+qsTable(qs)+(catalogReady?h4+qsTable(qsSolo):'<p>目录暂不可用，专辑 / OST 榜暂不分类。</p>');
     body.innerHTML='<div class="pd-grid"><div class="pd-box"><h3>网易云 · 互动快照</h3>'+neHtml+'</div>'+
       '<div class="pd-box"><h3>汽水 · 互动快照</h3>'+qsHtml+'</div></div>'+
       '<p class="pd-note">快照日期：'+esc((pm&&pm.date)||'—')+' ｜ 网易云指标：popularity / comment_total；汽水指标：count_collected / count_comment / count_shared；酷狗：暂无公开每日指标。两张榜单均只做平台内排序，不代表播放量。</p>';
@@ -2611,11 +2612,13 @@ else{
   }).catch(function(){host.innerHTML='<p style="color:#8fa0bb">平台变化数据暂不可用。</p>';});
 })();
 </script>
-<script type="text/plain" data-after-dash="1" id="dash-lazy-loader">
+<script id="dash-lazy-loader">
 (function(){
   function run(id){var t=document.getElementById(id);if(!t||t.dataset.ran)return;t.dataset.ran='1';var s=document.createElement('script');s.textContent=t.textContent;document.body.appendChild(s);}
   function whenVisible(id,cb){var el=document.getElementById(id);if(!el||!('IntersectionObserver' in window)){cb();return;}var io=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting;})){io.disconnect();cb();}},{rootMargin:'100px 0px'});io.observe(el);}
-  whenVisible('platformCoveragePart',function(){run('pdDataScript');run('pdChangesScript');});
+  function loadPlatforms(){run('pdDataScript');run('pdChangesScript');}
+  whenVisible('platformCoveragePart',loadPlatforms);
+  whenVisible('platformDataSection',loadPlatforms);
   whenVisible('arch-mount',function(){run('arch-loader');});
 })();
 </script>
