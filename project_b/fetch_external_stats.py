@@ -139,7 +139,15 @@ def qq() -> dict:
     top = [{"song": s["song"], "index": s["index"], "rank": s["rank"], "year": s["year"], "album": s["album"]} for s in songs[:5]]
     best1 = [s for s in songs if s["best_rank"] == 1]
     long_tail = sorted([s for s in songs if s["long_tail"]], key=lambda x: -x["terms"])
+    # Only terminal-provenanced rows can represent the verified source day.
+    # A failed catch-up must not masquerade as a fresh day even though latest good rows remain.
+    try:
+        st=json.loads((DATA/"qq_index_snapshot_status.json").read_text("utf8"))
+    except (OSError,ValueError):st={}
+    row_sha=rows[0].get("source_sha256") if rows else None
+    state="ok" if rows and st.get("status")=="ok" and row_sha and all(x.get("source_sha256")==row_sha and x.get("date")==st.get("published_data_day") for x in rows) and row_sha==st.get("source_sha256") else "incomplete" if st.get("status")=="incomplete" else "legacy_unverified"
     return {"date": rows[0].get("date") if rows else None, "songs": len(rows),
+            "snapshot_status":state,"terminal_source_sha256":row_sha,"terminal_data_day":rows[0].get("date") if row_sha else None,
             "terms": sum(s["terms"] for s in songs),
             "best_rank": min([s["best_rank"] for s in songs if s["best_rank"]], default=None),
             "top": top, "best1": [(s["song"], [b["board"] for b in s["boards"] if b["best"] == 1]) for s in best1],
