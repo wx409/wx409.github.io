@@ -41,6 +41,28 @@ class Core(unittest.TestCase):
         with self.assertRaises(SystemExit):
             rt.require_clean()
 
+    def test_known_collectors_and_exact_analytics_only(self):
+        import core_runtime as rt
+        tmp=self.tmp
+        with patch.object(rt,'ROOT',tmp), patch.object(rt,'TEMP',tmp/'.git'):
+            subprocess.run(['git','init','-q'],cwd=tmp,check=True)
+            (tmp/'data').mkdir()
+            (tmp/'data/analytics.json').write_text('{"site":"wx409"}',encoding='utf8')
+            (tmp/'data/xhs_watch.json').write_text('{}',encoding='utf8')
+            (tmp/'test.html').write_text('<html><body>unchanged</body></html>',encoding='utf8')
+            subprocess.run(['git','add','.'],cwd=tmp,check=True)
+            subprocess.run(['git','-c','user.name=Test','-c','user.email=test@example.invalid','commit','-qm','fixture'],cwd=tmp,check=True)
+            (tmp/'data/xhs_watch.json').write_text('{"new":1}',encoding='utf8')
+            snippet='<script>window.__ANALYTICS__={site:"wx409"};</script>\n<script src="/assets/analytics.js" defer></script>\n'
+            (tmp/'test.html').write_text('<html><body>unchanged'+snippet+'</body></html>',encoding='utf8')
+            rt.require_clean()
+            assert ':(exclude,literal)data/xhs_watch.json' in rt.stage_args()
+            (tmp/'test.html').write_text('<html><body>changed'+snippet+'</body></html>',encoding='utf8')
+            with self.assertRaises(SystemExit): rt.require_clean()
+            (tmp/'test.html').write_text('<html><body>unchanged'+snippet+'</body></html>',encoding='utf8')
+            (tmp/'untracked.txt').write_text('unknown',encoding='utf8')
+            with self.assertRaises(SystemExit): rt.require_clean()
+
     def test_guard(self):
         tmp_path=self.tmp
         import release_guard as guard

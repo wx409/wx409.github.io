@@ -72,10 +72,17 @@ def timed(cmd, **kw):
 COLLECTOR_OUTPUTS = frozenset("""
 dashboard/analysis-v2.html
 dashboard/dashboard_data.json
+dashboard/index.html
+dashboard/index-snapshot.html
 dashboard/monthly.html
 data/asset_streams.json
 data/bili_candidates.json
 data/bili_daily.json
+data/bili_danmaku.json
+data/bili_danmaku_dense.json
+data/xhs_watch.json
+data/notifications.json
+data/holiday_calendar.json
 data/bili_fetch_status.json
 data/coverage_index.json
 data/danmaku_timeline.json
@@ -91,12 +98,31 @@ data/index_backfill.json
 data/index_freshness.json
 """.split())
 
+def tracking_only(rel):
+    # Accept only the exact existing analytics injection, not arbitrary HTML modifications.
+    # These are tracked by Git; untracked files and edits to source code still fail closed.
+    if not rel.endswith(".html"):
+        return False
+    try:
+        site = json.loads((ROOT/"data/analytics.json").read_text(encoding="utf8")).get("site","").strip()
+        import re
+        if not site or not re.fullmatch(r"[A-Za-z0-9_-]+",site):
+            return False
+        old = timed(["git","show","HEAD:"+rel],cwd=ROOT,capture_output=True,check=True).stdout.decode("utf8").replace("\r\n","\n")
+        new = (ROOT/rel).read_text(encoding="utf8")
+        if "assets/analytics.js" in old or "</body>" not in old:
+            return False
+        snippet = '<script>window.__ANALYTICS__={site:"%s"};</script>\n<script src="/assets/analytics.js" defer></script>\n' % site
+        return new == old.replace("</body>",snippet+"</body>",1)
+    except Exception:
+        return False
+
 def require_clean():
     status=timed(['git','--no-optional-locks','status','--porcelain','-z','--untracked-files=all'],
                  cwd=ROOT,capture_output=True,check=True)
     for row in status.stdout.decode('utf8').strip('\0').split('\0'):
-        if row and (not row.startswith(' M ') or row[3:] not in COLLECTOR_OUTPUTS):
-            raise SystemExit('Unreviewed work present. Automatic publication blocked.')
+        if row and (not row.startswith(' M ') or (row[3:] not in COLLECTOR_OUTPUTS and not tracking_only(row[3:]))):
+            raise SystemExit('Unreviewed work present. Automatic publication blocked: '+row[3:])
 
 def stage_args():
     return ["add","-u","--","."] + [":(exclude,literal)"+p for p in sorted(COLLECTOR_OUTPUTS)]
