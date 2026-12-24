@@ -132,6 +132,10 @@ def build(force: bool = False):
         kb.fact("person:wangxi", "career_%s" % e.get("type", "event"), e.get("title", ""),
                 e.get("date", ""), "", "timeline.json", conf)
         kb.rel("person:wangxi", "has_event", eid, e.get("type", ""), "timeline.json")
+        # The separately sourced 2014 award keeps a stable fact ID (do not shift existing facts).
+        if e.get("title") == "获第十届全军文艺汇演声乐表演个人一等奖" and e.get("date") == "2014":
+            kb.facts[-1].update(id="honor:junwenhui_10", source_url="https://www.dfyanyi.com/dfyyjt/ejyy/202608/6da4f91ae64145ceb1b81735ba7b741e.shtml", source_type="公开机构履历及项目资料", confidence=0.95)
+            kb.fact_n -= 1
 
     # ---- 2) setlists.json → show 实体 + song→show 关系 ----
     sl = load(DATA / "setlists.json", {}) .get("setlists", {})

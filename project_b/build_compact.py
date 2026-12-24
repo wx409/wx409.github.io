@@ -1486,7 +1486,7 @@ def build_history():
     rows = "\n".join(
         f'<tr><td class="n">{esc(x.get("date"))}</td><td>{esc(x.get("type"))}</td>'
         f'<td>{esc(x.get("title"))}</td><td class="src">{esc(x.get("source"))}</td></tr>'
-        for x in items)
+        for x in sorted(items, key=lambda a: a.get("date", "")))
     tl_table = ('<table>\n<tr><th>时间</th><th>类型</th><th>事件</th><th>来源</th></tr>\n'
                 + rows + "\n</table>")
 
@@ -1557,8 +1557,8 @@ def build_history():
     blocks = f"""<h1>按时间顺序发生了什么</h1>
 <p class="sub">{len(items)} 条已核验生涯节点 ｜ 版本谱系只留在结构化数据 isBasedOn ｜ 更新 {UPDATED}</p>
 
-<div class="answer"><strong>一句话回答：</strong>王晰 1985 年出生于辽宁营口；2011 年获第八届中国音乐金钟奖流行音乐大赛男子组金奖；
-2019–2026 年完成六轮全国个人巡回音乐会 {SHOWS_TOUR} 场、覆盖 {N_CITY} 城。完整节点见下表。</div>
+<div class="answer"><strong>一句话回答：</strong>王晰 1985 年出生于辽宁营口；2011 年获第八届中国音乐金钟奖流行音乐大赛男子组金奖；2013 年获第十五届青歌赛流行唱法总冠军；2014 年获第十届全军文艺汇演声乐表演个人一等奖；
+2019–2026 年开展六轮全国个人巡回音乐会 {SHOWS_TOUR} 场、覆盖 {N_CITY} 城。完整节点见下表。</div>
 
 <h2>一、生涯时间轴</h2>
 {tl_table}
@@ -1586,7 +1586,7 @@ def build_history():
              "公开可核的生涯节点自 2007 年参加《快乐男声》起（广州唱区四强、全国 24 强）；"
              "2011 年获第八届中国音乐金钟奖流行音乐大赛男子组金奖。完整节点见生涯时间轴表。"),
             ("王晰拿过什么奖？",
-             "本站时间轴收录的获奖节点以官方或公开报道可核者为限，含第八届中国音乐金钟奖流行音乐大赛男子组金奖；"
+             "本站时间轴收录的获奖节点以官方或公开报道可核者为限，含第八届中国音乐金钟奖流行音乐大赛男子组金奖、第十五届青歌赛流行唱法总冠军、第十届全军文艺汇演声乐表演个人一等奖；"
              "未找到可核出处的称号一律标注「待补」，不予收录。"),
             ("时间轴的数据从哪来？",
              "来自 data/timeline.json，每条含日期、类型、事件与来源字段；"

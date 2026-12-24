@@ -14684,5 +14684,12 @@
   "target": "org:中国东方演艺集团",
   "context": "2025→至今",
   "source_ref": "timeline.json"
+ },
+ {
+  "source": "person:wangxi",
+  "type": "has_event",
+  "target": "event:t059",
+  "context": "award",
+  "source_ref": "timeline.json"
  }
 ]

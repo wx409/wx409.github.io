@@ -33,15 +33,15 @@
 | `activity_dates` | 全部公开活动日期 | **384** | activity_master 的去重日期数（含综艺/晚会/宣传等，不等于有歌单场次） | `data/activity_master.json` |
 | `cities` | 巡演城市数 | **22** | 去重城市 | `data/cities.json` |
 | `live_songs` | 有现场记录的曲目 | **299** | 至少在一个场次歌单中出现过的曲目 | `entity_index.json` |
-| `kb_facts` | 知识库事实条数 | **1212** | 结构化事实 | `data/kb/manifest.json` |
-| `kb_entities` | 知识库实体数 | **1523** | 人/歌/专辑/演出/城市等实体 | `data/kb/manifest.json` |
-| `kb_relations` | 知识库关系数 | **2098** | 实体间关系 | `data/kb/manifest.json` |
-| `semantic_docs` | 语义索引文档数 | **5799** | 可语义检索的文档块 | `data/kb/semantic/manifest.json` |
+| `kb_facts` | 知识库事实条数 | **1213** | 结构化事实 | `data/kb/manifest.json` |
+| `kb_entities` | 知识库实体数 | **1524** | 人/歌/专辑/演出/城市等实体 | `data/kb/manifest.json` |
+| `kb_relations` | 知识库关系数 | **2099** | 实体间关系 | `data/kb/manifest.json` |
+| `semantic_docs` | 语义索引文档数 | **5802** | 可语义检索的文档块 | `data/kb/semantic/manifest.json` |
 | `qa_pairs` | 问答对数量 | **110** | 可引用问答（GEO 资产） | `data/qa_bank.json` |
 | `shows_tour` | 六轮巡演场次 | **59** | 一巡~六巡的巡演场次（不含签唱会） | `巡演歌单长表（单一事实源）` |
 | `setlist_rows` | 歌单曲目记录行 | **1255** | 长表曲目行（含串烧拆分行前的原始记录） | `巡演歌单长表` |
 | `setlist_songs_unique` | 歌单唯一曲目（数据层归一名） | **284** | 长表去重后的曲目名 | `巡演歌单长表` |
-| `index_days` | 指数数据覆盖天数 | **1389** | 站点图表所用指数长表的实际覆盖天数 | `E:\wx\wx_textmine_out\music_index_long.csv` |
+| `index_days` | 指数数据覆盖天数 | **1389** | 站点图表所用指数长表的实际覆盖天数 | `本地资料 · music_index_long.csv（私有）` |
 | `pairing_full_56` | 同曲配对（主口径·全量） | **150 组 / 中位 1.8 半音 / 36.7% 在 ±1 半音内** | 同一首歌 studio↔现场 的绝对半音差；**主口径＝全量、不做事后离群筛选** | `data/share/cards/card_pair_54.json#main_numbers` |
 | `pairing_excl_outliers_54` | 同曲配对（敏感性·剔除离群） | **148 组 / 1.8 / 37.2%** | 剔除两个约 12 半音的离群配对后的敏感性口径 | `data/share/cards/card_pair_54.json#main_numbers（第 4 项）` |
 | `pairing_p_full` | 配对差异 p 值（全部配对） | **0.8461** | 自我场 vs 他人主导舞台的最低稳定音差异检验（全部配对） | `data/statistical_claims.json#STATS-ARCHIVE-LOW-STABLE-001.statistics.p_all` |
@@ -80,26 +80,26 @@
 | `song_tour_songs` | 歌曲×场次索引·标题数 | **287** | 全站有歌单场次的曲目标题数；含 2019-04-14 新增 3 首 | `data/songs_shows_index.json` |
 | `song_variant_groups` | 同名多 mid 组 | **161** | xlsx 基名对应 >1 mid 的组数 | `data/graph/song_registry.json` |
 | `jazz_repertoire_songs` | 爵士/Bossa Nova 曲目线条目数 | **12** | 站内歌单中判定为爵士/Bossa Nova 的曲目数（依据：歌单备注 + 曲目风格归属） | `project_b\build_jazz_page.py` |
-| `weibo_all_posts` | 四源统一微博帖数 | **1722** | 工作室微博 + 百家号 + 本人微博（统一表，本地档案不进 git） | `E:\wx\私有工具\weibo_merged\weibo_all_posts.json` |
-| `weibo_personal_visible` | 本人微博当前可见帖数 | **33** | 王晰本人账号（1292815744）经 API 抓取到的全部可见帖 —— **实测确认已抓完**：末页无下一页游标、增量新增 0 条 | `E:\wx\私有工具\weibo_archive\index.json` |
-| `weibo_studio_archived` | 工作室微博已归档帖数 | **2206** | 王晰工作室（7215995153）2019-08-08 ~ 2026-09-04 逐条归档 | `E:\wx\私有工具\weibo_archive_studio\index.json` |
-| `weibo_book_posts` | 微博书 OCR 基准帖数 | **770** | 微博书（3 册）OCR 帖 —— 2014-2018 本人原话的主干来源 | `E:\wx\私有工具\weibo_merged\weibo_book_posts.json` |
-| `shaocheng_wangxi_posts` | 少城时代官博·王晰相关帖数 | **172** | 少城时代（UID 1629398873）2016-08-12 ~ 2021-03-11 的王晰相关帖，含转发 | `E:\wx\私有工具\weibo_merged\shaocheng_posts_wangxi.json` |
-| `shaocheng_union_posts` | 少城时代官博·23词搜索并集（含其他艺人） | **1563** | 同账号 23 个关键词并集（多艺人厂牌号：张靓颖/王铮亮/赵露思…） | `E:\wx\私有工具\weibo_merged\shaocheng_posts.json` |
-| `baijiahao_articles` | 王晰百家号帖数 | **625** | 百家号（另一账号，非本人微博）：2019-10-28 12:55 ~ 2026-09-10 19:00 | `E:\wx\私有工具\weibo_baijiahao_archive\baijiahao_archive.json` |
+| `weibo_all_posts` | 四源统一微博帖数 | **1722** | 工作室微博 + 百家号 + 本人微博（统一表，本地档案不进 git） | `本地资料 · weibo_all_posts.json（私有）` |
+| `weibo_personal_visible` | 本人微博当前可见帖数 | **33** | 王晰本人账号（1292815744）经 API 抓取到的全部可见帖 —— **实测确认已抓完**：末页无下一页游标、增量新增 0 条 | `本地资料 · index.json（私有）` |
+| `weibo_studio_archived` | 工作室微博已归档帖数 | **2206** | 王晰工作室（7215995153）2019-08-08 ~ 2026-09-04 逐条归档 | `本地资料 · index.json（私有）` |
+| `weibo_book_posts` | 微博书 OCR 基准帖数 | **770** | 微博书（3 册）OCR 帖 —— 2014-2018 本人原话的主干来源 | `本地资料 · weibo_book_posts.json（私有）` |
+| `shaocheng_wangxi_posts` | 少城时代官博·王晰相关帖数 | **172** | 少城时代（UID 1629398873）2016-08-12 ~ 2021-03-11 的王晰相关帖，含转发 | `本地资料 · shaocheng_posts_wangxi.json（私有）` |
+| `shaocheng_union_posts` | 少城时代官博·23词搜索并集（含其他艺人） | **1563** | 同账号 23 个关键词并集（多艺人厂牌号：张靓颖/王铮亮/赵露思…） | `本地资料 · shaocheng_posts.json（私有）` |
+| `baijiahao_articles` | 王晰百家号帖数 | **625** | 百家号（另一账号，非本人微博）：2019-10-28 12:55 ~ 2026-09-10 19:00 | `本地资料 · baijiahao_archive.json（私有）` |
 | `radio_episodes_archived` | 电台节目已著录单集数 | **68** | 已逐集著录（标题/日期/时长/平台）的单集数，跨 7 个系列 | `data\radio_archive.json#series[].episodes` |
 | `radio_singles_archived` | 电台/读诗单条已著录数 | **12** | 单集/读诗/读信类条目（含音乐图书馆专访、好梦时刻第11期等） | `data\radio_archive.json#singles` |
 | `radio_unverified_items` | 电台档案·待核项数 | **11** | 无法核验、已单列的条目（含荔枝 63 集清单、ELLE 8 条微博、城市漫行 25 周等） | `data\radio_archive.json#unverified` |
 | `voice_corpus_items` | 声音素材转写条目数 | **157** | 已下载并完成转写的音频/视频单集数，跨 18 个系列 | `data\voice_corpus.json#items` |
 | `voice_corpus_chars` | 声音素材转写全文字数 | **171098** | 全部转写稿字符数（可检索语料规模） | `data\voice_corpus.json#items[].text` |
 | `voice_corpus_minutes` | 声音素材总时长（分钟） | **926.1** | 已下载音频/视频的总时长 | `data\voice_corpus.json#counts` |
-| `textmine_corpus` | 文本挖掘语料条数 | **5155** | wx_textmine 管线的 corpus.jsonl 条数，来自 6 个来源 | `E:\wx\wx_textmine_out\corpus.jsonl` |
-| `textmine_events` | 文本挖掘抽取事件数 | **3610** | 从语料抽取的带日期事件（LLM 抽取，未经人工复核） | `E:\wx\wx_textmine_out\master_timeline.json` |
-| `event_effects_edges` | 事件×歌曲 效应边数 | **32668** | 事件前后窗口的指数变化（baseline/post/effect_pct/spike_z/significant） | `E:\wx\wx_textmine_out\event_effects.json` |
-| `media_library_files` | 声音素材库已下载媒体文件数 | **157** | 本地留存的音频/视频文件数（跨 20 个条目，19 个条目已下载） | `E:\wx\声音素材库\manifest\media_manifest.json` |
-| `media_library_pending` | 声音素材库待采条目数 | **1** | 因平台限制未下载的条目（荔枝 63 集 / QQ音乐城市漫行 / 三体单曲 / 好梦时刻 等） | `E:\wx\声音素材库\manifest\media_manifest.json` |
-| `listeners_peak_daily` | 收听峰值覆盖（曲目×日） | **2111** | 2250 个批次文件 / 149 天（E:\wx\指数vs） | `project_b/QQ音乐大屏生成器_GEO优化版_源码.py → dashboard_data.json` |
-| `long_table_listeners` | 指数长表·收听列（曲目×日） | **2007** | 149 天 / 40 首（music_index_long.csv 的 listeners 列） | `E:\wx\wx_textmine\00_build_matrix.py` |
+| `textmine_corpus` | 文本挖掘语料条数 | **5155** | wx_textmine 管线的 corpus.jsonl 条数，来自 6 个来源 | `本地资料 · corpus.jsonl（私有）` |
+| `textmine_events` | 文本挖掘抽取事件数 | **3610** | 从语料抽取的带日期事件（LLM 抽取，未经人工复核） | `本地资料 · master_timeline.json（私有）` |
+| `event_effects_edges` | 事件×歌曲 效应边数 | **32668** | 事件前后窗口的指数变化（baseline/post/effect_pct/spike_z/significant） | `本地资料 · event_effects.json（私有）` |
+| `media_library_files` | 声音素材库已下载媒体文件数 | **157** | 本地留存的音频/视频文件数（跨 20 个条目，19 个条目已下载） | `本地声音素材库\manifest\media_manifest.json` |
+| `media_library_pending` | 声音素材库待采条目数 | **1** | 因平台限制未下载的条目（荔枝 63 集 / QQ音乐城市漫行 / 三体单曲 / 好梦时刻 等） | `本地声音素材库\manifest\media_manifest.json` |
+| `listeners_peak_daily` | 收听峰值覆盖（曲目×日） | **2111** | 2250 个批次文件 / 149 天（本地指数批次库） | `project_b/QQ音乐大屏生成器_GEO优化版_源码.py → dashboard_data.json` |
+| `long_table_listeners` | 指数长表·收听列（曲目×日） | **2007** | 149 天 / 40 首（music_index_long.csv 的 listeners 列） | `本地资料 · 00_build_matrix.py（私有）` |
 
 ## 常见误用
 

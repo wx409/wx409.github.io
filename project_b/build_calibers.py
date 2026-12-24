@@ -822,6 +822,18 @@ def main() -> None:
     args = ap.parse_args()
 
     items = collect()
+    # Public provenance labels only; collection still uses the authorized local data.
+    import re
+    for row in items:
+        source = row.get("source")
+        if isinstance(source,str) and re.match(r"^[A-Za-z]:[\\/]",source):
+            row["source"] = "本地资料 · "+re.split(r"[\\/]",source)[-1]+"（私有）"
+        for field in ("scope","note"):
+            value = row.get(field)
+            if isinstance(value,str):
+                value = re.sub(r"[A-Za-z]:[\\/][^\s（（；，,]*[\\/]声音素材库", "本地声音素材库", value)
+                value = re.sub(r"[A-Za-z]:[\\/][^\s（（；，,]*[\\/]指数vs", "本地指数批次库", value)
+                row[field] = value
     generated_at = datetime.now().strftime("%Y-%m-%d %H:%M")
     payload = {"generated_at": generated_at, "count": len(items), "calibers": items}
     md = render_md(items, generated_at)

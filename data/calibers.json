@@ -213,7 +213,7 @@
     {
       "id": "kb_facts",
       "label": "知识库事实条数",
-      "value": 1212,
+      "value": 1213,
       "scope": "结构化事实",
       "source": "data/kb/manifest.json",
       "note": ""
@@ -221,7 +221,7 @@
     {
       "id": "kb_entities",
       "label": "知识库实体数",
-      "value": 1523,
+      "value": 1524,
       "scope": "人/歌/专辑/演出/城市等实体",
       "source": "data/kb/manifest.json",
       "note": ""
@@ -229,7 +229,7 @@
     {
       "id": "kb_relations",
       "label": "知识库关系数",
-      "value": 2098,
+      "value": 2099,
       "scope": "实体间关系",
       "source": "data/kb/manifest.json",
       "note": ""
@@ -237,7 +237,7 @@
     {
       "id": "semantic_docs",
       "label": "语义索引文档数",
-      "value": 5799,
+      "value": 5802,
       "scope": "可语义检索的文档块",
       "source": "data/kb/semantic/manifest.json",
       "note": ""
@@ -279,7 +279,7 @@
       "label": "指数数据覆盖天数",
       "value": 1389,
       "scope": "站点图表所用指数长表的实际覆盖天数",
-      "source": "E:\\wx\\wx_textmine_out\\music_index_long.csv",
+      "source": "本地资料 · music_index_long.csv（私有）",
       "note": "已发布长表唯一日期；2022-12-31 至 2026-12-23；原始库文件覆盖 1271 天（少算补充来源 11 天）"
     },
     {
@@ -591,7 +591,7 @@
       "label": "四源统一微博帖数",
       "value": 1722,
       "scope": "工作室微博 + 百家号 + 本人微博（统一表，本地档案不进 git）",
-      "source": "E:\\wx\\私有工具\\weibo_merged\\weibo_all_posts.json",
+      "source": "本地资料 · weibo_all_posts.json（私有）",
       "note": "注意：其 source=本人微博 那批仅 2024-12 之后；2014-2018 由微博书承载"
     },
     {
@@ -599,7 +599,7 @@
       "label": "本人微博当前可见帖数",
       "value": 33,
       "scope": "王晰本人账号（1292815744）经 API 抓取到的全部可见帖 —— **实测确认已抓完**：末页无下一页游标、增量新增 0 条",
-      "source": "E:\\wx\\私有工具\\weibo_archive\\index.json",
+      "source": "本地资料 · index.json（私有）",
       "note": "半年可见所致：仅 2024-12-16 ~ 2026-09-10；API 的 total 1936 是账号计数器，非可抓条数；2014–2023 的个人原话由微博书承载（871 条）"
     },
     {
@@ -607,7 +607,7 @@
       "label": "工作室微博已归档帖数",
       "value": 2206,
       "scope": "王晰工作室（7215995153）2019-08-08 ~ 2026-09-04 逐条归档",
-      "source": "E:\\wx\\私有工具\\weibo_archive_studio\\index.json",
+      "source": "本地资料 · index.json（私有）",
       "note": "API total 2225，差 19 条属增量（2019-08 ~ 2026-09-04 区间已全）"
     },
     {
@@ -615,7 +615,7 @@
       "label": "微博书 OCR 基准帖数",
       "value": 770,
       "scope": "微博书（3 册）OCR 帖 —— 2014-2018 本人原话的主干来源",
-      "source": "E:\\wx\\私有工具\\weibo_merged\\weibo_book_posts.json",
+      "source": "本地资料 · weibo_book_posts.json（私有）",
       "note": "⚠️ 其 date 字段是从页面页脚推的月桶，做年代统计须改用 corpus 文件名日期"
     },
     {
@@ -623,7 +623,7 @@
       "label": "少城时代官博·王晰相关帖数",
       "value": 172,
       "scope": "少城时代（UID 1629398873）2016-08-12 ~ 2021-03-11 的王晰相关帖，含转发",
-      "source": "E:\\wx\\私有工具\\weibo_merged\\shaocheng_posts_wangxi.json",
+      "source": "本地资料 · shaocheng_posts_wangxi.json（私有）",
       "note": "来源：searchProfile 定向搜索（非全量时间线）；含转发是刻意的——本人微博半年可见会丢转发可见性"
     },
     {
@@ -631,7 +631,7 @@
       "label": "少城时代官博·23词搜索并集（含其他艺人）",
       "value": 1563,
       "scope": "同账号 23 个关键词并集（多艺人厂牌号：张靓颖/王铮亮/赵露思…）",
-      "source": "E:\\wx\\私有工具\\weibo_merged\\shaocheng_posts.json",
+      "source": "本地资料 · shaocheng_posts.json（私有）",
       "note": "**不可当王晰语料用**（王晰相关仅 172 条）；王晰子集见 shaocheng_wangxi_posts"
     },
     {
@@ -639,7 +639,7 @@
       "label": "王晰百家号帖数",
       "value": 625,
       "scope": "百家号（另一账号，非本人微博）：2019-10-28 12:55 ~ 2026-09-10 19:00",
-      "source": "E:\\wx\\私有工具\\weibo_baijiahao_archive\\baijiahao_archive.json",
+      "source": "本地资料 · baijiahao_archive.json（私有）",
       "note": "2026-09-14 补齐 8~9 月（619→625）；语料目录 wx_textmine_corpus\\百家号 同步为同等条数"
     },
     {
@@ -672,7 +672,7 @@
       "value": 157,
       "scope": "已下载并完成转写的音频/视频单集数，跨 18 个系列",
       "source": "data\\voice_corpus.json#items",
-      "note": "媒体原件在 E:\\wx\\声音素材库（不入 git）；转写稿由 faster-whisper large-v3-turbo 本地生成（vad_filter=False —— 开关会滤掉低音人声）"
+      "note": "媒体原件在 本地声音素材库（不入 git）；转写稿由 faster-whisper large-v3-turbo 本地生成（vad_filter=False —— 开关会滤掉低音人声）"
     },
     {
       "id": "voice_corpus_chars",
@@ -695,7 +695,7 @@
       "label": "文本挖掘语料条数",
       "value": 5155,
       "scope": "wx_textmine 管线的 corpus.jsonl 条数，来自 6 个来源",
-      "source": "E:\\wx\\wx_textmine_out\\corpus.jsonl",
+      "source": "本地资料 · corpus.jsonl（私有）",
       "note": "来源分布：studio_weibo 3070、baijiahao 894、wx_weibo 837、shaocheng_weibo 172、voice_media 156、baike 26"
     },
     {
@@ -703,7 +703,7 @@
       "label": "文本挖掘抽取事件数",
       "value": 3610,
       "scope": "从语料抽取的带日期事件（LLM 抽取，未经人工复核）",
-      "source": "E:\\wx\\wx_textmine_out\\master_timeline.json",
+      "source": "本地资料 · master_timeline.json（私有）",
       "note": "**不得直接当站内事实引用**；站内精选时间轴另计（data/timeline.json）"
     },
     {
@@ -711,7 +711,7 @@
       "label": "事件×歌曲 效应边数",
       "value": 32668,
       "scope": "事件前后窗口的指数变化（baseline/post/effect_pct/spike_z/significant）",
-      "source": "E:\\wx\\wx_textmine_out\\event_effects.json",
+      "source": "本地资料 · event_effects.json（私有）",
       "note": "口径注意：该项目文档旧值记为 19698，2026-09-15 管线重跑后为现值；引用时须与「84场×2960观测」区分，不可混用"
     },
     {
@@ -719,7 +719,7 @@
       "label": "声音素材库已下载媒体文件数",
       "value": 157,
       "scope": "本地留存的音频/视频文件数（跨 20 个条目，19 个条目已下载）",
-      "source": "E:\\wx\\声音素材库\\manifest\\media_manifest.json",
+      "source": "本地声音素材库\\manifest\\media_manifest.json",
       "note": "**媒体原件不入 git、不公开**；下载器见 project_b\\download_media.py 等"
     },
     {
@@ -727,14 +727,14 @@
       "label": "声音素材库待采条目数",
       "value": 1,
       "scope": "因平台限制未下载的条目（荔枝 63 集 / QQ音乐城市漫行 / 三体单曲 / 好梦时刻 等）",
-      "source": "E:\\wx\\声音素材库\\manifest\\media_manifest.json",
+      "source": "本地声音素材库\\manifest\\media_manifest.json",
       "note": "原因逐条记在 blocked_reason；需人工浏览器协助"
     },
     {
       "id": "listeners_peak_daily",
       "label": "收听峰值覆盖（曲目×日）",
       "value": 2111,
-      "scope": "2250 个批次文件 / 149 天（E:\\wx\\指数vs）",
+      "scope": "2250 个批次文件 / 149 天（本地指数批次库）",
       "source": "project_b/QQ音乐大屏生成器_GEO优化版_源码.py → dashboard_data.json",
       "note": "每日取当天全部批次的最大收听，并记录峰值出现时间（peak_at）；实测 18 点占 69%、18 点后合计 96%，其余 4% 出现在上午 8–13 点"
     },
@@ -743,7 +743,7 @@
       "label": "指数长表·收听列（曲目×日）",
       "value": 2007,
       "scope": "149 天 / 40 首（music_index_long.csv 的 listeners 列）",
-      "source": "E:\\wx\\wx_textmine\\00_build_matrix.py",
+      "source": "本地资料 · 00_build_matrix.py（私有）",
       "note": "quick 批次取当日最高收听，日期用文件名当天（不回退）；index 列是昨日音乐指数（full 文件，日期回退一天），两列互补不互相覆盖"
     }
   ]

@@ -166,6 +166,23 @@
       "title": "青歌赛"
     },
     {
+      "id": "milestone:junwenhui",
+      "public_summary": "王晰获第十届全军文艺汇演声乐表演个人一等奖。",
+      "evidence_level": "award_report",
+      "source_ids": [
+        "time-junwenhui",
+        "award14east",
+        "award14bio",
+        "award14event"
+      ],
+      "uncertainty": "东演官方履历称个人表演一等奖；2022年项目履历列声乐类别及2014年，具体颁奖日待核。",
+      "date": "2014",
+      "date_role": "career_record",
+      "date_precision": "year",
+      "type": "milestone",
+      "title": "全军文艺汇演"
+    },
+    {
       "id": "milestone:television",
       "public_summary": "年表将王晰参与《声入人心》记在 2018 年 11 月。",
       "evidence_level": "registry",
@@ -488,6 +505,24 @@
       "from": "person:wangxi",
       "type": "has_milestone",
       "to": "milestone:competition"
+    },
+    {
+      "id": "person:junwenhui",
+      "public_summary": "王晰获第十届全军文艺汇演声乐表演个人一等奖。",
+      "evidence_level": "award_report",
+      "source_ids": [
+        "time-junwenhui",
+        "award14east",
+        "award14bio",
+        "award14event"
+      ],
+      "uncertainty": "东演官方履历称个人表演一等奖；2022年项目履历列声乐类别及2014年，具体颁奖日待核。",
+      "date": "2014",
+      "date_role": "career_record",
+      "date_precision": "year",
+      "type": "has_milestone",
+      "from": "person:wangxi",
+      "to": "milestone:junwenhui"
     },
     {
       "id": "person:television",
@@ -1537,6 +1572,47 @@
       "id": "both-awards",
       "url": "https://ent.people.com.cn/n1/2018/1212/c1012-30462452.html",
       "label": "人民网 · 两项荣誉",
+      "fields": [
+        "award",
+        "year"
+      ],
+      "status": "公开资料已核"
+    },
+    {
+      "id": "time-junwenhui",
+      "url": "https://wx409.github.io/history.html",
+      "data_url": "https://wx409.github.io/data/timeline.json",
+      "pointer": "/59",
+      "fields": [
+        "date",
+        "type",
+        "title",
+        "stage"
+      ]
+    },
+    {
+      "id": "award14east",
+      "url": "https://www.dfyanyi.com/dfyyjt/ejyy/202608/6da4f91ae64145ceb1b81735ba7b741e.shtml",
+      "label": "中国东方演艺集团官网 · 王晰介绍",
+      "fields": [
+        "award"
+      ],
+      "status": "公开资料已核"
+    },
+    {
+      "id": "award14bio",
+      "url": "https://m.thepaper.cn/newsDetail_forward_16513532",
+      "label": "2022年公益项目履历",
+      "fields": [
+        "award",
+        "year"
+      ],
+      "status": "公开资料已核"
+    },
+    {
+      "id": "award14event",
+      "url": "https://www.showstart.com/event/311426",
+      "label": "《沉响与长歌》演出方履历",
       "fields": [
         "award",
         "year"

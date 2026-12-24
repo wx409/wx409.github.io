@@ -53,8 +53,8 @@ CURATED = [
     },
     {
         "id": "awards", "label": "赛事与奖项",
-        "value": "2011 第八届中国音乐金钟奖流行音乐大赛男子组金奖；2013 第十五届 CCTV 青年歌手电视大奖赛流行唱法总冠军；2016《我是歌手》第四季踢馆夺冠",
-        "source": "2011、2013 · https://www.cflac.org.cn/wywzt/yy/yysh/yyjzj/201110/t20111028_15407.htm · https://www.cntv.cn/qgs/ · https://www.cflac.org.cn/wywzt/2013/15qinggesai/meiti/201306/t20130605_195648.html · https://ent.people.com.cn/n1/2018/1212/c1012-30462452.html。2016 · 新华网 2016-02-20（《我是歌手》逆袭的低音炮）",
+        "value": "2011 第八届中国音乐金钟奖流行音乐大赛男子组金奖；2013 第十五届 CCTV 青年歌手电视大奖赛流行唱法总冠军；2014 第十届全军文艺汇演声乐表演个人一等奖；2016《我是歌手》第四季踢馆夺冠",
+        "source": "2011、2013 · https://www.cflac.org.cn/wywzt/yy/yysh/yyjzj/201110/t20111028_15407.htm · https://www.cntv.cn/qgs/ · https://www.cflac.org.cn/wywzt/2013/15qinggesai/meiti/201306/t20130605_195648.html · https://ent.people.com.cn/n1/2018/1212/c1012-30462452.html。2014 · https://www.dfyanyi.com/dfyyjt/ejyy/202608/6da4f91ae64145ceb1b81735ba7b741e.shtml · https://m.thepaper.cn/newsDetail_forward_16513532 · https://www.showstart.com/event/311426。2016 · 新华网 2016-02-20（《我是歌手》逆袭的低音炮）",
         "checked": "2026-12-24",
         "wrong": ["把「踢馆夺冠」写成「补位夺冠」",
                   "把金钟奖写成「金奖第一名（终身）」等加码说法"],
@@ -153,6 +153,7 @@ def main() -> int:
         "note": ("反复出错的事实字段登记表（与 calibers.json 并列）。生成文稿/报告/指令前"
                  "先跑 project_b/check_facts_preflight.py。每条含 value/source/checked/wrong。"),
         "facts": facts,
+        "acoustic_review_20261220": {"status": "legacy_derived_not_current", "note": "含旧 YIN/旧口径字段的派生数据；声学现行口径只读 data/acoustic_usable_v1.json 与 acoustic-v1.html"},
     }
     if args.check and OUT_JSON.exists():
         old = json.loads(OUT_JSON.read_text(encoding="utf-8"))
