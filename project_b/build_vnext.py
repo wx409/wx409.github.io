@@ -514,9 +514,13 @@ def _build_payload(src: Source, c: Checks, mode: str, commit: str | None, fixtur
         credits = " · ".join(x for x in [f"作词 {item['lyricist']}" if item["lyricist"] else "", f"作曲 {item['composer']}" if item["composer"] else "", f"编曲 {item['arranger']}" if item["arranger"] else "", f"制作 {item['producer']}" if item["producer"] else ""] if x)
         kind_word = "EP" if item["kind"] == "ep" else "专辑"
         release_rows.append(f'<div class="release-row"><h3>《{html.escape(title)}》</h3><a class="rr-date" href="{html.escape(releases[title]["source"])}">{html.escape(rd)}</a><div class="rr-album">收录于{kind_word}《{html.escape(str(item["album"]))}》</div><div class="rr-credits">{html.escape(credits)}</div></div>')
+    opening = "2021 年 12 月 23 日，王晰发布《微光之名》时，回头提起了一个多月前的《哑光》。在那段文字里，他把两首歌与成为光的愿望联系在一起。"
+    naming = "我们借这两首歌，为资料馆取名「低处的微光」。「低处」让人想起王晰的男低音，「微光」来自他的歌。再念一遍《重游往昔》，「往昔」听起来又像是他的名字。"
+    archive_url = "https://mbd.baidu.com/newspage/data/dtlandingsuper?nid=dt_5024402715584317484"
+    archive_note = "2021 年 12 月 23 日发布文字，百家号存档署名「歌手王晰」，与本人微博书所载相合。原网页暂无法核验。"
     name_story = {
         "title": "低处的微光｜王晰人物资料馆",
-        "editorial_note": "从歌词里的日常细节认识作品。单曲日期按逐曲资料排列，不代表创作先后。",
+        "editorial_note": naming, "opening": opening, "archive_url": archive_url, "archive_note": archive_note,
         "songs": story,
         "source": "发行日取酷狗单曲资料，署名按专辑曲目 ID 核对。",
     }
@@ -565,6 +569,8 @@ def _build_payload(src: Source, c: Checks, mode: str, commit: str | None, fixtur
 
     # ---------------- template tokens ----------------
     toks = {
+        "MUSEUM_OPENING": html.escape(opening), "MUSEUM_NAMING": html.escape(naming),
+        "MUSEUM_ARCHIVE": html.escape(archive_note), "MUSEUM_ARCHIVE_URL": html.escape(archive_url),
         "MUSEUM_NAME": "低处的微光｜王晰人物资料馆", "DATA_UPDATED": data_updated, "N_ALL": n_all, "N_TOUR": n_tour, "N_SIGNING": n_signing, "N_OTHER": n_other, "N_CITIES": len(all_cities),
         "N_SONGS": n_songs, "N_TIMELINE": n_timeline, "TOUR_SPLIT": tour_split, "STATUS_PREDICATE": status_predicate, "STATUS_DETAIL": status_detail, "STATUS_SENTENCE": status_sentence,
         "SUMMARY_LONG": summary_long, "SUMMARY_FORMULA": summary_formula, "SEARCH_SUMMARY": search_summary, "ROOT_DESCRIPTION": root_description,
