@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24 00:21",
+  "generated_at": "2026-12-25 00:21",
   "count": 93,
   "calibers": [
     {
@@ -213,7 +213,7 @@
     {
       "id": "kb_facts",
       "label": "知识库事实条数",
-      "value": 1213,
+      "value": 1742,
       "scope": "结构化事实",
       "source": "data/kb/manifest.json",
       "note": ""
@@ -221,7 +221,7 @@
     {
       "id": "kb_entities",
       "label": "知识库实体数",
-      "value": 1524,
+      "value": 1706,
       "scope": "人/歌/专辑/演出/城市等实体",
       "source": "data/kb/manifest.json",
       "note": ""
@@ -229,7 +229,7 @@
     {
       "id": "kb_relations",
       "label": "知识库关系数",
-      "value": 2099,
+      "value": 2375,
       "scope": "实体间关系",
       "source": "data/kb/manifest.json",
       "note": ""
@@ -277,10 +277,10 @@
     {
       "id": "index_days",
       "label": "指数数据覆盖天数",
-      "value": 1389,
+      "value": 1390,
       "scope": "站点图表所用指数长表的实际覆盖天数",
       "source": "本地资料 · music_index_long.csv（私有）",
-      "note": "已发布长表唯一日期；2022-12-31 至 2026-12-23；原始库文件覆盖 1271 天（少算补充来源 11 天）"
+      "note": "已发布长表唯一日期；2022-12-31 至 2026-12-24；原始库文件覆盖 1271 天（少算补充来源 11 天）"
     },
     {
       "id": "pairing_full_56",
@@ -719,7 +719,7 @@
       "label": "声音素材库已下载媒体文件数",
       "value": 157,
       "scope": "本地留存的音频/视频文件数（跨 20 个条目，19 个条目已下载）",
-      "source": "本地声音素材库\\manifest\\media_manifest.json",
+      "source": "本地资料 · media_manifest.json（私有）",
       "note": "**媒体原件不入 git、不公开**；下载器见 project_b\\download_media.py 等"
     },
     {
@@ -727,22 +727,22 @@
       "label": "声音素材库待采条目数",
       "value": 1,
       "scope": "因平台限制未下载的条目（荔枝 63 集 / QQ音乐城市漫行 / 三体单曲 / 好梦时刻 等）",
-      "source": "本地声音素材库\\manifest\\media_manifest.json",
+      "source": "本地资料 · media_manifest.json（私有）",
       "note": "原因逐条记在 blocked_reason；需人工浏览器协助"
     },
     {
       "id": "listeners_peak_daily",
       "label": "收听峰值覆盖（曲目×日）",
-      "value": 2111,
-      "scope": "2250 个批次文件 / 149 天（本地指数批次库）",
+      "value": 2120,
+      "scope": "2266 个批次文件 / 150 天（本地指数批次库）",
       "source": "project_b/QQ音乐大屏生成器_GEO优化版_源码.py → dashboard_data.json",
       "note": "每日取当天全部批次的最大收听，并记录峰值出现时间（peak_at）；实测 18 点占 69%、18 点后合计 96%，其余 4% 出现在上午 8–13 点"
     },
     {
       "id": "long_table_listeners",
       "label": "指数长表·收听列（曲目×日）",
-      "value": 2007,
-      "scope": "149 天 / 40 首（music_index_long.csv 的 listeners 列）",
+      "value": 2016,
+      "scope": "150 天 / 40 首（music_index_long.csv 的 listeners 列）",
       "source": "本地资料 · 00_build_matrix.py（私有）",
       "note": "quick 批次取当日最高收听，日期用文件名当天（不回退）；index 列是昨日音乐指数（full 文件，日期回退一天），两列互补不互相覆盖"
     }

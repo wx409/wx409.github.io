@@ -2,7 +2,7 @@
  "schema": "vnext-build-manifest/1",
  "ok": true,
  "mode": "production",
- "data_updated": "2026-12-23 22:05",
+ "data_updated": "2026-12-24 17:04",
  "counts": {
   "shows_all": 66,
   "tour": 59,
@@ -72,7 +72,7 @@
   {
    "path": "index.html",
    "bytes": 19857,
-   "sha256": "59174b049c100991baba37ab4234109e0daec0f4ebbe4266daa186857dbc11b7"
+   "sha256": "ae9b04d4271dc0a75b6ff98e680970bd8383fcb81a7e95b3ebfe4e7e527f982b"
   },
   {
    "path": "vnext/assets/vnext.css",
@@ -87,7 +87,7 @@
   {
    "path": "vnext/data/vnext_data.js",
    "bytes": 382378,
-   "sha256": "4a5ed2e456cd9fd39e5cae5342e821280e3b2b332260e8d80f1407a676df0e81"
+   "sha256": "589275c07b40b48611cbe60cfffaa0da5a96ac34eb60002aa8d8d68500f25ed8"
   },
   {
    "path": "vnext/data/public_relations.json",
@@ -96,8 +96,8 @@
   },
   {
    "path": "sitemap.xml",
-   "bytes": 53026,
-   "sha256": "cacb0d0466ad19bb07490604b6b61e3a145774f2126928f88fa0ecc984a1bfcc"
+   "bytes": 54078,
+   "sha256": "75cca049739f0868d5c974ad8e2b5a4bb45bfa80deec7f79b9823dc36fe3f3a0"
   },
   {
    "path": "robots.txt",
@@ -107,12 +107,12 @@
   {
    "path": "llms.txt",
    "bytes": 13712,
-   "sha256": "6b6831c356419455e9dc4b17f920352c99a577c19944dc11cd0535020e161953"
+   "sha256": "a635bf0e579377daa9a2605b0ce0056b8954b1edeb9caaeb0f15a74e28c0ea2b"
   },
   {
    "path": "legacy-home.html",
-   "bytes": 18162,
-   "sha256": "6d66598aba8ad354471f26af1f1deecbce8319955559495f962c8975306cd08d"
+   "bytes": 17854,
+   "sha256": "374cf9e194ae2723e332aa1131b84f7f9c76539634c1ecf5ce31030f08c744d2"
   }
  ],
  "note": "仅列相对路径；公开包不含机器路径、私有账号、未授权图片或音视频。失败时本文件与所有产物保持上一有效版本。"
