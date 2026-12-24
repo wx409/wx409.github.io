@@ -1,0 +1,17 @@
+{
+ "schema": "qq_terminal_snapshot/1",
+ "expected_data_day": "2026-12-24",
+ "processed_at": "2026-12-25T02:01:51",
+ "stage": "repair",
+ "status": "ok",
+ "reason": null,
+ "source_file": "2026.12.24_1.xlsx",
+ "source_sha256": "718688fdcefe9abc52ab2915025e8ce03bdf5aae3c75f7facf48c89587af8491",
+ "source_written_at": "2026-12-24T23:55:43",
+ "source_rows": 733,
+ "observed_rows": 9,
+ "eligible_rows": 9,
+ "held_rows": 0,
+ "published_data_day": "2026-12-24",
+ "legacy_unverified_day_rows": 42
+}
