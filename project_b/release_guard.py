@@ -11,6 +11,10 @@ def policy():
         raise ValueError('Unexpected policy')
     return data['positioning']
 
+def retired_claims():
+    return {"schema":"citable-claims/v2","status":"withdrawn","claims":[],
+            "current_source":qa_strict.SOURCE,"caliber":policy()}
+
 def main():
     statement = policy()
     legacy.main()
@@ -27,6 +31,7 @@ def main():
             raise ValueError(name)
         if s != old:
             p.write_bytes(s.encode())
+    qa_strict.save("data/citable_claims.json",retired_claims())
     verify()
 
 def verify():
@@ -35,6 +40,12 @@ def verify():
         p = ROOT/name
         if (p.exists() or name=='vocal.html') and p.read_text(encoding='utf8') != legacy.STUB.format():
             raise ValueError(name)
+    if qa_strict.load("data/citable_claims.json")!=retired_claims():
+        raise ValueError("Legacy claims restored")
+    for p in [ROOT/"history.html",*(ROOT/"tavern/ep").glob("*.html")]:
+        text=p.read_text(encoding="utf8")
+        if "录音室 72 首逐帧 F0（最低稳定音 B1" in text or "与本站全量实测方向一致" in text:
+            raise ValueError(p.name)
     bank = qa_strict.load('data/qa_bank.json')
     spec = qa_strict.load('data/qa_spec.json')
     qa_strict.apply(bank,spec)

@@ -12,6 +12,8 @@ PAGES = [
     "singing.html", "singing-social.html", "insight.html", "growth.html",
     "series-low-line.html", "series-vibrato.html", "topic-vibrato.html", "versions.html",
     "live-intonation.html", "live-long-phrase.html",
+    "data/share/rendered/card_low_baseline.html","data/share/rendered/card_low_floor.html",
+    "data/share/rendered/facts_section.html",
     "share/index.html", "ammo.html", "share/share-low_baseline.html",
     "share/share-low_floor.html", "share/share-vibrato_8y.html",
 ]
