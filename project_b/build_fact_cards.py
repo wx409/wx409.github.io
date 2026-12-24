@@ -49,6 +49,7 @@ def main() -> int:
     vocal_date = str(vocal.get("generated_at") or "")[:10] or "—"
 
     today = datetime.now(TZ).date().isoformat()
+    policy = json.loads((ROOT/"data/acoustic_usable_v1.json").read_text(encoding="utf-8"))
     cards = [
         {
             "key": "history",
@@ -107,35 +108,10 @@ def main() -> int:
             "page": "vocal.html",
             "title": "声学研究 · 事实卡",
             "eyebrow": "可引用事实卡 · Fact Card",
-            "facts": [
-                {
-                    "name": "录音室实测规模",
-                    "value": f"{vs.get('songs', '—')} 首录音室曲目",
-                    "caliber": "录音室专辑全量实测（现有素材范围）；人声分离 + 逐帧 F0 提取",
-                    "date_range": f"数据生成 {vocal_date}",
-                    "source": "data/archive_vocal_albums.json",
-                    "evidence_level": "站内声学实测 · QQ音乐 320k → demucs htdemucs → YIN",
-                    "limitation": "源为有损流媒体音源（非母带）；绝对频率存在测量误差；样本为已获取的录音室曲目，不等同于现场全部触达音。",
-                },
-                {
-                    "name": "最低稳定音",
-                    "value": f"{low.get('note', '—')} {low.get('hz', '—')}Hz《{low.get('song', '—')}》",
-                    "caliber": "录音室专辑实测最低稳定音；稳定音门槛：时长≥0.15s、HNR≥5dB、强度≥中位−25dB，极值音本身≥0.2s",
-                    "date_range": f"数据生成 {vocal_date}",
-                    "source": "data/archive_vocal_albums.json",
-                    "evidence_level": "站内声学实测 · 稳定音口径",
-                    "limitation": "不得把最低稳定音当作未经限定的绝对极限；触达音与低音带读数不作能力依据。",
-                },
-                {
-                    "name": "音域跨度中位",
-                    "value": f"{vs.get('span_median_octaves', '—')} 个八度",
-                    "caliber": "逐曲音域跨度的中位数（statistics.median）",
-                    "date_range": f"数据生成 {vocal_date}",
-                    "source": "data/archive_vocal_albums.json",
-                    "evidence_level": "站内声学实测 · 录音室曲目",
-                    "limitation": "跨录音室/现场/他人主导舞台比较时须使用同管线同口径，并查看样本与检验结果。",
-                },
-            ],
+            "facts": [dict(name=x["note"],value=x["safe_text"],caliber=policy["positioning"],
+                date_range=policy["review_date"],source="data/acoustic_usable_v1.json",
+                evidence_level=x["grade"],limitation="短时事件不代表稳定音、音域极值或能力。")
+                for x in policy["allowed_claims"]],
         },
     ]
     for c in cards:

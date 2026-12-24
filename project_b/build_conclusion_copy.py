@@ -15,7 +15,7 @@ from datetime import date
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-SITE = Path(r"D:\wx409.github.io")
+SITE = Path(__file__).resolve().parents[1]
 D = SITE / "data"
 RAW = Path(r"E:\wx\论文素材_王晰作传\原始材料")
 OUT_MD = RAW / "结论成品_v1.md"
@@ -213,8 +213,17 @@ res = {"schema": 1, "generated_at": date.today().isoformat(),
        "facts": F, "conclusions": CONC, "banned_scan": {"banned": list(BANNED), "issues": issues},
        "note": "文案模板自动生成；平台相关表述一律「经验性认知（非官方）」；"
                "证据与禁忌随条携带，便于发布前核对。"}
+def public_copy(payload):
+    # Historic aggregates may remain in the private research notes only.
+    safe = dict(payload)
+    safe["facts"] = {k:v for k,v in payload["facts"].items() if k in
+        ("short_pct","q_pct","fp_pct","n_docs","n_sent","early_short","recent_short","early_n","recent_n")}
+    safe["conclusions"] = [x for x in payload["conclusions"] if x["key"]=="language"]
+    safe["note"] = "只保留语言材料。声学数据限用范围见 data/acoustic_usable_v1.json。"
+    return safe
+
 OUT_JS.parent.mkdir(parents=True, exist_ok=True)
-OUT_JS.write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
+OUT_JS.write_text(json.dumps(public_copy(res), ensure_ascii=False, indent=1), encoding="utf-8")
 
 L = ["# 结论成品 v1（结论 ＋ 三种可发文案 ＋ 出处 ＋ 禁忌）", "",
      f"> 生成日期 {date.today().isoformat()}｜共 {len(CONC)} 条结论｜数字全部由 `project_b/build_conclusion_copy.py` 现算。",

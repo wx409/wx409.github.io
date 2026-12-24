@@ -1,6 +1,6 @@
 {
  "schema": "fact_card/v1",
- "generated_at": "2026-12-24 02:14:00",
+ "generated_at": "2026-12-24 08:45:08",
  "cards": [
   {
    "key": "history",
@@ -63,31 +63,22 @@
    "eyebrow": "可引用事实卡 · Fact Card",
    "facts": [
     {
-     "name": "录音室实测规模",
-     "value": "72 首录音室曲目",
-     "caliber": "录音室专辑全量实测（现有素材范围）；人声分离 + 逐帧 F0 提取",
-     "date_range": "数据生成 2026-11-19",
-     "source": "data/archive_vocal_albums.json",
-     "evidence_level": "站内声学实测 · QQ音乐 320k → demucs htdemucs → YIN",
-     "limitation": "源为有损流媒体音源（非母带）；绝对频率存在测量误差；样本为已获取的录音室曲目，不等同于现场全部触达音。"
+     "name": "B1区低音触达候选",
+     "value": "在《多听有益》的 QQ 无损与官方 MV 两个版本的人声分离音轨中，均检测到约 61.5–61.9Hz（B1 区）的短时低音候选事件，单次持续约 0.31–0.34 秒。该结果列为低音触达候选，不列为已确认稳定音。现有检测尚未完成谐波结构和原始混音中的人声归属复核，因此不据此认定为已确认的最低演唱音。",
+     "caliber": "有限范围可用：仅收录短时音高候选事件及证据边界，不构成完整音域测定，不确认最低音、最高音、最高稳定音或现场音域极值。",
+     "date_range": "2026-12-20",
+     "source": "data/acoustic_usable_v1.json",
+     "evidence_level": "C+",
+     "limitation": "短时事件不代表稳定音、音域极值或能力。"
     },
     {
-     "name": "最低稳定音",
-     "value": "B1 61.5Hz《静止了的夜晚》",
-     "caliber": "录音室专辑实测最低稳定音；稳定音门槛：时长≥0.15s、HNR≥5dB、强度≥中位−25dB，极值音本身≥0.2s",
-     "date_range": "数据生成 2026-11-19",
-     "source": "data/archive_vocal_albums.json",
-     "evidence_level": "站内声学实测 · 稳定音口径",
-     "limitation": "不得把最低稳定音当作未经限定的绝对极限；触达音与低音带读数不作能力依据。"
-    },
-    {
-     "name": "音域跨度中位",
-     "value": "2.23 个八度",
-     "caliber": "逐曲音域跨度的中位数（statistics.median）",
-     "date_range": "数据生成 2026-11-19",
-     "source": "data/archive_vocal_albums.json",
-     "evidence_level": "站内声学实测 · 录音室曲目",
-     "limitation": "跨录音室/现场/他人主导舞台比较时须使用同管线同口径，并查看样本与检验结果。"
+     "name": "F5区短时高音候选",
+     "value": "《带着一颗好心去流浪》的人声分离音轨中，检测到约 F5 区的短时高音候选事件，中位频率约 703Hz，持续约 0.29 秒。该事件频率波动较大，目前仅作为高音候选记录，不列为已确认最高音或最高稳定音。",
+     "caliber": "有限范围可用：仅收录短时音高候选事件及证据边界，不构成完整音域测定，不确认最低音、最高音、最高稳定音或现场音域极值。",
+     "date_range": "2026-12-20",
+     "source": "data/acoustic_usable_v1.json",
+     "evidence_level": "C",
+     "limitation": "短时事件不代表稳定音、音域极值或能力。"
     }
    ],
    "updated_at": "2026-12-24"
