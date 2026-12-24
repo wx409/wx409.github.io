@@ -7,9 +7,9 @@ import re
 
 ROOT = Path(__file__).resolve().parent.parent
 BANNER = ('<div id="acoustic-review-20261220" style="margin:12px 0;padding:12px 16px;border:1px solid #d9a441;background:#fff8e6;color:#5a3b00;line-height:1.7">'
-          '<b>⚠️ 声学数据复核（2026-12-20）</b>：旧版 YIN 管线的录音室最低稳定音 B1、最高稳定音 F5 及跨度/稳定性/颤音等聚合指标已<b>暂停现行引用</b>；'
-          '《多听有益》约 B1（61.5–61.9Hz）仅列<b>低音触达候选</b>，不列为稳定音；旧《静止了的夜晚》《渔光曲》《知晓》B1 与厦门《跟着你到天边》B1 读数已撤回/否决。'
-          '现场低音极值暂停作能力依据。复核记录：<a href="data/acoustic_review_20261220.json">data/acoustic_review_20261220.json</a>。</div>')
+          '<b>⚠️ 声学数据复核（2026-12-20）</b>：旧版 YIN 管线的录音室低音/高音极值及跨度/稳定性/颤音等聚合指标已<b>暂停现行引用</b>；'
+          '现行仅保留《王晰声学数据可用版 v1.0（严格限用版）》的两项短时音高候选及其完整限定语（不列为稳定音、不确认最低/最高音或现场音域极值）。'
+          '复核记录：<a href="data/acoustic_review_20261220.json">data/acoustic_review_20261220.json</a>；现行入口：<a href="acoustic-v1.html">acoustic-v1.html</a>。</div>')
 
 REPL = [
     # headlines / meta
@@ -137,6 +137,8 @@ def main():
         t = p.read_text(encoding="utf-8")
         if "本页旧版声学数据已停止公开" in t:
             continue
+        if "WHY-STRICT-HISTORY" in t:
+            continue  # build_why.py 已直接输出历史统计/现行边界分离版；禁止旧止损横幅把旧读数词写回
         if pg not in PAGES and not any(k in t for k in ["61.5", "61.2", "706.0", "2.23", "3.41", "7.25", "9.25", "5.12", "1.86", "921"]):
             continue
         orig = t

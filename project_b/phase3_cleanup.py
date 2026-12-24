@@ -2,7 +2,7 @@
 """第三阶段 3A 公开页止损（幂等）：防自动重建把旧声学表/推论/摘要写回。
 在 deploy_all 末尾、audit_nav 之前运行。"""
 from pathlib import Path
-import re, json
+import html, re, json
 ROOT = Path(__file__).resolve().parent.parent
 
 def works():
@@ -20,6 +20,37 @@ def works():
     t=re.sub(r'<meta property="og:description" content="[^"]*">','<meta property="og:description" content="王晰作品目录与版本索引；旧版声学表已撤下，现行声学口径见严格限用版。">',t,count=1)
     p.write_text(t,encoding="utf-8")
 
+def _listen_section() -> str:
+    """旧版首页听赏区块的单一事实源：条数、L1/独立复听边界全部读自 listen_public.json。"""
+    d = json.loads((ROOT / "data/listen_public.json").read_text(encoding="utf-8"))
+    stats = d.get("stats") or {}
+    items = d.get("items") or []
+    n = int(stats.get("published_editorial_guides", len(items)))
+    ind = int(stats.get("independent_reviews", 0))
+    planned = int(stats.get("planned_total", 100))
+    labels = {"G001": "《歌颂》听变化", "G002": "《是你》听字", "G003": "《Come to Me》听轻重"}
+    hrefs = {"G001": "/listen-gesong.html", "G002": "/listen-shi-ni.html", "G003": "/listen-come-to-me.html"}
+    lead_items, links = [], []
+    for it in items:
+        gid = str(it.get("id") or "")
+        song = str(it.get("song") or "")
+        label = labels.get(gid, f"《{song}》")
+        href = hrefs.get(gid, f"/listen-{gid.lower()}.html")
+        lead_items.append(label)
+        links.append(f'<a href="{html.escape(href, quote=True)}">{html.escape(label)}</a>')
+    listed = "、".join(lead_items)
+    link_html = " ｜ ".join([f'<a href="/listen.html" style="font-weight:700">进入听赏栏目（{n} 条线索）→</a>'] + links + ['<a href="/acoustic-v1.html">v1.0 严格限用版</a>'])
+    return f'''<section id="listen-g001" style="margin:18px 0;padding:16px 18px;border:1px solid #e2bd6a;border-radius:12px;background:#fffaf0">
+<div style="font-size:13px;color:#7a5200;margin-bottom:6px">编辑听赏线索 · L1 · 非独立复听结论</div>
+<h2 style="margin:0 0 8px;font-size:22px">听王晰，从一句歌开始。</h2>
+<p style="margin:0 0 8px">{n} 条编辑听赏线索已上线：{html.escape(listed)}。来源可查、明确署名；这是编辑线索，不是本站独立复听结论，不提供未核对时间码，也不作声学或能力结论。</p>
+<p style="margin:0 0 10px;color:#6b7280;font-size:14px">计划收录 {planned} 个瞬间 ｜ 已发布 {n} 条编辑线索 ｜ 独立复听 {ind} 条</p>
+<p style="margin:0">{link_html}</p>
+</section>
+<p style="font-size:14px;color:#555">旧版声学专题数字、撤回读数推荐、旧聚合摘要已停止公开展示。想了解王晰，可以先去听；想核对声学证据，请看严格限用版。</p>
+'''
+
+
 def index():
     p=ROOT/"legacy-home.html"
     if not p.exists():
@@ -27,18 +58,24 @@ def index():
     t=p.read_text(encoding="utf-8")
     if "VNEXT-ROOT-ENTRY" in t[:1000]:
         return  # 根 index.html 受 VNext 生成器保护，不注入旧听赏/旧声学说明
-    section='''<section id="listen-g001" style="margin:18px 0;padding:16px 18px;border:1px solid #e2bd6a;border-radius:12px;background:#fffaf0">
-<div style="font-size:13px;color:#7a5200;margin-bottom:6px">编辑听赏线索 · L1 · 非独立复听结论</div>
-<h2 style="margin:0 0 8px;font-size:22px">听王晰，从一句歌开始。</h2>
-<p style="margin:0 0 8px">三条编辑听赏线索已上线：听变化《歌颂》、听字《是你》、听轻重《Come to Me》。来源可查、明确署名；这是编辑线索，不是本站独立复听结论，不提供未核对时间码，也不作声学或能力结论。</p>
-<p style="margin:0 0 10px;color:#6b7280;font-size:14px">计划收录 100 个瞬间 ｜ 已发布 3 条听赏线索 ｜ 独立复听 0 条</p>
-<p style="margin:0"><a href="/listen.html" style="font-weight:700">进入听赏栏目（3 条线索）→</a> ｜ <a href="/listen-gesong.html">《歌颂》听变化</a> ｜ <a href="/listen-shi-ni.html">《是你》听字</a> ｜ <a href="/listen-come-to-me.html">《Come to Me》听轻重</a> ｜ <a href="/acoustic-v1.html">v1.0 严格限用版</a></p>
-</section>
-<p style="font-size:14px;color:#555">旧版声学专题数字、撤回读数推荐、旧聚合摘要已停止公开展示。想了解王晰，可以先去听；想核对声学证据，请看严格限用版。</p>
-'''
+    section = _listen_section()
     a=t.find('<div style="background:#fffbe8;border-left:3px solid #d9c46a'); b=t.find('<h2>全站检索</h2>')
+    keep=''
     if a>=0 and b>a:
-        t=t[:a]+section+t[b:]
+        old_block=t[a:b]
+        for pat in [
+            r'<!-- TOUR-FACTS:START.*?<!-- TOUR-FACTS:END -->',
+            r'<!-- UPDATE-NOTE:START.*?<!-- UPDATE-NOTE:END -->',
+            r'<!-- LAST-UPDATED:START.*?<!-- LAST-UPDATED:END -->',
+            r'<!-- ESSAY-QUOTES-INDEX:START.*?<!-- ESSAY-QUOTES-INDEX:END -->',
+        ]:
+            m=re.search(pat,old_block,re.S)
+            if m: keep+=m.group(0)+'\n'
+    if a>=0 and b>a:
+        t=t[:a]+section+keep+t[b:]
+    elif 'id="listen-g001"' in t and b>=0:
+        # 已有旧版首页听赏区块：按当前 listen_public.json 原位刷新，保留其后注入块。
+        t=re.sub(r'<section id="listen-g001".*?</section>\s*(?:<p style="font-size:14px;color:#555">旧版声学专题数字.*?</p>\s*)?', lambda _m: section, t, count=1, flags=re.S)
     elif 'id="listen-g001"' not in t and b>=0:
         t=t[:b]+section+t[b:]
     # 若自动重建把旧内容写回在别处，去掉重复旧块
@@ -61,6 +98,8 @@ def index():
 
 def why():
     p=ROOT/"why.html"; t=p.read_text(encoding="utf-8")
+    if "WHY-STRICT-HISTORY" in t:
+        return  # build_why.py 已直接生成历史统计/现行边界分离版，避免旧正则再改写
     t=re.sub(r'<p><span class="tag">事实</span><b>低音主区.*?</p>\s*','',t,flags=re.S)
     t=re.sub(r'<p><span class="tag">事实</span><b>单曲跨度中位待重算.*?</p>\s*','',t,flags=re.S)
     t=t.replace("，出自《静止了的夜晚》；72 首录音室曲目全量实测。","；旧读数已撤回，具体曲目归属不再公开引用。")

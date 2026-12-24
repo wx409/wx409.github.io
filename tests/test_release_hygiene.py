@@ -9,12 +9,14 @@ Scans every changed .html/.json/.js/.xml/.txt against the real origin/main basel
   (pre-existing public contacts/embeds in baseline are not expanded/cleaned, only reported)
 """
 from __future__ import annotations
-import json, re, subprocess, sys
+import json, os, posixpath, re, subprocess, sys
 from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-BASE = "origin/main"
+# The comparison base is the candidate's real integration base, not a moving origin/main
+# (Dot maintains the QQ snapshot on main independently; those files are not part of this batch).
+BASE = os.environ.get("WX409_RELEASE_BASE", "origin/main")
 TEXT_EXTS = {".html", ".json", ".js", ".xml", ".txt"}
 FORBIDDEN_MEDIA_EXTS = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg", ".ico", ".avif", ".mp4", ".webm", ".mov", ".mp3", ".wav", ".flac", ".m4a", ".pdf", ".xlsx", ".docx", ".zip"}
 CHECKS = []
@@ -30,6 +32,10 @@ def git(*args):
 
 
 def main():
+    global BASE
+    mb = git("merge-base", "HEAD", "origin/main").stdout.strip()
+    if not os.environ.get("WX409_RELEASE_BASE") and mb:
+        BASE = mb
     # 1) Dongyan specific regression
     dj = json.loads((ROOT / "data/dongyan_projects.json").read_text("utf-8"))
     srcs = dj["projects"][0]["sources"]
@@ -128,9 +134,9 @@ def main():
             new_src = []
             for s in sorted(sw - sb):
                 clean = s.lstrip("/")
-                resolved = clean if s.startswith("/") else (Path(rel).parent / clean).as_posix()
+                resolved = clean if s.startswith("/") else posixpath.normpath((Path(rel).parent / clean).as_posix())
                 allowed_asset = bool(re.fullmatch(r"assets/[A-Za-z0-9_.-]+\.(?:js|css)", clean)) and git("cat-file", "-e", f"{BASE}:{clean}").returncode == 0
-                allowed_asset = allowed_asset or (resolved in {"vnext/assets/vnext.js", "vnext/data/vnext_data.js"} and (ROOT / resolved).exists())
+                allowed_asset = allowed_asset or (resolved in {"vnext/assets/vnext.js", "vnext/data/vnext_data.js", "vnext/data/topics_search.js"} and (ROOT / resolved).exists())
                 if not allowed_asset:
                     new_src.append(s)
             if new_src:
@@ -149,7 +155,8 @@ def main():
                 if wk - bk:
                     json_new.append({"file": rel, "new_sensitive_keys": sorted(wk - bk)[:10]})
 
-    chk("all changed HTML/JSON/JS/XML/TXT scanned", len(text_files) >= 200, f"changed={len(changed)} text_scanned={len(text_files)}")
+    expected_text = sorted(p for p in changed if Path(p).suffix.lower() in TEXT_EXTS)
+    chk("all changed HTML/JSON/JS/XML/TXT scanned", bool(expected_text) and sorted(text_files) == expected_text, f"changed={len(changed)} text_scanned={len(text_files)}")
     chk("zero machine paths in changed public text", not machine, machine[:4])
     chk("zero new private identifiers / emails in changed public text", not priv_new, priv_new[:5])
     chk("zero new @handles in changed public text", not handle_new, handle_new[:5])

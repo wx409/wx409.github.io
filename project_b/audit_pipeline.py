@@ -95,11 +95,20 @@ def main() -> int:
     for name in sorted(set(live) & set(reg_sched)):
         want, got = reg_sched[name], live[name]
         if want and got and Path(want).name != got:
+            sched = tasks[want].get("schedule") or {}
+            aliases = {Path(x).name for x in (sched.get("aliases") or [])}
+            actual_alias = sched.get("actual_script")
+            if actual_alias:
+                aliases.add(Path(actual_alias).name)
+            if got in aliases:
+                continue  # 真实命令链/别名：按登记表明确列出的实际脚本放行
             problems.append(f"计划任务 {name} 脚本不一致：登记表 {want} ≠ 实际 {got}")
     if not quiet:
         print(f"[3] 计划任务 {len(live)} 个｜登记表登记 {len(reg_sched)} 个")
 
-    missing = [s for s in tasks if not s.startswith(("menu:", "task:")) and not resolve(s)]
+    missing = [s for s in tasks if not s.startswith(("menu:", "task:")) and not resolve(s)
+               and not tasks[s].get("local_only")
+               and not (tasks[s].get("path") and Path(tasks[s]["path"]).is_file())]
     for s in sorted(missing):
         problems.append(f"登记表引用的脚本不存在：{s}")
     if not quiet:

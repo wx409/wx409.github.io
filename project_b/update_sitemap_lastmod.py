@@ -23,6 +23,8 @@ from urllib.parse import quote, unquote
 from xml.etree import ElementTree as ET
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import sitemap_policy  # noqa: E402
 SITEMAP = ROOT / "sitemap.xml"
 BASE = "https://wx409.github.io/"
 NS = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
@@ -88,6 +90,7 @@ def main() -> int:
         return 0
 
     text = io.open(SITEMAP, encoding="utf-8").read()
+    text, removed = sitemap_policy.clean_sitemap_xml(text, ROOT)
     tree = ET.fromstring(text)
     dates, dirty = build_date_map()
 
@@ -144,6 +147,9 @@ def main() -> int:
         loc = BASE + quote(page.name)
         if loc in have:
             continue
+        st = sitemap_policy.sitemap_entry_status(ROOT, loc)
+        if not st["eligible"]:
+            continue  # 2026-12-24：meta refresh 跳转 / canonical 非自指 / 缺 canonical 的页面不作为可索引页补登记
         rel = page.name
         lm = TODAY if rel in dirty else dates.get(rel, TODAY)
         entry = (f"  <url>\n    <loc>{loc}</loc>\n    <lastmod>{lm}</lastmod>\n"
@@ -152,7 +158,7 @@ def main() -> int:
         if not dry and not check:
             text = text.replace("</urlset>", entry + "</urlset>")
 
-    if (changed or added) and not dry and not check:
+    if (removed or changed or added) and not dry and not check:
         # 保持原始排版：按行回填（正则容忍 LF/CRLF 混排），最小化 diff
         for loc, old, new in changed:
             text = re.sub(
@@ -162,6 +168,10 @@ def main() -> int:
             )
         io.open(SITEMAP, "w", encoding="utf-8", newline="").write(text)
 
+    if removed:
+        print(f"[sitemap] 剔除 {len(removed)} 条不可索引/跳转/canonical 不自洽 URL：")
+        for r in removed:
+            print(f"  - {r['loc']} （{r['reason']}）")
     print(f"[sitemap] 共 {len(tree.findall('sm:url', NS))} 条 URL，本次回填 {len(changed)} 条")
     if added:
         print(f"[sitemap] 补登记遗漏页 {len(added)} 个：")
@@ -174,8 +184,11 @@ def main() -> int:
     if missing:
         print(f"  [警告] sitemap 指向但仓库内不存在：{', '.join(missing[:5])}")
 
-    if check and changed:
-        print(f"[sitemap] FAIL：{len(changed)} 条 lastmod 落后于 git 记录")
+    if check and (changed or removed):
+        if changed:
+            print(f"[sitemap] FAIL：{len(changed)} 条 lastmod 落后于 git 记录")
+        if removed:
+            print(f"[sitemap] FAIL：{len(removed)} 条不可索引/跳转/canonical 不自洽 URL 仍在 sitemap")
         return 1
     return 0
 

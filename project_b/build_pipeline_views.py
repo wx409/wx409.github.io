@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -47,12 +48,14 @@ def layer_of(t: dict) -> str:
 
 
 def gen_ps1(doc: dict) -> str:
+    from seed_pipeline_registry import resolve as resolve_script
     py = r"C:\Users\yezhe\AppData\Local\Programs\Python\Python310\python.exe"
     lines = [
         "# 自动生成：由 project_b/pipeline_registry.json 派生（勿手改；改登记表后重跑 build_pipeline_views.py）",
         f"# 生成时间：{datetime.now():%Y-%m-%d %H:%M}",
         "$ErrorActionPreference = 'Stop'",
         f"$py = '{py}'",
+        "$repoRoot = Split-Path -Parent $PSScriptRoot",
         "",
     ]
     seen = set()
@@ -62,19 +65,34 @@ def gen_ps1(doc: dict) -> str:
             continue
         seen.add(t.get("script"))
         path = t.get("path") or ""
+        if not path:
+            # 外部/私有路径未写入公开登记表；本机生成安装脚本时由本地解析器（已知私有目录/环境）解析
+            path = resolve_script(t.get("script") or "") or ""
+        if not path:
+            # .bat 包装任务/本地私有任务无 python 路径时不生成空 Argument 的无效任务项
+            continue
         name = sch["name"]
-        if "每晚增量" in path:
-            args = "-X utf8 \"%s\" %s" % (path, "--limit 6")
-        elif "prune_raw_archive" in path:
-            args = "-X utf8 \"%s\" --apply --keep-full-days 3" % path
-        elif "disk_hygiene" in path:
-            args = "-X utf8 \"%s\" --apply" % path
+        relative = bool(path and not re.match(r"(?i)^(?:[A-Z]:|\\\\)", path))
+        if relative:
+            # 新登记只保存仓库相对路径；生成安装脚本时在本地运行时解析到仓库根，不把用户名/机器路径写回公开 JSON。
+            lines += [
+                f"# --- {name} ---",
+                f"$scriptPath = Join-Path $repoRoot '{path}'",
+                "$a = New-ScheduledTaskAction -Execute $py -Argument ('-X utf8 \"' + $scriptPath + '\"') -WorkingDirectory (Split-Path -Parent $scriptPath)",
+            ]
         else:
-            args = "-X utf8 \"%s\"" % path
-        lines += [
-            f"# --- {name} ---",
-            f"$a = New-ScheduledTaskAction -Execute $py -Argument '{args}' -WorkingDirectory '{Path(path).parent if path else ROOT}'",
-        ]
+            if "每晚增量" in path:
+                args = "-X utf8 \"%s\" %s" % (path, "--limit 6")
+            elif "prune_raw_archive" in path:
+                args = "-X utf8 \"%s\" --apply --keep-full-days 3" % path
+            elif "disk_hygiene" in path:
+                args = "-X utf8 \"%s\" --apply" % path
+            else:
+                args = "-X utf8 \"%s\"" % path
+            lines += [
+                f"# --- {name} ---",
+                f"$a = New-ScheduledTaskAction -Execute $py -Argument '{args}' -WorkingDirectory '{Path(path).parent if path else ROOT}'",
+            ]
         if name == "wx409_vocal_nightly":
             lines.append("$t = New-ScheduledTaskTrigger -Daily -At 22:00")
             lines.append("$s = New-ScheduledTaskSettingsSet -StartWhenAvailable -ExecutionTimeLimit (New-TimeSpan -Hours 1) -MultipleInstances IgnoreNew")

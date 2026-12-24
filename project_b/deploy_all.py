@@ -171,7 +171,6 @@ STEPS = [
     (ROOT / "project_b" / "inject_analytics.py", "按 data/analytics.json 注入 GoatCounter（未配置则跳过）", False),
     (ROOT / "project_b" / "apply_site_url.py", "生成后单点收口：历史域名统一为 SITE_URL（换域改一处）", True),
     (ROOT / "project_b" / "audit_git_sync.py", "origin 同步巡检（落后即 push 并复查，仍不一致红灯）", True),
-    (ROOT / "project_b" / "update_sitemap_lastmod.py", "sitemap.xml lastmod 按 git 自动回填（禁手写日期）", True),
     (ROOT / "project_b" / "update_site_url_list.py", "网页列表 Excel 同步（新增/未入 sitemap）", False),
     (ROOT / "project_b" / "redact_local_paths.py", "公开文件本机路径净化（notifications/calibers/essay_quotes）", True),
     (ROOT / "project_b" / "build_fact_cards.py", "Fact Card 数据派生（3 个代表页，数字全部来自 JSON）", True),
@@ -186,6 +185,7 @@ STEPS = [
     (ROOT / "project_b" / "phase3_cleanup.py", "第三阶段3A：自动重建后清回旧声学表/推论/llms摘要（幂等）", True),
     (ROOT / "project_b" / "quarantine_legacy_acoustic_pages.py", "P0 终检复跑：所有生成器之后再隔离旧声学页（防止 voice.html 回退）", True),
     (ROOT / "project_b" / "build_vnext.py", "VNext 新版资料馆：根入口 + 受保护 /vnext/ + sitemap/llms/robots（生产数据动态生成）", True),
+    (ROOT / "project_b" / "update_sitemap_lastmod.py", "sitemap.xml 终态：剔除 noindex/跳转/非自指 canonical 后按真实 git/工作区回填 lastmod", True),
     (ROOT / "project_b" / "audit_vnext_public.py", "VNext 公开产物扫描（机器路径/私有账号/未授权图片/内嵌/规范链接）", True),
     (ROOT / "project_b" / "audit_nav.py", "导航与内链审计（孤儿页=0 把关）", False),
     (ROOT / "project_b" / "audit_jsonld.py", "结构化数据审计（JSON-LD 语法/必备类型/纪律用词）", False),
@@ -211,107 +211,161 @@ COMMIT_MSG = "自动部署: 数据更新 ({ts})"
 
 # IndexNow：部署后通知 Bing/Yandex 即时抓取（key 为公开验证文件，协议要求公开）
 INDEXNOW_KEY_FILE = ROOT / "e3f1a2b4c5d6e7f8a9b0c1d2e3f4a5b6.txt"
-INDEXNOW_URLS = [
-    # 枢纽页：只提交页面 URL；sitemap.xml 只放 Bing Sitemaps，不走 IndexNow
-    "https://wx409.github.io/",
-    "https://wx409.github.io/feed.xml",
-    "https://wx409.github.io/entity_index.json",
-    # 对外主入口（精简版 7 页，2026-09-13 瘦身 2.0）
-    "https://wx409.github.io/index.html",
-    "https://wx409.github.io/works.html",
-    "https://wx409.github.io/live.html",
-    "https://wx409.github.io/vocal.html",
-    "https://wx409.github.io/history.html",
-    "https://wx409.github.io/research.html",
-    "https://wx409.github.io/community.html",
-    # 完整档案页：**不占主导航位，但仍要被抓取与收录**（2026-09-13 晚更正 → 恢复推送）
-    "https://wx409.github.io/live-reviews.html",
-    "https://wx409.github.io/discography.html",
-    "https://wx409.github.io/songs.html",
-    "https://wx409.github.io/timeline.html",
-    "https://wx409.github.io/data-timeline.html",
-    "https://wx409.github.io/story.html",
-    "https://wx409.github.io/stories/story-hui-guangzhou-2026.html",
-    "https://wx409.github.io/notifications.html",
-    "https://wx409.github.io/voice.html",
-    "https://wx409.github.io/stage.html",
-    "https://wx409.github.io/skill.html",
-    "https://wx409.github.io/academic.html",
-    "https://wx409.github.io/qa.html",
-    "https://wx409.github.io/jazz.html",
-    "https://wx409.github.io/gallery.html",
-    "https://wx409.github.io/city-guides.html",
-    "https://wx409.github.io/submit.html",
-    "https://wx409.github.io/search.html",
-    "https://wx409.github.io/about.html",
-    "https://wx409.github.io/live/",
-    "https://wx409.github.io/live/setlists.html",
-    "https://wx409.github.io/culture/",
-    "https://wx409.github.io/map/",
-    "https://wx409.github.io/dashboard/",
-    "https://wx409.github.io/tavern/",
-    "https://wx409.github.io/data/music-index.html",
-    "https://wx409.github.io/songs-shows.html",
-    "https://wx409.github.io/jazz.html",
-    "https://wx409.github.io/data/calibers.md",
-    "https://wx409.github.io/data/kb/kb_digest.md",
-    # 刻意不推送：archive-index.html（完整档案索引，私密页）、kb-semantic.html（noindex）、debate/（实验区）
-]
+# 2026-12-24：撤销静态 INDEXNOW_URLS/HUB_URLS 清单；目标一律由最终可索引自指 canonical HTML 动态派生。
 
 
 def indexnow_targets() -> list[str]:
-    """推送目标 = 手写枢纽页 ∪ sitemap.xml（单一事实源，新增页面自动被推送，避免清单漂移）。"""
-    import re
+    """可提交目标 = 最终 sitemap 中可索引、自指 canonical 的 HTML canonical URL（不含旧跳转/noindex/XML/静态旧清单）。"""
     try:
+        sys.path.insert(0, str(ROOT / "project_b"))
+        import sitemap_policy
         xml = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
-        return sorted(set(INDEXNOW_URLS) | set(re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", xml)))
+        return sitemap_policy.sitemap_eligible_html_urls(ROOT, xml)
     except Exception as e:
-        print(f"[IndexNow] sitemap 读取失败，仅用枢纽页: {str(e)[:60]}")
-        return list(INDEXNOW_URLS)
+        print(f"[IndexNow] sitemap 读取失败，跳过推送目标: {str(e)[:60]}")
+        return []
 
 
 INDEXNOW_MARK = ROOT / "temp" / "indexnow_last_sha.txt"
-HUB_URLS = ("https://wx409.github.io/", "https://wx409.github.io/index.html",
-            "https://wx409.github.io/feed.xml")
 
 
-def indexnow_changed_targets() -> list[str]:
-    """只提交**本次提交改动过的页面** + 四个枢纽页。
+def _git_raw(args: list[str], cwd=None):
+    return subprocess.run(["git", "-c", "core.quotepath=false", *args], cwd=str(cwd or ROOT),
+                          capture_output=True)
 
-    2026-12-01 改：旧实现每次部署把 sitemap 全量（244 条）逐条 GET，
-    一天十来次部署 = 每天提交 2000–4000 条，Bing 后台显示「Submitted 10 万+」，
-    但索引只有 88 页——重复提交稀释抓取预算。改为「变更集 + 枢纽页」。
-    """
-    import subprocess
-    urls = set(HUB_URLS)
-    last = ""
-    if INDEXNOW_MARK.exists():
-        last = INDEXNOW_MARK.read_text(encoding="utf-8").strip()
+
+def _git_text(args: list[str]) -> str:
+    r = _git_raw(args)
+    if r.returncode != 0:
+        raise RuntimeError((r.stderr or b"").decode("utf-8", "replace")[:200] or "git 失败")
+    return r.stdout.decode("utf-8", "replace").strip()
+
+
+def git_changed_files(last: str, head: str) -> list[str]:
+    """已提交版本差异（-z 处理中文/特殊字符；非零退出必须抛出，不能当作空变更/全量回退）。"""
+    r = _git_raw(["diff", "--name-only", "-z", f"{last}..{head}"])
+    if r.returncode != 0:
+        raise RuntimeError((r.stderr or b"").decode("utf-8", "replace")[:200] or f"git diff 退出码 {r.returncode}")
+    return [x.decode("utf-8", "replace") for x in r.stdout.split(b"\0") if x]
+
+
+def _read_indexnow_mark() -> str:
     try:
-        head = timed(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True,
-                              text=True, encoding="utf-8").stdout.strip()
-        if last and head and last != head:
-            r = timed(["git", "diff", "--name-only", f"{last}..{head}"], cwd=ROOT,
-                               capture_output=True, text=True, encoding="utf-8")
-            for f in (r.stdout or "").splitlines():
-                f = f.strip()
-                if not f.endswith(".html"):
-                    continue
-                if f.startswith(("project_b/", "docs/", "tools/", "temp/")):
-                    continue
-                url = "https://wx409.github.io/" + f.replace("index.html", "")
-                urls.add(url)
-        if head:
-            INDEXNOW_MARK.parent.mkdir(parents=True, exist_ok=True)
-            INDEXNOW_MARK.write_text(head, encoding="utf-8")
+        return INDEXNOW_MARK.read_text(encoding="utf-8").strip() if INDEXNOW_MARK.exists() else ""
+    except OSError:
+        return ""
+
+
+def _atomic_write_indexnow_mark(head: str) -> None:
+    """仅成功 POST(200/202) 且发布版本验证成功后才调用：同目录临时文件 + fsync + os.replace。"""
+    import tempfile
+    INDEXNOW_MARK.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(prefix=".indexnow_mark_", dir=str(INDEXNOW_MARK.parent))
+    tmp_p = Path(tmp)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8", newline="") as f:
+            f.write(head)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tmp_p, INDEXNOW_MARK)
+    finally:
+        try:
+            if tmp_p.exists():
+                tmp_p.unlink()
+        except OSError:
+            pass
+
+
+def _release_is_published(head: str) -> bool:
+    """发布版本校验：origin/main == HEAD 且没有未提交 tracked 改动（防止通知/推进未上线版本）。"""
+    try:
+        pub = _git_text(["rev-parse", "origin/main"])
+        if not head or pub != head:
+            print(f"[IndexNow] 发布版本校验失败：origin/main={pub[:10]} ≠ HEAD={head[:10]}，不通知、不推进 marker")
+            return False
+        r = _git_raw(["status", "--porcelain", "-z", "--untracked-files=no"])
+        if r.returncode != 0:
+            print("[IndexNow] 发布版本校验失败：git status 非零，保留旧 marker")
+            return False
+        if r.stdout.strip(b"\0\r\n "):
+            print("[IndexNow] 发布版本校验失败：工作区仍有未发布的 tracked 改动，不通知、不推进 marker")
+            return False
+        return True
     except Exception as e:
-        print(f"[IndexNow] 变更集计算失败，退回全量: {str(e)[:80]}")
-        return indexnow_targets()
-    return sorted(urls)
+        print(f"[IndexNow] 发布版本校验失败：{str(e)[:120]}")
+        return False
 
 
-def notify_indexnow() -> bool:
-    """通过 IndexNow **批量 POST** 通知（一次请求覆盖全部 URL）。"""
+def _pending_indexnow_urls(head: str, last: str, changed_files=None):
+    """返回 (urls, error)。不写 marker；所有失败保留旧 marker 供下次重试。"""
+    sys.path.insert(0, str(ROOT / "project_b"))
+    import sitemap_policy
+    if changed_files is not None:
+        files = list(changed_files)
+    else:
+        if not last:
+            return [], "missing_marker"
+        if not head:
+            return [], "no_head"
+        if last == head:
+            return [], "no_new_commit"
+        try:
+            files = git_changed_files(last, head)
+        except Exception as e:
+            return [], f"diff_failed: {e}"
+    try:
+        allowed = sitemap_policy.sitemap_eligible_html_urls(
+            ROOT, (ROOT / "sitemap.xml").read_text(encoding="utf-8", errors="ignore"))
+    except Exception as e:
+        return [], f"sitemap_failed: {e}"
+    try:
+        urls = sitemap_policy.indexnow_changed_urls(ROOT, files, allowed_urls=allowed)
+    except Exception as e:
+        return [], f"filter_failed: {e}"
+    return sorted(set(urls)), None
+
+
+def indexnow_changed_targets(changed_files=None, update_mark: bool = True) -> list[str]:
+    """只读候选计算：本次变更 ∩ 最终合法 canonical sitemap；**绝不写 marker**（marker 仅由成功 POST 后推进）。
+
+    update_mark 仅为旧调用签名兼容而保留，已忽略；所有失败返回空列表且不动旧 marker。
+    """
+    try:
+        head = _git_text(["rev-parse", "HEAD"])
+    except Exception as e:
+        print(f"[IndexNow] 读取 HEAD 失败，保留旧 marker: {str(e)[:80]}")
+        return []
+    last = _read_indexnow_mark()
+    urls, err = _pending_indexnow_urls(head, last, changed_files)
+    if err:
+        msg = {
+            "missing_marker": "首次缺少成功基线 marker，明示不盲发/不写 marker",
+            "no_head": "无有效 HEAD，不通知/不推进 marker",
+            "no_new_commit": "HEAD 未推进，无可证明的实际变更，不提交固定枢纽",
+        }.get(err, f"变更集/候选计算失败（保留旧 marker，禁止退回全量）: {err}")
+        print("[IndexNow]", msg)
+        return []
+    return urls
+
+
+def _indexnow_post(urls: list[str], key: str, key_location: str):
+    import json as _json
+    import urllib.request as _ur
+    body = _json.dumps({"host": "wx409.github.io", "key": key, "keyLocation": key_location,
+                        "urlList": urls}).encode("utf-8")
+    req = _ur.Request("https://api.indexnow.org/indexnow", data=body,
+                      headers={"Content-Type": "application/json; charset=utf-8"}, method="POST")
+    try:
+        with _ur.urlopen(req, timeout=30) as resp:
+            status = getattr(resp, "status", None)
+            ok = status in (200, 202)
+            return ok, f"HTTP {status}"
+    except Exception as e:
+        return False, f"{type(e).__name__}: {str(e)[:120]}"
+
+
+def notify_indexnow(post_fn=None, published_fn=None) -> bool:
+    """IndexNow 批量 POST：仅在发布版本已成功、URL 为实际变更合格 canonical 时提交；200/202 后才原子推进 marker。"""
     if os.environ.get("WX409_NO_NOTIFY") == "1":
         print("[NO-NOTIFY] 禁通知模式：跳过 IndexNow 通知。")
         return True
@@ -319,25 +373,49 @@ def notify_indexnow() -> bool:
         print("[IndexNow] key 文件缺失，跳过")
         return False
     key = INDEXNOW_KEY_FILE.read_text(encoding="utf-8").strip()
-    import json as _json
-    import urllib.request as _ur
-    urls = indexnow_changed_targets()
-    body = _json.dumps({
-        "host": "wx409.github.io",
-        "key": key,
-        "keyLocation": f"https://wx409.github.io/{INDEXNOW_KEY_FILE.name}",
-        "urlList": urls,
-    }).encode("utf-8")
-    req = _ur.Request("https://api.indexnow.org/indexnow", data=body,
-                      headers={"Content-Type": "application/json; charset=utf-8"}, method="POST")
+    key_location = f"https://wx409.github.io/{INDEXNOW_KEY_FILE.name}"
     try:
-        with _ur.urlopen(req, timeout=30) as resp:
-            ok = resp.status in (200, 202)
-        print(f"[IndexNow] 批量提交 {len(urls)} 条 -> {'已接收' if ok else '被拒'}")
-        return ok
+        head = _git_text(["rev-parse", "HEAD"])
     except Exception as e:
-        print(f"[IndexNow] 批量提交失败: {str(e)[:100]}")
+        print(f"[IndexNow] 读取 HEAD 失败，保留旧 marker: {str(e)[:80]}")
         return False
+    last = _read_indexnow_mark()
+    if not last:
+        print("[IndexNow] 首次缺少成功基线 marker：拒绝盲发/全量提交，不写 marker；待确认基线策略后再启用")
+        return False
+    published = published_fn(head) if published_fn is not None else _release_is_published(head)
+    if not published:
+        print("[IndexNow] 发布版本尚未成功，不发送 POST，保留旧 marker")
+        return False
+    urls, err = _pending_indexnow_urls(head, last, None)
+    if err:
+        if err == "no_new_commit":
+            print("[IndexNow] HEAD 未推进，无可证明的实际变更，跳过（marker 不变）")
+            return True
+        print(f"[IndexNow] 候选/差异失败，保留旧 marker（禁止退回全量）: {err}")
+        return False
+    if not urls:
+        print("[IndexNow] 本次无可提交的实际变更合格 canonical URL，跳过（marker 不变）")
+        return True
+    post = post_fn or _indexnow_post
+    ok, detail = post(urls, key, key_location)
+    if not ok:
+        print(f"[IndexNow] 批量提交 {len(urls)} 条失败（{detail}）；保留旧 marker，下次按差异重试，不回退全量")
+        return False
+    published2 = published_fn(head) if published_fn is not None else _release_is_published(head)
+    if not published2:
+        print("[IndexNow] POST 已接收但对应发布版本校验未通过；不推进 marker，下次重试")
+        return False
+    if _read_indexnow_mark() != last:
+        print("[IndexNow] POST 已接收但 marker 在请求期间已被并发修改；不覆盖新 marker，保留待核对")
+        return False
+    try:
+        _atomic_write_indexnow_mark(head)
+    except Exception as e:
+        print(f"[IndexNow] POST 已接收但 marker 原子写入失败，保留旧 marker 供下次重试: {str(e)[:120]}")
+        return False
+    print(f"[IndexNow] 批量提交 {len(urls)} 条 -> 已接收（{detail}），marker 已推进到 {head[:10]}")
+    return True
 
 
 def run(script, desc: str, critical: bool, extra: list[str] | None = None) -> bool:

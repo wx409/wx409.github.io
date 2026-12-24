@@ -13,6 +13,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 import subprocess
 import sys
@@ -35,7 +36,13 @@ SEARCH = [
     Path(r"E:\wx\私有工具\xhs_proxy"), Path(r"E:\wx\wx_textmine"), Path(r"E:\wx\私有工具"),
 ]
 SCRIPT_RE = re.compile(r"^[\w\u4e00-\u9fa5\-]+\.py$")
+MACHINE_PATH_RE = re.compile(r"(?i)(?<![A-Za-z0-9+/])(?:[A-Za-z]:[\\/]+[^\s，,；;。<>\"']*|\\\\[A-Za-z0-9_.-]+\\[^\s，,；;。<>\"']*)")
 _RECURSIVE: dict[str, str] = {}
+
+
+def redact_machine_paths(text: str) -> str:
+    """标题/备注等公开文本不落本机绝对路径（包括操作中心菜单标题中顺带的盘符路径）。"""
+    return MACHINE_PATH_RE.sub("（本机路径不公开）", text or "")
 
 
 def _recursive_index() -> dict[str, str]:
@@ -51,7 +58,11 @@ def resolve(name: str) -> str:
     if not SCRIPT_RE.match(name):
         return ""
     rel = name.lstrip("_")
-    for d in SEARCH:
+    search = list(SEARCH)
+    for extra in os.environ.get("WX409_LOCAL_PATH_SEARCH", "").split(os.pathsep):
+        if extra.strip():
+            search.insert(0, Path(extra.strip()))
+    for d in search:
         for cand in (d / name, d / rel):
             if cand.exists():
                 return str(cand)
@@ -118,14 +129,38 @@ def scheduled() -> list[dict]:
 
 def main() -> int:
     hand = {}
+    old_full: dict[str, dict] = {}
     if OUT.exists():
         try:
             old = json.loads(OUT.read_text(encoding="utf-8"))
+            old_full = {t.get("script") or t.get("id"): t for t in old.get("tasks", [])}
             hand = {t.get("script") or t.get("id"): {k: v for k, v in t.items()
-                                                    if k in ("origin", "layer", "retire", "notes")}
+                                                    if k in ("origin", "layer", "retire", "notes", "local_only")}
                     for t in old.get("tasks", [])}
         except Exception:
             hand = {}
+
+    def schedule_entry(t: dict, target: str, name: str) -> dict:
+        """新登记只写任务名/脚本/排期；历史已登记任务的 cmd 原样保留，避免扩大本机路径/参数曝露。"""
+        old_sch = (old_full.get(target) or {}).get("schedule") or {}
+        sch = {"name": name, "script": t.get("script", ""), "next": t.get("next", ""),
+               "type": t.get("schedule_type", ""), "start": t.get("start", "")}
+        if old_sch.get("name") == name:
+            for k in ("actual_script", "aliases", "notes"):
+                if k in old_sch:
+                    sch[k] = old_sch[k]
+        return sch
+
+    def public_path(resolved: str, old_path: str) -> str:
+        """仓库内路径统一写仓库相对路径；外部/本地私有路径不写入公开登记表。"""
+        if resolved:
+            try:
+                return Path(resolved).resolve().relative_to(ROOT.resolve()).as_posix()
+            except Exception:
+                pass
+        if old_path and not re.match(r"(?i)^(?:[A-Z]:|\\\\)", old_path) and (ROOT / old_path).exists():
+            return old_path.replace("\\", "/")
+        return ""
 
     reg: dict[str, dict] = {}
     for s in deploy_steps():
@@ -137,13 +172,18 @@ def main() -> int:
         scripts = labels.get(lab or "", [])
         key = scripts[0] if scripts else f"menu:{num}"
         e = reg.setdefault(key, {"script": key})
-        e.update({"menu": num, "title": title, "menu_label": lab})
+        e.update({"menu": num, "title": redact_machine_paths(title), "menu_label": lab})
     sched = scheduled()
+    old_by_sched = {((t.get("schedule") or {}).get("name")): k for k, t in old_full.items() if t.get("schedule")}
+    seen_sched_names = set()
     for t in sched:
-        key = t["script"] or f"task:{t['name']}"
+        if t["name"] in seen_sched_names:
+            continue
+        seen_sched_names.add(t["name"])
+        # 同名历史计划任务保留历史条目（同一脚本可承担多个任务，避免后登记覆盖先登记）
+        key = old_by_sched.get(t["name"]) or t["script"] or f"task:{t['name']}"
         e = reg.setdefault(key, {"script": key})
-        e.update({"schedule": {"name": t["name"], "script": t["script"], "cmd": t["cmd"],
-                               "next": t["next"], "type": t["schedule_type"], "start": t["start"]}})
+        e.update({"schedule": schedule_entry(t, key, t["name"])})
 
     # 计划任务的脚本可能是 .bat 包装（run_*.bat），此时上面拿不到 .py 名：
     # 按 wrapper 名做**显式映射**（避免被误认成 task:<name> 孤儿条目）。
@@ -156,16 +196,20 @@ def main() -> int:
         if not sch or target.startswith("task:"):
             continue
         e = reg.setdefault(target, {"script": target})
-        e.update({"script": target, "schedule": {"name": name, "script": target, "cmd": sch["cmd"],
-                                                 "next": sch["next"], "type": sch["schedule_type"],
-                                                 "start": sch["start"]}})
+        e.update({"script": target, "schedule": schedule_entry({"script": target, "next": sch["next"],
+                                                                "schedule_type": sch["schedule_type"],
+                                                                "start": sch["start"]}, target, name)})
         if stale:
             e.setdefault("notes", "由 .bat 包装的计划任务映射回脚本（%s）" % name)
 
     for k, e in reg.items():
         e.setdefault("in_deploy", False)
-        e["path"] = resolve(e["script"]) or e.get("path", "")
+        old_path = (old_full.get(k) or {}).get("path", "")
+        e["path"] = public_path(resolve(e["script"]) or old_path, old_path)
         e.update(hand.get(k, {}))
+        for field in ("title", "notes", "deploy_desc"):
+            if isinstance(e.get(field), str):
+                e[field] = redact_machine_paths(e[field])
 
     doc = {
         "schema": 1,
@@ -173,6 +217,7 @@ def main() -> int:
         "model": "派生 + 校验：seed 本表 ← 三处现状；audit_pipeline.py 四处比对；build_pipeline_views.py 生成视图",
         "sources": {"menu_items": len(menu), "dispatch": len(disp),
                     "deploy_steps": len(deploy_steps()), "scheduled_tasks": len(scheduled())},
+        "path_policy": "历史任务登记条目、菜单号、部署标记与计划任务名保留；仓库内脚本使用仓库相对路径；本机外部/私有脚本与计划任务命令、参数、凭据不写入公开登记表。",
         "tasks": sorted(reg.values(), key=lambda x: (x.get("menu") or 9999, x.get("script") or "")),
     }
     OUT.write_text(json.dumps(doc, ensure_ascii=False, indent=1), encoding="utf-8")

@@ -267,9 +267,20 @@
       if (g.id === 'G007') return; // already from PR guide node
       items.push({ cat: '听赏', type: 'guide', title: g.id + ' · ' + g.song, text: [g.prompt, g.public_label, g.source_type, g.playback_note].filter(Boolean).join(' '), link: 'works.html#listen', badge: g.level || 'L1' });
     });
+    var topicData = (D && D.topics) || window.VNEXT_TOPICS || null;
+    if (topicData && topicData.topics) {
+      topicData.topics.forEach(function (t) {
+        var parts = [];
+        (t.sections || []).forEach(function (s) {
+          parts.push(s.heading);
+          (s.paragraphs || []).forEach(function (p) { parts.push(p.text); });
+        });
+        items.push({ cat: '专题', type: 'topic', title: t.title, text: [t.question, t.summary, t.lead, parts.join(' ')].filter(Boolean).join(' '), link: 'topics/' + t.id + '.html', badge: '音乐专题' });
+      });
+    }
     var input = $('#searchInput'), root = $('#searchResults'), statusEl = $('#searchStatus'), chipsRoot = $('#searchChips'), filterRoot = $('#searchFilters');
     var state = { q: '', cat: '全部' };
-    var cats = ['全部', '作品', '舞台', '年表', '观众', '媒体', '专业', '听赏', '其他'];
+    var cats = ['全部', '作品', '舞台', '年表', '观众', '媒体', '专业', '听赏', '专题', '其他'];
     var EV_CN = { catalog: '曲目目录', registry: '年表登记', completed_record: '档案明载已举办', reported_performance: '公开报道', setlist: '歌单登记', single: '观众单源', media: '媒体视角', L1: 'L1 选题参考', editorial: '编辑分组', other: '其他演出', '进行中': '进行中' };
     function norm(s) { return String(s || '').toLowerCase(); }
     function highlight(text, terms) {
@@ -281,7 +292,7 @@
       } catch (e) { return s; }
     }
     function renderChips() {
-      chipsRoot.innerHTML = '<span>试试：</span>' + ['花儿为什么这样红', '六巡', '2026 广州', '重游往昔', '微光之名', '哑光', '新华网', '姚峰', '收官'].map(function (q) { return '<button type="button" class="chip" data-q="' + esc(q) + '">' + esc(q) + '</button>'; }).join('');
+      chipsRoot.innerHTML = '<span>试试：</span>' + ['花儿为什么这样红', '六巡', '2026 广州', '重游往昔', '微光之名', '哑光', '音乐专题', '古诗词', '低音', '新华网', '姚峰', '收官'].map(function (q) { return '<button type="button" class="chip" data-q="' + esc(q) + '">' + esc(q) + '</button>'; }).join('');
       filterRoot.innerHTML = cats.map(function (c) { return '<button type="button" class="filter-btn" data-cat="' + esc(c) + '" aria-pressed="' + (c === state.cat ? 'true' : 'false') + '">' + esc(c) + '</button>'; }).join('');
     }
     function render() {

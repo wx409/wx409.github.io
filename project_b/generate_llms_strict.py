@@ -222,7 +222,7 @@ def render() -> str:
     add(f"2. **《带着一颗好心去流浪》F5区短时高音候选（中位约 {a['f5_hz']}，持续约 {a['f5_dur']}）**：{a['f5_safe']} 边界：仅作短时高音候选（待复核），**不列为已确认最高音或最高稳定音**。")
     add("")
     add("- **旧 YIN 结论已撤回/暂停现行引用**：旧 YIN 管线的录音室极值、现场能力结论、跨度/稳定性/颤音等聚合指标，以及旧现场音域读数/聚合均不属现行可引用口径；旧数据文件（如 data/archive_vocal_albums.json、data/archive_stage.json、data/archive_context_compare.json、data/archive_crosscheck.json）与旧声学页仅作历史存档，**不得作为现行事实、标题或能力依据**。")
-    add("- **历史统计 p 值**（如旧版专辑/舞台分布比较）只属于历史分布比较记录，不是现行声学能力依据，也不证明能力等同；如与 v1.0 严格限用版冲突，一律以 v1.0 为准。历史统计仅指向存档入口 `data/statistical_claims.json`，本文件不作为可引用结论。")
+    add("- **历史统计 p 值（仅历史存档，非现行声学能力依据）**：旧版专辑/舞台分布比较只属于历史分布比较记录，不用于现行能力、排名或音域结论，也不证明能力等同；不显著不等于两组完全相同，未作等效性检验。历史数字只保存在 [统计主记录](https://wx409.github.io/data/statistical_claims.json)、[版本历史](https://wx409.github.io/data/statistical_value_history.json)、[勘误](https://wx409.github.io/data/statistical_errata.json) 与 [历史统计说明页](https://wx409.github.io/why.html#historical-statistics)；本文件不列、不引用其 p 值，不作为可引用结论。如与 v1.0 严格限用版冲突，一律以 v1.0 为准。")
     add("- 声学引用前必须回查 `data/acoustic_usable_v1.json` 与 `acoustic-v1.html`；不要引用旧模板、旧摘要或未复核的音频/曲谱/听感作能力结论。")
     add("")
     add("## 三级读数制度（历史方法说明）")

@@ -1,12 +1,12 @@
 {
  "schema": 1,
- "generated_at": "2026-11-27 08:00",
+ "generated_at": "2026-12-24 18:01",
  "model": "派生 + 校验：seed 本表 ← 三处现状；audit_pipeline.py 四处比对；build_pipeline_views.py 生成视图",
  "sources": {
-  "menu_items": 265,
-  "dispatch": 265,
-  "deploy_steps": 121,
-  "scheduled_tasks": 46
+  "menu_items": 271,
+  "dispatch": 271,
+  "deploy_steps": 150,
+  "scheduled_tasks": 61
  },
  "tasks": [
   {
@@ -15,7 +15,7 @@
    "title": "仅重建今日页（today.html）",
    "menu_label": "wb_studio",
    "in_deploy": false,
-   "path": "E:\\wx\\私有工具\\weibo_proxy\\weibo_proxy_studio.py"
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
   },
   {
    "script": "weibo_proxy.py",
@@ -23,7 +23,7 @@
    "title": "今日 watchdog（检查是否更新，失败补跑）",
    "menu_label": "wb_novideo",
    "in_deploy": false,
-   "path": "E:\\wx\\私有工具\\weibo_proxy\\weibo_proxy.py"
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
   },
   {
    "script": "run_weibo_snapshot.py",
@@ -31,7 +31,7 @@
    "title": "打开本地每日小作文目录",
    "menu_label": "wb_snapshot",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\run_weibo_snapshot.py"
+   "path": "project_b/run_weibo_snapshot.py"
   },
   {
    "script": "sync_weibo_cookie.py",
@@ -39,7 +39,7 @@
    "title": "沉响 10-10 块级",
    "menu_label": "wb_cookie_sync",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\tools\\sync_weibo_cookie.py"
+   "path": "tools/sync_weibo_cookie.py"
   },
   {
    "script": "fetch_xhs_user.py",
@@ -47,7 +47,7 @@
    "title": "沉响同曲跨夜",
    "menu_label": "xhs_user_full",
    "in_deploy": false,
-   "path": "E:\\wx\\私有工具\\xhs_proxy\\fetch_xhs_user.py"
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
   },
   {
    "script": "fetch_xhs_links.py",
@@ -55,7 +55,7 @@
    "title": "采集链路自检",
    "menu_label": "xhs_links_novideo",
    "in_deploy": false,
-   "path": "E:\\wx\\私有工具\\xhs_proxy\\fetch_xhs_links.py"
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
   },
   {
    "script": "run_xhs_rebuild.py",
@@ -63,7 +63,7 @@
    "title": "小红书 summary 重建",
    "menu_label": "xhs_rebuild",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\run_xhs_rebuild.py"
+   "path": "project_b/run_xhs_rebuild.py"
   },
   {
    "script": "build_show_repo.py",
@@ -71,7 +71,7 @@
    "title": "反馈入库 live 页",
    "menu_label": "fb_repo",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\build_show_repo.py"
+   "path": "project_b/build_show_repo.py"
   },
   {
    "script": "build_repo_setlist_candidates.py",
@@ -79,7 +79,7 @@
    "title": "歌单候选（反馈反推歌名）",
    "menu_label": "fb_candidate",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\build_repo_setlist_candidates.py"
+   "path": "project_b/build_repo_setlist_candidates.py"
   },
   {
    "script": "feedback_week.py",
@@ -87,7 +87,7 @@
    "title": "演出反馈一周工作流",
    "menu_label": "fb_week",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\feedback_week.py"
+   "path": "project_b/feedback_week.py"
   },
   {
    "script": "analyze_audience_comments.py",
@@ -95,7 +95,7 @@
    "title": "评论多层面分析（默认广州场）",
    "menu_label": "an_analyze",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\analyze_audience_comments.py"
+   "path": "project_b/analyze_audience_comments.py"
   },
   {
    "script": "render_gz_quotes.py",
@@ -103,7 +103,7 @@
    "title": "广州整理摘录重渲染",
    "menu_label": "gz_render",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\render_gz_quotes.py"
+   "path": "project_b/render_gz_quotes.py"
   },
   {
    "script": "update_live_reviews_tourweibo.py",
@@ -111,7 +111,7 @@
    "title": "更新 live-reviews",
    "menu_label": "wb_live",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\update_live_reviews_tourweibo.py"
+   "path": "project_b/update_live_reviews_tourweibo.py"
   },
   {
    "script": "collect_show_feedback.py",
@@ -119,7 +119,7 @@
    "title": "B站翻页补收",
    "menu_label": "bili_backfill",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\collect_show_feedback.py"
+   "path": "project_b/collect_show_feedback.py"
   },
   {
    "script": "build_setlists.py",
@@ -129,7 +129,7 @@
    "menu": 24,
    "title": "歌单重建（长表＞setlists.json+页）",
    "menu_label": "sl_build",
-   "path": "D:\\wx409.github.io\\project_b\\build_setlists.py"
+   "path": "project_b/build_setlists.py"
   },
   {
    "script": "update_show_status.py",
@@ -137,7 +137,7 @@
    "title": "场次标记已举办 + 大屏 rebuild",
    "menu_label": "sl_status",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\update_show_status.py"
+   "path": "project_b/update_show_status.py"
   },
   {
    "script": "menu:27",
@@ -145,7 +145,7 @@
    "title": "转写加工 - DeepSeek 后处理",
    "menu_label": "trans_process",
    "in_deploy": false,
-   "path": ""
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
   },
   {
    "script": "transcript_pipeline.py",
@@ -153,7 +153,7 @@
    "title": "转写合并",
    "menu_label": "trans_merge",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\transcript_pipeline.py"
+   "path": "project_b/transcript_pipeline.py"
   },
   {
    "script": "run_map_rebuild.py",
@@ -161,7 +161,7 @@
    "title": "地图 + 巡演目录重建",
    "menu_label": "map_rebuild",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\run_map_rebuild.py"
+   "path": "project_b/run_map_rebuild.py"
   },
   {
    "script": "build_home.py",
@@ -171,7 +171,7 @@
    "menu": 31,
    "title": "首页重建 + 动态更新",
    "menu_label": "home_build",
-   "path": "D:\\wx409.github.io\\project_b\\build_home.py"
+   "path": "project_b/build_home.py"
   },
   {
    "script": "build_kb_graph.py",
@@ -181,7 +181,7 @@
    "menu": 32,
    "title": "重建知识库图谱",
    "menu_label": "kb_build",
-   "path": "D:\\wx409.github.io\\project_b\\build_kb_graph.py"
+   "path": "project_b/build_kb_graph.py"
   },
   {
    "script": "build_kb_vectors.py",
@@ -191,7 +191,7 @@
    "menu": 33,
    "title": "重建语义索引 (bge-small-zh)",
    "menu_label": "kb_vectors",
-   "path": "D:\\wx409.github.io\\tools\\build_kb_vectors.py"
+   "path": "tools/build_kb_vectors.py"
   },
   {
    "script": "menu:34",
@@ -199,7 +199,7 @@
    "title": "打开语义检索页",
    "menu_label": "kb_semantic_page",
    "in_deploy": false,
-   "path": ""
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
   },
   {
    "script": "menu:35",
@@ -207,7 +207,7 @@
    "title": "打开论文素材索引",
    "menu_label": "paper_assets",
    "in_deploy": false,
-   "path": ""
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
   },
   {
    "script": "menu:36",
@@ -215,7 +215,7 @@
    "title": "打开论文草稿目录",
    "menu_label": "paper_drafts",
    "in_deploy": false,
-   "path": ""
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
   },
   {
    "script": "menu:37",
@@ -223,7 +223,7 @@
    "title": "打开预测实验档案",
    "menu_label": "paper_predictions",
    "in_deploy": false,
-   "path": ""
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
   },
   {
    "script": "verify_prediction.py",
@@ -231,7 +231,8 @@
    "title": "预测最终验证 P001",
    "menu_label": "pred_verify",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\temp\\预测实验\\verify_prediction.py"
+   "local_only": true,
+   "notes": "本机临时/私有脚本，仅保留历史菜单登记；不公开本机路径，按需由本机私有配置或环境解析。"
   },
   {
    "script": "deploy_all.py",
@@ -239,7 +240,7 @@
    "title": "IndexNow 通知 only",
    "menu_label": "dp_indexnow",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\deploy_all.py"
+   "path": "project_b/deploy_all.py"
   },
   {
    "script": "auto_update.py",
@@ -247,7 +248,7 @@
    "title": "全链路 auto_update",
    "menu_label": "dp_auto",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\auto_update.py"
+   "path": "project_b/auto_update.py"
   },
   {
    "script": "menu:42",
@@ -255,7 +256,7 @@
    "title": "git 手动 push",
    "menu_label": "git_push",
    "in_deploy": false,
-   "path": ""
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
   },
   {
    "script": "menu:43",
@@ -263,7 +264,7 @@
    "title": "git 状态查看",
    "menu_label": "git_status",
    "in_deploy": false,
-   "path": ""
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
   },
   {
    "script": "compute_baseline_v1.py",
@@ -271,7 +272,7 @@
    "title": "仅重算口径与效应基线（第一张表）",
    "menu_label": "arch_base",
    "in_deploy": false,
-   "path": "E:\\wx\\论文素材_王晰作传\\基线口径\\compute_baseline_v1.py"
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
   },
   {
    "script": "generate_year_cards.py",
@@ -279,7 +280,7 @@
    "title": "仅生成全部年度档案卡",
    "menu_label": "arch_cards",
    "in_deploy": false,
-   "path": "E:\\wx\\论文素材_王晰作传\\基线口径\\generate_year_cards.py"
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
   },
   {
    "script": "menu:47",
@@ -287,7 +288,7 @@
    "title": "重启大屏监测 daemon（改生成器/模板后必做，内存旧模板会覆盖新页面）",
    "menu_label": "daemon_restart",
    "in_deploy": false,
-   "path": ""
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
   },
   {
    "script": "verify_dashboard.py",
@@ -295,7 +296,7 @@
    "title": "大屏 HTML 三查（发布前结构自检）",
    "menu_label": "dash_verify",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\tools\\verify_dashboard.py"
+   "path": "tools/verify_dashboard.py"
   },
   {
    "script": "generate_propositions.py",
@@ -303,7 +304,7 @@
    "title": "命题卡+宣传词条摘要（data/archive_propositions.json）",
    "menu_label": "prop_gen",
    "in_deploy": false,
-   "path": "E:\\wx\\论文素材_王晰作传\\基线口径\\generate_propositions.py"
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
   },
   {
    "script": "矛盾扫描器.py",
@@ -311,7 +312,7 @@
    "title": "矛盾扫描（event_effects x 年度表 x 微博行为）",
    "menu_label": "contradiction_scan",
    "in_deploy": false,
-   "path": "E:\\wx\\论文素材_王晰作传\\基线口径\\矛盾扫描器.py"
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
   },
   {
    "script": "download_bilibili.py",
@@ -319,7 +320,7 @@
    "title": "音域一键（B站下载→人声分离→落盘F0）",
    "menu_label": "vocal_one",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\download_bilibili.py"
+   "path": "project_b/download_bilibili.py"
   },
   {
    "script": "生成分享图文.py",
@@ -327,7 +328,7 @@
    "title": "生成分享图文（长图+图文版HTML）",
    "menu_label": "vocal_share",
    "in_deploy": false,
-   "path": "E:\\wx\\论文素材_王晰作传\\音域分析\\生成分享图文.py"
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
   },
   {
    "script": "generate_vocal.py",
@@ -335,7 +336,7 @@
    "title": "更新 voice.html 音域数据（含 IndexNow）",
    "menu_label": "vocal_voice_page",
    "in_deploy": false,
-   "path": "E:\\wx\\论文素材_王晰作传\\基线口径\\generate_vocal.py"
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
   },
   {
    "script": "menu:55",
@@ -343,7 +344,7 @@
    "title": "更新 analysis-board 展板",
    "menu_label": "analysis_board_upd",
    "in_deploy": false,
-   "path": ""
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
   },
   {
    "script": "build_calibers.py",
@@ -353,7 +354,7 @@
    "menu": 57,
    "title": "口径登记表（data/calibers.json+md）",
    "menu_label": "build_calibers",
-   "path": "D:\\wx409.github.io\\project_b\\build_calibers.py"
+   "path": "project_b/build_calibers.py"
   },
   {
    "script": "audit_nav.py",
@@ -363,7 +364,7 @@
    "menu": 59,
    "title": "导航与内链审计（孤儿页检查）",
    "menu_label": "audit_nav",
-   "path": "D:\\wx409.github.io\\project_b\\audit_nav.py"
+   "path": "project_b/audit_nav.py"
   },
   {
    "script": "audit_caliber.py",
@@ -373,17 +374,17 @@
    "menu": 60,
    "title": "一键全部把关（口径+登记表+导航+批处理）",
    "menu_label": "gate_all",
-   "path": "D:\\wx409.github.io\\project_b\\audit_caliber.py"
+   "path": "project_b/audit_caliber.py"
   },
   {
    "script": "generate_llms.py",
-   "in_deploy": true,
-   "deploy_desc": "llms.txt（计数从各 manifest 自动派生，禁手写）",
-   "critical": true,
+   "in_deploy": false,
+   "deploy_desc": "",
+   "critical": false,
    "menu": 61,
    "title": "生成 llms.txt（计数从 manifest 派生，禁手写）",
    "menu_label": "gen_llms",
-   "path": "E:\\wx\\论文素材_王晰作传\\基线口径\\generate_llms.py"
+   "notes": "历史手动入口（仅菜单保留）；部署已改用仓库版 run_generate_llms.py（委托 strict 生成器）。"
   },
   {
    "script": "事件效应口径修正.py",
@@ -391,7 +392,7 @@
    "title": "事件效应口径修正（同窗合并+去重叠+FDR）",
    "menu_label": "fix_event_effect",
    "in_deploy": false,
-   "path": "E:\\wx\\论文素材_王晰作传\\基线口径\\事件效应口径修正.py"
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
   },
   {
    "script": "menu:63",
@@ -399,7 +400,7 @@
    "title": "打开核实记录与文献综述",
    "menu_label": "open_records",
    "in_deploy": false,
-   "path": ""
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
   },
   {
    "script": "00_build_matrix.py",
@@ -407,7 +408,7 @@
    "title": "重建指数长表（00_build_matrix.py，含千分位修复）",
    "menu_label": "rebuild_matrix",
    "in_deploy": false,
-   "path": "E:\\wx\\wx_textmine\\00_build_matrix.py"
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
   },
   {
    "script": "build_index_raw_long.py",
@@ -415,7 +416,7 @@
    "title": "重建原始库长表（build_index_raw_long.py）",
    "menu_label": "rebuild_raw_long",
    "in_deploy": false,
-   "path": "E:\\wx\\论文素材_王晰作传\\基线口径\\build_index_raw_long.py"
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
   },
   {
    "script": "指数数据源诊断.py",
@@ -423,7 +424,7 @@
    "title": "指数数据源诊断（覆盖率+年度多口径对照）",
    "menu_label": "diag_index",
    "in_deploy": false,
-   "path": "E:\\wx\\论文素材_王晰作传\\基线口径\\指数数据源诊断.py"
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
   },
   {
    "script": "check_index_integrity.py",
@@ -433,7 +434,7 @@
    "menu": 67,
    "title": "指数数据源完整性守卫（防回退，退出码1=异常）",
    "menu_label": "index_guard",
-   "path": "D:\\wx409.github.io\\project_b\\check_index_integrity.py"
+   "path": "project_b/check_index_integrity.py"
   },
   {
    "script": "build_academic.py",
@@ -443,7 +444,7 @@
    "menu": 68,
    "title": "生成学术研究页（data/literature.json 转 academic.html）",
    "menu_label": "build_academic",
-   "path": "D:\\wx409.github.io\\project_b\\build_academic.py"
+   "path": "project_b/build_academic.py"
   },
   {
    "script": "批量下载专辑.py",
@@ -451,7 +452,7 @@
    "title": "下载专辑音频（七专辑+回望，QQ音乐320k）",
    "menu_label": "dl_albums",
    "in_deploy": false,
-   "path": "E:\\wx\\论文素材_王晰作传\\音域分析\\批量下载专辑.py"
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
   },
   {
    "script": "生成专辑音域报告.py",
@@ -459,7 +460,7 @@
    "title": "生成专辑音域报告（报告+站点数据+voice.html）",
    "menu_label": "report_albums",
    "in_deploy": false,
-   "path": "E:\\wx\\论文素材_王晰作传\\音域分析\\生成专辑音域报告.py"
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
   },
   {
    "script": "添加待测曲目.py",
@@ -467,7 +468,7 @@
    "title": "添加待测曲目（搜索歌名写入待测清单）",
    "menu_label": "add_song",
    "in_deploy": false,
-   "path": "E:\\wx\\论文素材_王晰作传\\音域分析\\添加待测曲目.py"
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
   },
   {
    "script": "一键音域实测.py",
@@ -475,7 +476,7 @@
    "title": "一键音域实测（69到71全流程）",
    "menu_label": "one_click_vocal",
    "in_deploy": false,
-   "path": "E:\\wx\\论文素材_王晰作传\\音域分析\\一键音域实测.py"
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
   },
   {
    "script": "menu:74",
@@ -483,7 +484,7 @@
    "title": "清理分离人声缓存（释放约2.9GB）",
    "menu_label": "clean_stems",
    "in_deploy": false,
-   "path": ""
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
   },
   {
    "script": "抓取B站收藏夹.py",
@@ -491,7 +492,7 @@
    "title": "抓取B站收藏夹清单（王晰综艺现场live）",
    "menu_label": "fav_fetch",
    "in_deploy": false,
-   "path": "E:\\wx\\论文素材_王晰作传\\音域分析\\抓取B站收藏夹.py"
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
   },
   {
    "script": "下载他人主导音频.py",
@@ -499,7 +500,7 @@
    "title": "下载他人主导音频（综艺/晚会/商演/饭拍）",
    "menu_label": "dl_other",
    "in_deploy": false,
-   "path": "E:\\wx\\论文素材_王晰作传\\音域分析\\下载他人主导音频.py"
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
   },
   {
    "script": "对比情境分析.py",
@@ -507,7 +508,7 @@
    "title": "情境对比分析（报告+箱线图+站点数据）",
    "menu_label": "ctx_compare",
    "in_deploy": false,
-   "path": "E:\\wx\\论文素材_王晰作传\\音域分析\\对比情境分析.py"
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
   },
   {
    "script": "生成他人主导报告.py",
@@ -515,7 +516,7 @@
    "title": "生成他人主导详细报告（分类明细+长图）",
    "menu_label": "stage_report",
    "in_deploy": false,
-   "path": "E:\\wx\\论文素材_王晰作传\\音域分析\\生成他人主导报告.py"
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
   },
   {
    "script": "复核十曲严格口径.py",
@@ -523,7 +524,7 @@
    "title": "复核十曲严格口径（新旧口径逐曲对照）",
    "menu_label": "recheck10",
    "in_deploy": false,
-   "path": "E:\\wx\\论文素材_王晰作传\\音域分析\\复核十曲严格口径.py"
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
   },
   {
    "script": "匹配QQ官方版本.py",
@@ -531,7 +532,7 @@
    "title": "匹配QQ官方版本（舞台素材同曲对照）",
    "menu_label": "qq_match",
    "in_deploy": false,
-   "path": "E:\\wx\\论文素材_王晰作传\\音域分析\\匹配QQ官方版本.py"
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
   },
   {
    "script": "双重校验舞台vsQQ.py",
@@ -539,7 +540,7 @@
    "title": "双重校验（舞台版 vs QQ官方版）",
    "menu_label": "crosscheck",
    "in_deploy": false,
-   "path": "E:\\wx\\论文素材_王晰作传\\音域分析\\双重校验舞台vsQQ.py"
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
   },
   {
    "script": "重绘十曲图.py",
@@ -547,7 +548,7 @@
    "title": "重绘十曲图（按现行口径）",
    "menu_label": "redraw10",
    "in_deploy": false,
-   "path": "E:\\wx\\论文素材_王晰作传\\音域分析\\重绘十曲图.py"
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
   },
   {
    "script": "update_sitemap_lastmod.py",
@@ -557,7 +558,7 @@
    "menu": 84,
    "title": "sitemap lastmod 自动回填（按 git，禁手写）",
    "menu_label": "sitemap_lm",
-   "path": "D:\\wx409.github.io\\project_b\\update_sitemap_lastmod.py"
+   "path": "project_b/update_sitemap_lastmod.py"
   },
   {
    "script": "elevator_definition.py",
@@ -567,17 +568,17 @@
    "menu": 85,
    "title": "电梯定义句刷新（首页/问答库/llms/Person）",
    "menu_label": "elev_def",
-   "path": "D:\\wx409.github.io\\project_b\\elevator_definition.py"
+   "path": "project_b/elevator_definition.py"
   },
   {
    "script": "inject_vocal_summary.py",
    "in_deploy": true,
-   "deploy_desc": "注入复跑：首页音域摘要块",
+   "deploy_desc": "注入复跑：vocal.html 严格版跳转",
    "critical": false,
    "menu": 86,
    "title": "首页音域摘要块刷新（从实测 JSON 派生）",
    "menu_label": "vocal_sum",
-   "path": "D:\\wx409.github.io\\project_b\\inject_vocal_summary.py"
+   "path": "project_b/inject_vocal_summary.py"
   },
   {
    "script": "audit_jsonld.py",
@@ -587,7 +588,7 @@
    "menu": 87,
    "title": "结构化数据审计（JSON-LD 语法/类型/纪律）",
    "menu_label": "audit_ld",
-   "path": "D:\\wx409.github.io\\project_b\\audit_jsonld.py"
+   "path": "project_b/audit_jsonld.py"
   },
   {
    "script": "生成声学身份证.py",
@@ -595,7 +596,7 @@
    "title": "分享图重新生成 + 版本指纹（长图一致性）",
    "menu_label": "idcard",
    "in_deploy": false,
-   "path": "E:\\wx\\论文素材_王晰作传\\音域分析\\生成声学身份证.py"
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
   },
   {
    "script": "audit_live.py",
@@ -603,7 +604,7 @@
    "title": "线上核验（图片200+sha256对指纹+数字一致+黑名单）",
    "menu_label": "audit_live",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\audit_live.py"
+   "path": "project_b/audit_live.py"
   },
   {
    "script": "CREPE交叉校验.py",
@@ -611,7 +612,7 @@
    "title": "CREPE 交叉校验（排查 YIN 次谐波错误）",
    "menu_label": "crepe_check",
    "in_deploy": false,
-   "path": "E:\\wx\\论文素材_王晰作传\\音域分析\\CREPE交叉校验.py"
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
   },
   {
    "script": "menu:91",
@@ -619,7 +620,7 @@
    "title": "打开《向着太阳》重测报告",
    "menu_label": "open_sun_report",
    "in_deploy": false,
-   "path": ""
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
   },
   {
    "script": "低音复核_LowC.py",
@@ -627,7 +628,7 @@
    "title": "低音复核（LowC 及以下曲目：YIN 次谐波排查）",
    "menu_label": "lowc_check",
    "in_deploy": false,
-   "path": "E:\\wx\\论文素材_王晰作传\\音域分析\\低音复核_LowC.py"
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
   },
   {
    "script": "menu:93",
@@ -635,7 +636,7 @@
    "title": "打开低音复核报告（LowC）",
    "menu_label": "open_lowc_report",
    "in_deploy": false,
-   "path": ""
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
   },
   {
    "script": "watchdog_batches.py",
@@ -643,7 +644,7 @@
    "title": "漏批看门狗（应完成批次 vs 产出，停摆则拉起+补跑）",
    "menu_label": "watchdog",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\watchdog_batches.py"
+   "path": "project_b/watchdog_batches.py"
   },
   {
    "script": "menu:95",
@@ -651,7 +652,7 @@
    "title": "更新重启抑制 - 查看状态（只读）",
    "menu_label": "harden_status",
    "in_deploy": false,
-   "path": ""
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
   },
   {
    "script": "menu:96",
@@ -659,15 +660,15 @@
    "title": "更新重启抑制 - 应用（活动时间06:00-23:00 + 暂停更新35天）",
    "menu_label": "harden_apply",
    "in_deploy": false,
-   "path": ""
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
   },
   {
    "script": "menu:97",
    "menu": 97,
-   "title": "导出 BitLocker 恢复密钥 → D:\\Bitlocer.txt",
+   "title": "导出 BitLocker 恢复密钥（本机保存路径不公开）",
    "menu_label": "bitlocker_export",
    "in_deploy": false,
-   "path": ""
+   "notes": "本机安全操作入口；具体输出路径不写入公开登记表。"
   },
   {
    "script": "menu:98",
@@ -675,7 +676,7 @@
    "title": "守护进程任务改 S4U（重启免解锁，先实测）",
    "menu_label": "s4u_task",
    "in_deploy": false,
-   "path": ""
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
   },
   {
    "script": "verify_index_date_shift.py",
@@ -683,7 +684,7 @@
    "title": "指数长表日期偏移核查（三重证据）",
    "menu_label": "date_shift_check",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\verify_index_date_shift.py"
+   "path": "project_b/verify_index_date_shift.py"
   },
   {
    "script": "backfill_day.py",
@@ -691,7 +692,7 @@
    "title": "按日补录与验收（输入日期，预检+重建+验收+口径自查）",
    "menu_label": "backfill_day",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\backfill_day.py"
+   "path": "project_b/backfill_day.py"
   },
   {
    "script": "watchdog_selftest.py",
@@ -699,7 +700,7 @@
    "title": "看门狗自测（24 项，不触碰真实状态）",
    "menu_label": "watchdog_selftest",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\watchdog_selftest.py"
+   "path": "project_b/watchdog_selftest.py"
   },
   {
    "script": "shadow_date_shift_fix.py",
@@ -707,7 +708,7 @@
    "title": "日期偏移影子验证（复用旁路表，出对照报告）",
    "menu_label": "shadow_verify",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\shadow_date_shift_fix.py"
+   "path": "project_b/shadow_date_shift_fix.py"
   },
   {
    "script": "menu:103",
@@ -715,7 +716,7 @@
    "title": "自动登录（方案甲）状态查看",
    "menu_label": "autologon_status",
    "in_deploy": false,
-   "path": ""
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
   },
   {
    "script": "rebuild_after_backfill.py",
@@ -723,7 +724,7 @@
    "title": "补录后全链路重建与验收（长表→基线→年度卡→部署→四查）",
    "menu_label": "rebuild_chain",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\rebuild_after_backfill.py"
+   "path": "project_b/rebuild_after_backfill.py"
   },
   {
    "script": "index_date_mapping_toggle.py",
@@ -731,7 +732,7 @@
    "title": "指数日期映射口径（查看/试算/应用/回滚）",
    "menu_label": "index_mapping",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\index_date_mapping_toggle.py"
+   "path": "project_b/index_date_mapping_toggle.py"
   },
   {
    "script": "extract_fallback_day.py",
@@ -739,7 +740,7 @@
    "title": "缺失日备用数据源（守护进程准终值，可生成日档案回填）",
    "menu_label": "fallback_day",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\extract_fallback_day.py"
+   "path": "project_b/extract_fallback_day.py"
   },
   {
    "script": "refresh_index_baseline.py",
@@ -747,7 +748,7 @@
    "title": "指数长表+基线刷新（日档案更新后跑；已接入每日 auto_update）",
    "menu_label": "refresh_index",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\refresh_index_baseline.py"
+   "path": "project_b/refresh_index_baseline.py"
   },
   {
    "script": "run_batch_now.py",
@@ -755,7 +756,7 @@
    "title": "立刻补跑一次采集（全量/极速）+ 自动刷新长表基线",
    "menu_label": "run_batch_now",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\run_batch_now.py"
+   "path": "project_b/run_batch_now.py"
   },
   {
    "script": "搜索B站轨迹素材.py",
@@ -763,7 +764,7 @@
    "title": "B站轨迹素材采集（同曲多版本，本地零 token）",
    "menu_label": "bili_traj",
    "in_deploy": false,
-   "path": "E:\\wx\\论文素材_王晰作传\\音域分析\\轨迹\\搜索B站轨迹素材.py"
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
   },
   {
    "script": "导出素材清单.py",
@@ -771,7 +772,7 @@
    "title": "导出轨迹素材清单（md 清单 + 待测链接 txt）",
    "menu_label": "bili_traj_export",
    "in_deploy": false,
-   "path": "E:\\wx\\论文素材_王晰作传\\音域分析\\轨迹\\导出素材清单.py"
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
   },
   {
    "script": "下载场次音频.py",
@@ -779,7 +780,7 @@
    "title": "场次音域实测一键（B站音轨到 wav 到 分离测音 到 双标准报告）",
    "menu_label": "stage_vocal_series",
    "in_deploy": false,
-   "path": "E:\\wx\\论文素材_王晰作传\\音域分析\\轨迹\\下载场次音频.py"
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
   },
   {
    "script": "引擎稳健性复核.py",
@@ -787,7 +788,7 @@
    "title": "低音读数复核与终裁（CREPE 多配置稳健性 到 谱列解释度 到 四轨归属）",
    "menu_label": "low_note_verify",
    "in_deploy": false,
-   "path": "E:\\wx\\论文素材_王晰作传\\音域分析\\轨迹\\引擎稳健性复核.py"
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
   },
   {
    "script": "check_facts_preflight.py",
@@ -795,7 +796,7 @@
    "title": "事实预检（facts_registry：专辑年份/履历/赛事/换算 生成前强制过一遍）",
    "menu_label": "facts_preflight",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\check_facts_preflight.py"
+   "path": "project_b/check_facts_preflight.py"
   },
   {
    "script": "refresh_vocal_pages.py",
@@ -805,7 +806,7 @@
    "menu": 115,
    "title": "音域三页数据同步（输入有变化才跑生产脚本，幂等）",
    "menu_label": "vocal_sync",
-   "path": "D:\\wx409.github.io\\project_b\\refresh_vocal_pages.py"
+   "path": "project_b/refresh_vocal_pages.py"
   },
   {
    "script": "build_skill_card.py",
@@ -815,7 +816,7 @@
    "menu": 116,
    "title": "每日唱功卡片（生成/回填 + 本地传记素材归档 + 社交短文案）",
    "menu_label": "skill_card",
-   "path": "D:\\wx409.github.io\\project_b\\build_skill_card.py"
+   "path": "project_b/build_skill_card.py"
   },
   {
    "script": "每晚增量.py",
@@ -823,7 +824,7 @@
    "title": "每晚声学增量（新场次素材：下载 到 分离测音 到 回写现场层）",
    "menu_label": "nightly_vocal",
    "in_deploy": false,
-   "path": "E:\\wx\\论文素材_王晰作传\\音域分析\\轨迹\\每晚增量.py"
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
   },
   {
    "script": "verify_album_dates.py",
@@ -833,7 +834,7 @@
    "menu": 119,
    "title": "专辑发行日期核验（QQ音乐 publicTime 到 release_date 精确日期）",
    "menu_label": "album_dates",
-   "path": "D:\\wx409.github.io\\project_b\\verify_album_dates.py"
+   "path": "project_b/verify_album_dates.py"
   },
   {
    "script": "track_event_lifecycle.py",
@@ -843,7 +844,7 @@
    "menu": 120,
    "title": "活动生命周期追踪（官宣/开票/开演的指数前后窗口，自动回填）",
    "menu_label": "event_lifecycle",
-   "path": "D:\\wx409.github.io\\project_b\\track_event_lifecycle.py"
+   "path": "project_b/track_event_lifecycle.py"
   },
   {
    "script": "collect_wx_article.py",
@@ -851,7 +852,7 @@
    "title": "公众号文章留存 + 离线OCR（原文快照/图片/逐图文本 到 Markdown）",
    "menu_label": "wx_article",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\collect_wx_article.py"
+   "path": "project_b/collect_wx_article.py"
   },
   {
    "script": "seed_pipeline_registry.py",
@@ -859,7 +860,7 @@
    "title": "任务登记表重派生（菜单/部署/计划任务 三源合一 到 pipeline_registry.json）",
    "menu_label": "pipeline_seed",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\seed_pipeline_registry.py"
+   "path": "project_b/seed_pipeline_registry.py"
   },
   {
    "script": "audit_pipeline.py",
@@ -869,7 +870,7 @@
    "menu": 123,
    "title": "任务一致性审计（登记表 vs 部署 vs 菜单 vs 计划任务，漂移 exit 1）",
    "menu_label": "pipeline_audit",
-   "path": "D:\\wx409.github.io\\project_b\\audit_pipeline.py"
+   "path": "project_b/audit_pipeline.py"
   },
   {
    "script": "prune_raw_archive.py",
@@ -879,13 +880,12 @@
    "schedule": {
     "name": "wx409_prune_raw_archive",
     "script": "prune_raw_archive.py",
-    "cmd": "C:\\Users\\yezhe\\AppData\\Local\\Programs\\Python\\Python310\\python.exe -X utf8 \"D:\\wx409.github.io\\project_b\\prune_raw_archive.py\" --apply --keep-full-days 3",
     "next": "2026/11/27 10:00:00",
     "type": "Daily",
     "start": "10:00:00"
    },
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\prune_raw_archive.py"
+   "path": "project_b/prune_raw_archive.py"
   },
   {
    "script": "build_vocal_longtable.py",
@@ -895,7 +895,7 @@
    "menu": 125,
    "title": "声学长表与复核台账（vocal_measurements + verify_ledger 构建/校验/查询）",
    "menu_label": "vocal_table",
-   "path": "D:\\wx409.github.io\\project_b\\build_vocal_longtable.py"
+   "path": "project_b/build_vocal_longtable.py"
   },
   {
    "script": "fan_essays_convert.py",
@@ -903,7 +903,7 @@
    "title": "歌迷赏析入站（本地转Markdown + 索引 + 学术研究页第七节）",
    "menu_label": "fan_essays",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\tools\\fan_essays_convert.py"
+   "path": "tools/fan_essays_convert.py"
   },
   {
    "script": "netease_extra_songs.py",
@@ -911,7 +911,7 @@
    "title": "网易云独有曲目取源 + 实测（网易云有、QQ 无的曲目）",
    "menu_label": "netease_extra",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\netease_extra_songs.py"
+   "path": "project_b/netease_extra_songs.py"
   },
   {
    "script": "核_伴奏静音窗口扫描.py",
@@ -919,7 +919,7 @@
    "title": "低音复核工具组（伴奏静音窗口扫描 + 人声轨低频扫描 + 混音终检）",
    "menu_label": "low_recheck",
    "in_deploy": false,
-   "path": "E:\\wx\\论文素材_王晰作传\\音域分析\\轨迹\\核_伴奏静音窗口扫描.py"
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
   },
   {
    "script": "低音带音高轨迹.py",
@@ -927,7 +927,7 @@
    "title": "低音带轨迹（通用：--file/--t0/--t1/--lo/--hi，任意素材/窗口/频带）",
    "menu_label": "low_band_traj",
    "in_deploy": false,
-   "path": "E:\\wx\\论文素材_王晰作传\\音域分析\\低音带音高轨迹.py"
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
   },
   {
    "script": "inject_essay_quotes.py",
@@ -937,7 +937,7 @@
    "menu": 132,
    "title": "歌迷赏析摘录入站（首页听众说 + 歌曲库赏析入口 + 巡演页；数据 data/essay_quotes.json）",
    "menu_label": "essay_quotes",
-   "path": "D:\\wx409.github.io\\project_b\\inject_essay_quotes.py"
+   "path": "project_b/inject_essay_quotes.py"
   },
   {
    "script": "社媒出图.py",
@@ -945,7 +945,7 @@
    "title": "社媒出图（低音实测 6 张，含页脚署名，幂等）",
    "menu_label": "social_figs",
    "in_deploy": false,
-   "path": "E:\\wx\\论文素材_王晰作传\\音域分析\\社媒出图.py"
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
   },
   {
    "script": "download_media.py",
@@ -953,7 +953,7 @@
    "title": "下载 B站/微博 媒体（yt-dlp，音频轨）",
    "menu_label": "media_dl",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\download_media.py"
+   "path": "project_b/download_media.py"
   },
   {
    "script": "download_ximalaya.py",
@@ -961,7 +961,7 @@
    "title": "下载 喜马拉雅 读诗（公开直链接口）",
    "menu_label": "media_xmly",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\download_ximalaya.py"
+   "path": "project_b/download_ximalaya.py"
   },
   {
    "script": "collect_netease_dj.py",
@@ -969,7 +969,7 @@
    "title": "采集 网易云 DJ 电台（31 期，可选下载）",
    "menu_label": "media_netease",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\collect_netease_dj.py"
+   "path": "project_b/collect_netease_dj.py"
   },
   {
    "script": "collect_qq_album.py",
@@ -977,7 +977,7 @@
    "title": "采集 QQ音乐「城市漫行」（26 期，含音频直链）",
    "menu_label": "media_qq",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\collect_qq_album.py"
+   "path": "project_b/collect_qq_album.py"
   },
   {
    "script": "collect_lizhi.py",
@@ -985,7 +985,7 @@
    "title": "采集 荔枝FM「低音时间」（59 期，含音频直链）",
    "menu_label": "media_lizhi",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\collect_lizhi.py"
+   "path": "project_b/collect_lizhi.py"
   },
   {
    "script": "fetch_elle_dates.py",
@@ -993,7 +993,7 @@
    "title": "补齐 ELLE007 发布日期（微博 upload_date，不推算）",
    "menu_label": "media_elle",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\fetch_elle_dates.py"
+   "path": "project_b/fetch_elle_dates.py"
   },
   {
    "script": "build_voice_corpus.py",
@@ -1001,7 +1001,7 @@
    "title": "声音语料整合（到 data/voice_corpus.json）",
    "menu_label": "media_corpus",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\build_voice_corpus.py"
+   "path": "project_b/build_voice_corpus.py"
   },
   {
    "script": "sync_voice_corpus.py",
@@ -1009,7 +1009,7 @@
    "title": "语料同步进 textmine 语料库（按正文指纹判重，幂等）",
    "menu_label": "media_sync",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\sync_voice_corpus.py"
+   "path": "project_b/sync_voice_corpus.py"
   },
   {
    "script": "analyze_voice_corpus.py",
@@ -1017,7 +1017,7 @@
    "title": "语料文本分析（主题/情感/人称/金句）",
    "menu_label": "media_analyze",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\analyze_voice_corpus.py"
+   "path": "project_b/analyze_voice_corpus.py"
   },
   {
    "script": "cross_voice_market.py",
@@ -1025,7 +1025,7 @@
    "title": "声音 × 指数 × 声学 交叉分析（传记三主线）",
    "menu_label": "media_cross",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\cross_voice_market.py"
+   "path": "project_b/cross_voice_market.py"
   },
   {
    "script": "integrate_voice_kb.py",
@@ -1035,7 +1035,7 @@
    "menu": 146,
    "title": "并入知识库（voice_series/voice_episode + 事实关系）",
    "menu_label": "media_kb",
-   "path": "D:\\wx409.github.io\\project_b\\integrate_voice_kb.py"
+   "path": "project_b/integrate_voice_kb.py"
   },
   {
    "script": "transcribe_media.py",
@@ -1043,7 +1043,7 @@
    "title": "ASR 人名错字校正（王熙到王晰等，只改确证错字）",
    "menu_label": "media_asrfix",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\transcribe_media.py"
+   "path": "project_b/transcribe_media.py"
   },
   {
    "script": "audit_preset.py",
@@ -1051,7 +1051,7 @@
    "title": "维护者预设审计（说明书与站点口径一致）",
    "menu_label": "audit_preset",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\audit_preset.py"
+   "path": "project_b/audit_preset.py"
   },
   {
    "script": "build_media_manifest.py",
@@ -1059,7 +1059,7 @@
    "title": "声音素材全链路一键（134到146 依次执行）",
    "menu_label": "media_all",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\build_media_manifest.py"
+   "path": "project_b/build_media_manifest.py"
   },
   {
    "script": "audit_ops_coverage.py",
@@ -1069,7 +1069,7 @@
    "menu": 150,
    "title": "操作中心覆盖审计（含反向检查：可运行脚本无入口则报警；--strict 严格）",
    "menu_label": "audit_ops",
-   "path": "D:\\wx409.github.io\\project_b\\audit_ops_coverage.py"
+   "path": "project_b/audit_ops_coverage.py"
   },
   {
    "script": "audit_stage_exclusions.py",
@@ -1079,7 +1079,7 @@
    "menu": 151,
    "title": "舞台排除项回归审计（防已排除素材/错误曲名被生成器回吞上线）",
    "menu_label": "audit_stage_exc",
-   "path": "D:\\wx409.github.io\\project_b\\audit_stage_exclusions.py"
+   "path": "project_b/audit_stage_exclusions.py"
   },
   {
    "script": "audit_audio_bitrate.py",
@@ -1087,7 +1087,7 @@
    "title": "存量音源码率审计（逐文件算真实码率，不信标称）",
    "menu_label": "audit_bitrate",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\audit_audio_bitrate.py"
+   "path": "project_b/audit_audio_bitrate.py"
   },
   {
    "script": "build_album_verify.py",
@@ -1097,7 +1097,7 @@
    "menu": 153,
    "title": "专辑层复核状态生成（A3 终裁到 data/album_verify_status.json）",
    "menu_label": "album_verify",
-   "path": "D:\\wx409.github.io\\project_b\\build_album_verify.py"
+   "path": "project_b/build_album_verify.py"
   },
   {
    "script": "append_tavern_quotes.py",
@@ -1105,7 +1105,7 @@
    "title": "小酒馆金句并入首页金句墙（锚点自适应，幂等）",
    "menu_label": "tavern_quotes",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\append_tavern_quotes.py"
+   "path": "project_b/append_tavern_quotes.py"
   },
   {
    "script": "build_tavern_summary.py",
@@ -1113,7 +1113,7 @@
    "title": "小酒馆「有价值摘要」提取（?? 调 DeepSeek API，按量计费）",
    "menu_label": "tavern_summary",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\build_tavern_summary.py"
+   "path": "project_b/build_tavern_summary.py"
   },
   {
    "script": "rebuild_tavern_ep_summary.py",
@@ -1121,7 +1121,7 @@
    "title": "小酒馆摘要版 ep 页重建（全文页换摘要版，全文已备份本地）",
    "menu_label": "tavern_ep",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\rebuild_tavern_ep_summary.py"
+   "path": "project_b/rebuild_tavern_ep_summary.py"
   },
   {
    "script": "低音复核_谐波列.py",
@@ -1129,7 +1129,7 @@
    "title": "高音区倍频复核（对称闸门：抓 YIN 锁 2 次谐波\"报高八度\"）",
    "menu_label": "high_harmonic",
    "in_deploy": false,
-   "path": "E:\\wx\\论文素材_王晰作传\\音域分析\\轨迹\\低音复核_谐波列.py"
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
   },
   {
    "script": "menu:159",
@@ -1137,7 +1137,7 @@
    "title": "听辨台账回填（人耳定案写回 data/listening_verdicts.json）",
    "menu_label": "listen_ledger",
    "in_deploy": false,
-   "path": ""
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
   },
   {
    "script": "audit_consistency.py",
@@ -1147,7 +1147,7 @@
    "menu": 161,
    "title": "汇总明细一致性审计（防未复核值被当结论）",
    "menu_label": "audit_consistency",
-   "path": "D:\\wx409.github.io\\project_b\\audit_consistency.py"
+   "path": "project_b/audit_consistency.py"
   },
   {
    "script": "build_debate_archive.py",
@@ -1155,7 +1155,7 @@
    "title": "辩音总档生成（传记素材：前史+正本+裁决台账合并）",
    "menu_label": "build_debate_archive",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\build_debate_archive.py"
+   "path": "project_b/build_debate_archive.py"
   },
   {
    "script": "make_review_clips.py",
@@ -1163,7 +1163,7 @@
    "title": "专辑层高音区复核（极值读数必须过人耳）",
    "menu_label": "make_review_clips",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\make_review_clips.py"
+   "path": "project_b/make_review_clips.py"
   },
   {
    "script": "build_style_metrics.py",
@@ -1171,7 +1171,7 @@
    "title": "风格指标生成（打两份工 / 低音亮度，可复算）",
    "menu_label": "build_style_metrics",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\build_style_metrics.py"
+   "path": "project_b/build_style_metrics.py"
   },
   {
    "script": "整场纵向分析.py",
@@ -1179,7 +1179,7 @@
    "title": "整场纵向分析（拱形结构 / 音区不漂移，读已有 F0）",
    "menu_label": "show_arc",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\整场纵向分析.py"
+   "path": "project_b/整场纵向分析.py"
   },
   {
    "script": "转写talk批次.py",
@@ -1187,7 +1187,7 @@
    "title": "talk 批量转写（whisper，选目录出 txt+segments）",
    "menu_label": "talk_batch",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\转写talk批次.py"
+   "path": "project_b/转写talk批次.py"
   },
   {
    "script": "build_warehouse.py",
@@ -1195,7 +1195,7 @@
    "title": "数据仓库重建（站点 JSON → DuckDB 单文件，101 表）",
    "menu_label": "build_warehouse",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\build_warehouse.py"
+   "path": "project_b/build_warehouse.py"
   },
   {
    "script": "archive_compress_media.py",
@@ -1203,7 +1203,7 @@
    "title": "原始素材无损压缩（WAV→FLAC，默认试算）",
    "menu_label": "archive_flac",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\archive_compress_media.py"
+   "path": "project_b/archive_compress_media.py"
   },
   {
    "script": "archive_reencode_hevc.py",
@@ -1211,7 +1211,7 @@
    "title": "原始视频省空间（HEVC 重编码，默认试算）",
    "menu_label": "archive_hevc",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\archive_reencode_hevc.py"
+   "path": "project_b/archive_reencode_hevc.py"
   },
   {
    "script": "segment_concert.py",
@@ -1219,7 +1219,7 @@
    "title": "整场按曲目切分（掌声 / 能量谷 / f0 断裂）",
    "menu_label": "segment_concert",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\segment_concert.py"
+   "path": "project_b/segment_concert.py"
   },
   {
    "script": "attribution_report.py",
@@ -1227,7 +1227,7 @@
    "title": "归因检验报告（四问 + 多重比较校正）",
    "menu_label": "attribution",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\attribution_report.py"
+   "path": "project_b/attribution_report.py"
   },
   {
    "script": "expand_track_pool.py",
@@ -1235,7 +1235,7 @@
    "title": "追踪池核查与扩容（歌单唱过 vs 源表追踪，可 --apply 写入）",
    "menu_label": "expand_pool",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\expand_track_pool.py"
+   "path": "project_b/expand_track_pool.py"
   },
   {
    "script": "build_cover_catalog.py",
@@ -1245,7 +1245,7 @@
    "menu": 174,
    "title": "曲目谱系（翻唱档案：293 首选曲行为结构化）",
    "menu_label": "cover_catalog",
-   "path": "D:\\wx409.github.io\\project_b\\build_cover_catalog.py"
+   "path": "project_b/build_cover_catalog.py"
   },
   {
    "script": "build_cover_analysis.py",
@@ -1255,7 +1255,7 @@
    "menu": 175,
    "title": "翻唱价值分析（选曲指纹 / 同曲多版本方差 / 音区适配 / 语言跨度 / 自有vs翻唱 DiD）",
    "menu_label": "cover_analysis",
-   "path": "D:\\wx409.github.io\\project_b\\build_cover_analysis.py"
+   "path": "project_b/build_cover_analysis.py"
   },
   {
    "script": "build_coverage_index.py",
@@ -1265,7 +1265,7 @@
    "menu": 176,
    "title": "场次覆盖索引（有实测 vs 有素材 两口径 + 待采清单）",
    "menu_label": "coverage_index",
-   "path": "D:\\wx409.github.io\\project_b\\build_coverage_index.py"
+   "path": "project_b/build_coverage_index.py"
   },
   {
    "script": "场次音域一键.py",
@@ -1273,7 +1273,7 @@
    "title": "缺口场次补录（按 轨迹\\场次下载清单_缺口补录_*.json 下载→实测→并入现场层）",
    "menu_label": "gap_backfill",
    "in_deploy": false,
-   "path": "E:\\wx\\论文素材_王晰作传\\音域分析\\轨迹\\场次音域一键.py"
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
   },
   {
    "script": "build_video_show_list.py",
@@ -1281,7 +1281,7 @@
    "title": "有视频场次清单（逐场列视频文件/BV/体积；未挂载盘自动提示）",
    "menu_label": "video_shows",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\build_video_show_list.py"
+   "path": "project_b/build_video_show_list.py"
   },
   {
    "script": "build_show_assignment.py",
@@ -1291,7 +1291,7 @@
    "menu": 179,
    "title": "场次认领（把现场素材逐条归属到具体场次：日期/BV/歌单指纹）",
    "menu_label": "show_assign",
-   "path": "D:\\wx409.github.io\\project_b\\build_show_assignment.py"
+   "path": "project_b/build_show_assignment.py"
   },
   {
    "script": "audit_long_notes_verdicts.py",
@@ -1301,7 +1301,7 @@
    "menu": 180,
    "title": "长声表 × 否决台账反连接（同音区存疑移出榜单，防女和声污染）",
    "menu_label": "longnotes_verdict",
-   "path": "D:\\wx409.github.io\\project_b\\audit_long_notes_verdicts.py"
+   "path": "project_b/audit_long_notes_verdicts.py"
   },
   {
    "script": "audit_injections.py",
@@ -1311,7 +1311,7 @@
    "menu": 181,
    "title": "注入审计（结果指纹版：首页事实/听众说/vocal音域摘要/长声章 是否真落地）",
    "menu_label": "audit_inject",
-   "path": "D:\\wx409.github.io\\project_b\\audit_injections.py"
+   "path": "project_b/audit_injections.py"
   },
   {
    "script": "补搜巡演曲目.py",
@@ -1321,13 +1321,12 @@
    "schedule": {
     "name": "wx409_tour_pool_daily",
     "script": "补搜巡演曲目.py",
-    "cmd": "C:\\Users\\yezhe\\AppData\\Local\\Programs\\Python\\Python310\\python.exe -X utf8 \"E:\\wx\\论文素材_王晰作传\\音域分析\\轨迹\\补搜巡演曲目.py\" --limit 12",
     "next": "2026/11/27 10:00:00",
     "type": "Daily",
     "start": "10:00:00"
    },
    "in_deploy": false,
-   "path": "E:\\wx\\论文素材_王晰作传\\音域分析\\轨迹\\补搜巡演曲目.py"
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
   },
   {
    "script": "批量专辑音域.py",
@@ -1335,7 +1334,7 @@
    "title": "视频音轨入库（自录/微博直拍视频 → 抽音轨 → 分离/F0 → 入库；G盘未挂载自动跳过）",
    "menu_label": "video_ingest",
    "in_deploy": false,
-   "path": "E:\\wx\\论文素材_王晰作传\\音域分析\\批量专辑音域.py"
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
   },
   {
    "script": "build_pending_review.py",
@@ -1345,7 +1344,7 @@
    "menu": 184,
    "title": "待人耳确认清单（汇总台账待核+长声闸门，并自动切缺失样本）",
    "menu_label": "pending_review",
-   "path": "D:\\wx409.github.io\\project_b\\build_pending_review.py"
+   "path": "project_b/build_pending_review.py"
   },
   {
    "script": "build_audio_assets.py",
@@ -1355,7 +1354,7 @@
    "menu": 185,
    "title": "音频资产台账（逐批次盘点：文件/体量/已分析/新增；进报告「资产台账」章）",
    "menu_label": "audio_assets",
-   "path": "D:\\wx409.github.io\\project_b\\build_audio_assets.py"
+   "path": "project_b/build_audio_assets.py"
   },
   {
    "script": "build_explore_findings.py",
@@ -1365,7 +1364,7 @@
    "menu": 186,
    "title": "声学探索·可写方向清单（可复算观测，含样本量与可信度分级，供传记取材）",
    "menu_label": "explore",
-   "path": "D:\\wx409.github.io\\project_b\\build_explore_findings.py"
+   "path": "project_b/build_explore_findings.py"
   },
   {
    "script": "build_asset_streams.py",
@@ -1375,7 +1374,7 @@
    "menu": 187,
    "title": "横向素材积攒看板（微博/指数/语料/知识库/影像 是否同步增长 + 缺口告警）",
    "menu_label": "streams",
-   "path": "D:\\wx409.github.io\\project_b\\build_asset_streams.py"
+   "path": "project_b/build_asset_streams.py"
   },
   {
    "script": "build_topic_deepdives.py",
@@ -1385,7 +1384,7 @@
    "menu": 188,
    "title": "写作专题三题（音域两端 / 颤音指纹 / 音区自觉；现象-方法-数字-反面证据-可引用句）",
    "menu_label": "deepdives",
-   "path": "D:\\wx409.github.io\\project_b\\build_topic_deepdives.py"
+   "path": "project_b/build_topic_deepdives.py"
   },
   {
    "script": "menu:189",
@@ -1393,17 +1392,17 @@
    "title": "提取微博 cookie（联想浏览器一键：自动关浏览器→提取→重开）",
    "menu_label": "get_cookie",
    "in_deploy": false,
-   "path": ""
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
   },
   {
    "script": "build_nav.py",
    "in_deploy": true,
-   "deploy_desc": "导航单一事实源（顶部导航+底部全站索引，幂等）",
+   "deploy_desc": "导航归一化（隔离跳转页后重新注入统一导航）",
    "critical": true,
    "menu": 190,
    "title": "颤音指纹专题页（topic-vibrato.html：八张专辑漂移 0.27Hz 完整证据链）",
    "menu_label": "vibtopic",
-   "path": "D:\\wx409.github.io\\project_b\\build_nav.py"
+   "path": "project_b/build_nav.py"
   },
   {
    "script": "验证微博登录态.py",
@@ -1411,7 +1410,7 @@
    "title": "微博登录态验证（1 个请求：login 是否 true / 是否被 432 风控）",
    "menu_label": "check_login",
    "in_deploy": false,
-   "path": "E:\\wx\\私有工具\\验证微博登录态.py"
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
   },
   {
    "script": "build_timeline_candidates.py",
@@ -1419,7 +1418,7 @@
    "title": "生涯节点候选（文本挖掘事件→高置信去重候选，供人工策展，不直接上站）",
    "menu_label": "tl_cand",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\build_timeline_candidates.py"
+   "path": "project_b/build_timeline_candidates.py"
   },
   {
    "script": "holiday_skip_sync.py",
@@ -1429,13 +1428,12 @@
    "schedule": {
     "name": "wx409_holiday_skip_daily",
     "script": "holiday_skip_sync.py",
-    "cmd": "\"C:\\Users\\yezhe\\AppData\\Local\\Programs\\Python\\Python310\\python.exe\" -X utf8 \"D:\\wx409.github.io\\project_b\\holiday_skip_sync.py\"",
     "next": "2026/11/27 12:00:00",
     "type": "Daily",
     "start": "12:00:00"
    },
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\holiday_skip_sync.py"
+   "path": "project_b/holiday_skip_sync.py"
   },
   {
    "script": "build_acoustic_index_cross.py",
@@ -1443,7 +1441,7 @@
    "title": "声学×指数交叉分析（正向：哪些曲目指数在涨 / 与演唱能力的关联）",
    "menu_label": "cross_ai",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\build_acoustic_index_cross.py"
+   "path": "project_b/build_acoustic_index_cross.py"
   },
   {
    "script": "build_tour_fixture_index.py",
@@ -1451,7 +1449,7 @@
    "title": "巡演常驻曲目×指数（含 Besame Mucho 案例 / 六巡曲目表现 / 常驻-偶发对照）",
    "menu_label": "fixture_idx",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\build_tour_fixture_index.py"
+   "path": "project_b/build_tour_fixture_index.py"
   },
   {
    "script": "audit_song_names.py",
@@ -1459,7 +1457,7 @@
    "title": "曲名写法审计（检测 (Live)/重音/空格 等未归并写法，防统计漏算）",
    "menu_label": "song_names_audit",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\audit_song_names.py"
+   "path": "project_b/audit_song_names.py"
   },
   {
    "script": "normalize_song_names.py",
@@ -1467,7 +1465,7 @@
    "title": "曲名自动统一（把各种写法改写成规范名，只改曲名字段/键/ID）",
    "menu_label": "norm_song",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\normalize_song_names.py"
+   "path": "project_b/normalize_song_names.py"
   },
   {
    "script": "build_index_long.py",
@@ -1475,7 +1473,7 @@
    "title": "重建指数长表（从权威全量源，一处变全局变；19 个脚本共用）",
    "menu_label": "idx_rebuild",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\build_index_long.py"
+   "path": "project_b/build_index_long.py"
   },
   {
    "script": "audit_index_source.py",
@@ -1483,7 +1481,7 @@
    "title": "指数源覆盖审计（长表 vs 权威源；不足则报警）",
    "menu_label": "idx_audit",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\audit_index_source.py"
+   "path": "project_b/audit_index_source.py"
   },
   {
    "script": "build_event_windows.py",
@@ -1491,7 +1489,7 @@
    "title": "事件窗口分析（演出/综艺/晚会 前后 ±14 天指数响应）",
    "menu_label": "ev_window",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\build_event_windows.py"
+   "path": "project_b/build_event_windows.py"
   },
   {
    "script": "build_activity_master.py",
@@ -1499,7 +1497,7 @@
    "title": "活动总表合并（百科版+微博核对版 → data/activity_master.json）",
    "menu_label": "act_master",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\build_activity_master.py"
+   "path": "project_b/build_activity_master.py"
   },
   {
    "script": "add_show.py",
@@ -1507,7 +1505,7 @@
    "title": "[活动登记] 新演出/巡演一次登记全站生效（长表+时间轴+生命周期+全站发布）",
    "menu_label": "add_show",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\add_show.py"
+   "path": "project_b/add_show.py"
   },
   {
    "script": "build_dongyan_page.py",
@@ -1517,7 +1515,7 @@
    "menu": 206,
    "title": "[东演专区] 重建 dongyan.html（草原之夜 / 沉响与长歌；场次与曲目从活动总表派生）",
    "menu_label": "dongyan",
-   "path": "D:\\wx409.github.io\\project_b\\build_dongyan_page.py"
+   "path": "project_b/build_dongyan_page.py"
   },
   {
    "script": "night_show_intake.py",
@@ -1527,14 +1525,13 @@
    "schedule": {
     "name": "wx409_show_intake",
     "script": "night_show_intake.py",
-    "cmd": "D:\\wx409.github.io\\project_b\\run_show_intake.bat",
     "next": "2026/11/27 23:30:00",
     "type": "Daily",
     "start": "23:30:00"
    },
    "notes": "由 .bat 包装的计划任务映射回脚本（wx409_show_intake）",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\night_show_intake.py"
+   "path": "project_b/night_show_intake.py"
   },
   {
    "script": "build_show_blocks.py",
@@ -1544,7 +1541,7 @@
    "menu": 208,
    "title": "[双人场次] 生成本场块级数据（data/show_blocks）→ 注入现场层 → 重建 stage.html",
    "menu_label": "show_blocks",
-   "path": "D:\\wx409.github.io\\project_b\\build_show_blocks.py"
+   "path": "project_b/build_show_blocks.py"
   },
   {
    "script": "生成巡演现场报告.py",
@@ -1552,7 +1549,7 @@
    "title": "[双人场次] 仅注入现场层（archive_stage_tour.json；生成器重写后必须重跑本项）",
    "menu_label": "inject_blocks",
    "in_deploy": false,
-   "path": "E:\\wx\\论文素材_王晰作传\\音域分析\\轨迹\\生成巡演现场报告.py"
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
   },
   {
    "script": "recollect_show_feedback_strict.py",
@@ -1560,7 +1557,7 @@
    "title": "[观众反馈] 按本场专属关键词收紧（剧名/场馆/日期+主体词；旧产物自动 _v1 备份）",
    "menu_label": "feedback_strict",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\recollect_show_feedback_strict.py"
+   "path": "project_b/recollect_show_feedback_strict.py"
   },
   {
    "script": "sync_xhs_cookie.py",
@@ -1568,7 +1565,7 @@
    "title": "[小红书] Cookie 三态自检（有效/失效/被风控）后分发到抓取工具",
    "menu_label": "xhs_cookie",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\tools\\sync_xhs_cookie.py"
+   "path": "tools/sync_xhs_cookie.py"
   },
   {
    "script": "沉响20261009_v4_块.py",
@@ -1576,7 +1573,7 @@
    "title": "[沉响场次] v4 正式管线：分区 → 块指标 → 分离质量QC → 曲名交叉",
    "menu_label": "cx_v4_analysis",
    "in_deploy": false,
-   "path": "E:\\wx\\论文素材_王晰作传\\音域分析\\轨迹\\沉响20261009_v4_块.py"
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
   },
   {
    "script": "menu:213",
@@ -1584,7 +1581,7 @@
    "title": "[沉响场次] v1-v3 过程脚本清单（过程稿；正式结论一律以 v4 为准）",
    "menu_label": "cx_process",
    "in_deploy": false,
-   "path": ""
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
   },
   {
    "script": "build_topic_cards.py",
@@ -1594,7 +1591,7 @@
    "menu": 214,
    "title": "[专题卡] 生成全部专题卡数据源与渲染片段（张数取自 data/share/cards/；build_topic_cards）",
    "menu_label": "topic_cards",
-   "path": "D:\\wx409.github.io\\project_b\\build_topic_cards.py"
+   "path": "project_b/build_topic_cards.py"
   },
   {
    "script": "build_share_page.py",
@@ -1604,7 +1601,7 @@
    "menu": 215,
    "title": "[分享] 生成 share.html 五区 + data/share 种子（build_share_page）",
    "menu_label": "share_page",
-   "path": "D:\\wx409.github.io\\project_b\\build_share_page.py"
+   "path": "project_b/build_share_page.py"
   },
   {
    "script": "auto_fetch_social.py",
@@ -1612,7 +1609,7 @@
    "title": "[开机自启] 抓微博(本人+工作室)+小红书官方账号（cookie 三态自检/过期提示；登录自启由启动文件夹 wx409_social_boot.cmd 触发）",
    "menu_label": "social_boot",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\auto_fetch_social.py"
+   "path": "project_b/auto_fetch_social.py"
   },
   {
    "script": "audit_git_sync.py",
@@ -1622,7 +1619,7 @@
    "menu": 220,
    "title": "[巡检] origin 同步检查（落后即自动 push 并复查）",
    "menu_label": "git_sync",
-   "path": "D:\\wx409.github.io\\project_b\\audit_git_sync.py"
+   "path": "project_b/audit_git_sync.py"
   },
   {
    "script": "propagation_watch.py",
@@ -1632,14 +1629,13 @@
    "schedule": {
     "name": "wx409_propagation_watch_daily",
     "script": "propagation_watch.py",
-    "cmd": "D:\\wx409.github.io\\run_propagation_watch_daily.bat",
     "next": "2026/11/27 23:40:00",
     "type": "Daily",
     "start": "23:40:00"
    },
    "notes": "由 .bat 包装的计划任务映射回脚本（wx409_propagation_watch_daily）",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\propagation_watch.py"
+   "path": "project_b/propagation_watch.py"
   },
   {
    "script": "build_share_entries.py",
@@ -1649,7 +1645,7 @@
    "menu": 222,
    "title": "[词条/自动卡] 词条库 + 每周发现/自燃信号自动卡（未达条件不出卡；build_share_entries / build_auto_cards）",
    "menu_label": "share_auto",
-   "path": "D:\\wx409.github.io\\project_b\\build_share_entries.py"
+   "path": "project_b/build_share_entries.py"
   },
   {
    "script": "hook_miner.py",
@@ -1657,7 +1653,7 @@
    "title": "[钩子发现] 规则化抽钩子候选池（talk/评论/声学事件）+ 勾选后出卡",
    "menu_label": "hook_mine",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\hook_miner.py"
+   "path": "project_b/hook_miner.py"
   },
   {
    "script": "build_language_profile.py",
@@ -1667,7 +1663,7 @@
    "menu": 224,
    "title": "[洞察层] 生成 insight.html（结论+四形态文案+证据+禁忌｜语言画像｜措辞差表｜钩子池）",
    "menu_label": "insight_page",
-   "path": "D:\\wx409.github.io\\project_b\\build_language_profile.py"
+   "path": "project_b/build_language_profile.py"
   },
   {
    "script": "check_index_freshness.py",
@@ -1677,13 +1673,12 @@
    "schedule": {
     "name": "wx409_index_freshness",
     "script": "check_index_freshness.py",
-    "cmd": "cmd /c cd /d D:\\wx409.github.io && python -X utf8 project_b\\check_index_freshness.py >> temp\\index_freshness_task.log 2>&1",
     "next": "2026/11/27 9:40:00",
     "type": "Daily",
     "start": "9:40:00"
    },
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\check_index_freshness.py"
+   "path": "project_b/check_index_freshness.py"
   },
   {
    "script": "record_cable.py",
@@ -1691,7 +1686,7 @@
    "title": "[采集] 直播录制（切 CABLE Input → 录 → 自动恢复）",
    "menu_label": "cap_record",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\record_cable.py"
+   "path": "project_b/record_cable.py"
   },
   {
    "script": "audio_probe.py",
@@ -1699,7 +1694,7 @@
    "title": "[采集] 素材体检（40-80Hz 占比三档判定）",
    "menu_label": "cap_probe",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\audio_probe.py"
+   "path": "project_b/audio_probe.py"
   },
   {
    "script": "menu:228",
@@ -1707,7 +1702,7 @@
    "title": "[采集] 打开直播采集 SOP",
    "menu_label": "cap_sop",
    "in_deploy": false,
-   "path": ""
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
   },
   {
    "script": "build_fact_atoms.py",
@@ -1715,7 +1710,7 @@
    "title": "[证据] 重建事实原子（数据→facts）",
    "menu_label": "ev_facts",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\build_fact_atoms.py"
+   "path": "project_b/build_fact_atoms.py"
   },
   {
    "script": "gen_quotes.py",
@@ -1723,7 +1718,7 @@
    "title": "[证据] 生成证据底句（单主张装配）",
    "menu_label": "ev_quotes",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\gen_quotes.py"
+   "path": "project_b/gen_quotes.py"
   },
   {
    "script": "verify_quotes.py",
@@ -1731,7 +1726,7 @@
    "title": "[证据] 底句回读校验（数字必须落在事实池）",
    "menu_label": "ev_verify",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\verify_quotes.py"
+   "path": "project_b/verify_quotes.py"
   },
   {
    "script": "build_derived.py",
@@ -1739,7 +1734,7 @@
    "title": "[证据] 重建派生值（颤音极差 release/candidate）",
    "menu_label": "ev_derived",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\build_derived.py"
+   "path": "project_b/build_derived.py"
   },
   {
    "script": "audit_snapshot.py",
@@ -1747,7 +1742,7 @@
    "title": "[证据] 快照一致性审计（0.27/0.39 分流）",
    "menu_label": "ev_snap",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\audit_snapshot.py"
+   "path": "project_b/audit_snapshot.py"
   },
   {
    "script": "chain_check.py",
@@ -1755,7 +1750,7 @@
    "title": "[证据] 协议链绑定检查（主张→出口→页面）",
    "menu_label": "ev_chain",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\chain_check.py"
+   "path": "project_b/chain_check.py"
   },
   {
    "script": "publish_check.py",
@@ -1763,7 +1758,7 @@
    "title": "[证据] 发布前措辞检查（粘贴文案）",
    "menu_label": "ev_publish",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\publish_check.py"
+   "path": "project_b/publish_check.py"
   },
   {
    "script": "build_versions_page.py",
@@ -1771,7 +1766,7 @@
    "title": "[页面] 重建 versions 页（同曲跨场）",
    "menu_label": "pg_versions",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\build_versions_page.py"
+   "path": "project_b/build_versions_page.py"
   },
   {
    "script": "build_stage_page.py",
@@ -1781,7 +1776,7 @@
    "menu": 238,
    "title": "[页面] 重建 stage 页（现场证据）",
    "menu_label": "pg_stage",
-   "path": "D:\\wx409.github.io\\project_b\\build_stage_page.py"
+   "path": "project_b/build_stage_page.py"
   },
   {
    "script": "generate_voice_page.py",
@@ -1791,7 +1786,7 @@
    "menu": 239,
    "title": "[页面] 重建 voice 页（录音室音域）",
    "menu_label": "pg_voice",
-   "path": "E:\\wx\\论文素材_王晰作传\\基线口径\\generate_voice_page.py"
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
   },
   {
    "script": "build_skill_page.py",
@@ -1801,7 +1796,7 @@
    "menu": 240,
    "title": "[页面] 重建 skill 页（能力维度）",
    "menu_label": "pg_skill",
-   "path": "D:\\wx409.github.io\\project_b\\build_skill_page.py"
+   "path": "project_b/build_skill_page.py"
   },
   {
    "script": "build_acoustic_report.py",
@@ -1811,7 +1806,7 @@
    "menu": 241,
    "title": "[页面] 重建 acoustic-report（方法总站）",
    "menu_label": "pg_report",
-   "path": "D:\\wx409.github.io\\project_b\\build_acoustic_report.py"
+   "path": "project_b/build_acoustic_report.py"
   },
   {
    "script": "audit_versions_matrix.py",
@@ -1819,7 +1814,7 @@
    "title": "[证据] 六项审计一键跑（全绿才算过）",
    "menu_label": "ev_audit_all",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\audit_versions_matrix.py"
+   "path": "project_b/audit_versions_matrix.py"
   },
   {
    "script": "menu:243",
@@ -1827,7 +1822,7 @@
    "title": "[证据] 打开阶段基线 v1 文档",
    "menu_label": "ev_baseline",
    "in_deploy": false,
-   "path": ""
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
   },
   {
    "script": "interview_daily.py",
@@ -1837,13 +1832,12 @@
    "schedule": {
     "name": "wx409_interview_daily",
     "script": "interview_daily.py",
-    "cmd": "cmd /c cd /d D:\\wx409.github.io && python -X utf8 project_b\\interview_daily.py >> temp\\interview_daily.log 2>&1",
     "next": "2026/11/27 8:20:00",
     "type": "Daily",
     "start": "8:20:00"
    },
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\interview_daily.py"
+   "path": "project_b/interview_daily.py"
   },
   {
    "script": "dedupe_transcripts.py",
@@ -1851,7 +1845,7 @@
    "title": "[转写] 去重/规范化转写文件（保留 turbo，其余归档）",
    "menu_label": "tr_dedupe",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\dedupe_transcripts.py"
+   "path": "project_b/dedupe_transcripts.py"
   },
   {
    "script": "morning_catchup.py",
@@ -1861,13 +1855,12 @@
    "schedule": {
     "name": "wx409_morning_catchup",
     "script": "morning_catchup.py",
-    "cmd": "cmd /c cd /d D:\\wx409.github.io && python -X utf8 project_b\\morning_catchup.py >> temp\\morning_catchup.log 2>&1",
     "next": "2026/11/27 9:45:00",
     "type": "Daily",
     "start": "9:45:00"
    },
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\morning_catchup.py"
+   "path": "project_b/morning_catchup.py"
   },
   {
    "script": "split_speakers.py",
@@ -1875,7 +1868,7 @@
    "title": "[转写] 说话人切分（把他/主持人/混合/未定分开，启发式）",
    "menu_label": "sp_split",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\split_speakers.py"
+   "path": "project_b/split_speakers.py"
   },
   {
    "script": "fetch_bili_subtitle.py",
@@ -1883,7 +1876,7 @@
    "title": "[转写] 硬字幕OCR校正（B站视频抽帧OCR；★贵：31分钟约20分钟，只在要引用时用）",
    "menu_label": "sub_ocr",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\fetch_bili_subtitle.py"
+   "path": "project_b/fetch_bili_subtitle.py"
   },
   {
    "script": "menu:256",
@@ -1891,7 +1884,7 @@
    "title": "[转写] 打开《转写与字幕校正说明》（成本对比/参数/坑）",
    "menu_label": "sub_doc",
    "in_deploy": false,
-   "path": ""
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
   },
   {
    "script": "radio_proxy_guard.py",
@@ -1901,13 +1894,12 @@
    "schedule": {
     "name": "wx409_radio_proxy",
     "script": "radio_proxy_guard.py",
-    "cmd": "cmd /c cd /d D:\\wx409.github.io && python -X utf8 project_b\\radio_proxy_guard.py >> temp\\radio_proxy.log 2>&1",
     "next": "2026/11/27 8:04:00",
     "type": "One Time Only, Minute",
     "start": "17:34:00"
    },
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\radio_proxy_guard.py"
+   "path": "project_b/radio_proxy_guard.py"
   },
   {
    "script": "ingest_link.py",
@@ -1915,7 +1907,7 @@
    "title": "[词句] ★一条链接全流程（下载/转写→切分说话人→切句入池→重建页面）",
    "menu_label": "ingest_link",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\ingest_link.py"
+   "path": "project_b/ingest_link.py"
   },
   {
    "script": "interview_web_daily.py",
@@ -1925,13 +1917,12 @@
    "schedule": {
     "name": "wx409_interview_web",
     "script": "interview_web_daily.py",
-    "cmd": "cmd /c cd /d D:\\wx409.github.io && python -X utf8 project_b\\interview_web_daily.py >> temp\\web_interview.log 2>&1",
     "next": "2026/11/27 8:45:00",
     "type": "Daily",
     "start": "8:45:00"
    },
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\interview_web_daily.py"
+   "path": "project_b/interview_web_daily.py"
   },
   {
    "script": "sync_listener_xlsx.py",
@@ -1941,29 +1932,27 @@
    "schedule": {
     "name": "wx409_sync_listener_xlsx",
     "script": "sync_listener_xlsx.py",
-    "cmd": "cmd /c cd /d D:\\wx409.github.io && python -X utf8 project_b\\sync_listener_xlsx.py >> temp\\listener_sync.log 2>&1",
     "next": "2026/11/27 23:40:00",
     "type": "Daily",
     "start": "23:40:00"
    },
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\sync_listener_xlsx.py"
+   "path": "project_b/sync_listener_xlsx.py"
   },
   {
    "script": "backup_key_data.py",
    "menu": 263,
-   "title": "[备份] 关键数据打包到网盘目录（默认 G:\\网站备份，含排除凭据；每周日 12:30 已排程）",
+   "title": "[备份] 关键数据打包到本机/网盘备份目录（路径不公开；含排除凭据；每周日 12:30 已排程）",
    "menu_label": "backup_key",
    "schedule": {
     "name": "wx409_backup_weekly",
     "script": "backup_key_data.py",
-    "cmd": "cmd.exe cmd /c cd /d D:\\wx409.github.io && python -X utf8 project_b\\backup_key_data.py --dest \"G:\\网站备份\" >> temp\\backup_weekly.log 2>&1",
     "next": "2026/11/29 12:30:00",
     "type": "Weekly",
     "start": "12:30:00"
    },
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\backup_key_data.py"
+   "path": "project_b/backup_key_data.py"
   },
   {
    "script": "query_stage.py",
@@ -1971,7 +1960,7 @@
    "title": "[素材] 长音/弱唱/高密度素材（可按城市或曲目筛）",
    "menu_label": "mat_other",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\query_stage.py"
+   "path": "project_b/query_stage.py"
   },
   {
    "script": "menu:266",
@@ -1979,7 +1968,7 @@
    "title": "[曲谱] 打开「网友扒谱」本地文件夹（授权，仅本地）",
    "menu_label": "score_open",
    "in_deploy": false,
-   "path": ""
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
   },
   {
    "script": "batch_add_untested.py",
@@ -1987,7 +1976,7 @@
    "title": "[曲谱] 生成「谱子有、站内未测」清单 → 批量加入待测",
    "menu_label": "score_untested",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\batch_add_untested.py"
+   "path": "project_b/batch_add_untested.py"
   },
   {
    "script": "grab_weibo_scores_batch.py",
@@ -1995,7 +1984,7 @@
    "title": "[曲谱] 重新抓取扒谱合集（微博 @柯烬）",
    "menu_label": "score_grab",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\grab_weibo_scores_batch.py"
+   "path": "project_b/grab_weibo_scores_batch.py"
   },
   {
    "script": "corpus_build.py",
@@ -2003,7 +1992,7 @@
    "title": "[语料] 重建全平台语料索引（微博/工作室/百家号/抖音）",
    "menu_label": "corpus_build",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\corpus_build.py"
+   "path": "project_b/corpus_build.py"
   },
   {
    "script": "corpus_search.py",
@@ -2011,7 +2000,7 @@
    "title": "[语料] 全文搜索（找哪一期/哪条/哪首，含视频转写）",
    "menu_label": "corpus_search",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\corpus_search.py"
+   "path": "project_b/corpus_search.py"
   },
   {
    "script": "corpus_transcribe.py",
@@ -2019,7 +2008,7 @@
    "title": "[语料] 本地 Whisper 转写（视频/音频→文字，离线）",
    "menu_label": "corpus_trans",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\corpus_transcribe.py"
+   "path": "project_b/corpus_transcribe.py"
   },
   {
    "script": "douyin_sync.py",
@@ -2027,7 +2016,7 @@
    "title": "[采集] 抖音增量同步（主页→对比→下载新增）",
    "menu_label": "douyin_sync",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\douyin_sync.py"
+   "path": "project_b/douyin_sync.py"
   },
   {
    "script": "trend_watch.py",
@@ -2037,13 +2026,12 @@
    "schedule": {
     "name": "wx409_trend_watch",
     "script": "trend_watch.py",
-    "cmd": "cmd /c cd /d D:\\wx409.github.io && python -X utf8 project_b\\trend_watch.py",
     "next": "2026/11/27 8:06:00",
     "type": "One Time Only, Minute",
     "start": "9:46:00"
    },
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\trend_watch.py"
+   "path": "project_b/trend_watch.py"
   },
   {
    "script": "build_video_index.py",
@@ -2051,7 +2039,7 @@
    "title": "[索引] 重建本地视频索引（场次/歌曲/平台）",
    "menu_label": "video_index",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\build_video_index.py"
+   "path": "project_b/build_video_index.py"
   },
   {
    "script": "menu:276",
@@ -2059,7 +2047,7 @@
    "title": "[索引] 打开本地视频索引统计",
    "menu_label": "video_stats",
    "in_deploy": false,
-   "path": ""
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
   },
   {
    "script": "show_feedback_daily.py",
@@ -2069,13 +2057,12 @@
    "schedule": {
     "name": "wx409_show_feedback_daily",
     "script": "show_feedback_daily.py",
-    "cmd": "cmd /c cd /d D:\\wx409.github.io && python -X utf8 project_b\\show_feedback_daily.py",
     "next": "2026/11/27 10:30:00",
     "type": "Daily",
     "start": "10:30:00"
    },
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\show_feedback_daily.py"
+   "path": "project_b/show_feedback_daily.py"
   },
   {
    "script": "comment_harvest_daily.py",
@@ -2085,13 +2072,12 @@
    "schedule": {
     "name": "wx409_comment_harvest_daily",
     "script": "comment_harvest_daily.py",
-    "cmd": "cmd /c cd /d D:\\wx409.github.io && python -X utf8 project_b\\comment_harvest_daily.py",
     "next": "2026/11/27 11:30:00",
     "type": "Daily",
     "start": "11:30:00"
    },
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\comment_harvest_daily.py"
+   "path": "project_b/comment_harvest_daily.py"
   },
   {
    "script": "pick_moments.py",
@@ -2099,7 +2085,7 @@
    "title": "[内容] 本周精选：先看编号，再输入（自动重建 + 推送）",
    "menu_label": "pick_moments",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\pick_moments.py"
+   "path": "project_b/pick_moments.py"
   },
   {
    "script": "menu:281",
@@ -2107,7 +2093,7 @@
    "title": "[采集] 查看默认播放/录音设备",
    "menu_label": "cap_list",
    "in_deploy": false,
-   "path": ""
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
   },
   {
    "script": "publish_all.py",
@@ -2115,7 +2101,7 @@
    "title": "[重建] 一键重建与把关（导航 + 导航/JSON-LD/口径审计）",
    "menu_label": "publish",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\publish_all.py"
+   "path": "project_b/publish_all.py"
   },
   {
    "script": "menu:284",
@@ -2123,7 +2109,7 @@
    "title": "[B站] 采集/下载/摘要（合并 10-12）",
    "menu_label": "bili_group",
    "in_deploy": false,
-   "path": ""
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
   },
   {
    "script": "menu:285",
@@ -2131,7 +2117,7 @@
    "title": "[关机] 档位/长期不关机/预览（合并 202-204）",
    "menu_label": "power_group",
    "in_deploy": false,
-   "path": ""
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
   },
   {
    "script": "menu:286",
@@ -2139,7 +2125,7 @@
    "title": "[词句] 新增/批量/统计/文件入池（合并 244-246/260）",
    "menu_label": "phrase_group",
    "in_deploy": false,
-   "path": ""
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
   },
   {
    "script": "menu:287",
@@ -2147,7 +2133,7 @@
    "title": "[转写] 单条/批量/文件夹/模型（合并 248-251）",
    "menu_label": "transcribe_group",
    "in_deploy": false,
-   "path": ""
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
   },
   {
    "script": "menu:288",
@@ -2155,7 +2141,7 @@
    "title": "[维护] 历史/一次性（旧导入/补录/单曲专题/自检）",
    "menu_label": "maint_group",
    "in_deploy": false,
-   "path": ""
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
   },
   {
    "script": "menu:289",
@@ -2163,302 +2149,452 @@
    "title": "[今日] 新入库/B站声学/小作文（生成+检查+本地目录）",
    "menu_label": "today_group",
    "in_deploy": false,
-   "path": ""
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
   },
   {
    "script": "QQ音乐大屏生成器_GEO优化版_源码.py",
    "schedule": {
     "name": "QQMusicDashboardAutoStart",
     "script": "QQ音乐大屏生成器_GEO优化版_源码.py",
-    "cmd": "C:\\Users\\yezhe\\AppData\\Local\\Programs\\Python\\Python310\\pythonw.exe \"e:\\wx\\QQ音乐大屏生成器_GEO优化版_源码.py\"",
     "next": "N/A",
     "type": "At logon time",
     "start": "N/A"
    },
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\QQ音乐大屏生成器_GEO优化版_源码.py"
+   "path": "project_b/qq音乐大屏生成器_geo优化版_源码.py"
   },
   {
    "script": "_build_episodes.py",
    "in_deploy": true,
    "deploy_desc": "小酒馆逐字稿页",
    "critical": true,
-   "path": "D:\\wx409.github.io\\tavern\\_build_episodes.py"
+   "path": "tavern/_build_episodes.py"
   },
   {
    "script": "_build_songs_compact.py",
    "in_deploy": true,
    "deploy_desc": "小酒馆歌曲索引",
    "critical": false,
-   "path": "D:\\wx409.github.io\\tavern\\_build_songs_compact.py"
+   "path": "tavern/_build_songs_compact.py"
+  },
+  {
+   "script": "acoustic_review_sanitize.py",
+   "in_deploy": true,
+   "deploy_desc": "声学复核止损清洗（旧 B1/F5/聚合值暂停现行引用；复核完成前保留）",
+   "critical": true,
+   "path": "project_b/acoustic_review_sanitize.py"
   },
   {
    "script": "apply_site_url.py",
    "in_deploy": true,
    "deploy_desc": "生成后单点收口：历史域名统一为 SITE_URL（换域改一处）",
    "critical": true,
-   "path": "D:\\wx409.github.io\\project_b\\apply_site_url.py"
+   "path": "project_b/apply_site_url.py"
   },
   {
    "script": "apply_song_exclusions.py",
    "in_deploy": true,
    "deploy_desc": "按排除清单剔除歌曲（生成后过滤）",
    "critical": false,
-   "path": "D:\\wx409.github.io\\project_b\\apply_song_exclusions.py"
+   "path": "project_b/apply_song_exclusions.py"
+  },
+  {
+   "script": "apply_sub_b1_marks.py",
+   "in_deploy": true,
+   "deploy_desc": "低音带/58.2 标记回填（长表重建后；幂等）",
+   "critical": false,
+   "path": "project_b/apply_sub_b1_marks.py"
+  },
+  {
+   "script": "audit_ai_adversarial.py",
+   "in_deploy": false,
+   "deploy_desc": "P3-C2 10 道 AI 证据边界对抗测试",
+   "critical": false,
+   "title": "AI 证据边界对抗测试",
+   "path": "project_b/audit_ai_adversarial.py"
+  },
+  {
+   "script": "audit_ai_citations.py",
+   "in_deploy": false,
+   "deploy_desc": "P2 20 题 AI 引用质量测试",
+   "critical": false,
+   "title": "AI 引用质量测试",
+   "path": "project_b/audit_ai_citations.py"
+  },
+  {
+   "script": "audit_base_names.py",
+   "in_deploy": true,
+   "deploy_desc": "基名一致性（基名≠名称去尾部括号；bug 即报告）",
+   "critical": false,
+   "path": "project_b/audit_base_names.py"
   },
   {
    "script": "audit_bat.py",
    "in_deploy": true,
    "deploy_desc": "批处理体检（GBK/BEL/双回车/goto 目标）",
    "critical": false,
-   "path": "D:\\wx409.github.io\\project_b\\audit_bat.py"
+   "path": "project_b/audit_bat.py"
+  },
+  {
+   "script": "audit_claim_constraints.py",
+   "in_deploy": true,
+   "deploy_desc": "P4-2 约束/41限定语/QA页面适用覆盖审计",
+   "critical": true,
+   "title": "证据边界审计",
+   "path": "project_b/audit_claim_constraints.py"
+  },
+  {
+   "script": "audit_dashboard_regression.py",
+   "in_deploy": true,
+   "deploy_desc": "大屏/展板回归审计（A/B/C结构、平台拆分、生成器保护、旧口径清理）",
+   "critical": true,
+   "title": "大屏/展板回归审计",
+   "path": "project_b/audit_dashboard_regression.py"
+  },
+  {
+   "script": "audit_dashboard_summary.py",
+   "in_deploy": true,
+   "deploy_desc": "P4-3 Dashboard 首屏摘要/异步门/模板一致性审计",
+   "critical": true,
+   "title": "Dashboard摘要审计",
+   "path": "project_b/audit_dashboard_summary.py"
   },
   {
    "script": "audit_extreme_prior.py",
    "in_deploy": true,
    "deploy_desc": "极值先验审计（用该曲已知音域做上限，防假极值上线）",
    "critical": false,
-   "path": "D:\\wx409.github.io\\project_b\\audit_extreme_prior.py"
+   "path": "project_b/audit_extreme_prior.py"
+  },
+  {
+   "script": "audit_fact_cards.py",
+   "in_deploy": true,
+   "deploy_desc": "Fact Card 回归审计（字段/渲染/来源）",
+   "critical": true,
+   "title": "Fact Card 回归审计",
+   "path": "project_b/audit_fact_cards.py"
+  },
+  {
+   "script": "audit_fact_registry.py",
+   "in_deploy": true,
+   "deploy_desc": "P3-C 事实注册表/QA引用/三层映射审计",
+   "critical": true,
+   "title": "事实注册表审计",
+   "path": "project_b/audit_fact_registry.py"
+  },
+  {
+   "script": "audit_program_status.py",
+   "in_deploy": true,
+   "deploy_desc": "节目/歌曲状态一致性（名称像节目但状态不是播客即报）",
+   "critical": false,
+   "path": "project_b/audit_program_status.py"
+  },
+  {
+   "script": "audit_statistical_claims.py",
+   "in_deploy": true,
+   "deploy_desc": "P4-1 统计主记录/历史版本/勘误/旧值残留审计",
+   "critical": true,
+   "title": "统计口径审计",
+   "path": "project_b/audit_statistical_claims.py"
+  },
+  {
+   "script": "audit_vnext_public.py",
+   "in_deploy": true,
+   "deploy_desc": "VNext 公开产物扫描（机器路径/私有账号/未授权图片/内嵌/规范链接）",
+   "critical": true,
+   "path": "project_b/audit_vnext_public.py"
   },
   {
    "script": "auto_new_song_vocal.py",
    "in_deploy": true,
    "deploy_desc": "新歌入声学记录·只检测不改数据（--check；实测需人工确认后手动跑）",
    "critical": false,
-   "path": "D:\\wx409.github.io\\project_b\\auto_new_song_vocal.py"
+   "path": "project_b/auto_new_song_vocal.py"
+  },
+  {
+   "script": "bili_collect.py",
+   "in_deploy": false,
+   "path": "project_b/bili_collect.py",
+   "schedule": {
+    "name": "wx409_bili_collect_evening",
+    "script": "bili_collect.py",
+    "next": "2026/12/24 21:30:00",
+    "type": "Daily",
+    "start": "21:30:00"
+   },
+   "notes": "本机计划任务命令与参数不写入公开登记表；本地运营从系统 schtasks 或私有配置读取，仅登记任务名、脚本名与排期。"
   },
   {
    "script": "bili_daily_ingest.py",
    "schedule": {
     "name": "wx409_bili_ingest_daily",
     "script": "bili_daily_ingest.py",
-    "cmd": "cmd /c cd /d D:\\wx409.github.io && python -X utf8 project_b\\bili_daily_ingest.py && python -X utf8 project_b\\build_today.py",
     "next": "2026/11/27 10:10:00",
     "type": "Daily",
-    "start": "10:10:00"
+    "start": "10:10:00",
+    "actual_script": "bili_merge_ingest.py",
+    "aliases": [
+     "bili_daily_ingest.py",
+     "bili_merge_ingest.py"
+    ]
    },
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\bili_daily_ingest.py"
+   "path": "project_b/bili_daily_ingest.py",
+   "notes": "真实系统任务命令行首脚本为 bili_merge_ingest.py，历史登记的 bili_daily_ingest.py 也在同一命令链中；仅以脚本名别名登记，不新增本机路径/参数。"
   },
   {
    "script": "bili_danmaku.py",
    "schedule": {
     "name": "wx409_bili_danmaku_daily",
     "script": "bili_danmaku.py",
-    "cmd": "cmd /c cd /d D:\\wx409.github.io && python -X utf8 project_b\\bili_danmaku.py",
     "next": "2026/11/27 10:45:00",
     "type": "Daily",
     "start": "10:45:00"
    },
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\bili_danmaku.py"
+   "path": "project_b/bili_danmaku.py"
   },
   {
    "script": "bili_danmaku_dense.py",
    "schedule": {
     "name": "wx409_bili_dense_daily",
     "script": "bili_danmaku_dense.py",
-    "cmd": "cmd /c cd /d D:\\wx409.github.io && python -X utf8 project_b\\bili_danmaku_dense.py",
     "next": "2026/11/27 10:50:00",
     "type": "Daily",
     "start": "10:50:00"
    },
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\bili_danmaku_dense.py"
+   "path": "project_b/bili_danmaku_dense.py"
   },
   {
    "script": "bili_danmaku_fan.py",
    "schedule": {
     "name": "wx409_bili_fan_weekly",
     "script": "bili_danmaku_fan.py",
-    "cmd": "cmd /c cd /d D:\\wx409.github.io && python -X utf8 project_b\\bili_danmaku_fan.py",
     "next": "2026/11/29 11:00:00",
     "type": "Weekly",
     "start": "11:00:00"
    },
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\bili_danmaku_fan.py"
+   "path": "project_b/bili_danmaku_fan.py"
   },
   {
    "script": "bili_official_daily.py",
    "schedule": {
     "name": "wx409_bili_official_daily",
     "script": "bili_official_daily.py",
-    "cmd": "cmd /c cd /d D:\\wx409.github.io && python -X utf8 project_b\\bili_official_daily.py",
     "next": "2026/11/27 9:55:00",
     "type": "Daily",
-    "start": "9:55:00"
+    "start": "9:55:00",
+    "actual_script": "bili_collect.py",
+    "aliases": [
+     "bili_collect.py",
+     "bili_official_daily.py"
+    ]
    },
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\bili_official_daily.py"
+   "path": "project_b/bili_official_daily.py",
+   "notes": "真实系统任务命令行脚本为 bili_collect.py；历史条目保留原登记，仅以脚本名别名登记，不新增本机路径/参数。"
   },
   {
    "script": "build_ammo.py",
    "in_deploy": true,
    "deploy_desc": "内容补给站 ammo.html（脚本/文案/事实卡）",
    "critical": false,
-   "path": "D:\\wx409.github.io\\project_b\\build_ammo.py"
+   "path": "project_b/build_ammo.py"
   },
   {
    "script": "build_auto_cards.py",
    "in_deploy": true,
    "deploy_desc": "自动卡（每周发现／自燃信号；未达条件不出卡）",
    "critical": false,
-   "path": "D:\\wx409.github.io\\project_b\\build_auto_cards.py"
+   "path": "project_b/build_auto_cards.py"
+  },
+  {
+   "script": "build_claim_constraints.py",
+   "in_deploy": true,
+   "deploy_desc": "P4-2 证据边界约束 data/claim_constraints.json（10 约束/41 限定语）",
+   "critical": true,
+   "title": "证据边界约束生成器",
+   "path": "project_b/build_claim_constraints.py"
   },
   {
    "script": "build_comment_themes.py",
    "in_deploy": true,
    "deploy_desc": "评论主题/场次聚合 data/comment_themes.json",
    "critical": false,
-   "path": "D:\\wx409.github.io\\project_b\\build_comment_themes.py"
+   "path": "project_b/build_comment_themes.py"
   },
   {
    "script": "build_compact.py",
    "in_deploy": true,
    "deploy_desc": "精简版 7 页（index/works/live/vocal/history/research/community）",
    "critical": true,
-   "path": "D:\\wx409.github.io\\project_b\\build_compact.py"
+   "path": "project_b/build_compact.py"
   },
   {
    "script": "build_conclusion_copy.py",
    "in_deploy": true,
    "deploy_desc": "结论成品 data/share/conclusion_copy.json（结论＋四形态文案＋证据＋禁忌）",
    "critical": false,
-   "path": "D:\\wx409.github.io\\project_b\\build_conclusion_copy.py"
+   "path": "project_b/build_conclusion_copy.py"
   },
   {
    "script": "build_content_calendar.py",
    "in_deploy": true,
    "deploy_desc": "每周内容日历 data/content_calendar.json",
    "critical": false,
-   "path": "D:\\wx409.github.io\\project_b\\build_content_calendar.py"
+   "path": "project_b/build_content_calendar.py"
   },
   {
    "script": "build_cross_wording.py",
    "in_deploy": true,
    "deploy_desc": "跨源措辞差表 data/cross_source_wording.json",
    "critical": false,
-   "path": "D:\\wx409.github.io\\project_b\\build_cross_wording.py"
+   "path": "project_b/build_cross_wording.py"
   },
   {
    "script": "build_cut_templates.py",
    "in_deploy": true,
    "deploy_desc": "模板卡四张 + weekly5 + 最近更正",
    "critical": false,
-   "path": "D:\\wx409.github.io\\project_b\\build_cut_templates.py"
+   "path": "project_b/build_cut_templates.py"
   },
   {
    "script": "build_danmaku_page.py",
    "in_deploy": true,
    "deploy_desc": "弹幕页 danmaku.html（B站+抖音+小红书抽样）",
    "critical": false,
-   "path": "D:\\wx409.github.io\\project_b\\build_danmaku_page.py"
+   "path": "project_b/build_danmaku_page.py"
   },
   {
    "script": "build_danmaku_timeline.py",
    "in_deploy": true,
    "deploy_desc": "弹幕时间轴 data/danmaku_timeline.json（峰值秒）",
    "critical": false,
-   "path": "D:\\wx409.github.io\\project_b\\build_danmaku_timeline.py"
+   "path": "project_b/build_danmaku_timeline.py"
   },
   {
    "script": "build_danmaku_words.py",
    "in_deploy": true,
    "deploy_desc": "弹幕高频词清洗 data/danmaku_words.json",
    "critical": false,
-   "path": "D:\\wx409.github.io\\project_b\\build_danmaku_words.py"
+   "path": "project_b/build_danmaku_words.py"
+  },
+  {
+   "script": "build_dashboard_summary.py",
+   "in_deploy": false,
+   "deploy_desc": "P4-3 Dashboard首屏摘要（--check/--build）",
+   "critical": false,
+   "title": "Dashboard摘要生成器",
+   "path": "project_b/build_dashboard_summary.py"
   },
   {
    "script": "build_entity_index.py",
    "in_deploy": true,
    "deploy_desc": "跨站关系 entity_index.json",
    "critical": true,
-   "path": "D:\\wx409.github.io\\project_b\\build_entity_index.py"
+   "path": "project_b/build_entity_index.py"
+  },
+  {
+   "script": "build_fact_cards.py",
+   "in_deploy": true,
+   "deploy_desc": "Fact Card 数据派生（3 个代表页，数字全部来自 JSON）",
+   "critical": true,
+   "title": "Fact Card 数据生成器",
+   "path": "project_b/build_fact_cards.py"
+  },
+  {
+   "script": "build_fact_registry.py",
+   "in_deploy": true,
+   "deploy_desc": "P3-C 稳定事实注册表 data/fact_registry.json（20 题，带 constraint_ids）",
+   "critical": true,
+   "title": "事实注册表生成器",
+   "path": "project_b/build_fact_registry.py"
   },
   {
    "script": "build_fan_essays.py",
    "in_deploy": true,
    "deploy_desc": "歌迷赏析索引 data/fan_essays.json（仅元数据，不转载全文）",
    "critical": false,
-   "path": "D:\\wx409.github.io\\project_b\\build_fan_essays.py"
+   "path": "project_b/build_fan_essays.py"
   },
   {
    "script": "build_feed.py",
    "in_deploy": true,
    "deploy_desc": "Atom Feed feed.xml",
    "critical": false,
-   "path": "D:\\wx409.github.io\\project_b\\build_feed.py"
+   "path": "project_b/build_feed.py"
   },
   {
    "script": "build_golden_quotes.py",
    "in_deploy": true,
    "deploy_desc": "金句档案 golden_quotes 图层（跨来源，带证据级别）",
    "critical": true,
-   "path": "D:\\wx409.github.io\\project_b\\build_golden_quotes.py"
+   "path": "project_b/build_golden_quotes.py"
   },
   {
    "script": "build_hook_candidates.py",
    "in_deploy": true,
    "deploy_desc": "钩子候选池 data/share/hook_candidates.json（复用 hook_miner 规则与打分）",
    "critical": false,
-   "path": "D:\\wx409.github.io\\project_b\\build_hook_candidates.py"
+   "path": "project_b/build_hook_candidates.py"
   },
   {
    "script": "build_insight_charts.py",
    "in_deploy": true,
    "deploy_desc": "洞察图 assets/insight/*（图＋sha256 指纹入 data/share/insight_charts.json）",
    "critical": false,
-   "path": "D:\\wx409.github.io\\project_b\\build_insight_charts.py"
+   "path": "project_b/build_insight_charts.py"
   },
   {
    "script": "build_insight_page.py",
    "in_deploy": true,
    "deploy_desc": "洞察页 insight.html（不进主导航、进底部索引与 sitemap）",
    "critical": false,
-   "path": "D:\\wx409.github.io\\project_b\\build_insight_page.py"
+   "path": "project_b/build_insight_page.py"
   },
   {
    "script": "build_jazz_page.py",
    "in_deploy": true,
    "deploy_desc": "爵士/Bossa Nova 曲目专区 jazz.html（读 setlists + 专辑实测）",
    "critical": false,
-   "path": "D:\\wx409.github.io\\project_b\\build_jazz_page.py"
+   "path": "project_b/build_jazz_page.py"
   },
   {
    "script": "build_live_material_ledger.py",
    "in_deploy": true,
    "deploy_desc": "现场素材台账 live-materials.html（每日追加）",
    "critical": false,
-   "path": "D:\\wx409.github.io\\project_b\\build_live_material_ledger.py"
+   "path": "project_b/build_live_material_ledger.py"
   },
   {
    "script": "build_llms_pages.py",
    "in_deploy": true,
    "deploy_desc": "llms.txt 内容层自动派生（页面标记）",
    "critical": false,
-   "path": "D:\\wx409.github.io\\project_b\\build_llms_pages.py"
+   "path": "project_b/build_llms_pages.py"
   },
   {
    "script": "build_moments.py",
    "in_deploy": true,
    "deploy_desc": "瞬间库 moments.html（金句/弹幕/路人梗）",
    "critical": false,
-   "path": "D:\\wx409.github.io\\project_b\\build_moments.py"
+   "path": "project_b/build_moments.py"
   },
   {
    "script": "build_monthly_events.py",
    "in_deploy": true,
    "deploy_desc": "月度事件脉络数据（data/monthly_events.json：月度指数+事件归因）",
    "critical": false,
-   "path": "D:\\wx409.github.io\\project_b\\build_monthly_events.py"
+   "path": "project_b/build_monthly_events.py"
   },
   {
    "script": "build_monthly_page.py",
    "in_deploy": true,
    "deploy_desc": "月度事件脉络页（dashboard/monthly.html）",
    "critical": false,
-   "path": "D:\\wx409.github.io\\project_b\\build_monthly_page.py"
+   "path": "project_b/build_monthly_page.py"
   },
   {
    "script": "build_music_index.py",
@@ -2468,602 +2604,274 @@
    "schedule": {
     "name": "wx409_music_index_daily",
     "script": "build_music_index.py",
-    "cmd": "cmd /c cd /d D:\\wx409.github.io && C:\\Users\\yezhe\\AppData\\Local\\Programs\\Python\\Python310\\python.exe -X utf8 D:\\wx409.github.io\\project_b\\build_music_index.py --wait --deadline 00:45 --push >> temp\\music_index_daily.log 2>&1",
     "next": "2026/11/28 0:10:00",
     "type": "Daily",
     "start": "0:10:00"
    },
-   "path": "D:\\wx409.github.io\\project_b\\build_music_index.py"
+   "path": "project_b/build_music_index.py"
   },
   {
    "script": "build_pipeline_views.py",
    "in_deploy": true,
    "deploy_desc": "任务视图刷新（install_tasks.ps1 / 任务登记表 / skill 任务表）",
    "critical": false,
-   "path": "D:\\wx409.github.io\\project_b\\build_pipeline_views.py"
+   "path": "project_b/build_pipeline_views.py"
+  },
+  {
+   "script": "build_qa_citations.py",
+   "in_deploy": true,
+   "deploy_desc": "P3-C 高频 QA 引用层（fact_ids/citations/constraint_ids）",
+   "critical": true,
+   "title": "QA 引用层生成器",
+   "path": "project_b/build_qa_citations.py"
   },
   {
    "script": "build_qa_page.py",
    "in_deploy": true,
    "deploy_desc": "问答库静态页 qa.html（实质问答 + FAQPage；需 build_kb_graph 先跑）",
    "critical": true,
-   "path": "D:\\wx409.github.io\\project_b\\build_qa_page.py"
+   "path": "project_b/build_qa_page.py"
   },
   {
    "script": "build_setlists_page.py",
    "in_deploy": true,
    "deploy_desc": "歌单索引页 live/setlists.html",
    "critical": true,
-   "path": "D:\\wx409.github.io\\project_b\\build_setlists_page.py"
+   "path": "project_b/build_setlists_page.py"
   },
   {
    "script": "build_songs_meta.py",
    "in_deploy": true,
    "deploy_desc": "歌曲元数据 data/songs_meta.json",
    "critical": true,
-   "path": "D:\\wx409.github.io\\project_b\\build_songs_meta.py"
+   "path": "project_b/build_songs_meta.py"
   },
   {
    "script": "build_songs_page.py",
    "in_deploy": true,
    "deploy_desc": "歌曲库页 songs.html",
    "critical": true,
-   "path": "D:\\wx409.github.io\\project_b\\build_songs_page.py"
+   "path": "project_b/build_songs_page.py"
   },
   {
    "script": "build_songs_shows.py",
    "in_deploy": true,
    "deploy_desc": "歌曲×场次索引 songs-shows.html + data/songs_shows_index.json",
    "critical": true,
-   "path": "D:\\wx409.github.io\\project_b\\build_songs_shows.py"
+   "path": "project_b/build_songs_shows.py"
+  },
+  {
+   "script": "build_statistical_claims.py",
+   "in_deploy": true,
+   "deploy_desc": "P4-1 统计事实主记录 data/statistical_claims.json",
+   "critical": true,
+   "title": "统计事实主记录生成器",
+   "path": "project_b/build_statistical_claims.py"
   },
   {
    "script": "build_story.py",
    "in_deploy": true,
    "deploy_desc": "数据故事 story.html",
    "critical": true,
-   "path": "D:\\wx409.github.io\\project_b\\build_story.py"
+   "path": "project_b/build_story.py"
   },
   {
    "script": "build_today.py",
    "in_deploy": true,
    "deploy_desc": "今日新入库 today.html（B站/声学/转写）",
    "critical": false,
-   "path": "D:\\wx409.github.io\\project_b\\build_today.py"
+   "path": "project_b/build_today.py"
   },
   {
    "script": "build_topic_page.py",
    "in_deploy": true,
    "deploy_desc": "颤音指纹专题页 topic-vibrato.html",
    "critical": false,
-   "path": "D:\\wx409.github.io\\project_b\\build_topic_page.py"
+   "path": "project_b/build_topic_page.py"
   },
   {
    "script": "build_upcoming.py",
    "in_deploy": true,
    "deploy_desc": "已官宣未发生场次 data/upcoming.json（主页宣传）",
    "critical": false,
-   "path": "D:\\wx409.github.io\\project_b\\build_upcoming.py"
+   "path": "project_b/build_upcoming.py"
+  },
+  {
+   "script": "build_vnext.py",
+   "in_deploy": true,
+   "deploy_desc": "VNext 新版资料馆：根入口 + 受保护 /vnext/ + sitemap/llms/robots（生产数据动态生成）",
+   "critical": true,
+   "path": "project_b/build_vnext.py"
   },
   {
    "script": "build_voices_page.py",
    "in_deploy": true,
    "deploy_desc": "听众之声页 voices.html（聚合+匿名短引用）",
    "critical": false,
-   "path": "D:\\wx409.github.io\\project_b\\build_voices_page.py"
+   "path": "project_b/build_voices_page.py"
   },
   {
    "script": "build_why.py",
    "in_deploy": true,
    "deploy_desc": "深度长文 why.html（换一把尺子看王晰）",
    "critical": false,
-   "path": "D:\\wx409.github.io\\project_b\\build_why.py"
+   "path": "project_b/build_why.py"
+  },
+  {
+   "script": "build_works_registry_page.py",
+   "in_deploy": true,
+   "deploy_desc": "作品版本入口 works-registry.html（preferred + per-mid 峰值）",
+   "critical": false,
+   "path": "project_b/build_works_registry_page.py"
   },
   {
    "script": "comment_insights.py",
    "in_deploy": true,
    "deploy_desc": "听众之声数据 data/voices.json（私有评论库→公开聚合）",
    "critical": false,
-   "path": "D:\\wx409.github.io\\project_b\\comment_insights.py"
+   "path": "project_b/comment_insights.py"
+  },
+  {
+   "script": "daily_platform_metrics.py",
+   "in_deploy": false,
+   "schedule": {
+    "name": "wx409_platform_metrics_daily",
+    "script": "daily_platform_metrics.py",
+    "next": "2026/12/24 22:30:00",
+    "type": "Daily",
+    "start": "22:30:00"
+   },
+   "path": "project_b/daily_platform_metrics.py",
+   "notes": "本机计划任务命令与参数不写入公开登记表；本地运营从系统 schtasks 或私有配置读取，仅登记任务名、脚本名与排期。"
   },
   {
    "script": "disk_hygiene.py",
    "schedule": {
     "name": "wx409_disk_hygiene",
     "script": "disk_hygiene.py",
-    "cmd": "C:\\Users\\yezhe\\AppData\\Local\\Programs\\Python\\Python310\\python.exe -X utf8 \"D:\\wx409.github.io\\project_b\\disk_hygiene.py\" --apply",
     "next": "2026/11/27 9:00:00",
     "type": "Daily",
     "start": "9:00:00"
    },
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\disk_hygiene.py"
+   "path": "project_b/disk_hygiene.py"
+  },
+  {
+   "script": "doctor_paths.py",
+   "in_deploy": false,
+   "schedule": {
+    "name": "wx409_audio_gap_fill",
+    "script": "doctor_paths.py",
+    "next": "2026/12/24 22:40:00",
+    "type": "At logon time",
+    "start": "N/A"
+   },
+   "path": "project_b/doctor_paths.py",
+   "notes": "本机计划任务命令与参数不写入公开登记表；本地运营从系统 schtasks 或私有配置读取，仅登记任务名、脚本名与排期。"
   },
   {
    "script": "douyin_daily.py",
    "schedule": {
     "name": "wx409_douyin_daily",
     "script": "douyin_daily.py",
-    "cmd": "cmd /c cd /d D:\\wx409.github.io && python -X utf8 project_b\\douyin_daily.py",
     "next": "2026/11/27 9:40:00",
     "type": "Daily",
     "start": "9:40:00"
    },
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\douyin_daily.py"
+   "path": "project_b/douyin_daily.py"
   },
   {
    "script": "event_notify_sync.py",
    "schedule": {
     "name": "wx409_event_notify_daily",
     "script": "event_notify_sync.py",
-    "cmd": "cmd /c cd /d D:\\wx409.github.io && python -X utf8 project_b\\event_notify_sync.py",
     "next": "2026/11/27 9:00:00",
     "type": "Daily",
     "start": "9:00:00"
    },
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\event_notify_sync.py"
+   "path": "project_b/event_notify_sync.py"
+  },
+  {
+   "script": "fetch_encyclopedia.py",
+   "in_deploy": false,
+   "schedule": {
+    "name": "wx409_encyclopedia_monthly",
+    "script": "fetch_encyclopedia.py",
+    "next": "2027/1/1 10:20:00",
+    "type": "Monthly",
+    "start": "10:20:00"
+   },
+   "path": "project_b/fetch_encyclopedia.py",
+   "notes": "本机计划任务命令与参数不写入公开登记表；本地运营从系统 schtasks 或私有配置读取，仅登记任务名、脚本名与排期。"
   },
   {
    "script": "fix_meta_geo.py",
    "in_deploy": true,
    "deploy_desc": "GEO：补短标题/主页描述（幂等，Bing WMT 建议项）",
    "critical": false,
-   "path": "D:\\wx409.github.io\\project_b\\fix_meta_geo.py"
+   "path": "project_b/fix_meta_geo.py"
   },
   {
    "script": "fix_meta_lengths.py",
    "in_deploy": true,
    "deploy_desc": "GEO：meta description 统一到 150+ 字（Bing 建议项）",
    "critical": false,
-   "path": "D:\\wx409.github.io\\project_b\\fix_meta_lengths.py"
+   "path": "project_b/fix_meta_lengths.py"
   },
   {
    "script": "generate_cities_json.py",
    "in_deploy": true,
    "deploy_desc": "地图 cities.json + map/index.html",
    "critical": true,
-   "path": "E:\\wx\\私有工具\\generate_cities_json.py"
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
   },
   {
    "script": "generate_city_guides.py",
    "in_deploy": true,
    "deploy_desc": "22 城攻略 data/city_guides.json",
    "critical": true,
-   "path": "D:\\wx409.github.io\\project_b\\generate_city_guides.py"
+   "path": "project_b/generate_city_guides.py"
   },
   {
    "script": "generate_tour_index.py",
    "in_deploy": true,
    "deploy_desc": "巡演目录 live/index.html",
    "critical": true,
-   "path": "D:\\wx409.github.io\\generate_tour_index.py"
+   "path": "generate_tour_index.py"
   },
   {
    "script": "geo_keywords.py",
    "in_deploy": true,
    "deploy_desc": "GEO：关键页 title/描述对准真实高曝光词（王晰 音域 / 男低音王晰）",
    "critical": false,
-   "path": "D:\\wx409.github.io\\project_b\\geo_keywords.py"
+   "path": "project_b/geo_keywords.py"
   },
   {
    "script": "index_auto_repair.py",
    "schedule": {
     "name": "wx409_index_backfill_late",
     "script": "index_auto_repair.py",
-    "cmd": "cmd /c cd /d D:\\wx409.github.io && python -X utf8 project_b\\index_auto_repair.py >> temp\\index_backfill_task.log 2>&1",
     "next": "2026/11/28 0:05:00",
     "type": "Daily",
     "start": "0:05:00"
    },
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\index_auto_repair.py"
+   "path": "project_b/index_auto_repair.py"
   },
   {
-   "script": "inject_ability_blocks.py",
-   "in_deploy": true,
-   "deploy_desc": "能力主线区块（稳/准/气/控，派生数字）",
-   "critical": false,
-   "path": "D:\\wx409.github.io\\project_b\\inject_ability_blocks.py"
-  },
-  {
-   "script": "inject_analytics.py",
-   "in_deploy": true,
-   "deploy_desc": "按 data/analytics.json 注入 GoatCounter（未配置则跳过）",
-   "critical": false,
-   "path": "D:\\wx409.github.io\\project_b\\inject_analytics.py"
-  },
-  {
-   "script": "inject_feed_link.py",
-   "in_deploy": true,
-   "deploy_desc": "全站 <head> 注入 Atom feed 发现链接（幂等）",
-   "critical": false,
-   "path": "D:\\wx409.github.io\\project_b\\inject_feed_link.py"
-  },
-  {
-   "script": "inject_index_facts.py",
-   "in_deploy": true,
-   "deploy_desc": "注入复跑：首页事实块",
-   "critical": false,
-   "path": "D:\\wx409.github.io\\project_b\\inject_index_facts.py"
-  },
-  {
-   "script": "inject_long_notes.py",
-   "in_deploy": true,
-   "deploy_desc": "注入复跑：长声实测章（vocal.html）",
-   "critical": false,
-   "path": "D:\\wx409.github.io\\project_b\\inject_long_notes.py"
-  },
-  {
-   "script": "inject_show_blocks.py",
-   "in_deploy": true,
-   "deploy_desc": "★ 注入块级到 archive_stage_tour.json（必须在聚合器之后、页面渲染之前，防双写覆盖）",
-   "critical": true,
-   "path": "D:\\wx409.github.io\\project_b\\inject_show_blocks.py"
-  },
-  {
-   "script": "inject_singles_block.py",
-   "in_deploy": true,
-   "deploy_desc": "单曲补充实测区块（voice.html，幂等）",
-   "critical": false,
-   "path": "D:\\wx409.github.io\\project_b\\inject_singles_block.py"
-  },
-  {
-   "script": "inject_top_verified.py",
-   "in_deploy": true,
-   "deploy_desc": "注入复跑：人耳确认读数章",
-   "critical": false,
-   "path": "D:\\wx409.github.io\\project_b\\inject_top_verified.py"
-  },
-  {
-   "script": "kuaishou_daily.py",
-   "schedule": {
-    "name": "wx409_kuaishou_daily",
-    "script": "kuaishou_daily.py",
-    "cmd": "cmd /c cd /d D:\\wx409.github.io && python -X utf8 project_b\\kuaishou_daily.py",
-    "next": "2026/11/27 9:50:00",
-    "type": "Daily",
-    "start": "9:50:00"
-   },
+   "script": "indexnow_submit.py",
    "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\kuaishou_daily.py"
-  },
-  {
-   "script": "make_quote_cards.py",
-   "in_deploy": true,
-   "deploy_desc": "金句竖屏卡 assets/share/quotes",
-   "critical": false,
-   "path": "D:\\wx409.github.io\\project_b\\make_quote_cards.py"
-  },
-  {
-   "script": "publish_baseline_daily.py",
    "schedule": {
-    "name": "wx409_baseline_daily",
-    "script": "publish_baseline_daily.py",
-    "cmd": "cmd /c cd /d D:\\wx409.github.io && python -X utf8 project_b\\publish_baseline_daily.py >> temp\\baseline_daily.log 2>&1",
-    "next": "2026/11/28 0:20:00",
-    "type": "Daily",
-    "start": "0:20:00"
-   },
-   "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\publish_baseline_daily.py"
-  },
-  {
-   "script": "redact_local_paths.py",
-   "in_deploy": true,
-   "deploy_desc": "公开文件本机路径净化（notifications/calibers/essay_quotes）",
-   "critical": true,
-   "path": "D:\\wx409.github.io\\project_b\\redact_local_paths.py"
-  },
-  {
-   "script": "refresh_moments.py",
-   "schedule": {
-    "name": "wx409_moments_daily",
-    "script": "refresh_moments.py",
-    "cmd": "cmd /c cd /d D:\\wx409.github.io && python -X utf8 project_b\\refresh_moments.py",
-    "next": "2026/11/27 11:20:00",
-    "type": "Daily",
-    "start": "11:20:00"
-   },
-   "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\refresh_moments.py"
-  },
-  {
-   "script": "show_day_social.py",
-   "schedule": {
-    "name": "wx409_show_social_pm",
-    "script": "show_day_social.py",
-    "cmd": "cmd /c cd /d D:\\wx409.github.io && python -X utf8 project_b\\show_day_social.py --slot pm",
-    "next": "2026/11/27 23:10:00",
-    "type": "Daily",
-    "start": "23:10:00"
-   },
-   "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\show_day_social.py"
-  },
-  {
-   "script": "show_day_social_am.py",
-   "schedule": {
-    "name": "wx409_show_social_am",
-    "script": "show_day_social_am.py",
-    "cmd": "cmd /c cd /d D:\\wx409.github.io && python -X utf8 project_b\\show_day_social_am.py",
-    "next": "2026/11/27 9:20:00",
-    "type": "Daily",
-    "start": "9:20:00"
-   },
-   "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\show_day_social_am.py"
-  },
-  {
-   "script": "task:wx409_cite_probe",
-   "schedule": {
-    "name": "wx409_cite_probe",
-    "script": "",
-    "cmd": "\"D:\\wx409.github.io\\analysis\\citeprobe\\run_probe.cmd\"",
-    "next": "2026/12/1 9:00:00",
-    "type": "Monthly",
-    "start": "9:00:00"
-   },
-   "in_deploy": false,
-   "path": ""
-  },
-  {
-   "script": "task:wx409_dashboard_watchdog",
-   "schedule": {
-    "name": "wx409_dashboard_watchdog",
-    "script": "",
-    "cmd": "D:\\wx409.github.io\\run_dashboard_watchdog.bat",
-    "next": "2026/11/27 8:01:00",
-    "type": "One Time Only, Minute",
-    "start": "15:01:00"
-   },
-   "in_deploy": false,
-   "path": ""
-  },
-  {
-   "script": "task:wx409_hook_patrol_evening",
-   "schedule": {
-    "name": "wx409_hook_patrol_evening",
-    "script": "",
-    "cmd": "D:\\wx409.github.io\\run_hook_patrol.bat",
-    "next": "2026/11/27 21:00:00",
-    "type": "Daily",
-    "start": "21:00:00"
-   },
-   "in_deploy": false,
-   "path": ""
-  },
-  {
-   "script": "task:wx409_index_daily",
-   "schedule": {
-    "name": "wx409_index_daily",
-    "script": "",
-    "cmd": "D:\\wx409.github.io\\run_index_daily.bat",
-    "next": "2026/11/27 9:10:00",
+    "name": "wx409_indexnow_daily",
+    "script": "indexnow_submit.py",
+    "next": "2026/12/25 9:10:00",
     "type": "Daily",
     "start": "9:10:00"
    },
-   "in_deploy": false,
-   "path": ""
-  },
-  {
-   "script": "task:wx409_insight_daily",
-   "schedule": {
-    "name": "wx409_insight_daily",
-    "script": "",
-    "cmd": "D:\\wx409.github.io\\run_insight_daily.bat",
-    "next": "2026/11/27 22:00:00",
-    "type": "Daily",
-    "start": "22:00:00"
-   },
-   "in_deploy": false,
-   "path": ""
-  },
-  {
-   "script": "task:wx409_night_shutdown",
-   "schedule": {
-    "name": "wx409_night_shutdown",
-    "script": "",
-    "cmd": "D:\\wx409.github.io\\run_night_shutdown.bat",
-    "next": "N/A",
-    "type": "Daily",
-    "start": "1:30:00"
-   },
-   "in_deploy": false,
-   "path": ""
-  },
-  {
-   "script": "task:wx409_nightly_bulk_weekend",
-   "schedule": {
-    "name": "wx409_nightly_bulk_weekend",
-    "script": "",
-    "cmd": "cmd /c D:\\wx409.github.io\\run_nightly_bulk.bat",
-    "next": "2026/11/28 12:30:00",
-    "type": "Weekly",
-    "start": "12:30:00"
-   },
-   "in_deploy": false,
-   "path": ""
-  },
-  {
-   "script": "task:wx409_shutdown_after_batch_1",
-   "schedule": {
-    "name": "wx409_shutdown_after_batch_1",
-    "script": "",
-    "cmd": "D:\\wx409.github.io\\run_night_shutdown.bat",
-    "next": "N/A",
-    "type": "One Time Only",
-    "start": "4:10:00"
-   },
-   "in_deploy": false,
-   "path": ""
-  },
-  {
-   "script": "task:wx409_shutdown_after_batch_2",
-   "schedule": {
-    "name": "wx409_shutdown_after_batch_2",
-    "script": "",
-    "cmd": "D:\\wx409.github.io\\run_night_shutdown.bat",
-    "next": "N/A",
-    "type": "One Time Only",
-    "start": "5:10:00"
-   },
-   "in_deploy": false,
-   "path": ""
-  },
-  {
-   "script": "task:wx409_social_daily",
-   "schedule": {
-    "name": "wx409_social_daily",
-    "script": "",
-    "cmd": "D:\\wx409.github.io\\run_social_daily.bat",
-    "next": "2026/11/27 9:30:00",
-    "type": "Daily",
-    "start": "9:30:00"
-   },
-   "in_deploy": false,
-   "path": ""
-  },
-  {
-   "script": "task:wx409_vocal_nightly",
-   "schedule": {
-    "name": "wx409_vocal_nightly",
-    "script": "",
-    "cmd": "cmd /c D:\\wx409.github.io\\run_nightly_incremental.bat",
-    "next": "2026/11/27 22:20:00",
-    "type": "Daily",
-    "start": "22:20:00"
-   },
-   "in_deploy": false,
-   "path": ""
-  },
-  {
-   "script": "task:wx409_weibo_pipeline_daily",
-   "schedule": {
-    "name": "wx409_weibo_pipeline_daily",
-    "script": "",
-    "cmd": "D:\\wx409.github.io\\project_b\\run_weibo_pipeline.bat",
-    "next": "N/A",
-    "type": "Daily",
-    "start": "0:30:00"
-   },
-   "in_deploy": false,
-   "path": ""
-  },
-  {
-   "script": "template_patches.py",
-   "in_deploy": true,
-   "deploy_desc": "大屏模板补丁（母版→快照同步，漂移即红灯）",
-   "critical": true,
-   "path": "D:\\wx409.github.io\\project_b\\template_patches.py"
-  },
-  {
-   "script": "today_watchdog.py",
-   "schedule": {
-    "name": "wx409_today_watchdog",
-    "script": "today_watchdog.py",
-    "cmd": "cmd /c cd /d D:\\wx409.github.io && python -X utf8 project_b\\today_watchdog.py",
-    "next": "2026/11/27 12:10:00",
-    "type": "Daily",
-    "start": "12:10:00"
-   },
-   "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\today_watchdog.py"
-  },
-  {
-   "script": "transcribe_video_songs.py",
-   "schedule": {
-    "name": "wx409_video_transcribe",
-    "script": "transcribe_video_songs.py",
-    "cmd": "cmd /c cd /d D:\\wx409.github.io && python -X utf8 project_b\\transcribe_video_songs.py --resume --limit 300",
-    "next": "2026/11/28 2:00:00",
-    "type": "Daily",
-    "start": "2:00:00"
-   },
-   "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\transcribe_video_songs.py"
-  },
-  {
-   "script": "update_index_table.py",
-   "in_deploy": true,
-   "deploy_desc": "首页表格（效应注入）",
-   "critical": true,
-   "path": "D:\\wx409.github.io\\update_index_table.py"
-  },
-  {
-   "script": "update_praise_library.py",
-   "in_deploy": true,
-   "deploy_desc": "社媒灵感库自动追加（有新发现才写，幂等）",
-   "critical": false,
-   "path": "D:\\wx409.github.io\\project_b\\update_praise_library.py"
-  },
-  {
-   "script": "update_site_url_list.py",
-   "in_deploy": true,
-   "deploy_desc": "网页列表 Excel 同步（新增/未入 sitemap）",
-   "critical": false,
-   "path": "D:\\wx409.github.io\\project_b\\update_site_url_list.py"
-  },
-  {
-   "script": "update_songs_meta_tags.py",
-   "in_deploy": true,
-   "deploy_desc": "歌曲库页头计数（从 songs_meta 派生）",
-   "critical": false,
-   "path": "D:\\wx409.github.io\\project_b\\update_songs_meta_tags.py"
-  },
-  {
-   "script": "xhs_watch.py",
-   "schedule": {
-    "name": "wx409_xhs_watch_daily",
-    "script": "xhs_watch.py",
-    "cmd": "cmd /c cd /d D:\\wx409.github.io && python -X utf8 project_b\\xhs_watch.py",
-    "next": "2026/11/27 9:30:00",
-    "type": "Daily",
-    "start": "9:30:00"
-   },
-   "in_deploy": false,
-   "path": "D:\\wx409.github.io\\project_b\\xhs_watch.py"
-  },
-  {
-   "script": "inject_breadcrumbs.py",
-   "in_deploy": true,
-   "deploy_desc": "核心页 BreadcrumbList 结构化数据注入（幂等）",
-   "critical": true,
-   "title": "BreadcrumbList 注入（核心页）",
-   "path": "D:\\wx409.github.io\\project_b\\inject_breadcrumbs.py"
-  },
-  {
-   "script": "audit_dashboard_regression.py",
-   "in_deploy": true,
-   "deploy_desc": "大屏/展板回归审计（A/B/C结构、平台拆分、生成器保护、旧口径清理）",
-   "critical": true,
-   "title": "大屏/展板回归审计",
-   "path": "D:\\wx409.github.io\\project_b\\audit_dashboard_regression.py"
-  },
-  {
-   "script": "build_fact_cards.py",
-   "in_deploy": true,
-   "deploy_desc": "Fact Card 数据派生（3 页，数字来自 JSON）",
-   "critical": true,
-   "title": "Fact Card 数据生成器",
-   "path": "D:\\wx409.github.io\\project_b\\build_fact_cards.py"
-  },
-  {
-   "script": "inject_fact_cards.py",
-   "in_deploy": true,
-   "deploy_desc": "Fact Card 注入 3 个代表页（幂等）",
-   "critical": true,
-   "title": "Fact Card 页面注入",
-   "path": "D:\\wx409.github.io\\project_b\\inject_fact_cards.py"
-  },
-  {
-   "script": "audit_fact_cards.py",
-   "in_deploy": true,
-   "deploy_desc": "Fact Card 回归审计（字段/渲染/来源）",
-   "critical": true,
-   "title": "Fact Card 回归审计",
-   "path": "D:\\wx409.github.io\\project_b\\audit_fact_cards.py"
+   "path": "project_b/indexnow_submit.py",
+   "notes": "本机计划任务命令与参数不写入公开登记表；本地运营从系统 schtasks 或私有配置读取，仅登记任务名、脚本名与排期。"
   },
   {
    "script": "inject_a11y.py",
@@ -3071,103 +2879,528 @@
    "deploy_desc": "静态无障碍补丁（可滚动表格键盘焦点，幂等）",
    "critical": true,
    "title": "静态无障碍补丁",
-   "path": "D:\\wx409.github.io\\project_b\\inject_a11y.py"
+   "path": "project_b/inject_a11y.py"
   },
   {
-   "script": "build_fact_registry.py",
+   "script": "inject_ability_blocks.py",
    "in_deploy": true,
-   "deploy_desc": "P3-C 稳定事实注册表（20 题）",
-   "critical": true,
-   "title": "事实注册表生成器",
-   "path": "D:\\wx409.github.io\\project_b\\build_fact_registry.py"
-  },
-  {
-   "script": "build_qa_citations.py",
-   "in_deploy": true,
-   "deploy_desc": "P3-C 高频 QA 引用层（fact_ids/citations）",
-   "critical": true,
-   "title": "QA 引用层生成器",
-   "path": "D:\\wx409.github.io\\project_b\\build_qa_citations.py"
-  },
-  {
-   "script": "audit_fact_registry.py",
-   "in_deploy": true,
-   "deploy_desc": "P3-C 事实注册表/QA引用/三层映射审计",
-   "critical": true,
-   "title": "事实注册表审计",
-   "path": "D:\\wx409.github.io\\project_b\\audit_fact_registry.py"
-  },
-  {
-   "script": "audit_ai_citations.py",
-   "in_deploy": false,
-   "deploy_desc": "P2 20 题 AI 引用质量测试",
+   "deploy_desc": "能力主线区块（稳/准/气/控，派生数字）",
    "critical": false,
-   "title": "AI 引用质量测试",
-   "path": "D:\\wx409.github.io\\project_b\\audit_ai_citations.py"
+   "path": "project_b/inject_ability_blocks.py"
   },
   {
-   "script": "audit_ai_adversarial.py",
-   "in_deploy": false,
-   "deploy_desc": "P3-C2 10 道 AI 证据边界对抗测试",
+   "script": "inject_analytics.py",
+   "in_deploy": true,
+   "deploy_desc": "按 data/analytics.json 注入 GoatCounter（未配置则跳过）",
    "critical": false,
-   "title": "AI 证据边界对抗测试",
-   "path": "D:\\wx409.github.io\\project_b\\audit_ai_adversarial.py"
+   "path": "project_b/inject_analytics.py"
   },
   {
-   "script": "build_statistical_claims.py",
+   "script": "inject_breadcrumbs.py",
    "in_deploy": true,
-   "deploy_desc": "P4-1 统计事实主记录",
+   "deploy_desc": "核心页 BreadcrumbList 结构化数据注入（幂等）",
    "critical": true,
-   "title": "统计事实主记录生成器",
-   "path": "D:\\wx409.github.io\\project_b\\build_statistical_claims.py"
-  },
-  {
-   "script": "build_claim_constraints.py",
-   "in_deploy": true,
-   "deploy_desc": "P4-2 证据边界约束",
-   "critical": true,
-   "title": "证据边界约束生成器",
-   "path": "D:\\wx409.github.io\\project_b\\build_claim_constraints.py"
+   "title": "BreadcrumbList 注入（核心页）",
+   "path": "project_b/inject_breadcrumbs.py"
   },
   {
    "script": "inject_claim_constraints.py",
    "in_deploy": true,
-   "deploy_desc": "P4-2 页面证据边界注入",
+   "deploy_desc": "P4-2 复跑：build_nav 会重写页面，必须在导航归一化后重新注入证据边界块",
    "critical": true,
    "title": "证据边界注入器",
-   "path": "D:\\wx409.github.io\\project_b\\inject_claim_constraints.py"
+   "path": "project_b/inject_claim_constraints.py"
   },
   {
-   "script": "audit_statistical_claims.py",
+   "script": "inject_fact_cards.py",
    "in_deploy": true,
-   "deploy_desc": "P4-1 统计口径/历史/勘误审计",
+   "deploy_desc": "Fact Card 注入 3 个代表页（幂等、语义表格）",
    "critical": true,
-   "title": "统计口径审计",
-   "path": "D:\\wx409.github.io\\project_b\\audit_statistical_claims.py"
+   "title": "Fact Card 页面注入",
+   "path": "project_b/inject_fact_cards.py"
   },
   {
-   "script": "audit_claim_constraints.py",
+   "script": "inject_feed_link.py",
    "in_deploy": true,
-   "deploy_desc": "P4-2 41限定语/QA/页面覆盖审计",
-   "critical": true,
-   "title": "证据边界审计",
-   "path": "D:\\wx409.github.io\\project_b\\audit_claim_constraints.py"
-  },
-  {
-   "script": "build_dashboard_summary.py",
-   "in_deploy": false,
-   "deploy_desc": "P4-3 Dashboard首屏摘要（--check/--build）",
+   "deploy_desc": "全站 <head> 注入 Atom feed 发现链接（幂等）",
    "critical": false,
-   "title": "Dashboard摘要生成器",
-   "path": "D:\\wx409.github.io\\project_b\\build_dashboard_summary.py"
+   "path": "project_b/inject_feed_link.py"
   },
   {
-   "script": "audit_dashboard_summary.py",
+   "script": "inject_index_facts.py",
    "in_deploy": true,
-   "deploy_desc": "P4-3 Dashboard首屏摘要/异步审计",
+   "deploy_desc": "注入复跑：首页事实块",
+   "critical": false,
+   "path": "project_b/inject_index_facts.py"
+  },
+  {
+   "script": "inject_long_notes.py",
+   "in_deploy": true,
+   "deploy_desc": "注入复跑：长声实测章（vocal.html）",
+   "critical": false,
+   "path": "project_b/inject_long_notes.py"
+  },
+  {
+   "script": "inject_show_blocks.py",
+   "in_deploy": true,
+   "deploy_desc": "★ 注入块级到 archive_stage_tour.json（必须在聚合器之后、页面渲染之前，防双写覆盖）",
    "critical": true,
-   "title": "Dashboard摘要审计",
-   "path": "D:\\wx409.github.io\\project_b\\audit_dashboard_summary.py"
+   "path": "project_b/inject_show_blocks.py"
+  },
+  {
+   "script": "inject_singles_block.py",
+   "in_deploy": true,
+   "deploy_desc": "单曲补充实测区块（voice.html，幂等）",
+   "critical": false,
+   "path": "project_b/inject_singles_block.py"
+  },
+  {
+   "script": "inject_top_verified.py",
+   "in_deploy": true,
+   "deploy_desc": "注入复跑：人耳确认读数章",
+   "critical": false,
+   "path": "project_b/inject_top_verified.py"
+  },
+  {
+   "script": "kuaishou_daily.py",
+   "schedule": {
+    "name": "wx409_kuaishou_daily",
+    "script": "kuaishou_daily.py",
+    "next": "2026/11/27 9:50:00",
+    "type": "Daily",
+    "start": "9:50:00"
+   },
+   "in_deploy": false,
+   "path": "project_b/kuaishou_daily.py"
+  },
+  {
+   "script": "make_quote_cards.py",
+   "in_deploy": true,
+   "deploy_desc": "金句竖屏卡 assets/share/quotes",
+   "critical": false,
+   "path": "project_b/make_quote_cards.py"
+  },
+  {
+   "script": "monthly_platform_refresh.py",
+   "in_deploy": false,
+   "schedule": {
+    "name": "wx409_platform_catalog_monthly",
+    "script": "monthly_platform_refresh.py",
+    "next": "2027/1/1 10:25:00",
+    "type": "Monthly",
+    "start": "10:25:00"
+   },
+   "path": "project_b/monthly_platform_refresh.py",
+   "notes": "本机计划任务命令与参数不写入公开登记表；本地运营从系统 schtasks 或私有配置读取，仅登记任务名、脚本名与排期。"
+  },
+  {
+   "script": "phase3_cleanup.py",
+   "in_deploy": true,
+   "deploy_desc": "第三阶段3A：自动重建后清回旧声学表/推论/llms摘要（幂等）",
+   "critical": true,
+   "path": "project_b/phase3_cleanup.py"
+  },
+  {
+   "script": "publish_baseline_daily.py",
+   "schedule": {
+    "name": "wx409_baseline_daily",
+    "script": "publish_baseline_daily.py",
+    "next": "2026/11/28 0:20:00",
+    "type": "Daily",
+    "start": "0:20:00"
+   },
+   "in_deploy": false,
+   "path": "project_b/publish_baseline_daily.py"
+  },
+  {
+   "script": "quarantine_legacy_acoustic_pages.py",
+   "in_deploy": true,
+   "deploy_desc": "P0 终检复跑：所有生成器之后再隔离旧声学页（防止 voice.html 回退）",
+   "critical": true,
+   "path": "project_b/quarantine_legacy_acoustic_pages.py"
+  },
+  {
+   "script": "redact_local_paths.py",
+   "in_deploy": true,
+   "deploy_desc": "公开文件本机路径净化（notifications/calibers/essay_quotes）",
+   "critical": true,
+   "path": "project_b/redact_local_paths.py"
+  },
+  {
+   "script": "refresh_moments.py",
+   "schedule": {
+    "name": "wx409_moments_daily",
+    "script": "refresh_moments.py",
+    "next": "2026/11/27 11:20:00",
+    "type": "Daily",
+    "start": "11:20:00"
+   },
+   "in_deploy": false,
+   "path": "project_b/refresh_moments.py"
+  },
+  {
+   "script": "refresh_voice_chain.py",
+   "in_deploy": true,
+   "deploy_desc": "声学汇总刷新 + voice 动态块（每次重建 voice 后补）",
+   "critical": false,
+   "path": "project_b/refresh_voice_chain.py"
+  },
+  {
+   "script": "run_generate_llms.py",
+   "in_deploy": true,
+   "deploy_desc": "llms.txt（仓库版本化严格生成器：新馆优先 + v1.0 严格限用版；计数从各 manifest 自动派生）",
+   "critical": true,
+   "notes": "2026-12-24 登记：deploy_all 的 llms 生成步骤已改名为仓库版 run_generate_llms.py（委托 project_b/generate_llms_strict.py）；旧 E 盘 generate_llms.py 仅保留手动菜单入口，不再作为部署步骤。",
+   "path": "project_b/run_generate_llms.py"
+  },
+  {
+   "script": "show_day_social.py",
+   "schedule": {
+    "name": "wx409_show_social_pm",
+    "script": "show_day_social.py",
+    "next": "2026/11/27 23:10:00",
+    "type": "Daily",
+    "start": "23:10:00"
+   },
+   "in_deploy": false,
+   "path": "project_b/show_day_social.py"
+  },
+  {
+   "script": "show_day_social_am.py",
+   "schedule": {
+    "name": "wx409_show_social_am",
+    "script": "show_day_social_am.py",
+    "next": "2026/11/27 9:20:00",
+    "type": "Daily",
+    "start": "9:20:00"
+   },
+   "in_deploy": false,
+   "path": "project_b/show_day_social_am.py"
+  },
+  {
+   "script": "task:wx409_catalog_index_scan",
+   "in_deploy": false,
+   "schedule": {
+    "name": "wx409_catalog_index_scan",
+    "script": "",
+    "next": "2027/1/1 23:30:00",
+    "type": "Monthly",
+    "start": "23:30:00"
+   },
+   "notes": "本机计划任务命令与参数不写入公开登记表；本地运营从系统 schtasks 或私有配置读取，仅登记任务名、脚本名与排期。"
+  },
+  {
+   "script": "task:wx409_cite_probe",
+   "schedule": {
+    "name": "wx409_cite_probe",
+    "script": "",
+    "next": "2026/12/1 9:00:00",
+    "type": "Monthly",
+    "start": "9:00:00"
+   },
+   "in_deploy": false,
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
+  },
+  {
+   "script": "task:wx409_dashboard_watchdog",
+   "schedule": {
+    "name": "wx409_dashboard_watchdog",
+    "script": "",
+    "next": "2026/11/27 8:01:00",
+    "type": "One Time Only, Minute",
+    "start": "15:01:00"
+   },
+   "in_deploy": false,
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
+  },
+  {
+   "script": "task:wx409_hook_patrol_evening",
+   "schedule": {
+    "name": "wx409_hook_patrol_evening",
+    "script": "",
+    "next": "2026/11/27 21:00:00",
+    "type": "Daily",
+    "start": "21:00:00"
+   },
+   "in_deploy": false,
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
+  },
+  {
+   "script": "task:wx409_index_daily",
+   "schedule": {
+    "name": "wx409_index_daily",
+    "script": "",
+    "next": "2026/11/27 9:10:00",
+    "type": "Daily",
+    "start": "9:10:00"
+   },
+   "in_deploy": false,
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
+  },
+  {
+   "script": "task:wx409_index_snapshot_catchup",
+   "in_deploy": false,
+   "schedule": {
+    "name": "wx409_index_snapshot_catchup",
+    "script": "",
+    "next": "2026/12/25 0:10:00",
+    "type": "Daily",
+    "start": "0:10:00"
+   },
+   "notes": "本机计划任务命令与参数不写入公开登记表；本地运营从系统 schtasks 或私有配置读取，仅登记任务名、脚本名与排期。"
+  },
+  {
+   "script": "task:wx409_index_watch",
+   "in_deploy": false,
+   "schedule": {
+    "name": "wx409_index_watch",
+    "script": "",
+    "next": "2026/12/25 0:15:00",
+    "type": "Daily",
+    "start": "0:15:00"
+   },
+   "notes": "本机计划任务命令与参数不写入公开登记表；本地运营从系统 schtasks 或私有配置读取，仅登记任务名、脚本名与排期。"
+  },
+  {
+   "script": "task:wx409_insight_daily",
+   "schedule": {
+    "name": "wx409_insight_daily",
+    "script": "",
+    "next": "2026/11/27 22:00:00",
+    "type": "Daily",
+    "start": "22:00:00"
+   },
+   "in_deploy": false,
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
+  },
+  {
+   "script": "task:wx409_listener_analyze",
+   "in_deploy": false,
+   "schedule": {
+    "name": "wx409_listener_analyze",
+    "script": "",
+    "next": "2026/12/24 23:30:00",
+    "type": "Daily",
+    "start": "23:30:00"
+   },
+   "notes": "本机计划任务命令与参数不写入公开登记表；本地运营从系统 schtasks 或私有配置读取，仅登记任务名、脚本名与排期。"
+  },
+  {
+   "script": "task:wx409_listener_evening",
+   "in_deploy": false,
+   "schedule": {
+    "name": "wx409_listener_evening",
+    "script": "",
+    "next": "2026/12/24 21:30:00",
+    "type": "Daily",
+    "start": "21:30:00"
+   },
+   "notes": "本机计划任务命令与参数不写入公开登记表；本地运营从系统 schtasks 或私有配置读取，仅登记任务名、脚本名与排期。"
+  },
+  {
+   "script": "task:wx409_night_shutdown",
+   "schedule": {
+    "name": "wx409_night_shutdown",
+    "script": "",
+    "next": "N/A",
+    "type": "Daily",
+    "start": "1:30:00"
+   },
+   "in_deploy": false,
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
+  },
+  {
+   "script": "task:wx409_nightly_bulk_weekend",
+   "schedule": {
+    "name": "wx409_nightly_bulk_weekend",
+    "script": "",
+    "next": "2026/11/28 12:30:00",
+    "type": "Weekly",
+    "start": "12:30:00"
+   },
+   "in_deploy": false,
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
+  },
+  {
+   "script": "task:wx409_qq_index_snapshot",
+   "in_deploy": false,
+   "schedule": {
+    "name": "wx409_qq_index_snapshot",
+    "script": "",
+    "next": "2026/12/24 23:58:00",
+    "type": "Daily",
+    "start": "23:58:00"
+   },
+   "notes": "本机计划任务命令与参数不写入公开登记表；本地运营从系统 schtasks 或私有配置读取，仅登记任务名、脚本名与排期。"
+  },
+  {
+   "script": "task:wx409_setlists_refresh",
+   "in_deploy": false,
+   "schedule": {
+    "name": "wx409_setlists_refresh",
+    "script": "",
+    "next": "2026/12/24 22:05:00",
+    "type": "Daily",
+    "start": "22:05:00"
+   },
+   "notes": "本机计划任务命令与参数不写入公开登记表；本地运营从系统 schtasks 或私有配置读取，仅登记任务名、脚本名与排期。"
+  },
+  {
+   "script": "task:wx409_shutdown_after_batch_1",
+   "schedule": {
+    "name": "wx409_shutdown_after_batch_1",
+    "script": "",
+    "next": "N/A",
+    "type": "One Time Only",
+    "start": "4:10:00"
+   },
+   "in_deploy": false,
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
+  },
+  {
+   "script": "task:wx409_shutdown_after_batch_2",
+   "schedule": {
+    "name": "wx409_shutdown_after_batch_2",
+    "script": "",
+    "next": "N/A",
+    "type": "One Time Only",
+    "start": "5:10:00"
+   },
+   "in_deploy": false,
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
+  },
+  {
+   "script": "task:wx409_social_daily",
+   "schedule": {
+    "name": "wx409_social_daily",
+    "script": "",
+    "next": "2026/11/27 9:30:00",
+    "type": "Daily",
+    "start": "9:30:00"
+   },
+   "in_deploy": false,
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
+  },
+  {
+   "script": "task:wx409_vocal_nightly",
+   "schedule": {
+    "name": "wx409_vocal_nightly",
+    "script": "",
+    "next": "2026/11/27 22:20:00",
+    "type": "Daily",
+    "start": "22:20:00"
+   },
+   "in_deploy": false,
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
+  },
+  {
+   "script": "task:wx409_voice_refresh",
+   "in_deploy": false,
+   "schedule": {
+    "name": "wx409_voice_refresh",
+    "script": "",
+    "next": "2026/12/24 23:20:00",
+    "type": "Daily",
+    "start": "23:20:00"
+   },
+   "notes": "本机计划任务命令与参数不写入公开登记表；本地运营从系统 schtasks 或私有配置读取，仅登记任务名、脚本名与排期。"
+  },
+  {
+   "script": "task:wx409_weibo_pipeline_daily",
+   "schedule": {
+    "name": "wx409_weibo_pipeline_daily",
+    "script": "",
+    "next": "N/A",
+    "type": "Daily",
+    "start": "0:30:00"
+   },
+   "in_deploy": false,
+   "notes": "本机外部或私有脚本映射不写入公开登记表；本地运营通过本机私有配置/环境解析。"
+  },
+  {
+   "script": "template_patches.py",
+   "in_deploy": true,
+   "deploy_desc": "大屏模板补丁（母版→快照同步，漂移即红灯）",
+   "critical": true,
+   "path": "project_b/template_patches.py"
+  },
+  {
+   "script": "today_watchdog.py",
+   "schedule": {
+    "name": "wx409_today_watchdog",
+    "script": "today_watchdog.py",
+    "next": "2026/11/27 12:10:00",
+    "type": "Daily",
+    "start": "12:10:00"
+   },
+   "in_deploy": false,
+   "path": "project_b/today_watchdog.py"
+  },
+  {
+   "script": "transcribe_video_songs.py",
+   "schedule": {
+    "name": "wx409_video_transcribe",
+    "script": "transcribe_video_songs.py",
+    "next": "2026/11/28 2:00:00",
+    "type": "Daily",
+    "start": "2:00:00"
+   },
+   "in_deploy": false,
+   "path": "project_b/transcribe_video_songs.py"
+  },
+  {
+   "script": "update_index_table.py",
+   "in_deploy": true,
+   "deploy_desc": "首页表格（效应注入）",
+   "critical": true,
+   "path": "update_index_table.py"
+  },
+  {
+   "script": "update_praise_library.py",
+   "in_deploy": true,
+   "deploy_desc": "社媒灵感库自动追加（有新发现才写，幂等）",
+   "critical": false,
+   "path": "project_b/update_praise_library.py"
+  },
+  {
+   "script": "update_site_url_list.py",
+   "in_deploy": true,
+   "deploy_desc": "网页列表 Excel 同步（新增/未入 sitemap）",
+   "critical": false,
+   "path": "project_b/update_site_url_list.py"
+  },
+  {
+   "script": "update_songs_meta_tags.py",
+   "in_deploy": true,
+   "deploy_desc": "歌曲库页头计数（从 songs_meta 派生）",
+   "critical": false,
+   "path": "project_b/update_songs_meta_tags.py"
+  },
+  {
+   "script": "xhs_daily.py",
+   "in_deploy": false,
+   "schedule": {
+    "name": "wx409_xhs_daily",
+    "script": "xhs_daily.py",
+    "next": "2026/12/25 10:30:00",
+    "type": "Daily",
+    "start": "10:30:00"
+   },
+   "path": "project_b/xhs_daily.py",
+   "notes": "本机计划任务命令与参数不写入公开登记表；本地运营从系统 schtasks 或私有配置读取，仅登记任务名、脚本名与排期。"
+  },
+  {
+   "script": "xhs_watch.py",
+   "schedule": {
+    "name": "wx409_xhs_watch_daily",
+    "script": "xhs_watch.py",
+    "next": "2026/11/27 9:30:00",
+    "type": "Daily",
+    "start": "9:30:00"
+   },
+   "in_deploy": false,
+   "path": "project_b/xhs_watch.py"
   }
- ]
+ ],
+ "path_policy": "历史任务登记条目、菜单号、部署标记与计划任务名保留；仓库内脚本使用仓库相对路径；本机外部/私有脚本与计划任务命令、参数、凭据不写入公开登记表，由本机私有配置/环境与系统 schtasks 提供。"
 }

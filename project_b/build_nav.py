@@ -25,6 +25,11 @@ import re
 import sys
 from pathlib import Path
 
+HERE = Path(__file__).resolve().parent
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+import sitemap_policy  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 
 NAV_START = "<!-- NAV_START -->"
@@ -243,6 +248,9 @@ def update_page(path: Path, html: str) -> tuple[str, bool]:
     foot = render_footer()
     orig = html
 
+    # 已迁入 stories/ share/ 的真实页：若 canonical/og:url/JSON-LD 仍反指旧根跳转，改回自指；旧根跳转页本身不改
+    html = sitemap_policy.repair_archive_canonical(ROOT, path.relative_to(ROOT).as_posix(), html)
+
     if NAV_START in html and NAV_END in html:
         html = re.sub(re.escape(NAV_START) + r".*?" + re.escape(NAV_END), lambda m: nav, html, flags=re.S)
     else:
@@ -290,6 +298,8 @@ def main() -> None:
         if not p.exists():
             continue
         html = p.read_text(encoding="utf-8", errors="ignore")
+        if 'http-equiv="refresh"' in html[:1500] or "http-equiv='refresh'" in html[:1500]:
+            continue  # 旧跳转页/隔离页保持 noindex + refresh，守卫不得把它改成 index,follow
         new = apply_legacy_noindex(rel, html)
         if new != html:
             guarded.append(rel)

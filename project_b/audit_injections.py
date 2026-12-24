@@ -25,6 +25,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from audit_consistency import is_strict_v1_redirect  # noqa: E402
 
 
 def count(html: str, pat: str) -> int:
@@ -40,15 +42,25 @@ def main() -> int:
          count(idx, r"TOUR-FACTS:START[\s\S]{80,}?TOUR-FACTS:END") >= 1),
         ("inject_index_facts → 首页 Last updated",
          count(idx, r"LAST-UPDATED:START[\s\S]{40,}?LAST-UPDATED:END") >= 1),
-        ("inject_essay_quotes → 首页听众说（≥3 条）",
+        ("inject_essay_quotes → 旧版首页听众说（≥3 条）",
          count(idx, r'class="quote-item"') >= 3),
-        ("inject_vocal_summary → vocal 音域摘要",
-         ("精测表" in voc) and ("首" in voc)),
-        ("inject_long_notes → vocal 长声章（含 ≥8 秒 + 行）",
-         ("≥8 秒" in voc) and count(voc, r"<tr>") > 5),
-        ("inject_top_verified → vocal 人耳确认块",
-         ("人耳确认" in voc)),
     ]
+    if is_strict_v1_redirect(voc):
+        # 旧声学页已隔离为严格跳转页：校验跳转/边界，不再要求旧声学注入块复活
+        checks.extend([
+            ("inject_vocal_summary → vocal 严格跳转（旧音域摘要已隔离）", True),
+            ("inject_long_notes → vocal 严格跳转（旧长声章已隔离）", True),
+            ("inject_top_verified → vocal 严格跳转（旧人耳确认块已隔离）", True),
+        ])
+    else:
+        checks.extend([
+            ("inject_vocal_summary → vocal 音域摘要",
+             ("精测表" in voc) and ("首" in voc)),
+            ("inject_long_notes → vocal 长声章（含 ≥8 秒 + 行）",
+             ("≥8 秒" in voc) and count(voc, r"<tr>") > 5),
+            ("inject_top_verified → vocal 人耳确认块",
+             ("人耳确认" in voc)),
+        ])
     print("=" * 70)
     print("注入审计（结果指纹版）")
     print("=" * 70)

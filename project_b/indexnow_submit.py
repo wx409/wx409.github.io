@@ -6,7 +6,7 @@
     POST https://api.indexnow.org/indexnow
     {"host": "...", "key": "...", "keyLocation": "https://.../<key>.txt", "urlList": [...]}
 
-默认只提交 **本次 git 变更页 + 枢纽页**，不提交 sitemap 全量。
+默认只提交 **本次实际变更、最终可索引且 canonical 自指的 HTML canonical URL**；不提交旧跳转/noindex/XML/md，也不提交 sitemap 全量。
 `--all` 只在首次接入或站点结构大修时使用；每日全量重提会稀释 Bing 抓取预算。
 
 用法（工作目录 = D:\\wx409.github.io）：
@@ -40,6 +40,8 @@ except Exception:
     pass
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import sitemap_policy  # noqa: E402
 SITEMAP = ROOT / "sitemap.xml"
 KEY_FILE = ROOT / "e3f1a2b4c5d6e7f8a9b0c1d2e3f4a5b6.txt"
 HOST = "wx409.github.io"
@@ -52,35 +54,55 @@ STATE = ROOT / "temp" / "indexnow_state.json"   # url -> 内容 sha1（已提交
 
 def sitemap_urls() -> list[str]:
     xml = SITEMAP.read_text(encoding="utf-8")
-    urls = [u.strip() for u in re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", xml)]
-    return sorted(dict.fromkeys(urls))
+    return sitemap_policy.sitemap_eligible_html_urls(ROOT, xml)
+
+
+def _git_raw(args: list[str]):
+    return subprocess.run(["git", "-c", "core.quotepath=false", *args], cwd=str(ROOT), capture_output=True)
+
+
+def _git_text(args: list[str]) -> str:
+    r = _git_raw(args)
+    if r.returncode != 0:
+        raise RuntimeError((r.stderr or b"").decode("utf-8", "replace")[:200] or "git 失败")
+    return r.stdout.decode("utf-8", "replace").strip()
+
+
+def working_tree_clean() -> bool:
+    """standalone 只允许在发布后干净工作树运行；未提交/已修改文件不上报为线上变更。"""
+    try:
+        r = _git_raw(["status", "--porcelain", "-z", "--untracked-files=all"])
+        return r.returncode == 0 and not r.stdout.strip(b"\0\r\n ")
+    except Exception:
+        return False
+
+
+def head_is_published() -> bool:
+    try:
+        return _git_text(["rev-parse", "HEAD"]) == _git_text(["rev-parse", "origin/main"])
+    except Exception:
+        return False
 
 
 def changed_urls() -> list[str]:
-    """只取最近一次提交改过的页面 + 枢纽页；默认不碰 sitemap 全量。"""
-    hubs = {"https://wx409.github.io/", "https://wx409.github.io/index.html",
-            "https://wx409.github.io/feed.xml"}
+    """只取已发布提交的实际变更 ∩ 最终合法 canonical sitemap；未推送 commit/dirty 工作树一律不提交。"""
+    if not head_is_published():
+        print("[IndexNow] 当前 HEAD 未与 origin/main 同步（未确认发布），standalone 不提交、不盲发")
+        return []
+    if not working_tree_clean():
+        print("[IndexNow] 工作区有未发布的 dirty 改动，standalone 不提交未上线内容")
+        return []
     try:
-        r = subprocess.run(["git", "diff", "--name-only", "HEAD~1", "HEAD"],
-                           cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
-        files = [x.strip() for x in (r.stdout or "").splitlines() if x.strip()]
-        r2 = subprocess.run(["git", "status", "--porcelain"], cwd=ROOT,
-                            capture_output=True, text=True, encoding="utf-8")
-        for line in (r2.stdout or "").splitlines():
-            if len(line) > 3:
-                files.append(line[3:].strip())
-        for f in files:
-            if not f.endswith(".html") or f.startswith(("project_b/", "docs/", "tools/", "temp/")):
-                continue
-            if f == "index.html":
-                hubs.add("https://wx409.github.io/")
-            elif f == "dashboard/index.html":
-                hubs.add("https://wx409.github.io/dashboard/")
-            else:
-                hubs.add("https://wx409.github.io/" + f.replace("index.html", ""))
-    except Exception:
-        pass
-    return sorted(hubs)
+        r = _git_raw(["diff", "--name-only", "-z", "HEAD~1", "HEAD"])
+        if r.returncode != 0:
+            print("[IndexNow] git diff 非零，不提交、不退回全量")
+            return []
+        files = [x.decode("utf-8", "replace") for x in r.stdout.split(b"\0") if x]
+        allowed = sitemap_urls()
+        return sitemap_policy.indexnow_changed_urls(ROOT, files, allowed_urls=allowed)
+    except Exception as e:
+        print(f"[IndexNow] 变更集计算失败，不提交、不退回全量: {str(e)[:100]}")
+        return []
 
 
 def _url_to_file(u: str) -> Path | None:
@@ -110,7 +132,7 @@ def filter_unsubmitted(urls: list[str]) -> tuple[list[str], int]:
     for u in urls:
         f = _url_to_file(u)
         if not f:
-            keep.append(u)   # 本地找不到（如 feed.xml）就照旧提交
+            skipped += 1     # 非站点可索引 HTML 或已不存在：不提交
             continue
         h = _file_hash(f)
         if state.get(u) == h:
@@ -130,7 +152,21 @@ def save_state(urls: list[str]) -> None:
         if f:
             state[u] = _file_hash(f)
     STATE.parent.mkdir(parents=True, exist_ok=True)
-    STATE.write_text(json.dumps(state, ensure_ascii=False, indent=1), encoding="utf-8")
+    import tempfile, os
+    fd, tmp = tempfile.mkstemp(prefix=".indexnow_state_", dir=str(STATE.parent))
+    tmp_p = Path(tmp)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8", newline="") as f:
+            f.write(json.dumps(state, ensure_ascii=False, indent=1))
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tmp_p, STATE)
+    finally:
+        try:
+            if tmp_p.exists():
+                tmp_p.unlink()
+        except OSError:
+            pass
 
 
 def _enc(u: str) -> str:
@@ -190,12 +226,14 @@ def main() -> int:
         source = "sitemap.xml（--all）"
     else:
         urls = changed_urls()
-        source = "本次变更页 + 枢纽页"
+        source = "本次实际变更的可索引 canonical 页"
+    # 所有入口（包括 --file）都只保留严格站点、可索引自指 canonical 且属于最终 sitemap 的 HTML URL
+    urls = sitemap_policy.indexnow_filter_urls(ROOT, urls, allowed_urls=sitemap_urls())
     if args.only:
         urls = [u for u in urls if args.only in u]
     if not urls:
-        print("没有可提交的 URL")
-        return 1
+        print("[IndexNow] 没有实际变更的可索引 canonical URL，无需提交")
+        return 0
 
     if not KEY_FILE.exists():
         print(f"[IndexNow] key 文件缺失：{KEY_FILE.name}")
@@ -218,6 +256,9 @@ def main() -> int:
             print(f"    … 其余 {len(urls) - 10} 条")
         print("[IndexNow] dry-run，未提交")
         return 0
+    if not head_is_published() or not working_tree_clean():
+        print("[IndexNow] 未确认发布版本已推送或工作区 dirty：standalone 拒绝提交，未发送网络请求")
+        return 0
 
     failed: list[str] = []
     for i in range(0, len(urls), MAX_PER_REQUEST):
@@ -230,7 +271,9 @@ def main() -> int:
     ok_urls = [u for u in urls if u not in failed]
     if ok_urls:
         save_state(ok_urls)
-    print(f"[IndexNow] 完成：成功 {len(ok_urls)}/{len(urls)}（已记录内容哈希，下次未变不再重提）")
+        print(f"[IndexNow] 完成：成功 {len(ok_urls)}/{len(urls)}（仅成功项已记录内容哈希，下次未变不再重提）")
+    else:
+        print(f"[IndexNow] 完成：成功 0/{len(urls)}（未记录成功状态，下次保留重试）")
     return 0 if not failed else 1
 
 

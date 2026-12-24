@@ -117,7 +117,7 @@ def main() -> int:
     for f in tracked_files():
         if not f.exists() or f.suffix.lower() not in TEXT_EXT:
             continue
-        if f.name in mapping:  # 跳转页/新页内容另外处理
+        if f.parent == ROOT and f.name in mapping:  # 根旧跳转页另行生成；已迁入 stories/ share/ 的真实页必须一起改写 canonical
             continue
         try:
             t = f.read_text(encoding="utf-8")

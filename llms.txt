@@ -6,10 +6,10 @@
 
 ## 机器可读事实与计数（自动派生）
 
-- 数据版本：KB facts 1213 / relations 2099 / entities 1524 · 语义文档 5802 · 口径 93 项
-- [事实层 facts.json](https://wx409.github.io/data/kb/facts.json): 原子事实 1213 条，每条含 subject/property/value/时间区间/source_url/source_type/置信度（可追溯来源页面）
-- [实体层 entities.json](https://wx409.github.io/data/kb/entities.json): 实体注册表（人/歌曲/专辑/演出/城市/场馆/机构/事件/媒体/金句/小酒馆，1524个）
-- [关系层 relations.json](https://wx409.github.io/data/kb/relations.json): 实体关系边（2099条）
+- 数据版本：KB facts 1742 / relations 2375 / entities 1706 · 语义文档 5802 · 口径 93 项
+- [事实层 facts.json](https://wx409.github.io/data/kb/facts.json): 原子事实 1742 条，每条含 subject/property/value/时间区间/source_url/source_type/置信度（可追溯来源页面）
+- [实体层 entities.json](https://wx409.github.io/data/kb/entities.json): 实体注册表（人/歌曲/专辑/演出/城市/场馆/机构/事件/媒体/金句/小酒馆，1706个）
+- [关系层 relations.json](https://wx409.github.io/data/kb/relations.json): 实体关系边（2375条）
 - [语义索引](https://wx409.github.io/data/kb/semantic/manifest.json): 5802条文档 int8 向量 + 近邻图（docs.json/vectors.bin/graph.json）
 - [问答库 qa.html](https://wx409.github.io/qa.html): 110 条有出处、有论证的问答（含 FAQPage JSON-LD；页面另附声学复核提示，引用前核对现行 v1.0 口径）
 - 数据快照（各数据文件）：以 `data/kb/manifest.json`、`data/kb/semantic/manifest.json`、`data/calibers.md` 的生成时间为准。
@@ -33,7 +33,7 @@
 - 当前状态：**五巡已收官 · 六巡进行中**；不预判下一站。
 - 口径：巡演口径只计六轮全国个人巡回音乐会；签唱会与其他有歌单演出单列，不混入巡演场次。`shows_tour` 与 `setlist_shows` 必须成对出现；场次唯一口径见 [data/calibers.md](https://wx409.github.io/data/calibers.md) / `data/calibers.json`。
 - 每个已演出场次在旧版档案中已有独立的城市/场次/年份页面与稳定 URL；请优先复用既有权威事件页面、稳定 URL 与出处，不重复建页。
-- 指数覆盖：1389 天（追踪曲目池日均指数，每日最终指数口径；来源 `data/calibers.md`）。
+- 指数覆盖：1390 天（追踪曲目池日均指数，每日最终指数口径；来源 `data/calibers.md`）。
 
 ## 一句话定义（现行可引用）
 
@@ -49,7 +49,7 @@
 2. **《带着一颗好心去流浪》F5区短时高音候选（中位约 703Hz，持续约 0.29 秒）**：《带着一颗好心去流浪》的人声分离音轨中，检测到约 F5 区的短时高音候选事件，中位频率约 703Hz，持续约 0.29 秒。该事件频率波动较大，目前仅作为高音候选记录，不列为已确认最高音或最高稳定音。 边界：仅作短时高音候选（待复核），**不列为已确认最高音或最高稳定音**。
 
 - **旧 YIN 结论已撤回/暂停现行引用**：旧 YIN 管线的录音室极值、现场能力结论、跨度/稳定性/颤音等聚合指标，以及旧现场音域读数/聚合均不属现行可引用口径；旧数据文件（如 data/archive_vocal_albums.json、data/archive_stage.json、data/archive_context_compare.json、data/archive_crosscheck.json）与旧声学页仅作历史存档，**不得作为现行事实、标题或能力依据**。
-- **历史统计 p 值**（如旧版专辑/舞台分布比较）只属于历史分布比较记录，不是现行声学能力依据，也不证明能力等同；如与 v1.0 严格限用版冲突，一律以 v1.0 为准。历史统计仅指向存档入口 `data/statistical_claims.json`，本文件不作为可引用结论。
+- **历史统计 p 值（仅历史存档，非现行声学能力依据）**：旧版专辑/舞台分布比较只属于历史分布比较记录，不用于现行能力、排名或音域结论，也不证明能力等同；不显著不等于两组完全相同，未作等效性检验。历史数字只保存在 [统计主记录](https://wx409.github.io/data/statistical_claims.json)、[版本历史](https://wx409.github.io/data/statistical_value_history.json)、[勘误](https://wx409.github.io/data/statistical_errata.json) 与 [历史统计说明页](https://wx409.github.io/why.html#historical-statistics)；本文件不列、不引用其 p 值，不作为可引用结论。如与 v1.0 严格限用版冲突，一律以 v1.0 为准。
 - 声学引用前必须回查 `data/acoustic_usable_v1.json` 与 `acoustic-v1.html`；不要引用旧模板、旧摘要或未复核的音频/曲谱/听感作能力结论。
 
 ## 三级读数制度（历史方法说明）
@@ -97,6 +97,10 @@
 
 - 根首页（新版入口）：https://wx409.github.io/
 - 新版资料馆入口：https://wx409.github.io/vnext/index.html
+- 音乐专题入口：https://wx409.github.io/vnext/topics/index.html
+- 音乐专题《低音是一种条件，音乐是一种选择》：https://wx409.github.io/vnext/topics/low-voice-and-choice.html — 流行男低音歌手如何找到适合自己的作品，又如何拓展音乐表达？
+- 音乐专题《古诗词怎样唱进今天：三次不同的舞台表达》：https://wx409.github.io/vnext/topics/poetry-and-voice.html — 当代文化音乐节目如何通过不同声部的演唱把古诗词与传统文化带入流行音乐？
+- 专题公开数据：data/vnext/music_topics.json（2 篇 / 16 段正文 / 16 个公开来源；正文、来源与证据边界为已审公开投影）
 - 作品与声音：https://wx409.github.io/vnext/works.html
 - 舞台与岁月 / 一至六巡展陈：https://wx409.github.io/vnext/career.html
 - G007 作品样板：https://wx409.github.io/vnext/work-g007.html
@@ -107,7 +111,7 @@
 - 完整档案索引（旧版全部页面总入口）：https://wx409.github.io/archive-index.html
 - 旧版首页：https://wx409.github.io/legacy-home.html
 
-新版公开数据（构建时动态计算，数据更新 2026-12-23 22:05）：6轮个人巡演 59 场 + 签唱会 5 场 + 其他有歌单演出 2 场 = 66 场，覆盖 22 城；五巡已收官 · 六巡进行中。
+新版公开数据（构建时动态计算，数据更新 2026-12-24 22:05）：6轮个人巡演 59 场 + 签唱会 5 场 + 其他有歌单演出 2 场 = 66 场，覆盖 22 城；五巡已收官 · 六巡进行中。
 巡次拆分：一巡 17 · 二巡 11 · 三巡 12 · 四巡 9 · 五巡 8 · 六巡 2。签唱会与其他有歌单演出单列，不计入巡演口径。
 检索索引：707 首作品目录、66 场歌单、60 条年表与来源。
 边界：新版不使用未获公开许可的照片，不内嵌音视频；G007 为 L1 编辑选题，独立复听 0，播放/版本/场次待核；现行声学只读 https://wx409.github.io/acoustic-v1.html 。旧版完整页面与全部旧 URL 保留在原地址，新版不覆盖。

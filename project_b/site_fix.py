@@ -14,6 +14,8 @@ from pathlib import Path
 from urllib.parse import quote, unquote
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import sitemap_policy  # noqa: E402
 SITE = "https://wx409.github.io/"
 SM = ROOT / "sitemap.xml"
 SKIP = {"404.html", "weibo-oauth-callback.html", "social_wall.html"}  # 后两个是嵌入片段，无 <head>
@@ -52,11 +54,25 @@ def candidates():
 
 
 def pages():
-    return [p for p in candidates() if not is_noindex(p)]
+    out = []
+    for p in candidates():
+        if is_noindex(p):
+            continue
+        try:
+            has_refresh, _ = sitemap_policy.refresh_target(read(p))
+        except (UnicodeDecodeError, OSError):
+            has_refresh = False
+        if has_refresh:
+            continue
+        out.append(p)
+    return out
 
 
 def url(p):
-    return SITE + quote(p.relative_to(ROOT).as_posix())
+    rel = p.relative_to(ROOT).as_posix()
+    if rel == "index.html":
+        return SITE  # 根首页 canonical 是站点根，不是 /index.html 别名
+    return SITE + quote(rel)
 
 
 def read(p):
@@ -194,26 +210,12 @@ def lack(t):
 
 
 def stale_entries(locs):
-    """sitemap 里不该有的条目：noindex 页 / 文件已不存在的 .html。"""
+    """sitemap 里不该有的条目：noindex / meta refresh 软跳转 / 缺 canonical 或 canonical 非自指 / 文件不存在。"""
     bad = []
     for u in locs:
-        rel = u[len(SITE):] if u.startswith(SITE) else None
-        if rel is None:
-            continue
-        rel = unquote(rel)  # sitemap 里 CJK 路径是 percent-encoded
-        if not rel.endswith(".html"):
-            continue
-        p = ROOT / rel
-        if not p.exists():
-            bad.append((u, "文件不存在"))
-        elif is_noindex(p):
-            bad.append((u, "页面声明 noindex"))
-        elif p.name.startswith("google"):
-            try:
-                if "google-site-verification" in read(p)[:200]:
-                    bad.append((u, "Google 验证文件不是 HTML 页面"))
-            except (OSError, UnicodeDecodeError):
-                pass
+        st = sitemap_policy.sitemap_entry_status(ROOT, u)
+        if not st["eligible"]:
+            bad.append((u, st["reason"]))
     return bad
 
 

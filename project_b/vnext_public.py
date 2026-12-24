@@ -68,7 +68,7 @@ def collect_vnext_product(root: Path) -> list[Path]:
     vdir = root / "vnext"
     if vdir.exists():
         out += sorted(p for p in vdir.rglob("*") if p.is_file())
-    for rel in ("data/vnext_build_manifest.json", "sitemap.xml", "llms.txt", "robots.txt"):
+    for rel in ("data/vnext_build_manifest.json", "data/vnext/music_topics.json", "sitemap.xml", "llms.txt", "robots.txt"):
         p = root / rel
         if p.exists():
             out.append(p)

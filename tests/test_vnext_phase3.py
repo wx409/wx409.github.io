@@ -70,7 +70,7 @@ def main():
     r2 = run_builder("--output-root", str(prod_out))
     h2 = tree_hash(prod_out)
     chk("B production builder idempotent (byte-identical on rerun)", r2.returncode == 0 and h1 == h2, f"files={len(h1)}")
-    chk("B production non-empty outputs (18 files)", len(h1) == 18 and all((prod_out / k).stat().st_size > 0 for k in h1), len(h1))
+    chk("B production non-empty outputs (22 files incl. 3 topic pages + search data)", len(h1) == 22 and all((prod_out / k).stat().st_size > 0 for k in h1), len(h1))
     m = load_manifest(prod_out)
     chk("B production counts match current public data", m["counts"]["shows_all"] == 66 and m["counts"]["tour"] == 59 and m["counts"]["cities"] == 22, m["counts"])
     sys.path.insert(0, str(ROOT / "project_b"))

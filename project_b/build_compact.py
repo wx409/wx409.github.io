@@ -431,8 +431,10 @@ def citable_table():
         ("音符内稳定性中位", f"{num(N_STAB)} 音分", "同一音符内音高抖动（越低越稳）", "data/archive_vocal_albums.json"),
         ("颤音速率中位", f"{num(N_VIB,2)}Hz / {num(N_VIB_C)} 音分", "录音室曲目颤音速率与幅度中位", "data/archive_vocal_albums.json"),
         ("音符密度中位", f"{num(N_DENS,2)}/秒", "每秒可辨识音符数（演唱密度）", "data/archive_vocal_albums.json"),
-        ("现场复现", f"专辑与舞台实测最低稳定音差异不显著（全样本 p={_stats_pa()}、仅独唱敏感性 p={_stats_ps()}）",
-         f"专辑层 vs 他人主导舞台 {STAGE_N} 个素材，同管线同口径", "data/archive_context_compare.json"),
+        ("历史统计对照（仅历史存档，非现行能力依据）",
+         f"历史分布比较不显著（p_all={_stats_pa()}、p_solo={_stats_ps()}）；不显著≠完全相同，未作等效性检验，不用于现行能力结论",
+         f"旧版最低稳定音测量下专辑层 vs 他人主导舞台 {STAGE_N} 个素材历史记录；旧声学读数已停止现行引用",
+         "data/statistical_claims.json；why.html#historical-statistics"),
         ("巡演规模", f"{SHOWS_TOUR} 场（全站 {SHOWS_ALL} 场）/ {N_CITY} 城",
          "六轮个人巡回音乐会；全站含签唱会等非巡演场次", "data/calibers.md"),
         ("指数覆盖", f"{N_IDX_DAYS} 天", "追踪曲目池日均指数（每日最终指数）", "data/calibers.md"),
@@ -1628,8 +1630,9 @@ def build_research():
 不转写成本站测量结论。完整的口径分歧陈列见 <a href="/debate/xiangzhe-taiyang-lowest.html">争议案例（实验区）</a>。</p>
 
 <h2>三、本站数据证据</h2>
+<p class="warn"><strong>历史统计边界：</strong>下方“历史统计对照”仅指旧版最低稳定音测量下的历史分布比较，<strong>非现行声学能力依据</strong>，不用于能力排名；不显著不等于两组完全相同，<strong>未进行等效性检验</strong>。历史数字与版本/勘误见 <a href="/why.html#historical-statistics">why.html 历史统计档案</a>、<a href="/data/statistical_claims.json">statistical_claims.json</a>、<a href="/data/statistical_value_history.json">版本历史</a>、<a href="/data/statistical_errata.json">勘误</a>；现行声学只读 <a href="/acoustic-v1.html">v1.0 严格限用版</a>。</p>
 <ul>
-<li><a href="/vocal.html">声音数据</a>：最低稳定音 {N_LOW_NOTE} {N_LOW_HZ}Hz，跨度中位 {num(N_SPAN,2)} 个八度，七维度实测值。</li>
+<li><a href="/acoustic-v1.html">声音数据（v1.0 严格限用版）</a>：仅两项短时音高候选与完整边界；旧声学读数已停止现行引用。</li>
 <li><a href="/works.html">作品页</a>：{N_ALBUM_SONGS} 首曲目逐曲稳定音/跨度/稳定性/颤音。</li>
 <li><a href="/live.html">现场页</a>：三层实测与同曲对照。</li>
 <li>机读数据：<a href="/data/archive_vocal_albums.json">archive_vocal_albums.json</a>、

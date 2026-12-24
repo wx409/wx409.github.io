@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """把歌迷赏析精彩句注入两处（标记块，幂等）：
-  ① 首页 index.html「金句墙 · 听众说」——标注「歌迷赏析摘录」，不冒充观众repo；
+  ① 旧版首页原貌 legacy-home.html「歌迷赏析摘录」——标注「歌迷赏析摘录」，不冒充观众repo；
+     根 index.html 是新版资料馆入口（VNext 生成器保护），不注入旧区块。
   ② 巡演页 live/*.html——该页歌单含某曲目时，在「数据效应」前插入该曲赏析摘录。
 
 数据源：data/essay_quotes.json（人工精选，作者授权引用；全文仅本地留存）
@@ -115,14 +116,29 @@ def inject_index(doc: dict, check: bool) -> str:
     else:
         anchor = "<h3>听众说</h3>"
         i = src.find(anchor)
-        if i < 0:
-            raise SystemExit("index.html 未找到「听众说」锚点")
-        j = src.find("</section>", i)
-        if j < 0:
-            j = src.find("<h2", i)
-        if j < 0:
-            raise SystemExit("index.html 未找到「听众说」段落边界")
-        new = src[:j] + block + "\n" + src[j:]
+        if i >= 0:
+            j = src.find("</section>", i)
+            if j < 0:
+                j = src.find("<h2", i)
+            if j < 0:
+                raise SystemExit(f"{INDEX.name} 未找到「听众说」段落边界")
+            new = src[:j] + block + "\n" + src[j:]
+        else:
+            # 实际路由：新版根 index.html 不承载旧听众说；旧版原貌在 legacy-home.html。
+            # 首次注入发生在 build_compact 重建之前时，旧快照可能只有「全站检索」锚点，
+            # 或已经带有空的 ESSAY-QUOTES-INDEX 标记（上一步处理）。这里按实际锚点插入，
+            # 不再误报 index.html 未找到「听众说」。
+            for fallback in ("<h2>全站检索</h2>", "<h2>七个入口"):
+                j = src.find(fallback)
+                if j >= 0:
+                    new = src[:j] + block + "\n" + src[j:]
+                    break
+            else:
+                if "<!-- NAV_END -->" in src:
+                    j = src.find("<!-- NAV_END -->") + len("<!-- NAV_END -->")
+                    new = src[:j] + "\n" + block + src[j:]
+                else:
+                    raise SystemExit(f"{INDEX.name} 未找到「听众说」/「全站检索」/导航锚点")
     if new != src and not check:
         INDEX.write_text(new, encoding="utf-8", newline="")
     return f"{INDEX.name}：{'更新' if new != src else '无变化'}（{len(items)} 条）"

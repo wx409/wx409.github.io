@@ -17,6 +17,8 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
 import vnext_public  # noqa: E402
+import sitemap_policy  # noqa: E402
+import vnext_topics  # noqa: E402
 
 PAGES = ["index.html", "works.html", "work-g007.html", "career.html", "people.html", "research.html", "search.html", "old-url-map.html", "archive-index.html"]
 LEGACY_FULL = ["works.html", "live.html", "history.html", "research.html", "community.html", "songs.html", "songs-shows.html", "live/setlists.html", "live-reviews.html", "stories.html", "qa.html", "press.html", "archive-index.html", "dashboard/index.html", "map/index.html"]
@@ -28,6 +30,7 @@ def main() -> int:
     args = ap.parse_args()
     root = Path(args.root).resolve()
     problems = []
+    locs = []
     def bad(msg):
         problems.append(msg)
 
@@ -81,6 +84,61 @@ def main() -> int:
         if "低处的微光" not in t:
             bad(f"vnext/{name} missing museum name")
 
+    # reviewed music topics (public projection only; static body, canonical, Article/Breadcrumb, sources)
+    topics_p = root / vnext_topics.PUBLIC_TOPICS_REL
+    topics_public = None
+    if not topics_p.exists() and (root / "vnext/topics").exists() and any((root / "vnext/topics").glob("*.html")):
+        bad("topic pages exist but public topics data is missing")
+    if topics_p.exists():
+        try:
+            topics_data = json.loads(topics_p.read_text("utf-8"))
+            topics_stats = vnext_topics.validate_public_topics(topics_data)
+            topic_expected = ["vnext/topics/index.html"] + [f'vnext/topics/{t["id"]}.html' for t in topics_data["topics"]]
+            topic_outputs = {}
+            for rel in topic_expected:
+                tp = root / rel
+                if not tp.exists():
+                    bad(f"missing topic page {rel}")
+                    continue
+                tb = tp.read_bytes()
+                topic_outputs[rel] = tb
+                text = tb.decode("utf-8", errors="ignore")
+                if len(tb) < 3000:
+                    bad(f"{rel} unexpectedly small ({len(tb)} bytes)")
+                if re.search(r"\{\{[A-Z0-9_]+\}\}", text):
+                    bad(f"unreplaced template tokens in {rel}")
+                if any(x in text for x in ("<img", "<audio", "<video", "<iframe", "<picture")):
+                    bad(f"{rel} contains forbidden embed")
+                if "低处的微光" not in text:
+                    bad(f"{rel} missing museum name")
+            try:
+                vnext_topics.validate_rendered_outputs(topic_outputs, topics_data)
+            except vnext_topics.TopicDataError as e:
+                bad(f"topic rendered validation failed: {e}")
+            topics_public = topics_data
+            # visible entry from root entry, VNext homepage and search page (readable static link)
+            for rel, needle in [
+                ("index.html", "vnext/topics/index.html"),
+                ("vnext/index.html", "topics/index.html"),
+                ("vnext/search.html", "topics/low-voice-and-choice.html"),
+            ]:
+                ep = root / rel
+                if not ep.exists() or needle not in ep.read_text("utf-8", errors="ignore"):
+                    bad(f"{rel} missing visible music topics entry {needle}")
+            for loc in [vnext_topics.TOPICS_BASE + "index.html"] + [vnext_topics.topic_url(t["id"]) for t in topics_data["topics"]]:
+                sm_now = root / "sitemap.xml"
+                locs_now = re.findall(r"<loc>(.*?)</loc>", sm_now.read_text("utf-8", errors="ignore")) if sm_now.exists() else []
+                if loc not in locs_now:
+                    bad(f"sitemap missing topic URL {loc}")
+            ll_p = root / "llms.txt"
+            if ll_p.exists():
+                llt = ll_p.read_text("utf-8", errors="ignore")
+                for loc in [vnext_topics.TOPICS_BASE + "index.html"] + [vnext_topics.topic_url(t["id"]) for t in topics_data["topics"]]:
+                    if loc not in llt:
+                        bad(f"llms.txt missing topic URL {loc}")
+        except Exception as e:
+            bad(f"public music topics validation failed: {e}")
+
     # sitemap / robots / llms
     sm_p = root / "sitemap.xml"
     if not sm_p.exists():
@@ -101,6 +159,20 @@ def main() -> int:
             bad("sitemap contains duplicate <loc> entries")
         if not re.search(r"<loc>https://wx409\.github\.io/</loc>\s*<lastmod>\d{4}-\d{2}-\d{2}</lastmod>", sm):
             bad("sitemap root entry malformed")
+        # 收录资格：每条 sitemap HTML 都必须可索引、非软跳转、canonical 自指；旧根跳转保留但不进地图
+        for loc in locs:
+            st = sitemap_policy.sitemap_entry_status(root, loc.strip())
+            if not st["eligible"]:
+                bad(f"sitemap 收录了不可索引/跳转/非自指 canonical URL: {loc} ({st['reason']})")
+        for old in sorted(root.glob("story-*.html")):
+            target = sitemap_policy.legacy_redirect_to(root, old.name)
+            if target and target.startswith("stories/"):
+                if not (root / target).is_file():
+                    bad(f"旧根跳转 {old.name} 指向不存在的故事页 {target}")
+                else:
+                    st = sitemap_policy.html_page_status(root, target)
+                    if not st["eligible"]:
+                        bad(f"故事实页 {target} 非可索引自指 canonical: {st['reason']}")
     rb_p = root / "robots.txt"
     if not rb_p.exists():
         bad("missing robots.txt")
@@ -158,6 +230,29 @@ def main() -> int:
                     bad(f"manifest count {k}={mc.get(k)} != payload {s.get(k)}")
             if man.get("files") and not any(f["path"] == "index.html" for f in man["files"]):
                 bad("manifest missing root index.html")
+            if topics_public:
+                mp = man.get("topics") or {}
+                if mp.get("data_path") != vnext_topics.PUBLIC_TOPICS_REL or mp.get("stats") != topics_stats:
+                    bad("manifest topics metadata missing/mismatched with public topics data")
+                man_paths = {f["path"] for f in (man.get("files") or [])}
+                for rel in (mp.get("pages") or []):
+                    if rel not in man_paths:
+                        bad(f"manifest files missing topic page {rel}")
+                topic_js = root / "vnext" / "data" / "topics_search.js"
+                if not topic_js.exists():
+                    bad("vnext/data/topics_search.js missing public topics for search")
+                else:
+                    tm = re.search(r"window\.VNEXT_TOPICS\s*=\s*(\{.*\});\s*$", topic_js.read_text("utf-8"), re.S)
+                    if not tm:
+                        bad("topics_search.js cannot be parsed")
+                    else:
+                        tdata = json.loads(tm.group(1))
+                        if tdata != topics_public:
+                            bad("topics_search.js differs from data/vnext/music_topics.json")
+                    if "data/topics_search.js" not in (root / "vnext" / "search.html").read_text("utf-8", errors="ignore"):
+                        bad("search.html does not load data/topics_search.js")
+                    if "vnext/data/topics_search.js" not in man_paths:
+                        bad("manifest files missing vnext/data/topics_search.js")
         except Exception as e:
             bad(f"manifest/payload consistency check failed: {e}")
 
