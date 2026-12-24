@@ -22,6 +22,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+from core_runtime import single, timed, require_clean
 ROOT = Path(__file__).resolve().parent.parent
 LOGS = ROOT / "logs"
 
@@ -53,7 +54,7 @@ def snapshot():
 
 
 def run(cmd, cwd=None):
-    r = subprocess.run(cmd, cwd=cwd or ROOT, capture_output=True, text=True,
+    r = timed(cmd, cwd=cwd or ROOT, capture_output=True, text=True,
                        encoding="utf-8", errors="ignore")
     if r.returncode != 0:
         log("!! %s 失败: %s" % (cmd[0], (r.stderr or r.stdout)[-300:]))
@@ -67,7 +68,7 @@ def run_watchdog():
     """
     log("-- watchdog_batches（漏批巡检 + 自愈）--")
     try:
-        r = subprocess.run([sys.executable, str(ROOT / "project_b" / "watchdog_batches.py"),
+        r = timed([sys.executable, str(ROOT / "project_b" / "watchdog_batches.py"),
                             "--no-catchup"],
                            cwd=ROOT, capture_output=True, text=True,
                            encoding="utf-8", errors="ignore", timeout=45 * 60,
@@ -94,7 +95,7 @@ def run_refresh_index():
     """
     log("-- refresh_index_baseline（指数长表 + 基线刷新）--")
     try:
-        r = subprocess.run([sys.executable, "-X", "utf8",
+        r = timed([sys.executable, "-X", "utf8",
                             str(ROOT / "project_b" / "refresh_index_baseline.py")],
                            cwd=ROOT, capture_output=True, text=True,
                            encoding="utf-8", errors="ignore", timeout=60 * 60,
@@ -117,7 +118,7 @@ def run_dashboard_freshness():
     """
     log("-- dashboard_freshness（大屏新鲜度哨兵 + 自动补建）--")
     try:
-        r = subprocess.run([sys.executable, "-X", "utf8",
+        r = timed([sys.executable, "-X", "utf8",
                             str(ROOT / "project_b" / "dashboard_freshness.py"), "--ensure"],
                            cwd=ROOT, capture_output=True, text=True,
                            encoding="utf-8", errors="ignore", timeout=60 * 40,
@@ -145,11 +146,7 @@ ALARM = ROOT / "temp" / "链路告警.txt"
 
 
 def alarm_on_failure(where: str, detail: str) -> None:
-    """链路失败时：落本地告警文件 + 单独 commit/push 通知文件。
-
-    为什么必须绕过 deploy_all：失败时 deploy_all 本身没跑成，
-    挂在它上面的通知也发不出去（死锁）。所以这里只动一个文件、单独推。
-    """
+    """Local alarm only. Never publish on failure."""
     try:
         ALARM.write_text(
             f"{datetime.datetime.now():%Y-%m-%d %H:%M:%S}｜{where}\n{detail}\n"
@@ -157,16 +154,6 @@ def alarm_on_failure(where: str, detail: str) -> None:
             encoding="utf-8")
     except Exception as e:
         log("写告警文件失败: %s" % e)
-    try:
-        nf_path = ROOT / "data" / "notifications.json"
-        if nf_path.exists():
-            subprocess.run(["git", "add", "--", "data/notifications.json"], cwd=ROOT, check=False)
-            subprocess.run(["git", "commit", "-q", "-m", f"告警: {where} 失败（{datetime.datetime.now():%m-%d %H:%M}）"],
-                           cwd=ROOT, check=False)
-            subprocess.run(["git", "push", "-q", "origin", "main"], cwd=ROOT, check=False)
-            log("已单独推送告警通知文件（绕过 deploy_all）")
-    except Exception as e:
-        log("单独推送告警失败: %s" % e)
 
 
 def _record(category, title, content, source="", url=""):
@@ -238,10 +225,22 @@ def main():
     ap.add_argument("--machine", choices=["laptop", "desktop"], default="laptop",
                     help="机器标签（仅日志用）；不再做双机错峰，笔记本每天都执行")
     ap.add_argument("--watch", action="store_true", help="先跑 watch_releases/watch_tavern（只读）")
-    ap.add_argument("--no-push", action="store_true", help="只构建不推送（调试）")
+    ap.add_argument("--no-push", action="store_true", help="仅运行离线终检，不采集、不提交、不推送（调试）")
     ap.add_argument("--no-watchdog", action="store_true", help="跳过漏批看门狗（调试）")
     ap.add_argument("--no-index-refresh", action="store_true", help="跳过指数长表+基线刷新（调试）")
     args = ap.parse_args()
+    if args.no_push or os.environ.get("WX409_NO_PUSH")=="1":
+        from release_guard import verify
+        verify()
+        print("Offline checks only. No collection, notifications or publication.")
+        return
+    require_clean()
+    os.environ['WX_CORE_PARENT'] = str(os.getpid())
+    if timed(['git','rev-parse','--abbrev-ref','HEAD'],cwd=ROOT,capture_output=True,check=True).stdout.strip()!=b'main':
+        raise SystemExit('Expected main')
+    base = timed(['git','rev-parse','HEAD'],cwd=ROOT,capture_output=True,check=True).stdout.strip()
+    if timed(['git','ls-remote','--exit-code','origin','refs/heads/main'],cwd=ROOT,capture_output=True,check=True,timeout=45).stdout.split()[0]!=base:
+        raise SystemExit('Local and remote main differ')
 
     # 说明：已取消双机错峰（此前 laptop 周末/desktop 工作日互相跳过）。
     # 现在统一由笔记本每天自动更新 + push + IndexNow，无需换班。
@@ -295,35 +294,32 @@ def main():
 
     # 2. 构建（deploy_all 自带敏感文件扫描；内部已含 commit）
     log("-- deploy_all --")
-    ok = run([sys.executable, str(ROOT / "project_b" / "deploy_all.py")])
+    if timed(['git','rev-parse','HEAD'],cwd=ROOT,capture_output=True,check=True).stdout.strip()!=base:
+        raise SystemExit('Concurrent commit during collection')
+    ok = run([sys.executable, str(ROOT / "project_b" / "deploy_all.py"), "--no-push", "--no-notify"])
     if not ok:
         log("deploy_all 失败，终止发布")
         notify("⚠️ 自动更新失败：deploy_all 出错", "详情见 logs/ 目录")
         alarm_on_failure("deploy_all", "deploy_all 非零退出，详见 temp/deploy_run.log")
-        return
+        raise SystemExit(2)
 
     # 3. 检查是否有未推送的 commit（deploy_all 内部已 commit，
     #    工作区恒为空，不能用 git status 判断，改用 rev-list 对比远端）
-    if args.no_push:
-        log("调试模式 --no-push，跳过发布")
+    require_clean()
+    head = timed(['git','rev-parse','HEAD'],cwd=ROOT,capture_output=True,check=True).stdout.strip()
+    if head == base:
         return
-    r = subprocess.run(["git", "rev-list", "--count", "origin/main..HEAD"], cwd=ROOT,
-                       capture_output=True, text=True, encoding="utf-8")
-    try:
-        ahead = int((r.stdout or "").strip() or "0")
-    except ValueError:
-        ahead = 0
-    if ahead == 0:
-        log("无未推送提交，跳过 push/IndexNow")
-        return
-    log("检测到 %d 个未推送提交，执行 push" % ahead)
+    if timed(['git','rev-parse','HEAD^'],cwd=ROOT,capture_output=True,check=True).stdout.strip()!=base:
+        raise SystemExit('Unexpected history')
+    from release_guard import verify
+    verify()
 
     # 4. 发布
     log("-- git push --")
-    if not run(["git", "push", "origin", "main"]):
+    if not run(["git", "push", "origin", head.decode()+":refs/heads/main"]):
         log("push 失败（网络/凭据？），请手动 push")
         notify("⚠️ 自动更新失败：git push 未成功", "请手动执行 cd D:\\wx409.github.io && git push origin main")
-        return
+        raise SystemExit(3)
     log("-- IndexNow 通知 --")
     run([sys.executable, str(ROOT / "project_b" / "deploy_all.py"), "--notify-only"])
     # IndexNow 通知搜索引擎保留；但不再向 Server酱(微信)推送"更新完成"，
@@ -332,4 +328,5 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    with single("auto_update"):
+        main()

@@ -12,7 +12,8 @@ PAGES = [
     "singing.html", "singing-social.html", "insight.html", "growth.html",
     "series-low-line.html", "series-vibrato.html", "topic-vibrato.html", "versions.html",
     "live-intonation.html", "live-long-phrase.html",
-    "share/index.html",
+    "share/index.html", "ammo.html", "share/share-low_baseline.html",
+    "share/share-low_floor.html", "share/share-vibrato_8y.html",
 ]
 STUB = '''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>声学数据已迁移至《王晰声学数据可用版 v1.0（严格限用版）》</title>

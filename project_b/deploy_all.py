@@ -38,6 +38,7 @@ try:
 except Exception:
     pass
 
+from core_runtime import single, timed, require_clean
 ROOT = Path(__file__).resolve().parent.parent
 PY = sys.executable
 
@@ -47,7 +48,7 @@ STEPS = [
     (ROOT / "generate_tour_index.py", "巡演目录 live/index.html", True),
     (ROOT / "update_index_table.py", "首页表格（效应注入）", True),
     (ROOT / "project_b" / "build_home.py", "首页动态槽（最新场次摘要卡）", False),
-    (ROOT / "project_b" / "inject_vocal_summary.py", "首页音域摘要块（从实测 JSON 派生，禁手写）", True),
+    (ROOT / "project_b" / "inject_vocal_summary.py", "vocal.html 严格版跳转", True),
     (ROOT / "project_b" / "inject_index_facts.py", "首页事实块（轮次/城市/覆盖天数/Last updated 派生）", True),
     (ROOT / "project_b" / "update_songs_meta_tags.py", "歌曲库页头计数（从 songs_meta 派生）", False),
     (ROOT / "project_b" / "build_entity_index.py", "跨站关系 entity_index.json", True),
@@ -150,7 +151,7 @@ STEPS = [
     (ROOT / "project_b" / "inject_ability_blocks.py", "能力主线区块（稳/准/气/控，派生数字）", False),
     (ROOT / "project_b" / "apply_song_exclusions.py", "按排除清单剔除歌曲（生成后过滤）", False),
     # ── 注入复跑守卫（2026-09-21）：compact 会重建 7 个公开页，注入块必须在其后重跑 ──
-    (ROOT / "project_b" / "inject_vocal_summary.py", "注入复跑：首页音域摘要块", False),
+    (ROOT / "project_b" / "inject_vocal_summary.py", "注入复跑：vocal.html 严格版跳转", False),
     (ROOT / "project_b" / "inject_index_facts.py", "注入复跑：首页事实块", False),
     (ROOT / "project_b" / "inject_essay_quotes.py", "注入复跑：歌迷赏析摘录（首页听众说+巡演页）", False),
     (ROOT / "project_b" / "inject_long_notes.py", "注入复跑：长声实测章（vocal.html）", False),
@@ -287,10 +288,10 @@ def indexnow_changed_targets() -> list[str]:
     if INDEXNOW_MARK.exists():
         last = INDEXNOW_MARK.read_text(encoding="utf-8").strip()
     try:
-        head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True,
+        head = timed(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True,
                               text=True, encoding="utf-8").stdout.strip()
         if last and head and last != head:
-            r = subprocess.run(["git", "diff", "--name-only", f"{last}..{head}"], cwd=ROOT,
+            r = timed(["git", "diff", "--name-only", f"{last}..{head}"], cwd=ROOT,
                                capture_output=True, text=True, encoding="utf-8")
             for f in (r.stdout or "").splitlines():
                 f = f.strip()
@@ -342,13 +343,14 @@ def notify_indexnow() -> bool:
 def run(script, desc: str, critical: bool, extra: list[str] | None = None) -> bool:
     script = Path(script)
     print(f"\n{'=' * 60}\n▶ {desc}\n   {script}\n{'=' * 60}")
-    r = subprocess.run([PY, "-X", "utf8", str(script), *(extra or [])], cwd=ROOT, capture_output=True, text=True,
+    r = timed([PY, "-X", "utf8", str(script), *(extra or [])], cwd=ROOT, capture_output=True, text=True,
                        env=dict(os.environ),
                        encoding="utf-8", errors="replace")
     # 输出可能含非 GBK 字符，写到日志
     log = ROOT / "temp" / "deploy_run.log"
     log.parent.mkdir(parents=True, exist_ok=True)
-    log.write_text(f"=== {script.name} ===\nstdout:\n{r.stdout}\nstderr:\n{r.stderr}\n", encoding="utf-8")
+    with log.open("a",encoding="utf-8") as stream:
+        stream.write(f"=== {script.name} ===\nstdout:\n{r.stdout}\nstderr:\n{r.stderr}\n")
     if r.returncode != 0:
         print(f"[FAIL] {desc} 退出码 {r.returncode}，详见 {log}")
         if critical:
@@ -360,7 +362,7 @@ def run(script, desc: str, critical: bool, extra: list[str] | None = None) -> bo
 
 
 def git(args: list[str]) -> bool:
-    r = subprocess.run(["git"] + args, cwd=ROOT, capture_output=True, text=True,
+    r = timed(["git"] + args, cwd=ROOT, capture_output=True, text=True,
                        encoding="utf-8", errors="replace")
     if r.returncode != 0:
         print(f"[git] {' '.join(args)} 失败: {r.stderr.strip()[:300]}")
@@ -379,8 +381,8 @@ def main() -> None:
                         help="只发送 IndexNow 通知（供 auto_update.py 发布后调用）")
     args = parser.parse_args()
     safe_build = args.safe_build
-    no_push = safe_build or args.no_push
-    no_notify = safe_build or args.no_notify
+    no_push = safe_build or args.no_push or args.no_git
+    no_notify = safe_build or args.no_notify or args.no_git
     no_git = safe_build or args.no_git
     if no_push:
         os.environ["WX409_NO_PUSH"] = "1"
@@ -405,9 +407,12 @@ def main() -> None:
     print(f"王晰 GEO 站 · 一键部署流水线\n开始时间: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
 
     # 1. git 状态安全检查（敏感文件预警）
-    r = subprocess.run(["git", "status", "--short"], cwd=ROOT, capture_output=True, text=True,
+    r = timed(["git", "status", "--short"], cwd=ROOT, capture_output=True, text=True,
                        encoding="utf-8", errors="replace")
+    r.check_returncode()
     status = r.stdout
+    if not no_git and os.environ.get("WX_CORE_PARENT") != str(os.getppid()):
+        require_clean()
     sensitive = [ln for ln in status.splitlines()
                  if any(k in ln.lower() for k in ("radio_proxy", "radio_cookie", "secrets", ".env", ".mp3", ".flac"))]
     if sensitive:
@@ -422,7 +427,7 @@ def main() -> None:
         script, desc, critical = step[0], step[1], step[2]
         extra = list(step[3]) if len(step) > 3 and isinstance(step[3], (list, tuple)) else []
         sname = Path(script).name
-        if no_push and sname == "audit_git_sync.py":
+        if sname in {"audit_git_sync.py","build_ammo.py","build_acoustic_report.py"}:
             print(f"\n[NO-PUSH] 跳过 {sname}（禁止自动 git push）")
             continue
         if safe_build and sname in safe_skip_names:
@@ -432,19 +437,28 @@ def main() -> None:
             print("\n[X] 流水线中止于关键步骤")
             sys.exit(2)
 
+    if not run(ROOT/"project_b"/"release_guard.py", "Strict final checks", True):
+        sys.exit(2)
     # 3. git 提交
     if no_git:
         print("\n[--no-git/--safe-build] 跳过提交。")
         return
     msg = args.commit or COMMIT_MSG.format(ts=datetime.now().strftime("%m-%d %H:%M"))
-    git(["add", "-A"])
-    r = subprocess.run(["git", "commit", "-m", msg], cwd=ROOT, capture_output=True, text=True,
+    if not git(["diff","--cached","--quiet"]):
+        sys.exit(3)
+    if not git(["add", "-u"]):
+        sys.exit(3)
+    if git(["diff","--cached","--quiet"]):
+        print("No tracked changes")
+        return
+    r = timed(["git", "commit", "-m", msg], cwd=ROOT, capture_output=True, text=True,
                        encoding="utf-8", errors="replace")
     if r.returncode == 0:
         print(f"\n[OK] 已提交: {msg}")
     else:
         print("\n[i] 无新变更或提交失败（未修改则属正常）")
         print("    ", r.stderr.strip()[:200])
+        sys.exit(3)
 
     # 4. IndexNow 通知（部署后即时抓取，需本机能联网；失败不阻塞）
     print("\n--- IndexNow 通知 ---")
@@ -464,4 +478,7 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    from contextlib import nullcontext
+    nested = os.environ.get("WX_CORE_PARENT") == str(os.getppid())
+    with (nullcontext() if nested else single("auto_update")), single("deploy_all"):
+        main()
