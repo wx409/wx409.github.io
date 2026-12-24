@@ -15,7 +15,17 @@ def retired_claims():
     return {"schema":"citable-claims/v2","status":"withdrawn","claims":[],
             "current_source":qa_strict.SOURCE,"caliber":policy()}
 
+def clean_alerts():
+    from redact_local_paths import strip_shares, walk
+    p=ROOT/'data/notifications.json'
+    data=walk(json.loads(strip_shares(p.read_text(encoding='utf8'))))
+    for item in data['items']:
+        if re.search(r'最低.{0,70}B1|B1.{0,40}最低|最高.{0,22}F5|4 首.{0,12}Low C',item['content']):
+            item.update(title='旧声学通知已撤回',content=policy(),url='/acoustic-v1.html')
+    p.write_bytes(json.dumps(data,ensure_ascii=False,indent=1).encode())
+
 def main():
+    clean_alerts()
     statement = policy()
     legacy.main()
     for name in ('works','songs','research','community'):

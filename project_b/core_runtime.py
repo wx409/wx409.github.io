@@ -67,7 +67,36 @@ def timed(cmd, **kw):
     event(name,'ok' if result.returncode==0 else 'failed',start,result.returncode)
     return result
 
+# Files owned by separate collectors. Preserve their working copies and
+# exclude them from core commits even if they change during the build.
+COLLECTOR_OUTPUTS = frozenset("""
+dashboard/analysis-v2.html
+dashboard/dashboard_data.json
+dashboard/monthly.html
+data/asset_streams.json
+data/bili_candidates.json
+data/bili_daily.json
+data/bili_fetch_status.json
+data/coverage_index.json
+data/danmaku_timeline.json
+data/pending_releases.json
+data/song_intake_log.json
+data/today.json
+data/today_history.json
+data/trend_alerts.json
+data/voices.json
+today.html
+data/vocal_measurements.json
+data/index_backfill.json
+data/index_freshness.json
+""".split())
+
 def require_clean():
-    status=timed(['git','--no-optional-locks','status','--porcelain'],cwd=ROOT,capture_output=True,check=True)
-    if status.stdout:
-        raise SystemExit('Unreviewed work present. Automatic publication blocked.')
+    status=timed(['git','--no-optional-locks','status','--porcelain','-z','--untracked-files=all'],
+                 cwd=ROOT,capture_output=True,check=True)
+    for row in status.stdout.decode('utf8').strip('\0').split('\0'):
+        if row and (not row.startswith(' M ') or row[3:] not in COLLECTOR_OUTPUTS):
+            raise SystemExit('Unreviewed work present. Automatic publication blocked.')
+
+def stage_args():
+    return ["add","-u","--","."] + [":(exclude,literal)"+p for p in sorted(COLLECTOR_OUTPUTS)]

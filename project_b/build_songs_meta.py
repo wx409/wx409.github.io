@@ -135,6 +135,12 @@ def main() -> None:
     out = {k: v for k, v in meta.items() if v["name"]}
     out = dict(sorted(out.items(), key=lambda kv: kv[1]["name"]))
 
+    # QQ 004ZfaYl39yo55, NetEase 520464862 and Kugou e3542e9897f53ba580170203e73b3daf
+    # agree on the album. Do not apply to the other same-title recording.
+    for recording in out.values():
+        if recording.get("mid") in ("L:004ZfaYl39yo55","004ZfaYl39yo55") and recording["name"] == "晚风暖暖":
+            recording.update(album="重游往昔", release="2017-11-27", attr="专辑")
+
     # 4.5 peak 审计（2026-12-13 裁定）：错配立即停显；原值保留在 peak_original
     dash_idx = {x.get("uid"): x for x in (dash.get("song_index") or []) if isinstance(x, dict)}
     peak_counts = {"ok": 0, "mismatch": 0, "null": 0, "unverifiable": 0}
@@ -173,7 +179,7 @@ def main() -> None:
         },
         "songs": out,
     }
-    OUT.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+    OUT.write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
 
     with_lyrics = sum(1 for v in out.values() if v.get("lyric_frags") or v.get("lyric_tags"))
     with_album = sum(1 for v in out.values() if v["album"])

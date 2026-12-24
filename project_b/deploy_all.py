@@ -446,7 +446,8 @@ def main() -> None:
     msg = args.commit or COMMIT_MSG.format(ts=datetime.now().strftime("%m-%d %H:%M"))
     if not git(["diff","--cached","--quiet"]):
         sys.exit(3)
-    if not git(["add", "-u"]):
+    from core_runtime import stage_args
+    if not git(stage_args()):
         sys.exit(3)
     if git(["diff","--cached","--quiet"]):
         print("No tracked changes")
