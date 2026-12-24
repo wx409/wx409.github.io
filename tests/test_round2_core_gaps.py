@@ -276,7 +276,8 @@ class RegistryExposureTests(unittest.TestCase):
         r = subprocess.run([sys.executable, "-X", "utf8", str(PB / "audit_pipeline.py")], cwd=str(ROOT),
                            capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
-        self.assertIn("deploy_all 步骤 140 个｜登记表 in_deploy 140 个", r.stdout)
+        # 2026-12-25 final P0: retired old E-drive generate_voice_page.py step removed from deploy_all/registry.
+        self.assertIn("deploy_all 步骤 139 个｜登记表 in_deploy 139 个", r.stdout)
         self.assertIn("bat 菜单 271 项｜分派 271 项", r.stdout)
         self.assertIn("计划任务 61 个｜登记表登记 61 个", r.stdout)
 

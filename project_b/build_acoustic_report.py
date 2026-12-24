@@ -127,6 +127,17 @@ def _build_approach_section():
 
 
 def main() -> int:
+    # P0 严格限用边界：acoustic-report.html 属已隔离旧声学页，不再生成旧读数全量报告/不改其 robots。
+    import sys as _sys
+    _here = str(Path(__file__).resolve().parent)
+    if _here not in _sys.path:
+        _sys.path.insert(0, _here)
+    import quarantine_legacy_acoustic_pages as _legacy
+    if OUT.name in _legacy.PAGES:
+        if (not OUT.exists()) or OUT.read_text(encoding="utf-8", errors="ignore") != _legacy.STUB.format():
+            _legacy.main()
+        print("build_acoustic_report: acoustic-report.html 属严格隔离旧声学页，跳过旧全量报告生成（保持 quarantine STUB）")
+        return 0
     alb = load("archive_vocal_albums.json")
     voc = load("archive_vocal.json")
     tour = load("archive_stage_tour.json")

@@ -29,8 +29,10 @@ HERE = Path(__file__).resolve().parent
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 import sitemap_policy  # noqa: E402
+import quarantine_legacy_acoustic_pages as legacy  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
+LEGACY_QUARANTINE = set(legacy.PAGES)
 
 NAV_START = "<!-- NAV_START -->"
 NAV_END = "<!-- NAV_END -->"
@@ -230,7 +232,8 @@ def apply_legacy_noindex(rel: str, html: str) -> str:
     2026-09-13 晚更正：这些页面**不占主导航位，但仍要被抓取与收录**（进 sitemap、提交 IndexNow），
     所以 robots 是 index,follow —— 不是 noindex。
     """
-    if rel not in ARCHIVE_PAGES:
+    # P0 严格限用：已隔离旧声学页（voice/vocal/stage/skill/acoustic-report 等）永远不得被改成 index,follow。
+    if rel in LEGACY_QUARANTINE or rel not in ARCHIVE_PAGES:
         return html
     m = _HEAD_RE.search(html)
     if not m:
@@ -292,6 +295,8 @@ def main() -> None:
     # 统一在这里落成 index, follow（完整档案页仍然对外可见、可被收录）。
     guarded = []
     for rel in sorted(ARCHIVE_PAGES):
+        if rel in LEGACY_QUARANTINE:
+            continue  # 已隔离旧声学页必须保持 quarantine STUB（noindex + 跳转），robots 守卫不得覆盖
         if any(p.relative_to(ROOT).as_posix() == rel for p in pages):
             continue                      # 已在上面按 NAV 流程处理
         p = ROOT / rel

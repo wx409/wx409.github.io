@@ -1,11 +1,12 @@
 {
- "generated_at": "2026-12-23 17:02:07",
+ "schema": "kb-vectors/v2",
+ "generated_at": "2026-12-25 05:02:28",
  "model": "BAAI/bge-small-zh-v1.5",
  "dim": 512,
  "quant": "int8 scale=127",
- "doc_count": 5802,
+ "doc_count": 5803,
  "topk": 8,
- "size_bytes": 2970624,
+ "size_bytes": 2971136,
  "types": {
   "album": 9,
   "city": 22,
@@ -16,7 +17,7 @@
   "person": 2,
   "qa": 110,
   "quote": 7,
-  "relation": 2244,
+  "relation": 2245,
   "show": 72,
   "song": 712,
   "tavern": 106,
@@ -25,5 +26,67 @@
   "voice_episode": 157,
   "voice_series": 18
  },
- "qa_review": "acoustic v1.0"
+ "qa_review": "acoustic v1.0",
+ "content_hash_algorithm": "sha256(text)",
+ "incremental_update": false,
+ "rebuild_reason": "explicit --rebuild",
+ "reused_vectors": 0,
+ "encoded_vectors": 5803,
+ "removed_docs": 0,
+ "model_fingerprint": {
+  "algorithm": "sha256-tree-v1",
+  "model": "BAAI/bge-small-zh-v1.5",
+  "snapshot_ref": "7999e1d3359715c523056ef9478215996d62a620",
+  "weights_sha256": "354763b9b1357bc9c44f62c6be2276321081ed2567773608c0d0785b61d5a026",
+  "pooling_sha256": "aaa8861589f80c961a03cc86c7eeaef7605c1676b9ab55329d33a304738769c6",
+  "components": {
+   "1_Pooling/config.json": "aaa8861589f80c961a03cc86c7eeaef7605c1676b9ab55329d33a304738769c6",
+   "config.json": "3853a7979202c348751b753e36f579c41d8da7d36af617d3d907e1fc9b441f2a",
+   "config_sentence_transformers.json": "940d5f50db195fa6e5e6a4f122c095f77880de259d74b14a65779ed48bdd7c56",
+   "model.safetensors": "354763b9b1357bc9c44f62c6be2276321081ed2567773608c0d0785b61d5a026",
+   "modules.json": "84e40c8e006c9b1d6c122e02cba9b02458120b5fb0c87b746c41e0207cf642cf",
+   "sentence_bert_config.json": "84e39fda68ccbff05bfa723ae9c0e70e23e2ec373b76e0f8c6e71af72a693cbf",
+   "special_tokens_map.json": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+   "tokenizer.json": "48cea5d44424912a6fd1ea647bf4fe50b55ab8b1e5879c3275f80e339e8fae26",
+   "tokenizer_config.json": "e6f3b96db926a37d4039995fbf5ad17de158dfb8f6343d607e4dbaad18d75f5a",
+   "vocab.txt": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c"
+  },
+  "digest": "600c5e762e2865a1afb146223632902b705464bcbe1bd52f2e612f399637a939"
+ },
+ "index_files_sha256_algorithm": "sha256",
+ "index_files": {
+  "docs.json": {
+   "sha256": "43483dd788e222d202e18d3bc006babc162cbe48c05ab63a1c288caf6bc4ec39",
+   "bytes": 967848
+  },
+  "doc_hashes.json": {
+   "sha256": "687f6eb5bc94101fe8d01721281d3c8aadd7b97ccad9e524971fd07fe8dafe65",
+   "bytes": 608821
+  },
+  "vectors.bin": {
+   "sha256": "b68b065d8c9d55f44482f69acbb30ba0d745fefe94ca6ee667abaf5395b5b70d",
+   "bytes": 2971136
+  },
+  "graph.json": {
+   "sha256": "c527acbe1cba5086bd991a69994a7cc658814eebe05c872aa9fd143732734d1c",
+   "bytes": 2041057
+  }
+ },
+ "validation": {
+  "doc_count": 5803,
+  "vector_rows": 5803,
+  "vector_dim": 512,
+  "vector_bytes": 2971136,
+  "doc_hashes_count": 5803,
+  "doc_hashes_match_docs": true,
+  "text_hashes_verified": true,
+  "id_order_sha256": "e662282b356c7427cd87b4e3a7adf23c0318ada5c30eeb739604164ec6240545",
+  "row_order_sha256": "e662282b356c7427cd87b4e3a7adf23c0318ada5c30eeb739604164ec6240545",
+  "row_order_verified": true,
+  "graph_nodes": 5803,
+  "graph_edges": 46424,
+  "graph_valid": true,
+  "index_file_count": 4,
+  "index_file_hashes_verified": true
+ }
 }

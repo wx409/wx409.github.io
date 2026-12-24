@@ -1780,9 +1780,7 @@
   },
   {
    "script": "generate_voice_page.py",
-   "in_deploy": true,
-   "deploy_desc": "声部·音域页 voice.html（读 data/archive_vocal.json）",
-   "critical": false,
+   "in_deploy": false,
    "menu": 239,
    "title": "[页面] 重建 voice 页（录音室音域）",
    "menu_label": "pg_voice",
@@ -3041,7 +3039,7 @@
   {
    "script": "refresh_voice_chain.py",
    "in_deploy": true,
-   "deploy_desc": "声学汇总刷新 + voice 动态块（每次重建 voice 后补）",
+   "deploy_desc": "声学汇总刷新（严格 quarantine：不向隔离旧页注入旧读数/不改 robots）",
    "critical": false,
    "path": "project_b/refresh_voice_chain.py"
   },

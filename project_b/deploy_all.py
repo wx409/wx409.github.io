@@ -95,8 +95,9 @@ STEPS = [
     (ROOT / "project_b" / "build_acoustic_report.py", "粉丝声学全量报告 acoustic-report.html（理论+实测+台账+图表+选曲，随数据自动刷新）", False),
     (ROOT / "project_b" / "build_cover_catalog.py", "曲目谱系 data/cover_catalog.json（293 首选曲行为：场次/首唱末唱/自有或翻唱/有无指数）", False),
     (ROOT / "project_b" / "build_cover_analysis.py", "翻唱价值分析 data/cover_analysis.json（选曲指纹/同曲多版本方差/音区适配/语言跨度/自有vs翻唱 DiD）", False),
-    (r"E:\wx\论文素材_王晰作传\基线口径\generate_voice_page.py", "声部·音域页 voice.html（读 data/archive_vocal.json）", False),
-    (ROOT / "project_b" / "refresh_voice_chain.py", "声学汇总刷新 + voice 动态块（每次重建 voice 后补）", False),
+    # 2026-12-25 P0：旧 E 盘 generate_voice_page.py（会重建旧 voice.html 读数页）已从自动发布链移除；
+    # 严格限用版只保留 acoustic-v1.html；voice.html 必须保持 quarantine STUB，绝不回灌旧读数/改 robots。
+    (ROOT / "project_b" / "refresh_voice_chain.py", "声学汇总刷新（严格 quarantine：不向隔离旧页注入旧读数/不改 robots）", False),
     (ROOT / "project_b" / "build_skill_page.py", "唱功实测页 skill.html（七维实测 + 今日唱功卡片）", False),
     (ROOT / "project_b" / "build_vocal_longtable.py", "声学统一长表 + 复核台账（4 套 JSON / 3 处复核状态 归一）", False),
     (ROOT / "project_b" / "apply_sub_b1_marks.py", "低音带/58.2 标记回填（长表重建后；幂等）", False),

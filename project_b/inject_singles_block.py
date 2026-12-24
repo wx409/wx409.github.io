@@ -11,12 +11,17 @@ from __future__ import annotations
 import html
 import json
 import re
+import sys
 from pathlib import Path
 
-ROOT = Path(r"D:\wx409.github.io")
+ROOT = Path(__file__).resolve().parent.parent
 PAGE = ROOT / "voice.html"
 DATA = ROOT / "data" / "vocal_singles.json"
 MARK = "<!-- singles-supplement -->"
+HERE = Path(__file__).resolve().parent
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+import quarantine_legacy_acoustic_pages as legacy  # noqa: E402
 
 LABEL = {"verified": "算法复核（待人耳）", "corrected": "已修正（算法）",
          "pending": "待核", "voided": "已否决（人耳）"}
@@ -69,6 +74,12 @@ def main() -> int:
         print("voice.html 不存在")
         return 1
     s = PAGE.read_text(encoding="utf-8")
+    # P0：严格限用版上线后 voice.html 属于已隔离旧声学页，绝不再注入旧单曲实测读数。
+    if "voice.html" in legacy.PAGES or 'http-equiv="refresh"' in s[:1500] or "acoustic-v1.html" in s[:1500]:
+        if s != legacy.STUB.format():
+            legacy.main()
+        print("voice.html 属严格隔离旧声学页（quarantine STUB），跳过单曲补充实测注入")
+        return 0
     if MARK in s:
         s = re.sub(re.escape(MARK) + r".*?</section>\s*", "", s, flags=re.S)
     anchor = "</main>" if "</main>" in s else "</body>"

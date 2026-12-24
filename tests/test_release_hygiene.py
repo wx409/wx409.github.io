@@ -152,8 +152,12 @@ def main():
             if wj is not None:
                 wk = {k for k in json_keys(wj) if SENS_KEY.search(k)}
                 bk = {k for k in json_keys(bj) if SENS_KEY.search(k)} if bj is not None else set()
-                if wk - bk:
-                    json_new.append({"file": rel, "new_sensitive_keys": sorted(wk - bk)[:10]})
+                # Public model fingerprint component filenames (tokenizer.json etc.) are SHA-256
+                # provenance keys, not credentials/tokens; only allow this exact public prefix.
+                benign_model_components = (rel == "data/kb/semantic/manifest.json")
+                new_keys = sorted(k for k in (wk - bk) if not (benign_model_components and k.startswith("model_fingerprint.components.")))
+                if new_keys:
+                    json_new.append({"file": rel, "new_sensitive_keys": new_keys[:10]})
 
     expected_text = sorted(p for p in changed if Path(p).suffix.lower() in TEXT_EXTS)
     chk("all changed HTML/JSON/JS/XML/TXT scanned", bool(expected_text) and sorted(text_files) == expected_text, f"changed={len(changed)} text_scanned={len(text_files)}")

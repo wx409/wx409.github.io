@@ -16,6 +16,7 @@ from urllib.parse import quote, unquote
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import sitemap_policy  # noqa: E402
+import quarantine_legacy_acoustic_pages as legacy  # noqa: E402
 SITE = "https://wx409.github.io/"
 SM = ROOT / "sitemap.xml"
 SKIP = {"404.html", "weibo-oauth-callback.html", "social_wall.html"}  # 后两个是嵌入片段，无 <head>
@@ -39,6 +40,9 @@ def candidates():
     for p in ROOT.glob("*.html"):
         if p.name in SKIP or p.name.startswith(("_", "live_template")):
             continue
+        # P0 严格限用：已隔离旧声学页永不补 meta/canonical/进 sitemap，也不改其 robots/跳转骨架。
+        if p.name in legacy.PAGES:
+            continue
         # Google Search Console 验证文件后缀为 .html，但内容不是 HTML 页面
         if p.name.startswith("google"):
             try:
@@ -49,7 +53,8 @@ def candidates():
         ps.append(p)
     for d in DIRS:
         ps += [p for p in (ROOT / d).rglob("*.html")
-               if not p.name.startswith("_") and "rendered" not in p.parts]  # rendered = 卡片片段
+               if not p.name.startswith("_") and "rendered" not in p.parts
+               and p.relative_to(ROOT).as_posix() not in legacy.PAGES]  # rendered = 卡片片段
     return sorted(ps)
 
 
@@ -81,6 +86,8 @@ def read(p):
 
 
 def write(p, t):
+    if Path(p).name in legacy.PAGES:
+        return
     with open(p, "w", encoding="utf-8", newline="") as f:
         f.write(t)
 
@@ -175,6 +182,13 @@ def desc_issue(h):
 
 
 def fix_meta(p, t):
+    # P0：即使被直接调用，也不得改已隔离旧声学页的 meta/robots/跳转骨架。
+    try:
+        rel = Path(p).resolve().relative_to(ROOT.resolve()).as_posix()
+    except Exception:
+        rel = Path(p).name
+    if Path(p).name in legacy.PAGES or rel in legacy.PAGES:
+        return t
     h, i = head(t)
     if i < 0:
         return t
