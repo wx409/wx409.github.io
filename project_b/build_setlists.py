@@ -10,7 +10,7 @@ from pathlib import Path
 
 import pandas as pd
 
-ROOT = Path(r"D:\wx409.github.io")
+ROOT = Path(__file__).resolve().parent.parent
 LONG_TABLE = r"E:\wx\index_records\历次巡演歌单\王晰巡演歌单长表_单一事实源.xlsx"
 SUPPLEMENT_DIR = r"E:\wx\巡演歌单\补全版本"
 CITIES_JSON = ROOT / "data" / "cities.json"
@@ -167,6 +167,19 @@ def main():
         "show_count": len(setlists),
         "setlists": {k: setlists[k] for k in sorted(setlists)},
     }
+    # 已核场次元数据覆盖（场馆/签唱会类别/主题），确保长表重建后不丢；不改场次数与曲目。
+    try:
+        ovp = ROOT / "data" / "confirmed_show_overrides.json"
+        if ovp.exists():
+            ovd = json.loads(ovp.read_text(encoding="utf-8"))
+            for dstr, rec in (ovd.get("shows") or {}).items():
+                if dstr in setlists:
+                    for k in ("tour", "theme", "venue", "city", "scene"):
+                        if k in rec:
+                            setlists[dstr][k] = rec[k]
+            out["setlists"] = {k: setlists[k] for k in sorted(setlists)}
+    except Exception as e:
+        print(f"  [override] confirmed_show_overrides 读取失败: {e}")
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
 
     # 6. 统计

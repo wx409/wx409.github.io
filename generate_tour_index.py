@@ -22,6 +22,15 @@ import pandas as pd
 
 from update_index_table import build_effect_cell, load_effects
 
+# 持久化已核场次元数据（2025-05-01 上海签唱会）：紧跟 E 盘城市生成器之后修正
+# cities/map 并清理大屏重复活动效应；节点下游（entity/KB/setlists/guides）读取修正结果。
+sys.path.insert(0, str(Path(__file__).resolve().parent / "project_b"))
+try:
+    from apply_confirmed_show_overrides import apply_all as _apply_confirmed_overrides
+    _apply_confirmed_overrides(Path(__file__).resolve().parent)
+except Exception as _e:
+    print(f"[WARN] confirmed show overrides 未应用: {_e}")
+
 ROOT = Path(__file__).resolve().parent
 DEFAULT_SETLIST = r"E:\wx\index_records\历次巡演歌单\王晰巡演歌单长表_单一事实源.xlsx"
 

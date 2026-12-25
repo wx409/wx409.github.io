@@ -1,0 +1,33 @@
+{
+ "schema": "confirmed-show-overrides/v1",
+ "generated_at": "2026-12-25",
+ "note": "已核场次元数据覆盖（由 Dot/编辑根据权威公开来源确认）；源表仍以王晰演出活动.xlsx与巡演歌单长表为准，不改66/59/5/2/22。",
+ "sources": [
+  "https://www.meet-in-shanghai.net/cn/news/i-dont-know-if-i-dont-see-it-it-turns-out-that-there-are-so-many-good-shows-during-the-long-holidayhappy-tour-shanghai-may-day-855033/",
+  "https://sh.bendibao.com/tour/202547/296188_5.shtm",
+  "https://www.bilibili.com/video/BV1YjYLzYEnC/"
+ ],
+ "shows": {
+  "2025-05-01": {
+   "city": "上海",
+   "scene": "上海",
+   "tour": "签唱会",
+   "theme": "《不说》",
+   "venue": "上海艺海剧院",
+   "title": "王晰《不说》上海签唱会",
+   "start_time": "19:30",
+   "venue_detail": "上海艺海剧院大剧场",
+   "timeline_type": "career",
+   "timeline_source": "上海市文旅推广网《乐游上海·五一》；上海本地宝；同场B站 BV1YjYLzYEnC",
+   "lifecycle_id": "王晰《不说》上海签唱会-2025-05-01",
+   "organizer": "乐华娱乐",
+   "note": "王晰《不说》上海签唱会（非个人巡回）。上海市文旅推广网《乐游上海·五一》记 5月1日《不说》上海签唱会、艺海剧院；上海本地宝记 19:30、艺海剧院大剧场；同场B站 BV1YjYLzYEnC 题名/描述与巡演歌单长表 2025-05-01 六首签唱会歌单互证。来源：https://www.meet-in-shanghai.net/cn/news/i-dont-know-if-i-dont-see-it-it-turns-out-that-there-are-so-many-good-shows-during-the-long-holidayhappy-tour-shanghai-may-day-855033/；https://sh.bendibao.com/tour/202547/296188_5.shtm；https://www.bilibili.com/video/BV1YjYLzYEnC/",
+   "source_url": "https://www.meet-in-shanghai.net/cn/news/i-dont-know-if-i-dont-see-it-it-turns-out-that-there-are-so-many-good-shows-during-the-long-holidayhappy-tour-shanghai-may-day-855033/",
+   "effect": {
+    "total_uplift": -6.8,
+    "setlist_uplift": 0.4,
+    "radiance_uplift": -9.4
+   }
+  }
+ }
+}

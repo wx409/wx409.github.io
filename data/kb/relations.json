@@ -11222,9 +11222,9 @@
  },
  {
   "source": "show:2025-05-01-shanghai",
-  "type": "part_of",
-  "target": "tour:其他",
-  "context": "",
+  "type": "held_at",
+  "target": "venue:上海艺海剧院",
+  "context": "2025-05-01",
   "source_ref": "cities.json"
  },
  {

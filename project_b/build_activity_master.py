@@ -18,6 +18,7 @@ data/activity_master.json ＋ E:\\wx\\论文素材_王晰作传\\活动总表_�
 from __future__ import annotations
 
 import json
+import os
 import re
 import sys
 from collections import Counter, defaultdict
@@ -121,6 +122,8 @@ def main() -> int:
         if pd.isna(d):
             continue
         _note = str(r.get("备注") or "").strip()
+        # 公开 JSON 不带本机相对/私有细分表路径（历史备注里残留的 data\\show_setlists\\...）。
+        _note = re.sub(r"data[\\/]+show_setlists[\\/]+[^\s，。；]+", "本地细分表", _note)
         _status = "已核对（百科）"
         # 长表里若显式标注「来源：…」（冒号式，票务页/微博等新增条目），出处按标注显示
         _src = re.search(r"来源[:：]\s*([^；;｜]{2,40})", _note)
@@ -224,7 +227,8 @@ def main() -> int:
           "- ② 微博核对版含「佐证原文」与状态（疑似长表缺失/歌单差异/基本一致）",
           "- ② 作者自述**粗糙且有错误、不含最新活动（《沉响与长歌》）** → 本表保留 status 字段以便复核",
           "- 曲目经 canon() 归一；同名不同歌的情况仍可能合并（待核）", ""]
-    OUT_MD.write_text("\n".join(L), encoding="utf-8")
+    if os.environ.get("WX409_SKIP_EXTERNAL_WRITES") != "1":
+        OUT_MD.write_text("\n".join(L), encoding="utf-8")
 
     print(f"合并事件 {len(uniq)}｜带曲目 {len(with_songs)}｜日期 {uniq[0]['date']} → {uniq[-1]['date']}")
     print("按类型:", payload["by_kind"])

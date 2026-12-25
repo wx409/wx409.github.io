@@ -2,7 +2,7 @@
  "schema": "vnext-build-manifest/1",
  "ok": true,
  "mode": "production",
- "data_updated": "2026-12-24 22:05",
+ "data_updated": "2026-12-25 08:25",
  "counts": {
   "shows_all": 66,
   "tour": 59,
@@ -92,7 +92,7 @@
   {
    "path": "index.html",
    "bytes": 21265,
-   "sha256": "a8f7fb6f41f07f83d9f0e7d4e07eb4917a9a670261f2ff6c893c0c3aa36d2d30"
+   "sha256": "cb3592e8e3732a62288515a5252e09a060da1944b627296254865701ae4d3391"
   },
   {
    "path": "vnext/assets/vnext.css",
@@ -106,8 +106,8 @@
   },
   {
    "path": "vnext/data/vnext_data.js",
-   "bytes": 382378,
-   "sha256": "74ee5246066ad19f9dc3526d9d06fa589a3d89e157b02e65ee60968eec2d096f"
+   "bytes": 382587,
+   "sha256": "80f9bcf312637cd290de0a34962c10afeee423e4e1755ed65d54c7871dd7163f"
   },
   {
    "path": "vnext/data/topics_search.js",
@@ -132,7 +132,7 @@
   {
    "path": "llms.txt",
    "bytes": 15030,
-   "sha256": "b9c8d0442cba1a131691bffc211c1b3adaa660e30202272e382f033b3f625516"
+   "sha256": "b93010259826d2ecffb721e3134e688d37ecc9c72ce8642e50f5c3f3002a8e85"
   },
   {
    "path": "legacy-home.html",

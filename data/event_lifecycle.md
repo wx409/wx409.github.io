@@ -23,9 +23,9 @@
 |---|---|---|---|---|---|---|---|---|
 | 开演 | 2026-10-26 | 403 | 408 | 362 | 341 | 370 | — | 已开演核实 |
 
-## 王晰个人巡回音乐会 上海站
+## 王晰《不说》上海签唱会
 - 主办：乐华娱乐｜地点：上海艺海剧院｜演出日期：2025-05-01
-- 说明：来源：王晰个人巡回音乐会微博（uid 7091660310）
+- 说明：王晰《不说》上海签唱会（非个人巡回）。上海市文旅推广网《乐游上海·五一》记 5月1日《不说》上海签唱会、艺海剧院；上海本地宝记 19:30、艺海剧院大剧场；同场B站 BV1YjYLzYEnC 题名/描述与巡演歌单长表 2025-05-01 六首签唱会歌单互证。来源：https://www.meet-in-shanghai.net/cn/news/i-dont-know-if-i-dont-see-it-it-turns-out-that-there-are-so-many-good-shows-during-the-long-holidayhappy-tour-shanghai-may-day-855033/；https://sh.bendibao.com/tour/202547/296188_5.shtm；https://www.bilibili.com/video/BV1YjYLzYEnC/
 
 | 里程碑 | 日期 | 前7日均 | 前3日均 | 当日 | 后3日均 | 后7日均 | 后7日vs前7日 | 来源 |
 |---|---|---|---|---|---|---|---|---|
