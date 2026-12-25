@@ -15,7 +15,7 @@ try:
 except Exception:
     pass
 
-SITE = Path(r"D:\wx409.github.io")
+SITE = Path(__file__).resolve().parent.parent
 D = SITE / "data"
 SER = D / "share" / "series.json"
 REND = D / "share" / "rendered"
@@ -40,10 +40,18 @@ def card_html(cid: str) -> str:
 
 
 def main() -> int:
+    import quarantine_legacy_acoustic_pages as legacy
+    if any(legacy.is_quarantined_path(SITE / f"series-{s['id']}.html", SITE) for s in SERIES):
+        print("[skip] 系列页含已隔离旧声学页；源头跳过旧系列页生成（非目标页面不改）")
+        return 0
     SER.parent.mkdir(parents=True, exist_ok=True)
     SER.write_text(json.dumps({"series": SERIES}, ensure_ascii=False, indent=1), encoding="utf-8")
     pages = []
     for i, s in enumerate(SERIES):
+        out = SITE / f"series-{s['id']}.html"
+        if legacy.is_quarantined_path(out, SITE):
+            print("[skip] 已隔离旧声学系列页：", out.name)
+            continue
         prev = SERIES[i - 1] if i > 0 else None
         nxt = SERIES[i + 1] if i + 1 < len(SERIES) else None
         nav = []
@@ -72,7 +80,6 @@ def main() -> int:
             H.append(f'<li><a href="series-{t["id"]}.html">{html.escape(t["title"])}</a>{mark}</li>')
         H.append('</ul><div class="nav">' + (nav[0] if nav else "") + " " + (nav[1] if len(nav) > 1 else "") + "</div>")
         H.append('<p class="meta"><a href="stories.html">场次故事</a>｜<a href="../share/index.html">素材与引用</a></p></body></html>')
-        out = SITE / f"series-{s['id']}.html"
         out.write_text("\n".join(H), encoding="utf-8")
         pages.append(out.name)
         print("[ok]", out.name)

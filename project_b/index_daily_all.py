@@ -18,14 +18,15 @@
 """
 from __future__ import annotations
 
+import os
 import subprocess
 import sys
 from datetime import datetime
 from pathlib import Path
 
-ROOT = Path(r"D:\wx409.github.io")
+ROOT = Path(__file__).resolve().parent.parent
 PY = sys.executable
-BASELINE = Path(r"E:\wx\论文素材_王晰作传\基线口径")
+BASELINE = Path(os.environ.get("WX409_BASELINE_DIR") or r"E:\wx\论文素材_王晰作传\基线口径")
 LOG_INDEX = ROOT / "temp" / "index_daily.log"
 LOG_ANALYSIS = ROOT / "temp" / "analysis_daily.log"
 

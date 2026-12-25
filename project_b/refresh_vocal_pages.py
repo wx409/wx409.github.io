@@ -97,6 +97,8 @@ def run(script: Path, desc: str) -> bool:
 
 
 def main() -> int:
+    print("旧声学汇总自动重算已停用：严格 v1.0 仅保留 acoustic-v1.html 与现有只读数据；不调用外部音域脚本、不改历史归档。")
+    return 0
     ap = argparse.ArgumentParser()
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--check", action="store_true")

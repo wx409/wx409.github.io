@@ -222,23 +222,32 @@ def public_copy(payload):
     safe["note"] = "只保留语言材料。声学数据限用范围见 data/acoustic_usable_v1.json。"
     return safe
 
-OUT_JS.parent.mkdir(parents=True, exist_ok=True)
-OUT_JS.write_text(json.dumps(public_copy(res), ensure_ascii=False, indent=1), encoding="utf-8")
+# One current-use allowlist for BOTH outputs. Historical acoustic aggregates are
+# not eligible for publication or local biography/social copy after the 2026-12-20 review.
+current = public_copy(res)
+current_conclusions = current["conclusions"]
+current_keys = {c["key"] for c in current_conclusions}
+current_issues = [i for i in issues if i["key"] in current_keys]
+current["banned_scan"] = {"banned": list(BANNED), "issues": current_issues}
 
-L = ["# 结论成品 v1（结论 ＋ 三种可发文案 ＋ 出处 ＋ 禁忌）", "",
-     f"> 生成日期 {date.today().isoformat()}｜共 {len(CONC)} 条结论｜数字全部由 `project_b/build_conclusion_copy.py` 现算。",
+OUT_JS.parent.mkdir(parents=True, exist_ok=True)
+OUT_JS.write_text(json.dumps(current, ensure_ascii=False, indent=1), encoding="utf-8")
+
+L = ["# 结论成品 v1（严格限用 · 语言材料）", "",
+     f"> 生成日期 {date.today().isoformat()}｜当前可用结论 {len(current_conclusions)} 条｜与网站 JSON 使用同一许可清单。",
+     "> 2026-12-20 旧声学极值及聚合结果已暂停现行引用。旧研究只作历史对照，不得作为小传、社媒或发布文案。",
+     "> 声学候选及限制见 data/acoustic_usable_v1.json；本文件不生成声学宣传文案。",
      "> 平台机制表述一律「经验性认知（非官方）」；文案内不出现评价词与感叹号。", ""]
-for i, c in enumerate(CONC, 1):
+for i, c in enumerate(current_conclusions, 1):
     L += [f"## {i}. {c['title']}", "", f"**结论**：{c['conclusion']}", "",
           f"**证据**：`{c['evidence']}`", "", f"**禁忌**：{c['taboos']}", ""]
     for fmt in ("传记体", "小红书", "微博", "抖音"):
         L += [f"**{fmt}**", "", "```", c["copy"][fmt], "```", ""]
     L += [f"目标人群：{c['audience'] or '—'}", "", "---", ""]
-L += [f"**禁词自检**：{'通过（0 命中）' if not issues else '命中 ' + str(issues)}", ""]
+L += [f"**禁词自检**：{'通过（0 命中）' if not current_issues else '命中 ' + str(current_issues)}", ""]
+OUT_MD.parent.mkdir(parents=True, exist_ok=True)
 OUT_MD.write_text("\n".join(L), encoding="utf-8")
 
-print(f"[ok] {OUT_JS.name}｜结论 {len(CONC)} 条｜禁词命中 {len(issues)}")
-print(f"[ok] {OUT_MD.name}")
-print(f"facts: songs={F['n_songs']} below={F['n_below']} low={F['low_note']}{F['low_hz']} long={F['long_s']}s "
-      f"vib={F['vib_spread']} cn_n={F['cn_n']} short={F['short_pct']}%")
-sys.exit(1 if issues else 0)
+print(f"[ok] {OUT_JS.name}｜现行结论 {len(current_conclusions)} 条｜禁词命中 {len(current_issues)}")
+print(f"[ok] {OUT_MD.name}｜同一许可清单；未生成旧声学文案")
+sys.exit(1 if current_issues else 0)

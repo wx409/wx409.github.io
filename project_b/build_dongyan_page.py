@@ -20,6 +20,7 @@ D = ROOT / "data"
 OUT = ROOT / "dongyan.html"
 URL = "https://wx409.github.io/dongyan.html"
 TODAY = date.today().isoformat()
+CHENXIANG_ID = "chenxiang-yu-changge-2026"
 CSS = ("body{font-family:-apple-system,'Segoe UI','Microsoft YaHei',sans-serif;max-width:960px;margin:0 auto;"
        "padding:24px 18px 60px;line-height:1.75;color:#222}h1{font-size:1.7rem;margin:.2em 0 .6em}"
        "h2{font-size:1.25rem;margin:2em 0 .5em;padding-bottom:.25em;border-bottom:2px solid #a8323d}"
@@ -97,9 +98,37 @@ def esc(s) -> str:
     return (str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;"))
 
 
+def conversion_rows_for_project(project: dict, root: Path = ROOT) -> list[dict]:
+    """节目编号→实际歌曲换算式只属于《沉响与长歌》（精确 project id 门控）。
+
+    其他项目（《草原之夜》《长城长》，以及任何名称/字段相近的负例 fixture）
+    一律返回空，绝不把沉响的 23/28/29 等数字串到别的卡片。
+    """
+    if not isinstance(project, dict) or project.get("id") != CHENXIANG_ID:
+        return []
+    rows = []
+    for f in sorted((root / "data" / "show_setlists").glob("*.json")):
+        try:
+            j = json.loads(f.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        if "沉响" not in str((j.get("show") or {}).get("name", "")):
+            continue
+        rows.append({
+            "date": (j.get("show") or {}).get("date", f.stem),
+            "primary": j.get("songs_count_primary") or j.get("segments_no"),
+            "total": j.get("songs_count_total"),
+            "with_encore": j.get("songs_count_total_with_encore"),
+            "conversion": j.get("songs_count_conversion", ""),
+        })
+    rows.sort(key=lambda x: x["date"])
+    return rows
+
+
 parts: list[str] = []
 jsonld_events = []
 for p in proj.get("projects", []):
+    is_chenxiang = isinstance(p, dict) and p.get("id") == CHENXIANG_ID
     conv = ""
     sh = shows_for(p["match"])
     sg = songs_for(p["match"])
@@ -114,46 +143,47 @@ for p in proj.get("projects", []):
     parts.append('<h2>%s<span class="badge">%s</span></h2>' % (esc(p["title"]), esc(p.get("kind", ""))))
     # ★ 2026-10-14：曲目口径改为**两栏并列**（节目编号 23｜实际歌曲 N，换算式同列），
     #   数字从 data/show_setlists/*.json 现算，禁手写。
-    conv = ""
-    try:
-        import json as _json
-        _rows = []
-        for f in sorted((ROOT / "data" / "show_setlists").glob("*.json")):
-            j = _json.loads(f.read_text(encoding="utf-8"))
-            if "沉响" not in str((j.get("show") or {}).get("name", "")):
-                continue
-            _rows.append({
-                "date": (j.get("show") or {}).get("date", f.stem),
-                "primary": j.get("songs_count_primary") or j.get("segments_no"),
-                "total": j.get("songs_count_total"),
-                "with_encore": j.get("songs_count_total_with_encore"),
-                "conversion": j.get("songs_count_conversion", ""),
-            })
-        _rows.sort(key=lambda x: x["date"])
-        if _rows:
-            bits = []
-            for r in _rows:
-                n = r["with_encore"] or r["total"]
-                bits.append(f"{r['date']}：节目编号 <b>{r['primary']}</b>｜实际歌曲 <b>{n}</b> 首")
-            conv = ("；".join(bits)
-                    + "。换算式：" + (_rows[-1].get("conversion") or "")
-                    + "（旧文「19 段 / 26 曲」为早期口径，今以本行为准）")
-    except Exception as e:
-        conv = f"（口径读取失败：{e}）"
-    song_cell = "暂无曲目数据（歌舞剧以现场为准）" if not sg else (conv or ("共 <b>%d</b> 首（按长表去重）" % len(sg)))
+    if is_chenxiang:
+        try:
+            _rows = conversion_rows_for_project(p)
+            if _rows:
+                bits = []
+                for r in _rows:
+                    n = r["with_encore"] or r["total"]
+                    bits.append(f"{r['date']}：节目编号 <b>{r['primary']}</b>｜实际歌曲 <b>{n}</b> 首")
+                conv = ("；".join(bits)
+                        + "。换算式：" + (_rows[-1].get("conversion") or "")
+                        + "（旧文「19 段 / 26 曲」为早期口径，今以本行为准）")
+        except Exception as e:
+            conv = f"（口径读取失败：{e}）"
+    if not sg:
+        song_cell = "暂无曲目数据（歌舞剧以现场为准）"
+    elif is_chenxiang:
+        song_cell = conv or ("共 <b>%d</b> 首（按长表去重）" % len(sg))
+    else:
+        # 非沉响项目：只列已登记线索，不冒称完整场次歌单，更不借用沉响的换算式。
+        song_cell = "待核：仅登记曲目线索 <b>%d</b> 条，非完整场次歌单（以现场为准）" % len(sg)
+    _date_part = "（%s）" % esc(span) if span else ""
+    _city_part = "，覆盖 %s" % "、".join(cities) if cities else ""
+    if p.get("id") == "caoyuan-zhiye-2026":
+        count_html = ("公开演出表登记 <b>%d</b> 场%s%s；王晰个人出演场次范围待核（不推断其出演全部场次）"
+                      % (len(sh), _date_part, _city_part))
+    else:
+        count_html = "共 <b>%d</b> 场%s%s" % (len(sh), _date_part, _city_part)
     parts.append('<table><tr><th>王晰的角色</th><td><span class="badge role">%s</span></td></tr>'
                  '<tr><th>主要场馆</th><td>%s</td></tr>'
-                 '<tr><th>场次</th><td>共 <b>%d</b> 场%s%s</td></tr>'
+                 '<tr><th>场次</th><td>%s</td></tr>'
                  '<tr><th>曲目</th><td>%s</td></tr></table>'
-                 % (esc(p.get("role", "")), esc(p.get("venue", "")), len(sh),
-                    "（%s）" % esc(span) if span else "",
-                    "，覆盖 %s" % "、".join(cities) if cities else "",
-                    song_cell))
+                 % (esc(p.get("role", "")), esc(p.get("venue", "")), count_html, song_cell))
     parts.append('<p class="lead">%s</p>' % esc(p.get("summary", "")))
     facts = list(p.get("facts") or [])
     if sh:
-        facts = ["共 %d 场（%s，%s），场次由 `data/activity_master.json` 派生、非手写"
-                 % (len(sh), span, "、".join(cities))] + facts
+        if p.get("id") == "caoyuan-zhiye-2026":
+            facts = ["公开演出表登记 %d 场（%s，%s），场次由 `data/activity_master.json` 派生、非手写；王晰个人出演场次范围待核，不推断其出演全部场次"
+                     % (len(sh), span, "、".join(cities))] + facts
+        else:
+            facts = ["共 %d 场（%s，%s），场次由 `data/activity_master.json` 派生、非手写"
+                     % (len(sh), span, "、".join(cities))] + facts
     if facts:
         parts.append("<h3>可引用要点</h3><ul>%s</ul>"
                      % "".join("<li>%s</li>" % esc(f) for f in facts))
@@ -163,7 +193,8 @@ for p in proj.get("projects", []):
                                % (esc(c["role"]), esc(c["name"]), esc(c["highlight"]), esc(c["source"]))
                                for c in p["credits"]))
     if sg:
-        parts.append("<h3>曲目（首场全场）</h3><p>%s</p>" % "".join('<span class="tag">%s</span>' % esc(s) for s in sg))
+        heading = "曲目（首场全场）" if is_chenxiang else "已登记曲目线索（非完整场次歌单）"
+        parts.append("<h3>%s</h3><p>%s</p>" % (heading, "".join('<span class="tag">%s</span>' % esc(s) for s in sg)))
     nts = nights_for(p.get("match", ""))
     if nts:
         night_rows = []

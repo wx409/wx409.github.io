@@ -78,6 +78,18 @@ def main():
 
     # 幂等：清掉上一轮本脚本注入的
     before_e, before_f, before_r = len(ents), len(facts), len(rels)
+    # 稳定 ID：保留既有 voice 事实 ID（按语义键复用），不重排非 voice 事实 ID。
+    old_voice_ids = {}
+    for f in facts:
+        if f.get('source') == MARK and f.get('id'):
+            key = (str(f.get('subject', '')), str(f.get('property', '')), str(f.get('value', '')), str(f.get('valid_from', '')))
+            old_voice_ids.setdefault(key, []).append(f['id'])
+    existing_ids = {f.get('id') for f in facts if f.get('source') != MARK and f.get('id')}
+    _next_num = 1
+    for _id in existing_ids:
+        m = re.match(r'^f(\d+)$', str(_id))
+        if m:
+            _next_num = max(_next_num, int(m.group(1)) + 1)
     for k in [k for k, v in ents.items() if isinstance(v, dict) and v.get('src') == MARK]:
         del ents[k]
     facts = [f for f in facts if f.get('source') != MARK]
@@ -94,8 +106,14 @@ def main():
         return eid
 
     def fact(subject, prop, value, valid_from='', source_url='', conf=0.9):
-        nonlocal added_f
-        facts.append({'id': 'vf%04d' % (len(facts) + 1), 'subject': subject, 'property': prop,
+        nonlocal added_f, _next_num
+        key = (str(subject), str(prop), str(value), str(valid_from))
+        reused = old_voice_ids.get(key) or []
+        rid = reused.pop(0) if reused else None
+        if not rid:
+            rid = 'f%04d' % _next_num
+            _next_num += 1
+        facts.append({'id': rid, 'subject': subject, 'property': prop,
                       'value': value, 'valid_from': valid_from, 'valid_to': '',
                       'source': MARK, 'source_url': source_url,
                       'source_type': '站内数据·声音素材转写', 'confidence': conf})
@@ -178,9 +196,7 @@ def main():
             fact('person:wangxi', 'voice_corpus_themes',
                  ' > '.join('%s(%s字)' % (k, v) for k, v in list(th.items())[:6]))
 
-    # 重排 facts id 与 manifest
-    for i, f in enumerate(facts, 1):
-        f['id'] = 'f%04d' % i
+    # 保留既有稳定 ID（voice 事实按语义键复用）；不做全表重排。
     # 写回 entities 时保留外壳（generated_at / entity_count / entities）
     ent_doc['generated_at'] = datetime.now().strftime('%Y-%m-%d %H:%M')
     ent_doc['entity_count'] = len(ents)

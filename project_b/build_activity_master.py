@@ -31,7 +31,7 @@ SITE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(SITE / "project_b"))
 from song_names import canon  # noqa: E402
 
-A = r"E:\wx\index_records\王晰演出活动.xlsx"
+A = os.environ.get("WX409_ACTIVITY_XLSX") or r"E:\wx\index_records\王晰演出活动.xlsx"
 B = r"E:\wx\index_records\长表已核对_20260903.xlsx"
 OUT_JSON = SITE / "data" / "activity_master.json"
 OUT_MD = Path(r"E:\wx\论文素材_王晰作传\活动总表_合并版.md")
@@ -170,6 +170,14 @@ def main() -> int:
 
     for r in rows:
         r["kind"] = classify(f"{r['title']} {r['note']}")
+    # CAREER-001..005 持久覆盖：以已核底账行替换目标行（raw_* 保留原始记录；不改 E）。
+    try:
+        from career_errata_persistence import apply_activity_overrides, ErrataPersistenceError
+        _n_ov = apply_activity_overrides(rows)
+        print(f"CAREER 已核活动行覆盖: {_n_ov} 行")
+    except Exception as _e:
+        print(f"[FAIL-CLOSED] CAREER 活动覆盖失败: {_e}")
+        raise SystemExit(2)
     # 去重（同日期+同标题前 12 字）
     seen, uniq = set(), []
     for r in rows:

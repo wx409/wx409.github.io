@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T23:35:07",
+ "generated_at": "2026-12-25T11:05:21",
  "n_events": 469,
- "n_with_songs": 238,
+ "n_with_songs": 236,
  "by_source": {
   "百科版": 214,
   "微博核对版": 255
@@ -10,8 +10,10 @@
   "综艺/电视": 55,
   "晚会/典礼": 84,
   "其他": 43,
-  "巡演/音乐会": 285,
-  "音乐剧/话剧": 2
+  "巡演/音乐会": 284,
+  "待核": 1,
+  "音乐剧/话剧": 1,
+  "拼盘演唱会": 1
  },
  "by_year": {
   "2008": 2,
@@ -113,7 +115,6 @@
   "偏偏": 2,
   "迷雾": 2,
   "不需要结果": 2,
-  "镜中的自己": 2,
   "金风玉露": 2,
   "无尽的夜里": 2,
   "住口": 2,
@@ -178,7 +179,6 @@
   "合唱我爱这蓝色的海洋": 1,
   "兵说": 1,
   "半夏的纪念（主题曲）": 1,
-  "迈腾先生": 1,
   "人都有老的时候（首支MV）": 1,
   "最美的中国（与玖月奇迹）": 1,
   "人都有老的时候": 1,
@@ -324,6 +324,7 @@
   "囚鸟": 1,
   "爱情转移": 1,
   "朋友再见": 1,
+  "镜中的自己": 1,
   "10.19北京世纪剧院返场": 1,
   "10月4日开票。": 1,
   "你怎么舍得我难过": 1,
@@ -998,15 +999,20 @@
   },
   {
    "date": "2016-07-28",
-   "title": "音乐剧《迈腾先生》（首触音乐剧/百老汇）",
+   "title": "“M先生/迈腾先生”相关线索（角色、剧目、地点均待核；保留原表记录）",
    "city": "—",
-   "note": "来源=百度百科",
-   "songs": [
+   "note": "原表记录：音乐剧《迈腾先生》（首触音乐剧/百老汇）；来源=百度百科。第二批勘误 CAREER-004：2016 此项暂待核；不把“M先生/迈腾先生”当作歌曲、剧目或地点事实，不称首触或首次、不称饰演某角或百老汇触电。原始记录保留在 raw_title/raw_songs。证据线索：https://www.xgccm.com/star/detail/3180",
+   "songs": [],
+   "source": "百科版",
+   "status": "待核（原表记录保留：2016-07-28；角色/剧目/地点均待核）",
+   "kind": "待核",
+   "raw_title": "音乐剧《迈腾先生》（首触音乐剧/百老汇）",
+   "raw_songs": [
     "迈腾先生"
    ],
-   "source": "百科版",
-   "status": "已核对（百科）",
-   "kind": "音乐剧/话剧"
+   "verification_status": "pending_original",
+   "raw_date": "2016-07-28",
+   "date_precision": "day_unverified"
   },
   {
    "date": "2016-08-09",
@@ -4465,16 +4471,24 @@
    "kind": "巡演/音乐会"
   },
   {
-   "date": "2024-06-07",
-   "title": "音乐剧《光影少年》饰演幻影（首演）",
+   "date": "2024-06",
+   "title": "音乐剧《光影少年》北京首轮「幻影」卡司（个人实演日期待核）",
    "city": "北京",
-   "note": "来源=百度百科；事件库匹配(3)",
-   "songs": [
+   "note": "第二批勘误 CAREER-004：仅可确认列入2024年6月北京首轮《光影少年》幻影卡司；原表2024-06-07为剧目首演记录，不等同王晰个人登台日期，个人逐场出演日期待核；不称首次/首位。唱段/录音《镜中的自己》另列 related_recordings，不当作本场个人实演曲目。证据线索：https://m.bjnews.com.cn/detail/1718092975169702.html；https://m.bjnews.com.cn/detail/1715670937169233.html；https://arktide.com/label/label-26193",
+   "songs": [],
+   "source": "百科版",
+   "status": "卡司已见报道；个人实演日期待核（原表2024-06-07为剧目首演记录）",
+   "kind": "音乐剧/话剧",
+   "raw_date": "2024-06-07",
+   "date_precision": "month",
+   "related_recordings": [
     "镜中的自己"
    ],
-   "source": "百科版",
-   "status": "已核对（百科）",
-   "kind": "音乐剧/话剧"
+   "raw_title": "音乐剧《光影少年》饰演幻影（首演）",
+   "raw_songs": [
+    "镜中的自己"
+   ],
+   "verification_status": "cast_confirmed_personal_dates_pending"
   },
   {
    "date": "2024-06-16",
@@ -4933,7 +4947,7 @@
    "date": "2025-05-01",
    "title": "王晰《不说》上海签唱会",
    "city": "上海",
-   "note": "王晰《不说》上海签唱会（非个人巡回）。上海市文旅推广网《乐游上海·五一》记 5月1日《不说》上海签唱会、艺海剧院；上海本地宝记 19:30、艺海剧院大剧场；同场B站 BV1YjYLzYEnC 题名/描述与巡演歌单长表 2025-05-01 六首签唱会歌单互证。来源：https://www.meet-in-shanghai.net/cn/news/i-dont-know-if-i-dont-see-it-it-turns-out-that-there-are-so-many-good-shows-during-the-long-holidayhappy-tour-shanghai-may-day-855033/；https://sh.bendibao.com/tour/202547/296188_5.shtm；https://www.bilibili.com/video/BV1YjYLzYEnC/",
+   "note": "来源：王晰个人巡回音乐会微博（uid 7091660310）；勘误2026-12-25：上海市文旅推广网《乐游上海·五一》明确5月1日《不说》上海签唱会、艺海剧院；上海本地宝4月30日记录19:30、艺海剧院大剧场；同场视频题名及长表1229–1234行相互印证。歌单在唯一事实源长表，避免重复计入大屏。来源：https://www.meet-in-shanghai.net/cn/news/i-dont-know-if-i-dont-see-it-it-turns-out-that-there-are-so-many-good-shows-during-the-long-holidayhappy-tour-shanghai-may-day-855033/；https://sh.bendibao.com/tour/202547/296188_5.shtm；https://www.bilibili.com/video/BV1YjYLzYEnC/",
    "songs": [],
    "source": "百科版",
    "status": "长表登记（来源：王晰个人巡回音乐会微博（uid 7091660310））",
@@ -6236,21 +6250,23 @@
    "date": "2026-11-20",
    "title": "草原之夜——来自可克达拉的歌谣",
    "city": "苏州",
-   "note": "王晰饰演垦荒者（苏州站；苏州湾大剧院-歌剧厅）｜来源：大麦演出页 2026-11-15 + 苏州湾大剧院排期",
+   "note": "王晰饰演垦荒者（苏州站；苏州湾大剧院-歌剧厅）｜来源：大麦演出页 2026-11-15 + 苏州湾大剧院排期；第二批勘误 CAREER-002：苏州湾大剧院两晚项目演出之一（11月20日、11月21日各一场）；王晰随剧组参演并饰垦荒者，属院团项目出演，非个人巡演/个人专场；不推断其出演该项目全部14场，不据此推断完整歌单。证据：https://www.sina.cn/news/detail/5364731821166315.html；https://www.subaonet.com/2026/szsh/1123/ZEsou50jF7N.html；https://www.sina.cn/news/detail/5367735286761521.html",
    "songs": [],
    "source": "百科版",
    "status": "长表登记（来源：大麦演出页 2026-11-15 + 苏州湾大剧院排期）",
-   "kind": "晚会/典礼"
+   "kind": "晚会/典礼",
+   "verification_status": "confirmed_project_participation"
   },
   {
    "date": "2026-11-21",
    "title": "草原之夜——来自可克达拉的歌谣",
    "city": "苏州",
-   "note": "王晰饰演垦荒者（苏州站；苏州湾大剧院-歌剧厅）｜来源：大麦演出页 2026-11-15 + 苏州湾大剧院排期",
+   "note": "王晰饰演垦荒者（苏州站；苏州湾大剧院-歌剧厅）｜来源：大麦演出页 2026-11-15 + 苏州湾大剧院排期；第二批勘误 CAREER-002：苏州湾大剧院两晚项目演出之一（11月20日、11月21日各一场）；王晰随剧组参演并饰垦荒者，属院团项目出演，非个人巡演/个人专场；不推断其出演该项目全部14场，不据此推断完整歌单。证据：https://www.sina.cn/news/detail/5364731821166315.html；https://www.subaonet.com/2026/szsh/1123/ZEsou50jF7N.html；https://www.sina.cn/news/detail/5367735286761521.html",
    "songs": [],
    "source": "百科版",
    "status": "长表登记（来源：大麦演出页 2026-11-15 + 苏州湾大剧院排期）",
-   "kind": "晚会/典礼"
+   "kind": "晚会/典礼",
+   "verification_status": "confirmed_project_participation"
   },
   {
    "date": "2026-12-20",
@@ -6277,11 +6293,14 @@
    "date": "2027-02-27",
    "title": "有故事的歌音乐会",
    "city": "上海",
-   "note": "演出 2027-02-27 19:00；预售 2026-12-12 14:27，开票平台大麦；主演：于毅、王晰、叶麒圣、郑棋元；承办：青喜LIVE；歌单待补（用户推测可能以《X自选集》曲目为主，未证实）；来源：微博官宣 青春繁花Musical 2026-12-10",
+   "note": "2027-02-27 19:00 CST，上海回响之地长宁馆；王晰与于毅、叶麒圣、郑棋元同台；青春繁花Musical主办、青喜LIVE承办；未来拼盘，非个人巡演；不能由北京《长城长》总排期推断2月27日北京出场；票况待核，不推测歌单。来源：https://www.sina.cn/news/detail/5374583734801013.html（引官方宣布）",
    "songs": [],
    "source": "百科版",
-   "status": "长表登记（来源：微博官宣 青春繁花Musical 2026-12-10）",
-   "kind": "巡演/音乐会"
+   "status": "官宣（未来拼盘，非个人巡演）",
+   "kind": "拼盘演唱会",
+   "performance_type": "拼盘演唱会",
+   "is_personal_tour": false,
+   "verification_status": "confirmed_announced"
   },
   {
    "date": "2027-02-28",

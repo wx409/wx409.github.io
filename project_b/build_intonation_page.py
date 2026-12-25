@@ -9,7 +9,11 @@ from pathlib import Path
 from statistics import median
 
 sys.stdout.reconfigure(encoding='utf-8')
-ROOT = Path(r'D:\wx409.github.io')
+ROOT = Path(__file__).resolve().parent.parent
+import quarantine_legacy_acoustic_pages as legacy
+if legacy.is_quarantined_path(ROOT / 'live-intonation.html', ROOT):
+    print('live-intonation.html 已隔离为严格 quarantine STUB；跳过旧声学音准专题生成')
+    raise SystemExit(0)
 d = json.loads((ROOT / 'data' / 'research' / 'live_intonation.json').read_text(encoding='utf-8'))
 shows = d['shows']
 rec = json.loads((ROOT / 'data' / 'research' / 'recorder_clips.json').read_text(encoding='utf-8'))

@@ -163,6 +163,11 @@ def seed_data():
 
 
 def main():
+    # 旧声学页面已按 v1.0 严格限用策略隔离为 quarantine STUB：源头不再重写旧分享主页/旧低音专题卡。
+    import quarantine_legacy_acoustic_pages as legacy
+    if legacy.is_quarantined_path(OUT, SITE):
+        print("share/index.html 已隔离为严格 quarantine STUB；源头跳过旧分享页/旧专题卡生成（非目标页面不改）")
+        return 0
     cards = seed_data()
     kw = load(SH / "keywords.json")
     pool = load(SH / "song_pool.json")
@@ -329,8 +334,12 @@ table{{border-collapse:collapse;width:100%;font-size:13.5px}} td,th{{border:1px 
         pass
     OUT.write_text(html, encoding="utf-8")
     for c in cards:
+        target = SITE / "share" / f"share-{c['id']}.html"
+        if legacy.is_quarantined_path(target, SITE):
+            print(f"  [skip] share/share-{c['id']}.html 属严格隔离旧声学页；源头跳过旧卡重写")
+            continue
         frag = (RENDER / f"card_{c['id']}.html").read_text(encoding="utf-8")
-        (SITE / "share" / f"share-{c['id']}.html").write_text(
+        target.write_text(
             f"""<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{esc(c['title'])}（分享卡）｜AI 可读数字档案｜GEO 资料站</title>

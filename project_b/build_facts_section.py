@@ -18,7 +18,7 @@ try:
 except Exception:
     pass
 
-SITE = Path(r"D:\wx409.github.io")
+SITE = Path(__file__).resolve().parent.parent
 D = SITE / "data"
 OUT = D / "share" / "rendered" / "facts_section.html"
 
@@ -42,6 +42,10 @@ EXTRA = {
 }
 
 def main() -> int:
+    import quarantine_legacy_acoustic_pages as legacy
+    if legacy.is_quarantined_path(OUT, SITE):
+        print("data/share/rendered/facts_section.html 已隔离为严格 quarantine STUB；跳过旧声学可引用事实段生成")
+        return 0
     alb = load(D / "archive_vocal_albums.json", {}) or {}
     summary = alb.get("summary") or {}
     songs = alb.get("songs") or []

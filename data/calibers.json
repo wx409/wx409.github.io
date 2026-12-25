@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-25 05:04",
-  "count": 93,
+  "generated_at": "2026-12-25 14:14",
+  "count": 92,
   "calibers": [
     {
       "id": "tracked_songs",
@@ -155,14 +155,6 @@
       "note": ""
     },
     {
-      "id": "netease_songs",
-      "label": "网易云曲库曲目",
-      "value": 129,
-      "scope": "网易云音乐侧可核验曲目",
-      "source": "data/netease_catalog.json",
-      "note": "另一平台口径，不与 QQ 音乐池混用"
-    },
-    {
       "id": "shows_all",
       "label": "全站场次（旧名）",
       "value": 66,
@@ -221,7 +213,7 @@
     {
       "id": "kb_entities",
       "label": "知识库实体数",
-      "value": 1706,
+      "value": 1707,
       "scope": "人/歌/专辑/演出/城市等实体",
       "source": "data/kb/manifest.json",
       "note": ""
@@ -229,7 +221,7 @@
     {
       "id": "kb_relations",
       "label": "知识库关系数",
-      "value": 2375,
+      "value": 2381,
       "scope": "实体间关系",
       "source": "data/kb/manifest.json",
       "note": ""
@@ -237,7 +229,7 @@
     {
       "id": "semantic_docs",
       "label": "语义索引文档数",
-      "value": 5803,
+      "value": 5806,
       "scope": "可语义检索的文档块",
       "source": "data/kb/semantic/manifest.json",
       "note": ""
@@ -733,8 +725,8 @@
     {
       "id": "listeners_peak_daily",
       "label": "收听峰值覆盖（曲目×日）",
-      "value": 2120,
-      "scope": "2266 个批次文件 / 150 天（本地指数批次库）",
+      "value": 2123,
+      "scope": "2273 个批次文件 / 151 天（本地指数批次库）",
       "source": "project_b/QQ音乐大屏生成器_GEO优化版_源码.py → dashboard_data.json",
       "note": "每日取当天全部批次的最大收听，并记录峰值出现时间（peak_at）；实测 18 点占 69%、18 点后合计 96%，其余 4% 出现在上午 8–13 点"
     },

@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "generated_at": "2026-12-25",
  "field_map": {
   "activity_master": {
@@ -8,11 +8,12 @@
    "text_fields": [
     "title",
     "city",
-    "note"
+    "note",
+    "kind"
    ],
    "date_field": "date",
    "verified": true,
-   "note": "确认于 2026-10-14：该文件**没有** name/desc/venue 字段；事务层文本取 title＋city＋note"
+   "note": "以日期、城市、类别与长表命中明示字段检查；同日其他城市或冲突日期不算同一场。"
   },
   "tour_talks_sentences": {
    "file": "data/tour_talks_sentences.json",
@@ -20,13 +21,13 @@
    "text_fields": [
     "text"
    ],
-   "date_field": "",
+   "date_field": "items[].source / items[].part_title",
    "verified": true,
-   "note": "确认于 2026-10-14：句子在 groups→items→sentences 三层之下；groups[].tour/city 可作事件归属"
+   "note": "逐来源核对完整日期或末尾月日；多场无明确日期不匹配，单一场次仅候选。机器稿不作为公开逐字引文。"
   },
   "setlists": {
    "file": "data/setlists.json",
-   "container": "setlists（按日期为键的字典）",
+   "container": "setlists（按场次键的字典）",
    "text_fields": [
     "songs[].title",
     "theme",
@@ -34,7 +35,7 @@
    ],
    "date_field": "date",
    "verified": true,
-   "note": "确认于 2026-10-14：setlists 是 dict，键为日期；曲目写法取 songs[].title"
+   "note": "实际日期、巡次、城市联合校验。"
   }
  },
  "layer_counts": {
@@ -48,7 +49,10 @@
    "request_sources": 11
   },
   "activity_events": 469,
-  "setlist_shows": 66
+  "setlist_shows": 66,
+  "date_supported_sentences": 754,
+  "candidate_sentences": 705,
+  "unresolved_sentences": 0
  },
  "events": [
   {
@@ -59,14 +63,59 @@
    "n_songs": 36,
    "talk_layer": {
     "n_sent": 121,
-    "sample": "我今天去了好多可以吃面的地方",
-    "timecode": "05:29",
-    "src": "花样年华+talk"
+    "source_date_sentences": 0,
+    "candidate_sentences": 121,
+    "sample": "",
+    "timecode": "",
+    "src": "",
+    "asr_quote_status": "machine_transcript_not_quoted",
+    "parts": [
+     {
+      "bv": "BV1kJ411a79x",
+      "part": 3,
+      "part_title": "花样年华+talk",
+      "n_sent": 51,
+      "match_basis": "unique_tour_city_candidate"
+     },
+     {
+      "bv": "BV1kJ411a79x",
+      "part": 11,
+      "part_title": "天哥上场晰晰talk",
+      "n_sent": 24,
+      "match_basis": "unique_tour_city_candidate"
+     },
+     {
+      "bv": "BV1kJ411a79x",
+      "part": 13,
+      "part_title": "天哥换衣晰晰talk",
+      "n_sent": 2,
+      "match_basis": "unique_tour_city_candidate"
+     },
+     {
+      "bv": "BV1kJ411a79x",
+      "part": 15,
+      "part_title": "天哥下场晰晰talk",
+      "n_sent": 39,
+      "match_basis": "unique_tour_city_candidate"
+     },
+     {
+      "bv": "BV1kJ411a79x",
+      "part": 18,
+      "part_title": "你不要担心晰晰talk",
+      "n_sent": 5,
+      "match_basis": "unique_tour_city_candidate"
+     }
+    ]
    },
    "act_layer": {
     "n_rows": 1,
     "title": "王晰“Cherish珍晰”2019巡演太原站",
-    "note": "巡演=Cherish珍晰2019个人巡回音乐会｜长表命中=2019-12-28 太原｜差异=与长表 2019-12-28 太原 基本一致，无明确冲突"
+    "note": "仅按明确长表命中对齐，不代表独立信源或准确性结论。",
+    "matched_titles": [
+     "王晰“Cherish珍晰”2019巡演太原站"
+    ],
+    "same_date_city_pending": [],
+    "excluded_counts": {}
    },
    "list_layer": {
     "songs_head": [
@@ -78,7 +127,7 @@
      "Your Man"
     ],
     "alias_written": [],
-    "alias_note": "长表里用了别名写法，规范名见 data/song_aliases.json"
+    "alias_note": "仅曲名写法对照，不评准确性；规范表 data/song_aliases.json"
    }
   },
   {
@@ -89,14 +138,52 @@
    "n_songs": 29,
    "talk_layer": {
     "n_sent": 138,
-    "sample": "真的难搞眼,突破一下自己,很好,但是我觉得失败了",
-    "timecode": "00:00",
-    "src": "晰哥唠嗑2"
+    "source_date_sentences": 138,
+    "candidate_sentences": 0,
+    "sample": "",
+    "timecode": "",
+    "src": "",
+    "asr_quote_status": "machine_transcript_not_quoted",
+    "parts": [
+     {
+      "bv": "BV1xJ411s7yH",
+      "part": 11,
+      "part_title": "晰哥唠嗑2",
+      "n_sent": 45,
+      "match_basis": "source_date"
+     },
+     {
+      "bv": "BV1xJ411s7yH",
+      "part": 12,
+      "part_title": "晰哥唠嗑3",
+      "n_sent": 12,
+      "match_basis": "source_date"
+     },
+     {
+      "bv": "BV1xJ411s7yH",
+      "part": 15,
+      "part_title": "晰哥唠嗑4",
+      "n_sent": 47,
+      "match_basis": "source_date"
+     },
+     {
+      "bv": "BV1xJ411s7yH",
+      "part": 8,
+      "part_title": "晰哥唠嗑",
+      "n_sent": 34,
+      "match_basis": "source_date"
+     }
+    ]
    },
    "act_layer": {
     "n_rows": 1,
     "title": "Cherish珍晰2019个人巡回音乐会厦门站",
-    "note": "巡演=Cherish珍晰2019个人巡回音乐会｜长表命中=2019-12-21 厦门｜差异=与长表 2019-12-21 厦门 基本一致，无明确冲突"
+    "note": "仅按明确长表命中对齐，不代表独立信源或准确性结论。",
+    "matched_titles": [
+     "Cherish珍晰2019个人巡回音乐会厦门站"
+    ],
+    "same_date_city_pending": [],
+    "excluded_counts": {}
    },
    "list_layer": {
     "songs_head": [
@@ -108,37 +195,7 @@
      "Your Man"
     ],
     "alias_written": [],
-    "alias_note": "长表里用了别名写法，规范名见 data/song_aliases.json"
-   }
-  },
-  {
-   "date": "2019-08-16",
-   "tour": "一巡",
-   "city": "北京",
-   "venue": "北京世纪剧院",
-   "n_songs": 27,
-   "talk_layer": {
-    "n_sent": 99,
-    "sample": "那接下来呢 我会邀请我的第二位嘉宾",
-    "timecode": "00:00",
-    "src": "深夜酒馆 by 简弘亦（含晰哥介绍嘉宾）"
-   },
-   "act_layer": {
-    "n_rows": 4,
-    "title": "Cherish珍晰巡回音乐会北京站",
-    "note": "巡演=Cherish珍晰2019｜长表命中=2019-08-16 北京｜差异=与长表 2019-08-16 北京 基本一致，无明确冲突；巡演=Cherish珍晰个人巡回音乐会｜长表命中=2019-09-08 深圳｜差异=与长表 2019-0"
-   },
-   "list_layer": {
-    "songs_head": [
-     "让她降落",
-     "玛莲娜",
-     "花样年华",
-     "跟着你到天边",
-     "晚风暖暖",
-     "Your Man"
-    ],
-    "alias_written": [],
-    "alias_note": "长表里用了别名写法，规范名见 data/song_aliases.json"
+    "alias_note": "仅曲名写法对照，不评准确性；规范表 data/song_aliases.json"
    }
   },
   {
@@ -149,14 +206,54 @@
    "n_songs": 26,
    "talk_layer": {
     "n_sent": 131,
-    "sample": "其实在之前的许多年的一年尤其是在文工团的历练下其实我说实话其实并不应该紧张因为在文工团的每年的工作当中我们都有每年一百成的演书这对我来说我觉得是我的一个财富但是真的一想到回到我那边",
-    "timecode": "00:00",
-    "src": "2 文工团talking+《跟着你到天边》《晚风暖暖》"
+    "source_date_sentences": 0,
+    "candidate_sentences": 131,
+    "sample": "",
+    "timecode": "",
+    "src": "",
+    "asr_quote_status": "machine_transcript_not_quoted",
+    "parts": [
+     {
+      "bv": "BV1uJ411678L",
+      "part": 2,
+      "part_title": "2 文工团talking+《跟着你到天边》《晚风暖暖》",
+      "n_sent": 23,
+      "match_basis": "unique_tour_city_candidate"
+     },
+     {
+      "bv": "BV1uJ411678L",
+      "part": 3,
+      "part_title": "3 talking(记脸 iPad 分区问好 鸡叫)+《Your Man》《Goodbye My Love》",
+      "n_sent": 33,
+      "match_basis": "unique_tour_city_candidate"
+     },
+     {
+      "bv": "BV1uJ411678L",
+      "part": 4,
+      "part_title": "4 《心动》《贝加尔湖畔》《come to me》+介绍嘉宾石凯弟弟+弟弟的单口相声“物料”&一小段《竹蜻蜓》",
+      "n_sent": 30,
+      "match_basis": "unique_tour_city_candidate"
+     },
+     {
+      "bv": "BV1uJ411678L",
+      "part": 6,
+      "part_title": "6 琳宝宝《盘他》+单口相声+人声二胡+《I'll Always Love You》+晰哥模仿秀+《笑之歌》+多语种感谢+晰&琳《刘海砍樵》",
+      "n_sent": 45,
+      "match_basis": "unique_tour_city_candidate"
+     }
+    ]
    },
    "act_layer": {
-    "n_rows": 2,
-    "title": "Cherish珍晰个人巡回音乐会长沙站",
-    "note": "巡演=Cherish珍晰2019个人巡回音乐会｜长表命中=2019-12-15 长沙｜差异=与长表 2019-12-15 长沙 基本一致，无明确冲突；巡演=Cherish珍晰个人巡回音乐会｜长表命中=nan｜差异=微博佐证日期=2019 城"
+    "n_rows": 1,
+    "title": "王晰“Cherish珍晰”2019巡回音乐会长沙站",
+    "note": "仅按明确长表命中对齐，不代表独立信源或准确性结论。",
+    "matched_titles": [
+     "王晰“Cherish珍晰”2019巡回音乐会长沙站"
+    ],
+    "same_date_city_pending": [
+     "Cherish珍晰个人巡回音乐会长沙站"
+    ],
+    "excluded_counts": {}
    },
    "list_layer": {
     "songs_head": [
@@ -168,7 +265,7 @@
      "Your Man"
     ],
     "alias_written": [],
-    "alias_note": "长表里用了别名写法，规范名见 data/song_aliases.json"
+    "alias_note": "仅曲名写法对照，不评准确性；规范表 data/song_aliases.json"
    }
   },
   {
@@ -179,14 +276,29 @@
    "n_songs": 25,
    "talk_layer": {
     "n_sent": 164,
-    "sample": "看一下你们写的这个问题要不要",
-    "timecode": "00:25",
-    "src": "回答问题+清唱"
+    "source_date_sentences": 0,
+    "candidate_sentences": 164,
+    "sample": "",
+    "timecode": "",
+    "src": "",
+    "asr_quote_status": "machine_transcript_not_quoted",
+    "parts": [
+     {
+      "bv": "BV1rt411K7wc",
+      "part": 13,
+      "part_title": "回答问题+清唱",
+      "n_sent": 164,
+      "match_basis": "unique_tour_city_candidate"
+     }
+    ]
    },
    "act_layer": {
     "n_rows": 0,
     "title": "",
-    "note": ""
+    "note": "无可确认的事务层同场记录。",
+    "matched_titles": [],
+    "same_date_city_pending": [],
+    "excluded_counts": {}
    },
    "list_layer": {
     "songs_head": [
@@ -198,7 +310,7 @@
      "Your Man"
     ],
     "alias_written": [],
-    "alias_note": "长表里用了别名写法，规范名见 data/song_aliases.json"
+    "alias_note": "仅曲名写法对照，不评准确性；规范表 data/song_aliases.json"
    }
   },
   {
@@ -208,15 +320,55 @@
    "venue": "北京北展剧场",
    "n_songs": 25,
    "talk_layer": {
-    "n_sent": 115,
-    "sample": "在2020年的元旦之后1月2号",
-    "timecode": "03:06",
-    "src": "一生守候+很长一段内心独白"
+    "n_sent": 214,
+    "source_date_sentences": 214,
+    "candidate_sentences": 0,
+    "sample": "",
+    "timecode": "",
+    "src": "",
+    "asr_quote_status": "machine_transcript_not_quoted",
+    "parts": [
+     {
+      "bv": "BV1xJ411j7Hs",
+      "part": 10,
+      "part_title": "深夜酒馆 by 简弘亦（含晰哥介绍嘉宾）",
+      "n_sent": 35,
+      "match_basis": "source_date"
+     },
+     {
+      "bv": "BV1xJ411j7Hs",
+      "part": 17,
+      "part_title": "盘它 by 廖佳琳（含晰哥嘉宾介绍）",
+      "n_sent": 31,
+      "match_basis": "source_date"
+     },
+     {
+      "bv": "BV1xJ411j7Hs",
+      "part": 8,
+      "part_title": "红眼睛 by 李彦锋（含晰哥介绍嘉宾）",
+      "n_sent": 33,
+      "match_basis": "source_date"
+     },
+     {
+      "bv": "BV1xJ411j7Hs",
+      "part": 14,
+      "part_title": "一生守候+很长一段内心独白",
+      "n_sent": 115,
+      "match_basis": "source_date"
+     }
+    ]
    },
    "act_layer": {
-    "n_rows": 2,
-    "title": "王晰“Cherish珍晰”2019巡演北京收官",
-    "note": "巡演=2020个人巡回音乐会｜长表命中=2020-11-14 杭州｜差异=与长表 2020-11-14 杭州 基本一致，无明确冲突；巡演=Cherish珍晰2019巡演｜长表命中=nan｜差异=微博佐证日期=2020-01-02 城市=北京"
+    "n_rows": 0,
+    "title": "",
+    "note": "无可确认的事务层同场记录。",
+    "matched_titles": [],
+    "same_date_city_pending": [
+     "王晰“Cherish珍晰”2019巡演北京收官"
+    ],
+    "excluded_counts": {
+     "different_or_unknown_city": 1
+    }
    },
    "list_layer": {
     "songs_head": [
@@ -228,7 +380,7 @@
      "Your Man"
     ],
     "alias_written": [],
-    "alias_note": "长表里用了别名写法，规范名见 data/song_aliases.json"
+    "alias_note": "仅曲名写法对照，不评准确性；规范表 data/song_aliases.json"
    }
   },
   {
@@ -238,15 +390,46 @@
    "venue": "上海东方艺术中心",
    "n_songs": 22,
    "talk_layer": {
-    "n_sent": 82,
-    "sample": "嗯,其实有太久的老歌真的是非常非常的好听",
-    "timecode": "00:04",
-    "src": "talk-红蕾丝衬衣 3.7"
+    "n_sent": 37,
+    "source_date_sentences": 37,
+    "candidate_sentences": 0,
+    "sample": "",
+    "timecode": "",
+    "src": "",
+    "asr_quote_status": "machine_transcript_not_quoted",
+    "parts": [
+     {
+      "bv": "BV1nZ4y1P7GU",
+      "part": 18,
+      "part_title": "talk-红蕾丝衬衣 3.7",
+      "n_sent": 17,
+      "match_basis": "source_date"
+     },
+     {
+      "bv": "BV1nZ4y1P7GU",
+      "part": 26,
+      "part_title": "14.《像雾像雨又像风+talk》3.7",
+      "n_sent": 15,
+      "match_basis": "source_date"
+     },
+     {
+      "bv": "BV1nZ4y1P7GU",
+      "part": 30,
+      "part_title": "16.《追幸福的人+talk》3.7",
+      "n_sent": 5,
+      "match_basis": "source_date"
+     }
+    ]
    },
    "act_layer": {
-    "n_rows": 1,
-    "title": "王晰2021个人巡回音乐会上海站",
-    "note": "巡演=2021个人巡回音乐会｜长表命中=2021-03-08 上海｜差异=与长表 2021-03-08 上海 基本一致，无明确冲突"
+    "n_rows": 0,
+    "title": "",
+    "note": "无可确认的事务层同场记录。",
+    "matched_titles": [],
+    "same_date_city_pending": [],
+    "excluded_counts": {
+     "explicit_date_or_city_conflict": 1
+    }
    },
    "list_layer": {
     "songs_head": [
@@ -258,37 +441,61 @@
      "别离的预感"
     ],
     "alias_written": [],
-    "alias_note": "长表里用了别名写法，规范名见 data/song_aliases.json"
+    "alias_note": "仅曲名写法对照，不评准确性；规范表 data/song_aliases.json"
    }
   },
   {
-   "date": "2023-12-31",
-   "tour": "四巡",
+   "date": "2021-03-08",
+   "tour": "二巡",
    "city": "上海",
-   "venue": "上海北外滩友邦大剧院",
+   "venue": "上海东方艺术中心",
    "n_songs": 21,
    "talk_layer": {
-    "n_sent": 52,
-    "sample": "有很多朋友都是在神无人心上面所知道的我 了解的我",
-    "timecode": "00:00",
-    "src": "talk-声入人心"
+    "n_sent": 45,
+    "source_date_sentences": 45,
+    "candidate_sentences": 0,
+    "sample": "",
+    "timecode": "",
+    "src": "",
+    "asr_quote_status": "machine_transcript_not_quoted",
+    "parts": [
+     {
+      "bv": "BV1nZ4y1P7GU",
+      "part": 19,
+      "part_title": "9.talk脱衣服+《雪地里寄不出的求救信》3.8",
+      "n_sent": 24,
+      "match_basis": "source_date"
+     },
+     {
+      "bv": "BV1nZ4y1P7GU",
+      "part": 29,
+      "part_title": "talk-山河令相关 3.8",
+      "n_sent": 21,
+      "match_basis": "source_date"
+     }
+    ]
    },
    "act_layer": {
-    "n_rows": 4,
-    "title": "踏上新征程2024 BRTV跨年之夜",
-    "note": "巡演=四巡｜长表命中=2023-12-31 上海｜差异=与长表 2023-12-31 上海 基本一致，无明确冲突；巡演=四巡｜长表命中=2024-01-27 南京｜差异=与长表 2024-01-27 南京 基本一致，无明确冲突；巡演=肆益｜"
+    "n_rows": 1,
+    "title": "王晰2021个人巡回音乐会",
+    "note": "仅按明确长表命中对齐，不代表独立信源或准确性结论。",
+    "matched_titles": [
+     "王晰2021个人巡回音乐会"
+    ],
+    "same_date_city_pending": [],
+    "excluded_counts": {}
    },
    "list_layer": {
     "songs_head": [
-     "恭喜发财",
-     "新年好",
-     "夜上海",
-     "南屏晚钟",
-     "夜来香",
-     "嘎达梅林+海然海然"
+     "花儿为什么这样红",
+     "City of Stars",
+     "茕茕",
+     "匆匆",
+     "后会无期",
+     "别离的预感"
     ],
     "alias_written": [],
-    "alias_note": "长表里用了别名写法，规范名见 data/song_aliases.json"
+    "alias_note": "仅曲名写法对照，不评准确性；规范表 data/song_aliases.json"
    }
   },
   {
@@ -299,14 +506,57 @@
    "n_songs": 20,
    "talk_layer": {
     "n_sent": 131,
-    "sample": "如果说要是没有跟大家聊几句的话",
-    "timecode": "00:15",
-    "src": "串场（11分钟，儿歌连唱 小燕子、葫芦娃、两只老虎）"
+    "source_date_sentences": 0,
+    "candidate_sentences": 131,
+    "sample": "",
+    "timecode": "",
+    "src": "",
+    "asr_quote_status": "machine_transcript_not_quoted",
+    "parts": [
+     {
+      "bv": "BV184411P7rh",
+      "part": 4,
+      "part_title": "串场（11分钟，儿歌连唱 小燕子、葫芦娃、两只老虎）",
+      "n_sent": 76,
+      "match_basis": "unique_tour_city_candidate"
+     },
+     {
+      "bv": "BV184411P7rh",
+      "part": 6,
+      "part_title": "小串场",
+      "n_sent": 25,
+      "match_basis": "unique_tour_city_candidate"
+     },
+     {
+      "bv": "BV184411P7rh",
+      "part": 8,
+      "part_title": "串场（蔡尧上场前，“好好演戏”）",
+      "n_sent": 18,
+      "match_basis": "unique_tour_city_candidate"
+     },
+     {
+      "bv": "BV184411P7rh",
+      "part": 9,
+      "part_title": "串场（晰哥上蔡尧下，“祝你的戏都能播”）",
+      "n_sent": 7,
+      "match_basis": "unique_tour_city_candidate"
+     },
+     {
+      "bv": "BV184411P7rh",
+      "part": 16,
+      "part_title": "安可曲 我的太阳+感谢乐队老师+下一场见",
+      "n_sent": 5,
+      "match_basis": "unique_tour_city_candidate"
+     }
+    ]
    },
    "act_layer": {
     "n_rows": 0,
     "title": "",
-    "note": ""
+    "note": "无可确认的事务层同场记录。",
+    "matched_titles": [],
+    "same_date_city_pending": [],
+    "excluded_counts": {}
    },
    "list_layer": {
     "songs_head": [
@@ -318,7 +568,7 @@
      "Your Man"
     ],
     "alias_written": [],
-    "alias_note": "长表里用了别名写法，规范名见 data/song_aliases.json"
+    "alias_note": "仅曲名写法对照，不评准确性；规范表 data/song_aliases.json"
    }
   },
   {
@@ -329,14 +579,45 @@
    "n_songs": 20,
    "talk_layer": {
     "n_sent": 35,
-    "sample": "我说的是这一年唱的最多的一首歌",
-    "timecode": "00:00",
-    "src": "介绍嘉宾 金天泽"
+    "source_date_sentences": 0,
+    "candidate_sentences": 35,
+    "sample": "",
+    "timecode": "",
+    "src": "",
+    "asr_quote_status": "machine_transcript_not_quoted",
+    "parts": [
+     {
+      "bv": "BV1xJ41127TP",
+      "part": 16,
+      "part_title": "介绍嘉宾 金天泽",
+      "n_sent": 21,
+      "match_basis": "unique_tour_city_candidate"
+     },
+     {
+      "bv": "BV1xJ41127TP",
+      "part": 18,
+      "part_title": "她来听我的演唱会 唱前talking",
+      "n_sent": 1,
+      "match_basis": "unique_tour_city_candidate"
+     },
+     {
+      "bv": "BV1xJ41127TP",
+      "part": 30,
+      "part_title": "我的太阳+感谢大家",
+      "n_sent": 13,
+      "match_basis": "unique_tour_city_candidate"
+     }
+    ]
    },
    "act_layer": {
     "n_rows": 1,
     "title": "王晰Cherish珍晰2019巡演海口站落幕",
-    "note": "巡演=Cherish珍晰2019个人巡回音乐会｜长表命中=2019-11-16 海口｜差异=与长表 2019-11-16 海口 基本一致，无明确冲突"
+    "note": "仅按明确长表命中对齐，不代表独立信源或准确性结论。",
+    "matched_titles": [
+     "王晰Cherish珍晰2019巡演海口站落幕"
+    ],
+    "same_date_city_pending": [],
+    "excluded_counts": {}
    },
    "list_layer": {
     "songs_head": [
@@ -348,7 +629,7 @@
      "Your Man"
     ],
     "alias_written": [],
-    "alias_note": "长表里用了别名写法，规范名见 data/song_aliases.json"
+    "alias_note": "仅曲名写法对照，不评准确性；规范表 data/song_aliases.json"
    }
   },
   {
@@ -359,14 +640,160 @@
    "n_songs": 20,
    "talk_layer": {
     "n_sent": 268,
-    "sample": "我觉得要再不见的话我就快匀了",
-    "timecode": "00:16",
-    "src": "talk①"
+    "source_date_sentences": 268,
+    "candidate_sentences": 0,
+    "sample": "",
+    "timecode": "",
+    "src": "",
+    "asr_quote_status": "machine_transcript_not_quoted",
+    "parts": [
+     {
+      "bv": "BV1Rx8Y6bEBb",
+      "part": 20,
+      "part_title": "talk①",
+      "n_sent": 23,
+      "match_basis": "source_date"
+     },
+     {
+      "bv": "BV1Rx8Y6bEBb",
+      "part": 21,
+      "part_title": "talk②",
+      "n_sent": 22,
+      "match_basis": "source_date"
+     },
+     {
+      "bv": "BV1Rx8Y6bEBb",
+      "part": 22,
+      "part_title": "talk③",
+      "n_sent": 28,
+      "match_basis": "source_date"
+     },
+     {
+      "bv": "BV1Rx8Y6bEBb",
+      "part": 23,
+      "part_title": "talk④",
+      "n_sent": 3,
+      "match_basis": "source_date"
+     },
+     {
+      "bv": "BV1Rx8Y6bEBb",
+      "part": 24,
+      "part_title": "talk⑤",
+      "n_sent": 15,
+      "match_basis": "source_date"
+     },
+     {
+      "bv": "BV1Rx8Y6bEBb",
+      "part": 25,
+      "part_title": "talk⑥",
+      "n_sent": 5,
+      "match_basis": "source_date"
+     },
+     {
+      "bv": "BV1Rx8Y6bEBb",
+      "part": 26,
+      "part_title": "talk⑦",
+      "n_sent": 16,
+      "match_basis": "source_date"
+     },
+     {
+      "bv": "BV1Rx8Y6bEBb",
+      "part": 27,
+      "part_title": "talk⑧",
+      "n_sent": 14,
+      "match_basis": "source_date"
+     },
+     {
+      "bv": "BV1Rx8Y6bEBb",
+      "part": 28,
+      "part_title": "talk⑨",
+      "n_sent": 40,
+      "match_basis": "source_date"
+     },
+     {
+      "bv": "BV1Rx8Y6bEBb",
+      "part": 29,
+      "part_title": "talk⑩",
+      "n_sent": 15,
+      "match_basis": "source_date"
+     },
+     {
+      "bv": "BV1Rx8Y6bEBb",
+      "part": 30,
+      "part_title": "talk①①",
+      "n_sent": 2,
+      "match_basis": "source_date"
+     },
+     {
+      "bv": "BV1Rx8Y6bEBb",
+      "part": 31,
+      "part_title": "talk①②",
+      "n_sent": 29,
+      "match_basis": "source_date"
+     },
+     {
+      "bv": "BV1Rx8Y6bEBb",
+      "part": 32,
+      "part_title": "talk①③",
+      "n_sent": 2,
+      "match_basis": "source_date"
+     },
+     {
+      "bv": "BV1Rx8Y6bEBb",
+      "part": 33,
+      "part_title": "talk①④",
+      "n_sent": 3,
+      "match_basis": "source_date"
+     },
+     {
+      "bv": "BV1Rx8Y6bEBb",
+      "part": 34,
+      "part_title": "talk①⑤",
+      "n_sent": 7,
+      "match_basis": "source_date"
+     },
+     {
+      "bv": "BV1Rx8Y6bEBb",
+      "part": 35,
+      "part_title": "talk①⑥",
+      "n_sent": 7,
+      "match_basis": "source_date"
+     },
+     {
+      "bv": "BV1Rx8Y6bEBb",
+      "part": 36,
+      "part_title": "talk①⑦",
+      "n_sent": 12,
+      "match_basis": "source_date"
+     },
+     {
+      "bv": "BV1Rx8Y6bEBb",
+      "part": 37,
+      "part_title": "talk①⑧",
+      "n_sent": 24,
+      "match_basis": "source_date"
+     },
+     {
+      "bv": "BV1Rx8Y6bEBb",
+      "part": 38,
+      "part_title": "talk①⑨",
+      "n_sent": 1,
+      "match_basis": "source_date"
+     }
+    ]
    },
    "act_layer": {
-    "n_rows": 3,
-    "title": "王晰个人巡回音乐会",
-    "note": "巡演=回个人巡回音乐会（六巡）｜长表命中=2026-08-23 广州｜差异=与长表 2026-08-23 广州 基本一致，无明确冲突；巡演=回个人巡回音乐会｜长表命中=2026-08-23 广州｜差异=与长表 2026-08-23 广州 基"
+    "n_rows": 1,
+    "title": "王晰个人巡回音乐会广州站",
+    "note": "仅按明确长表命中对齐，不代表独立信源或准确性结论。",
+    "matched_titles": [
+     "王晰个人巡回音乐会广州站"
+    ],
+    "same_date_city_pending": [],
+    "excluded_counts": {
+     "different_or_unknown_city": 1,
+     "not_performance_record": 1
+    }
    },
    "list_layer": {
     "songs_head": [
@@ -378,7 +805,7 @@
      "Close to You"
     ],
     "alias_written": [],
-    "alias_note": "长表里用了别名写法，规范名见 data/song_aliases.json"
+    "alias_note": "仅曲名写法对照，不评准确性；规范表 data/song_aliases.json"
    }
   },
   {
@@ -389,14 +816,106 @@
    "n_songs": 18,
    "talk_layer": {
     "n_sent": 123,
-    "sample": "因为真的是非常用心地去准备每一首歌",
-    "timecode": "00:23",
-    "src": "串场 “父亲节快乐”"
+    "source_date_sentences": 0,
+    "candidate_sentences": 123,
+    "sample": "",
+    "timecode": "",
+    "src": "",
+    "asr_quote_status": "machine_transcript_not_quoted",
+    "parts": [
+     {
+      "bv": "BV1G441137Sj",
+      "part": 4,
+      "part_title": "串场 “父亲节快乐”",
+      "n_sent": 9,
+      "match_basis": "unique_tour_city_candidate"
+     },
+     {
+      "bv": "BV1G441137Sj",
+      "part": 6,
+      "part_title": "小串场“押题”晚风暖暖",
+      "n_sent": 3,
+      "match_basis": "unique_tour_city_candidate"
+     },
+     {
+      "bv": "BV1G441137Sj",
+      "part": 8,
+      "part_title": "小串场 Your Man送给你们",
+      "n_sent": 5,
+      "match_basis": "unique_tour_city_candidate"
+     },
+     {
+      "bv": "BV1G441137Sj",
+      "part": 10,
+      "part_title": "小串场“我也会慢慢地学会保护自己”",
+      "n_sent": 16,
+      "match_basis": "unique_tour_city_candidate"
+     },
+     {
+      "bv": "BV1G441137Sj",
+      "part": 14,
+      "part_title": "贝加尔湖畔 尾声+串场“靠你们给我养老啦”",
+      "n_sent": 16,
+      "match_basis": "unique_tour_city_candidate"
+     },
+     {
+      "bv": "BV1G441137Sj",
+      "part": 16,
+      "part_title": "串场 欢迎“温柔可爱 知书达理”的金圣权",
+      "n_sent": 11,
+      "match_basis": "unique_tour_city_candidate"
+     },
+     {
+      "bv": "BV1G441137Sj",
+      "part": 17,
+      "part_title": "串场“权权，争取我们下个月美国见”",
+      "n_sent": 12,
+      "match_basis": "unique_tour_city_candidate"
+     },
+     {
+      "bv": "BV1G441137Sj",
+      "part": 19,
+      "part_title": "小串场“这首歌送给最重要的你们”",
+      "n_sent": 5,
+      "match_basis": "unique_tour_city_candidate"
+     },
+     {
+      "bv": "BV1G441137Sj",
+      "part": 21,
+      "part_title": "“感谢声入人心，让我们遇见了你”",
+      "n_sent": 7,
+      "match_basis": "unique_tour_city_candidate"
+     },
+     {
+      "bv": "BV1G441137Sj",
+      "part": 23,
+      "part_title": "小串场“昨天有看新闻“",
+      "n_sent": 16,
+      "match_basis": "unique_tour_city_candidate"
+     },
+     {
+      "bv": "BV1G441137Sj",
+      "part": 25,
+      "part_title": "大合照环节 权权要自拍一张~",
+      "n_sent": 12,
+      "match_basis": "unique_tour_city_candidate"
+     },
+     {
+      "bv": "BV1G441137Sj",
+      "part": 26,
+      "part_title": "返场 我的太阳+感谢大家",
+      "n_sent": 11,
+      "match_basis": "unique_tour_city_candidate"
+     }
+    ]
    },
    "act_layer": {
     "n_rows": 0,
     "title": "",
-    "note": ""
+    "note": "无可确认的事务层同场记录。",
+    "matched_titles": [],
+    "same_date_city_pending": [],
+    "excluded_counts": {}
    },
    "list_layer": {
     "songs_head": [
@@ -408,10 +927,85 @@
      "Your Man"
     ],
     "alias_written": [],
-    "alias_note": "长表里用了别名写法，规范名见 data/song_aliases.json"
+    "alias_note": "仅曲名写法对照，不评准确性；规范表 data/song_aliases.json"
+   }
+  },
+  {
+   "date": "2024-04-06",
+   "tour": "四巡",
+   "city": "上海",
+   "venue": "上海保利大剧院·大剧场",
+   "n_songs": 18,
+   "talk_layer": {
+    "n_sent": 52,
+    "source_date_sentences": 52,
+    "candidate_sentences": 0,
+    "sample": "",
+    "timecode": "",
+    "src": "",
+    "asr_quote_status": "machine_transcript_not_quoted",
+    "parts": [
+     {
+      "bv": "BV1DC411V7rB",
+      "part": 11,
+      "part_title": "talk-声入人心",
+      "n_sent": 8,
+      "match_basis": "source_date"
+     },
+     {
+      "bv": "BV1DC411V7rB",
+      "part": 20,
+      "part_title": "一小段talk-加量不加价",
+      "n_sent": 9,
+      "match_basis": "source_date"
+     },
+     {
+      "bv": "BV1DC411V7rB",
+      "part": 3,
+      "part_title": "开场talk“最远的你是我最近的爱”",
+      "n_sent": 14,
+      "match_basis": "source_date"
+     },
+     {
+      "bv": "BV1DC411V7rB",
+      "part": 32,
+      "part_title": "talk-雨露均沾地打招呼",
+      "n_sent": 7,
+      "match_basis": "source_date"
+     },
+     {
+      "bv": "BV1DC411V7rB",
+      "part": 7,
+      "part_title": "talk-年龄焦虑的晰哥絮絮念",
+      "n_sent": 14,
+      "match_basis": "source_date"
+     }
+    ]
+   },
+   "act_layer": {
+    "n_rows": 1,
+    "title": "肆益巡回音乐会上海站生日场",
+    "note": "仅按明确长表命中对齐，不代表独立信源或准确性结论。",
+    "matched_titles": [
+     "肆益巡回音乐会上海站生日场"
+    ],
+    "same_date_city_pending": [],
+    "excluded_counts": {}
+   },
+   "list_layer": {
+    "songs_head": [
+     "嘎达梅林+海然海然",
+     "追梦人",
+     "迷雾",
+     "微醺23点08分",
+     "小河",
+     "永不失联的爱"
+    ],
+    "alias_written": [],
+    "alias_note": "仅曲名写法对照，不评准确性；规范表 data/song_aliases.json"
    }
   }
  ],
  "unmatched_talk_groups": [],
- "caliber": "三层措辞天然不同（口语/事务/曲目），本表只做**对照呈现**，不作优劣或准确性判断；曲目层写法以 data/song_aliases.json 为规范。"
+ "caliber": "逐来源日期证据或单一巡次城市候选；同日异城、异类或内部明确日期冲突排除；机器转写不作公开逐字引文，绝不以“基本一致”替代核实。"
 }

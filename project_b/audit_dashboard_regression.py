@@ -16,6 +16,13 @@ from __future__ import annotations
 
 import json
 import sys
+import ast
+import os
+import re
+import shutil
+import subprocess
+import tempfile
+from datetime import datetime
 from pathlib import Path
 
 try:
@@ -95,7 +102,7 @@ def main() -> int:
         for bad in ("两个半八度", "霍圆元", "声音化妆", "抒情花腔"):
             check(bad not in visible, f"展板可见正文重新出现旧口径：{bad}")
 
-    # 3) 母版 / 仓库快照 / 自动部署保护
+    # 3) 母版 / 仓库快照 / 自动部署保护：检查真实白名单保护行为，不绑定旧字面量
     for label, p in (("母版", MASTER), ("project_b 快照", SNAPSHOT)):
         if not p.exists():
             fail(f"缺少大屏生成器{label}：{p}")
@@ -103,8 +110,10 @@ def main() -> int:
         t = p.read_text(encoding="utf-8", errors="replace")
         for marker in ('id="overviewMerged"', 'id="qqOverviewPart"', 'id="platformCoveragePart"',
                        'id="pdCoverage"', 'id="platformDataSection"', 'id="pdBody"', 'id="pdChanges"',
-                       'protected = {"analysis-board.html"}'):
+                       'DASHBOARD_DEPLOY_FILES = ("dashboard_data.json", "dashboard_lite.json", "dashboard_summary.json", "dashboard_view.json", "index.html", "llms.txt", "echarts.min.js", "search_engine.js")'):
             check(marker in t, f"{label}缺少/丢失：{marker}")
+        for err in audit_auto_deploy_behavior(t, p):
+            fail(f"{label}自动部署保护行为不合格：{err}")
     if MASTER.exists() and SNAPSHOT.exists():
         check(MASTER.read_bytes() == SNAPSHOT.read_bytes(),
               "E盘母版与 project_b 快照字节不一致（先同步再发布）")
@@ -159,6 +168,140 @@ def main() -> int:
         return 1
     print("[OK] 大屏 A/B/C 三层、平台区拆分、展板合并快照、多城市曲线、生成器保护、预设速查均一致")
     return 0
+
+
+def audit_auto_deploy_behavior(source: str, src_path: Path) -> list[str]:
+    """真实检查 auto_deploy 只写显式 owned 白名单且绝不覆盖 analysis-board.html。
+
+    - 静态 AST：DASHBOARD_DEPLOY_FILES 必须精确等于既有 8 个 owned 文件；auto_deploy 必须用
+      `owned` / `paths`、`--only` 提交，不得把 analysis-board.html 纳入 deploy 列表或提交路径。
+    - 动态隔离仓：在临时本地 git 仓库（本地 bare remote，不联网）真实调用从生成器 AST 提取的
+      auto_deploy，验证 `dashboard/analysis-board.html` 哨兵字节不变、提交清单仅 owned+source、
+      其他未暂存/已暂存 WIP 不被覆盖或夹带；临时目录与 bare remote 用完销毁，不触碰生产/E/daemon。
+    """
+    errs: list[str] = []
+    expected = {"dashboard_data.json", "dashboard_lite.json", "dashboard_summary.json",
+                "dashboard_view.json", "index.html", "llms.txt", "echarts.min.js", "search_engine.js"}
+    try:
+        tree = ast.parse(source)
+    except SyntaxError as e:
+        return [f"生成器语法错误：{e}"]
+    deploy_files = None
+    auto_node = None
+    keep_nodes = []
+    for node in tree.body:
+        if isinstance(node, ast.Assign):
+            for tgt in node.targets:
+                if isinstance(tgt, ast.Name) and tgt.id == "DASHBOARD_DEPLOY_FILES":
+                    try:
+                        deploy_files = ast.literal_eval(node.value)
+                    except Exception:
+                        deploy_files = None
+                    keep_nodes.append(node)
+        elif isinstance(node, ast.FunctionDef):
+            if node.name in ("auto_deploy", "_copy_with_retry", "_staged_has"):
+                keep_nodes.append(node)
+                if node.name == "auto_deploy":
+                    auto_node = node
+    if not isinstance(deploy_files, (tuple, list)) or set(deploy_files) != expected or len(deploy_files) != len(expected):
+        errs.append(f"DASHBOARD_DEPLOY_FILES 白名单漂移/含非 owned 文件：{deploy_files!r}")
+    if auto_node is None:
+        return errs + ["缺少 auto_deploy 函数"]
+    fn_src = ast.get_source_segment(source, auto_node) or ""
+    if "protected = {\"analysis-board.html\"}" in fn_src:
+        errs.append("auto_deploy 仍包含已过时的 protected 字面量逻辑")
+    for bad in ('"analysis-board.html"', "'analysis-board.html'", "analysis-board"):
+        if bad in fn_src:
+            errs.append(f"auto_deploy 内出现受保护展板引用/写入：{bad}")
+    if 'owned = ["dashboard/" + name for name in DASHBOARD_DEPLOY_FILES]' not in fn_src and "owned = ['dashboard/' + name for name in DASHBOARD_DEPLOY_FILES]" not in fn_src:
+        errs.append("auto_deploy 的 owned 未从 DASHBOARD_DEPLOY_FILES 派生")
+    if 'git("commit", "--only"' not in fn_src and "git('commit', '--only'" not in fn_src:
+        errs.append("auto_deploy commit 未显式使用 --only 限定路径")
+    if "git(\"add\"" in fn_src or "git('add'" in fn_src:
+        errs.append("auto_deploy 不得 git add 其它 WIP")
+    if '"--", *paths' not in fn_src and "'--', *paths" not in fn_src:
+        errs.append("auto_deploy 未将 paths 作为提交 pathspec")
+    if errs:
+        return errs
+
+    # 动态行为隔离仓
+    class _Log:
+        def __init__(self): self.lines = []
+        def info(self, msg, *a): self.lines.append(("info", msg % a if a else msg))
+        def warning(self, msg, *a): self.lines.append(("warn", msg % a if a else msg))
+
+    def git(cwd, *args):
+        return subprocess.run(["git", "-C", str(cwd), *args], capture_output=True, text=True, encoding="utf-8", errors="replace")
+
+    with tempfile.TemporaryDirectory(prefix="audit_qq_autodeploy_") as td:
+        tmp = Path(td)
+        bare = tmp / "remote.git"
+        repo = tmp / "work"
+        src_dash = tmp / "generated_dashboard"
+        src_dash.mkdir(parents=True)
+        r = git(tmp, "init", "--bare", "-b", "main", str(bare))
+        if r.returncode != 0: return [f"临时 bare 仓库创建失败：{r.stderr}"]
+        r = git(tmp, "init", "-b", "main", str(repo))
+        if r.returncode != 0: return [f"临时工作仓库创建失败：{r.stderr}"]
+        for k, v in (("user.email", "audit@local"), ("user.name", "audit")):
+            git(repo, "config", k, v)
+        (repo / "dashboard").mkdir(); (repo / "project_b").mkdir()
+        sentinel = "<!doctype html><!-- SENTINEL analysis-board: must never be overwritten --><h1>保护展板</h1>\n"
+        other_sentinel = "other WIP sentinel untouched\n"
+        (repo / "dashboard" / "analysis-board.html").write_text(sentinel, encoding="utf-8")
+        (repo / "dashboard" / "other-wip.html").write_text(other_sentinel, encoding="utf-8")
+        source_rel = "project_b/" + src_path.name
+        (repo / source_rel).write_text("old source snapshot\n", encoding="utf-8")
+        for name in deploy_files:
+            (repo / "dashboard" / name).write_text(f"old {name}\n", encoding="utf-8")
+            (src_dash / name).write_text(f"new generated {name} {os.getpid()}\n", encoding="utf-8")
+        if git(repo, "add", "-A").returncode != 0 or git(repo, "commit", "-m", "init").returncode != 0:
+            return ["临时仓库初始化提交失败"]
+        git(repo, "remote", "add", "origin", str(bare))
+        if git(repo, "push", "-u", "origin", "main").returncode != 0:
+            return ["临时仓库推送到本地 bare remote 失败"]
+        # 1) 预暂存无关 WIP：必须直接跳过、不复制、不提交
+        (repo / "dashboard" / "other-wip.html").write_text("staged other WIP\n", encoding="utf-8")
+        git(repo, "add", "dashboard/other-wip.html")
+        ns = {"__file__": str(src_path), "__name__": "audit_extracted_generator", "os": os, "re": re, "sys": sys,
+              "shutil": shutil, "subprocess": subprocess, "datetime": datetime, "time": __import__("time"),
+              "logger": _Log(), "WEBSITE_REPO": str(repo)}
+        mod = ast.Module(body=keep_nodes, type_ignores=[])
+        ast.fix_missing_locations(mod)
+        try:
+            exec(compile(mod, str(src_path), "exec"), ns)
+            ns["auto_deploy"](str(src_dash))
+        except Exception as e:
+            return [f"提取 auto_deploy 执行异常：{type(e).__name__}: {e}"]
+        if git(repo, "diff", "--cached", "--name-only").stdout.strip() != "dashboard/other-wip.html":
+            errs.append("预暂存无关 WIP 时 auto_deploy 改变了暂存区")
+        if (repo / "dashboard" / "index.html").read_text(encoding="utf-8").startswith("new generated"):
+            errs.append("存在预暂存无关 WIP 时 auto_deploy 仍复制了生成文件（应中止）")
+        git(repo, "reset", "HEAD", "--", "dashboard/other-wip.html")
+        git(repo, "checkout", "HEAD", "--", "dashboard/other-wip.html")
+        # 2) 正常路径：analysis-board 与其它 WIP 必须原样保留，只提交 owned + source_rel
+        (repo / "dashboard" / "other-wip.html").write_text("unstaged other WIP untouched\n", encoding="utf-8")
+        before_head = git(repo, "rev-parse", "HEAD").stdout.strip()
+        ns["auto_deploy"](str(src_dash))
+        after_head = git(repo, "rev-parse", "HEAD").stdout.strip()
+        if before_head == after_head:
+            errs.append("正常路径 auto_deploy 未产生白名单提交")
+        if (repo / "dashboard" / "analysis-board.html").read_text(encoding="utf-8") != sentinel:
+            errs.append("auto_deploy 覆盖/修改了 dashboard/analysis-board.html")
+        if git(repo, "show", "HEAD:dashboard/analysis-board.html").stdout != sentinel:
+            errs.append("auto_deploy 提交了受保护的 dashboard/analysis-board.html")
+        if (repo / "dashboard" / "other-wip.html").read_text(encoding="utf-8") != "unstaged other WIP untouched\n":
+            errs.append("auto_deploy 覆盖了未暂存的其它 WIP")
+        committed = set(git(repo, "-c", "core.quotepath=false", "show", "--name-only", "--pretty=format:", "HEAD").stdout.splitlines()) - {""}
+        want = {"dashboard/" + n for n in deploy_files} | {source_rel}
+        if committed != want:
+            errs.append(f"auto_deploy 提交清单不等于 owned+source：多={sorted(committed-want)} 少={sorted(want-committed)}")
+        if any("analysis-board" in x for x in committed):
+            errs.append("auto_deploy 提交清单包含 analysis-board.html")
+        # 本地 remote 确实收到该提交
+        if git(bare, "rev-parse", "refs/heads/main").stdout.strip() != after_head:
+            errs.append("auto_deploy 未推送到本地测试 remote")
+    return errs
 
 
 if __name__ == "__main__":

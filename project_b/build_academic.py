@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 import html
 import json
+import re
 from datetime import datetime as _dt
 import sys
 from datetime import datetime
@@ -320,6 +321,79 @@ def render_authority_section() -> str:
 
 
 PAGE_BUILT = _dt.now().strftime("%Y-%m-%d")
+
+# 以下固定片段全部来自真实发布链的生成器（仅用于比较时识别“非文献正文”的机器注入）：
+# - robots：build_nav.ROBOTS_INDEX（ARCHIVE_PAGES 的学术页强制 index, follow）
+# - Atom feed：inject_feed_link.LINK
+# - BreadcrumbList：inject_breadcrumbs.TRAILS["academic.html"] + build_ld()
+# - analytics：inject_analytics.main() 按 data/analytics.json site=wx409 生成的完整片段
+# - description 后缀：fix_meta_lengths.SUFFIX + SUFFIX2（本页当前实际追加的完整已知后缀）
+# 任何一项在正文/描述里被改动、写错路径或换内容，都必须作为实质差异被检测，不能归一化。
+ACADEMIC_ROBOTS = '<meta name="robots" content="index, follow">'
+ACADEMIC_FEED_LINK = '<link rel="alternate" type="application/atom+xml" title="王晰数字档案 Atom Feed" href="https://wx409.github.io/feed.xml">'
+ACADEMIC_ANALYTICS_SNIPPET = (
+    '<script>window.__ANALYTICS__={site:"wx409"};</script>\n'
+    '<script src="/assets/analytics.js" defer></script>\n'
+)
+ACADEMIC_DESC_SUFFIX = (
+    "｜王晰数字档案：数据附来源、口径与复核方法，面向读者与 AI 引用。"
+    "含音域、现场、作品、问答与研究索引。"
+)
+
+
+def _academic_breadcrumb_ld() -> str:
+    site = "https://wx409.github.io"
+    data = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "首页", "item": f"{site}/"},
+            {"@type": "ListItem", "position": 2, "name": "声学研究", "item": f"{site}/vocal.html"},
+            {"@type": "ListItem", "position": 3, "name": "学术研究", "item": f"{site}/academic.html"},
+        ],
+    }
+    return '<script type="application/ld+json">\n' + json.dumps(data, ensure_ascii=False, indent=2) + "\n</script>\n"
+
+
+ACADEMIC_BREADCRUMB_LD = _academic_breadcrumb_ld()
+_BUILT_DATE_RE = re.compile(
+    r"(?<=页面重建：)\d{4}-\d{2}-\d{2}"
+    r"(?=（数据源 <code>data/literature\.json</code>，由 <code>project_b/build_academic\.py</code> 自动渲染）。</p>)"
+)
+_DESC_META_RE = re.compile(r'^(?P<prefix>[ \t]*<meta name="description" content=")(?P<body>[^"]*)(?P<suffix>">[ \t]*)$', re.M)
+
+
+def _strip_known_desc_suffix(m: "re.Match[str]") -> str:
+    body = m.group("body")
+    # 只剥离本页当前真实追加的完整已知后缀；基础描述改动、后缀改动或额外追加都保留并触发差异。
+    if body.endswith(ACADEMIC_DESC_SUFFIX):
+        body = body[: -len(ACADEMIC_DESC_SUFFIX)]
+    return m.group("prefix") + body + m.group("suffix")
+
+
+def substantive_text(t: str) -> str:
+    """忽略导航/底部索引（由 build_nav.py 管理）与自动日期字段后的实质内容。
+
+    根因：PAGE_BUILT 取当天日期，即使 literature.json / fan_essays.json 没变，
+    隔天运行也会把 academic.html 的“页面重建”日期改写，制造未审阅 WIP 并阻塞
+    自动发布 guard。日期不是内容变化：只在实质内容变化时才写盘。
+    """
+    t = t.replace("\r\n", "\n").replace("\r", "\n")
+    t = re.sub(r"<!-- NAV_START -->.*?<!-- NAV_END -->", "NAV", t, flags=re.S)
+    t = re.sub(r"<!-- FOOTER_NAV_START -->.*?<!-- FOOTER_NAV_END -->", "FOOT", t, flags=re.S)
+    # 仅归一 build_academic 自己输出的精确机器日期格式（必须紧邻原始 meta 段落固定边界）。
+    t = _BUILT_DATE_RE.sub("<BUILT_DATE>", t)
+    # 仅 <head> 内、且逐字等于发布链生成器输出的固定片段，才可作为“非文献正文”归一。
+    if "</head>" in t:
+        head, sep, rest = t.partition("</head>")
+        head = re.sub(r"(?m)^" + re.escape(ACADEMIC_ROBOTS) + r"\n?", "", head, count=1)
+        head = re.sub(r"(?m)^" + re.escape(ACADEMIC_FEED_LINK) + r"\n?", "", head, count=1)
+        head = head.replace(ACADEMIC_BREADCRUMB_LD, "", 1)
+        head = _DESC_META_RE.sub(_strip_known_desc_suffix, head, count=1)
+        t = head + sep + rest
+    # analytics 只有注入器生成的完整精确片段、且紧贴 </body> 时才剔除；正文出现同片段不忽略。
+    t = re.sub(re.escape(ACADEMIC_ANALYTICS_SNIPPET) + r"(?=</body>)", "", t, count=1)
+    return t
 try:
     import json as _json
     from pathlib import Path as _P
@@ -336,20 +410,15 @@ def main() -> None:
     doc = json.loads(SRC.read_text(encoding="utf-8"))
     new = build(doc)
     old = OUT.read_text(encoding="utf-8") if OUT.exists() else ""
-    # 忽略导航/底部索引内容（由 build_nav.py 管理）再比较
-    def strip_nav(t: str) -> str:
-        import re
-        t = re.sub(r"<!-- NAV_START -->.*?<!-- NAV_END -->", "NAV", t, flags=re.S)
-        t = re.sub(r"<!-- FOOTER_NAV_START -->.*?<!-- FOOTER_NAV_END -->", "FOOT", t, flags=re.S)
-        return t
-    changed = strip_nav(new) != strip_nav(old)
+    # 只比较实质内容：忽略导航/底部索引与自动日期字段（避免隔天生成日期 WIP 阻断发布）
+    changed = substantive_text(new) != substantive_text(old)
     n = sum(len(s["items"]) for s in doc["sections"])
     print("=" * 68)
     print("学术研究页生成器（build_academic.py）")
     print("=" * 68)
     print(f"文献条目：{n} 条（中文 {sum(len(s['items']) for s in doc['sections'] if s['style']=='paper')} / 国际 {sum(len(s['items']) for s in doc['sections'] if s['style']=='list')}）")
     if args.check:
-        print("需更新" if changed else "已是最新 ✅")
+        print("需更新（实质内容变化）" if changed else "已是最新 ✅（仅日期/导航差异不算漂移）")
         if changed:
             sys.exit(1)
         return
@@ -357,7 +426,7 @@ def main() -> None:
         OUT.write_text(new, encoding="utf-8")
         print(f"[OK] 已生成 {OUT.relative_to(ROOT)}")
     else:
-        print("无变化，跳过写入")
+        print("无实质变化，跳过写入（不因日期翻转制造未审阅 WIP）")
 
 
 if __name__ == "__main__":

@@ -7,16 +7,21 @@
   2) 同曲配对：录音室 vs 现场，Δ最低音（半音）、Δ跨度（八度），bootstrap CI
   3) 复核状态分层：只用「已复核」子集重算，看结论是否依赖未复核样本
   4) 引擎分歧：把 B1 61.5Hz 报成区间（±50 音分），并注明来源文件的 publishable=False
-输出 analysis/out/vocal_stats.json
+仅写私有 legacy 输出（WX409_LEGACY_ACOUSTIC_OUT 或系统临时目录），不再写公开路径。
 """
 import json
+import os
+import tempfile
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-OUT = HERE / "out"
+# 旧声学脚本已退出公开流水线；默认只允许写系统私有临时目录（可用环境变量显式指向私有 artifacts），
+# 绝不写仓库内任何路径或分析公开页。
+OUT = Path(os.environ.get("WX409_LEGACY_ACOUSTIC_OUT") or (Path(tempfile.gettempdir()) / "wx409_legacy_acoustic_private"))
+OUT.mkdir(parents=True, exist_ok=True)
 RNG = np.random.default_rng(20261107)
 NBOOT = 4000
 
@@ -110,7 +115,9 @@ def main():
     res["layer_counts"] = v["layer"].value_counts().to_dict()
     res["verify_counts"] = v["verify_state"].value_counts().head(8).to_dict()
 
-    (OUT / "vocal_stats.json").write_text(json.dumps(res, ensure_ascii=False, indent=2), encoding="utf-8")
+    res.update({"status": "legacy_withdrawn", "legacy": True, "not_for_public_citation": True,
+                "superseded_by": "https://wx409.github.io/acoustic-v1.html"})
+    (OUT / "legacy_vocal_stats.json").write_text(json.dumps(res, ensure_ascii=False, indent=2), encoding="utf-8")
 
     sl = res["studio_low_hz"]
     print(f"录音室 {len(studio)} 首：最低 {sl['min']:.1f}Hz / p10 {sl['p10']:.1f} / 中位 {sl['median']:.1f} / p90 {sl['p90']:.1f}")

@@ -1,0 +1,79 @@
+{
+ "schema": "career-errata-kb-protect/v1",
+ "date": "2026-12-25",
+ "protected_entity_ids": [
+  "event:t010",
+  "event:t012",
+  "event:t028",
+  "event:t048",
+  "event:t050",
+  "event:t057",
+  "event:t049",
+  "event:t051"
+ ],
+ "protected_fact_ids": [
+  "f0018",
+  "f0020",
+  "f0036",
+  "f0056",
+  "f0057",
+  "f0058",
+  "f0059",
+  "f0065"
+ ],
+ "tombstone_entity_ids": [
+  "event:t049",
+  "event:t051"
+ ],
+ "tombstone_fact_ids": [
+  "f0057",
+  "f0059"
+ ],
+ "protected_relation_keys": [
+  [
+   "event:t049",
+   "merged_into",
+   "event:t048"
+  ],
+  [
+   "event:t051",
+   "merged_into",
+   "event:t050"
+  ]
+ ],
+ "tombstone_entity_migrations": {
+  "event:t049": {
+   "merged_into": "event:t048",
+   "date": "2026-11-20",
+   "original_type": "event",
+   "original_name": "歌舞剧《草原之夜——来自可克达拉的歌谣》苏州站（王晰饰垦荒者）",
+   "label": "2026-11-20 苏州《草原之夜》"
+  },
+  "event:t051": {
+   "merged_into": "event:t050",
+   "date": "2026-11-21",
+   "original_type": "event",
+   "original_name": "歌舞剧《草原之夜——来自可克达拉的歌谣》苏州站第二场（王晰饰垦荒者）",
+   "label": "2026-11-21 苏州《草原之夜》"
+  }
+ },
+ "tombstone_fact_migrations": {
+  "f0057": {
+   "merged_into_fact": "f0056",
+   "merged_into_event": "event:t048",
+   "date": "2026-11-20",
+   "original_property": "career_career",
+   "original_value": "歌舞剧《草原之夜——来自可克达拉的歌谣》苏州站（王晰饰垦荒者）",
+   "label": "2026-11-20 苏州《草原之夜》"
+  },
+  "f0059": {
+   "merged_into_fact": "f0058",
+   "merged_into_event": "event:t050",
+   "date": "2026-11-21",
+   "original_property": "career_career",
+   "original_value": "歌舞剧《草原之夜——来自可克达拉的歌谣》苏州站第二场（王晰饰垦荒者）",
+   "label": "2026-11-21 苏州《草原之夜》"
+  }
+ },
+ "note": "build_kb_graph 受控增量合并：保护上述已核实体/事实/墓碑不被 fresh base 覆盖或删除；不锁定计数。tombstone_*_migrations 只用于生产基线首次重放时把 manifest 登记且逐项相等的原始重复行原地迁移为墓碑（ID/旧关系保留），任何缺失或改写仍 fail-closed。保护名单内非墓碑实体/事实由 data/career_errata_batch2_kb_canonical.json 显式已核 overlay 原样落盘。"
+}

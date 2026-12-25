@@ -1,0 +1,17 @@
+{
+  "schema": "withdrawn-acoustic-stub/v1",
+  "status": "withdrawn",
+  "withdrawn": true,
+  "not_for_current_citation": true,
+  "message": "旧版声学测量公开 JSON 已撤回；本 URL 仅保留严格状态 stub，不含历史数据或结论。",
+  "superseded_by": "https://wx409.github.io/acoustic-v1.html",
+  "status_document": "https://wx409.github.io/analysis/ACOUSTIC_STATUS.md",
+  "withdrawn_versions": [
+    {
+      "version": "2026-12-24-and-before",
+      "public_min_sha256": "128ecb06ea800715af012d2cbbaaa3b8f29298a368e06e52aa11734ea92cf76a",
+      "calculation_original_sha256": "33a809e3a4734c9294dd455f15d5587b9a4dfaff3498696af97b4fcbbb02c85b"
+    }
+  ],
+  "note": "status/hash/version only; canonical withdrawn data lives only in private artifacts, not in this repository or site."
+}

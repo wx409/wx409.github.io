@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-24 17:03",
- "entity_count": 1706,
+ "generated_at": "2026-12-25 14:11",
+ "entity_count": 1707,
  "entities": {
   "album:B面图景": {
    "type": "album",
@@ -280,11 +280,16 @@
   },
   "event:t010": {
    "type": "event",
-   "name": "《我是歌手》第四季踢馆夺冠，打破“高音必胜论”",
+   "name": "《我是歌手》第四季第六期：演唱《Besame Mucho》获当期第一、踢馆成功（节目播出日，非录制日）",
    "aliases": [],
    "attrs": {
-    "date": "2016-02",
-    "type": "media"
+    "date": "2016-02-19",
+    "type": "media",
+    "program": "我是歌手第四季",
+    "episode": "第六期",
+    "song": "Besame Mucho",
+    "broadcast_date": "2016-02-19",
+    "note": "播出日期不等同录制日期；评论不是比赛事实"
    }
   },
   "event:t011": {
@@ -298,11 +303,16 @@
   },
   "event:t012": {
    "type": "event",
-   "name": "首触音乐剧：音乐剧《M先生》饰演一角（百老汇触电）",
+   "name": "2016 年“M先生/迈腾先生”相关线索（角色、剧目、地点均待核；不作事实引用）",
    "aliases": [],
    "attrs": {
-    "date": "2016-07-28",
-    "type": "career"
+    "date": "2016",
+    "type": "career",
+    "verification_status": "pending_original",
+    "raw_date": "2016-07-28",
+    "evidence_leads": [
+     "https://www.xgccm.com/star/detail/3180"
+    ]
    }
   },
   "event:t013": {
@@ -442,11 +452,21 @@
   },
   "event:t028": {
    "type": "event",
-   "name": "音乐剧《光影少年》饰演「幻影」（首次挑战音乐剧，唱段《镜中的自己》）",
+   "name": "列入2024年6月北京首轮音乐剧《光影少年》「幻影」卡司（个人具体演出日期/实演待核）",
    "aliases": [],
    "attrs": {
-    "date": "2024-06-07",
-    "type": "career"
+    "date": "2024-06",
+    "type": "career",
+    "verification_status": "cast_confirmed_personal_dates_pending",
+    "raw_date": "2024-06-07",
+    "related_recordings": [
+     "镜中的自己"
+    ],
+    "evidence_leads": [
+     "https://m.bjnews.com.cn/detail/1718092975169702.html",
+     "https://m.bjnews.com.cn/detail/1715670937169233.html",
+     "https://arktide.com/label/label-26193"
+    ]
    }
   },
   "event:t029": {
@@ -622,38 +642,48 @@
   },
   "event:t048": {
    "type": "event",
-   "name": "中国东方演艺集团歌舞剧《草原之夜——来自可克达拉的歌谣》苏州站（饰垦荒者）",
+   "name": "中国东方演艺集团歌舞剧《草原之夜——来自可克达拉的歌谣》苏州站（11月20日；王晰饰垦荒者，项目出演）",
    "aliases": [],
    "attrs": {
     "date": "2026-11-20",
-    "type": "career"
+    "type": "career",
+    "verification_status": "confirmed_project_participation",
+    "note": "院团项目出演，非个人巡演；不推断全部14场或完整歌单"
    }
   },
   "event:t049": {
-   "type": "event",
-   "name": "歌舞剧《草原之夜——来自可克达拉的歌谣》苏州站（王晰饰垦荒者）",
+   "type": "merged_duplicate",
+   "name": "原始重复记录已并入 event:t048（2026-11-20 苏州《草原之夜》）",
    "aliases": [],
    "attrs": {
     "date": "2026-11-20",
-    "type": "career"
+    "merged_into": "event:t048",
+    "original_name": "歌舞剧《草原之夜——来自可克达拉的歌谣》苏州站（王晰饰垦荒者）",
+    "original_type": "event",
+    "status": "duplicate_merged"
    }
   },
   "event:t050": {
    "type": "event",
-   "name": "中国东方演艺集团歌舞剧《草原之夜——来自可克达拉的歌谣》苏州站（饰垦荒者）",
+   "name": "中国东方演艺集团歌舞剧《草原之夜——来自可克达拉的歌谣》苏州站（11月21日；王晰饰垦荒者，项目出演）",
    "aliases": [],
    "attrs": {
     "date": "2026-11-21",
-    "type": "career"
+    "type": "career",
+    "verification_status": "confirmed_project_participation",
+    "note": "院团项目出演，非个人巡演；不推断全部14场或完整歌单"
    }
   },
   "event:t051": {
-   "type": "event",
-   "name": "歌舞剧《草原之夜——来自可克达拉的歌谣》苏州站第二场（王晰饰垦荒者）",
+   "type": "merged_duplicate",
+   "name": "原始重复记录已并入 event:t050（2026-11-21 苏州《草原之夜》）",
    "aliases": [],
    "attrs": {
     "date": "2026-11-21",
-    "type": "career"
+    "merged_into": "event:t050",
+    "original_name": "歌舞剧《草原之夜——来自可克达拉的歌谣》苏州站第二场（王晰饰垦荒者）",
+    "original_type": "event",
+    "status": "duplicate_merged"
    }
   },
   "event:t052": {
@@ -707,7 +737,22 @@
    "aliases": [],
    "attrs": {
     "date": "2027-02-27",
-    "type": "concert"
+    "type": "concert",
+    "performance_type": "拼盘演唱会",
+    "is_personal_tour": false,
+    "city": "上海",
+    "venue": "上海回响之地长宁馆",
+    "time": "19:00 CST",
+    "cast": [
+     "于毅",
+     "王晰",
+     "叶麒圣",
+     "郑棋元"
+    ],
+    "organizer": "青春繁花Musical",
+    "operator": "青喜LIVE",
+    "status": "confirmed_announced",
+    "source": "https://www.sina.cn/news/detail/5374583734801013.html"
    }
   },
   "event:t058": {
@@ -5837,7 +5882,7 @@
   },
   "show:2025-05-01-shanghai": {
    "type": "show",
-   "name": "2025-05-01 上海 ",
+   "name": "2025-05-01 上海 《不说》",
    "aliases": [],
    "attrs": {
     "venue": "上海艺海剧院",
@@ -12086,6 +12131,12 @@
   "venue:上海美琪大剧院": {
    "type": "venue",
    "name": "上海美琪大剧院",
+   "aliases": [],
+   "attrs": {}
+  },
+  "venue:上海艺海剧院": {
+   "type": "venue",
+   "name": "上海艺海剧院",
    "aliases": [],
    "attrs": {}
   },

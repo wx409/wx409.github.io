@@ -75,29 +75,34 @@ def main():
     print(f"窗口样本 {len(df):,} 行 | 事件 {df['event'].nunique()} | 曲目 {df['song'].nunique()} | "
           f"处理行 {int(df['treat'].sum()):,} | 相对日 {df['rel'].min()}..{df['rel'].max()}")
 
-    import pyfixest as pf
-
-    df["rel_c"] = df["rel"].astype(str)          # 离散化，避免把时间当连续
+    curve = {}
+    pre = None
+    fe_available = False
     fml = "log_index ~ i(rel_c, treat, ref='-1') + treat | song + event"
     try:
-        fit = pf.feols(fml, data=df, vcov={"CRV1": "event"})
-    except Exception as e:                        # 聚类失败就退回稳健标准误
-        print("聚类失败，退回 HC1：", type(e).__name__, str(e)[:120])
-        fit = pf.feols(fml, data=df, vcov="HC1")
-
-    coef = fit.coef()
-    ci = fit.confint()
-    curve = {}
-    for term in coef.index:
-        if "rel_c::" not in term or ":treat" not in term:
-            continue
-        rel = int(term.split("rel_c::")[1].split(":")[0].replace("T.", "").replace(".0", ""))
-        curve[rel] = {"beta": float(coef[term]), "ci_lo": float(ci.loc[term].iloc[0]),
-                      "ci_hi": float(ci.loc[term].iloc[1])}
-    curve[-1] = {"beta": 0.0, "ci_lo": 0.0, "ci_hi": 0.0}   # 基准期
-
-    pre_terms = [t for t in coef.index if "rel_c::-" in t and ":treat" in t]
-    pre = wald(fit, pre_terms)
+        import pyfixest as pf
+    except ImportError:
+        pf = None
+        print("[stats_did] pyfixest 不可用：跳过曲目/事件固定效应系数与预趋势 Wald；保留窗口数据、DiD 标量/事件级 bootstrap 与口径敏感性所需结果。")
+    if pf is not None:
+        df["rel_c"] = df["rel"].astype(str)          # 离散化，避免把时间当连续
+        try:
+            fit = pf.feols(fml, data=df, vcov={"CRV1": "event"})
+        except Exception as e:                        # 聚类失败就退回稳健标准误
+            print("聚类失败，退回 HC1：", type(e).__name__, str(e)[:120])
+            fit = pf.feols(fml, data=df, vcov="HC1")
+        coef = fit.coef()
+        ci = fit.confint()
+        for term in coef.index:
+            if "rel_c::" not in term or ":treat" not in term:
+                continue
+            rel = int(term.split("rel_c::")[1].split(":")[0].replace("T.", "").replace(".0", ""))
+            curve[rel] = {"beta": float(coef[term]), "ci_lo": float(ci.loc[term].iloc[0]),
+                          "ci_hi": float(ci.loc[term].iloc[1])}
+        curve[-1] = {"beta": 0.0, "ci_lo": 0.0, "ci_hi": 0.0}   # 基准期
+        pre_terms = [t for t in coef.index if "rel_c::-" in t and ":treat" in t]
+        pre = wald(fit, pre_terms)
+        fe_available = True
 
     # 全期 DiD 标量（对数点），bootstrap 到事件层
     def did_once(frame):
@@ -129,13 +134,15 @@ def main():
         "did_pct": float((np.exp(did) - 1) * 100) if np.isfinite(did) else None,
         "did_ci_pct": [float((np.exp(lo) - 1) * 100), float((np.exp(hi) - 1) * 100)],
         "formula": fml,
+        "fe_available": fe_available,
     }
     (OUT / "did_stats.json").write_text(json.dumps(res, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    post = {k: v for k, v in curve.items() if 1 <= k <= 14}
-    print("预趋势 Wald:", None if not pre else {k: round(v, 3) for k, v in pre.items()})
-    print("事件后均值（对数点）:", round(np.mean([v["beta"] for v in post.values()]), 3),
-          "| T+7:", round(curve[7]["beta"], 3) if 7 in curve else "-")
+    if fe_available:
+        post = {k: v for k, v in curve.items() if 1 <= k <= 14}
+        print("预趋势 Wald:", None if not pre else {k: round(v, 3) for k, v in pre.items()})
+        print("事件后均值（对数点）:", round(np.mean([v["beta"] for v in post.values()]), 3),
+              "| T+7:", round(curve[7]["beta"], 3) if 7 in curve else "-")
     print(f"DiD: {did:.3f} 对数点 = {(np.exp(did)-1)*100:.1f}%  95%CI "
           f"[{(np.exp(lo)-1)*100:.1f}%, {(np.exp(hi)-1)*100:.1f}%]")
 

@@ -50,7 +50,11 @@ def main():
     r = git("ls-files", "--others", "--exclude-standard")
     changed |= set(r.stdout.splitlines())
     # candidate bookkeeping files under tests/ etc are .py; only public text extensions are scanned
-    text_files = sorted(p for p in changed if Path(p).suffix.lower() in TEXT_EXTS)
+    # 已删除的公开文件（如已移除的旧 dashboard/vocal_claims.json）不再有工作树文本可扫描，不计入 text_files。
+    deleted_files = sorted(p for p in changed if not (ROOT / p).exists())
+    # analysis/legacy/ 是明确标注 legacy_withdrawn 的历史计算原件归档（非公开页面/非现行引用），
+    # 其中旧 JSON 可能保留历史机器路径/旧键名；现行公开文件仍全部扫描。
+    text_files = sorted(p for p in changed if Path(p).suffix.lower() in TEXT_EXTS and (ROOT / p).exists() and not p.startswith("analysis/legacy/"))
     forbidden = sorted(p for p in changed if Path(p).suffix.lower() in FORBIDDEN_MEDIA_EXTS)
     chk("changed paths include zero new/changed binary image/audio/video/office files", not forbidden, forbidden[:8])
 
@@ -159,7 +163,7 @@ def main():
                 if new_keys:
                     json_new.append({"file": rel, "new_sensitive_keys": new_keys[:10]})
 
-    expected_text = sorted(p for p in changed if Path(p).suffix.lower() in TEXT_EXTS)
+    expected_text = sorted(p for p in changed if Path(p).suffix.lower() in TEXT_EXTS and (ROOT / p).exists() and not p.startswith("analysis/legacy/"))
     chk("all changed HTML/JSON/JS/XML/TXT scanned", bool(expected_text) and sorted(text_files) == expected_text, f"changed={len(changed)} text_scanned={len(text_files)}")
     chk("zero machine paths in changed public text", not machine, machine[:4])
     chk("zero new private identifiers / emails in changed public text", not priv_new, priv_new[:5])

@@ -85,6 +85,8 @@ def insert_tier_block(txt, marker_tag):
 
 
 def main():
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import quarantine_legacy_acoustic_pages as legacy
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
     args = ap.parse_args()
@@ -98,6 +100,9 @@ def main():
         p = os.path.join(ROOT, page)
         if not os.path.exists(p):
             print("  [skip] %s 不存在" % page)
+            continue
+        if legacy.is_quarantined_path(p, ROOT):
+            print("  [skip] %s 已隔离为严格 quarantine STUB；跳过旧声学归档提示注入" % page)
             continue
         files[page] = io.open(p, encoding="utf-8", errors="ignore").read()
 

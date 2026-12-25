@@ -7,7 +7,7 @@ import json
 from datetime import date
 from pathlib import Path
 
-ROOT = Path(r"D:\wx409.github.io")
+ROOT = Path(__file__).resolve().parent.parent
 ACT = ROOT / "data" / "activity_master.json"
 OUT = ROOT / "data" / "upcoming.json"
 

@@ -2,14 +2,11 @@
 """把大屏的聚合 JSON 还原成可做统计的明细表。
 
 输入（只读）：
-  dashboard/dashboard_view.json      曲目 × 日指数、91 场事件、每场每曲涨幅
-  dashboard/event_study.json         每场事件的对齐曲线与微博量
-  data/vocal_measurements.json       1006 行声学长表（曲目 × 版本）
-输出：
-  analysis/out/panel_song_day.parquet   曲目 × 日（23 首，含缺口）
-  analysis/out/event_song.parquet       事件 × 曲目（91 × ~25，含 on_setlist）
+  dashboard/dashboard_view.json      曲目 × 日指数、事件、每场每曲涨幅
+输出（仅市场数据；旧声学计算原件另存 analysis/legacy/ 并标 legacy）：
+  analysis/out/panel_song_day.parquet   曲目 × 日（含缺口）
+  analysis/out/event_song.parquet       事件 × 曲目（含 on_setlist）
   analysis/out/events.parquet           事件级元数据
-  analysis/out/vocal.parquet            声学测量长表（展开 metrics）
 """
 import json
 from pathlib import Path
@@ -89,40 +86,12 @@ def events(d):
     return df
 
 
-def vocal():
-    d = read_json(ROOT / "data" / "vocal_measurements.json")
-    rows = []
-    for r in d["rows"]:
-        m = r.get("metrics") or {}
-        v = r.get("verify") or {}
-        p = r.get("provenance") or {}
-        rows.append({
-            "id": r.get("id"), "song": r.get("song"), "version": r.get("version"),
-            "layer": r.get("layer"), "album": r.get("album"),
-            "tour": r.get("tour"), "city": r.get("city"), "date": r.get("date"),
-            "low_note": m.get("low_note"), "low_hz": m.get("low_hz"),
-            "high_note": m.get("high_note"), "high_hz": m.get("high_hz"),
-            "span_octaves": m.get("span_octaves"),
-            "verify_state": v.get("state"),
-            "measured_by": p.get("measured_by"),
-            "extra_metrics": json.dumps({k: x for k, x in m.items()
-                                        if k not in ("low_note", "low_hz", "high_note", "high_hz", "span_octaves")},
-                                       ensure_ascii=False),
-        })
-    df = pd.DataFrame(rows)
-    for c in ("low_hz", "high_hz", "span_octaves"):
-        df[c] = pd.to_numeric(df[c], errors="coerce")
-    df["date"] = pd.to_datetime(df["date"], errors="coerce")
-    return df
-
-
 def main():
     d = read_json(ROOT / "dashboard" / "dashboard_view.json")
     frames = {
         "panel_song_day": panel_song_day(d),
         "event_song": event_song(d),
         "events": events(d),
-        "vocal": vocal(),
     }
     for name, df in frames.items():
         path = OUT / f"{name}.parquet"
@@ -133,9 +102,7 @@ def main():
           "| 曲目-事件行:", len(es),
           "| setlist 行:", int(es["on_setlist"].sum()),
           "| 含 setlist 的事件:", es[es["on_setlist"]]["event_date"].nunique())
-    v = frames["vocal"]
-    print("声学行:", len(v), "| 层:", v["layer"].value_counts().to_dict())
-    print("复核状态 top5:", v["verify_state"].value_counts().head(5).to_dict())
+    # 公开流水线不再计算/输出旧声学层；历史原件见 analysis/legacy/（legacy_withdrawn）。
 
 
 if __name__ == "__main__":

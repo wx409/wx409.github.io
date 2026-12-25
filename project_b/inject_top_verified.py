@@ -38,6 +38,13 @@ def num(v, d=1):
 
 
 def main() -> int:
+    import sys as _sys
+    from pathlib import Path as _Path
+    _sys.path.insert(0, str(_Path(__file__).resolve().parent))
+    import quarantine_legacy_acoustic_pages as legacy
+    if legacy.is_quarantined_path(os.path.join(R, "stage.html"), R):
+        print("stage.html 已隔离为严格 quarantine STUB；跳过旧人耳确认最高音注入/旧数据回写")
+        return 0
     vp = os.path.join(R, "data", "listening_verdicts.json")
     led = json.load(io.open(vp, encoding="utf-8"))
     ok = [x for x in (led.get("items") or [])

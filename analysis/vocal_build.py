@@ -5,21 +5,26 @@
 本脚本只做三件事：
   1. 读这一份长表，按层（录音室/现场/严格精测/他人舞台）分组
   2. 算每个声学维度的中位数、bootstrap 95% CI、n
-  3. 写 dashboard/vocal_claims.json —— 页面、大屏一行结论、自动报告都只读这个文件
+  3. 仅写仓库外私有 legacy 目录并标 legacy_withdrawn（不再写任何公开页面/JSON/报告）
 
 禁止在任何 HTML/MD 里手写「4 首」「61.5Hz」「0.33」这类数字；改数据后重跑即可。
 """
 import hashlib
 import json
+import os
+import tempfile
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-SITE = Path(r"D:\wx409.github.io")
+SITE = Path(__file__).resolve().parents[1]
+LEGACY = {"status": "legacy_withdrawn", "legacy": True, "not_for_public_citation": True,
+          "superseded_by": "https://wx409.github.io/acoustic-v1.html",
+          "legacy_note": "历史声学计算原件，仅供审计留存；已停止现行引用，不得复制到任何公开网页/JSON 或作为公开结论。"}
 SRC = SITE / "data" / "vocal_measurements.json"
-OUT = Path(__file__).resolve().parent / "out"
-OUT.mkdir(exist_ok=True)
+OUT = Path(os.environ.get("WX409_LEGACY_ACOUSTIC_OUT") or (Path(tempfile.gettempdir()) / "wx409_legacy_acoustic_private"))
+OUT.mkdir(parents=True, exist_ok=True)
 RNG = np.random.default_rng(20261108)
 NBOOT = 3000
 
@@ -219,11 +224,10 @@ def main():
                  "stability": stability(live)},
         "per_song": profile(studio, live),
     }
-    out = OUT / "vocal_claims.json"
+    claims.update(LEGACY)
+    out = OUT / "legacy_vocal_claims.json"
     out.write_text(json.dumps(claims, ensure_ascii=False, indent=2), encoding="utf-8")
-    # dashboard/ 由 PowerShell 复制（venv 的 python 对那个目录没有写权限）
-    (OUT / "vocal_claims.min.json").write_text(
-        json.dumps(claims, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    # 仅写仓库外私有 legacy 输出；不再生成任何公开派生文件。
 
     s = claims["studio"]
     print(f"根源 {claims['meta']['source']['file']} | 行 {len(df)} | 曲 {claims['meta']['source']['songs']}")

@@ -11,16 +11,19 @@
   - 每曲跨场最低音的标准差（半音）与极差
   - ICC(1)：单因素随机效应，衡量「曲目间差异」占总方差的比例
     ICC 高 = 每首歌有自己稳定的音区，场次之间抖动小 → 这才是「唱功稳定」的证据
-输出 analysis/out/vocal_live.json
+仅写私有 legacy 输出（WX409_LEGACY_ACOUSTIC_OUT 或系统临时目录），不再写公开路径。
 """
 import json
+import os
+import tempfile
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-OUT = HERE / "out"
+OUT = Path(os.environ.get("WX409_LEGACY_ACOUSTIC_OUT") or (Path(tempfile.gettempdir()) / "wx409_legacy_acoustic_private"))
+OUT.mkdir(parents=True, exist_ok=True)
 RNG = np.random.default_rng(20261107)
 NBOOT = 3000
 MIN_SESSIONS = 3
@@ -108,7 +111,9 @@ def main():
                     "range_semitone": round(float(r["range_semitone"]), 2)}
                    for k, r in per.sort_values("size", ascending=False).iterrows()],
     }
-    (OUT / "vocal_live.json").write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
+    out.update({"status": "legacy_withdrawn", "legacy": True, "not_for_public_citation": True,
+                "superseded_by": "https://wx409.github.io/acoustic-v1.html"})
+    (OUT / "legacy_vocal_live.json").write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
 
     print(f"清洗：{qc['total']} 行 → 单曲单场 {qc['per_song_session']} 行 / {qc['sessions']} 场（剔除空名 {qc['empty_name']}、整场 {qc['aggregate']}）")
     print(f"纳入 {out['n_songs_used']} 首（≥{MIN_SESSIONS} 场，共 {out['n_sessions']} 个观测）")

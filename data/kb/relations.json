@@ -14701,6 +14701,48 @@
  },
  {
   "source": "person:wangxi",
+  "type": "has_event",
+  "target": "event:t033",
+  "context": "career",
+  "source_ref": "timeline.json"
+ },
+ {
+  "source": "show:2025-05-01-shanghai",
+  "type": "held_at",
+  "target": "venue:上海艺海剧院",
+  "context": "2025-05-01",
+  "source_ref": "setlists.json"
+ },
+ {
+  "source": "show:2025-05-01-shanghai",
+  "type": "part_of",
+  "target": "tour:签唱会",
+  "context": "《不说》",
+  "source_ref": "setlists.json"
+ },
+ {
+  "source": "show:2025-05-01-shanghai",
+  "type": "part_of",
+  "target": "tour:签唱会",
+  "context": "《不说》",
+  "source_ref": "cities.json"
+ },
+ {
+  "source": "event:t049",
+  "type": "merged_into",
+  "target": "event:t048",
+  "context": "原始重复记录保留；不作为独立场次",
+  "source_ref": "timeline.json"
+ },
+ {
+  "source": "event:t051",
+  "type": "merged_into",
+  "target": "event:t050",
+  "context": "原始重复记录保留；不作为独立场次",
+  "source_ref": "timeline.json"
+ },
+ {
+  "source": "person:wangxi",
   "type": "has_voice_series",
   "target": "voice_series:elle_p1",
   "context": "ELLE / 微博",

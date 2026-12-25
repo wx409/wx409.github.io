@@ -68,6 +68,7 @@ class KB:
     def __init__(self):
         self.entities, self.facts, self.relations = {}, [], []
         self.fact_n = 0
+        self.stable_fact_ids = set()
 
     def ent(self, eid, etype, name, attrs=None):
         if eid not in self.entities:
@@ -75,13 +76,23 @@ class KB:
                                   "aliases": ALIASES.get(eid, []), "attrs": attrs or {}}
         return eid
 
-    def fact(self, subject, prop, value, valid_from="", valid_to="", source="", conf=0.7, batch=""):
-        self.fact_n += 1
+    def fact(self, subject, prop, value, valid_from="", valid_to="", source="", conf=0.7, batch="", fid=None):
         # 2026-09-13 瘦身 2.0 第八阶段：每条原子事实补 source_url + source_type，
         # 使 facts.json 单条即可追溯（此前只有 source 文件名，外部读者无法定位）。
         # 2026-10-13：新增 batch —— 批次/样本量标注（口径冲突时唯一能分清"哪份是真的"的字段）。
         s_url, s_type = SOURCE_REGISTRY.get(source, ("", "站内数据"))
-        self.facts.append({"id": "f%04d" % self.fact_n, "subject": subject, "property": prop,
+        if fid:
+            self.stable_fact_ids.add(fid)
+            m = re.match(r"^f(\d+)$", str(fid))
+            if m:
+                self.fact_n = max(self.fact_n, int(m.group(1)))
+            else:
+                self.fact_n += 1
+            rec_id = fid
+        else:
+            self.fact_n += 1
+            rec_id = "f%04d" % self.fact_n
+        self.facts.append({"id": rec_id, "subject": subject, "property": prop,
                            "value": value, "valid_from": valid_from, "valid_to": valid_to,
                            "source": source, "batch": batch, "source_url": s_url, "source_type": s_type,
                            "confidence": round(conf, 2)})
@@ -91,10 +102,244 @@ class KB:
                                "context": context, "source_ref": ref})
 
 
+class KBMergeError(RuntimeError):
+    pass
+
+
+def _fact_sem_key(f):
+    return (str(f.get("subject", "")), str(f.get("property", "")), str(f.get("value", "")),
+            str(f.get("valid_from", "")), str(f.get("valid_to", "")), str(f.get("source", "")),
+            str(f.get("batch", "")))
+
+
+def _rel_key(r):
+    return (str(r.get("source", "")), str(r.get("type", "")), str(r.get("target", "")),
+            str(r.get("context", "")), str(r.get("source_ref", "")))
+
+
+def _protect_manifest():
+    p = DATA / "career_errata_batch2_kb_protect.json"
+    return load(p, {}) or {}
+
+
+def merge_with_existing(existing_doc, existing_facts, existing_rels, fresh_kb, protect=None):
+    """受控增量合并：fresh base 只更新/补充，绝不删除既有实体/事实/关系或墓碑。
+
+    - 保护名单（CAREER 已核实体/事实/墓碑及其稳定 ID）由 fresh base 跳过，原样保留。
+    - 未保护记录：按稳定 ID（timeline 显式 kb_*）、语义键匹配更新；匹配不到才新增。
+    - 合并后执行不变量校验：旧 ID/关系键/墓碑全部仍在，否则抛 KBMergeError（fail-closed）。
+    """
+    import copy
+    protect = _protect_manifest() if protect is None else protect
+    canon_path = DATA / "career_errata_batch2_kb_canonical.json"
+    canon_doc = load(canon_path, {}) or {}
+    canon_e = canon_doc.get("entities") or {}
+    canon_f = canon_doc.get("facts") or {}
+    protected_e = set(protect.get("protected_entity_ids") or [])
+    protected_f = set(protect.get("protected_fact_ids") or [])
+    tomb_e = set(protect.get("tombstone_entity_ids") or [])
+    tomb_f = set(protect.get("tombstone_fact_ids") or [])
+    exist_e = (existing_doc or {}).get("entities") or {}
+    if not isinstance(exist_e, dict) or not isinstance(existing_facts, list) or not isinstance(existing_rels, list):
+        raise KBMergeError("existing KB layers malformed")
+    # 受控迁移（仅用于生产基线尚未执行 CAREER-002 的首次重放）：
+    # 只有当既有 ID 仍是 manifest 明确登记的原始重复活动行（类型/名称/属性/值逐项相等）时，
+    # 才允许将其原地改为墓碑（ID 不变、旧关系保留）。任何缺失/已被改写/其他类型一律 fail-closed。
+    mig_e = protect.get("tombstone_entity_migrations") or {}
+    mig_f = protect.get("tombstone_fact_migrations") or {}
+    migrate_e, migrate_f = set(), set()
+    for eid in sorted(tomb_e):
+        rec = exist_e.get(eid)
+        if isinstance(rec, dict) and rec.get("type") == "merged_duplicate":
+            continue
+        tmpl = mig_e.get(eid)
+        if not tmpl or not isinstance(rec, dict) or rec.get("type") != tmpl.get("original_type") or rec.get("name") != tmpl.get("original_name"):
+            raise KBMergeError(f"protected tombstone entity missing/altered: {eid}")
+        migrate_e.add(eid)
+    # 墓碑必须已在既有 KB 中（若已丢，拒绝用 fresh base 假装修复）。
+    exist_f_by_id = {f.get("id"): f for f in existing_facts if isinstance(f, dict) and f.get("id")}
+    for fid in sorted(tomb_f):
+        rec = exist_f_by_id.get(fid)
+        if isinstance(rec, dict) and rec.get("property") == "merged_duplicate":
+            continue
+        tmpl = mig_f.get(fid)
+        if (not tmpl or not isinstance(rec, dict) or rec.get("subject") != "person:wangxi"
+                or rec.get("property") != tmpl.get("original_property") or rec.get("value") != tmpl.get("original_value")):
+            raise KBMergeError(f"protected tombstone fact missing/altered: {fid}")
+        migrate_f.add(fid)
+    for eid in sorted(protected_e - tomb_e):
+        if eid not in exist_e:
+            raise KBMergeError(f"protected entity missing from existing KB: {eid}")
+    for fid in sorted(protected_f - tomb_f):
+        if fid not in exist_f_by_id:
+            raise KBMergeError(f"protected fact missing from existing KB: {fid}")
+
+    # ---------- entities ----------
+    merged_e = copy.deepcopy(exist_e)
+    for eid, frec in fresh_kb.entities.items():
+        frec = copy.deepcopy(frec)
+        if eid in merged_e:
+            ex = merged_e[eid]
+            if eid in tomb_e or (isinstance(ex, dict) and ex.get("src") == "voice_corpus.json"):
+                continue
+            if eid in protected_e:
+                # CAREER 受保护实体：fresh canonical（已由 timeline overrides 规范）覆盖已核文案/日期，
+                # 同时保留既有额外 attrs/顶层扩展字段，不丢任何历史元数据。
+                attrs = dict(ex.get("attrs") or {})
+                attrs.update(frec.get("attrs") or {})
+            else:
+                attrs = dict(frec.get("attrs") or {})
+                attrs.update(ex.get("attrs") or {})          # 既有已核属性优先，fresh 只补新键
+            aliases = list(dict.fromkeys((ex.get("aliases") or []) + (frec.get("aliases") or [])))
+            extra = {k: v for k, v in ex.items() if k not in ("type", "name", "aliases", "attrs")}
+            new = dict(frec)
+            new.update(extra)
+            new["type"] = frec.get("type", ex.get("type"))
+            new["name"] = frec.get("name", ex.get("name"))
+            new["aliases"] = aliases
+            new["attrs"] = attrs
+            merged_e[eid] = new
+        else:
+            # fresh 独有记录：若不是既有 voice 记录，则作为新事实加入（不覆盖、不删除任何旧记录）。
+            merged_e[eid] = frec
+    # 保护名单内非墓碑实体：以显式已核 canonical overlay 为准（fresh 只提供基础结构），
+    # 同时合并既有额外 attrs/顶层扩展字段；overlay 缺失时 fail-closed。
+    for eid in sorted(protected_e - tomb_e):
+        if eid not in canon_e or not isinstance(canon_e[eid], dict):
+            raise KBMergeError(f"protected canonical entity overlay missing: {eid}")
+        ex = exist_e.get(eid)
+        if not isinstance(ex, dict):
+            raise KBMergeError(f"protected entity missing from existing KB: {eid}")
+        rec = copy.deepcopy(canon_e[eid])
+        attrs = dict(ex.get("attrs") or {}); attrs.update(rec.get("attrs") or {})
+        merged_e[eid] = dict(rec)
+        merged_e[eid]["attrs"] = attrs
+    for eid in sorted(migrate_e):
+        tmpl = mig_e[eid]
+        ex = exist_e[eid]
+        merged_e[eid] = {
+            "type": "merged_duplicate",
+            "name": "原始重复记录已并入 %s（%s）" % (tmpl["merged_into"], tmpl["label"]),
+            "aliases": [],
+            "attrs": {"date": (ex.get("attrs") or {}).get("date") or tmpl.get("date", ""),
+                      "merged_into": tmpl["merged_into"], "original_name": tmpl["original_name"],
+                      "original_type": tmpl["original_type"], "status": "duplicate_merged"},
+        }
+
+    # ---------- facts ----------
+    merged_f = copy.deepcopy(existing_facts)
+    by_id = {f.get("id"): i for i, f in enumerate(merged_f) if isinstance(f, dict) and f.get("id")}
+    sem_idx = {}
+    for i, f in enumerate(merged_f):
+        if isinstance(f, dict):
+            sem_idx.setdefault(_fact_sem_key(f), []).append(i)
+    matched = set()
+    next_num = 1
+    for k in by_id:
+        m = re.match(r"^f(\d+)$", str(k))
+        if m:
+            next_num = max(next_num, int(m.group(1)) + 1)
+    existing_ids = set(by_id)
+    for frec in fresh_kb.facts:
+        fid = frec.get("id")
+        idx = None
+        # 1) explicit stable ID (timeline kb_fact_id only; auto-numbered fresh IDs are NOT identities)
+        if fid and fid in getattr(fresh_kb, "stable_fact_ids", set()) and fid in by_id and by_id[fid] not in matched:
+            idx = by_id[fid]
+        # 2) semantic match (protects comments/other records even if source inputs absent in isolated tree)
+        if idx is None:
+            for cand in sem_idx.get(_fact_sem_key(frec), []):
+                if cand not in matched:
+                    idx = cand
+                    break
+        if idx is not None:
+            matched.add(idx)
+            ex = merged_f[idx]
+            if ex.get("id") in tomb_f:
+                continue
+            new = copy.deepcopy(frec)
+            new["id"] = ex["id"]                   # keep existing stable ID
+            for k in ("source_url", "source_type", "batch"):
+                if not new.get(k) and ex.get(k):
+                    new[k] = ex[k]
+            merged_f[idx] = new
+            continue
+        # genuinely new fact
+        new = copy.deepcopy(frec)
+        if fid and fid in getattr(fresh_kb, "stable_fact_ids", set()) and fid not in existing_ids:
+            new["id"] = fid
+        else:
+            while ("f%04d" % next_num) in existing_ids:
+                next_num += 1
+            new["id"] = "f%04d" % next_num
+            next_num += 1
+        existing_ids.add(new["id"])
+        merged_f.append(new)
+        matched.add(len(merged_f) - 1)
+    for fid in sorted(migrate_f):
+        tmpl = mig_f[fid]
+        rec = by_id[fid]
+        old = merged_f[rec]
+        merged_f[rec] = {
+            "id": fid, "subject": "person:wangxi", "property": "merged_duplicate",
+            "value": "原始重复记录已并入 %s（%s，%s；不作为独立事实引用）" % (tmpl["merged_into_fact"], tmpl["merged_into_event"], tmpl["label"]),
+            "valid_from": old.get("valid_from", tmpl.get("date", "")), "valid_to": old.get("valid_to", ""),
+            "source": old.get("source", "timeline.json"), "batch": old.get("batch", ""),
+            "source_url": old.get("source_url", ""), "source_type": old.get("source_type", ""), "confidence": 0.0,
+        }
+    for fid in sorted(protected_f - tomb_f):
+        if fid not in canon_f or not isinstance(canon_f[fid], dict):
+            raise KBMergeError(f"protected canonical fact overlay missing: {fid}")
+        rec = by_id.get(fid)
+        if rec is None:
+            raise KBMergeError(f"protected fact missing from existing KB: {fid}")
+        merged_f[rec] = copy.deepcopy(canon_f[fid])
+
+    # ---------- relations ----------
+    merged_r = copy.deepcopy(existing_rels)
+    seen_r = {_rel_key(r) for r in merged_r if isinstance(r, dict)}
+    for r in fresh_kb.relations:
+        k = _rel_key(r)
+        if k not in seen_r:
+            merged_r.append(copy.deepcopy(r))
+            seen_r.add(k)
+    for eid in sorted(migrate_e):
+        tmpl = mig_e[eid]
+        rr = {"source": eid, "type": "merged_into", "target": tmpl["merged_into"],
+              "context": "原始重复记录保留；不作为独立场次", "source_ref": "timeline.json"}
+        if _rel_key(rr) not in seen_r:
+            merged_r.append(rr)
+            seen_r.add(_rel_key(rr))
+
+    # ---------- preservation invariants (fail-closed) ----------
+    missing_e = [k for k in exist_e if k not in merged_e]
+    missing_f = [k for k in exist_f_by_id if k not in {f.get("id") for f in merged_f}]
+    old_r_keys = {_rel_key(r) for r in existing_rels if isinstance(r, dict)}
+    missing_r = [k for k in old_r_keys if k not in seen_r]
+    if missing_e or missing_f or missing_r:
+        raise KBMergeError("merge would lose existing records: entities=%d facts=%d relations=%d"
+                           % (len(missing_e), len(missing_f), len(missing_r)))
+    for eid in tomb_e:
+        if merged_e.get(eid, {}).get("type") != "merged_duplicate":
+            raise KBMergeError("tombstone entity lost: %s" % eid)
+    fm = {f.get("id"): f for f in merged_f if isinstance(f, dict)}
+    for fid in tomb_f:
+        if fm.get(fid, {}).get("property") != "merged_duplicate":
+            raise KBMergeError("tombstone fact lost: %s" % fid)
+    for rk in protect.get("protected_relation_keys") or []:
+        if not any(isinstance(r, dict) and (r.get("source"), r.get("type"), r.get("target")) == tuple(rk)[:3]
+                   for r in merged_r):
+            raise KBMergeError("protected relation lost: %s" % (rk,))
+    new_kb = KB()
+    new_kb.entities, new_kb.facts, new_kb.relations = merged_e, merged_f, merged_r
+    return new_kb
+
+
 def build(force: bool = False):
-    if sys.stdout and getattr(sys.stdout, "buffer", None):
+    # 不替换/关闭 sys.stdout 包装器（同进程多次 build 会触发 I/O operation on closed file）。
+    if sys.stdout and hasattr(sys.stdout, "reconfigure"):
         try:
-            sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
+            sys.stdout.reconfigure(encoding="utf-8", errors="replace")
         except Exception:
             pass
     OUT.mkdir(parents=True, exist_ok=True)
@@ -125,12 +370,20 @@ def build(force: bool = False):
 
     # ---- 1) timeline.json → 生涯事实 + event 实体 ----
     tl = load(DATA / "timeline.json", [])
+    # CAREER-001..005 持久覆盖：即使 raw timeline 含旧重复行/旧表述，也在内存中规范为已核年表（不改 timeline 文件）。
+    try:
+        from career_errata_persistence import apply_timeline_overrides
+        tl = apply_timeline_overrides(tl, ROOT)
+    except Exception as _e:
+        print("[FAIL-CLOSED] timeline 规范失败: %s" % _e)
+        raise SystemExit(2)
     for i, e in enumerate(tl):
-        eid = "event:t%03d" % i
+        # 稳定 ID：timeline 显式携带 kb_event_id / kb_fact_id（去重合并后不得按 enumerate 重排）。
+        eid = e.get("kb_event_id") or ("event:t%03d" % i)
         kb.ent(eid, "event", e.get("title", ""), {"date": e.get("date"), "type": e.get("type")})
         conf = 0.95 if e.get("source") in ("公开资料", "官方") or e.get("stage") else 0.8
         kb.fact("person:wangxi", "career_%s" % e.get("type", "event"), e.get("title", ""),
-                e.get("date", ""), "", "timeline.json", conf)
+                e.get("date", ""), "", "timeline.json", conf, fid=e.get("kb_fact_id"))
         kb.rel("person:wangxi", "has_event", eid, e.get("type", ""), "timeline.json")
         # The separately sourced 2014 award keeps a stable fact ID (do not shift existing facts).
         if e.get("title") == "获第十届全军文艺汇演声乐表演个人一等奖" and e.get("date") == "2014":
@@ -293,50 +546,39 @@ def build(force: bool = False):
         kb.fact("person:wangxi", "member_of", org, vf, vt, "timeline.json", 0.95)
         kb.rel("person:wangxi", "belongs_to", "org:%s" % org, "%s→%s" % (vf, vt or "至今"), "timeline.json")
 
-    # ---- 写入守卫：防止「全量重建」把已固化的 KB 回退（2026-12-13）----
-    # 2026-12-16 修正：deploy_all 里 build_kb_graph 之后紧跟着 integrate_voice_kb.py，
-    # 它会把 voice_corpus 的实体/事实/关系补回。旧守卫拿「重建产物」去比「已含
-    # voice 的落盘 KB」，永远少 182/529/275 条 → 每次部署都被拦。
-    # 所以：基线先剔除 voice_corpus 注入项，且对正常数据波动留 10% 容差。
-    VOICE_MARK = "voice_corpus.json"
-    TOL = 0.90  # 新值 < 基线 * 0.90 才判为回退
-
-    old_docs = (load(OUT / "entities.json", {}) or {})
-    old_ent_map = old_docs.get("entities") or {}
-    old_e = sum(1 for v in old_ent_map.values()
-                if not (isinstance(v, dict) and v.get("src") == VOICE_MARK))
-    old_f = sum(1 for f in (load(OUT / "facts.json", []) or [])
-                if isinstance(f, dict) and f.get("source") != VOICE_MARK)
-    old_r = sum(1 for r in (load(OUT / "relations.json", []) or [])
-                if isinstance(r, dict) and r.get("source_ref") != VOICE_MARK)
-    new_e, new_f, new_r = len(kb.entities), len(kb.facts), len(kb.relations)
-    regress = []
-    if old_e and new_e < old_e * TOL:
-        regress.append(f"entities {old_e} -> {new_e}")
-    if old_f and new_f < old_f * TOL:
-        regress.append(f"facts {old_f} -> {new_f}")
-    if old_r and new_r < old_r * TOL:
-        regress.append(f"relations {old_r} -> {new_r}")
-    if regress and not force:
-        print("[GUARD] 拒绝写入：拟写入结果显著小于现有 KB（防止回退）")
-        for x in regress:
-            print("  -", x)
-        print("  如确认要回退，重跑并加 --force")
+    # ---- 受控增量合并 + fail-closed 守卫（替代旧「全量覆盖 + 10% 容差」）----
+    # fresh base 可能天然缺少后注入层（voice_corpus / 观众评论维度 / 墓碑）或随时间线去重变化；
+    # 因此绝不整层覆盖，而是以既有 KB 为基线增量合并：旧 ID/关系键/墓碑全部保留，
+    # 若合并会导致任何既有记录丢失，立即中止且不写盘（--force 也不能绕过保护不变量）。
+    out_doc = load(OUT / "entities.json", {}) or {}
+    out_facts = load(OUT / "facts.json", []) or []
+    out_rels = load(OUT / "relations.json", []) or []
+    old_manifest = load(OUT / "manifest.json", {}) or {}
+    try:
+        merged = merge_with_existing(out_doc, out_facts, out_rels, kb)
+    except KBMergeError as _e:
+        print("[GUARD-FAIL-CLOSED] 受控增量合并拒绝写入：%s" % _e)
         raise SystemExit(1)
-    if regress and force:
-        print("[GUARD] --force：允许回退", "；".join(regress))
+    if out_facts:
+        print("[KB-MERGE] fresh base %d/%d/%d + existing %d/%d/%d -> merged %d/%d/%d" % (
+            len(kb.entities), len(kb.facts), len(kb.relations),
+            len(out_doc.get("entities") or {}), len(out_facts), len(out_rels),
+            len(merged.entities), len(merged.facts), len(merged.relations)))
+    kb = merged
 
     save("entities.json", {"generated_at": datetime.now().strftime("%Y-%m-%d %H:%M"),
                            "entity_count": len(kb.entities), "entities": kb.entities})
     save("facts.json", kb.facts)
     save("relations.json", kb.relations)
+    srcs = list(dict.fromkeys(list(old_manifest.get("sources") or []) + [
+        "timeline.json", "setlists.json", "cities.json", "albums.json",
+        "songs_meta.json", "entity_index.json", "live_repos.json",
+        "quotes.json", "tour/*.json", "tavern_transcripts.json"]))
     save("manifest.json", {"generated_at": datetime.now().strftime("%Y-%m-%d %H:%M"),
                            "facts": len(kb.facts), "relations": len(kb.relations),
                            "entities_by_type": {t: sum(1 for e in kb.entities.values() if e["type"] == t)
                                                 for t in sorted(set(e["type"] for e in kb.entities.values()))},
-                           "sources": ["timeline.json", "setlists.json", "cities.json", "albums.json",
-                                       "songs_meta.json", "entity_index.json", "live_repos.json",
-                                       "quotes.json", "tour/*.json", "tavern_transcripts.json"]})
+                           "sources": srcs})
     build_digest(kb)
     print("[KB] 实体 %d / 事实 %d / 关系 %d" % (len(kb.entities), len(kb.facts), len(kb.relations)))
     return kb

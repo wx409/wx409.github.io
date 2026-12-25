@@ -170,6 +170,10 @@ th{{background:#f6efe1;white-space:nowrap}}
 
 
 def build() -> int:
+    import quarantine_legacy_acoustic_pages as legacy
+    if legacy.is_quarantined_path(OUT_A, SITE) or legacy.is_quarantined_path(OUT_B, SITE):
+        print("singing.html / singing-social.html 已隔离为严格 quarantine STUB；跳过旧声学文章页生成")
+        return 0
     md_a = MD_A.read_text(encoding="utf-8")
     md_b = MD_B.read_text(encoding="utf-8")
     # 隐私/量级词闸门（上线前核对；命中即拒绝生成）

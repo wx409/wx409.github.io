@@ -10,11 +10,12 @@
 """
 import hashlib
 import json
+import os
 from pathlib import Path
 
 import pandas as pd
 
-RAW_DIR = Path(r"E:\wx\index_records\raw_archive")
+RAW_DIR = Path(os.environ.get("WX409_ANALYSIS_RAW_ARCHIVE") or r"E:\wx\index_records\raw_archive")
 OUT = Path(__file__).resolve().parent / "out"
 OUT.mkdir(exist_ok=True)
 TARGET = OUT / "raw_panel.parquet"
@@ -29,6 +30,11 @@ def latest_raw():
 
 
 def main():
+    if os.environ.get("WX409_ANALYSIS_CACHE_ONLY") == "1":
+        if not (TARGET.exists() and MANIFEST.exists()):
+            raise SystemExit("[cache-only] raw_panel.parquet / manifest 不存在，拒绝读取外部 raw_archive")
+        print(f"缓存命中（cache-only，不读外部 raw_archive）：{TARGET.name}")
+        return
     src = latest_raw()
     digest = hashlib.sha256()
     with open(src, "rb") as f:

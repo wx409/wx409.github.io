@@ -19,10 +19,10 @@
 
 ## 赛事与奖项（`awards`）
 
-- **正确值**：2011 第八届中国音乐金钟奖流行音乐大赛男子组金奖；2013 第十五届 CCTV 青年歌手电视大奖赛流行唱法总冠军；2014 第十届全军文艺汇演声乐表演个人一等奖；2016《我是歌手》第四季踢馆夺冠
-- **出处**：2011、2013 · https://www.cflac.org.cn/wywzt/yy/yysh/yyjzj/201110/t20111028_15407.htm · https://www.cntv.cn/qgs/ · https://www.cflac.org.cn/wywzt/2013/15qinggesai/meiti/201306/t20130605_195648.html · https://ent.people.com.cn/n1/2018/1212/c1012-30462452.html。2014 · https://www.dfyanyi.com/dfyyjt/ejyy/202608/6da4f91ae64145ceb1b81735ba7b741e.shtml · https://m.thepaper.cn/newsDetail_forward_16513532 · https://www.showstart.com/event/311426。2016 · 新华网 2016-02-20（《我是歌手》逆袭的低音炮）
+- **正确值**：2011 第八届中国音乐金钟奖流行音乐大赛男子组金奖；2013 第十五届 CCTV 青年歌手电视大奖赛流行唱法总冠军；2014 第十届全军文艺汇演声乐表演个人一等奖；2016-02-19《我是歌手》第四季第六期：演唱《Besame Mucho》获当期第一、踢馆成功（节目播出日，非录制日）
+- **出处**：2011、2013 · https://www.cflac.org.cn/wywzt/yy/yysh/yyjzj/201110/t20111028_15407.htm · https://www.cntv.cn/qgs/ · https://www.cflac.org.cn/wywzt/2013/15qinggesai/meiti/201306/t20130605_195648.html · https://ent.people.com.cn/n1/2018/1212/c1012-30462452.html。2014 · https://www.dfyanyi.com/dfyyjt/ejyy/202608/6da4f91ae64145ceb1b81735ba7b741e.shtml · https://m.thepaper.cn/newsDetail_forward_16513532 · https://www.showstart.com/event/311426。2016 · 新华网 2016-02-20（《我是歌手》逆袭的低音炮） · https://news.sina.com.cn/o/2016-02-20/doc-ifxprupc9511187.shtml · https://www.mgtv.com/b/290525/3105415.html · https://ent.sina.com.cn/music/zy/2016-02-19/doc-ifxprucu3019926.shtml?from=wap
 - **核实日期**：2026-12-24
-- **已知错误写法**：把「踢馆夺冠」写成「补位夺冠」；把金钟奖写成「金奖第一名（终身）」等加码说法
+- **已知错误写法**：把《我是歌手》第四季第六期当期第一/踢馆成功写成「补位夺冠」或「歌王/总冠军」；把播出日期写成录制日期；把评论「打破高音必胜论」当比赛事实；把金钟奖写成「金奖第一名（终身）」等加码说法
 
 ## 音程换算（自测纪律）（`interval_semitone_rule`）
 

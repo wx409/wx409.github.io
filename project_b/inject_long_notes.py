@@ -75,6 +75,10 @@ def build(doc):
 
 
 def main() -> int:
+    import quarantine_legacy_acoustic_pages as legacy
+    if legacy.is_quarantined_path(os.path.join(R, "vocal.html"), R):
+        print("vocal.html 已隔离为严格 quarantine STUB；跳过旧长声读数注入")
+        return 0
     p = os.path.join(R, "vocal.html")
     j = os.path.join(R, "data", "archive_long_notes.json")
     if not os.path.exists(j):

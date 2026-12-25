@@ -1,273 +1,106 @@
 # -*- coding: utf-8 -*-
-"""P1-2 跨源措辞差表：同一事件在「巡演 talk（口语层）／活动表（事务层）／巡演长表（曲目层）」的措辞差异
-
-先做**字段映射人工确认**（这是本步的前置，不是装饰）：
-  · `data/activity_master.json`   → 事件文本 = `rows[].title` ＋ `city` ＋ `note`（初版自动探测的
-    `name/desc/venue` 三个键在该文件里**并不存在**，等于把事务层测成了空表 → 已修）
-  · `data/tour_talks_sentences.json` → 句子在 `groups[].items[].sentences[]`（初版探测的
-    `sentences/rows/items` 顶层键不存在 → 口语层同样取到 0 条 → 已修）
-  · `data/setlists.json` → `setlists` 是**按日期做键的字典**（初版按 `shows/rows/items` 探测 → 曲目层取到 0 条 → 已修）
-计数口径：口语层 1459 句 / 67 源 / 12 组（文件自带 counts）；活动表 458 事件；长表 64 场。
-
-输出：`data/cross_source_wording.json` ＋ `E:\\wx\\论文素材_王晰作传\\原始材料\\跨源措辞差表_v1.md`
-用法：python -X utf8 project_b\\build_cross_wording.py
-"""
+"""Cross-source wording v2: per-source date identity, no inferred exact match from city alone."""
 from __future__ import annotations
-import json
-import re
-import sys
-from collections import Counter
+import argparse, json, re, tempfile
+from collections import defaultdict, Counter
 from datetime import date
 from pathlib import Path
 
-sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-SITE = Path(r"D:\wx409.github.io")
-D = SITE / "data"
-RAW = Path(r"E:\wx\论文素材_王晰作传\原始材料")
-OUT_JS = D / "cross_source_wording.json"
-OUT_MD = RAW / "跨源措辞差表_v1.md"
+SITE=Path(__file__).resolve().parents[1]
+RAW=Path(r'E:\wx\论文素材_王晰作传\原始材料')
+FIELD_MAP={
+ 'activity_master':{'file':'data/activity_master.json','container':'rows','text_fields':['title','city','note','kind'],'date_field':'date','verified':True,'note':'以日期、城市、类别与长表命中明示字段检查；同日其他城市或冲突日期不算同一场。'},
+ 'tour_talks_sentences':{'file':'data/tour_talks_sentences.json','container':'groups[].items[].sentences[]','text_fields':['text'],'date_field':'items[].source / items[].part_title','verified':True,'note':'逐来源核对完整日期或末尾月日；多场无明确日期不匹配，单一场次仅候选。机器稿不作为公开逐字引文。'},
+ 'setlists':{'file':'data/setlists.json','container':'setlists（按场次键的字典）','text_fields':['songs[].title','theme','venue'],'date_field':'date','verified':True,'note':'实际日期、巡次、城市联合校验。'} }
 
-# ── 字段映射（人工确认后写死；改数据源必须同步改这里）──
-FIELD_MAP = {
-    "activity_master": {"file": "data/activity_master.json", "container": "rows",
-                        "text_fields": ["title", "city", "note"], "date_field": "date",
-                        "verified": True,
-                        "note": "确认于 2026-10-14：该文件**没有** name/desc/venue 字段；"
-                                "事务层文本取 title＋city＋note"},
-    "tour_talks_sentences": {"file": "data/tour_talks_sentences.json",
-                             "container": "groups[].items[].sentences[]", "text_fields": ["text"],
-                             "date_field": "", "verified": True,
-                             "note": "确认于 2026-10-14：句子在 groups→items→sentences 三层之下；"
-                                     "groups[].tour/city 可作事件归属"},
-    "setlists": {"file": "data/setlists.json", "container": "setlists（按日期为键的字典）",
-                 "text_fields": ["songs[].title", "theme", "venue"], "date_field": "date",
-                 "verified": True,
-                 "note": "确认于 2026-10-14：setlists 是 dict，键为日期；曲目写法取 songs[].title"},
-}
+def read(path):
+ return json.loads(path.read_text(encoding='utf-8-sig'))
+def norm_city(s):return re.sub(r'(收官|首演|站)$','',str(s or '').strip()) if str(s or '').strip().lower() not in ('nan','none','?') else ''
+def iso(y,m,d):
+ try:return date(int(y),int(m),int(d)).isoformat()
+ except ValueError:return None
+FULL=re.compile(r'(?<!\d)(20\d{2})[-年_./]?(0[1-9]|1[0-2])[-月_./]?(0[1-9]|[12]\d|3[01])(?!\d)')
+TAIL_MD=re.compile(r'(?<!\d)(0?[1-9]|1[0-2])[.月/-](0?[1-9]|[12]\d|3[01])(?:日)?\s*$')
 
+def dates_from_source(item,candidates):
+ source=str(item.get('source') or '');title=str(item.get('part_title') or ''); explicit={iso(*m.groups()) for m in FULL.finditer(source+' '+title)}-{None};
+ md=TAIL_MD.search(title)
+ if md:
+  yrs={x['date'][:4] for x in candidates}; resolved={iso(y,*md.groups()) for y in yrs}-{None};resolved={x for x in resolved if x in {c['date'] for c in candidates}}
+  if not resolved:return explicit, 'title_month_day_not_in_candidate'
+  if explicit and not explicit.intersection(resolved):return explicit|resolved,'source_title_conflict'
+  explicit=explicit.intersection(resolved) if explicit else resolved
+ return explicit,None
 
-def load(p, default=None):
-    try:
-        return json.loads(Path(p).read_text(encoding="utf-8"))
-    except Exception:
-        return default
+def choose(item,candidates):
+ ds,err=dates_from_source(item,candidates)
+ if err:return None,err
+ if ds:
+  matches=[c for c in candidates if c['date'] in ds]
+  if len(ds)==1 and len(matches)==1:return matches[0], 'source_date'
+  return None,'source_date_ambiguous_or_no_match'
+ if len(candidates)==1:return candidates[0],'unique_tour_city_candidate'
+ return None,'no_exact_date_multiple_or_zero_candidates'
 
+def act_join(e,rows):
+ exact=[];candidates=[]; excluded=Counter()
+ for r in rows:
+  if str(r.get('date'))!=e['date']:continue
+  if norm_city(r.get('city'))!=norm_city(e['city']):excluded['different_or_unknown_city']+=1;continue
+  if r.get('kind')!='巡演/音乐会':excluded['different_kind']+=1;continue
+  tit=str(r.get('title') or '');note=str(r.get('note') or '')
+  if any(w in tit for w in ('彩排','预售','开票','分享','超话','官宣')):excluded['not_performance_record']+=1;continue
+  m=re.search(r'长表命中\s*=\s*(\d{4}-\d{2}-\d{2})\s*([^｜；;\n]+)',note)
+  if m:
+   if m.group(1)!=e['date'] or norm_city(m.group(2))!=norm_city(e['city']):excluded['explicit_date_or_city_conflict']+=1;continue
+   exact.append(tit)
+  else:candidates.append(tit)
+ return {'n_rows':len(exact),'title':exact[0] if exact else '', 'note':'仅按明确长表命中对齐，不代表独立信源或准确性结论。' if exact else '无可确认的事务层同场记录。', 'matched_titles':exact,'same_date_city_pending':candidates,'excluded_counts':dict(excluded)}
 
-def verify_field_map() -> list[str]:
-    """★ 启动时校验 FIELD_MAP 的上游字段是否真的存在。
+def build(activity,talkdb,sl,canon):
+ rows=activity['rows'];groups=talkdb['groups'];setlists=sl['setlists'];
+ if not isinstance(rows,list) or not isinstance(groups,list) or not isinstance(setlists,dict):raise ValueError('上游容器格式变化')
+ events=[];by=defaultdict(list);known={}
+ for k,v in setlists.items():
+  if not isinstance(v,dict) or not v.get('date') or not v.get('city') or not v.get('tour') or not isinstance(v.get('songs'),list):raise ValueError(f'场次字段异常 {k}')
+  event={'key':str(k),'date':v['date'],'city':v['city'],'tour':v['tour'],'venue':v.get('venue') or '', 'songs':[x['title'] for x in v['songs'] if isinstance(x,dict) and x.get('title')]}
+  date.fromisoformat(event['date']);events.append(event);by[(event['tour'],norm_city(event['city']))].append(event);known[event['key']]=event
+ bucket=defaultdict(list);unresolved=[];seen=set();total=0
+ for g in groups:
+  tour,city=g['tour'],norm_city(g['city']);cand=by.get((tour,city),[])
+  for item in g['items']:
+   if not isinstance(item.get('sentences'),list):raise ValueError('talk 句子容器异常')
+   item_id=(item.get('bv'),item.get('part'),item.get('source'));n=sum(bool(str(s.get('text') or '').strip()) for s in item['sentences']);total+=n
+   if item_id in seen:
+    unresolved.append({'tour':tour,'city':city,'bv':item.get('bv'),'part':item.get('part'),'n_sent':n,'reason':'duplicate_source_part','candidate_dates':[x['date'] for x in cand]});continue
+   seen.add(item_id); e,method=choose(item,cand)
+   if not e:unresolved.append({'tour':tour,'city':city,'bv':item.get('bv'),'part':item.get('part'),'n_sent':n,'reason':method,'candidate_dates':[x['date'] for x in cand]});continue
+   bucket[e['key']].append((item,n,method))
+ aliases=canon.get('aliases') or {};alias2canon={str(n):k for k,v in aliases.items() if isinstance(v,list) for n in v}
+ out=[]
+ for key,parts in bucket.items():
+  e=known[key];n=sum(x[1] for x in parts);ex=sum(x[1] for x in parts if x[2]=='source_date');prov=[{'bv':x.get('bv'),'part':x.get('part'),'part_title':x.get('part_title',''),'n_sent':num,'match_basis':basis} for x,num,basis in parts];
+  out.append({'date':e['date'],'tour':e['tour'],'city':e['city'],'venue':e['venue'],'n_songs':len(e['songs']), 'talk_layer':{'n_sent':n,'source_date_sentences':ex,'candidate_sentences':n-ex,'sample':'','timecode':'','src':'','asr_quote_status':'machine_transcript_not_quoted','parts':prov},'act_layer':act_join(e,rows),'list_layer':{'songs_head':e['songs'][:6],'alias_written':[x for x in e['songs'] if x in alias2canon],'alias_note':'仅曲名写法对照，不评准确性；规范表 data/song_aliases.json'}})
+ out.sort(key=lambda x:(-x['n_songs'],x['date'],x['city']));matched=sum(x['talk_layer']['n_sent'] for x in out);unm=sum(x['n_sent'] for x in unresolved)
+ assert matched+unm==total
+ return {'schema':2,'generated_at':date.today().isoformat(),'field_map':FIELD_MAP,'layer_counts':{'talk_sentences':total,'talk_groups':len(groups),'talk_counts_from_file':talkdb.get('counts'),'activity_events':len(rows),'setlist_shows':len(events),'date_supported_sentences':sum(x['talk_layer']['source_date_sentences'] for x in out),'candidate_sentences':sum(x['talk_layer']['candidate_sentences'] for x in out),'unresolved_sentences':unm},'events':out,'unmatched_talk_groups':unresolved,'caliber':'逐来源日期证据或单一巡次城市候选；同日异城、异类或内部明确日期冲突排除；机器转写不作公开逐字引文，绝不以“基本一致”替代核实。'}
 
-    背景（2026-10-14）：初版自动探测 `name/desc/venue` 三个键在该文件里并不存在，
-    于是**静默出了空表**（事务层 0 条）。这里改成：逐条检查 container / text_fields /
-    date_field，缺任何一项即**打印告警并把该源退回空表 + 明确提示**，不再静默。
+def markdown(d):
+ co=d['layer_counts'];l=['# 跨源措辞差表 v2（场次身份校订）','',f"> 生成 {d['generated_at']}｜{len(d['events'])} 场｜talk {co['talk_sentences']} 句：来源日期支持 {co['date_supported_sentences']}，唯一巡次城市候选 {co['candidate_sentences']}，未匹配 {co['unresolved_sentences']}；活动表 {co['activity_events']} 条，长表 {co['setlist_shows']} 场。",'> 候选不是确认；机器转写不作逐字引文；原始资料保留。','']
+ for i,e in enumerate(d['events'],1):
+  t=e['talk_layer'];a=e['act_layer'];l.extend([f"## {i}. {e['date']}｜{e['tour']}·{e['city']}（{e['venue']}）",'',f"- 口语层：{t['n_sent']} 句；来源日期支持 {t['source_date_sentences']}，唯一巡次城市候选 {t['candidate_sentences']}。机器转写须回原记录复核。",'- 来源分段：'+ '；'.join(f"{p['bv']} P{p['part']}（{p['match_basis']}）" for p in t['parts']),f"- 事务层：{a['n_rows']} 条有明确长表命中；{'；'.join(a['matched_titles']) or '无可确认记录'}",'- 同日同城待核：'+'；'.join(a['same_date_city_pending']) if a['same_date_city_pending'] else '- 同日同城待核：无',f"- 排除：{a['excluded_counts'] or '无'}",f"- 曲目层：{e['n_songs']} 首；{ '、'.join(e['list_layer']['songs_head']) }",''])
+ l+=['## 未匹配记录','']+[f"- {x['tour']} {x['city']} {x['bv']} P{x['part']}（{x['reason']}；候选 {x['candidate_dates']}）" for x in d['unmatched_talk_groups']]
+ l+=['','## 旧版撤回说明','旧版按巡次+城市默认选首场、再仅按日期合并活动数据，可能把不同场次、同日异城和机器稿错误关联。旧版只能作为历史衍生记录，不作研究事实。','']
+ return '\n'.join(l)
 
-    返回：问题清单（空＝全部通过）。
-    """
-    problems = []
-    for name, spec in FIELD_MAP.items():
-        fp = D / Path(str(spec["file"])).name
-        if not fp.exists():
-            problems.append(f"{name}: 文件不存在 {fp}")
-            continue
-        doc = load(fp, None)
-        if doc is None:
-            problems.append(f"{name}: JSON 解析失败 {fp}")
-            continue
-        cont = str(spec.get("container") or "")
-        # ① 容器校验
-        if cont == "rows":
-            bad = not isinstance(doc.get("rows"), list)
-        elif cont.startswith("setlists"):
-            bad = not isinstance(doc.get("setlists"), dict)
-        elif "groups" in cont:
-            groups = doc.get("groups")
-            bad = not isinstance(groups, list)
-            if not bad:
-                g0 = groups[0] if groups else {}
-                if not isinstance(g0.get("items"), list):
-                    bad = True
-                elif g0.get("items") and not isinstance(g0["items"][0].get("sentences"), list):
-                    bad = True
-        else:
-            bad = cont not in doc if cont else False
-        if bad:
-            problems.append(f"{name}: 容器 `{cont}` 缺失或类型不对（上游字段改名？）")
-            continue
-        # ② 文本字段抽样校验（取一行/一项，逐字段看是否真的出现）
-        sample = None
-        if cont == "rows":
-            sample = (doc.get("rows") or [None])[0]
-        elif cont.startswith("setlists"):
-            sl = doc.get("setlists") or {}
-            sample = next(iter(sl.values()), None) if sl else None
-        elif "groups" in cont:
-            g0 = (doc.get("groups") or [None])[0]
-            sample = ((g0 or {}).get("items") or [None])[0]
-            if sample and (sample.get("sentences") or []):
-                sample = sample["sentences"][0]
-        for tf in spec.get("text_fields") or []:
-            key = tf.split("[]")[0].split(".")[-1]
-            if isinstance(sample, dict) and key not in sample:
-                problems.append(f"{name}: 文本字段 `{tf}` 在抽样项里不存在"
-                                f"（可用键：{list(sample)[:8]}）")
-        df = spec.get("date_field")
-        if df and isinstance(sample, dict) and df not in sample:
-            problems.append(f"{name}: 日期字段 `{df}` 在抽样项里不存在")
-    return problems
+def write_atomic(p,txt):
+ p.parent.mkdir(parents=True,exist_ok=True)
+ with tempfile.NamedTemporaryFile('w',encoding='utf-8',dir=p.parent,delete=False,newline='\n') as f:f.write(txt);tmp=Path(f.name)
+ tmp.replace(p)
 
-
-_VERIFY_PROBLEMS = verify_field_map()
-
-am = load(D / "activity_master.json") or {}
-act_rows = am.get("rows") or []
-tt = load(D / "tour_talks_sentences.json") or {}
-groups = tt.get("groups") or []
-sl = load(D / "setlists.json") or {}
-setlists = sl.get("setlists") or {}
-CANON = load(D / "song_aliases.json") or {}
-
-# 曲名规范表（用于「曲目层写法」对照）
-cand = CANON.get("canonical") or {}
-alias = CANON.get("aliases") or {}
-alias2canon = {}
-for canon_name, alts in (alias.items() if isinstance(alias, dict) else []):
-    if isinstance(alts, list):
-        for a in alts:
-            alias2canon[str(a)] = canon_name
-
-# ── talk 层：按 (tour, city) 归组取句 ──
-talk_by_city = {}
-talk_sent_total = 0
-for g in groups:
-    city = g.get("city") or ""
-    tour = g.get("tour") or ""
-    buf = []
-    for it in (g.get("items") or []):
-        for s in (it.get("sentences") or []):
-            t = (s.get("text") or "").strip()
-            if t:
-                buf.append({"text": t, "tc": s.get("timecode") or "", "src": it.get("part_title") or ""})
-    talk_sent_total += len(buf)
-    talk_by_city.setdefault((tour, city), []).extend(buf)
-
-# ── 事件清单：以长表（有日期、有场次、有曲目）为骨架，向另两层找同城/同期记录 ──
-events = []
-for key, v in setlists.items():
-    if not isinstance(v, dict):
-        continue
-    dt = v.get("date") or (key if re.match(r"\d{4}-\d{2}-\d{2}", str(key)) else "")
-    city = v.get("city") or v.get("scene") or ""
-    tour = v.get("tour") or ""
-    songs = [x.get("title") for x in (v.get("songs") or []) if isinstance(x, dict) and x.get("title")]
-    events.append({"date": dt, "city": city, "tour": tour, "venue": v.get("venue") or "",
-                   "theme": v.get("theme") or "", "songs": songs, "n_songs": len(songs)})
-events.sort(key=lambda x: x["date"] or "")
-
-
-# ── 事件选取：以 **有 talk 语料的 (巡次,城市)** 为准，再回长表取同一场 ──
-#   talk 语料共 12 组（11 个巡次×城市 + 1 个「北京收官」）；按精确键匹配，
-#   匹配不到就如实写「该层无对应语料」，不用别的城市的句子顶替（初版曾把广州句错配给三巡）。
-def norm_city(c: str) -> str:
-    return re.sub(r"(收官|首演|站)$", "", str(c or "")).strip()
-
-
-ev_by_key = {}
-for e in events:
-    ev_by_key.setdefault((e["tour"], norm_city(e["city"])), []).append(e)
-for k in ev_by_key:
-    ev_by_key[k].sort(key=lambda x: x["date"] or "")
-
-SELECT, unmatched = [], []
-for g in groups:
-    tour, city = g.get("tour") or "", norm_city(g.get("city"))
-    cands = ev_by_key.get((tour, city)) or []
-    if not cands:
-        unmatched.append((tour, city, g.get("sentences")))
-        continue
-    e = cands[-1] if "收官" in str(g.get("city")) else cands[0]
-    talk = [{"text": (s.get("text") or "").strip(), "tc": s.get("timecode") or "",
-             "src": it.get("part_title") or ""}
-            for it in (g.get("items") or []) for s in (it.get("sentences") or []) if (s.get("text") or "").strip()]
-    act = [r for r in act_rows if str(r.get("date")) == e["date"]]
-    SELECT.append((e, act, talk))
-SELECT.sort(key=lambda x: -(x[0]["n_songs"]))
-
-rows_out = []
-seen_talk = set()
-for e, act, talk in SELECT:
-    title = act[0].get("title") if act else ""
-    notes = "；".join(sorted({(r.get("note") or "") for r in act if r.get("note")}))[:120]
-    # 取一条**未用过**的、信息量较大的 talk 句，避免各场样本雷同
-    sample = None
-    for s in talk:
-        t = s["text"]
-        if len(t) >= 12 and t not in seen_talk:
-            sample = s
-            break
-    if sample:
-        seen_talk.add(sample["text"])
-    aliases = [s for s in e["songs"] if s in alias2canon]
-    rows_out.append({
-        "date": e["date"], "tour": e["tour"], "city": e["city"], "venue": e["venue"],
-        "n_songs": e["n_songs"],
-        "talk_layer": {"n_sent": len(talk),
-                       "sample": (sample or {}).get("text", ""),
-                       "timecode": (sample or {}).get("tc", ""),
-                       "src": (sample or {}).get("src", "")},
-        "act_layer": {"n_rows": len(act), "title": title, "note": notes},
-        "list_layer": {"songs_head": e["songs"][:6], "alias_written": aliases,
-                       "alias_note": "长表里用了别名写法，规范名见 data/song_aliases.json"},
-    })
-
-res = {"schema": 1, "generated_at": date.today().isoformat(),
-       "field_map": FIELD_MAP,
-       "layer_counts": {"talk_sentences": talk_sent_total,
-                        "talk_groups": len(groups),
-                        "talk_counts_from_file": tt.get("counts"),
-                        "activity_events": len(act_rows),
-                        "setlist_shows": len(events)},
-       "events": rows_out,
-       "unmatched_talk_groups": unmatched,
-       "caliber": "三层措辞天然不同（口语/事务/曲目），本表只做**对照呈现**，不作优劣或准确性判断；"
-                  "曲目层写法以 data/song_aliases.json 为规范。"}
-
-OUT_JS.write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
-
-L = ["# 跨源措辞差表 v1（同一事件：巡演 talk ／ 活动表 ／ 巡演长表）", "",
-     f"> 生成 {date.today().isoformat()}｜事件 {len(rows_out)} 个｜"
-     f"层级计数：talk 句 {talk_sent_total}（{len(groups)} 组）、活动表 {len(act_rows)} 事件、长表 {len(events)} 场。",
-     "> **字段映射已人工确认**（见文末）；三层措辞天然不同，本表只作对照，不评优劣。", ""]
-for i, r in enumerate(rows_out, 1):
-    L += [f"## {i}. {r['date']}｜{r['tour']}·{r['city']}（{r['venue']}）", "",
-          f"- **口语层**（talk，{r['talk_layer']['n_sent']} 句可对）："
-          f"「{r['talk_layer']['sample']}」"
-          + (f"（{r['talk_layer']['timecode']}，{r['talk_layer']['src']}）" if r["talk_layer"]["timecode"] else ""),
-          f"- **事务层**（活动表，{r['act_layer']['n_rows']} 条）：{r['act_layer']['title']}"
-          + (f"｜备注：{r['act_layer']['note']}" if r["act_layer"]["note"] else ""),
-          f"- **曲目层**（长表，{r['n_songs']} 首）：{'、'.join(r['list_layer']['songs_head'])}"
-          + (f"｜别名写法：{'、'.join(r['list_layer']['alias_written'])}" if r["list_layer"]["alias_written"] else ""),
-          ""]
-L += ["---", "", "## 字段映射（人工确认，2026-10-14）", "",
-      "| 文件 | 容器 | 文本字段 | 日期字段 | 备注 |", "|---|---|---|---|---|"]
-for k, v in FIELD_MAP.items():
-    L.append(f"| `{v['file']}` | `{v['container']}` | {'、'.join(v['text_fields'])} | {v['date_field'] or '—'} | {v['note']} |")
-L += ["", "**初版三处映射错误（本轮修正）**：① 活动表按 `name/desc/venue` 探测 → 该文件无此三键；"
-      "② talk 按顶层 `sentences/rows/items` 探测 → 句子在 `groups[].items[].sentences[]`；"
-      "③ 长表按 `shows/rows/items` 探测 → 实为按日期为键的字典 `setlists`。"
-      "三处都会让那一层静默变成空表，因此本步把映射写死并在此登记。", ""]
-OUT_MD.write_text("\n".join(L), encoding="utf-8")
-
-# ★ 字段映射校验结果（缺失即告警 + 该层退回空表并提示，绝不静默出空表）
-if _VERIFY_PROBLEMS:
-    print("[warn] FIELD_MAP 校验未通过 %d 项（对应层已退回空表，不静默）：" % len(_VERIFY_PROBLEMS))
-    for p in _VERIFY_PROBLEMS:
-        print("   -", p)
-    print("   → 处置：核对上游字段名后改 FIELD_MAP（见本文件顶部注释），或确认数据源已换。")
-else:
-    print("[ok] FIELD_MAP 校验通过（container / text_fields / date_field 均存在）")
-
-print(f"[ok] {OUT_JS.name}｜事件 {len(rows_out)} 个｜talk 句 {talk_sent_total}｜活动 {len(act_rows)}｜长表 {len(events)}")
-print(f"[ok] {OUT_MD.name}")
-for r in rows_out[:5]:
-    print(f"  · {r['date']} {r['tour']}·{r['city']}｜talk {r['talk_layer']['n_sent']} 句｜"
-          f"活动 {r['act_layer']['n_rows']} 条｜曲目 {r['n_songs']} 首")
-sys.exit(0 if len(rows_out) >= 5 else 1)
+def main():
+ a=argparse.ArgumentParser();a.add_argument('--data-dir',type=Path,default=SITE/'data');a.add_argument('--out-json',type=Path);a.add_argument('--out-md',type=Path,default=RAW/'跨源措辞差表_v2.md');x=a.parse_args();d=x.data_dir
+ res=build(read(d/'activity_master.json'),read(d/'tour_talks_sentences.json'),read(d/'setlists.json'),read(d/'song_aliases.json'))
+ if not res['events']:raise ValueError('没有有效场次，拒绝覆写')
+ write_atomic(x.out_json or d/'cross_source_wording.json',json.dumps(res,ensure_ascii=False,indent=1));write_atomic(x.out_md,markdown(res));print(json.dumps(res['layer_counts'],ensure_ascii=False));print('events',len(res['events']))
+if __name__=='__main__':main()

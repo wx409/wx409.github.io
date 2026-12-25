@@ -482,17 +482,17 @@
    "id": "有故事的歌音乐会-2027-02-27",
    "title": "有故事的歌音乐会",
    "organizer": "青春繁花Musical",
-   "venue": "回响之地长宁馆",
+   "venue": "上海回响之地长宁馆",
    "city": "上海",
    "show_date": "2027-02-27",
-   "note": "演出 2027-02-27 19:00；预售 2026-12-12 14:27，开票平台大麦；主演：于毅、王晰、叶麒圣、郑棋元；承办：青喜LIVE；歌单待补（用户推测可能以《X自选集》曲目为主，未证实）；来源：微博官宣 青春繁花Musical 2026-12-10",
-   "source_url": "https://weibo.com/7452141441/5374583487070351",
+   "note": "2027-02-27 19:00 CST，上海回响之地长宁馆；王晰与于毅、叶麒圣、郑棋元同台；青春繁花Musical主办、青喜LIVE承办；未来拼盘，非个人巡演；不能由北京《长城长》总排期推断2月27日北京出场；票况待核，不推测歌单。来源：https://www.sina.cn/news/detail/5374583734801013.html（官宣转载）",
+   "source_url": "https://www.sina.cn/news/detail/5374583734801013.html",
    "milestones": [
     {
      "kind": "官宣",
      "date": "2026-12-10",
-     "source": "https://weibo.com/7452141441/5374583487070351",
-     "source_label": "青春繁花Musical 微博",
+     "source": "https://www.sina.cn/news/detail/5374583734801013.html",
+     "source_label": "新浪新闻报道（官方宣布；未来拼盘，非个人巡演）",
      "stats": {
       "date": "2026-12-10",
       "windows": {
@@ -536,58 +536,10 @@
       "delta_pct_post7_vs_pre7": -7.1,
       "delta_pct_post3_vs_pre3": -7.0
      }
-    },
-    {
-     "kind": "开票",
-     "date": "2026-12-12",
-     "source": "https://weibo.com/7452141441/5374583487070351",
-     "source_label": "青春繁花Musical 微博（预售 14:27）",
-     "date_note": "预售 12月12日14:27，大麦",
-     "stats": {
-      "date": "2026-12-12",
-      "windows": {
-       "pre7": {
-        "n_days": 7,
-        "mean_index": 381.0,
-        "median_index": 386.4,
-        "avg_tracked_songs": 10.4,
-        "complete": true
-       },
-       "pre3": {
-        "n_days": 3,
-        "mean_index": 370.1,
-        "median_index": 385.5,
-        "avg_tracked_songs": 10.7,
-        "complete": true
-       },
-       "d0": {
-        "n_days": 1,
-        "mean_index": 335.0,
-        "median_index": 335.0,
-        "avg_tracked_songs": 12,
-        "complete": true
-       },
-       "post3": {
-        "n_days": 3,
-        "mean_index": 370.4,
-        "median_index": 354.7,
-        "avg_tracked_songs": 10.7,
-        "complete": true
-       },
-       "post7": {
-        "n_days": 7,
-        "mean_index": 420.1,
-        "median_index": 375.2,
-        "avg_tracked_songs": 9.9,
-        "complete": true
-       }
-      },
-      "n_days": 1389,
-      "delta_pct_post7_vs_pre7": 10.3,
-      "delta_pct_post3_vs_pre3": 0.1
-     }
     }
-   ]
+   ],
+   "event_type": "拼盘演唱会",
+   "is_personal_tour": false
   },
   {
    "id": "rang-kuaile-shanyao-chongqing-2026",

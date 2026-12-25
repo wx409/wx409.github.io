@@ -6,11 +6,11 @@
 
 ## 机器可读事实与计数（自动派生）
 
-- 数据版本：KB facts 1742 / relations 2375 / entities 1706 · 语义文档 5803 · 口径 93 项
+- 数据版本：KB facts 1742 / relations 2381 / entities 1707 · 语义文档 5806 · 口径 92 项
 - [事实层 facts.json](https://wx409.github.io/data/kb/facts.json): 原子事实 1742 条，每条含 subject/property/value/时间区间/source_url/source_type/置信度（可追溯来源页面）
-- [实体层 entities.json](https://wx409.github.io/data/kb/entities.json): 实体注册表（人/歌曲/专辑/演出/城市/场馆/机构/事件/媒体/金句/小酒馆，1706个）
-- [关系层 relations.json](https://wx409.github.io/data/kb/relations.json): 实体关系边（2375条）
-- [语义索引](https://wx409.github.io/data/kb/semantic/manifest.json): 5803条文档 int8 向量 + 近邻图（docs.json/vectors.bin/graph.json）
+- [实体层 entities.json](https://wx409.github.io/data/kb/entities.json): 实体注册表（人/歌曲/专辑/演出/城市/场馆/机构/事件/媒体/金句/小酒馆，1707个）
+- [关系层 relations.json](https://wx409.github.io/data/kb/relations.json): 实体关系边（2381条）
+- [语义索引](https://wx409.github.io/data/kb/semantic/manifest.json): 5806条文档 int8 向量 + 近邻图（docs.json/vectors.bin/graph.json）
 - [问答库 qa.html](https://wx409.github.io/qa.html): 110 条有出处、有论证的问答（含 FAQPage JSON-LD；页面另附声学复核提示，引用前核对现行 v1.0 口径）
 - 数据快照（各数据文件）：以 `data/kb/manifest.json`、`data/kb/semantic/manifest.json`、`data/calibers.md` 的生成时间为准。
 
@@ -114,6 +114,6 @@
 
 新版公开数据（构建时动态计算，数据更新 2026-12-25 08:25）：6轮个人巡演 59 场 + 签唱会 5 场 + 其他有歌单演出 2 场 = 66 场，覆盖 22 城；五巡已收官 · 六巡进行中。
 巡次拆分：一巡 17 · 二巡 11 · 三巡 12 · 四巡 9 · 五巡 8 · 六巡 2。签唱会与其他有歌单演出单列，不计入巡演口径。
-检索索引：707 首作品目录、66 场歌单、60 条年表与来源。
+检索索引：707 首作品目录、66 场歌单、58 条年表与来源。
 边界：新版不使用未获公开许可的照片，不内嵌音视频；G007 为 L1 编辑选题，独立复听 0，播放/版本/场次待核；现行声学只读 https://wx409.github.io/acoustic-v1.html 。旧版完整页面与全部旧 URL 保留在原地址，新版不覆盖。
 <!-- VNEXT-LLMS:END -->

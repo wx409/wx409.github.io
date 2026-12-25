@@ -1,0 +1,220 @@
+{
+ "schema": "career-errata-activity-overrides/v1",
+ "date": "2026-12-25",
+ "note": "CAREER-001..005 已核活动行（持久覆盖）；匹配到 E 表原始行后以核定行替换生效字段，原始记录保存在 raw_* 字段；不硬编码任何统计计数。",
+ "targets": {
+  "CAREER-2016-M": {
+   "match": {
+    "key": "CAREER-2016-M",
+    "date_prefix": "2016-07-28",
+    "title_any": [
+     "迈腾",
+     "M先生",
+     "相关线索"
+    ]
+   },
+   "row": {
+    "date": "2016-07-28",
+    "title": "“M先生/迈腾先生”相关线索（角色、剧目、地点均待核；保留原表记录）",
+    "city": "—",
+    "note": "原表记录：音乐剧《迈腾先生》（首触音乐剧/百老汇）；来源=百度百科。第二批勘误 CAREER-004：2016 此项暂待核；不把“M先生/迈腾先生”当作歌曲、剧目或地点事实，不称首触或首次、不称饰演某角或百老汇触电。原始记录保留在 raw_title/raw_songs。证据线索：https://www.xgccm.com/star/detail/3180",
+    "songs": [],
+    "source": "百科版",
+    "status": "待核（原表记录保留：2016-07-28；角色/剧目/地点均待核）",
+    "kind": "待核",
+    "raw_title": "音乐剧《迈腾先生》（首触音乐剧/百老汇）",
+    "raw_songs": [
+     "迈腾先生"
+    ],
+    "verification_status": "pending_original",
+    "raw_date": "2016-07-28",
+    "date_precision": "day_unverified"
+   }
+  },
+  "CAREER-2024-GY": {
+   "match": {
+    "key": "CAREER-2024-GY",
+    "date_prefix": "2024-06",
+    "title_any": [
+     "光影少年"
+    ]
+   },
+   "row": {
+    "date": "2024-06",
+    "title": "音乐剧《光影少年》北京首轮「幻影」卡司（个人实演日期待核）",
+    "city": "北京",
+    "note": "第二批勘误 CAREER-004：仅可确认列入2024年6月北京首轮《光影少年》幻影卡司；原表2024-06-07为剧目首演记录，不等同王晰个人登台日期，个人逐场出演日期待核；不称首次/首位。唱段/录音《镜中的自己》另列 related_recordings，不当作本场个人实演曲目。证据线索：https://m.bjnews.com.cn/detail/1718092975169702.html；https://m.bjnews.com.cn/detail/1715670937169233.html；https://arktide.com/label/label-26193",
+    "songs": [],
+    "source": "百科版",
+    "status": "卡司已见报道；个人实演日期待核（原表2024-06-07为剧目首演记录）",
+    "kind": "音乐剧/话剧",
+    "raw_date": "2024-06-07",
+    "date_precision": "month",
+    "related_recordings": [
+     "镜中的自己"
+    ],
+    "raw_title": "音乐剧《光影少年》饰演幻影（首演）",
+    "raw_songs": [
+     "镜中的自己"
+    ],
+    "verification_status": "cast_confirmed_personal_dates_pending"
+   }
+  },
+  "CAREER-2026-SZ1120": {
+   "match": {
+    "key": "CAREER-2026-SZ1120",
+    "date": "2026-11-20",
+    "title_any": [
+     "草原之夜"
+    ]
+   },
+   "row": {
+    "date": "2026-11-20",
+    "title": "草原之夜——来自可克达拉的歌谣",
+    "city": "苏州",
+    "note": "王晰饰演垦荒者（苏州站；苏州湾大剧院-歌剧厅）｜来源：大麦演出页 2026-11-15 + 苏州湾大剧院排期；第二批勘误 CAREER-002：苏州湾大剧院两晚项目演出之一（11月20日、11月21日各一场）；王晰随剧组参演并饰垦荒者，属院团项目出演，非个人巡演/个人专场；不推断其出演该项目全部14场，不据此推断完整歌单。证据：https://www.sina.cn/news/detail/5364731821166315.html；https://www.subaonet.com/2026/szsh/1123/ZEsou50jF7N.html；https://www.sina.cn/news/detail/5367735286761521.html",
+    "songs": [],
+    "source": "百科版",
+    "status": "长表登记（来源：大麦演出页 2026-11-15 + 苏州湾大剧院排期）",
+    "kind": "晚会/典礼",
+    "verification_status": "confirmed_project_participation"
+   }
+  },
+  "CAREER-2026-SZ1121": {
+   "match": {
+    "key": "CAREER-2026-SZ1121",
+    "date": "2026-11-21",
+    "title_any": [
+     "草原之夜"
+    ]
+   },
+   "row": {
+    "date": "2026-11-21",
+    "title": "草原之夜——来自可克达拉的歌谣",
+    "city": "苏州",
+    "note": "王晰饰演垦荒者（苏州站；苏州湾大剧院-歌剧厅）｜来源：大麦演出页 2026-11-15 + 苏州湾大剧院排期；第二批勘误 CAREER-002：苏州湾大剧院两晚项目演出之一（11月20日、11月21日各一场）；王晰随剧组参演并饰垦荒者，属院团项目出演，非个人巡演/个人专场；不推断其出演该项目全部14场，不据此推断完整歌单。证据：https://www.sina.cn/news/detail/5364731821166315.html；https://www.subaonet.com/2026/szsh/1123/ZEsou50jF7N.html；https://www.sina.cn/news/detail/5367735286761521.html",
+    "songs": [],
+    "source": "百科版",
+    "status": "长表登记（来源：大麦演出页 2026-11-15 + 苏州湾大剧院排期）",
+    "kind": "晚会/典礼",
+    "verification_status": "confirmed_project_participation"
+   }
+  },
+  "CAREER-2027-SH": {
+   "match": {
+    "key": "CAREER-2027-SH",
+    "date": "2027-02-27",
+    "title_any": [
+     "有故事的歌"
+    ]
+   },
+   "row": {
+    "date": "2027-02-27",
+    "title": "有故事的歌音乐会",
+    "city": "上海",
+    "note": "2027-02-27 19:00 CST，上海回响之地长宁馆；王晰与于毅、叶麒圣、郑棋元同台；青春繁花Musical主办、青喜LIVE承办；未来拼盘，非个人巡演；不能由北京《长城长》总排期推断2月27日北京出场；票况待核，不推测歌单。来源：https://www.sina.cn/news/detail/5374583734801013.html（引官方宣布）",
+    "songs": [],
+    "source": "百科版",
+    "status": "官宣（未来拼盘，非个人巡演）",
+    "kind": "拼盘演唱会",
+    "performance_type": "拼盘演唱会",
+    "is_personal_tour": false,
+    "verification_status": "confirmed_announced"
+   }
+  }
+ },
+ "timeline_entries": {
+  "event:t010": {
+   "date": "2016-02-19",
+   "type": "media",
+   "title": "《我是歌手》第四季第六期：演唱《Besame Mucho》获当期第一、踢馆成功",
+   "source": "新浪新闻/新浪娱乐/芒果TV（2016-02-19 播出；见备注）",
+   "stage": "海政",
+   "note": "2016-02-19 播出《我是歌手》第四季第六期，王晰演唱《Besame Mucho》获当期第一、踢馆成功。节目播出日期不等同录制日期；“打破高音必胜论”为评论观点，不是比赛事实。来源：https://news.sina.com.cn/o/2016-02-20/doc-ifxprupc9511187.shtml；https://www.mgtv.com/b/290525/3105415.html；https://ent.sina.com.cn/music/zy/2016-02-19/doc-ifxprucu3019926.shtml?from=wap",
+   "kb_event_id": "event:t010",
+   "kb_fact_id": "f0018"
+  },
+  "event:t012": {
+   "date": "2016",
+   "type": "career",
+   "title": "2016 年“M先生/迈腾先生”相关线索（角色、剧目、地点均待核；不作事实引用）",
+   "source": "待核（原百度百科线索；保留原表记录）",
+   "stage": "海政",
+   "date_precision": "year",
+   "verification_status": "pending_original",
+   "raw_date": "2016-07-28",
+   "evidence_leads": [
+    "https://www.xgccm.com/star/detail/3180"
+   ],
+   "note": "第二批勘误 CAREER-004：2016 此项暂待核；原表将“M先生/迈腾先生”当作剧名/角色/歌曲的写法不作事实引用，不称首触或首次、不称饰演某角或百老汇触电。原表原始记录保留在原始底账（raw_date=2016-07-28），未删除。",
+   "kb_event_id": "event:t012",
+   "kb_fact_id": "f0020"
+  },
+  "event:t028": {
+   "date": "2024-06",
+   "type": "career",
+   "title": "列入2024年6月北京首轮音乐剧《光影少年》「幻影」卡司（个人具体演出日期/实演待核）",
+   "source": "新京报报道/剧组官宣（2024-06，见备注）",
+   "stage": "音乐剧",
+   "date_precision": "month",
+   "verification_status": "cast_confirmed_personal_dates_pending",
+   "raw_date": "2024-06-07",
+   "related_recordings": [
+    "镜中的自己"
+   ],
+   "evidence_leads": [
+    "https://m.bjnews.com.cn/detail/1718092975169702.html",
+    "https://m.bjnews.com.cn/detail/1715670937169233.html",
+    "https://arktide.com/label/label-26193"
+   ],
+   "note": "第二批勘误 CAREER-004：仅可确认列入2024年6月北京首轮《光影少年》幻影卡司；2024-06-07 为剧目首演记录，不等同王晰个人登台日期；个人逐场出演日期待核，不称首次/首位，不把唱段《镜中的自己》当个人实演歌单（录音/唱段另列 related_recordings）。原表原始日期保留在 raw_date。 证据线索：https://m.bjnews.com.cn/detail/1718092975169702.html；https://m.bjnews.com.cn/detail/1715670937169233.html；https://arktide.com/label/label-26193",
+   "kb_event_id": "event:t028",
+   "kb_fact_id": "f0036"
+  },
+  "event:t048": {
+   "date": "2026-11-20",
+   "title": "中国东方演艺集团歌舞剧《草原之夜——来自可克达拉的歌谣》苏州站（11月20日；王晰饰垦荒者，项目出演）",
+   "type": "career",
+   "source": "大麦演出页（2026-11-15 采集）+ 苏州湾大剧院排期；新浪新闻/苏报网/新浪新闻（官宣及演出后报道，见备注）",
+   "stage": "东演",
+   "verification_status": "confirmed_project_participation",
+   "note": "苏州湾大剧院两晚项目演出之一（11月20日、11月21日各一场登记）；王晰随剧组参演并饰垦荒者，属院团项目出演，非个人巡演/个人专场；不推断其出演该项目全部14场，不据此推断完整歌单。证据：https://www.sina.cn/news/detail/5364731821166315.html；https://www.subaonet.com/2026/szsh/1123/ZEsou50jF7N.html；https://www.sina.cn/news/detail/5367735286761521.html",
+   "kb_event_id": "event:t048",
+   "kb_fact_id": "f0056"
+  },
+  "event:t050": {
+   "date": "2026-11-21",
+   "title": "中国东方演艺集团歌舞剧《草原之夜——来自可克达拉的歌谣》苏州站（11月21日；王晰饰垦荒者，项目出演）",
+   "type": "career",
+   "source": "大麦演出页（2026-11-15 采集）+ 苏州湾大剧院排期；新浪新闻/苏报网/新浪新闻（官宣及演出后报道，见备注）",
+   "stage": "东演",
+   "verification_status": "confirmed_project_participation",
+   "note": "苏州湾大剧院两晚项目演出之一（11月20日、11月21日各一场登记）；王晰随剧组参演并饰垦荒者，属院团项目出演，非个人巡演/个人专场；不推断其出演该项目全部14场，不据此推断完整歌单。证据：https://www.sina.cn/news/detail/5364731821166315.html；https://www.subaonet.com/2026/szsh/1123/ZEsou50jF7N.html；https://www.sina.cn/news/detail/5367735286761521.html",
+   "kb_event_id": "event:t050",
+   "kb_fact_id": "f0058"
+  },
+  "event:t057": {
+   "date": "2027-02-27",
+   "type": "concert",
+   "title": "有故事的歌音乐会",
+   "source": "https://www.sina.cn/news/detail/5374583734801013.html（官宣转载；未来演出）",
+   "stage": "拼盘演唱会",
+   "venue": "上海回响之地长宁馆",
+   "note": "2027-02-27 19:00 CST，上海回响之地长宁馆；王晰与于毅、叶麒圣、郑棋元同台，青春繁花Musical主办、青喜LIVE承办；未来拼盘，非个人巡演；不能由北京《长城长》总排期推断2月27日北京出场；票况待核，不推测歌单。来源：https://www.sina.cn/news/detail/5374583734801013.html",
+   "kb_event_id": "event:t057",
+   "kb_fact_id": "f0065"
+  }
+ },
+ "timeline_dedupe": [
+  {
+   "date": "2026-11-20",
+   "title_contains": "草原之夜",
+   "keep_kb_event_id": "event:t048"
+  },
+  {
+   "date": "2026-11-21",
+   "title_contains": "草原之夜",
+   "keep_kb_event_id": "event:t050"
+  }
+ ]
+}
