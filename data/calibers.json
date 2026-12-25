@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-25 14:14",
-  "count": 92,
+  "generated_at": "2026-12-26 00:21",
+  "count": 93,
   "calibers": [
     {
       "id": "tracked_songs",
@@ -155,6 +155,14 @@
       "note": ""
     },
     {
+      "id": "netease_songs",
+      "label": "网易云曲库曲目",
+      "value": 129,
+      "scope": "网易云音乐侧可核验曲目",
+      "source": "data/netease_catalog.json",
+      "note": "另一平台口径，不与 QQ 音乐池混用"
+    },
+    {
       "id": "shows_all",
       "label": "全站场次（旧名）",
       "value": 66,
@@ -269,10 +277,10 @@
     {
       "id": "index_days",
       "label": "指数数据覆盖天数",
-      "value": 1390,
+      "value": 1391,
       "scope": "站点图表所用指数长表的实际覆盖天数",
       "source": "本地资料 · music_index_long.csv（私有）",
-      "note": "已发布长表唯一日期；2022-12-31 至 2026-12-24；原始库文件覆盖 1271 天（少算补充来源 11 天）"
+      "note": "已发布长表唯一日期；2022-12-31 至 2026-12-25；原始库文件覆盖 1271 天（少算补充来源 11 天）"
     },
     {
       "id": "pairing_full_56",
@@ -725,16 +733,16 @@
     {
       "id": "listeners_peak_daily",
       "label": "收听峰值覆盖（曲目×日）",
-      "value": 2123,
-      "scope": "2273 个批次文件 / 151 天（本地指数批次库）",
+      "value": 2129,
+      "scope": "2283 个批次文件 / 151 天（本地指数批次库）",
       "source": "project_b/QQ音乐大屏生成器_GEO优化版_源码.py → dashboard_data.json",
       "note": "每日取当天全部批次的最大收听，并记录峰值出现时间（peak_at）；实测 18 点占 69%、18 点后合计 96%，其余 4% 出现在上午 8–13 点"
     },
     {
       "id": "long_table_listeners",
       "label": "指数长表·收听列（曲目×日）",
-      "value": 2016,
-      "scope": "150 天 / 40 首（music_index_long.csv 的 listeners 列）",
+      "value": 2025,
+      "scope": "151 天 / 40 首（music_index_long.csv 的 listeners 列）",
       "source": "本地资料 · 00_build_matrix.py（私有）",
       "note": "quick 批次取当日最高收听，日期用文件名当天（不回退）；index 列是昨日音乐指数（full 文件，日期回退一天），两列互补不互相覆盖"
     }

@@ -1,6 +1,6 @@
 # 口径登记表（单一事实源 · 数字字典）
 
-> 生成时间：2026-12-25 14:14　｜　生成脚本：`project_b/build_calibers.py`（幂等，部署时自动重跑）
+> 生成时间：2026-12-26 00:21　｜　生成脚本：`project_b/build_calibers.py`（幂等，部署时自动重跑）
 >
 > **纪律**：任何页面/论文/宣传材料引用数字，必须同时给出本表 id 与范围。
 > 不同范围的数字**不是矛盾**，混用才是错误。场次数必须成对出现（全站 = 巡演 + 签唱会）。
@@ -26,6 +26,7 @@
 | `vibrato_tier` | 颤音速率的分层归属 | **组内可纵比、跨组谨慎** | 修音敏感度分层中的单列一档（区别于高敏感层的稳定性/音准） | `音频备忘 §21 / acoustic-report「六条纪律」/ 宣传词条库 #8` |
 | `feedback_song_mentions` | 观众反馈·曲目提及榜口径 | **两栏：setlist_confirmed / mentioned_unverified（提及≠演唱）** | 各场次观众反馈分析产物（temp/audience_analysis/*.json）的 song_top 字段 | `project_b/analyze_audience_comments.py` |
 | `playable_songs` | 可试听曲目 | **117** | 站内提供试听入口的曲目 | `data/playable_songs.json` |
+| `netease_songs` | 网易云曲库曲目 | **129** | 网易云音乐侧可核验曲目 | `data/netease_catalog.json` |
 | `shows_all` | 全站场次（旧名） | **66** | 六轮巡演 + 签唱会 + 其他有歌单演出 | `data/cities.json（长表派生）` |
 | `shows_setlists` | 有歌单记录的场次 | **66** | 至少有 1 条曲目记录的场次 | `data/setlists.json` |
 | `setlist_shows` | 有歌单的场次（新名，替代 shows_total） | **66** | 六轮巡演 59 + 签唱会 5 + 其他 2（2021-12-18 重庆新歌分享会、2019-04-14 忆声有你生日见面会） | `data/setlists.json` |
@@ -40,7 +41,7 @@
 | `shows_tour` | 六轮巡演场次 | **59** | 一巡~六巡的巡演场次（不含签唱会） | `巡演歌单长表（单一事实源）` |
 | `setlist_rows` | 歌单曲目记录行 | **1255** | 长表曲目行（含串烧拆分行前的原始记录） | `巡演歌单长表` |
 | `setlist_songs_unique` | 歌单唯一曲目（数据层归一名） | **284** | 长表去重后的曲目名 | `巡演歌单长表` |
-| `index_days` | 指数数据覆盖天数 | **1390** | 站点图表所用指数长表的实际覆盖天数 | `本地资料 · music_index_long.csv（私有）` |
+| `index_days` | 指数数据覆盖天数 | **1391** | 站点图表所用指数长表的实际覆盖天数 | `本地资料 · music_index_long.csv（私有）` |
 | `pairing_full_56` | 同曲配对（主口径·全量） | **150 组 / 中位 1.8 半音 / 36.7% 在 ±1 半音内** | 同一首歌 studio↔现场 的绝对半音差；**主口径＝全量、不做事后离群筛选** | `data/share/cards/card_pair_54.json#main_numbers` |
 | `pairing_excl_outliers_54` | 同曲配对（敏感性·剔除离群） | **148 组 / 1.8 / 37.2%** | 剔除两个约 12 半音的离群配对后的敏感性口径 | `data/share/cards/card_pair_54.json#main_numbers（第 4 项）` |
 | `pairing_p_full` | 配对差异 p 值（全部配对） | **0.8461** | 自我场 vs 他人主导舞台的最低稳定音差异检验（全部配对） | `data/statistical_claims.json#STATS-ARCHIVE-LOW-STABLE-001.statistics.p_all` |
@@ -97,8 +98,8 @@
 | `event_effects_edges` | 事件×歌曲 效应边数 | **32668** | 事件前后窗口的指数变化（baseline/post/effect_pct/spike_z/significant） | `本地资料 · event_effects.json（私有）` |
 | `media_library_files` | 声音素材库已下载媒体文件数 | **157** | 本地留存的音频/视频文件数（跨 20 个条目，19 个条目已下载） | `本地资料 · media_manifest.json（私有）` |
 | `media_library_pending` | 声音素材库待采条目数 | **1** | 因平台限制未下载的条目（荔枝 63 集 / QQ音乐城市漫行 / 三体单曲 / 好梦时刻 等） | `本地资料 · media_manifest.json（私有）` |
-| `listeners_peak_daily` | 收听峰值覆盖（曲目×日） | **2123** | 2273 个批次文件 / 151 天（本地指数批次库） | `project_b/QQ音乐大屏生成器_GEO优化版_源码.py → dashboard_data.json` |
-| `long_table_listeners` | 指数长表·收听列（曲目×日） | **2016** | 150 天 / 40 首（music_index_long.csv 的 listeners 列） | `本地资料 · 00_build_matrix.py（私有）` |
+| `listeners_peak_daily` | 收听峰值覆盖（曲目×日） | **2129** | 2283 个批次文件 / 151 天（本地指数批次库） | `project_b/QQ音乐大屏生成器_GEO优化版_源码.py → dashboard_data.json` |
+| `long_table_listeners` | 指数长表·收听列（曲目×日） | **2025** | 151 天 / 40 首（music_index_long.csv 的 listeners 列） | `本地资料 · 00_build_matrix.py（私有）` |
 
 ## 常见误用
 
