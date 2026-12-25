@@ -26,8 +26,8 @@
  "files": [
   {
    "path": "vnext/index.html",
-   "bytes": 25413,
-   "sha256": "62091bd5bacfa75a305a09ade2f9e873f3d544e7f689f90447ec9f566df1e4b3"
+   "bytes": 25822,
+   "sha256": "0646e6489d69292c9b3e59703dcc819d0f1b2aa00326c1b734b42429c4e085ce"
   },
   {
    "path": "vnext/works.html",
@@ -56,8 +56,8 @@
   },
   {
    "path": "vnext/search.html",
-   "bytes": 8209,
-   "sha256": "bd031900666d49ca7a85358d81072afeafa41228176359f3f66a458fd06bdea6"
+   "bytes": 8397,
+   "sha256": "f24aee3770efa2858299cf3f4c892d1af7fe37b389c34aff9179bc5adae4eb43"
   },
   {
    "path": "vnext/old-url-map.html",
@@ -71,8 +71,8 @@
   },
   {
    "path": "vnext/topics/index.html",
-   "bytes": 10892,
-   "sha256": "cf2b5fe770f7aab002db68401a11a04b52ea9966971c71a892177e7fdd8a25b0"
+   "bytes": 11945,
+   "sha256": "af5ff42cf4f702a137e06d6cb60cf79f9808f4bb6b35a3e060bc0275fda5c8e8"
   },
   {
    "path": "vnext/topics/low-voice-and-choice.html",
@@ -85,9 +85,14 @@
    "sha256": "c527dc7c529d89b15f8515a51f71db0f08abfaf0f941e23bf83540a4c9609aa4"
   },
   {
+   "path": "vnext/topics/voice-as-instrument.html",
+   "bytes": 30176,
+   "sha256": "ee3daacec79011ed2f698e4dae33a1bd488dc79d1d48f9bc61f5b5d3b78d6f9a"
+  },
+  {
    "path": "index.html",
-   "bytes": 21016,
-   "sha256": "a4342a45f379bcbbe0f0530d663d178c16604de36efbfb6acc502f34d0fa40f0"
+   "bytes": 21265,
+   "sha256": "a8f7fb6f41f07f83d9f0e7d4e07eb4917a9a670261f2ff6c893c0c3aa36d2d30"
   },
   {
    "path": "vnext/assets/vnext.css",
@@ -106,8 +111,8 @@
   },
   {
    "path": "vnext/data/topics_search.js",
-   "bytes": 15251,
-   "sha256": "931bf1c6b462c527e4dc8ee63f2142aba3d3bd296458d3d1390ffa953829c511"
+   "bytes": 23627,
+   "sha256": "d7fb815b1372d83f21a2870c78491501d753154e3891766cb42554035794b364"
   },
   {
    "path": "vnext/data/public_relations.json",
@@ -116,8 +121,8 @@
   },
   {
    "path": "sitemap.xml",
-   "bytes": 53287,
-   "sha256": "1e0dfa4ce9d020067173bd558af78842cd024d8e1b093b4aff38d3d76fce9a32"
+   "bytes": 53481,
+   "sha256": "ba26c6d0b3b72c2ad1dc403aba194bdc6ad5e67151f714567229f504087be5e9"
   },
   {
    "path": "robots.txt",
@@ -126,28 +131,29 @@
   },
   {
    "path": "llms.txt",
-   "bytes": 14820,
-   "sha256": "650b23a98adf58f9debc6a963d45ed183f663905ad16d1c6232efede88a2d72b"
+   "bytes": 15030,
+   "sha256": "b9c8d0442cba1a131691bffc211c1b3adaa660e30202272e382f033b3f625516"
   },
   {
    "path": "legacy-home.html",
-   "bytes": 24039,
-   "sha256": "c3a5a9f682b96b7faa9eb2d65727ea56c9c0d824f39783fdcf1797c293df3fd8"
+   "bytes": 24253,
+   "sha256": "2053c8afc541ddbe5be1cc366f4a094d2af660a48280032bae2141bf6364e73c"
   }
  ],
  "topics": {
   "data_path": "data/vnext/music_topics.json",
-  "data_sha256": "230b57e7e674c1115f1b6908ab66c07e7ad5d52079a2eec3688fe2dbf5bfe885",
+  "data_sha256": "20b47cbb8bb6d0c339bbeb0fe90534934f5a2c1502b5357a1a1d1e9af0f4d02a",
   "stats": {
-   "topics": 2,
-   "paragraphs": 16,
-   "sources": 16,
+   "topics": 3,
+   "paragraphs": 25,
+   "sources": 24,
    "program_cases": 3
   },
   "pages": [
    "vnext/topics/index.html",
    "vnext/topics/low-voice-and-choice.html",
-   "vnext/topics/poetry-and-voice.html"
+   "vnext/topics/poetry-and-voice.html",
+   "vnext/topics/voice-as-instrument.html"
   ]
  },
  "note": "仅列相对路径；公开包不含机器路径、私有账号、未授权图片或音视频。失败时本文件与所有产物保持上一有效版本。"

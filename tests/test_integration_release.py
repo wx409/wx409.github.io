@@ -186,16 +186,18 @@ class ProductBoundaryTests(unittest.TestCase):
         self.assertEqual(man["counts"]["other"], 2)
         self.assertEqual(man["counts"]["cities"], 22)
         self.assertEqual(man["status"], "五巡已收官 · 六巡进行中")
-        self.assertEqual(len(man["files"]), 22)
-        self.assertEqual(man["topics"]["stats"], {"topics": 2, "paragraphs": 16, "sources": 16, "program_cases": 3})
+        self.assertEqual(len(man["files"]), 23)
+        self.assertEqual(man["topics"]["stats"], {"topics": 3, "paragraphs": 25, "sources": 24, "program_cases": 3})
+        self.assertIn("vnext/topics/voice-as-instrument.html", {f["path"] for f in man["files"]})
         self.assertIn("vnext/data/topics_search.js", {f["path"] for f in man["files"]})
         sm = (ROOT / "sitemap.xml").read_text("utf-8")
         locs = re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", sm)
-        self.assertEqual(len(locs), 317)
-        self.assertEqual(len(set(locs)), 317)
+        self.assertEqual(len(locs), 318)
+        self.assertEqual(len(set(locs)), 318)
         for loc in locs:
             self.assertTrue(sitemap_policy.sitemap_entry_status(ROOT, loc)["eligible"], loc)
         self.assertEqual(len([x for x in locs if "/vnext/topics/" not in x]), 314)
+        self.assertIn("https://wx409.github.io/vnext/topics/voice-as-instrument.html", locs)
         for old in ("vocal.html", "ammo.html", "voice.html", "stage.html", "skill.html"):
             self.assertNotIn(f"https://wx409.github.io/{old}", locs)
         for story in ("story-chenxiang-20261009.html", "story-chenxiang-20261010.html", "story-hui-guangzhou-2026.html"):

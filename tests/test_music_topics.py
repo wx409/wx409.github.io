@@ -39,15 +39,15 @@ class TopicValidationTests(unittest.TestCase):
         return msg
 
     def test_public_projection_sanitized_and_counts(self):
-        self.assertEqual(self.stats, {"topics": 2, "paragraphs": 16, "sources": 16, "program_cases": 3})
+        self.assertEqual(self.stats, {"topics": 3, "paragraphs": 25, "sources": 24, "program_cases": 3})
         raw = (ROOT / vt.PUBLIC_TOPICS_REL).read_text("utf-8")
         for forbidden in vt.RESTRICTED_TERMS:
             self.assertNotIn(forbidden, raw, forbidden)
         for forbidden in ("review" + "_rules", "access\"", "private", "cred" + "its"):
             self.assertNotIn(forbidden, raw, forbidden)
-        self.assertEqual([t["id"] for t in self.data["topics"]], ["low-voice-and-choice", "poetry-and-voice"])
-        self.assertEqual(len(self.data["sources"]), 16)
-        self.assertEqual(len({s["id"] for s in self.data["sources"]}), 16)
+        self.assertEqual([t["id"] for t in self.data["topics"]], ["low-voice-and-choice", "poetry-and-voice", "voice-as-instrument"])
+        self.assertEqual(len(self.data["sources"]), 24)
+        self.assertEqual(len({s["id"] for s in self.data["sources"]}), 24)
         raw_codes = {"read_text", "search_excerpt", "search_excerpt_direct_unavailable", "search_excerpt_direct_episode_unverified"}
         for s in self.data["sources"]:
             self.assertEqual(set(s), vt.SOURCE_KEYS)
@@ -64,7 +64,7 @@ class TopicValidationTests(unittest.TestCase):
         self.assertIn("页面更新时间不是播出日期", cctv_full["supports"])
         for t in self.data["topics"]:
             self.assertTrue(t["limitations"])
-            self.assertEqual(len(t["related"]), 1)
+            self.assertIn(len(t["related"]), (1, 2))
             self.assertEqual(len(set(t["source_ids"])), len(t["source_ids"]))
             for sec in t["sections"]:
                 for p in sec["paragraphs"]:
@@ -72,6 +72,16 @@ class TopicValidationTests(unittest.TestCase):
                     self.assertEqual(p["kind_label"], vt.KIND_LABELS[p["kind"]])
                     self.assertTrue(p["source_ids"])
                     self.assertEqual(len(set(p["source_ids"])), len(p["source_ids"]))
+        # New approved third article: exact per-topic paragraph/source contract and access label.
+        third = self.data["topics"][2]
+        self.assertEqual(third["id"], "voice-as-instrument")
+        self.assertEqual(third["title"], "当人声成为编曲的一部分")
+        self.assertEqual(sum(len(s["paragraphs"]) for s in third["sections"]), 9)
+        self.assertEqual(third["source_ids"], list(vt.APPROVED_TOPIC_CONTRACTS["voice-as-instrument"]["source_ids"]))
+        making = next(s for s in self.data["sources"] if s["id"] == "X-MAKING-2023")
+        self.assertEqual(making["type"], "artist_interview")
+        self.assertEqual(making["access_label"], "已核对视频字幕片段（非全程逐字稿）")
+        self.assertNotIn("逐字稿", making["type_label"])
 
     def test_validation_rejects_forbidden_terms_and_private_content(self):
         for term in vt.RESTRICTED_TERMS:
@@ -99,7 +109,7 @@ class TopicValidationTests(unittest.TestCase):
         self._reject(lambda d: d["sources"][0].update(url="http://example.com/a"), "https")
         self._reject(lambda d: d["sources"][0].update(type_label="错误类型"), "类型标签")
         self._reject(lambda d: d["sources"].append(copy.deepcopy(d["sources"][0])), "重复")
-        self._reject(lambda d: d["sources"].pop(), "16")
+        self._reject(lambda d: d["sources"].pop(), "24")
         self._reject(lambda d: d["sources"][0].update(supports=""), "为空")
         dand = lambda d: next(s for s in d["sources"] if s["id"] == "DANDIAO-2025")
         self._reject(lambda d: dand(d).update(type_label="节目方节目单"), "非逐字稿")
@@ -115,8 +125,33 @@ class TopicValidationTests(unittest.TestCase):
         self._reject(lambda d: d["topics"][0].update(related=["low-voice-and-choice"]), "related 非法")
         self._reject(lambda d: d["topics"][0].update(related=["no-such"]), "related 非法")
         self._reject(lambda d: d["topics"][0]["sections"][0]["paragraphs"][0].update(source_ids=["QGS-0419", "NO"]), "")
-        self._reject(lambda d: d["topics"][0]["sections"].pop(), "16")
-        self._reject(lambda d: d["topics"][0]["sections"][0]["paragraphs"].pop(), "16")
+        self._reject(lambda d: d["topics"][0]["sections"].pop(), "9")
+        self._reject(lambda d: d["topics"][0]["sections"][0]["paragraphs"].pop(), "9")
+
+    def test_validation_enforces_versioned_approved_contracts_and_new_access_label_scope(self):
+        self.assertEqual(vt.approved_stats(), {"topics": 3, "paragraphs": 25, "sources": 24, "program_cases": 3})
+        self._reject(lambda d: d["topics"].pop(), "已批准专题必须为 3")
+        self._reject(lambda d: d["topics"].append(copy.deepcopy(d["topics"][2])), "已批准专题必须为 3")
+        self._reject(lambda d: d["topics"][2].update(id="fourth-topic"), "不在已批准白名单")
+        self._reject(lambda d: d["topics"][2]["sections"][0]["paragraphs"].pop(), "已批准契约 9")
+        self._reject(lambda d: d["topics"][2].update(source_ids=d["topics"][2]["source_ids"][:-1]), "已批准来源契约")
+        self._reject(lambda d: d["topics"][2]["source_ids"].reverse(), "已批准来源契约")
+        # new access_label only for artist_interview, never arbitrary source/type/field relaxation
+        def non_interview_new_label(d):
+            s = next(x for x in d["sources"] if x["id"] == "CFLAC-20130605")
+            s["access_label"] = "已核对视频字幕片段（非全程逐字稿）"
+        self._reject(non_interview_new_label, "artist_interview")
+        self._reject(lambda d: next(x for x in d["sources"] if x["id"] == "X-MAKING-2023").update(access_label="已核对视频字幕"), "access_label")
+        self._reject(lambda d: next(x for x in d["sources"] if x["id"] == "X-MAKING-2023").update({"asr" + "_raw": "x"}), "字段不在公开白名单")
+        def add_extra_source(d):
+            s = dict(next(x for x in d["sources"] if x["id"] == "X-MAKING-2023"))
+            s["id"] = "X-EXTRA"
+            d["sources"].append(s)
+        self._reject(add_extra_source, "24")
+        # old two article/source content remains the same approved objects
+        self.assertEqual(self.data["topics"][0]["source_ids"], list(vt.APPROVED_TOPIC_CONTRACTS["low-voice-and-choice"]["source_ids"]))
+        self.assertEqual(self.data["topics"][1]["source_ids"], list(vt.APPROVED_TOPIC_CONTRACTS["poetry-and-voice"]["source_ids"]))
+        self.assertEqual(vt.TOPIC_CHECKED_AT, {"low-voice-and-choice": "2026-12-24", "poetry-and-voice": "2026-12-24", "voice-as-instrument": "2026-12-25"})
 
     def test_validation_rejects_wrong_program_dates_and_shownotes_quote(self):
         def src(d, sid):
@@ -149,13 +184,14 @@ class TopicRenderingTests(unittest.TestCase):
     def test_render_static_article_breadcrumb_article_jsonld_and_sources(self):
         vt.validate_rendered_outputs(self.outputs, self.data)
         self.assertEqual(set(self.outputs), {
-            "vnext/topics/index.html", "vnext/topics/low-voice-and-choice.html", "vnext/topics/poetry-and-voice.html"})
+            "vnext/topics/index.html", "vnext/topics/low-voice-and-choice.html", "vnext/topics/poetry-and-voice.html",
+            "vnext/topics/voice-as-instrument.html"})
         landing = self.outputs["vnext/topics/index.html"].decode("utf-8")
         for t in self.data["topics"]:
             self.assertIn(f'href="{t["id"]}.html"', landing)
             self.assertIn(vt._esc(t["title"]), landing)
             self.assertIn(vt._esc(t["question"]), landing)
-        self.assertIn("首批收录 2 篇专题 · 16 段正文 · 16 个公开来源", landing)
+        self.assertIn("收录 3 篇专题 · 25 段正文 · 24 个公开来源", landing)
         for t in self.data["topics"]:
             html = self.outputs[f'vnext/topics/{t["id"]}.html'].decode("utf-8")
             self.assertEqual(html.count('<link rel="canonical"'), 1)
@@ -206,6 +242,17 @@ class TopicRenderingTests(unittest.TestCase):
         self.assertNotIn("\u970d\u5706\u5143", poetry)
         self.assertIn("2025节目单不是逐字稿", low)
         self.assertIn("逐字发言", low)
+        third = self.outputs["vnext/topics/voice-as-instrument.html"].decode("utf-8")
+        self.assertIn("当人声成为编曲的一部分", third)
+        self.assertEqual(third.count("topic-block "), 9)
+        self.assertIn("已核对视频字幕片段（非全程逐字稿）", third)
+        self.assertIn("X-MAKING-2023", third)
+        self.assertIn("2026-12-25", third)
+        # old two approved pages preserve original verification date and content
+        self.assertIn("2026-12-24", low)
+        self.assertIn("2026-12-24", poetry)
+        self.assertNotIn("voice-as-instrument.html", low)
+        self.assertNotIn("当人声成为编曲的一部分", low + poetry)
 
     def test_single_public_data_drives_home_search_llms_and_render(self):
         d = copy.deepcopy(self.data)
@@ -244,21 +291,22 @@ class TopicRenderingTests(unittest.TestCase):
 class ActualGeneratedTopicsTests(unittest.TestCase):
     def test_generated_pages_sitemap_llms_manifest_and_old_boundaries(self):
         public, stats = vt.load_public_topics(ROOT / vt.PUBLIC_TOPICS_REL)
-        self.assertEqual(stats, {"topics": 2, "paragraphs": 16, "sources": 16, "program_cases": 3})
+        self.assertEqual(stats, {"topics": 3, "paragraphs": 25, "sources": 24, "program_cases": 3})
         # actual generated pages
-        for rel in ("vnext/topics/index.html", "vnext/topics/low-voice-and-choice.html", "vnext/topics/poetry-and-voice.html"):
+        for rel in ("vnext/topics/index.html", "vnext/topics/low-voice-and-choice.html", "vnext/topics/poetry-and-voice.html",
+                    "vnext/topics/voice-as-instrument.html"):
             p = ROOT / rel
             self.assertTrue(p.is_file(), rel)
             self.assertGreater(p.stat().st_size, 5000, rel)
-        # actual sitemap: old 314 preserved + 3 topic URLs, all unique and eligible
+        # actual sitemap: old 314 preserved + 4 topic URLs (new third canonical), all unique and eligible
         sm = (ROOT / "sitemap.xml").read_text("utf-8")
         locs = re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", sm)
-        self.assertEqual(len(locs), 317)
-        self.assertEqual(len(set(locs)), 317)
+        self.assertEqual(len(locs), 318)
+        self.assertEqual(len(set(locs)), 318)
         self.assertEqual(len([x for x in locs if "/vnext/topics/" not in x]), 314)
         for loc in locs:
             self.assertTrue(sp.sitemap_entry_status(ROOT, loc)["eligible"], loc)
-        for tid in ("low-voice-and-choice", "poetry-and-voice"):
+        for tid in ("low-voice-and-choice", "poetry-and-voice", "voice-as-instrument"):
             self.assertIn(SITE + "vnext/topics/" + tid + ".html", locs)
         self.assertIn(SITE + "vnext/topics/index.html", locs)
         self.assertNotIn(SITE + "vocal.html", locs)
@@ -294,25 +342,28 @@ class ActualGeneratedTopicsTests(unittest.TestCase):
         self.assertIn("vnext/topics/index.html", root_html)
         self.assertIn("vnext/topics/low-voice-and-choice.html", root_html)
         self.assertIn("vnext/topics/poetry-and-voice.html", root_html)
+        self.assertIn("vnext/topics/voice-as-instrument.html", root_html)
         vindex = (ROOT / "vnext/index.html").read_text("utf-8")
         self.assertIn('id="music-topics"', vindex)
         self.assertIn("topics/low-voice-and-choice.html", vindex)
         self.assertIn("topics/poetry-and-voice.html", vindex)
+        self.assertIn("topics/voice-as-instrument.html", vindex)
         search = (ROOT / "vnext/search.html").read_text("utf-8")
         self.assertIn("topics/low-voice-and-choice.html", search)
         self.assertIn("topics/poetry-and-voice.html", search)
+        self.assertIn("topics/voice-as-instrument.html", search)
         self.assertIn("data/topics_search.js", search)
         llms = (ROOT / "llms.txt").read_text("utf-8")
-        for loc in (SITE + "vnext/topics/index.html", SITE + "vnext/topics/low-voice-and-choice.html", SITE + "vnext/topics/poetry-and-voice.html"):
+        for loc in (SITE + "vnext/topics/index.html", SITE + "vnext/topics/low-voice-and-choice.html", SITE + "vnext/topics/poetry-and-voice.html", SITE + "vnext/topics/voice-as-instrument.html"):
             self.assertIn(loc, llms)
         man = json.loads((ROOT / "data/vnext_build_manifest.json").read_text("utf-8"))
         self.assertEqual(man["topics"]["stats"], stats)
         self.assertEqual(man["topics"]["data_path"], vt.PUBLIC_TOPICS_REL)
         paths = {f["path"] for f in man["files"]}
-        for rel in ("vnext/topics/index.html", "vnext/topics/low-voice-and-choice.html", "vnext/topics/poetry-and-voice.html"):
+        for rel in ("vnext/topics/index.html", "vnext/topics/low-voice-and-choice.html", "vnext/topics/poetry-and-voice.html", "vnext/topics/voice-as-instrument.html"):
             self.assertIn(rel, paths)
         self.assertIn("vnext/data/topics_search.js", paths)
-        self.assertEqual(len(man["files"]), 22)
+        self.assertEqual(len(man["files"]), 23)
         # actual public audit
         r = subprocess.run([sys.executable, "-X", "utf8", str(PB / "audit_vnext_public.py")], cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)

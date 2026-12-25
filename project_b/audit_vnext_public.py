@@ -116,15 +116,16 @@ def main() -> int:
             except vnext_topics.TopicDataError as e:
                 bad(f"topic rendered validation failed: {e}")
             topics_public = topics_data
-            # visible entry from root entry, VNext homepage and search page (readable static link)
-            for rel, needle in [
-                ("index.html", "vnext/topics/index.html"),
-                ("vnext/index.html", "topics/index.html"),
-                ("vnext/search.html", "topics/low-voice-and-choice.html"),
-            ]:
+            # visible entries from root entry, VNext homepage and search page: all approved
+            # topic pages (landing + every article, currently 4 pages) must be readable links.
+            for rel, prefix in [("index.html", "vnext/topics/"), ("vnext/index.html", "topics/"), ("vnext/search.html", "topics/")]:
                 ep = root / rel
-                if not ep.exists() or needle not in ep.read_text("utf-8", errors="ignore"):
-                    bad(f"{rel} missing visible music topics entry {needle}")
+                if not ep.exists():
+                    continue
+                text_ep = ep.read_text("utf-8", errors="ignore")
+                for needle in [prefix + "index.html"] + [prefix + t["id"] + ".html" for t in topics_data["topics"]]:
+                    if needle not in text_ep:
+                        bad(f"{rel} missing visible music topics entry {needle}")
             for loc in [vnext_topics.TOPICS_BASE + "index.html"] + [vnext_topics.topic_url(t["id"]) for t in topics_data["topics"]]:
                 sm_now = root / "sitemap.xml"
                 locs_now = re.findall(r"<loc>(.*?)</loc>", sm_now.read_text("utf-8", errors="ignore")) if sm_now.exists() else []

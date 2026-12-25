@@ -315,7 +315,7 @@ def _build_payload(src: Source, c: Checks, mode: str, commit: str | None, fixtur
             topics_stats = vnext_topics.validate_public_topics(topics_public)
         except Exception as e:
             raise BuildError(f"公开专题数据校验失败: {e}")
-        c.add("公开专题数据 2篇/16段/16源", topics_stats["topics"] == 2 and topics_stats["paragraphs"] == 16 and topics_stats["sources"] == 16, topics_stats)
+        c.add("公开专题数据符合已批准专题/段数/来源/节目契约", topics_stats == vnext_topics.approved_stats(), topics_stats)
     # ---------------- public relation snapshot ----------------
     pr = src.json("data/vnext/public_relations.json")
     c.add("PR schema 1.0.0", pr.get("schema_version") == "1.0.0", pr.get("schema_version"))

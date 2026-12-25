@@ -39,6 +39,7 @@ TYPE_LABELS = {
 ACCESS_LABELS = {
     "已读取正文", "可读检索正文片段", "检索正文片段（直接访问受限）",
     "节目单 / 简介可读片段（单集原页待核；非逐字稿）",
+    "已核对视频字幕片段（非全程逐字稿）",
 }
 RESTRICTED_TERMS = (
     "\u970d\u5706\u5143", "\u8c37\u5cf0", "\u5468\u6df1",
@@ -60,6 +61,59 @@ PROGRAM_DATES = {
     "CCTV-2023": "2023-06-04",
 }
 BROADCAST_DATES = ("2021-01-30", "2022-04-03", "2023-06-04")
+PROGRAM_CASE_IDS = ("CCTV-2021", "CCTV-2022-FULL", "CCTV-2023")
+
+# Versioned approved-publication contract: adding a topic/source requires updating this
+# explicit whitelist (topic order, per-topic paragraph + exact source-id contract, approved
+# source-id set) rather than loosening validation to arbitrary fields/counts.
+APPROVED_TOPIC_ORDER = ("low-voice-and-choice", "poetry-and-voice", "voice-as-instrument")
+APPROVED_TOPIC_CONTRACTS = {
+    "low-voice-and-choice": {
+        "paragraphs": 9,
+        "source_ids": ("QGS-0419", "SINA-20130423", "BW-20160221", "YCWB-20160220", "CNR-2016",
+                       "PAPER-20181116", "X-2022", "DANDIAO-2025"),
+        "related": ("poetry-and-voice",),
+    },
+    "poetry-and-voice": {
+        "paragraphs": 7,
+        "source_ids": ("CCTV-2021", "CCTV-2021-FULL", "PLA-2023", "CCTV-2022-FULL", "CCTV-2022-INTRO",
+                       "CCTV-2023", "CCTV-2023-FULL", "RMZXW-20230604", "PAPER-20181116"),
+        "related": ("low-voice-and-choice",),
+    },
+    "voice-as-instrument": {
+        "paragraphs": 9,
+        "source_ids": ("X-MAKING-2023", "X-LINE-2023", "CFLAC-20130605", "LONGYUAN-LOWC2",
+                       "AVFLINE-20170109", "BJN-20171204", "BJD-20261011", "BJD-20261018"),
+        "related": ("low-voice-and-choice", "poetry-and-voice"),
+    },
+}
+APPROVED_SOURCE_IDS = (
+    "QGS-0419", "SINA-20130423", "BW-20160221", "YCWB-20160220", "CNR-2016", "PAPER-20181116",
+    "X-2022", "DANDIAO-2025", "CCTV-2021", "CCTV-2021-FULL", "PLA-2023", "CCTV-2022-FULL",
+    "CCTV-2022-INTRO", "CCTV-2023", "CCTV-2023-FULL", "RMZXW-20230604",
+    "X-MAKING-2023", "X-LINE-2023", "CFLAC-20130605", "LONGYUAN-LOWC2", "AVFLINE-20170109",
+    "BJN-20171204", "BJD-20261011", "BJD-20261018",
+)
+# Old two approved articles keep their original verification date; the newly approved third
+# article carries the 2026-12-25 projection date. This keeps old two rendered pages byte-stable.
+TOPIC_CHECKED_AT = {
+    "low-voice-and-choice": "2026-12-24",
+    "poetry-and-voice": "2026-12-24",
+    "voice-as-instrument": "2026-12-25",
+}
+
+
+def approved_stats() -> dict:
+    return {
+        "topics": len(APPROVED_TOPIC_ORDER),
+        "paragraphs": sum(c["paragraphs"] for c in APPROVED_TOPIC_CONTRACTS.values()),
+        "sources": len(APPROVED_SOURCE_IDS),
+        "program_cases": len(PROGRAM_CASE_IDS),
+    }
+
+
+def total_paras_for_topic(topic: dict) -> int:
+    return sum(len(sec.get("paragraphs") or []) for sec in (topic.get("sections") or []) if isinstance(sec, dict))
 
 
 class TopicDataError(ValueError):
@@ -117,10 +171,10 @@ def validate_public_topics(d: dict) -> dict:
     sources = d.get("sources")
     if not isinstance(topics, list) or not isinstance(sources, list):
         raise TopicDataError("topics/sources 必须为数组")
-    if len(topics) != 2:
-        problems.append(f"首批专题必须为 2 篇，实际 {len(topics)}")
-    if len(sources) != 16:
-        problems.append(f"首批公开来源必须为 16 个，实际 {len(sources)}")
+    if len(topics) != len(APPROVED_TOPIC_ORDER):
+        problems.append(f"已批准专题必须为 {len(APPROVED_TOPIC_ORDER)} 篇，实际 {len(topics)}")
+    if len(sources) != len(APPROVED_SOURCE_IDS):
+        problems.append(f"已批准公开来源必须为 {len(APPROVED_SOURCE_IDS)} 个，实际 {len(sources)}")
     src_map = {}
     for i, s in enumerate(sources):
         if not isinstance(s, dict) or set(s.keys()) != SOURCE_KEYS:
@@ -140,6 +194,8 @@ def validate_public_topics(d: dict) -> dict:
             problems.append(f"来源 {sid} 类型标签与类型不一致")
         if s["access_label"] not in ACCESS_LABELS:
             problems.append(f"来源 {sid} access_label 非人类可读白名单: {s['access_label']}")
+        if s["access_label"] == "已核对视频字幕片段（非全程逐字稿）" and s["type"] != "artist_interview":
+            problems.append(f"来源 {sid} 字幕片段 access_label 仅允许用于 artist_interview 本人访谈")
         if not s["url"].startswith("https://"):
             problems.append(f"来源 {sid} 必须为 https 公开 URL")
         if s["type"] == "producer_shownotes" and "逐字稿" not in s["type_label"]:
@@ -159,6 +215,9 @@ def validate_public_topics(d: dict) -> dict:
         if tid in topic_by_id:
             problems.append(f"专题 id 重复: {tid}")
         topic_by_id[tid] = t
+        contract = APPROVED_TOPIC_CONTRACTS.get(tid)
+        if contract is None:
+            problems.append(f"专题 {tid} 不在已批准白名单/契约中")
         for k in ("title", "question", "summary", "lead"):
             _check_text(t[k], f"topic {tid}.{k}", problems)
         if not isinstance(t["limitations"], list) or not t["limitations"]:
@@ -174,6 +233,8 @@ def validate_public_topics(d: dict) -> dict:
             missing = t_source_ids - set(src_map)
             if missing:
                 problems.append(f"topic {tid} 引用了不存在的来源: {sorted(missing)}")
+            if contract is not None and tuple(t["source_ids"]) != tuple(contract["source_ids"]):
+                problems.append(f"topic {tid} source_ids 不符合已批准来源契约（逐篇来源/顺序须一致）")
         if not isinstance(t["sections"], list) or not t["sections"]:
             problems.append(f"topic {tid} sections 为空")
             continue
@@ -214,6 +275,8 @@ def validate_public_topics(d: dict) -> dict:
                                 problems.append(f"{label} 节目单来源被误当逐字稿/直接引语")
                 refs_in_topic.update(refs)
                 all_refs.update(refs)
+        if contract is not None and total_paras_for_topic(t) != contract["paragraphs"]:
+            problems.append(f"topic {tid} 正文段数 {total_paras_for_topic(t)} != 已批准契约 {contract['paragraphs']}")
         if t_source_ids and refs_in_topic != t_source_ids:
             problems.append(f"topic {tid} source_ids 与正文引用集合不一致: 多出 {sorted(t_source_ids - refs_in_topic)}，未列 {sorted(refs_in_topic - t_source_ids)}")
         if tid == "low-voice-and-choice" and not dandiao_checked:
@@ -222,14 +285,17 @@ def validate_public_topics(d: dict) -> dict:
             problems.append(f"topic {tid} 缺少 related")
     if len(tids) != len(set(tids)):
         problems.append("专题 id 重复")
+    if tuple(tids) != tuple(APPROVED_TOPIC_ORDER):
+        problems.append(f"已批准专题 id 顺序/集合不匹配: {sorted(set(tids))}")
     for tid, t in topic_by_id.items():
         for rel in (t.get("related") or []):
             if rel not in topic_by_id or rel == tid:
                 problems.append(f"topic {tid} related 非法: {rel}")
-    if set(tids) != {"low-voice-and-choice", "poetry-and-voice"}:
-        problems.append(f"首批专题 id 集不匹配: {sorted(set(tids))}")
-    if total_paras != 16:
-        problems.append(f"首批正文必须为 16 段，实际 {total_paras}")
+    if set(src_map) != set(APPROVED_SOURCE_IDS):
+        problems.append(f"公开来源集合不符合已批准来源契约: 多出 {sorted(set(src_map) - set(APPROVED_SOURCE_IDS))}，缺少 {sorted(set(APPROVED_SOURCE_IDS) - set(src_map))}")
+    expected = approved_stats()
+    if total_paras != expected["paragraphs"]:
+        problems.append(f"已批准专题正文必须为 {expected['paragraphs']} 段，实际 {total_paras}")
     if all_refs != set(src_map):
         problems.append(f"存在未被正文引用的来源: {sorted(set(src_map) - all_refs)}")
     # Program dates and shownotes/date boundaries are explicit content invariants.
@@ -257,6 +323,9 @@ def validate_public_topics(d: dict) -> dict:
         low_text = json.dumps(low, ensure_ascii=False)
         if "节目单不是逐字稿" not in low_text and "节目单" not in low_text:
             problems.append("第一篇缺少节目单非逐字稿边界")
+    if len(src_map) == len(APPROVED_SOURCE_IDS) and all(s.get("type") == "official_program" for s in sources if s.get("id") in PROGRAM_CASE_IDS):
+        if len([s for s in sources if s.get("type") == "official_program" and s.get("id") in PROGRAM_CASE_IDS]) != 3:
+            problems.append("节目案例必须为 3 个已批准节目来源")
     public_text = "\n".join(_strings(d))
     for term in RESTRICTED_TERMS:
         if term in public_text:
@@ -268,7 +337,7 @@ def validate_public_topics(d: dict) -> dict:
         "topics": len(topics),
         "paragraphs": total_paras,
         "sources": len(sources),
-        "program_cases": len([s for s in sources if s.get("type") == "official_program" and s.get("id") in ("CCTV-2021", "CCTV-2022-FULL", "CCTV-2023")]),
+        "program_cases": len([s for s in sources if s.get("type") == "official_program" and s.get("id") in PROGRAM_CASE_IDS]),
     }
 
 
@@ -435,6 +504,7 @@ def _render_topic_page(public: dict, topic: dict, idx: int) -> bytes:
     tid = topic["id"]
     n_paras = sum(len(sec["paragraphs"]) for sec in topic["sections"])
     n_sources = len(topic["source_ids"])
+    checked_at = TOPIC_CHECKED_AT.get(tid, public["checked_at"])
     boundary_id = "boundary"
     body_parts = []
     pidx = 0
@@ -484,7 +554,7 @@ def _render_topic_page(public: dict, topic: dict, idx: int) -> bytes:
       <p class="topic-question">{_esc(topic["question"])}</p>
       <p class="lead topic-lead">{_esc(topic["lead"])}</p>
       <p class="topic-summary">{_esc(topic["summary"])}</p>
-      <p class="topic-meta">资料馆编辑专题 · 编辑核验 <time>{_esc(public["checked_at"])}</time> · 正文 {n_paras} 段 · 公开来源 {n_sources} 个</p>
+      <p class="topic-meta">资料馆编辑专题 · 编辑核验 <time>{_esc(checked_at)}</time> · 正文 {n_paras} 段 · 公开来源 {n_sources} 个</p>
     </header>
     <article class="topic-body" aria-label="专题正文">
       {''.join(body_parts)}
@@ -522,7 +592,7 @@ def _render_topic_page(public: dict, topic: dict, idx: int) -> bytes:
         {
             "@type": "Article", "@id": url + "#article", "url": url, "headline": topic["title"],
             "name": topic["title"], "description": topic["summary"] or desc, "inLanguage": "zh-CN",
-            "datePublished": public["checked_at"], "dateModified": public["checked_at"],
+            "datePublished": checked_at, "dateModified": checked_at,
             "author": {"@type": "Organization", "name": "低处的微光｜王晰人物资料馆编辑部"},
             "publisher": {"@type": "Organization", "name": "低处的微光｜王晰人物资料馆"},
             "isPartOf": {"@id": SITE + "#website"}, "about": {"@id": SITE + "#person"},
@@ -569,7 +639,7 @@ def _render_topics_index(public: dict) -> bytes:
       <p class="eyebrow">音乐专题 · Music Topics</p>
       <h1 class="topics-title">从一首歌出发，<br>把问题留在作品里。</h1>
       <p class="topics-lead">这里收录资料馆的音乐专题。每篇以可查的舞台、节目、采访与发行资料为线索，把事实、报道归属与编辑解读分开标注；来源与边界随文公开，不替读者预设结论。</p>
-      <p class="topics-stats">首批收录 {len(topics)} 篇专题 · {total_paras} 段正文 · {len(public["sources"])} 个公开来源</p>
+      <p class="topics-stats">收录 {len(topics)} 篇专题 · {total_paras} 段正文 · {len(public["sources"])} 个公开来源</p>
     </header>
     <section class="topics-list" aria-label="专题目录">
       <div class="topic-grid">{''.join(cards)}</div>
@@ -720,7 +790,7 @@ def homepage_section(public: dict, prefix: str = "topics/") -> str:
     <div class="sec-head" style="max-width:780px">
       <p class="eyebrow">特别展陈 · 音乐专题</p>
       <h2 class="display" style="margin-bottom:14px">从舞台出发，<br>读具体的作品与选择。</h2>
-      <p class="lead">资料馆首批音乐专题：把报道、节目记录、本人访谈与编辑解读分开放置，每段附公开来源与证据边界。</p>
+      <p class="lead">资料馆音乐专题：把报道、节目记录、本人访谈与编辑解读分开放置，每段附公开来源与证据边界。</p>
     </div>
     <div class="topics-entry-grid">{''.join(cards)}</div>
     <div style="margin-top:26px"><a class="btn btn-line" href="{_esc(prefix)}index.html">进入音乐专题 <span class="arr">→</span></a></div>

@@ -349,7 +349,7 @@ class IndexNowActualTests(unittest.TestCase):
         import deploy_all as da
         import indexnow_submit as ins
         targets = da.indexnow_targets()
-        self.assertEqual(len(targets), 314)
+        self.assertEqual(len(targets), 315)
         self.assertIn("https://wx409.github.io/", targets)
         self.assertNotIn("https://wx409.github.io/index.html", targets)
         self.assertFalse(any(u.endswith((".xml", ".md", ".txt", ".json")) for u in targets))
@@ -363,7 +363,7 @@ class IndexNowActualTests(unittest.TestCase):
         for story in ("stories/story-chenxiang-20261009.html", "stories/story-chenxiang-20261010.html",
                       "stories/story-hui-guangzhou-2026.html"):
             self.assertIn(SITE + story, targets)
-        for tid in ("low-voice-and-choice", "poetry-and-voice"):
+        for tid in ("low-voice-and-choice", "poetry-and-voice", "voice-as-instrument"):
             self.assertIn(SITE + "vnext/topics/" + tid + ".html", targets)
         self.assertIn(SITE + "vnext/topics/index.html", targets)
         self.assertEqual(ins.sitemap_urls(), targets)
@@ -388,9 +388,9 @@ class ActualWorktreeIndexingTests(unittest.TestCase):
         rows = [(u.findtext("s:loc", default="", namespaces=NS), u.findtext("s:lastmod", default="", namespaces=NS))
                 for u in root.findall("s:url", NS)]
         locs = [l for l, _ in rows]
-        self.assertEqual(len(locs), 317)
-        self.assertEqual(len(set(locs)), 317)
-        self.assertEqual(sum("/vnext/topics/" in x for x in locs), 3)
+        self.assertEqual(len(locs), 318)
+        self.assertEqual(len(set(locs)), 318)
+        self.assertEqual(sum("/vnext/topics/" in x for x in locs), 4)
         self.assertEqual(len([x for x in locs if "/vnext/topics/" not in x]), 314)
         self.assertNotIn(SITE + "vocal.html", locs)
         self.assertNotIn(SITE + "ammo.html", locs)
@@ -419,7 +419,7 @@ class ActualWorktreeIndexingTests(unittest.TestCase):
         self.assertEqual((man["counts"]["shows_all"], man["counts"]["tour"], man["counts"]["signing"], man["counts"]["other"], man["counts"]["cities"]),
                          (66, 59, 5, 2, 22))
 
-    def test_dirty_323_simulation_filters_to_317_and_keeps_9_vnext(self):
+    def test_dirty_327_simulation_filters_to_318_and_keeps_9_vnext(self):
         import sitemap_policy as sp
         clean = (ROOT / "sitemap.xml").read_text("utf-8")
         extra = ["vocal.html", "acoustic-report.html", "insight.html", "share/index.html", "skill.html",
@@ -427,11 +427,11 @@ class ActualWorktreeIndexingTests(unittest.TestCase):
         add = "".join(f"  <url><loc>{SITE}{rel}</loc><lastmod>2026-12-24</lastmod></url>\n" for rel in extra)
         dirty = clean.replace("</urlset>", add + "</urlset>")
         ET.fromstring(dirty)
-        self.assertEqual(len(locs_of(dirty)), 326)
+        self.assertEqual(len(locs_of(dirty)), 327)
         out, removed = sp.clean_sitemap_xml(dirty, ROOT)
         ET.fromstring(out)
         locs = locs_of(out)
-        self.assertEqual(len(locs), 317)
+        self.assertEqual(len(locs), 318)
         self.assertEqual({r["loc"] for r in removed}, {SITE + x for x in extra})
         self.assertTrue(all(r["reason"] == "noindex" for r in removed))
         for name in ("index.html", "works.html", "work-g007.html", "career.html", "people.html",

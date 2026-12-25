@@ -45,18 +45,19 @@ def main():
     r = run_builder(OUT)
     chk("initial valid build exit 0", r.returncode == 0, r.stderr[-200:])
     base = tree_hash(OUT)
-    chk("initial valid build has 22 product files (incl. 3 topic pages + topics_search.js)", len(base) == 22, len(base))
+    chk("initial valid build has 23 product files (incl. 4 topic pages + topics_search.js)", len(base) == 23, len(base))
     keyfiles = ["index.html", "vnext/career.html", "vnext/index.html", "vnext/data/vnext_data.js", "vnext/data/topics_search.js",
                 "vnext/topics/index.html", "vnext/topics/low-voice-and-choice.html", "vnext/topics/poetry-and-voice.html",
+                "vnext/topics/voice-as-instrument.html",
                 "llms.txt", "sitemap.xml", "data/vnext_build_manifest.json"]
     # Inject failure at first / middle / near-end / last replace; every live product must be byte-identical afterwards.
-    for n in (1, 4, 9, 18, 22):
+    for n in (1, 4, 9, 18, 23):
         r = run_builder(OUT, {"WX409_VNEXT_TEST_FAIL_REPLACE": str(n), "WX409_VNEXT_LOCK_TIMEOUT": "1"})
         after = tree_hash(OUT)
         errp = OUT / "temp" / "vnext_build_error.json"
         err = errp.read_text("utf-8") if errp.exists() else ""
         chk(f"inject replace #{n}: exit 2", r.returncode == 2, r.returncode)
-        chk(f"inject replace #{n}: all 22 products byte-identical to pre-run", after == base, f"changed={[k for k in base if after.get(k)!=base[k]][:4]}")
+        chk(f"inject replace #{n}: all 23 products byte-identical to pre-run", after == base, f"changed={[k for k in base if after.get(k)!=base[k]][:4]}")
         chk(f"inject replace #{n}: key artifacts byte-identical", all(sha(OUT / k) == base[k] for k in keyfiles))
         chk(f"inject replace #{n}: explicit rollback error written", f"第 {n} 个产物失败" in err and "逐字节回滚" in err, err[:180])
         chk(f"inject replace #{n}: no .vnext.tmp / rollback temp / backup dir / stale lock", not temp_leftovers(OUT), temp_leftovers(OUT)[:5])
