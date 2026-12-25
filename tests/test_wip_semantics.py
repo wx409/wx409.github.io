@@ -23,6 +23,7 @@ import quarantine_legacy_acoustic_pages as legacy  # noqa: E402
 import story_meta  # noqa: E402
 from boundary_language import unqualified_capability_hits  # noqa: E402
 import audit_wip_semantics as aws  # noqa: E402
+import audit_voice_numbers as avn  # noqa: E402
 
 
 def load_module(name: str, rel: str):
@@ -218,6 +219,28 @@ class StoryMetaTests(unittest.TestCase):
         self.assertIn("公开视频", src)
         self.assertIn("不等于独立声学测量", src)
 
+    def test_story_body_removes_withdrawn_measurements_but_keeps_performance_audience_facts(self):
+        pat = re.compile(r"测到的最低稳定音|最低稳定音是|最高稳定音是|现场层里能对上读数|没有可用的低音读数|可用素材条数|HNR≥")
+        for p in sorted((ROOT / "stories").glob("story-*.html")):
+            t = p.read_text("utf-8")
+            self.assertIsNone(pat.search(t), p.name)
+            if p.name == "story-hui-guangzhou-2026.html":
+                continue
+            self.assertIn("登记曲目", t, p.name)
+            self.assertIn("旧版现场声学测量结果已停止现行引用", t, p.name)
+            self.assertIn("观众", t, p.name)
+        t = (ROOT / "stories/story-beijing-20200102.html").read_text("utf-8")
+        self.assertIn("登记曲目 <b>25</b> 首", t)
+        self.assertIn("本场可核的观众文本反馈共 <b>1</b> 条", t)
+        old_page = ('<html><body><p>这一场登记曲目 <b>25</b> 首，城市 北京。现场层里能对上读数的素材 <b>25</b> 条。</p>'
+                    '<h2>二 · 中场</h2><p>这一场测到的最低稳定音是 <b>C#2 68.2 Hz</b>，口径：HNR≥5dB。</p>'
+                    '<h2>三 · 结尾</h2><p>本场可核的观众文本反馈共 <b>1</b> 条。</p></body></html>')
+        cleaned = story_meta.sanitize_story_body(old_page)
+        self.assertIsNone(pat.search(cleaned))
+        self.assertIn("旧版现场声学测量结果已停止现行引用", cleaned)
+        self.assertIn("观众文本反馈共 <b>1</b> 条", cleaned)
+        self.assertEqual(story_meta.sanitize_story_body(t), t)
+
 
 class WipAuditRulesTests(unittest.TestCase):
     def test_classify_legacy_robots_old_content_story_and_unknown(self):
@@ -239,6 +262,89 @@ class WipAuditRulesTests(unittest.TestCase):
         # The script's own boundary check must reject ranking-negation + confirmed F5 and allow legit negation.
         self.assertTrue(unqualified_capability_hits("不主张排名。已确认最高稳定音 F5", ["最高稳定音 F5"]))
         self.assertFalse(unqualified_capability_hits("不列为已确认最高音或最高稳定音", ["最高稳定音 F5"]))
+
+
+class AuditVoiceBoundaryTests(unittest.TestCase):
+    def _fixture(self, tmp: Path):
+        (tmp / "data").mkdir(parents=True)
+        (tmp / "stories").mkdir()
+        for rel in ("data/acoustic_usable_v1.json", "acoustic-v1.html", "voice.html", "qa.html", "index.html",
+                    "stories/story-beijing-20190816.html"):
+            shutil.copy2(ROOT / rel, tmp / rel)
+        self.assertEqual(avn.validate(tmp), [])
+
+    def _mut_index(self, tmp: Path, inject: str):
+        p = tmp / "index.html"
+        t = p.read_text("utf-8")
+        p.write_text(t.replace("</body>", inject + "</body>", 1), encoding="utf-8")
+        return avn.validate(tmp)
+
+    def test_actual_validate_passes_and_existing_qa_history_is_preserved(self):
+        self.assertEqual(avn.validate(ROOT), [])
+        qa = (ROOT / "qa.html").read_text("utf-8")
+        self.assertIn('id="acoustic-review-20261220"', qa)
+        self.assertIn("暂停现行引用", qa)
+
+    def test_old_metrics_after_period_or_historical_preamble_fail_even_with_old_words(self):
+        with tempfile.TemporaryDirectory(prefix="voice_audit_a_") as td:
+            tmp = Path(td); self._fixture(tmp)
+            for bad in ["<p>已停止旧指标。最高稳定音F5</p>",
+                        "<p>已停止旧指标。最高稳定音 F5</p>",
+                        "<p>不主张排名。已确认最高稳定音 F5</p>",
+                        "<p>旧版说明：最低稳定音 B1 已撤回</p>",
+                        "<p>旧版说明：最高稳定音 F5 已停止公开</p>"]:
+                with tempfile.TemporaryDirectory(prefix="voice_audit_neg_") as td2:
+                    tmp2 = Path(td2); self._fixture(tmp2)
+                    bads = self._mut_index(tmp2, bad)
+                    self.assertTrue(bads, f"must fail: {bad}")
+                    self.assertTrue(any("禁止旧声学现行表述" in x for x in bads), bads[:3])
+
+    def test_only_same_sentence_adjacent_negation_or_marked_historical_block_passes(self):
+        for good in ["<p>不确认最高稳定音 F5。</p>",
+                     "<p>并非最高稳定音 F5。</p>",
+                     '<div id="acoustic-review-20261220"><b>旧版 YIN 管线复核</b>：最低稳定音 B1、最高稳定音 F5 属旧指标，已暂停现行引用；现行口径见 acoustic-v1.html。</div>']:
+            with tempfile.TemporaryDirectory(prefix="voice_audit_ok_") as td:
+                tmp = Path(td); self._fixture(tmp)
+                self.assertEqual(self._mut_index(tmp, good), [], good)
+        # bare historical id without explicit retired marker must NOT whitelist
+        with tempfile.TemporaryDirectory(prefix="voice_audit_bare_") as td:
+            tmp = Path(td); self._fixture(tmp)
+            bads = self._mut_index(tmp, '<div id="acoustic-review-20261220">最高稳定音 F5</div>')
+            self.assertTrue(bads)
+
+    def test_injected_old_story_measurement_fails(self):
+        with tempfile.TemporaryDirectory(prefix="voice_audit_story_") as td:
+            tmp = Path(td); self._fixture(tmp)
+            p = tmp / "stories/story-beijing-20190816.html"
+            p.write_text(p.read_text("utf-8").replace("</body>", "<p>这一场测到的最低稳定音是 B1 61.5Hz。</p></body>", 1), encoding="utf-8")
+            bads = avn.validate(tmp)
+            self.assertTrue(any("故事主体" in x for x in bads), bads[:3])
+
+
+class TodayCommunitySourceTests(unittest.TestCase):
+    def test_today_page_and_generator_are_non_acoustic_verified_facts(self):
+        t = (ROOT / "today.html").read_text("utf-8")
+        self.assertIn("歌单单一事实源", t)
+        self.assertNotIn("最低稳定音", t)
+        self.assertNotIn("最高稳定音", t)
+        self.assertNotIn("音分", t)
+        self.assertNotIn("HNR", t)
+        self.assertIn("旧版声学测量结果已停止现行引用", t)
+        src = (PB / "build_today.py").read_text("utf-8")
+        self.assertNotIn(r"E:\wx", src)
+        self.assertNotIn("bili_daily.json", src)
+        self.assertNotIn("archive_vocal_albums.json", src)
+        self.assertIn("data/setlists.json", src)
+
+    def test_community_generator_no_duplicate_old_acoustic_promo(self):
+        src = (PB / "build_compact.py").read_text("utf-8")
+        start = src.index("def build_community():")
+        end = src.index("# ---------------------------------------------------------------- main", start)
+        block = src[start:end]
+        self.assertNotIn("share_promo", block)
+        page = (ROOT / "community.html").read_text("utf-8")
+        self.assertEqual(page.count("<b>素材与引用</b>"), 0)
+        self.assertNotIn("14 张专题卡", page)
 
 
 if __name__ == "__main__":

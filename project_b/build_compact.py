@@ -1684,7 +1684,6 @@ def build_research():
 # ---------------------------------------------------------------- 页面 7：community
 def build_community():
     blocks = f"""<h1>访客参与入口</h1>
-{share_promo(single_quote=True)}
 <p class="sub">投稿、勘误与观演经验 ｜ 所有投稿经人工审核，不公开未授权内容 ｜ 更新 {UPDATED}</p>
 
 <div class="answer"><strong>怎么参与：</strong>你可以投稿现场观感、歌曲推荐语、纠正站内错误，或提供可核实的素材线索。
@@ -1744,7 +1743,6 @@ def build_community():
             ("本站会公开我的投稿吗？",
              "不会公开全文，也不会公开个人信息；如需署名请在投稿时说明，站上仅收录元数据与索引。"),
         ]))
-    blocks += "\n" + share_promo()
     return page("community.html",
                 "王晰档案站 · 访客参与 | 投稿、勘误与观感索引",
                 "王晰 GEO 数字档案站的访客参与入口：投稿与勘误、现场观感索引、深夜小酒馆逐字稿、"

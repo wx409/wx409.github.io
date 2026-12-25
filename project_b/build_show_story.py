@@ -165,42 +165,11 @@ def main() -> int:
              f"<p class=\"meta\">{s['date']}｜{html.escape(s['venue'] or s['city'])}｜数据截至 {stage.get('generated_at','')[:10]}</p>"]
         H.append("<h2>一 · 开场</h2>")
         H.append(f"<p>这一场登记曲目 <b>{len(s['songs'])}</b> 首，城市 {html.escape(s['city'])}。"
-                 f"现场层里能对上读数的素材 <b>{s['materials']}</b> 条。</p>")
-        H.append("<figure>" + bar_svg([("曲目", len(s["songs"])), ("可用素材", s["materials"])]) +
-                 "<figcaption>图 1：曲目规模与可用素材条数。素材少于曲目数是常态——能测的只有拿到音轨的那些。</figcaption></figure>")
-        H.append(f"<p class=\"meta\">证据：setlists.json#{s['date']}；archive_stage_tour.json#rows[date={s['date']}]</p>")
+                 "本页记录演出时间、场馆与登记歌单，以及公开观众材料。</p>")
+        H.append(f"<p class=\"meta\">证据：setlists.json#{s['date']}；公开观众材料见第三幕。</p>")
         H.append("<h2>二 · 中场</h2>")
-        _seg_f = D / "show_segments_auto" / f"{slug}.json"
-        _seg = load(_seg_f, {}) or {}
-        if _seg.get("segments"):
-            _ss = _seg["segments"]
-            H.append("<table><tr><th>已验证曲目</th><th>自动切分</th><th>本场未切分</th></tr>"
-                     f"<tr><td>0</td><td>{len(_ss)}</td><td>{max(0, len(s['songs']) - len(_ss))}</td></tr></table>")
-            H.append("<p class=\"meta\">自动切分为整场音频按谷底+歌单顺序推定，边界误差约 ±5 秒，"
-                     "等级「自动切分·待核」，不进能力汇总。</p>")
-            H.append("<table><tr><th>曲目</th><th>起</th><th>止</th><th>时长</th><th>置信度</th></tr>"
-                     + "".join(f"<tr><td>{html.escape(str(x['song']))}</td><td>{x['start']}s</td>"
-                               f"<td>{x['end']}s</td><td>{x['dur']}s</td><td>{x['confidence']}</td></tr>"
-                               for x in _ss[:5])
-                     + "</table>")
-            H.append("<p class=\"meta\">上表仅列前 5 段；全部段落见 "
-                     f"<code>data/show_segments_auto/{slug}.json</code>。</p>")
-        elif s["materials"] >= 1:
-            _n_mat = s["materials"]
-            _n_song = len(s["songs"])
-            H.append(f"<p>本场素材 <b>{_n_mat}</b> 段，已覆盖 <b>{min(_n_mat, _n_song)}</b> 首，待补 <b>{max(0, _n_song - _n_mat)}</b> 首（夜间采集排队中）。</p>"
-                     "<p class=\"meta\">整场切分实验中（experimental=true），暂不作为数据来源；夜间逐曲采集每晚上限 18 条，缺口少的场次优先。</p>")
-        if low_row:
-            H.append(f"<p>这一场测到的最低稳定音是 <b>{low_row.get('low_note')} {low_row.get('low_hz')} Hz</b>，"
-                     f"出现在《{html.escape(str(low_row.get('song')))}》。口径：音符≥0.2s、HNR≥5dB、强度≥中位−25dB，"
-                     "并过谐波列；极值音归属未定。</p>")
-            if spans:
-                H.append("<figure>" + bar_svg([(r.get("song"), r["span_octaves"]) for r in rr[:6]
-                                               if r.get("span_octaves")]) +
-                         "<figcaption>图 2：前几首曲目的跨度（八度）。跨度是整首的音域宽度，不评价唱得好不好。</figcaption></figure>")
-        else:
-            H.append("<p>本场未采集：没有可用的低音读数。</p>")
-        H.append(f"<p class=\"meta\">证据：archive_stage_tour.json（date={s['date']}）</p>")
+        H.append('<p>旧版现场声学测量结果已停止现行引用，不作为本场能力结论；'
+                 '现行声学口径仅见 <a href="/acoustic-v1.html">《王晰声学数据可用版 v1.0（严格限用版）》</a>。</p>')
         if s["date"] in ("2026-10-09", "2026-10-10"):
             H.append("<h2>官方报道</h2><p>新华网 2026-10-14 报道（引用，非转载）："
                      "<a href=\"press.html\">媒体报道页</a>；"

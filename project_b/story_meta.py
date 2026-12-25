@@ -91,3 +91,37 @@ def validate_description(desc: str) -> list[str]:
     if not any(k in desc for k in _SAFE_TERMS):
         errs.append("description 缺少可核演出/歌单/公开材料语义")
     return errs
+
+
+def sanitize_story_body(page: str) -> str:
+    """Remove withdrawn acoustic measurements from rendered story body.
+
+    Keeps verifiable performance metadata, setlist count, public audience materials,
+    navigation/footer/analytics/structured data intact; marks retired acoustic readings
+    as historical-only (never current capability evidence).
+    """
+    t = page
+    # 第一幕：旧“能对上读数的素材”句改为中性事实说明（保留登记曲目/城市原句）。
+    t = re.sub(r"现场层里能对上读数的素材.*?。", "本页记录本场登记歌单、演出事实与公开观众材料。", t, count=1, flags=re.S)
+    # 移除旧可用素材规模图（含旧读数素材口径）。
+    def _drop_old_fig(m):
+        s = m.group(0)
+        return "" if ("可用素材" in s or "能测的只有拿到音轨" in s) else s
+    t = re.sub(r"<figure>.*?</figure>", _drop_old_fig, t, flags=re.S)
+    # 第二幕整段替换为严格限用声明（移除旧最低/最高稳定音、Hz、HNR、跨度等旧读数与自动切分旧表）。
+    note = (
+        '<h2>二 · 中场</h2>\n'
+        '<p>旧版现场声学测量结果已停止现行引用，不作为本场能力结论；'
+        '现行声学口径仅见 <a href="/acoustic-v1.html">《王晰声学数据可用版 v1.0（严格限用版）》</a>。</p>\n'
+    )
+    t2, n = re.subn(r"<h2>\s*二\s*·\s*中场\s*</h2>.*?(?=<h2>\s*三\s*·\s*结尾\s*</h2>)", note, t, count=1, flags=re.S)
+    if n:
+        t = t2
+    else:
+        t = re.sub(r"<p>这一场测到的最低稳定音是.*?</p>\s*", "", t, flags=re.S)
+        t = re.sub(r"<p>本场未采集：没有可用的低音读数。</p>\s*", "", t, flags=re.S)
+    # 旧声学证据行改为歌单/公开材料来源（不改正文其它事实）。
+    t = re.sub(
+        r'<p class="meta">证据：setlists\.json#([^；<]*)；archive_stage_tour\.json#rows\[date=[^\]]*\]</p>',
+        r'<p class="meta">证据：setlists.json#\1；演出事实与公开观众材料出处见第三幕。</p>', t)
+    return t

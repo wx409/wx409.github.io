@@ -9,6 +9,7 @@
 from __future__ import annotations
 
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -17,6 +18,49 @@ HERE = Path(__file__).resolve().parent
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 import quarantine_legacy_acoustic_pages as legacy  # noqa: E402
+from boundary_language import has_adjacent_negation  # noqa: E402
+
+_VOID_TAGS = {"meta", "link", "img", "br", "hr", "input", "source", "area", "base", "col", "embed", "param", "track", "wbr"}
+_HIST_ATTR_RE = re.compile(r'(?:id|class)\s*=\s*["\'][^"\']*(?:acoustic-review-20261220|historical-statistics|historical-boundary)[^"\']*["\']|data-historical-boundary', re.I)
+_HIST_MARKERS = ("暂停现行引用", "已撤回", "已否决", "非现行", "仅作历史", "历史统计", "不构成现行能力", "停止现行引用", "旧版")
+_STORY_OLD_EVIDENCE_RE = re.compile(r"测到的最低稳定音|最低稳定音是|最高稳定音是|现场层里能对上读数|没有可用的低音读数|可用素材条数|HNR≥")
+
+
+def _historical_intervals(text: str) -> list[tuple[int, int]]:
+    """Return [open_tag_start, close_tag_end] for explicit bounded historical prose blocks.
+
+    Only elements whose opening tag carries the explicit historical id/class/data attribute
+    AND whose inner text contains an explicit historical/retired marker qualify.  A bare
+    id with no withdrawal/archival context, or an unclosed/malformed block, never whitelists.
+    """
+    intervals: list[tuple[int, int]] = []
+    stack: list[tuple[str, int, bool]] = []
+    for m in re.finditer(r"<(/?)([A-Za-z0-9]+)([^>]*)>", text, re.S):
+        closing, name, attrs = m.group(1) == "/", m.group(2).lower(), m.group(3)
+        if not closing:
+            if name in _VOID_TAGS:
+                continue
+            hist = bool(_HIST_ATTR_RE.search(attrs))
+            stack.append((name, m.start(), hist))
+        else:
+            for idx in range(len(stack) - 1, -1, -1):
+                if stack[idx][0] == name:
+                    _nm, start, hist = stack[idx]
+                    del stack[idx:]
+                    if hist:
+                        inner = re.sub(r"<[^>]+>", " ", text[start:m.end()])
+                        if any(mk in inner for mk in _HIST_MARKERS):
+                            intervals.append((start, m.end()))
+                    break
+    return intervals
+
+
+def _allowed_old_phrase(text: str, pos: int, intervals: list[tuple[int, int]]) -> bool:
+    if any(a <= pos < b for a, b in intervals):
+        return True
+    # Same-sentence, immediately adjacent negation only (boundary_language stops at
+    # punctuation, HTML tags and contrastive connectives).
+    return has_adjacent_negation(text, pos)
 
 
 def validate(root: Path = ROOT) -> list[str]:
@@ -67,26 +111,35 @@ def validate(root: Path = ROOT) -> list[str]:
     current_pages = [
         "index.html", "vnext/index.html", "vnext/works.html", "vnext/work-g007.html", "vnext/research.html",
         "vnext/search.html", "llms.txt", "works.html", "live.html", "history.html", "qa.html", "research.html",
+        "today.html", "community.html",
     ]
     for rel in current_pages:
         p = root / rel
         if not p.exists():
             continue
         t = p.read_text(encoding="utf-8", errors="ignore")
+        intervals = _historical_intervals(t)
+        hits: list[tuple[int, str]] = []
         for phrase in forbidden:
             if not phrase:
                 continue
-            start = 0
-            while True:
-                i = t.find(phrase, start)
-                if i < 0:
-                    break
-                ctx = t[max(0, i - 140): i + len(phrase) + 120]
-                negated = any(m in ctx for m in ("暂停现行引用", "已撤回", "不确认", "不列", "禁止", "旧版", "旧 YIN", "旧YIN", "不是现行", "非现行", "不得", "已停止"))
-                if not negated:
-                    bad.append(f"现行入口页 {rel} 出现禁止旧声学现行表述: {phrase}")
-                    break
-                start = i + len(phrase)
+            pattern = r"\s*".join(re.escape(x) for x in phrase.split())
+            for m in re.finditer(pattern, t):
+                hits.append((m.start(), m.group(0)))
+        reported = set()
+        for pos, matched in sorted(hits):
+            if pos in reported:
+                continue
+            if not _allowed_old_phrase(t, pos, intervals):
+                bad.append(f"现行入口页 {rel} 出现禁止旧声学现行表述: {matched}")
+                reported.add(pos)
+                break
+    # 故事主体不得把已撤回的旧现场读数写成现行证据（旧档案/演出事实可以保留；旧测量值从正文撤下）。
+    for p in sorted((root / "stories").glob("story-*.html")):
+        t = p.read_text(encoding="utf-8", errors="ignore")
+        m = _STORY_OLD_EVIDENCE_RE.search(t)
+        if m:
+            bad.append(f"故事主体仍把旧现场声学读数写成现行内容: stories/{p.name} ({m.group(0)})")
     return bad
 
 
