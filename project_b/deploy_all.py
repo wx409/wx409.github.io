@@ -187,6 +187,7 @@ STEPS = [
     (ROOT / "project_b" / "quarantine_legacy_acoustic_pages.py", "P0 终检复跑：所有生成器之后再隔离旧声学页（防止 voice.html 回退）", True),
     (ROOT / "project_b" / "build_vnext.py", "VNext 新版资料馆：根入口 + 受保护 /vnext/ + sitemap/llms/robots（生产数据动态生成）", True),
     (ROOT / "project_b" / "update_sitemap_lastmod.py", "sitemap.xml 终态：剔除 noindex/跳转/非自指 canonical 后按真实 git/工作区回填 lastmod", True),
+    (ROOT / "project_b" / "build_sitemap_text.py", "sitemap.txt 兼容入口：由终态 XML 派生、仅合格 canonical HTML", True),
     (ROOT / "project_b" / "audit_vnext_public.py", "VNext 公开产物扫描（机器路径/私有账号/未授权图片/内嵌/规范链接）", True),
     (ROOT / "project_b" / "audit_nav.py", "导航与内链审计（孤儿页=0 把关）", False),
     (ROOT / "project_b" / "audit_jsonld.py", "结构化数据审计（JSON-LD 语法/必备类型/纪律用词）", False),
