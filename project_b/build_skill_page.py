@@ -110,6 +110,11 @@ def _claim_status(cid: str) -> str:
 
 
 def main() -> int:
+    import quarantine_legacy_acoustic_pages as legacy
+    if legacy.is_quarantined_path(ROOT / "skill.html", ROOT):
+        legacy.enforce(ROOT)
+        print("skill.html 已隔离为严格 quarantine STUB；跳过旧唱功声学页生成")
+        return 0
     v = load("data/archive_vocal.json")
     alb = load("data/archive_vocal_albums.json")
     ctx = load("data/archive_context_compare.json")

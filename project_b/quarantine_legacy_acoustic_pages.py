@@ -31,20 +31,45 @@ STUB = '''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta na
 <script>setTimeout(function(){{location.replace('/acoustic-v1.html');}},1500);</script>
 </body></html>'''
 
-def main():
-    BACKUP.mkdir(parents=True, exist_ok=True)
+
+def is_quarantined_path(path, root=None) -> bool:
+    """Return True when path resolves to a retired legacy acoustic page."""
+    root = Path(root) if root is not None else ROOT
+    try:
+        rel = Path(path).resolve().relative_to(Path(root).resolve()).as_posix()
+    except Exception:
+        rel = Path(path).as_posix().lstrip("./")
+    return rel in PAGES
+
+
+def enforce(root=None):
+    """Restore every retired legacy acoustic page to the strict quarantine STUB.
+
+    Original content is backed up under <root>/temp/acoustic_legacy_pages_20261220
+    (never deleted); returns the list of restored relative paths.
+    """
+    root = Path(root) if root is not None else ROOT
+    backup = root / "temp" / "acoustic_legacy_pages_20261220"
+    backup.mkdir(parents=True, exist_ok=True)
+    changed = []
     for name in PAGES:
-        p = ROOT / name
+        p = root / name
         if not p.exists():
             print("missing", name); continue
         txt = p.read_text(encoding="utf-8", errors="ignore")
         if txt == STUB.format():
             continue
-        b = BACKUP / name
+        b = backup / name
         b.parent.mkdir(parents=True, exist_ok=True)
         if not b.exists():
             shutil.copy2(p, b)
         p.write_text(STUB.format(), encoding="utf-8")
         print("quarantined", name)
+        changed.append(name)
+    return changed
+
+
+def main():
+    enforce(ROOT)
 if __name__ == "__main__":
     main()

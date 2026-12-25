@@ -162,6 +162,11 @@ def verdict(s: dict) -> str:
 
 
 def main() -> None:
+    import quarantine_legacy_acoustic_pages as legacy
+    if legacy.is_quarantined_path(OUT, ROOT):
+        legacy.enforce(ROOT)
+        print("versions.html 已隔离为严格 quarantine STUB；跳过旧同曲跨场声学矩阵生成")
+        return
     doc = json.loads(SRC.read_text(encoding="utf-8"))
     c = doc["counts"]
     n_ok = sum(1 for s in doc["songs"] for v in s["versions"]

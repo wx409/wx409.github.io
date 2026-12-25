@@ -720,6 +720,11 @@ def _src_note(lo: dict) -> str:
 
 
 def main() -> None:
+    import quarantine_legacy_acoustic_pages as legacy
+    if legacy.is_quarantined_path(ROOT / "stage.html", ROOT):
+        legacy.enforce(ROOT)
+        print("stage.html 已隔离为严格 quarantine STUB；跳过旧现场声学页生成")
+        return
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
     args = ap.parse_args()

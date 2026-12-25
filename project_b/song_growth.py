@@ -26,9 +26,10 @@ import statistics
 from collections import defaultdict
 from pathlib import Path
 
-ROOT = Path(r"D:\wx409.github.io")
+ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 HTML = ROOT / "growth.html"
+import quarantine_legacy_acoustic_pages as legacy  # noqa: E402
 
 METRICS = [
     ("hnr_db", "HNR 干净度", "dB"),
@@ -381,6 +382,11 @@ window.addEventListener('resize', ()=>echart.resize());
 
 
 def main():
+    # P0 严格限用：growth.html 属已隔离旧声学页，禁止任何直达调用/守护重新生成旧读数页。
+    if legacy.is_quarantined_path(HTML, ROOT):
+        legacy.enforce(ROOT)
+        print("growth.html 已按 v1.0 严格限用策略隔离（quarantine STUB）；跳过旧成长线声学页重新生成，旧数据文件保留不删")
+        return 0
     ap = argparse.ArgumentParser()
     ap.add_argument("--min-years", type=int, default=2)
     args = ap.parse_args()

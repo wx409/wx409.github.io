@@ -84,6 +84,11 @@ def plat_templates(title, hook, proof, cta):
 
 
 def main():
+    import quarantine_legacy_acoustic_pages as legacy
+    if legacy.is_quarantined_path(SITE / "topic-vibrato.html", SITE):
+        legacy.enforce(SITE)
+        print("topic-vibrato.html 已隔离为严格 quarantine STUB；跳过旧颤音卡片/旧专题生成")
+        return 0
     OUT_CARDS.mkdir(parents=True, exist_ok=True)
     OUT_RENDER.mkdir(parents=True, exist_ok=True)
     cal = {x["id"]: x for x in load(D / "calibers.json").get("calibers", [])}

@@ -32,7 +32,8 @@ from datetime import datetime
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-ROOT = Path(r"D:\wx409.github.io")
+ROOT = Path(__file__).resolve().parent.parent
+import quarantine_legacy_acoustic_pages as legacy  # noqa: E402
 D = ROOT / "data"
 STATE = ROOT / "temp" / "dashboard_freshness.json"
 DASH_GEN = Path(r"E:\wx\QQ音乐大屏生成器_GEO优化版_源码.py")
@@ -78,6 +79,7 @@ def fmt(ts) -> str:
 def survey(name: str) -> dict:
     w = WATCHES[name]
     page, inputs = w["page"], w["inputs"]
+    quarantined = legacy.is_quarantined_path(page, ROOT)
     tp = mtime(page)
     ip = [(str(p.relative_to(ROOT)) if str(p).startswith(str(ROOT)) else p.name, mtime(p)) for p in inputs]
     newest = max([t for _n, t in ip if t] or [None]) if any(t for _n, t in ip) else None
@@ -88,7 +90,13 @@ def survey(name: str) -> dict:
         "inputs": [{"file": n, "mtime": fmt(t), "age_h": round((time.time() - t) / 3600.0, 2) if t else None}
                    for n, t in ip],
         "newest_input": fmt(newest), "checked_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        "quarantined": quarantined,
     }
+    if quarantined:
+        info["retired"] = True
+        info["stale"] = False
+        info["retired_reason"] = "旧声学页已按 v1.0 严格限用策略隔离为 quarantine STUB（不重建/不告警）"
+        return info
     if w["mode"] == "age":
         ages = [x for x in (info["page_age_h"], *(i["age_h"] for i in info["inputs"])) if x is not None]
         info["worst_age_h"] = round(max(ages), 2) if ages else None
@@ -161,6 +169,9 @@ def rebuild_dashboard(timeout: int = 1800) -> dict:
 
 def rebuild_insight(timeout: int = 2400) -> dict:
     """按 deploy_all 登记的顺序补跑洞察链；任何一步失败都记录但不中断（失败不致命）。"""
+    if legacy.is_quarantined_path(ROOT / "insight.html", ROOT):
+        legacy.enforce(ROOT)
+        return {"ok": True, "skipped": "legacy_quarantined", "sec": 0.0, "steps": []}
     t0, results = time.time(), []
     for s in INSIGHT_CHAIN:
         p = ROOT / "project_b" / s
@@ -190,6 +201,14 @@ def main() -> int:
     out, any_stale = {}, False
     for name in names:
         before = survey(name)
+        if before.get("quarantined"):
+            if not a.json:
+                print(f"[{before['label']}] 旧声学页已隔离为严格 quarantine STUB（不重建/不告警）")
+            out[name] = {"before": before, "rebuilt": None, "alerted": False, "stale": False}
+            st = load_state()
+            st.setdefault("watches", {})[name] = {"last_state": "retired_quarantined"}
+            save_state(st)
+            continue
         entry = {"before": before, "rebuilt": None, "alerted": False}
         stale = before["stale"]
         if stale and a.ensure:

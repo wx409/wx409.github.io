@@ -1833,8 +1833,13 @@ def main():
     print("=" * 70)
     drift = []
     targets = [(fn, builder()) for fn, builder in BUILDERS]
+    import quarantine_legacy_acoustic_pages as legacy
     for fn, out in targets:
         path = os.path.join(ROOT, fn)
+        if legacy.is_quarantined_path(path, ROOT):
+            legacy.enforce(ROOT)
+            print(f"  {fn:<16} 旧声学页已隔离为严格 quarantine STUB；跳过旧生成")
+            continue
         old = ""
         if os.path.exists(path):
             with io.open(path, encoding="utf-8") as f:

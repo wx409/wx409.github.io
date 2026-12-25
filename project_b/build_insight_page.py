@@ -21,10 +21,17 @@ from datetime import date
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-SITE = Path(r"D:\wx409.github.io")
+SITE = Path(__file__).resolve().parent.parent
 D = SITE / "data"
 OUT = SITE / "insight.html"
 TODAY = date.today().isoformat()
+import quarantine_legacy_acoustic_pages as legacy  # noqa: E402
+
+# P0 严格限用：insight.html 属已隔离旧声学页，直达/自动补建均不再重写旧洞察页。
+if legacy.is_quarantined_path(OUT, SITE):
+    legacy.enforce(SITE)
+    print("insight.html 已按 v1.0 严格限用策略隔离（quarantine STUB）；跳过旧洞察页生成")
+    raise SystemExit(0)
 
 BANNED_RE = re.compile("炸裂|绝了|天花板|孤本|无人能及|爆火|引爆|全网|上热点|封神|顶流|yyds|[!！]")
 

@@ -14,6 +14,8 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
+import story_meta
+
 try:
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 except Exception:
@@ -144,6 +146,7 @@ def main() -> int:
         title = f"{s['tour'] or '演出'}·{s['city']} {s['date']}"
         H = ["<!DOCTYPE html><html lang=\"zh-CN\"><head><meta charset=\"utf-8\">",
              "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">",
+             f"<meta name=\"description\" content=\"{html.escape(story_meta.safe_description(title, s['venue'] or s['city'], s['date'], len(s['songs']), s['evidence']['total'], s['evidence']['public_video'], s['evidence']['official']), quote=True)}\">",
              f"<title>{html.escape(title)}｜三幕故事</title>",
              f"<link rel=\"canonical\" href=\"https://wx409.github.io/stories/story-{slug}.html\">",
              "<script type=\"application/ld+json\">" + json.dumps({

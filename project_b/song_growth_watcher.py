@@ -26,11 +26,12 @@ import time
 from datetime import datetime
 from pathlib import Path
 
-ROOT = Path(r"D:\wx409.github.io")
+ROOT = Path(__file__).resolve().parent.parent
 TEMP = ROOT / "temp"
 LOG = TEMP / "song_growth_watch.log"
 LOCK = TEMP / "song_growth_watcher.lock"
 PY = sys.executable
+import quarantine_legacy_acoustic_pages as legacy  # noqa: E402
 
 WATCH = [
     ROOT / "data" / "最优音频清单.xlsx",
@@ -73,6 +74,16 @@ def main() -> int:
     ap.add_argument("--once", action="store_true")
     ap.add_argument("--interval", type=int, default=60)
     args = ap.parse_args()
+
+    # P0 严格限用：旧 growth.html 已隔离；守护/--once 直达路径不得再启动旧生成器回灌旧声学页。
+    if legacy.is_quarantined_path(ROOT / "growth.html", ROOT):
+        legacy.enforce(ROOT)
+        try:
+            log("growth.html 已隔离为严格 STUB；跳过旧成长线生成器启动/重建")
+        except Exception:
+            pass
+        print("growth.html 已隔离为严格 quarantine STUB；跳过旧成长线生成器")
+        return 0
 
     if args.once:
         run_growth()

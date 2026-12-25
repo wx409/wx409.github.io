@@ -17,7 +17,7 @@ import re
 from datetime import date
 from pathlib import Path
 
-ROOT = Path(r"D:\wx409.github.io")
+ROOT = Path(__file__).resolve().parent.parent
 STORIES = ROOT / "stories"
 SITE = "https://wx409.github.io"
 
@@ -66,7 +66,7 @@ def main() -> int:
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>场次故事目录｜{len(items)} 场演出逐场记录｜王晰数字档案</title>
-<meta name="description" content="按日期排列的 {len(items)} 场演出逐场记录：每场登记曲目数、城市、可对上读数的现场素材数，并链接到该场的三幕故事页。可直接按城市或演出检索。">
+<meta name="description" content="按日期排列的 {len(items)} 场演出逐场记录：每场登记歌单曲目数、城市、可核观众文本反馈、公开视频与官方/媒体记录，并链接到该场的三幕故事页。可直接按城市或演出检索。">
 <link rel="canonical" href="{SITE}/stories/">
 <link rel="alternate" type="application/atom+xml" title="王晰数字档案 Atom Feed" href="{SITE}/feed.xml">
 <style>
@@ -91,7 +91,7 @@ a:hover{{text-decoration:underline}}
 <body>
 <div class="wrap">
 <h1>场次故事目录</h1>
-<p class="sub">共 {len(items)} 场演出，按日期倒序。每场都有独立的“三幕故事”页：事实 → 现场读数 → 声音观察。</p>
+<p class="sub">共 {len(items)} 场演出，按日期倒序。每场都有独立的“三幕故事”页：可核演出信息 → 登记歌单 → 公开观众材料。</p>
 <input id="q" placeholder="输入城市、年份或巡次过滤，例如 北京 / 2023 / 五巡">
 <table id="tbl">
 <thead><tr><th>日期</th><th>场次</th><th>巡次</th><th>城市</th></tr></thead>
@@ -99,7 +99,7 @@ a:hover{{text-decoration:underline}}
 {chr(10).join(rows)}
 </tbody>
 </table>
-<p class="note">口径：曲目数与素材数取自巡演长表与现场音频库；“能对上读数”指该场有可用于声学测量的独立录音。索引页只做导航，不重复正文，避免与故事页重复内容。</p>
+<p class="note">口径：曲目数取自巡演歌单长表；可核观众文本反馈、公开视频与官方/媒体记录分别标注、不混算；“公开材料”不等于独立声学测量。索引页只做导航，不重复正文，避免与故事页重复内容。</p>
 </div>
 <script>
 (function(){{

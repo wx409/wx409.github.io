@@ -22,6 +22,13 @@ D = SITE / "data"
 OUT = SITE / "topic-vibrato.html"
 OUT_MD = Path(r"E:\wx\论文素材_王晰作传\专题_颤音指纹.md")
 TODAY = date.today().isoformat()
+import quarantine_legacy_acoustic_pages as legacy  # noqa: E402
+
+# P0 严格限用：topic-vibrato.html 属已隔离旧声学页；不得重生成旧页/写 E 盘旧稿。
+if legacy.is_quarantined_path(OUT, SITE):
+    legacy.enforce(SITE)
+    print("topic-vibrato.html 已隔离为严格 quarantine STUB；跳过旧颤音声学专题生成")
+    raise SystemExit(0)
 
 
 def load(p, default=None):

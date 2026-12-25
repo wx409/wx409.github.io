@@ -14,10 +14,17 @@ from datetime import date
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-SITE = Path(r"D:\wx409.github.io")
+SITE = Path(__file__).resolve().parent.parent
 D = SITE / "data"
 OUTDIR = SITE / "assets" / "insight"
 OUT_FP = D / "share" / "insight_charts.json"
+import quarantine_legacy_acoustic_pages as legacy  # noqa: E402
+
+# P0 严格限用：insight 旧页已隔离，其旧洞察链（图表/指纹）不再重生成。
+if legacy.is_quarantined_path(SITE / "insight.html", SITE):
+    legacy.enforce(SITE)
+    print("insight.html 已隔离为严格 quarantine STUB；跳过旧洞察图表/指纹重新生成")
+    raise SystemExit(0)
 TP = json.loads((D / "text_profile.json").read_text(encoding="utf-8"))
 
 by_year = TP.get("by_year") or {}
