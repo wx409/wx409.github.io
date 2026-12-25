@@ -1,6 +1,6 @@
 {
- "timestamp": "2026-12-25 20:32",
- "last_update": "2026-12-25 20:32",
+ "timestamp": "2026-12-25 21:02",
+ "last_update": "2026-12-25 21:02",
  "date_range": "2023-01-01 ~ 2026-12-25",
  "total": 321934,
  "complete_rate": 18.4,
@@ -276,64 +276,72 @@
   {
    "rank": 1,
    "song": "黎明前的黑暗",
-   "share_pct": 62.0,
-   "raw": 501.0,
-   "trend_pct": 78.3,
+   "share_pct": 62.1,
+   "raw": 522.0,
+   "trend_pct": 85.8,
    "trend_label": "up"
   },
   {
    "rank": 2,
    "song": "一生中最爱",
-   "share_pct": 12.9,
-   "raw": 104.0,
-   "trend_pct": 173.7,
+   "share_pct": 11.4,
+   "raw": 96.0,
+   "trend_pct": 152.6,
    "trend_label": "up"
   },
   {
    "rank": 3,
    "song": "山楂树",
-   "share_pct": 5.7,
-   "raw": 46.0,
-   "trend_pct": 84.0,
+   "share_pct": 5.2,
+   "raw": 44.0,
+   "trend_pct": 76.0,
    "trend_label": "up"
   },
   {
    "rank": 4,
    "song": "月弯弯",
-   "share_pct": 5.3,
-   "raw": 43.0,
-   "trend_pct": 104.8,
+   "share_pct": 5.0,
+   "raw": 42.0,
+   "trend_pct": 100.0,
    "trend_label": "up"
   },
   {
    "rank": 5,
    "song": "在路上",
-   "share_pct": 4.1,
-   "raw": 33.0,
-   "trend_pct": 50.0,
+   "share_pct": 4.8,
+   "raw": 40.0,
+   "trend_pct": 81.8,
    "trend_label": "up"
   },
   {
    "rank": 6,
    "song": "亲密爱人",
-   "share_pct": 3.5,
-   "raw": 28.0,
+   "share_pct": 3.2,
+   "raw": 27.0,
    "trend_pct": null,
    "trend_label": "new"
   },
   {
    "rank": 7,
    "song": "哭砂",
-   "share_pct": 3.3,
-   "raw": 27.0,
-   "trend_pct": 92.9,
+   "share_pct": 3.1,
+   "raw": 26.0,
+   "trend_pct": 85.7,
    "trend_label": "up"
   },
   {
    "rank": 8,
-   "song": "火光",
-   "share_pct": 3.2,
+   "song": "Sound of Silence",
+   "share_pct": 3.1,
    "raw": 26.0,
+   "trend_pct": 73.3,
+   "trend_label": "up"
+  },
+  {
+   "rank": 9,
+   "song": "火光",
+   "share_pct": 2.0,
+   "raw": 17.0,
    "trend_pct": null,
    "trend_label": "new"
   }
@@ -705,7 +713,7 @@
   ],
   [
    "2024-06",
-   "2024-06-07 音乐剧《光影少年》饰演幻影（首演）·北京",
+   "2024-06-01 音乐剧《光影少年》北京首轮「幻影」卡司（个人实演日期待核）·北京",
    "音乐剧"
   ],
   [
@@ -9960,37 +9968,37 @@
    ]
   },
   {
-   "date": "2024-06-07",
-   "scene": "音乐剧《光影少年》饰演幻影（首演）·北京",
+   "date": "2024-06-01",
+   "scene": "音乐剧《光影少年》北京首轮「幻影」卡司（个人实演日期待核）·北京",
    "city": "北京",
    "content_type": "歌舞剧·音乐剧",
-   "tour": "音乐剧《光影少年》饰演幻影（首演）",
-   "total_uplift": 182.5,
+   "tour": "音乐剧《光影少年》北京首轮「幻影」卡司（个人实演日期待核）",
+   "total_uplift": 46.7,
    "pattern": "单点触发型",
    "top_songs": [
     {
+     "name": "轻信",
+     "uplift": 267.6,
+     "on_setlist": false
+    },
+    {
+     "name": "谁",
+     "uplift": 180.5,
+     "on_setlist": false
+    },
+    {
+     "name": "多听有益",
+     "uplift": 103.2,
+     "on_setlist": false
+    },
+    {
      "name": "玫瑰",
-     "uplift": 379.6,
-     "on_setlist": false
-    },
-    {
-     "name": "她真漂亮",
-     "uplift": 318.1,
-     "on_setlist": false
-    },
-    {
-     "name": "一生守候",
-     "uplift": 307.5,
-     "on_setlist": false
-    },
-    {
-     "name": "神魂颠倒",
-     "uplift": 305.5,
+     "uplift": 93.1,
      "on_setlist": false
     },
     {
      "name": "惑许",
-     "uplift": 296.9,
+     "uplift": 92.4,
      "on_setlist": false
     }
    ]
