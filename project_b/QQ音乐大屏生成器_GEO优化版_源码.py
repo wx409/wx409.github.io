@@ -1866,7 +1866,7 @@ def _clean_city(raw):
     return s
 
 
-def load_performance_events(path):
+def load_performance_events(path, canonical_setlists=None):
     """读取演出活动表（音乐剧/综艺等非巡演演出），输出与 load_setlist 同构的 dict：
     (日期, 场次名) → {tour, songs(数据层归一名集合)}，复用 tour_song_effects 做辐射带动分析。
 
@@ -1919,6 +1919,16 @@ def load_performance_events(path):
                     merged.update(p.strip() for p in s.split("+") if len(p.strip()) >= 2 or p.strip() in {"夜", "盲", "你", "怂", "谁"})
                 else:
                     merged.add(s)
+            # Confirmed duplicate: the same 2025-05-01 signing session is already
+            # represented by the authoritative six-song long-table row. Do not
+            # suppress different activities on the same date or unrelated missing setlists.
+            canonical = (canonical_setlists or {}).get(("2025-05-01", "上海"), {})
+            if (d == "2025-05-01" and _clean_city(row.get("地点")) == "上海"
+                    and name == "王晰《不说》上海签唱会"
+                    and canonical.get("tour") == "《不说》签唱会"
+                    and canonical.get("songs") == {"在路上", "雷美替胺", "无尽的夜里", "明白", "鹅毛信", "祝我们随遇而安"}):
+                logger.info("跳过与歌单长表重复的已核实签唱会活动：%s %s", d, name)
+                continue
             events[(d, scene)] = {"tour": name, "songs": merged, "city": _clean_city(row.get("地点"))}
         logger.info(f"演出活动表: {len(events)} 场演出已加载（辐射带动分析输入，多曲目已拆分）")
     except Exception as e:
@@ -5481,7 +5491,7 @@ def build_dashboard_payload(df_all, df_stats, dims, song_info, registry_info, hi
     release_fx = release_performance(df_all, song_info.get("release_events", []))
     # 场次后歌曲级效应（长表为唯一输入：直接效应=歌单内，辐射带动=歌单外）
     # 非巡演活动（音乐剧/晚会/商演）必须先并入 setlists，否则事件曲线只到巡演末场
-    _perf_early = load_performance_events(PERFORMANCE_EVENTS_XLSX)
+    _perf_early = load_performance_events(PERFORMANCE_EVENTS_XLSX, setlists)
     if _perf_early:
         setlists.update(_perf_early)
     tour_song_fx = tour_song_effects(df_all, setlists) if setlists else []
@@ -6911,7 +6921,7 @@ def rebuild_dashboard():
         logger.info(f"场次事件改用长表: {len(song_info['tour_events'])} 场（巡演名称/日期以长表为准）")
     # 演出活动表（音乐剧等）：并入 setlists 参与歌曲级效应（辐射带动）分析；
     # 场次键已用"演出名·城市"避免与巡演键冲突，可安全 update。
-    perf_events = load_performance_events(PERFORMANCE_EVENTS_XLSX)
+    perf_events = load_performance_events(PERFORMANCE_EVENTS_XLSX, setlists)
     if perf_events:
         setlists.update(perf_events)
         song_info.setdefault("performance_events", []).extend(
