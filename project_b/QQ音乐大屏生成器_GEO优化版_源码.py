@@ -6461,80 +6461,60 @@ def _staged_has(repo_dir, path_prefix):
         return False
 
 
+DASHBOARD_DEPLOY_FILES = ("dashboard_data.json", "dashboard_lite.json", "dashboard_summary.json", "dashboard_view.json", "index.html", "llms.txt", "echarts.min.js", "search_engine.js")
+
+
 def auto_deploy(dashboard_dir):
-    """把 dashboard 目录复制到网站仓库并自动 git push（若失败不影响采集，仅记录警告）"""
+    """只发布本生成器拥有的文件；不暂存或覆盖其它 dashboard、快照、研究产物。"""
     import subprocess, shutil
     if not WEBSITE_REPO or not os.path.isdir(WEBSITE_REPO):
         logger.warning("自动部署跳过: 网站仓库路径未配置或不存在")
         return
     repo_dashboard = os.path.join(WEBSITE_REPO, "dashboard")
-    os.makedirs(repo_dashboard, exist_ok=True)
+    source_rel = "project_b/" + os.path.basename(__file__)
+    owned = ["dashboard/" + name for name in DASHBOARD_DEPLOY_FILES]
+    required = DASHBOARD_DEPLOY_FILES[:6]
     try:
-        # 复制 dashboard 文件到网站仓库（占用重试，避免丢推送）
-        failed = []
-        protected = {"analysis-board.html"}  # 站点手工维护的静态数据展板，禁止生成器旧产物覆盖
-        for fname in os.listdir(dashboard_dir):
-            if fname in protected:
-                logger.info("自动部署: 跳过受保护页面 %s", fname)
-                continue
-            src = os.path.join(dashboard_dir, fname)
-            dst = os.path.join(repo_dashboard, fname)
-            if os.path.isfile(src) and not _copy_with_retry(src, dst):
-                failed.append(fname)
-        if failed:
-            logger.warning(f"自动部署复制失败（文件占用，重试后仍失败）: {failed}")
+        def git(*args, **kwargs):
+            return subprocess.run(["git", *args], cwd=WEBSITE_REPO, check=True,
+                                  capture_output=True, timeout=kwargs.get("timeout", 30))
+        # Unrelated staged changes are never auto-committed. Abort before copying.
+        if git("diff", "--cached", "--name-only", "-z").stdout:
+            logger.warning("自动部署跳过: 暂存区存在待审改动")
             return
-        logger.info(f"自动部署: 已复制 dashboard 文件到 {repo_dashboard}")
-        # 源码快照自动同步：把本源码复制到仓库 project_b/（单一事实源之外的只读快照，供版本回溯）
-        try:
-            _src_file = os.path.abspath(__file__)
-            _dst_file = os.path.join(WEBSITE_REPO, "project_b", os.path.basename(_src_file))
-            os.makedirs(os.path.dirname(_dst_file), exist_ok=True)
+        if any(not os.path.isfile(os.path.join(dashboard_dir, n)) for n in required):
+            logger.warning("自动部署跳过: 生成文件不完整")
+            return
+        existing = [rel for rel in owned if os.path.isfile(os.path.join(dashboard_dir, os.path.basename(rel)))]
+        # Only tracked, explicitly owned paths are included in the commit.
+        paths = existing + [source_rel]
+        git("ls-files", "--error-unmatch", "--", *paths)
+        os.makedirs(repo_dashboard, exist_ok=True)
+        for rel in existing:
+            n = os.path.basename(rel)
+            if not _copy_with_retry(os.path.join(dashboard_dir, n), os.path.join(repo_dashboard, n)):
+                logger.warning("自动部署复制失败: %s", n)
+                return
+            os.utime(os.path.join(repo_dashboard, n), None)
+        _src_file = os.path.abspath(__file__)
+        _dst_file = os.path.join(WEBSITE_REPO, source_rel)
+        if os.path.normcase(_src_file) != os.path.normcase(os.path.abspath(_dst_file)):
             shutil.copy2(_src_file, _dst_file)
-            logger.info(f"自动部署: 源码快照已同步 -> project_b/{os.path.basename(_dst_file)}")
-        except Exception as _e:
-            logger.warning(f"自动部署: 源码快照同步失败（不影响 dashboard 发布）: {_e}")
-    except Exception as e:
-        logger.warning(f"自动部署复制失败: {e}")
-        return
-    try:
-        # git add：dashboard 与源码快照分开暂存，据此区分各自是否有变更，动态拼 commit 信息
-        _src_rel = os.path.join("project_b", os.path.basename(__file__))
-
-        # 1) dashboard 是否变更
-        subprocess.run(["git", "add", "dashboard/"], cwd=WEBSITE_REPO,
-                       check=True, capture_output=True, timeout=30)
-        _dash_changed = _staged_has(WEBSITE_REPO, "dashboard/")
-
-        # 2) 源码快照是否变更
-        subprocess.run(["git", "add", _src_rel], cwd=WEBSITE_REPO,
-                       check=True, capture_output=True, timeout=30)
-        _src_changed = _staged_has(WEBSITE_REPO, _src_rel)
-
-        ts = datetime.now().strftime("%m-%d %H:%M")
-        if _src_changed and _dash_changed:
-            msg = f"自动部署: 源码快照更新 + dashboard 数据更新 ({ts})"
-        elif _src_changed:
-            msg = f"自动部署: 源码快照更新 ({ts})"
-        elif _dash_changed:
-            msg = f"自动部署: dashboard 数据更新 ({ts})"
-        else:
+        changed = git("diff", "--name-only", "-z", "HEAD", "--", *paths).stdout
+        if not changed:
             logger.info("自动部署: dashboard 与源码快照均无新变更，跳过 commit")
             return
-        r = subprocess.run(["git", "commit", "-m", msg], cwd=WEBSITE_REPO,
-                           capture_output=True, timeout=30)
-        if r.returncode != 0:
-            logger.info(f"自动部署: commit 失败（可能无变更）: {r.stderr.strip()[:120]}")
+        if git("diff", "--cached", "--name-only", "-z").stdout:
+            logger.warning("自动部署跳过: 复制期间出现待审改动")
             return
-        subprocess.run(["git", "push", "origin", "main"], cwd=WEBSITE_REPO,
-                       check=True, capture_output=True, timeout=60)
-        logger.info(f"自动部署: git push 成功 -> https://wx409.github.io/dashboard/")
-    except FileNotFoundError:
-        logger.warning("自动部署跳过: git 命令不可用")
-    except subprocess.TimeoutExpired:
-        logger.warning("自动部署超时（网络问题？），下次监测会重试")
-    except Exception as e:
-        logger.warning(f"自动部署 git 操作失败: {e}")
+        ts = datetime.now().strftime("%m-%d %H:%M")
+        # --only pathspec limits commit even if another process stages unrelated files.
+        git("commit", "--only", "-m", f"自动部署: dashboard 白名单数据更新 ({ts})", "--", *paths)
+        git("push", "origin", "main", timeout=60)
+        logger.info("自动部署: git push 成功 -> https://wx409.github.io/dashboard/")
+    except (OSError, subprocess.SubprocessError) as e:
+        logger.warning("自动部署失败（采集数据保留）: %s", e)
+
 
 # ============================================================
 # 第四部分A：历史收听人数清洗（2022-2024 原始记录 → 清洁数据表）
