@@ -1,6 +1,6 @@
 {
- "timestamp": "2026-12-25 18:27",
- "last_update": "2026-12-25 18:27",
+ "timestamp": "2026-12-25 18:40",
+ "last_update": "2026-12-25 18:40",
  "date_range": "2023-01-01 ~ 2026-12-25",
  "total": 321934,
  "complete_rate": 18.4,
@@ -208,7 +208,7 @@
   35.1,
   21.8,
   11.2,
-  6.7
+  6.8
  ],
  "top_songs": [
   {
@@ -276,42 +276,50 @@
   {
    "rank": 1,
    "song": "黎明前的黑暗",
-   "share_pct": 59.1,
-   "raw": 567.0,
-   "trend_pct": 101.8,
+   "share_pct": 58.1,
+   "raw": 566.0,
+   "trend_pct": 101.4,
    "trend_label": "up"
   },
   {
    "rank": 2,
    "song": "一生中最爱",
-   "share_pct": 20.9,
-   "raw": 200.0,
-   "trend_pct": 426.3,
+   "share_pct": 17.5,
+   "raw": 170.0,
+   "trend_pct": 347.4,
    "trend_label": "up"
   },
   {
    "rank": 3,
-   "song": "在路上",
-   "share_pct": 7.0,
-   "raw": 67.0,
-   "trend_pct": 204.5,
+   "song": "山楂树",
+   "share_pct": 7.1,
+   "raw": 69.0,
+   "trend_pct": 176.0,
    "trend_label": "up"
   },
   {
    "rank": 4,
    "song": "月弯弯",
-   "share_pct": 6.7,
-   "raw": 64.0,
-   "trend_pct": 204.8,
+   "share_pct": 6.8,
+   "raw": 66.0,
+   "trend_pct": 214.3,
    "trend_label": "up"
   },
   {
    "rank": 5,
-   "song": "山楂树",
-   "share_pct": 6.4,
-   "raw": 61.0,
-   "trend_pct": 144.0,
+   "song": "在路上",
+   "share_pct": 6.2,
+   "raw": 60.0,
+   "trend_pct": 172.7,
    "trend_label": "up"
+  },
+  {
+   "rank": 6,
+   "song": "火光",
+   "share_pct": 4.4,
+   "raw": 43.0,
+   "trend_pct": null,
+   "trend_label": "new"
   }
  ],
  "daily_anomalies": [],
