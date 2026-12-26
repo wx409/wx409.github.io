@@ -107,7 +107,16 @@ if os.environ.get("WX409_OFFLINE_GUARD") == "1":
         elif event == "subprocess.Popen":
             cmd = args[1] if len(args) > 1 else args
             try:
-                shown = " ".join(os.fspath(x) if not isinstance(x, (list, tuple)) else str(x) for x in cmd)[:700]
+                if isinstance(cmd, (str, bytes)):
+                    shown = os.fsdecode(cmd)[:700]
+                else:
+                    parts = []
+                    for x in cmd:
+                        try:
+                            parts.append(os.fsdecode(x))
+                        except TypeError:
+                            parts.append(str(x))
+                    shown = " ".join(parts)[:700]
             except Exception:
                 shown = str(cmd)[:700]
             _LOG("LOG", action="subprocess", target=shown)

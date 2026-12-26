@@ -55,6 +55,10 @@ STEPS = [
     (ROOT / "project_b" / "build_statistical_claims.py", "P4-1 统计事实主记录 data/statistical_claims.json", True),
     (ROOT / "project_b" / "build_kb_graph.py", "知识库三层 data/kb/*.json", True),
     (ROOT / "project_b" / "build_claim_constraints.py", "P4-2 证据边界约束 data/claim_constraints.json（10 约束/41 限定语）", True),
+    # audit_claim_constraints checks current pages; a scheduled setlists refresh can
+    # rebuild live/setlists.html without the constraint block, so inject idempotently
+    # before the early audit (the post-build_nav injections later in STEPS remain).
+    (ROOT / "project_b" / "inject_claim_constraints.py", "P4-2 审计前幂等注入证据边界块（修 setlists 刷新后早审误报）", True),
     (ROOT / "project_b" / "build_fact_registry.py", "P3-C 稳定事实注册表 data/fact_registry.json（20 题，带 constraint_ids）", True),
     (ROOT / "project_b" / "build_qa_citations.py", "P3-C 高频 QA 引用层（fact_ids/citations/constraint_ids）", True),
     (ROOT / "project_b" / "audit_fact_registry.py", "P3-C 事实注册表/QA引用/三层映射审计", True),

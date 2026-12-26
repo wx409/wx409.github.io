@@ -12,7 +12,9 @@ import sys
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding='utf-8')
-ROOT = Path(r'D:\wx409.github.io')
+# Resolve from this script so isolated/offline runs and production both update
+# their own checkout; never write the hard-coded production path.
+ROOT = Path(__file__).resolve().parent.parent
 data = json.loads((ROOT / 'data' / 'songs_meta.json').read_text(encoding='utf-8'))['songs']
 total = len(data)
 lyr = sum(1 for s in data.values() if s.get('lyric_frags'))
