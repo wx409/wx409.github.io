@@ -244,8 +244,17 @@ def main():
     # The proof that THIS run did not write is: zero guard denials (all Python
     # writes under production/E were blocked) + no non-Python write subprocesses.
     suspicious = []
+    sandbox_low = str(sb).lower()
+    wt_low = str(wt).lower()
     for x in subprocesses:
         t = str(x.get("target", "")).strip().lower()
+        # Git operations whose explicit repo path is inside THIS sandbox (used by
+        # audit_dashboard_regression's isolated bare-remote self-test) are local.
+        if (sandbox_low in t or wt_low in t) and ("d:\\wx409.github.io" not in t):
+            if t.startswith("git ") or t.startswith("cmd.exe /c \"ver\"") or t.startswith("c:\\windows\\system32\\cmd.exe /c \"ver\""):
+                continue
+        if t in ("cmd /c \"ver\"", "c:\\windows\\system32\\cmd.exe /c \"ver\""):
+            continue
         if t.startswith("git "):
             allowed_git = ("git --no-optional-locks status", "git status", "git show ", "git diff ",
                            "git rev-parse ", "git ls-files", "git cat-file", "git merge-base", "git log ")
