@@ -59,10 +59,14 @@ def atomic(path,b):
 @contextmanager
 def lock(priv):
     priv.mkdir(parents=True,exist_ok=True); p=priv/"terminal_snapshot.lock"
-    fd=os.open(p,os.O_CREAT|os.O_EXCL|os.O_WRONLY)
+    # Same exclusive name as legacy writers. Windows closes even on process death.
+    temporary=getattr(os,"O_TEMPORARY",0)
+    fd=os.open(p,os.O_CREAT|os.O_EXCL|os.O_WRONLY|temporary)
     try:
-        os.write(fd,str(os.getpid()).encode());os.close(fd);yield
-    finally:p.unlink()
+        os.write(fd,str(os.getpid()).encode());yield
+    finally:
+        os.close(fd)
+        if not temporary:p.unlink()
 def append_history(old,rows):
     parsed=[json.loads(x) for x in old.splitlines() if x.strip()]
     seen={x.get("observation_id") for x in parsed}
@@ -86,8 +90,18 @@ def render(rows,status):
 def read_existing(root,rel):p=root/rel;return p.read_bytes() if p.exists() else b""
 def make(root,base,priv,day,now,stage,*,record=True,capture=False):
     if not base.is_dir():raise ValueError("source_dir_missing")
-    cat_doc=json.loads((root/"data/platform_catalog.json").read_text("utf-8-sig"))
-    cat={str(x["platform_song_id"]):x["title"] for x in cat_doc["rows"] if x["platform"]=="qqmusic"}
+    catalog_error=None
+    try:
+        cat={}
+        for x in json.loads((root/"data/platform_catalog.json").read_text("utf-8-sig"))["rows"]:
+            if x["platform"]!="qqmusic":continue
+            mid,title=str(x["platform_song_id"]),x["title"]
+            if not mid or not isinstance(title,str) or not title.strip() or cat.setdefault(mid,title)!=title:
+                raise ValueError("ambiguous_catalog")
+        if not cat:raise ValueError("empty_catalog")
+    except (OSError,ValueError,KeyError,TypeError,RecursionError) as exc:
+        cat={}
+        catalog_error="catalog_unavailable:"+type(exc).__name__
     old={k:(b"" if capture else read_existing(root,k)) for k in PATHS}
     rows=json.loads(old[PATHS[0]] or b"[]"); history=old[PATHS[1]]
     state=dict(schema="qq_terminal_snapshot/1",expected_data_day=str(day),processed_at=now.isoformat(timespec="seconds"),stage=stage,status="incomplete",reason="terminal_table_not_found")
@@ -95,6 +109,8 @@ def make(root,base,priv,day,now,stage,*,record=True,capture=False):
     if source:
         try:
             observed,n,digest=rows_from(source,day,cat,now,stage)
+            if catalog_error:
+                state["identity_pending"]=True
             private_record=dict(data_day=str(day),source_file=source.name,source_sha256=digest,source_rows=n,observations=observed)
             p=priv/(str(day)+"_"+digest+".json")
             if not p.exists() and record:atomic(p,jbytes(private_record))
@@ -116,7 +132,7 @@ def make(root,base,priv,day,now,stage,*,record=True,capture=False):
                         if pk:x["listeners_peak"],x["listeners_peak_day"]=pk
                     rows=sorted(good,key=lambda r:-(r["index"]));history=append_history(history,good)
                 state.update(status="ok",reason=None,published_data_day=str(day),legacy_unverified_day_rows=sum(x.get("date")==str(day) and not x.get("source_sha256") for x in (json.loads(line) for line in history.splitlines() if line.strip())))
-            else:state["reason"]="no_verified_index_rows"
+            else:state["reason"]=catalog_error or "no_verified_index_rows"
         except (ValueError,KeyError,AssertionError,OSError,IndexError,BadZipFile,InvalidFileException) as exc:
             state["reason"]="source_read_failed:"+type(exc).__name__
     if state["status"]!="ok" and rows:state["last_good_data_day"]=rows[0].get("date") if rows[0].get("source_sha256") else None
@@ -148,6 +164,15 @@ def replace_transaction(root,priv,old,new):
 def git(root,*args):
     p=subprocess.run(["git","-C",str(root),*args],check=True,timeout=45,capture_output=True,encoding="utf8",errors="replace")
     return p.stdout.strip()
+def waiting_now(line,current):
+    started=dt.datetime.strptime(line[:19],"%Y-%m-%d %H:%M:%S")
+    match=re.search(r"下次[^:]*: (\d{2}-\d{2} \d{2}:\d{2})",line)
+    if not match:return False
+    year=started.year+int(started.month==12 and match[1].startswith('01-'))
+    target=dt.datetime.strptime(str(year)+"-"+match[1],"%Y-%m-%d %H:%M")
+    return started<=current<target and target-started<=dt.timedelta(hours=12)
+
+
 def dashboard_busy():
     # Known scheduled daemon is idle except during its own generation/collection windows.
     # Refuse while its latest actual log does not say it is waiting, or a separate rebuild exists.
@@ -171,11 +196,8 @@ def dashboard_busy():
             if not waits:return True
             i,line=waits[-1]
             if any(">>> 开始执行" in x or "QQ音乐双模式定时监测" in x for x in tail[i+1:]):return True
-            match=re.search(r"下次[^:]*: (\d{2}-\d{2} \d{2}:\d{2})",line)
-            if not match:return True
-            current=dt.datetime.now(); target=dt.datetime.strptime(str(current.year)+"-"+match.group(1),"%Y-%m-%d %H:%M")
-            if current>target:return True
-        except (OSError,IndexError):return True
+            if not waiting_now(line,dt.datetime.now()):return True
+        except (ValueError,OSError,IndexError):return True
     return False
 
 def queue_dir(priv):
@@ -228,6 +250,49 @@ def check_history(old,day,job):
     return ids
 
 
+def raw_fields(row):
+    return {k:v for k,v in row.items() if k not in ("processed_at","stage","identity_status")}
+
+
+def verify_raw(base,priv,job):
+    day=source_check(base,job)
+    data=(priv/(job["day"]+"_"+job["digest"]+".json")).read_bytes()
+    cap=json.loads(data)
+    rows,n,digest=rows_from(base/job["file"],day,{},dt.datetime.fromisoformat(job["processed"]),job["stage"])
+    if (sha(data)!=job["capture"] or digest!=job["digest"] or cap["source_file"]!=job["file"]
+        or cap["source_sha256"]!=digest or cap["data_day"]!=job["day"] or n!=cap["source_rows"]
+        or [raw_fields(x) for x in rows]!=[raw_fields(x) for x in cap["observations"]]):
+        raise RuntimeError("raw_capture_mismatch")
+    return cap
+
+
+def newer_proof(root,base,priv,q,head,old,job):
+    # Require our own later receipt and intact public bytes, not just a later date.
+    status=json.loads(old[PATHS[2]])
+    day=dt.date.fromisoformat(status["published_data_day"])
+    digest=status["source_sha256"]
+    folder=queue_dir(priv)/(str(day)+"_"+digest)
+    later=json.loads((folder/"request.json").read_bytes())
+    tip=json.loads((folder/"done.json").read_bytes())["head"]
+    if day<=dt.date.fromisoformat(job["day"]) or later["day"]!=str(day) or later["digest"]!=digest:
+        raise RuntimeError("receipt_identity")
+    git(root,"merge-base","--is-ancestor",tip,head)
+    verify_raw(base,priv,later)
+    ids=check_history(old,day,later)
+    rows=json.loads(old[PATHS[0]])
+    if (status["status"]!="ok" or not rows or len(rows)!=status["eligible_rows"]
+        or status["held_rows"] or len(rows)!=status["observed_rows"]
+        or len({r["observation_id"] for r in rows})!=len(rows)
+        or any(r["date"]!=str(day) or ids[r["observation_id"]]!=r for r in rows)
+        or any(sp_blob(root,tip,k).replace(b"\r\n",b"\n")!=old[k].replace(b"\r\n",b"\n") for k in PATHS)
+        or render(rows,status).replace(b"\r\n",b"\n")!=old[PATHS[3]].replace(b"\r\n",b"\n")):
+        raise RuntimeError("later_incomplete")
+    # Never certify or backfill the older day. Preserve it for manual disposition.
+    atomic(q.parent/"manual_review.json",jbytes(dict(reason="later_verified",later_day=str(day),
+           later_commit=tip,checked_head=head,old_request_sha=sha(q.read_bytes()),at=dt.datetime.now().isoformat())))
+    return None
+
+
 def deliver(root,base,priv,q):
     from publish_guard import ensure_remote_main,push_checked
     job=json.loads(q.read_bytes())
@@ -254,6 +319,7 @@ def deliver(root,base,priv,q):
     for name in (*PATHS,'data/platform_catalog.json'):
         if sp_blob(root,head,name).replace(b'\r\n',b'\n')!=read_existing(root,name).replace(b'\r\n',b'\n'):
             raise RuntimeError('snapshot_targets_modified:'+name)
+    capture=verify_raw(base,priv,job)
     journal=q.parent/'commit.json'
     if journal.exists():
         info=json.loads(journal.read_bytes())
@@ -266,11 +332,19 @@ def deliver(root,base,priv,q):
     ensure_remote_main(root,{head})
     if dashboard_busy():
         raise RuntimeError('dashboard_writer_active')
+    catalog=root/'data/platform_catalog.json'
+    pinned=catalog.read_bytes()
+    if pinned.replace(b'\r\n',b'\n')!=sp_blob(root,head,'data/platform_catalog.json').replace(b'\r\n',b'\n'):
+        raise RuntimeError("catalog_changed")
     old,new,state=make(root,base,priv,day,dt.datetime.fromisoformat(job['processed']),job['stage'],record=False)
-    if state.get('status')!='ok' or state['source_sha256']!=job['digest']:
+    if catalog.read_bytes()!=pinned:
+        raise RuntimeError("catalog_changed")
+    if (json.loads(old[PATHS[2]]).get("published_data_day") or "")>str(day):
+        return newer_proof(root,base,priv,q,head,old,job)
+    if state.get('status')!='ok'  or state['source_sha256']!=job['digest']:
         raise RuntimeError('source_recheck_failed')
     ids=check_history(old,day,job)
-    capture=json.loads(rec.read_bytes())
+
     if capture['data_day']!=str(day) or capture['source_sha256']!=job['digest']:
         raise RuntimeError("capture_identity")
     current=json.loads(new[PATHS[0]])
@@ -284,7 +358,10 @@ def deliver(root,base,priv,q):
     existing=0
     for r in current:
         oid=r['observation_id']
-        if r['date']!=str(day) or stable(r)!=stable(observed[oid]):
+        expected=observed[oid].copy()
+        if expected["identity_status"]=="catalog_unknown" and r["identity_status"]=="catalog_match":
+            expected["identity_status"]="catalog_match"
+        if r['date']!=str(day) or stable(r)!=stable(expected):
             raise RuntimeError('observation_mismatch')
         if oid in ids:
             if stable(ids[oid])!=stable(r):
@@ -308,6 +385,7 @@ def deliver(root,base,priv,q):
     ensure_remote_main(root,{head})
     if git(root,'rev-parse','HEAD')!=head or git(root,'diff','--cached','--name-only'):
         raise RuntimeError('concurrent_git')
+    if catalog.read_bytes()!=pinned:raise RuntimeError("catalog_changed")
     changed=replace_transaction(root,priv,old,new)
     if any(read_existing(root,k)!=new[k] for k in PATHS):
         raise RuntimeError('concurrent_output_change')
@@ -330,7 +408,7 @@ def sp_blob(root,tip,name):
 
 def retry(root,base,priv):
     from publish_lock import publish_lock,PublishLockBusy
-    tasks=sorted(q for q in queue_dir(priv).glob('*/request.json') if not (q.parent/'done.json').exists())
+    tasks=sorted(q for q in queue_dir(priv).glob('*/request.json') if not (q.parent/'done.json').exists() and not (q.parent/'manual_review.json').exists())
     if not tasks:
         return 0
     def event(q,reason):
@@ -340,11 +418,15 @@ def retry(root,base,priv):
     try:
         with publish_lock('qq-terminal',wait=0):
             for q in tasks:
-                if (q.parent/'done.json').exists():
+                if (q.parent/'done.json').exists() or (q.parent/'manual_review.json').exists():
                     continue
                 try:
                     tip=deliver(root,base,priv,q)
-                    atomic(q.parent/'done.json',jbytes(dict(head=tip,at=dt.datetime.now().isoformat())))
+                    if tip is None:
+                        print("QQ manual review",q.parent.name,flush=True)
+                        rc=75
+                        continue
+                    atomic(q.parent/'done.json' ,jbytes(dict(head=tip,at=dt.datetime.now().isoformat())))
                     print('QQ verified',tip,flush=True)
                 except Exception as e:
                     event(q,str(e)[:180] if type(e)==RuntimeError else type(e).__name__)
@@ -376,7 +458,7 @@ def main():
                 raise RuntimeError("offline rendering requires separate --root")
             replace_transaction(a.root,a.private,old,new)
             return 0 if state["status"]=="ok" else 2
-        if state["status"]!="ok":return 2
+        if state["status"]!="ok" and not (state.get("identity_pending") and state.get("observed_rows")):return 2
         ticket(a.private,a.source,state)
     return retry(a.root,a.source,a.private)
 if __name__=="__main__":raise SystemExit(main())

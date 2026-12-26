@@ -226,4 +226,80 @@ class Queue(unittest.TestCase):
         self.assertEqual(self.cli(),75)
         self.assertEqual(self.git('rev-parse','HEAD'),self.head)
 
+
+    def test_missing_then_bad_catalog(self):
+        cat=self.root/self.cat
+        data=cat.read_bytes()
+        cat.unlink()
+        self.assertEqual(self.cli("2358"),2)
+        rec=next(self.priv.glob("2026-12-25_*.json"))
+        raw=rec.read_bytes()
+        self.assertEqual(json.loads(raw)["observations"][0]["identity_status"],"catalog_unknown")
+        self.assertTrue(json.loads(next(self.priv.glob("*_2358_*.json")).read_bytes())["identity_pending"])
+        cat.write_bytes(b"{")
+        self.assertEqual(self.cli(),75)
+        cat.write_bytes(data)
+        self.assertEqual(self.cli("retry"),0)
+        self.assertEqual(raw,rec.read_bytes())
+        self.assertEqual(json.loads(self.snap()[0])[0]["identity_status"],"catalog_match")
+
+    def test_changed_before_ticket(self):
+        cat=self.root/self.cat
+        data=cat.read_bytes()
+        cat.write_bytes(b"null")
+        self.assertEqual(self.cli("2358"),2)
+        rec=next(self.priv.glob("2026-12-25_*.json"))
+        cap=json.loads(rec.read_bytes())
+        cap["observations"][0]["index"]=99
+        rec.write_bytes(mod.jbytes(cap))
+        cat.write_bytes(data)
+        self.assertEqual(self.cli(),75)
+        self.assertEqual(self.git("rev-parse","HEAD"),self.head)
+
+    def test_wait_year(self):
+        line="2026-12-31 23:56:02,023 - INFO - 等待中... 下次【极速】: 01-01 08:05"
+        for when in ("2026-12-31 23:58","2027-01-01 00:10"):
+            self.assertTrue(mod.waiting_now(line,dt.datetime.fromisoformat(when)))
+        for when in ("2026-01-01 00:10","2027-01-01 08:05","2027-12-31 23:58"):
+            self.assertFalse(mod.waiting_now(line,dt.datetime.fromisoformat(when)))
+
+    def test_legacy_lock(self):
+        self.priv.mkdir()
+        p=self.priv/"terminal_snapshot.lock"
+        p.write_bytes(b"unknown")
+        with self.assertRaises(OSError),mod.lock(self.priv):pass
+        self.assertEqual(p.read_bytes(),b"unknown")
+
+    @unittest.skipUnless(os.name=="nt","Windows delete on close")
+    def test_exit_private_lock(self):
+        cmd="import sys,os,pathlib;sys.path.insert(0,sys.argv[1]);import build_snapshot_from_official as m\nwith m.lock(pathlib.Path(sys.argv[2])):os._exit(17)"
+        self.assertEqual(sp.run([sys.executable,"-B","-c",cmd,str(PB),str(self.priv)]).returncode,17)
+        with mod.lock(self.priv):
+            with self.assertRaises(OSError):
+                os.open(self.priv/"terminal_snapshot.lock",os.O_CREAT|os.O_EXCL|os.O_WRONLY)
+
+    def test_review_only_after_new_receipt(self):
+        self.assertEqual(self.cli(busy=True),75)
+        q=next(mod.queue_dir(self.priv).glob("*/request.json"))
+        newer=self.base/"2026.12.26.xlsx"
+        newer.write_bytes(self.source.read_bytes())
+        now=dt.datetime(2026,12,26,23,58)
+        t=now.timestamp()
+        os.utime(newer,(t,t))
+        state=mod.make(self.root,self.base,self.priv,now.date(),now,"0010",capture=True)[2]
+        later=mod.ticket(self.priv,self.base,state)
+        with patch.object(mod,"dashboard_busy",return_value=False):
+            tip=mod.deliver(self.root,self.base,self.priv,later)
+        before=self.snap()
+        self.assertEqual(self.cli("retry"),75)
+        self.assertFalse((q.parent/"manual_review.json").exists())
+        self.assertTrue((later.parent/"done.json").exists())
+        self.assertEqual(self.cli("retry"),75)
+        self.assertTrue((q.parent/"manual_review.json").exists())
+        self.assertFalse((q.parent/"done.json").exists())
+        count=len(list(q.parent.glob("attempt_*")))
+        self.assertEqual(self.cli("retry"),0)
+        self.assertEqual(count,len(list(q.parent.glob("attempt_*"))))
+        self.assertEqual(before,self.snap())
+
 if __name__=='__main__':unittest.main(verbosity=2)
