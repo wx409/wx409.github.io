@@ -31,6 +31,7 @@ TYPE_LABELS = {
     "retrospective_report": "媒体回顾报道",
     "artist_interview": "本人专访 / 访谈",
     "release_promotion": "发行方介绍（非独立评论）",
+    "release_catalog": "数字发行平台著录（非独立评论）",
     "producer_shownotes": "节目方节目单 / 简介（非逐字稿）",
     "program_promotion": "节目方宣传介绍（非独立评价）",
     "context_report": "背景 / 诗歌解读（非音乐评论）",
@@ -83,7 +84,8 @@ APPROVED_TOPIC_CONTRACTS = {
     "voice-as-instrument": {
         "paragraphs": 9,
         "source_ids": ("X-MAKING-2023", "X-LINE-2023", "CFLAC-20130605", "LONGYUAN-LOWC2",
-                       "AVFLINE-20170109", "BJN-20171204", "BJD-20261011", "BJD-20261018"),
+                       "AVFLINE-20170109", "BJN-20171204", "BJD-20261011", "BJD-20261018",
+                       "CFLAC-QGS-0515", "SYRB-20130522", "AUDIOMACK-LOWC-2014"),
         "related": ("low-voice-and-choice", "poetry-and-voice"),
     },
 }
@@ -93,6 +95,7 @@ APPROVED_SOURCE_IDS = (
     "CCTV-2022-INTRO", "CCTV-2023", "CCTV-2023-FULL", "RMZXW-20230604",
     "X-MAKING-2023", "X-LINE-2023", "CFLAC-20130605", "LONGYUAN-LOWC2", "AVFLINE-20170109",
     "BJN-20171204", "BJD-20261011", "BJD-20261018",
+    "CFLAC-QGS-0515", "SYRB-20130522", "AUDIOMACK-LOWC-2014",
 )
 # Old two approved articles keep their original verification date; the newly approved third
 # article carries the 2026-12-25 projection date. This keeps old two rendered pages byte-stable.
