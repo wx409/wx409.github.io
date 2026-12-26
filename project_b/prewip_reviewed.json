@@ -1,6 +1,6 @@
 {
   "schema": "wx409-preexisting-generated-wip/v1",
-  "reviewed_at": "2026-12-26T16:09:08.708941+08:00",
+  "reviewed_at": "2026-12-26T16:18:33.776226+08:00",
   "note": "Exact-byte approval ONLY for pre-existing generated WIP present when a CORE rerun starts. Text uses LF-normalised sha; binary/xlsx uses match=raw + raw_sha256. Not a general allowlist: any byte change fails closed and requires re-review. All entries are in project_b/core_outputs.txt so the same CORE run can stage and commit them; COLLECTOR_OUTPUTS are excluded and preserved.",
   "entries": [
     {
@@ -35,23 +35,25 @@
     },
     {
       "path": "data/calibers.json",
-      "raw_sha256": "9d0d3564a13d05e041b96ca68e5965f688fc07030ff4801c49022af34572c9da",
-      "lf_sha256": "90ede8258e37243361ca38fd3bd704652d2aac62f1dd884cbd2f64a7ecbcb3ae",
+      "raw_sha256": "a0aaaacd39ce5ce381aecb8f5b074ce67d4e65fd7c801d9369ec69299d2a77ab",
+      "lf_sha256": "ad873681eaca1e979e87551c626bcef02bc3829bb2c40dae730ba2deb8cef783",
       "head_lf_sha256": "b2db497eefc8d0f3a4b8541e3044dfd29c10f71ac3bdcc33651f0f56fb42c488",
-      "source": "project_b/index_daily_all.py -> project_b/build_calibers.py",
-      "evidence": "09:11:42 mtime/log calibers rc0; diff only generated_at and listeners_peak_daily 2129->2130 / 2283->2286 batches /151->152 days",
-      "reviewed_wip_diff": "+3/-3",
-      "match": "lf"
+      "source": "project_b/index_daily_all.py -> project_b/build_calibers.py -> legacy caliber label correction",
+      "evidence": "09:11:42 mtime/log calibers rc0; diff only generated_at and listeners_peak_daily 2129->2130 / 2283->2286 batches /151->152 days；原WIP精确备份，stage_claimable=921/stage_lowest_hz=61.0历史值均不变，两行范围限定（JSON仅六个字符串；MD仅两行）。修正版精确pin。",
+      "reviewed_wip_diff": "actual reviewed WIP + only two historical labels/scopes/notes; values unchanged",
+      "match": "lf",
+      "previous_unqualified_raw_sha256": "9d0d3564a13d05e041b96ca68e5965f688fc07030ff4801c49022af34572c9da"
     },
     {
       "path": "data/calibers.md",
-      "raw_sha256": "8cf7d70f03bdf817624f08e8d9f08dd93984952770e6a20daa46460912d84255",
-      "lf_sha256": "e3fc34cbfe5bc9f298e28a275e3170ad8f2ac1d45e11d9c52704806907429044",
+      "raw_sha256": "e76a53d97a4667381b937746e1c1c1f47ba7065ac5b13fa81b2024121177b866",
+      "lf_sha256": "851f0c31275f22a1f6970fde60822fcc18b9e6936cb5fa15fe9f36f9491a7dc7",
       "head_lf_sha256": "4acc141b4dee83602934b6d84fc02037b23fedf60a9350da251ef74a645deb52",
-      "source": "project_b/index_daily_all.py -> project_b/build_calibers.py",
-      "evidence": "09:11:42 mtime; matches calibers.json generation; only generated time and corresponding listeners_peak_daily row changed",
-      "reviewed_wip_diff": "+2/-2",
-      "match": "lf"
+      "source": "project_b/index_daily_all.py -> project_b/build_calibers.py -> legacy caliber label correction",
+      "evidence": "09:11:42 mtime; matches calibers.json generation; only generated time and corresponding listeners_peak_daily row changed；原WIP精确备份，stage_claimable=921/stage_lowest_hz=61.0历史值均不变，两行范围限定（JSON仅六个字符串；MD仅两行）。修正版精确pin。",
+      "reviewed_wip_diff": "actual reviewed WIP + only two historical labels/scopes/notes; values unchanged",
+      "match": "lf",
+      "previous_unqualified_raw_sha256": "8cf7d70f03bdf817624f08e8d9f08dd93984952770e6a20daa46460912d84255"
     },
     {
       "path": "live/setlists.html",

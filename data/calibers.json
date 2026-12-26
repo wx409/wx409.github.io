@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26 00:21",
+  "generated_at": "2026-12-26 09:11",
   "count": 93,
   "calibers": [
     {
@@ -124,11 +124,11 @@
     },
     {
       "id": "stage_claimable",
-      "label": "现场层可主张素材",
+      "label": "历史现场层筛选素材",
       "value": 921,
-      "scope": "过复核门槛（人耳确认/谐波列通过/双引擎一致）的现场素材条数",
+      "scope": "历史旧管线筛选记录数（非现行，不作能力依据；现行见 data/acoustic_usable_v1.json）",
       "source": "data/archive_stage_tour.json → summary.n_claimable",
-      "note": "行级字段 review_status 已落库（人耳确认/谐波列通过/双引擎一致/待复核/不可复核/人耳否决）；「不可复核（缺混音/时间）」为永久状态，已从能力主张中排除"
+      "note": "legacy_derived_not_current：旧管线复核标签与计数仅供历史资料盘点，不代表现行声学证据、音域极值或演唱能力；现行仅见 data/acoustic_usable_v1.json（acoustic-v1.html），保留当次历史快照计数。"
     },
     {
       "id": "vibrato_tier",
@@ -364,11 +364,11 @@
     },
     {
       "id": "stage_lowest_hz",
-      "label": "巡演现场最低稳定音（现行）",
+      "label": "历史巡演现场最低读数（非现行）",
       "value": 61.0,
-      "scope": "王晰主导巡演现场·过复核门槛的最低稳定音（Hz）",
+      "scope": "旧管线历史快照筛选读数（Hz，legacy_derived_not_current；现行见 data/acoustic_usable_v1.json）",
       "source": "data\\archive_stage_tour.json",
-      "note": "出处：哑光｜杭州 2021-11-27｜复核 谐波列复核通过；与 recording_studio_vocal_songs 不同范围，禁止混用"
+      "note": "历史归档出处：哑光｜杭州 2021-11-27｜旧复核标签 谐波列复核通过；仅保留历史原始读数，不作现行稳定音、音域极值或能力依据；现行仅见 data/acoustic_usable_v1.json（acoustic-v1.html）"
     },
     {
       "id": "reach_多听有益",
@@ -733,8 +733,8 @@
     {
       "id": "listeners_peak_daily",
       "label": "收听峰值覆盖（曲目×日）",
-      "value": 2129,
-      "scope": "2283 个批次文件 / 151 天（本地指数批次库）",
+      "value": 2130,
+      "scope": "2286 个批次文件 / 152 天（本地指数批次库）",
       "source": "project_b/QQ音乐大屏生成器_GEO优化版_源码.py → dashboard_data.json",
       "note": "每日取当天全部批次的最大收听，并记录峰值出现时间（peak_at）；实测 18 点占 69%、18 点后合计 96%，其余 4% 出现在上午 8–13 点"
     },

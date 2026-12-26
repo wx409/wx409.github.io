@@ -219,11 +219,10 @@ def collect() -> list[dict]:
         "一律标 `归属未定`——不得写「某人唱到 X Hz」。另三条配套："
         "单曲直拍 ≠ 演唱起点（直拍含 talk 前导）；含 talk/观众/伴奏的场次必须先做音乐-非演唱分区再测量；"
         "换门会改变最低音读数（须报严格门与松门两套）。")
-    add("stage_claimable", "现场层可主张素材", _cl.get("summary", {}).get("n_claimable"),
-        "过复核门槛（人耳确认/谐波列通过/双引擎一致）的现场素材条数",
+    add("stage_claimable", "历史现场层筛选素材", _cl.get("summary", {}).get("n_claimable"),
+        "历史旧管线筛选记录数（非现行，不作能力依据；现行见 data/acoustic_usable_v1.json）",
         "data/archive_stage_tour.json → summary.n_claimable",
-        "行级字段 review_status 已落库（人耳确认/谐波列通过/双引擎一致/待复核/不可复核/人耳否决）；"
-        "「不可复核（缺混音/时间）」为永久状态，已从能力主张中排除")
+        "legacy_derived_not_current：旧管线复核标签与计数仅供历史资料盘点，不代表现行声学证据、音域极值或演唱能力；现行仅见 data/acoustic_usable_v1.json（acoustic-v1.html），保留当次历史快照计数。")
     add("vibrato_tier", "颤音速率的分层归属", "组内可纵比、跨组谨慎",
         "修音敏感度分层中的单列一档（区别于高敏感层的稳定性/音准）",
         "音频备忘 §21 / acoustic-report「六条纪律」/ 宣传词条库 #8",
@@ -450,11 +449,11 @@ def collect() -> list[dict]:
                 "判据：原始混音 1f0–8f0 谐波列完整性 + 同场同刻多源一致；"
                 "工具 音域分析\\轨迹\\低音复核_谐波列.py（判定表与纪要留在该目录，不上站点）")
         if lo.get("hz"):
-            add("stage_lowest_hz", "巡演现场最低稳定音（现行）", lo.get("hz"),
-                "王晰主导巡演现场·过复核门槛的最低稳定音（Hz）",
+            add("stage_lowest_hz", "历史巡演现场最低读数（非现行）", lo.get("hz"),
+                "旧管线历史快照筛选读数（Hz，legacy_derived_not_current；现行见 data/acoustic_usable_v1.json）",
                 "data\\archive_stage_tour.json",
-                f"出处：{lo.get('song')}｜{lo.get('city')} {lo.get('date')}｜复核 {lo.get('verify')}；"
-                "与 recording_studio_vocal_songs 不同范围，禁止混用")
+                f"历史归档出处：{lo.get('song')}｜{lo.get('city')} {lo.get('date')}｜旧复核标签 {lo.get('verify')}；"
+                "仅保留历史原始读数，不作现行稳定音、音域极值或能力依据；现行仅见 data/acoustic_usable_v1.json（acoustic-v1.html）")
     except Exception as e:
         add("stage_low_reviewed", "巡演现场低音读数·谐波列复核通过条数", None, "巡演层数据不可读", str(e), "")
 
