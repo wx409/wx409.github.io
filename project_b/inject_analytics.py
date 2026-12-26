@@ -21,6 +21,8 @@ def main():
                '<script src="/assets/analytics.js" defer></script>\n' % site)
     n = 0
     for p in ROOT.rglob("*.html"):
+        if p == ROOT / "dashboard/index-snapshot.html":
+            continue  # terminal snapshot owns its bytes
         if any(part in SKIP for part in p.parts):
             continue
         s = p.read_text(encoding="utf-8", errors="ignore")
