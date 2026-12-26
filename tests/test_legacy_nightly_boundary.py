@@ -29,6 +29,19 @@ class LegacyNightlyBoundaryTests(unittest.TestCase):
         self.assertTrue(old["rows"][0]["claimable"])
         self.assertEqual(new["rows"][0]["low_hz"],old["rows"][0]["low_hz"])
         self.assertEqual(new["summary"]["lowest"]["hz"],57.8)
+        # The downstream old-archive exclusion updater replaces these dictionaries.
+        # It must add the same boundary back to both newly-created records.
+        replaced=copy.deepcopy(new)
+        replaced["summary"]["lowest"]={"hz":61.7}
+        replaced["summary"]["lowest_excluded"]={"hz":57.8}
+        with self.assertRaises(ValueError): b.verify_stage(replaced)
+        corrected=b.mark_stage(replaced)
+        self.assertTrue(b.verify_stage(corrected))
+        self.assertFalse(corrected["summary"]["lowest_excluded"]["claimable_current"])
+        writer=ast.parse((ROOT/"project_b/apply_sub_b1_marks.py").read_text("utf-8"))
+        calls=[x.func.id for x in ast.walk(writer) if isinstance(x,ast.Call) and isinstance(x.func,ast.Name)]
+        self.assertIn("mark_stage",calls)
+        self.assertIn("verify_stage",calls)
         self.assertFalse(new["rows"][0]["claimable_current"])
         self.assertEqual(new["album_tour_sync"],old["album_tour_sync"])
         bad=copy.deepcopy(new); del bad["by_song"][0]["versions"][0]["current_source"]

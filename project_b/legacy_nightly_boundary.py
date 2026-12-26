@@ -36,7 +36,7 @@ def _records(doc):
         if isinstance(doc.get(key), dict):
             yield doc[key]
     summary = doc.get("summary") or {}
-    for key in ("lowest", "highest", "highest_verified"):
+    for key in ("lowest", "lowest_excluded", "highest", "highest_verified"):
         if isinstance(summary.get(key), dict):
             yield summary[key]
         if isinstance(doc.get(key), dict):

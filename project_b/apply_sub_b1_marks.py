@@ -188,6 +188,10 @@ def main() -> int:
             "verify": lo.get("a3_final_note") or lo.get("verify"),
         }
         at["summary"]["low_status_note"] = "lowest 已排除 <61.0Hz 低音带读数；lowest_excluded 保留原 57.8Hz 供回溯"
+    # Reapplied historic lowest/excluded dicts above must not lose the current boundary.
+    from legacy_nightly_boundary import mark_stage, verify_stage
+    at = mark_stage(at)
+    verify_stage(at)
     save(DATA / "archive_stage_tour.json", at)
     print("archive_stage_tour: 标记 rows/pairs，summary.lowest 已换为有效最低")
 
