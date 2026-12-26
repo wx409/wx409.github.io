@@ -30,6 +30,7 @@ sys.path.insert(0, str(HERE))
 import vnext_public  # noqa: E402
 import sitemap_policy  # noqa: E402
 import vnext_topics  # noqa: E402
+import career_static  # noqa: E402
 
 TEMPLATES = HERE / "vnext_templates"
 PAGES = ["index.html", "works.html", "work-g007.html", "career.html", "people.html", "research.html", "search.html", "old-url-map.html", "archive-index.html"]
@@ -42,7 +43,7 @@ TOUR_TITLES = {
 PUBLIC_DATA_FILES = [
     "data/setlists.json", "data/extra_setlists.json", "data/live_repos.json", "data/cities.json", "data/calibers.json",
     "data/songs_meta.json", "data/timeline.json", "data/quotes.json", "data/press.json", "data/albums.json",
-    "data/listen_public.json", "data/vnext/public_relations.json",
+    "data/listen_public.json", "data/vnext/public_relations.json", "live/manifest.json",
 ]
 
 
@@ -608,6 +609,9 @@ def _build_payload(src: Source, c: Checks, mode: str, commit: str | None, fixtur
         badge = g["status"]
         ov.append(f'<a class="root-tour-card" href="vnext/career.html#tours"><div class="rt-top"><span>{html.escape(g["key"])} · {html.escape(g["status"])}</span><span class="rt-count">{g["count"]} 场</span></div><h3>{html.escape(g["title"])}</h3><p>{html.escape(g["date_start"])} → {html.escape(g["date_end"])} · {g["city_count"]} 城 · {html.escape(g["status_note"])}</p></a>')
     toks["TOUR_OVERVIEW_HTML"] = "".join(ov)
+    manifest = src.json("live/manifest.json")
+    static_summary, static_nav, static_tours = career_static.render_tours(payload["tours"], manifest)
+    toks.update(TOUR_STATIC_SUMMARY=static_summary, TOUR_STATIC_NAV=static_nav, TOUR_STATIC_GROUPS=static_tours)
 
     PAGE_JSONLD = {
         "index.html": ("WebPage", "低处的微光｜王晰人物资料馆"),

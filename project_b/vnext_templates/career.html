@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" class="career-page">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -51,7 +51,7 @@
   <div class="page-hero-field light-field lf-red" aria-hidden="true"></div>
   <div class="wrap">
     <p class="eyebrow">舞台与岁月 · 03</p>
-    <h1>一个人的编年，<br>也是一次次上台。</h1>
+    <h1>王晰的舞台与岁月</h1>
     <p>2019 年 6 月，一巡从杭州启程；{{STATUS_SENTENCE}}。这里用公开排期、歌单、公开 repo 外链与可核文字，把一至六巡完整铺开——包括最新年份，也不把签唱会和其他演出混进巡演场次。</p>
     <div class="crumb"><a href="index.html">初识王晰</a><span>/</span><span>舞台与岁月</span></div>
   </div>
@@ -82,13 +82,15 @@
     <div class="sec-head" style="max-width:800px">
       <p class="eyebrow">完整展陈 · 一至六巡</p>
       <h2 class="display" style="margin-bottom:12px">从杭州启程，<br>到第六巡仍在路上。</h2>
-      <p class="lead">完整名单来自巡演歌单长表、公开 <code>setlists.json</code> 与公开 repo 索引。口径严格分开：<strong>{{SUMMARY_LONG}}</strong>（覆盖 {{N_CITIES}} 城）。{{STATUS_DETAIL}}；不猜下一站。</p>
-      <div class="tour-meta-strip" id="tourSummary" aria-live="polite"><span>数据读取中…</span></div>
+      <p class="lead">从一巡到六巡，按演出日期逐场呈现王晰个人巡回音乐会。现有歌单记录来自巡演歌单长表、公开 <code>setlists.json</code> 与公开 repo 索引；签唱会与其他演出另列：<strong>{{SUMMARY_LONG}}</strong>（覆盖 {{N_CITIES}} 城）。{{STATUS_DETAIL}}。统计仅指已有歌单记录的场次，不代表每次实际演出均已归档；曲目数为歌单原记录条目，包含标注未唱、疑似未唱或其他状态的条目，不等同已实际演唱曲数。</p>
+      <div class="tour-meta-strip" id="tourSummary">{{TOUR_STATIC_SUMMARY}}</div>
+      <p class="small">每场歌单均可直接展开，亦可打开原站对应场次。巡演另附本场独立档案；暂无独立页的场次如实标记。</p>
     </div>
-    <div class="tour-controls" id="tourControls" role="group" aria-label="按巡次筛选展陈"></div>
-    <div id="tourGroups" aria-live="polite">
-      <noscript><p class="result-empty">完整一至六巡展陈需要 JavaScript 读取随页面提供的公开数据；六轮巡演 {{N_TOUR}} 场、签唱会 {{N_SIGNING}} 场、其他 {{N_OTHER}} 场。</p></noscript>
-    </div></div>
+    <nav class="tour-controls" id="tourControls" aria-label="跳转巡次或其他演出">{{TOUR_STATIC_NAV}}</nav>
+    <div id="tourGroups" data-static-tours>
+      {{TOUR_STATIC_GROUPS}}
+    </div>
+  </div>
 </section>
 
 <section class="section" id="stories">

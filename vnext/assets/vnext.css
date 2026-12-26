@@ -767,3 +767,21 @@ ul.problem-list{padding:0;list-style:none}
   .source-name{font-size:1rem}
   .topic-boundary{padding:22px 18px}
 }
+
+/* Static career exhibition: no JS required, no horizontal overflow. */
+#tourGroups .career-stop-title{font-size:1rem;line-height:1.5;margin:0 0 .3rem;overflow-wrap:anywhere}
+#tourGroups .career-stop-meta{font-size:.9rem;line-height:1.5;margin:0 0 .45rem}
+#tourGroups .career-stop-links{display:flex;flex-wrap:wrap;gap:.5rem 1rem;font-size:.88rem}
+#tourGroups .career-stop-links a{color:var(--cinnabar);text-decoration:underline;text-underline-offset:.18rem}
+#tourGroups .career-song-detail summary{font-size:.9rem;line-height:1.5;padding:.5rem 0}
+#tourGroups .song-list li{min-width:0;overflow-wrap:anywhere}
+#tourGroups .career-expand[hidden]{display:none}
+#tourGroups .career-expand{margin-top:.75rem}
+#tourGroups .career-nontour-title{margin-top:2rem}
+#tourControls a{display:inline-flex;align-items:center;text-decoration:none;min-height:44px}
+@media(max-width:480px){#tourGroups .song-list{grid-template-columns:minmax(0,1fr)}}
+
+#tourGroups .tour-group,#tourGroups .tour-stop{scroll-margin-top:85px}
+@media(max-width:480px){#tourGroups .tour-head h3{font-size:1.55rem;line-height:1.3;overflow-wrap:anywhere}}
+
+html.career-page{scroll-behavior:auto}

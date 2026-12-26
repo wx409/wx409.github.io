@@ -165,7 +165,19 @@
     }).join('');
   }
   var tourRoot = $('#tourGroups');
-  if (tourRoot && D && D.tours) {
+  // Progressive enhancement: static exhibition must never be overwritten.
+  if (tourRoot && tourRoot.hasAttribute('data-static-tours')) {
+    $$('[data-expand-songs]', tourRoot).forEach(function (button) {
+      button.hidden = false;
+      button.addEventListener('click', function () {
+        var group = button.closest('.tour-group');
+        var details = $$('.career-song-detail', group);
+        var expand = details.some(function (item) { return !item.open; });
+        details.forEach(function (item) { item.open = expand; });
+        button.textContent = expand ? '收起本组全部歌单' : '展开本组全部歌单';
+      });
+    });
+  } else if (tourRoot && D && D.tours) {
     var td = D.tours, sm = td.summary;
     var summaryEl = $('#tourSummary'), controls = $('#tourControls');
     if (summaryEl) {
