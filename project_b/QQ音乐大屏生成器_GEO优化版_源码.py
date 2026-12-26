@@ -5242,7 +5242,25 @@ else{
 # ============================================================
 # 第三部分B：数据组装与网页生成
 # ============================================================
-def build_dashboard_payload(df_all, df_stats, dims, song_info, registry_info, hist_trends=None, hist_uid_names=None, setlists=None):
+def _excluded_mids(items):
+    """Public reporting preference only. Preserve exact MID case and raw observations."""
+    mids = set()
+    for item in items:
+        mid = item.get("mid")
+        if mid is not None:
+            if not isinstance(mid, str) or not re.fullmatch(r"[A-Za-z0-9]{14}", mid):
+                raise ValueError("Invalid exclusion MID")
+            mids.add(mid)
+    return mids
+
+
+def _without_mids(frame, mids, *, historical=False):
+    # Historical reader emits M:mid and N:mid; ordinary N:name is never a MID.
+    keys = {prefix + mid for prefix in (("M:", "N:") if historical else ("L:",)) for mid in mids}
+    return frame.loc[~frame["uid"].isin(keys)]
+
+
+def build_dashboard_payload(df_all, df_stats, dims, song_info, registry_info, hist_trends=None, hist_uid_names=None, setlists=None, excluded_mids=frozenset()):
     """把全量数据组装成大屏 JSON（供生成网页使用，也可独立调用）"""
     now = datetime.now()
     total_records = len(df_all)
@@ -5257,6 +5275,7 @@ def build_dashboard_payload(df_all, df_stats, dims, song_info, registry_info, hi
                 track_mids.add(_m)
     except Exception:
         track_mids = set()
+    track_mids.difference_update(excluded_mids)
     if track_mids and "uid" in df_all.columns:
         # active_songs 也限于链接清单中的歌（有收听记录的）
         _uid_mids_all = df_all["uid"].astype(str)
@@ -5547,7 +5566,7 @@ def build_dashboard_payload(df_all, df_stats, dims, song_info, registry_info, hi
         _lt_days = int(pd.to_datetime(_lt_df["date"], errors="coerce").dt.strftime("%Y-%m-%d").nunique())
     except Exception:
         _lt_days = batch_count
-    tracked_links = len(track_mids) if track_mids else len(registry_info.get("mid2name", {}))
+    tracked_links = len(track_mids) if track_mids else len(set(registry_info.get("mid2name", {})) - excluded_mids)
 
     # 指令4：高级分析维度（全部以比率/偏离度/趋势表达，无新绝对数值）
     lifecycle_migration = compute_lifecycle_migration(df_all)
@@ -6984,6 +7003,10 @@ def rebuild_dashboard():
         logger.info(f"防污染过滤: 剔除非王晰歌曲 {_dropped} 行")
     LINEAGE["wangxi_filter"] = {"dropped_rows": _dropped, "rule": "独唱非王晰删；合唱不含王晰删；无歌手信息保留"}
 
+    archive_frame = df_all
+    with open(os.path.join(WEBSITE_REPO, "data", "excluded_songs.json"), encoding="utf-8-sig") as rules:
+        excluded_mids = _excluded_mids(json.load(rules)["items"])
+    df_all = _without_mids(df_all, excluded_mids)
     logger.info(f"合并后歌曲记录: {len(df_all)} | 时间范围: {df_all['data_date'].min().date()} ~ {df_all['data_date'].max().date()} | 追踪歌曲(uid): {df_all['uid'].nunique()}")
     LINEAGE["dataset"] = {"records": int(len(df_all)),
                           "date_range": f"{df_all['data_date'].min().date()} ~ {df_all['data_date'].max().date()}",
@@ -7027,7 +7050,7 @@ def rebuild_dashboard():
     if df_hist is None:
         df_hist = clean_historical_listeners()
     if df_hist is not None and not df_hist.empty:
-        hist_trends = build_historical_trends(df_hist)
+        hist_trends = build_historical_trends(_without_mids(df_hist, excluded_mids, historical=True))
         if hist_trends:
             logger.info(f"历史收听趋势: {len(hist_trends)} 首歌曲有3月以上有效数据")
             LINEAGE["hist_trend_songs"] = int(len(hist_trends))
@@ -7077,7 +7100,7 @@ def rebuild_dashboard():
         hist_trends = merged_trends
         hist_uid_names = merged_names
         logger.info(f"同名合并后: {len(hist_trends)} 首歌（含 {sum(1 for v in name_to_uids.values() if len(v)>1)} 组合并）")
-    payload = build_dashboard_payload(df_all, df_stats, dims, song_info, registry_info, hist_trends, hist_uid_names, setlists=setlists)
+    payload = build_dashboard_payload(df_all, df_stats, dims, song_info, registry_info, hist_trends, hist_uid_names, setlists=setlists, excluded_mids=excluded_mids)
     # ★ 2026-10-24：置顶「今日洞察」（每日 22:00 由 project_b/build_daily_insights.py 生成）
     try:
         import json as _json
@@ -7105,12 +7128,12 @@ def rebuild_dashboard():
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     pid_tag = os.getpid()
     raw_excel = os.path.join(raw_dir, f"raw_{timestamp}_{pid_tag}.xlsx")
-    df_all.to_excel(raw_excel, index=False)
+    archive_frame.to_excel(raw_excel, index=False)
     raw_json = os.path.join(raw_dir, f"raw_{timestamp}_{pid_tag}.json")
-    df_all.to_json(raw_json, orient="records", force_ascii=False, date_format="iso")
+    archive_frame.to_json(raw_json, orient="records", force_ascii=False, date_format="iso")
     latest_excel = os.path.join(raw_dir, "raw_latest.xlsx")
-    df_all.to_excel(latest_excel, index=False)
-    logger.info(f"原始数据已本地归档: {raw_excel}（{len(df_all)} 行）")
+    archive_frame.to_excel(latest_excel, index=False)
+    logger.info(f"原始数据已本地归档: {raw_excel}（{len(archive_frame)} 行）")
 
     payload["monthly"] = compute_monthly(df_all)
     result = generate_dashboard(payload, DASHBOARD_DIR)
