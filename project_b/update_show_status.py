@@ -10,6 +10,7 @@
 """
 import argparse, datetime, io, re, shutil, subprocess, sys
 from pathlib import Path
+from event_status_jsonld import repair_completed_event_status
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
 
 ROOT = Path(r'D:\wx409.github.io')
@@ -76,11 +77,14 @@ def patch_live_pages():
         if 'setlists' in page.name:
             continue
         html = page.read_text(encoding='utf-8')
+        original_html = html
         m = re.search(r'<meta name="live-date" content="(\d{4}-\d{2}-\d{2})">', html)
         if not m:
             continue
         show_date = datetime.date.fromisoformat(m.group(1))
         st = calc_status(show_date)
+        previous = re.search(r'<meta name="live-status" content="([^"]*)">', html)
+        previous_status = previous.group(1) if previous else ''
         n = 0
         html, c = re.subn(r'(<tr><td>状态</td><td class="highlight">)[^<]*(</td></tr>)',
                           lambda x: x.group(1) + st + x.group(2), html)
@@ -93,12 +97,15 @@ def patch_live_pages():
                           lambda x: x.group(1) + st + x.group(3), html)
         n += c
         if st == '已结束':
-            # JSON-LD 语义联动（GEO 友好）：EventScheduled→EventEnded，InStock→SoldOut
-            html, c = re.subn(r'eventStatus":\s*"[^"]*EventScheduled"', '"eventStatus": "https://schema.org/EventEnded"', html)
+            # Schema.org has no EventEnded. Preserve valid history, offers and dates.
+            # A date passing is not evidence that tickets sold out.
+            try:
+                html, c = repair_completed_event_status(
+                    html, transitioned=previous_status in ('售票中', '未开票', '待举办', '已开票·待举办'))
+            except (ValueError, TypeError) as exc:
+                raise ValueError(f'{page.name}: JSON-LD must be repaired before writing') from exc
             n += c
-            html, c = re.subn(r'"availability":\s*"https://schema.org/InStock"', '"availability": "https://schema.org/SoldOut"', html)
-            n += c
-        if n:
+        if html != original_html:
             page.write_text(html, encoding='utf-8')
             total += n
             print('live页 %s: 状态→%s（%d 处）' % (page.name, st, n))
