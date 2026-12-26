@@ -597,7 +597,7 @@ def standardize_df(df, filename):
         df_std["day_change_pct"] = df_std["day_change_pct"].apply(clean_pct)
 
     # Preserve raw Excel and its status. Never promote a failed scrape's stale number.
-    if (re.fullmatch(r"\d{4}\.\d{2}\.\d{2}_18(?:05|15|25)_quick(?:_\d+)?\.xlsx", filename)
+    if (is_peak_file(filename)
             and "listeners" in df_std and "状态" in df):
         v = df_std["listeners"]
         ok = df["状态"].eq("成功") & np.isfinite(v) & v.ge(0) & v.mod(1).eq(0)
@@ -7144,7 +7144,15 @@ def rebuild_dashboard():
 # ============================================================
 # 第四部分：主采集流程 + 定时调度
 # ============================================================
-PEAK_ONLY_SLOTS = frozenset(("18:05", "18:15", "18:25"))
+PEAK_ONLY_SLOTS = frozenset((
+    "11:49", "11:59", "12:18", "13:09",
+    "18:05", "18:15", "18:25", "18:39", "18:45", "18:55",
+))
+
+
+def is_peak_file(filename):
+    m = re.fullmatch(r"\d{4}\.\d{2}\.\d{2}_(\d{2})(\d{2})_quick(?:_\d+)?\.xlsx", filename)
+    return bool(m and f"{m[1]}:{m[2]}" in PEAK_ONLY_SLOTS)
 
 
 def main(mode="full", run_time_str="", batch_started_at=None, *, scheduled=False):
