@@ -157,7 +157,7 @@ def render_list_section(sec: dict) -> str:
 
 
 def render_fan_section() -> str:
-    """歌迷赏析（民间评论）——只登记元数据与声学互证，**不转载全文**（第三方著作权）。"""
+    """歌迷赏析（民间评论）——只登记元数据与曲名解析，**不转载全文**（第三方著作权）。"""
     p = ROOT / "data" / "fan_essays.json"
     if not p.exists():
         return ""
@@ -170,9 +170,6 @@ def render_fan_section() -> str:
     rows = []
     n_pub = 0
     for it in items:
-        a = it.get("acoustic") or {}
-        ac = (f'{esc(a.get("low_note"))} {a.get("low_hz")} Hz'
-              + (f'（{a.get("versions")} 个版本）' if (a.get("versions") or 0) > 1 else "")) if a else "—"
         rs = (it.get("resolved") or {})
         src = SRC_LABEL.get(rs.get("source"), "—")
         if rs.get("kind") in ("album", "series"):
@@ -187,30 +184,25 @@ def render_fan_section() -> str:
             f'<tr><td>{it.get("no")}</td><td><strong>{esc(it.get("song"))}</strong></td>'
             f'<td>{esc(it.get("title"))}</td><td>{it.get("chars")} 字</td>'
             f'<td>{esc(it.get("written"))}</td><td>{esc(it.get("author"))}</td>'
-            f'<td>{pub}</td><td>{src}</td><td>{ac}</td></tr>')
+            f'<td>{pub}</td><td>{src}</td></tr>')
     c = d.get("counts") or {}
     rb = c.get("resolved_by") or {}
     return "\n".join([
         '    <h2 id="fan-essays">七、歌迷赏析（民间评论 · 曲目级文本分析）</h2>',
-        f'    <p class="sec-desc">共 <strong>{c.get("total")} 篇 / {c.get("total_chars")} 字</strong>（撰写于 2024-07，{esc(LIT_GENERATED)} 整理入档），'
-        f'其中 <strong>{c.get("with_acoustic")} 篇</strong>可与本站声学实测（最低稳定音口径）逐曲互证。'
-        '这批文本从听感与编配层面分析具体舞台版本（混响时值、音程跨度、胸腔共鸣、颤音、改编结构），'
-        '与本站的逐帧 F0 实测构成「主观听感 × 客观读数」的对照样本。</p>',
-        f'    <p class="sub">曲名解析沿用站内既有归一化与别名表，按「巡演歌单 → 演出活动表 → 全量曲库 → 歌曲信息汇总 → 网易云目录」查找：'
-        f'歌单 {rb.get("setlist", 0)} 篇、活动表 {rb.get("event", 0)} 篇、全量曲库 {rb.get("catalog", 0)} 篇；'
-        f'其余 {rb.get("none", 0)} 篇为整张专辑评述或组曲系列（已如实标注，不臆造匹配）。</p>',
-        f'    <p class="sec-desc"><strong>其中 {n_pub} 篇已正式发表</strong>：刊于<strong>国家级核心期刊《乐器》</strong>'
-        f'（2021 年第 3、4 期，见本页第一节文献著录），并在<strong>国家乐器信息中心微信平台</strong>推送 —— '
-        f'即这批赏析已从「乐迷写作」进入「可引用的公开出版物」，对「王晰演唱具有学术评析价值」构成第三方书面证据。</p>',
-        '    <table><tr><th>#</th><th>曲目</th><th>篇名</th><th>篇幅</th><th>撰写</th><th>作者</th>'
-        '<th>发表 / 出处</th><th>曲名解析来源</th><th>本站声学互证（最低稳定音）</th></tr>',
+        f'    <p class="sec-desc">共 <strong>{c.get("total")} 篇 / {c.get("total_chars")} 字</strong>（本地资料记录，{esc(LIT_GENERATED)} 整理入档）。'
+        '这些文字提供作品、听感、编配及演唱处理的研究线索，不等于声学实证。旧版逐曲声学互证已撤回，现行证据边界见<a href="/acoustic-v1.html">声学 v1.0 严格限用版</a>。</p>',
+        f'    <p class="sub">曲名解析沿用站内既有归一化与别名表：' + '、'.join(f'{SRC_LABEL.get(k,esc(k))} {v} 篇' for k,v in sorted(rb.items())) + '。合写、组曲和整张专辑不视为单曲精确匹配。</p>',
+        f'    <p class="sec-desc"><strong>{n_pub} 篇有《乐器》发表记录</strong>（2021 年第 3、4 期，见本页第一节文献著录），并有国家乐器信息中心微信平台推送线索。'
+        '其中部分期号、页码与原文待核，不将发表记录或文章观点作为演唱能力鉴定。</p>',
+        '    <table><tr><th>#</th><th>曲目</th><th>篇名</th><th>篇幅</th><th>本地记录日期</th><th>作者</th>'
+        '<th>发表 / 出处</th><th>曲名解析来源</th></tr>',
         "\n".join(rows),
         "    </table>",
         f'    <p class="meta">著作权与授权：全文为作者本人作品，本站<strong>不转载全文、不提供下载</strong>；'
         f'发表状态与授权状态均标注「{esc((d.get("rights") or {}).get("status"))}」，由作者确认后更新。'
         f'{esc((d.get("rights") or {}).get("contact") or "")}</p>',
         '    <p class="meta">数据源 <code>data/fan_essays.json</code>（元数据索引）；全文仅本地留存，未进入公开仓库。'
-        '互证列取该曲录音室或现场实测的最低稳定音（≥0.2s、HNR≥5dB 稳健口径）。</p>',
+        '旧声学互证原值停止现行引用，历史记录保留；索引不公开原稿或旧数。</p>',
         "",
     ])
 
@@ -241,8 +233,8 @@ def build(doc: dict) -> str:
         "<!-- NAV_START --><!-- NAV_END -->",
         "",
         "    <h1>学术研究｜王晰演唱技法、低音与花腔文献索引</h1>",
-        f'    <p>本页为可核验的文献索引，共 <strong>{n_cn + n_intl} 条</strong>，分七部分：王晰演唱专题、男低音／中低音与花腔、声部辨识与音域测量、基频提取与人声分离、数字传播与因果识别、GEO 与知识图谱，以及<strong>歌迷赏析（民间评论）</strong>。中文条目来自 CNKI／万方／维普公开著录页，国际条目均附 DOI 或 arXiv 编号；<strong>元数据未能核实者已明确标注「待核」</strong>。歌迷赏析部分只登记篇名、篇幅与声学互证，不转载全文。</p>',
-        '    <div class="note">📌 相关页面：<a href="/voice.html">音域实测（跨素材精测）</a> · <a href="/qa.html">问答库</a> · <a href="/data/calibers.md">口径登记表</a>。本站的实证结论与文献方法的对应关系，见下各节说明。</div>',
+        f'    <p>本页为可核验的文献索引，共 <strong>{n_cn + n_intl} 条</strong>，分七部分：王晰演唱专题、男低音／中低音与花腔、声部辨识与音域测量、基频提取与人声分离、数字传播与因果识别、GEO 与知识图谱，以及<strong>歌迷赏析（民间评论）</strong>。中文条目来自 CNKI／万方／维普公开著录页，国际条目均附 DOI 或 arXiv 编号；<strong>元数据未能核实者已明确标注「待核」</strong>。歌迷赏析部分只登记篇名、篇幅与作品归属，不转载全文。</p>',
+        '    <div class="note">📌 相关页面：<a href="/acoustic-v1.html">声学 v1.0 严格限用版</a> · <a href="/qa.html">问答库</a> · <a href="/data/calibers.md">口径登记表</a>。本站的实证结论与文献方法的对应关系，见下各节说明。</div>',
         "",
     ]
     for sec in doc["sections"]:
