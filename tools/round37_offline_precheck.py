@@ -175,13 +175,15 @@ def main():
     # 2) Overlapping pending-content script is NOT run/modified in the candidate:
     #    in the disposable worktree only, replace it with an explicit skip stub.
     tdd = wt / "project_b" / "build_topic_deepdives.py"
-    if tdd.exists():
+    if tdd.exists() and "专题深挖_三题_写作素材.md" in tdd.read_text("utf-8", errors="replace"):
         shutil.move(str(tdd), str(sb / "excluded_build_topic_deepdives.py"))
         tdd.write_text(
             "#!/usr/bin/env python3\n"
             "print('OFFLINE_EXCLUDED: build_topic_deepdives.py overlaps pending content candidate c266; not executed')\n"
             "raise SystemExit(0)\n", encoding="utf-8", newline="\n")
         result["steps"]["excluded_build_topic_deepdives"] = True
+    elif tdd.exists():
+        result["steps"]["excluded_build_topic_deepdives"] = False
 
     # 3) Isolated copy of the external E tool, REPO redirected to the temp worktree.
     rc, out = run([py, "-B", "-X", "utf8", str(cities_copy)], wt, env, 120, ev / "step2_generate_cities_isolated.log")
@@ -248,6 +250,15 @@ def main():
     wt_low = str(wt).lower()
     for x in subprocesses:
         t = str(x.get("target", "")).strip().lower()
+        cwd_low = str(x.get("cwd", "")).strip().lower()
+        # Commands executed with cwd inside this sandbox and without any real
+        # production/E/remote URL are sandbox-local (git fixtures, read-only
+        # schtasks queries, etc.).
+        if ((sandbox_low in cwd_low or wt_low in cwd_low or str(wt).lower() in cwd_low)
+                and not any(bad in t for bad in ("d:\\wx409.github.io", "e:\\wx", "ssh://", "github.com", "https://", "http://"))):
+            continue
+        if t.startswith("schtasks /query ") or t.startswith("c:\\windows\\system32\\schtasks.exe /query "):
+            continue
         # Git operations whose explicit repo path is inside THIS sandbox (used by
         # audit_dashboard_regression's isolated bare-remote self-test) are local.
         if (sandbox_low in t or wt_low in t) and ("d:\\wx409.github.io" not in t):

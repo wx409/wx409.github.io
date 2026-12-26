@@ -119,7 +119,11 @@ if os.environ.get("WX409_OFFLINE_GUARD") == "1":
                     shown = " ".join(parts)[:700]
             except Exception:
                 shown = str(cmd)[:700]
-            _LOG("LOG", action="subprocess", target=shown)
+            try:
+                _cwd = os.getcwd()
+            except Exception:
+                _cwd = ""
+            _LOG("LOG", action="subprocess", target=shown, cwd=_cwd)
 
     _LOG("LOG", action="guard_start", cwd=os.getcwd(), forbidden=_roots, log=_log_path)
     sys.addaudithook(_hook)
