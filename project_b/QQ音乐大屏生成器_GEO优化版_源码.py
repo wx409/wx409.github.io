@@ -596,6 +596,12 @@ def standardize_df(df, filename):
     if "day_change_pct" in df_std.columns:
         df_std["day_change_pct"] = df_std["day_change_pct"].apply(clean_pct)
 
+    # Preserve raw Excel and its status. Never promote a failed scrape's stale number.
+    if (re.fullmatch(r"\d{4}\.\d{2}\.\d{2}_18(?:05|15|25)_quick(?:_\d+)?\.xlsx", filename)
+            and "listeners" in df_std and "状态" in df):
+        v = df_std["listeners"]
+        ok = df["状态"].eq("成功") & np.isfinite(v) & v.ge(0) & v.mod(1).eq(0)
+        df_std.loc[~ok, "listeners"] = np.nan
     df_std["data_date"] = date_str
     df_std["song_name"] = df_std["song_name"].astype(str).str.strip()
     bad_names = {"歌曲名称", "歌曲名", "歌名", "曲名", "nan", "None", ""}
@@ -7115,7 +7121,11 @@ def rebuild_dashboard():
 # ============================================================
 # 第四部分：主采集流程 + 定时调度
 # ============================================================
-def main(mode="full", run_time_str="", batch_started_at=None):
+PEAK_ONLY_SLOTS = frozenset(("18:05", "18:15", "18:25"))
+
+
+def main(mode="full", run_time_str="", batch_started_at=None, *, scheduled=False):
+    peak_only = scheduled and mode == "quick" and run_time_str in PEAK_ONLY_SLOTS
     batch_started_at = batch_started_at or datetime.now()
     if not HAS_DRISSION:
         logger.error("未安装 DrissionPage，无法执行浏览器监测。请运行: pip install DrissionPage")
@@ -7161,6 +7171,11 @@ def main(mode="full", run_time_str="", batch_started_at=None):
 
     browser.quit()
 
+    if peak_only:
+        seen = {r["序号"] for r in results}
+        for idx, url in links:
+            if idx not in seen:
+                results.append({"序号":idx, "链接":url, "状态":"失败: 无返回，待复核"})
     results.sort(key=lambda x: x["序号"])
     df_out = pd.DataFrame(results)
 
@@ -7170,6 +7185,8 @@ def main(mode="full", run_time_str="", batch_started_at=None):
         col_order = ["序号", "歌曲名称", "演唱者", "昨日音乐指数", "较前一日",
                      "昨日全站排名", "较前一日1", "当前时间", "全站排名",
                      "音乐指数", "当前收听人数", "历史成绩", "链接", "状态"]
+    if peak_only:
+        df_out = df_out.reindex(columns=col_order)
     col_order = [c for c in col_order if c in df_out.columns]
     df_out = df_out[col_order]
 
@@ -7195,11 +7212,20 @@ def main(mode="full", run_time_str="", batch_started_at=None):
         except Exception as e:
             logger.error(f"保存到 {d} 失败: {e}")
 
-    # 采集完成 -> 合并历史 + 新数据，重建大屏网页
-    try:
-        rebuild_dashboard()
-    except Exception as e:
-        logger.error(f"看板重建失败（监测数据已保存，不影响）: {e}", exc_info=True)
+    if peak_only:
+        if not saved_paths:
+            raise OSError(f"峰值批 {run_time_str} 保存失败，需重试")
+        values = df_out["当前收听人数"].map(clean_numeric)
+        valid = (df_out["状态"].eq("成功") & df_out["歌曲名称"].fillna("").astype(str).str.strip().ne("")
+                 & np.isfinite(values) & values.ge(0) & values.mod(1).eq(0))
+        logger.info("峰值批 %s 计划=%s 有效读数=%d 空读数=%d，留待正式合并，不重建/发布",
+                    run_time_str, batch_started_at.isoformat(), int(valid.sum()), int(values.isna().sum()))
+    else:
+        # 采集完成 -> 合并历史 + 新数据，重建大屏网页
+        try:
+            rebuild_dashboard()
+        except Exception as e:
+            logger.error(f"看板重建失败（监测数据已保存，不影响）: {e}", exc_info=True)
 
     elapsed = time.time() - start
     success = sum(1 for r in results if r["状态"] == "成功")
@@ -7318,7 +7344,7 @@ def run_scheduler():
 
         logger.info(f">>> 开始执行 {run_time_str} {mode.upper()} 批次 <<<")
         try:
-            main(mode=mode, run_time_str=run_time_str, batch_started_at=next_run)
+            main(mode=mode, run_time_str=run_time_str, batch_started_at=next_run, scheduled=True)
         except Exception as e:
             logger.error(f"监测异常: {e}", exc_info=True)
 
