@@ -1,12 +1,12 @@
 {
- "timestamp": "2026-12-26 16:33",
- "last_update": "2026-12-26 16:33",
+ "timestamp": "2026-12-26 19:53",
+ "last_update": "2026-12-26 19:53",
  "date_range": "2023-01-01 ~ 2026-12-26",
- "total": 322534,
+ "total": 322112,
  "complete_rate": 18.3,
- "total_songs": 733,
- "active_songs": 386,
- "active_rate": 52.7,
+ "total_songs": 726,
+ "active_songs": 383,
+ "active_rate": 52.8,
  "batch_count": 1333,
  "time_labels": [
   "2023-01",
@@ -79,8 +79,8 @@
   954.0,
   523.0,
   438.0,
-  544.0,
-  398.0,
+  546.0,
+  400.0,
   548.0,
   1114.0,
   858.0,
@@ -129,9 +129,9 @@
   214,
   386,
   589,
-  487,
-  480,
-  675,
+  483,
+  477,
+  672,
   239,
   226,
   226,
@@ -155,8 +155,8 @@
   254,
   255,
   292,
-  613,
-  733
+  605,
+  726
  ],
  "listener_labels": [
   "2025-01",
@@ -207,8 +207,8 @@
   34.6,
   35.1,
   21.8,
-  11.2,
-  6.9
+  11.4,
+  7.1
  ],
  "top_songs": [
   {
@@ -270,108 +270,46 @@
   {
    "rank": 1,
    "song": "黎明前的黑暗",
-   "share_pct": 56.3,
-   "raw": 308.0,
-   "trend_pct": 9.6,
+   "share_pct": 72.9,
+   "raw": 494.0,
+   "trend_pct": 60.4,
    "trend_label": "up"
   },
   {
    "rank": 2,
    "song": "一生中最爱",
-   "share_pct": 8.2,
-   "raw": 45.0,
-   "trend_pct": 18.4,
+   "share_pct": 10.0,
+   "raw": 68.0,
+   "trend_pct": 51.1,
    "trend_label": "up"
   },
   {
    "rank": 3,
-   "song": "在路上",
-   "share_pct": 4.9,
-   "raw": 27.0,
-   "trend_pct": 22.7,
+   "song": "山楂树",
+   "share_pct": 6.8,
+   "raw": 46.0,
+   "trend_pct": 91.7,
    "trend_label": "up"
   },
   {
    "rank": 4,
    "song": "月弯弯",
-   "share_pct": 4.8,
-   "raw": 26.0,
-   "trend_pct": 23.8,
+   "share_pct": 5.8,
+   "raw": 39.0,
+   "trend_pct": 50.0,
    "trend_label": "up"
   },
   {
    "rank": 5,
-   "song": "她真漂亮",
-   "share_pct": 4.6,
-   "raw": 25.0,
-   "trend_pct": 31.6,
-   "trend_label": "up"
-  },
-  {
-   "rank": 6,
-   "song": "山楂树",
-   "share_pct": 4.4,
-   "raw": 24.0,
-   "trend_pct": -4.0,
-   "trend_label": "flat"
-  },
-  {
-   "rank": 7,
-   "song": "谁",
-   "share_pct": 4.0,
-   "raw": 22.0,
-   "trend_pct": null,
-   "trend_label": "new"
-  },
-  {
-   "rank": 8,
-   "song": "亲密爱人",
-   "share_pct": 3.8,
-   "raw": 21.0,
-   "trend_pct": null,
-   "trend_label": "new"
-  },
-  {
-   "rank": 9,
    "song": "哭砂",
-   "share_pct": 3.5,
-   "raw": 19.0,
-   "trend_pct": 35.7,
+   "share_pct": 4.6,
+   "raw": 31.0,
+   "trend_pct": 63.2,
    "trend_label": "up"
-  },
-  {
-   "rank": 10,
-   "song": "Sound of Silence",
-   "share_pct": 3.3,
-   "raw": 18.0,
-   "trend_pct": 20.0,
-   "trend_label": "up"
-  },
-  {
-   "rank": 11,
-   "song": "火光",
-   "share_pct": 2.2,
-   "raw": 12.0,
-   "trend_pct": null,
-   "trend_label": "new"
   }
  ],
- "daily_anomalies": [
-  {
-   "song": "月弯弯",
-   "type": "🔥 指数突增",
-   "metric": "指数",
-   "change_pct": 0.626,
-   "desc": "指数较7日均值 +62.6%"
-  }
- ],
- "latest_anomaly": {
-  "song": "月弯弯",
-  "type": "🔥 指数突增",
-  "metric": "指数",
-  "change_pct": 0.626,
-  "desc": "指数较7日均值 +62.6%"
- },
+ "daily_anomalies": [],
+ "latest_anomaly": null,
  "weekend_workday": [
   285.0,
   282.0
@@ -8920,45 +8858,45 @@
  ],
  "recent_7days": [
   {
-   "date": "2026-12-19",
-   "avg_index": 692.8,
-   "total_songs": 600,
-   "complete": true
-  },
-  {
    "date": "2026-12-20",
    "avg_index": 566.4,
-   "total_songs": 601,
+   "total_songs": 594,
    "complete": true
   },
   {
    "date": "2026-12-21",
    "avg_index": 384.9,
-   "total_songs": 733,
+   "total_songs": 726,
    "complete": true
   },
   {
    "date": "2026-12-22",
    "avg_index": 271.8,
-   "total_songs": 733,
+   "total_songs": 726,
    "complete": true
   },
   {
    "date": "2026-12-23",
    "avg_index": 262.2,
-   "total_songs": 646,
+   "total_songs": 639,
    "complete": true
   },
   {
    "date": "2026-12-24",
    "avg_index": 372.3,
-   "total_songs": 603,
+   "total_songs": 596,
    "complete": true
   },
   {
    "date": "2026-12-25",
    "avg_index": 370.0,
-   "total_songs": 600,
+   "total_songs": 593,
+   "complete": true
+  },
+  {
+   "date": "2026-12-26",
+   "avg_index": null,
+   "total_songs": 593,
    "complete": true
   }
  ],
