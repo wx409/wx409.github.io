@@ -53,6 +53,19 @@ class Cycle(unittest.TestCase):
         old=f.read_text("utf8")
         with patch.object(pc,"ROOT",self.r):pc.index()
         self.assertEqual(old==f.read_text("utf8"),True)
+    def test_legacy_exact(self):
+        import inject_index_facts as fi
+        from acoustic_review_sanitize import BANNER
+        old=(R/"legacy-home.html").read_text("utf8")
+        blocks=fi.build(); target=cb.legacy_expected(old,blocks,BANNER)
+        self.assertIn(BANNER,target)
+        self.assertEqual(cb.legacy_expected(target,blocks,BANNER),target)
+        f=self.r/"legacy-home.html";f.write_text(target,encoding="utf8")
+        with patch.object(subprocess,"check_output",return_value=old.encode()),patch.object(fi,"build",return_value=blocks):
+            cb.validate(self.r,{"legacy-home.html"})
+            f.write_text(target.replace("<body>","<body>unknown",1),encoding="utf8")
+            with self.assertRaises(SystemExit):cb.validate(self.r,{"legacy-home.html"})
+        with self.assertRaises(SystemExit):cb.legacy_expected(old.replace(fi.M_NOTE_START,"missing"),blocks,BANNER)
     def test_music(self):
         self.copy("dashboard/dashboard_data.json");self.copy("project_b/build_music_index.py")
         (self.r/"data").mkdir()

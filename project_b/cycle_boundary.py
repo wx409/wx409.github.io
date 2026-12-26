@@ -32,7 +32,38 @@ def write_content(path, data):
             return
     path.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf8")
 
+def legacy_expected(previous, blocks, banner):
+    """Update only the three declared facts blocks and add the exact safety notice.
+
+    All other archival page content must retain its HEAD bytes (LF-normalized).
+    Any substantive correction outside these boundaries needs a reviewed commit.
+    """
+    from inject_index_facts import (M_TOUR_START, M_TOUR_END, M_NOTE_START,
+        M_NOTE_END, M_LU_START, M_LU_END, inject)
+    t = previous
+    for key, start, end in (("tour", M_TOUR_START, M_TOUR_END),
+                            ("note", M_NOTE_START, M_NOTE_END),
+                            ("lu", M_LU_START, M_LU_END)):
+        if t.count(start) != 1 or t.count(end) != 1 or t.index(start) >= t.index(end):
+            raise SystemExit("legacy facts markers invalid: " + key)
+        t, _ = inject(t, blocks[key], start, end, r"(?!)")
+    if 'id="acoustic-review-20261220"' not in t:
+        import re
+        t, n = re.subn(r'(<body[^>]*>)', lambda m: m.group(1)+"\n"+banner, t, count=1, flags=re.S)
+        if n != 1:
+            raise SystemExit("legacy body missing")
+    return t
+
+
 def validate(root, changed):
+    if "legacy-home.html" in changed:
+        import subprocess
+        from inject_index_facts import build
+        from acoustic_review_sanitize import BANNER
+        old = subprocess.check_output(["git", "-C", str(root), "show", "HEAD:legacy-home.html"]).decode("utf8").replace("\r\n", "\n")
+        expected = legacy_expected(old, build(), BANNER)
+        if (root/"legacy-home.html").read_text("utf8") != expected:
+            raise SystemExit("legacy archive changed outside exact generated facts / safety notice")
     if "data/music-index.md" in changed:
         from build_music_index import build_md
         source = json.loads((root/"dashboard/dashboard_data.json").read_text("utf8"))
