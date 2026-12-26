@@ -27,6 +27,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import statistics
 import sys
@@ -41,7 +42,7 @@ except Exception:
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 OUT_JSON = DATA / "skill_cards.json"
-BIO = Path(r"E:\wx\论文素材_王晰作传\传记素材\唱功卡片")
+BIO = Path(os.environ.get("WX409_SKILL_CARD_BIO_DIR") or r"E:\wx\论文素材_王晰作传\传记素材\唱功卡片")
 
 MEDIAN_HUMAN_LOW = 82.4          # 一般男低音下限 E2（对照用，非结论）
 BANNED = ("华语最低", "唯一", "第一", "声学指纹", "生物指纹", "机械级音准", "旧口径", "已作废")

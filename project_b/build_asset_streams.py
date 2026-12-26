@@ -13,6 +13,7 @@
 from __future__ import annotations
 
 import json
+import os
 from datetime import datetime, timedelta
 from pathlib import Path
 
@@ -21,7 +22,7 @@ D = SITE / "data"
 E = Path(r"E:\wx")
 CORPUS = E / "wx_textmine_corpus"
 OUT_JSON = D / "asset_streams.json"
-OUT_MD = Path(r"E:\wx\论文素材_王晰作传\横向素材积攒看板.md")
+OUT_MD = Path(os.environ.get("WX409_ASSET_STREAMS_MD") or r"E:\wx\论文素材_王晰作传\横向素材积攒看板.md")
 NOW = datetime.now()
 WEEK = NOW - timedelta(days=7)
 

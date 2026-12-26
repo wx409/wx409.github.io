@@ -17,12 +17,13 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import sys
 from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-TARGET = Path(r"E:\wx\论文素材_王晰作传\社媒传播灵感库_王晰.md")
+TARGET = Path(os.environ.get("WX409_PRAISE_LIBRARY_TARGET") or r"E:\wx\论文素材_王晰作传\社媒传播灵感库_王晰.md")
 STATE = ROOT / "data" / "praise_library_state.json"
 MARK = "<!-- AUTO:APPEND:START -->"
 

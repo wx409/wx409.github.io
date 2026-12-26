@@ -1,5 +1,5 @@
 """Windows core pipeline. Private append-only timings, bounded children, no shell."""
-import datetime, json, msvcrt, os, subprocess, time
+import datetime, hashlib, json, msvcrt, os, subprocess, time
 from contextlib import contextmanager
 from pathlib import Path
 
@@ -121,11 +121,46 @@ def tracking_only(rel):
     except Exception:
         return False
 
+_PREWIP_CACHE = None
+
+def reviewed_preexisting_wip(rel):
+    """Exact-byte approval for generated WIP that existed before a CORE rerun.
+
+    The policy is read from the committed HEAD blob, never from the worktree.
+    Any byte change to the file fails closed and requires fresh review.
+    """
+    global _PREWIP_CACHE
+    if _PREWIP_CACHE is None:
+        entries = {}
+        try:
+            raw = timed(["git","show","HEAD:project_b/prewip_reviewed.json"], cwd=ROOT,
+                        capture_output=True, check=True).stdout
+            doc = json.loads(raw.decode("utf8"))
+            if isinstance(doc, dict) and doc.get("schema") == "wx409-preexisting-generated-wip/v1":
+                for e in doc.get("entries", []):
+                    p, h = e.get("path"), e.get("lf_sha256")
+                    if isinstance(p, str) and isinstance(h, str) and len(h) == 64:
+                        entries[p] = h
+        except Exception:
+            entries = {}
+        _PREWIP_CACHE = entries
+    expected = _PREWIP_CACHE.get(rel)
+    if not expected:
+        return False
+    p = ROOT / rel
+    try:
+        if not p.is_file():
+            return False
+        b = p.read_bytes().replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+        return hashlib.sha256(b).hexdigest() == expected
+    except Exception:
+        return False
+
 def require_clean():
     status=timed(['git','--no-optional-locks','status','--porcelain','-z','--untracked-files=all'],
                  cwd=ROOT,capture_output=True,check=True)
     for row in status.stdout.decode('utf8').strip('\0').split('\0'):
-        if row and (not row.startswith(' M ') or (row[3:] not in COLLECTOR_OUTPUTS and not tracking_only(row[3:]))):
+        if row and (not row.startswith(' M ') or (row[3:] not in COLLECTOR_OUTPUTS and not tracking_only(row[3:]) and not reviewed_preexisting_wip(row[3:]))):
             raise SystemExit('Unreviewed work present. Automatic publication blocked: '+row[3:])
 
 def stage_args():

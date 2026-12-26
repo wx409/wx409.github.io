@@ -20,12 +20,15 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import os
 import shutil
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-MASTER = Path(r"E:\wx\QQ音乐大屏生成器_GEO优化版_源码.py")
+# Production reads the E master. Offline review can point this at a sandbox copy
+# (WX409_TEMPLATE_MASTER) without touching the real E file.
+MASTER = Path(os.environ.get("WX409_TEMPLATE_MASTER") or r"E:\wx\QQ音乐大屏生成器_GEO优化版_源码.py")
 SNAPSHOT = ROOT / "project_b" / "QQ音乐大屏生成器_GEO优化版_源码.py"
 
 try:

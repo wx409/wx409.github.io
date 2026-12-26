@@ -1,14 +1,17 @@
 about.html
 academic.html
+acoustic-report.html
 acoustic-v1.html
 ammo.html
 analysis/CLAIMS.md
 community.html
 danmaku.html
+dashboard/stats-v2.json
 data/ai_citation_map.json
 data/album_release_verify.md
 data/album_verify_status.json
 data/albums.json
+data/archive_digest.json
 data/archive_long_notes.json
 data/archive_stage_tour.json
 data/audio_assets.json
@@ -48,6 +51,7 @@ data/live_material_ledger.json
 data/live_material_ledger.md
 data/moments.json
 data/monthly_events.json
+data/music-index.html
 data/pending_review.json
 data/praise_library_state.json
 data/qa_bank.json
@@ -66,9 +70,12 @@ data/share/cut_templates.json
 data/share/entries.json
 data/share/insight_charts.json
 data/share/rendered/card_long_tone.html
+data/share/rendered/card_low_baseline.html
+data/share/rendered/card_low_floor.html
 data/share/rendered/card_selfignite_latest.html
 data/share/rendered/card_weekly_findings.html
 data/share/rendered/cut_templates.html
+data/share/rendered/facts_section.html
 data/share/templates.json
 data/share/weekly5.json
 data/show_assignment.json
@@ -95,6 +102,8 @@ listen/index.html
 listen/在路上.html
 listen/多听有益.html
 listen/微醺23点08分.html
+live-intonation.html
+live-long-phrase.html
 live-materials.html
 live.html
 live/index.html
@@ -136,6 +145,7 @@ stage.html
 story.html
 tavern/songs_compact.json
 topic-vibrato.html
+versions.html
 vnext/archive-index.html
 vnext/assets/vnext.css
 vnext/assets/vnext.js
@@ -147,6 +157,10 @@ vnext/old-url-map.html
 vnext/people.html
 vnext/research.html
 vnext/search.html
+vnext/topics/index.html
+vnext/topics/low-voice-and-choice.html
+vnext/topics/poetry-and-voice.html
+vnext/topics/voice-as-instrument.html
 vnext/work-g007.html
 vnext/works.html
 vocal.html
