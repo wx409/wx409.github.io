@@ -13,7 +13,7 @@ import json
 from datetime import datetime
 from pathlib import Path
 
-ROOT = Path(r"D:\wx409.github.io")
+ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 OUT = DATA / "voice_sources_status.json"
 

@@ -13,6 +13,7 @@
 from __future__ import annotations
 
 import json
+import os
 import statistics as st
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -22,7 +23,7 @@ from stat_ref import p_all as _stats_pa, p_solo as _stats_ps, boundary as _stats
 SITE = Path(__file__).resolve().parent.parent
 D = SITE / "data"
 OUT_JSON = D / "explore_findings.json"
-OUT_MD = Path(r"E:\wx\论文素材_王晰作传\声学探索_可写方向.md")
+OUT_MD = Path(os.environ.get("WX409_EXPLORE_FINDINGS_MD") or r"E:\wx\论文素材_王晰作传\声学探索_可写方向.md")
 
 
 def load(p, default=None):

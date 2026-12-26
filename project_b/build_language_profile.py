@@ -15,6 +15,7 @@
 from __future__ import annotations
 import json
 import re
+import os
 import statistics as st
 import sys
 from collections import Counter
@@ -25,7 +26,7 @@ SITE = Path(__file__).resolve().parent.parent
 D = SITE / "data"
 TM = Path(r"E:\wx\wx_textmine_out")
 CORPUS = TM / "corpus.jsonl"
-OUT_FULL = TM / "language_profile.json"
+OUT_FULL = Path(os.environ.get("WX409_LANGUAGE_PROFILE_FULL") or str(TM / "language_profile.json"))
 OUT_SITE = D / "text_profile.json"
 
 SENT_SPLIT = re.compile(r"[。！？!?…\n]+")

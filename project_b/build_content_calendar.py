@@ -4,13 +4,14 @@
 from __future__ import annotations
 
 import json
+import os
 from datetime import date, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 MOMENTS = ROOT / "data" / "moments.json"
 OUT = ROOT / "data" / "content_calendar.json"
-DRAFTS = Path(r"E:\wx\私有工具\trend_drafts\weekly")
+DRAFTS = Path(os.environ.get("WX409_TREND_DRAFTS_WEEKLY") or r"E:\wx\私有工具\trend_drafts\weekly")
 
 
 def main():

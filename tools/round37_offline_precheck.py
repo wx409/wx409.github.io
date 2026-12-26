@@ -147,6 +147,10 @@ def main():
         "WX409_SKILL_CARD_BIO_DIR": str(ext / "bio"),
         "WX409_ASSET_STREAMS_MD": str(ext / "asset_streams.md"),
         "WX409_PRAISE_LIBRARY_TARGET": str(ext / "praise_library.md"),
+        "WX409_EXPLORE_FINDINGS_MD": str(ext / "explore_findings.md"),
+        "WX409_AUDIO_ASSETS_MD": str(ext / "audio_assets_ledger.md"),
+        "WX409_TREND_DRAFTS_WEEKLY": str(ext / "trend_drafts_weekly"),
+        "WX409_LANGUAGE_PROFILE_FULL": str(ext / "language_profile.json"),
         "TEMP": str(sb / "tmp"), "TMP": str(sb / "tmp"),
         "WX409_NO_PUSH": "1", "WX409_NO_GIT": "1",
     })
@@ -195,6 +199,10 @@ def main():
         "skill_bio_dir": ext / "bio",
         "asset_streams_md": ext / "asset_streams.md",
         "praise_library_md": ext / "praise_library.md",
+        "explore_findings_md": ext / "explore_findings.md",
+        "audio_assets_ledger_md": ext / "audio_assets_ledger.md",
+        "trend_drafts_weekly": ext / "trend_drafts_weekly",
+        "language_profile_json": ext / "language_profile.json",
     }
     result["sandbox_outputs"] = {
         "template_master_sha256": sha(sandbox_outputs["template_master"]),
@@ -204,6 +212,10 @@ def main():
         "asset_streams_md_bytes": sandbox_outputs["asset_streams_md"].stat().st_size if sandbox_outputs["asset_streams_md"].is_file() else 0,
         "praise_library_md_bytes": sandbox_outputs["praise_library_md"].stat().st_size if sandbox_outputs["praise_library_md"].is_file() else 0,
         "cities_json_exists": (wt / "data/cities.json").is_file(),
+        "explore_findings_md_exists": (ext / "explore_findings.md").is_file(),
+        "audio_assets_ledger_md_exists": (ext / "audio_assets_ledger.md").is_file(),
+        "trend_drafts_files": sorted(p.name for p in (ext / "trend_drafts_weekly").glob("*.md")) if (ext / "trend_drafts_weekly").is_dir() else [],
+        "language_profile_json_exists": (ext / "language_profile.json").is_file(),
     }
 
     # 6) Audit guard log + before/after production and E state.

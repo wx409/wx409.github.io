@@ -477,6 +477,9 @@ def main() -> None:
     safe_skip_names = {
         "audit_git_sync.py", "generate_cities_json.py", "generate_voice_page.py", "verify_album_dates.py",
         "propagation_watch.py", "update_site_url_list.py", "audit_live.py",
+        # Independent/overlapping or network-dependent generators must not run in safe-build:
+        # build_cross_wording is Dot's independent task; danmaku timeline fetches Bilibili.
+        "build_cross_wording.py", "build_danmaku_timeline.py",
     }
 
     if args.notify_only:

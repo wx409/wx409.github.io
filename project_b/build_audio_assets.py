@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 from collections import defaultdict
 from datetime import datetime
 from pathlib import Path
@@ -21,7 +22,7 @@ from pathlib import Path
 AUD = Path(r"E:\wx\论文素材_王晰作传\音域分析")
 SITE = Path(__file__).resolve().parent.parent
 OUT_JSON = SITE / "data" / "audio_assets.json"
-OUT_MD = AUD / "音频资产台账.md"
+OUT_MD = Path(os.environ.get("WX409_AUDIO_ASSETS_MD") or str(AUD / "音频资产台账.md"))
 EXT = {".wav", ".mp3", ".m4a", ".flac"}
 
 
