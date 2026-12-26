@@ -1,6 +1,6 @@
 {
- "timestamp": "2026-12-26 19:53",
- "last_update": "2026-12-26 19:53",
+ "timestamp": "2026-12-26 20:31",
+ "last_update": "2026-12-26 20:31",
  "date_range": "2023-01-01 ~ 2026-12-26",
  "total": 322112,
  "complete_rate": 18.3,
@@ -270,41 +270,49 @@
   {
    "rank": 1,
    "song": "黎明前的黑暗",
-   "share_pct": 72.9,
-   "raw": 494.0,
-   "trend_pct": 60.4,
+   "share_pct": 66.8,
+   "raw": 484.0,
+   "trend_pct": 57.1,
    "trend_label": "up"
   },
   {
    "rank": 2,
-   "song": "一生中最爱",
-   "share_pct": 10.0,
-   "raw": 68.0,
-   "trend_pct": 51.1,
+   "song": "山楂树",
+   "share_pct": 8.8,
+   "raw": 64.0,
+   "trend_pct": 166.7,
    "trend_label": "up"
   },
   {
    "rank": 3,
-   "song": "山楂树",
-   "share_pct": 6.8,
-   "raw": 46.0,
-   "trend_pct": 91.7,
+   "song": "一生中最爱",
+   "share_pct": 8.7,
+   "raw": 63.0,
+   "trend_pct": 40.0,
    "trend_label": "up"
   },
   {
    "rank": 4,
    "song": "月弯弯",
-   "share_pct": 5.8,
-   "raw": 39.0,
-   "trend_pct": 50.0,
+   "share_pct": 6.8,
+   "raw": 49.0,
+   "trend_pct": 88.5,
    "trend_label": "up"
   },
   {
    "rank": 5,
    "song": "哭砂",
-   "share_pct": 4.6,
-   "raw": 31.0,
-   "trend_pct": 63.2,
+   "share_pct": 5.2,
+   "raw": 38.0,
+   "trend_pct": 100.0,
+   "trend_label": "up"
+  },
+  {
+   "rank": 6,
+   "song": "谁",
+   "share_pct": 3.7,
+   "raw": 27.0,
+   "trend_pct": 22.7,
    "trend_label": "up"
   }
  ],
@@ -725,7 +733,7 @@
   ],
   [
    "2025-04",
-   "2025-04-12 2025艺尚音乐节·杭州",
+   "2025-04-13 2025艺尚音乐节·杭州",
    "演出"
   ],
   [
@@ -10506,37 +10514,37 @@
    ]
   },
   {
-   "date": "2025-04-12",
+   "date": "2025-04-13",
    "scene": "2025艺尚音乐节·杭州",
    "city": "杭州",
    "content_type": "音乐节",
    "tour": "2025艺尚音乐节",
-   "total_uplift": 3.8,
+   "total_uplift": 3.1,
    "pattern": "精准型",
    "top_songs": [
     {
      "name": "玫瑰",
-     "uplift": 147.3,
-     "on_setlist": false
-    },
-    {
-     "name": "好好说再见",
-     "uplift": 134.9,
+     "uplift": 117.1,
      "on_setlist": false
     },
     {
      "name": "鹅毛信",
-     "uplift": 91.9,
+     "uplift": 91.3,
      "on_setlist": true
     },
     {
-     "name": "祝我们随遇而安",
-     "uplift": 73.6,
-     "on_setlist": true
+     "name": "好好说再见",
+     "uplift": 89.3,
+     "on_setlist": false
+    },
+    {
+     "name": "重游往昔",
+     "uplift": 67.2,
+     "on_setlist": false
     },
     {
      "name": "雷美替胺",
-     "uplift": 47.1,
+     "uplift": 58.7,
      "on_setlist": true
     }
    ]
