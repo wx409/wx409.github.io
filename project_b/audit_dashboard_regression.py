@@ -31,7 +31,10 @@ except Exception:
     pass
 
 ROOT = Path(__file__).resolve().parent.parent
-MASTER = Path(r"E:\wx\QQ音乐大屏生成器_GEO优化版_源码.py")
+# Isolated full-chain check compares the real sandbox master used by template_patches.
+# Production still requires exact equality with the actual E drive master.
+MASTER = Path((os.environ.get("WX409_TEMPLATE_MASTER") if os.environ.get("WX409_OFFLINE_GUARD") == "1" else None)
+              or r"E:\wx\QQ音乐大屏生成器_GEO优化版_源码.py")
 SNAPSHOT = ROOT / "project_b" / "QQ音乐大屏生成器_GEO优化版_源码.py"
 PRESET = Path(r"D:\DSH\_presets-bundle\cordis.patch.yml")
 DASH = ROOT / "dashboard" / "index.html"
