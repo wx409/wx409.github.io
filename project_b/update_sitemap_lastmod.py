@@ -89,8 +89,12 @@ def main() -> int:
         print("[sitemap] 缺少 sitemap.xml，跳过")
         return 0
 
-    text = io.open(SITEMAP, encoding="utf-8").read()
+    text = SITEMAP.read_text(encoding="utf-8")
+    original = text
     text, removed = sitemap_policy.clean_sitemap_xml(text, ROOT)
+    policy_changed = original != text
+    if policy_changed:
+        print("[sitemap] canonical / policy changes")
     tree = ET.fromstring(text)
     dates, dirty = build_date_map()
 
@@ -158,7 +162,7 @@ def main() -> int:
         if not dry and not check:
             text = text.replace("</urlset>", entry + "</urlset>")
 
-    if (removed or changed or added) and not dry and not check:
+    if (policy_changed or changed or added) and not dry and not check:
         # 保持原始排版：按行回填（正则容忍 LF/CRLF 混排），最小化 diff
         for loc, old, new in changed:
             text = re.sub(
@@ -166,7 +170,8 @@ def main() -> int:
                 lambda m: m.group(1) + new + m.group(2),
                 text,
             )
-        io.open(SITEMAP, "w", encoding="utf-8", newline="").write(text)
+        ET.fromstring(text)
+        SITEMAP.write_text(text, encoding="utf-8", newline="")
 
     if removed:
         print(f"[sitemap] 剔除 {len(removed)} 条不可索引/跳转/canonical 不自洽 URL：")
@@ -184,7 +189,7 @@ def main() -> int:
     if missing:
         print(f"  [警告] sitemap 指向但仓库内不存在：{', '.join(missing[:5])}")
 
-    if check and (changed or removed):
+    if check and (policy_changed or changed or added):
         if changed:
             print(f"[sitemap] FAIL：{len(changed)} 条 lastmod 落后于 git 记录")
         if removed:

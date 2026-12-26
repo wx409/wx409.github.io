@@ -206,11 +206,17 @@ def clean_sitemap_xml(xml_text: str, root: Path):
                 removed.append({"loc": loc, "rel": st.get("rel"), "reason": "归一化重复"})
                 return ""
             seen.add(ident)
+            canonical = st.get("canonical")
+            if canonical:
+                path = urllib.parse.urlsplit(canonical).path
+                path = urllib.parse.quote(urllib.parse.unquote(path), safe="/-._~")
+                url = urllib.parse.urlunsplit(("https", HOST, path, "", ""))
+                return blk[:mm.start(1)] + url + blk[mm.end(1):]
             return blk
         removed.append({"loc": loc, "rel": st.get("rel"), "reason": st.get("reason")})
         return ""
     out = _URL_BLOCK_RE.sub(repl, xml_text)
-    if removed:
+    if out != xml_text:
         import xml.etree.ElementTree as ET
         ET.fromstring(out)  # 过滤后必须仍是合法 XML
     return out, removed
