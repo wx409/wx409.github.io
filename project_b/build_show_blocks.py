@@ -23,7 +23,7 @@ from datetime import datetime
 from pathlib import Path
 
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
-ROOT = Path(r"D:\wx409.github.io")
+ROOT = Path(__file__).resolve().parent.parent
 V4 = Path(r"E:\wx\论文素材_王晰作传\原始材料\沉响与长歌_20261009_声学分析_v4.json")
 FB = ROOT / "temp" / "audience_analysis" / "2026-10-09_北京.json"
 OUT_DIR = ROOT / "data" / "show_blocks"

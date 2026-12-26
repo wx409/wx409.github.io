@@ -19,7 +19,7 @@ from datetime import datetime
 from pathlib import Path
 
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
-ROOT = Path(r"D:\wx409.github.io")
+ROOT = Path(__file__).resolve().parent.parent
 TARGET = ROOT / "data" / "archive_stage_tour.json"
 SRC_DIR = ROOT / "data" / "show_blocks"
 

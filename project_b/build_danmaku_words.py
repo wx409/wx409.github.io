@@ -9,7 +9,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-ROOT = Path(r"D:\wx409.github.io")
+ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "project_b"))
 from banned_words import is_banned  # noqa
 

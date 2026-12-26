@@ -22,7 +22,7 @@ from datetime import date
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-SITE = Path(r"D:\wx409.github.io")
+SITE = Path(__file__).resolve().parent.parent
 D = SITE / "data"
 sys.path.insert(0, str(SITE / "project_b"))
 import hook_miner as hm                                        # noqa: E402

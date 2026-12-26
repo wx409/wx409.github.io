@@ -15,7 +15,7 @@ from bisect import bisect_left, bisect_right
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
-ROOT = Path(r"D:\wx409.github.io")
+ROOT = Path(__file__).resolve().parent.parent
 DB = Path(r"E:\wx\私有\王晰语料库\comments.db")
 ACT = ROOT / "data" / "activity_master.json"
 OUT = ROOT / "data" / "comment_themes.json"

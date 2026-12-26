@@ -16,7 +16,7 @@ from pathlib import Path
 
 import pandas as pd
 
-ROOT = Path(r"D:\wx409.github.io")
+ROOT = Path(__file__).resolve().parent.parent
 XLSX = Path(r"E:\wx\收听人数（2026.7.24）.xlsx")
 OUT = ROOT / "data" / "graph"
 

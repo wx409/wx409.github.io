@@ -7,7 +7,7 @@ import html
 import json
 from pathlib import Path
 
-ROOT = Path(r"D:\wx409.github.io")
+ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "danmaku.html"
 
 

@@ -20,7 +20,7 @@ try:
 except Exception:
     pass
 
-SITE = Path(r"D:\wx409.github.io")
+SITE = Path(__file__).resolve().parent.parent
 D = SITE / "data" / "share"
 ISSUE = "https://github.com/wx409/wx409.github.io/issues"
 VERSION = "v1"

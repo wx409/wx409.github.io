@@ -8,7 +8,7 @@ from pathlib import Path
 import openpyxl
 from openpyxl.styles import Font
 
-ROOT = Path(r"D:\wx409.github.io")
+ROOT = Path(__file__).resolve().parent.parent
 XL = Path(r"E:\wx\index_records\wx.github.io网页列表.xlsx")
 SITE = "https://wx409.github.io/"
 

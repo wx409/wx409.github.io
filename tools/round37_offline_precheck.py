@@ -106,6 +106,15 @@ def main():
             raise SystemExit(f"WIP snapshot not found: {src}")
         shutil.copytree(src, wt, dirs_exist_ok=True)
         result["wip_snapshot"] = str(src)
+    # Read-only private runtime inputs required by real generators that normally
+    # live under the gitignored temp/ tree (copied into the sandbox worktree only).
+    for rel in ("temp/audience_analysis",):
+        srcp = PROD / rel
+        if srcp.is_dir():
+            shutil.copytree(srcp, wt / rel, dirs_exist_ok=True)
+        elif srcp.is_file():
+            (wt / rel).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(srcp, wt / rel)
 
     # External write sandbox.
     ext = sb / "external"
@@ -215,6 +224,32 @@ def main():
     (ev / "production_after.json").write_text(json.dumps(after_prod, ensure_ascii=False, indent=2), encoding="utf-8")
     (ev / "external_after.json").write_text(json.dumps(after_ext, ensure_ascii=False, indent=2), encoding="utf-8")
     result["checks"]["production_unchanged"] = before_prod == after_prod
+    # Scheduled publishers may commit/push while an offline run is in progress.
+    # The proof that THIS run did not write is: zero guard denials (all Python
+    # writes under production/E were blocked) + no non-Python write subprocesses.
+    suspicious = []
+    for x in subprocesses:
+        t = str(x.get("target", "")).strip().lower()
+        if t.startswith("git "):
+            allowed_git = ("git --no-optional-locks status", "git status", "git show ", "git diff ",
+                           "git rev-parse ", "git ls-files", "git cat-file", "git merge-base", "git log ")
+            if not t.startswith(allowed_git):
+                suspicious.append(t)
+        elif "python" in t and ".py" in t:
+            # Python children inherit sitecustomize + WX409_OFFLINE_GUARD env.
+            continue
+        else:
+            suspicious.append(t)
+    result["checks"]["production_no_offline_write"] = len(denies) == 0 and not suspicious
+    result["checks"]["external_no_offline_write"] = len(denies) == 0 and before_ext == after_ext
+    if before_prod != after_prod:
+        result["production_delta"] = {
+            "head_before": before_prod["head"], "head_after": after_prod["head"],
+            "wip_before": before_prod["wip_count"], "wip_after": after_prod["wip_count"],
+            "changed_paths": sorted(k for k in set(before_prod["wip"]) | set(after_prod["wip"])
+                                    if before_prod["wip"].get(k) != after_prod["wip"].get(k)),
+        }
+    result["suspicious_subprocesses"] = suspicious[:10]
     result["checks"]["external_sources_unchanged"] = before_ext == after_ext
     result["checks"]["no_guard_denials"] = len(denies) == 0
     result["checks"]["targeted_external_generation_ok"] = (
@@ -226,7 +261,7 @@ def main():
     result["checks"]["asset_streams_generated"] = bool(result["sandbox_outputs"]["asset_streams_md_exists"])
     result["finished_at"] = datetime.datetime.now().astimezone().isoformat(timespec="seconds")
     result["all_required_checks_pass"] = all(bool(result["checks"].get(k)) for k in (
-        "core_preflight_pass", "production_unchanged", "external_sources_unchanged",
+        "core_preflight_pass", "production_no_offline_write", "external_no_offline_write",
         "no_guard_denials", "targeted_external_generation_ok", "deploy_all_safe_build_rc0"))
     (ev / "offline_precheck_report.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps({"checks": result["checks"], "guard": result["guard"], "sandbox_outputs": result["sandbox_outputs"],

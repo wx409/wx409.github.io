@@ -16,7 +16,7 @@ import re
 import statistics
 from pathlib import Path
 
-ROOT = Path(r"D:\wx409.github.io")
+ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 BV_RE = re.compile(r"BV[0-9A-Za-z]{10}")
 LOW_BAND = 61.0

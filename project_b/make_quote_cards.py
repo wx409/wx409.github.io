@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
-ROOT = Path(r"D:\wx409.github.io")
+ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "data" / "moments.json"
 OUT = ROOT / "assets" / "share" / "quotes"
 FONT = r"C:\Windows\Fonts\msyh.ttc"

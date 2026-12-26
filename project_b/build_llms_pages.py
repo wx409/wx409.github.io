@@ -7,7 +7,7 @@ import html
 import re
 from pathlib import Path
 
-ROOT = Path(r"D:\wx409.github.io")
+ROOT = Path(__file__).resolve().parent.parent
 LLMS = ROOT / "llms.txt"
 START = "<!-- LLMS-PAGES:START -->"
 END = "<!-- LLMS-PAGES:END -->"

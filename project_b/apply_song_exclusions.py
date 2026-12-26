@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding='utf-8')
-ROOT = Path(r'D:\wx409.github.io')
+ROOT = Path(__file__).resolve().parent.parent
 EXCL = ROOT / 'data' / 'excluded_songs.json'
 TARGETS = [
     Path(r'E:\wx\index_records\dashboard\dashboard_data.json'),

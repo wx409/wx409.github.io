@@ -21,7 +21,7 @@ from collections import Counter
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-SITE = Path(r"D:\wx409.github.io")
+SITE = Path(__file__).resolve().parent.parent
 D = SITE / "data"
 TM = Path(r"E:\wx\wx_textmine_out")
 CORPUS = TM / "corpus.jsonl"

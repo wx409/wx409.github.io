@@ -26,7 +26,7 @@ try:
 except Exception:
     pass
 
-SITE = Path(r"D:\wx409.github.io")
+SITE = Path(__file__).resolve().parent.parent
 D = SITE / "data"
 POOL = Path(r"E:\wx\论文素材_王晰作传\音域分析\轨迹\轨迹素材库.json")
 LEDGER = Path(r"E:\wx\论文素材_王晰作传\音域分析\场次音频\来源台账.json")

@@ -7,7 +7,7 @@ import json
 from datetime import date, timedelta
 from pathlib import Path
 
-ROOT = Path(r"D:\wx409.github.io")
+ROOT = Path(__file__).resolve().parent.parent
 MOMENTS = ROOT / "data" / "moments.json"
 OUT = ROOT / "data" / "content_calendar.json"
 DRAFTS = Path(r"E:\wx\私有工具\trend_drafts\weekly")
