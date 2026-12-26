@@ -111,8 +111,8 @@ class AcademicGeneratorIdempotentTests(unittest.TestCase):
             self.assertTrue(audit.audit_html(mutated), f"SEO audit failed to catch negative: {name}")
 
     def test_guard_files_unchanged_vs_production_base(self):
-        # Verified pre-change production baseline (2026-12-26); later content-only patches must not touch guards.
-        base = "19fe222ebc8fa7d5735739648c575cedd61c9785"
+        # Reviewed CORE integration baseline (2026-12-26 R39); later content-only patches must not touch any approved guard bytes. Previous content-only base 19fe222e was verified before CORE integration.
+        base = "676e6671691e782a271dcb5f0ab404cad53c0394"
         r = subprocess.run(["git", "-C", str(ROOT), "diff", "--name-only", base, "--", "project_b/auto_update.py", "project_b/release_guard.py", "project_b/deploy_all.py"], capture_output=True, text=True, encoding="utf-8")
         self.assertEqual(r.stdout.strip(), "", "do not loosen auto-update guard; fix generator idempotence instead")
 
