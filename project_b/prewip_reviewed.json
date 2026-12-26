@@ -1,6 +1,6 @@
 {
   "schema": "wx409-preexisting-generated-wip/v1",
-  "reviewed_at": "2026-12-26T14:02:00+08:00",
+  "reviewed_at": "2026-12-26T16:09:08.708941+08:00",
   "note": "Exact-byte approval ONLY for pre-existing generated WIP present when a CORE rerun starts. Text uses LF-normalised sha; binary/xlsx uses match=raw + raw_sha256. Not a general allowlist: any byte change fails closed and requires re-review. All entries are in project_b/core_outputs.txt so the same CORE run can stage and commit them; COLLECTOR_OUTPUTS are excluded and preserved.",
   "entries": [
     {
@@ -64,21 +64,23 @@
     },
     {
       "path": "data/archive_stage_tour.json",
-      "raw_sha256": "38b75d2314411bf07dfc5a32a2653380a2a2788691646db3afbb68445dfc35d6",
-      "lf_sha256": "b7fee0cb7449a9aeca3f83c4d764e39103670a5a26c447ab087627e03fc65917",
+      "raw_sha256": "09ae30c11684f932c13c29131b19281289e0a46d9ea63dfacc664afb57235c70",
+      "lf_sha256": "09ae30c11684f932c13c29131b19281289e0a46d9ea63dfacc664afb57235c70",
       "match": "lf",
-      "source": "wx409_nightly_bulk_weekend → project_b/nightly_bulk_all.py → 每晚增量.py --limit 24 --video-limit 0 → 巡演现场层汇总",
-      "evidence": "temp/nightly_bulk.log：12:51:46 [OK] 巡演现场层汇总，[increment] rc=0；任务 LastRun 12/26 12:30 Result=0；WIP mtime 12:51:46；JSON 可解析：n_materials 1135→1159(+24)、n_songs 528→530、live_vs_studio_pairs 150→159；diff +1990/-1546 为真实夜间增量数据，非人工编辑。",
-      "reviewed_wip_diff": "+1990/-1546"
+      "source": "wx409_nightly_bulk_weekend → project_b/nightly_bulk_all.py → 每晚增量.py --limit 24 --video-limit 0 → 巡演现场层汇总 -> project_b/legacy_nightly_boundary.py",
+      "evidence": "temp/nightly_bulk.log：12:51:46 [OK] 巡演现场层汇总，[increment] rc=0；任务 LastRun 12/26 12:30 Result=0；WIP mtime 12:51:46；JSON 可解析：n_materials 1135→1159(+24)、n_songs 528→530、live_vs_studio_pairs 150→159；diff +1990/-1546 为真实夜间增量数据，非人工编辑。；原WIP原始哈希核对并独立备份；逐字段验证，现场数据仅增加历史边界元数据，夜间日志公开lowest统一为空，原始读数保留内部。修正版精确pin。",
+      "reviewed_wip_diff": "actual reviewed WIP + strict legacy boundary metadata; nightly lowest null only",
+      "previous_unqualified_raw_sha256": "38b75d2314411bf07dfc5a32a2653380a2a2788691646db3afbb68445dfc35d6"
     },
     {
       "path": "data/vocal_nightly_history.json",
-      "raw_sha256": "1a872ad4817507ab776651a667a3550ceb7e805169fed03688f8f6243b9a102b",
-      "lf_sha256": "b3e672e6a03899957ccf482e037e730b1a19d5ad9423dbfa2e6502d64769386c",
+      "raw_sha256": "7f24f32e5f997f189816206f161310eac3da169e90f348a3e200302048e241f0",
+      "lf_sha256": "7f24f32e5f997f189816206f161310eac3da169e90f348a3e200302048e241f0",
       "match": "lf",
-      "source": "wx409_nightly_bulk_weekend → 每晚增量.py → project_b/build_nightly_report.py:14 PUB",
-      "evidence": "temp/nightly_bulk.log 12:58:34 [build_nightly_report.py] rc=0；WIP mtime 12:58:34；runs 30 条，新增 2026-12-26 运行记录；diff +107/-35；合法 JSON。",
-      "reviewed_wip_diff": "+107/-35"
+      "source": "wx409_nightly_bulk_weekend → 每晚增量.py → project_b/build_nightly_report.py:14 PUB -> project_b/legacy_nightly_boundary.py",
+      "evidence": "temp/nightly_bulk.log 12:58:34 [build_nightly_report.py] rc=0；WIP mtime 12:58:34；runs 30 条，新增 2026-12-26 运行记录；diff +107/-35；合法 JSON。；原WIP原始哈希核对并独立备份；逐字段验证，现场数据仅增加历史边界元数据，夜间日志公开lowest统一为空，原始读数保留内部。修正版精确pin。",
+      "reviewed_wip_diff": "actual reviewed WIP + strict legacy boundary metadata; nightly lowest null only",
+      "previous_unqualified_raw_sha256": "1a872ad4817507ab776651a667a3550ceb7e805169fed03688f8f6243b9a102b"
     },
     {
       "path": "data/最优音频清单.xlsx",
