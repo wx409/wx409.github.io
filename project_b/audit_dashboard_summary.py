@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import hashlib
+import os
 import json
 import re
 import sys
@@ -58,7 +59,9 @@ def main() -> int:
     if html.count('data-after-dash="1"') < 5:
         problems.append("dashboard/index.html 待延迟脚本标记数量异常")
     # 模板主文件/镜像一致性 + 生成器已接入 transform
-    e = Path(r"E:\wx\QQ音乐大屏生成器_GEO优化版_源码.py")
+    # Production always checks real E. Guarded offline replay checks its actual sandbox master.
+    e = Path((os.environ.get("WX409_TEMPLATE_MASTER") if os.environ.get("WX409_OFFLINE_GUARD") == "1" else None)
+             or r"E:\wx\QQ音乐大屏生成器_GEO优化版_源码.py")
     m = ROOT / "project_b" / "QQ音乐大屏生成器_GEO优化版_源码.py"
     if not m.exists():
         problems.append("缺少 project_b 生成器镜像")
