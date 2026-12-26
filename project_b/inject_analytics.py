@@ -23,6 +23,8 @@ def main():
     for p in ROOT.rglob("*.html"):
         if p == ROOT / "dashboard/index-snapshot.html":
             continue  # terminal snapshot owns its bytes
+        if p.relative_to(ROOT).parts[0] in {"dashboard","debate"}:
+            continue  # independently published pages
         if any(part in SKIP for part in p.parts):
             continue
         s = p.read_text(encoding="utf-8", errors="ignore")

@@ -295,6 +295,8 @@ def main() -> None:
     # 统一在这里落成 index, follow（完整档案页仍然对外可见、可被收录）。
     guarded = []
     for rel in sorted(ARCHIVE_PAGES):
+        if rel.startswith("dashboard/"):
+            continue
         if rel in LEGACY_QUARANTINE:
             continue  # 已隔离旧声学页必须保持 quarantine STUB（noindex + 跳转），robots 守卫不得覆盖
         if any(p.relative_to(ROOT).as_posix() == rel for p in pages):

@@ -1747,7 +1747,7 @@ def build_community():
 # ---------------------------------------------------------------- main
 BUILDERS = [
     # 根 index.html 由 build_vnext.py 生成（新版资料馆入口）；旧版首页原貌保存在 legacy-home.html，不再回写根首页。
-    ("legacy-home.html", build_index),
+    # legacy-home.html is a frozen archive, not the current homepage.
     ("works.html", build_works),
     ("live.html", build_live),
     ("vocal.html", build_vocal),

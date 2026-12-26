@@ -285,7 +285,8 @@ def main(args):
             return 2
 
     # C 项 c：先做一次大屏新鲜度兜底（daemon 死掉时当日补建；失败不致命）
-    _dashboard_fallback()
+    if not args.core_readonly:
+        _dashboard_fallback()
 
     _generate()
 
@@ -300,6 +301,7 @@ def parse_args():
     p.add_argument('--wait', action='store_true', help='等待 dashboard_data.json 更新到今日末批后再生成')
     p.add_argument('--deadline', default=DEADLINE, help=f'等待截止时间 HH:MM（默认 {DEADLINE}）')
     p.add_argument('--push', action='store_true', help='生成后 git add/commit/push')
+    p.add_argument("--core-readonly", action="store_true", help="never trigger dashboard regeneration")
     return p.parse_args()
 
 

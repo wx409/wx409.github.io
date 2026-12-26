@@ -151,8 +151,11 @@ def apply_activity(root: Path = ROOT, overrides: dict | None = None):
             continue
         if r.get("title") != ov["title"] or r.get("city") != ov["city"]:
             r["title"] = ov["title"]; r["city"] = ov["city"]
-        r["note"] = ov["note"]
-        changed += 1
+            changed += 1
+        # Preserve a sourced editorial note. No same-day note replacement.
+        if not r.get("note"):
+            r["note"] = ov["note"]
+            changed += 1
     if changed:
         _save(p, d, indent=1)
     return changed

@@ -170,7 +170,10 @@ def reviewed_preexisting_wip(rel):
 def require_clean():
     status=timed(['git','--no-optional-locks','status','--porcelain','-z','--untracked-files=all'],
                  cwd=ROOT,capture_output=True,check=True)
+    from cycle_boundary import IMMUTABLE
     for row in status.stdout.decode('utf8').strip('\0').split('\0'):
+        if row and row[3:] in IMMUTABLE:
+            raise SystemExit("Owner path dirty; preserve existing bytes: "+row[3:])
         if row and (not row.startswith(' M ') or (row[3:] not in COLLECTOR_OUTPUTS and not tracking_only(row[3:]) and not reviewed_preexisting_wip(row[3:]))):
             raise SystemExit('Unreviewed work present. Automatic publication blocked: '+row[3:])
 
@@ -179,6 +182,8 @@ def stage_args():
     allowed = core_allowlist(ROOT) - COLLECTOR_OUTPUTS
     raw = timed(["git","diff","--name-only","--no-renames","-z"],cwd=ROOT,capture_output=True,check=True).stdout
     names = set(raw.decode("utf8").split(chr(0))) - {""} - COLLECTOR_OUTPUTS
+    from cycle_boundary import validate
+    validate(ROOT, names)
     if names - allowed:
         raise SystemExit("Unreviewed generated paths: "+str(sorted(names-allowed)))
     return ["add","-u","--"] + [":(literal)"+p for p in sorted(names)] + [":(exclude,literal)"+p for p in sorted(COLLECTOR_OUTPUTS)] if names else []

@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """按 data/excluded_songs.json 剔除歌曲（生成后过滤，幂等）。
 
-覆盖：指数大屏主库/仓库副本、tavern 精简曲表。
+覆盖：tavern 精简曲表。
 命中规则：uid 相同，或 name 相同/含别名。
 """
 from __future__ import annotations
@@ -15,16 +15,7 @@ from pathlib import Path
 sys.stdout.reconfigure(encoding='utf-8')
 ROOT = Path(__file__).resolve().parent.parent
 EXCL = ROOT / 'data' / 'excluded_songs.json'
-TARGETS = [
-    Path(r'E:\wx\index_records\dashboard\dashboard_data.json'),
-    Path(r'E:\wx\index_records\dashboard\dashboard_lite.json'),
-    ROOT / 'dashboard' / 'dashboard_data.json',
-    ROOT / 'dashboard' / 'dashboard_lite.json',
-    ROOT / 'tavern' / 'songs_compact.json',
-]
-# Offline/sandbox runs must never rewrite the E-side live dashboard copies.
-if os.environ.get("WX409_OFFLINE_GUARD") == "1":
-    TARGETS = [p for p in TARGETS if str(p).lower().startswith(str(ROOT).lower())]
+TARGETS = [ROOT / 'tavern' / 'songs_compact.json']
 
 d = json.loads(EXCL.read_text(encoding='utf-8'))
 UIDS = {i['uid'] for i in d.get('items', []) if i.get('uid')}

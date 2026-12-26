@@ -13,6 +13,8 @@ SKIP = {".git", "temp", "temp_dl", "tmp", "logs", "node_modules", "__pycache__",
 def main():
     changed = 0
     for p in ROOT.rglob("*.html"):
+        if p.relative_to(ROOT).parts[0] in {"dashboard","debate"}:
+            continue  # independently published pages
         if any(part in SKIP for part in p.parts):
             continue
         s = p.read_text(encoding="utf-8", errors="ignore")

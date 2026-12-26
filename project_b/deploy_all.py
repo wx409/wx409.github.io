@@ -128,7 +128,7 @@ STEPS = [
     (ROOT / "project_b" / "build_ammo.py", "内容补给站 ammo.html（脚本/文案/事实卡）", False),
     (ROOT / "project_b" / "build_llms_pages.py", "llms.txt 内容层自动派生（页面标记）", False),
     (ROOT / "tavern" / "_build_songs_compact.py", "小酒馆歌曲索引", False),
-    (ROOT / "project_b" / "build_music_index.py", "音乐数据周报", False),
+    (ROOT / "project_b" / "build_music_index.py", "音乐数据周报", True, ["--core-readonly"]),
     (ROOT / "project_b" / "build_feed.py", "Atom Feed feed.xml", False),
     # 2026-09-13 瘦身 2.0：精简版 7 页（对外主入口）由单一生成器派生，禁止手写数字
     (ROOT / "project_b" / "build_golden_quotes.py", "金句档案 golden_quotes 图层（跨来源，带证据级别）", True),
@@ -510,10 +510,15 @@ def main() -> None:
         sys.exit(1)
 
     # 2. 顺序执行生成脚本（第 4 项为可选附加参数）
+    from cycle_boundary import fingerprint, unchanged
+    baseline = fingerprint(ROOT)
     for step in STEPS:
         script, desc, critical = step[0], step[1], step[2]
         extra = list(step[3]) if len(step) > 3 and isinstance(step[3], (list, tuple)) else []
         sname = Path(script).name
+        if sname in {"build_monthly_page.py", "build_pipeline_views.py"}:
+            print("[OWNER] 独立生成，CORE 不写大屏页面或任务安装脚本:", sname)
+            continue
         if sname in {"audit_git_sync.py","build_ammo.py","build_acoustic_report.py"}:
             print(f"\n[NO-PUSH] 跳过 {sname}（禁止自动 git push）")
             continue
@@ -526,6 +531,7 @@ def main() -> None:
 
     if not run(ROOT/"project_b"/"release_guard.py", "Strict final checks", True):
         sys.exit(2)
+    unchanged(ROOT, baseline)
     # 3. git 提交
     if no_git:
         print("\n[--no-git/--safe-build] 跳过提交。")

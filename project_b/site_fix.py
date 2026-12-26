@@ -187,6 +187,8 @@ def fix_meta(p, t):
         rel = Path(p).resolve().relative_to(ROOT.resolve()).as_posix()
     except Exception:
         rel = Path(p).name
+    if rel.startswith(("dashboard/", "debate/")):
+        return t
     if Path(p).name in legacy.PAGES or rel in legacy.PAGES:
         return t
     h, i = head(t)
@@ -238,7 +240,10 @@ def main():
     ps, bad_meta = pages(), []
     for p in ps:
         try:
-            m = lack(read(p))
+            source = read(p)
+            if p.relative_to(ROOT).parts[0] in {"dashboard", "debate"}:
+                source = re.sub(r"(?i)(name|rel|content)='([^']*)'", r'\1="\2"', source)
+            m = lack(source)
         except UnicodeDecodeError:
             print("跳过(非UTF8):", p)
             continue

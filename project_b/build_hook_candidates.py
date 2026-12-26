@@ -286,7 +286,8 @@ def main() -> int:
                       "dropped": dict(dropped), "by_kind": dict(Counter(r.get("kind") for r in keep))},
            "hooks": keep}
     OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
-    OUT_JSON.write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
+    from cycle_boundary import write_content
+    write_content(OUT_JSON, res)
 
     lines = [f"# 钩子候选（{date.today().isoformat()}）", "",
              f"- 原始候选 {len(cands)}｜入选 {len(keep)}｜丢弃 {dict(dropped)}",

@@ -31,6 +31,8 @@ def artifacts():
         if not p.is_file() or p.suffix.lower() not in EXTS:
             continue
         rel = p.relative_to(SITE).as_posix()
+        if rel.startswith(("dashboard/", "data/qq_index_", "debate/")):
+            continue
         if any(s in rel for s in SKIP) or rel == "project_b/site_url.py":
             continue
         yield p, rel

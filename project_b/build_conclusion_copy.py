@@ -232,7 +232,8 @@ current_issues = [i for i in issues if i["key"] in current_keys]
 current["banned_scan"] = {"banned": list(BANNED), "issues": current_issues}
 
 OUT_JS.parent.mkdir(parents=True, exist_ok=True)
-OUT_JS.write_text(json.dumps(current, ensure_ascii=False, indent=1), encoding="utf-8")
+from cycle_boundary import write_content
+write_content(OUT_JS, current)
 
 L = ["# 结论成品 v1（严格限用 · 语言材料）", "",
      f"> 生成日期 {date.today().isoformat()}｜当前可用结论 {len(current_conclusions)} 条｜与网站 JSON 使用同一许可清单。",

@@ -32,7 +32,7 @@ CUSTOM = {
 def main() -> int:
     changed = 0
     for p in ROOT.glob("*.html"):
-        if p.name in ("404.html",):
+        if p.name in ("404.html","legacy-home.html"):
             continue
         if "vnext" in p.parts:
             continue
