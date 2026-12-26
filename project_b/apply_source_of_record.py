@@ -128,6 +128,9 @@ def main() -> int:
         elif song in four:
             row["corroboration_only"] = True
             n_corr += 1
+    from legacy_nightly_boundary import mark_stage, verify_stage
+    st = mark_stage(st)
+    verify_stage(st)
     (D / "archive_stage_tour.json").write_text(json.dumps(st, ensure_ascii=False, indent=1),
                                               encoding="utf-8")
     print(f"[现场层] 标注主源 {n_open} 行；其余 {n_corr} 行标 corroboration_only")

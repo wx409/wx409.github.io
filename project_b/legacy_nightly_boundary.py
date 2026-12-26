@@ -32,7 +32,7 @@ def _mark(record):
     return record
 
 def _records(doc):
-    for key in ("policy", "summary", "live_vs_studio_pair_stats"):
+    for key in ("policy", "summary", "live_vs_studio_pair_stats", "derived_fix"):
         if isinstance(doc.get(key), dict):
             yield doc[key]
     summary = doc.get("summary") or {}

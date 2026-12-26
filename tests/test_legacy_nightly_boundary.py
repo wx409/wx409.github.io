@@ -38,10 +38,11 @@ class LegacyNightlyBoundaryTests(unittest.TestCase):
         corrected=b.mark_stage(replaced)
         self.assertTrue(b.verify_stage(corrected))
         self.assertFalse(corrected["summary"]["lowest_excluded"]["claimable_current"])
-        writer=ast.parse((ROOT/"project_b/apply_sub_b1_marks.py").read_text("utf-8"))
-        calls=[x.func.id for x in ast.walk(writer) if isinstance(x,ast.Call) and isinstance(x.func,ast.Name)]
-        self.assertIn("mark_stage",calls)
-        self.assertIn("verify_stage",calls)
+        for writer_name in ("apply_sub_b1_marks.py","fix_stage_derived.py","apply_source_of_record.py"):
+            writer=ast.parse((ROOT/"project_b"/writer_name).read_text("utf-8"))
+            calls=[x.func.id for x in ast.walk(writer) if isinstance(x,ast.Call) and isinstance(x.func,ast.Name)]
+            self.assertIn("mark_stage",calls,writer_name)
+            self.assertIn("verify_stage",calls,writer_name)
         self.assertFalse(new["rows"][0]["claimable_current"])
         self.assertEqual(new["album_tour_sync"],old["album_tour_sync"])
         bad=copy.deepcopy(new); del bad["by_song"][0]["versions"][0]["current_source"]

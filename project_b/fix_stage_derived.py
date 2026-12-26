@@ -95,6 +95,9 @@ def main() -> int:
     if args.dry_run:
         print("dry-run，未写盘")
         return 0
+    from legacy_nightly_boundary import mark_stage, verify_stage
+    t = mark_stage(t)
+    verify_stage(t)
     TOUR.write_text(json.dumps(t, ensure_ascii=False, indent=2), encoding="utf-8")
     print("已写回", TOUR.relative_to(ROOT).as_posix())
     return 0
