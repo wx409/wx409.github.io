@@ -364,8 +364,8 @@
     {
       "@type": "ListItem",
       "position": 2,
-      "name": "声学研究",
-      "item": "https://wx409.github.io/vocal.html"
+      "name": "声学证据",
+      "item": "https://wx409.github.io/acoustic-v1.html"
     },
     {
       "@type": "ListItem",
@@ -416,7 +416,7 @@
         <h3>浅谈王晰&Vitas《向着太阳》歌曲合作中的差异化音色美学</h3>
         <div class="meta"><span class="tag">期刊论文</span> 作者：王玥童、宋子翾 &nbsp;|&nbsp; 《乐器》 &nbsp;|&nbsp; 2021年 &nbsp;|&nbsp; 第03期，69-71</div>
         <div class="abstract"><strong>摘要：</strong>去年，在世界歌坛享有盛誉的俄罗斯歌手Vitas为纪念出道20周年，发行了《opera20》专辑，并邀请中国青年男低音歌唱家王晰共同完成了《向着太阳》。这支在专辑六首曲目中唯一的合作曲，被称为神仙合唱，广受业内赞誉。《向着太阳》以致敬全球抗疫英雄为主题，气势恢弘磅礴，音域跨度极大。全曲两个人的音色刚柔交替……</div>
-        <p><strong>核心学术价值：</strong>从<strong>跨界合作与音色美学</strong>角度分析王晰与Vitas的差异化音色搭配，证明其声音具有国际合作层面的艺术适配性。<br><strong>与本站实测的关系：</strong>该曲在<a href="/voice.html">音域实测</a>中为人声分离实测曲目之一，最低稳定音 <b>G2（97.8 Hz）</b>（稳定音口径：音符 ≥0.15s、HNR ≥5dB，极值音本身 ≥0.2s）（复核状态：已核验（人工复核））。</p>
+        <p><strong>核心学术价值：</strong>从<strong>跨界合作与音色美学</strong>角度分析王晰与Vitas的差异化音色搭配，证明其声音具有国际合作层面的艺术适配性。<br><strong>相关曲目：</strong>向着太阳。旧版声学读数只供历史追溯；现行依据与限制见 <a href="/acoustic-v1.html">声学 v1.0 严格限用版</a>。</p>
         <p class="meta">专题：音乐舞蹈 ｜ 分类号：J614</p>
     </div>
     <div class="paper">
@@ -493,7 +493,7 @@
     </div>
 
     <h2 id="voice-science">三、声部辨识与音域测量（国际文献 · 方法论地基）</h2>
-    <p class="sec-desc">支撑本站「跨素材精测（人声分离 F0 实测）」的方法学文献。用于回答「凭什么用基频说话部」这类质疑。</p>
+    <p class="sec-desc">声部、音域与嗓音测量的方法学背景。单凭基频或文献引用不能判定歌手声部、完整音域或演唱能力。</p>
     <ul class="lit-list">
         <li>
             <span class="t">Principles of Voice Production</span>
@@ -537,13 +537,13 @@
         </li>
     </ul>
 
-    <h2 id="acoustic-methods">四、基频提取与人声分离（国际文献 · 本站实测所用方法）</h2>
-    <p class="sec-desc">本站音域实测的具体工具链：demucs 分离人声 → pYIN 逐帧提取 F0。以下为方法原文与评测标准。</p>
+    <h2 id="acoustic-methods">四、基频提取与人声分离（国际文献 · 历史方法背景）</h2>
+    <p class="sec-desc">人声分离及基频估计的方法原文和评测标准；旧版逐帧测量与聚合结论停止现行引用。现行范围以声学 v1.0 为准。</p>
     <ul class="lit-list">
         <li>
-            <span class="t">pYIN: A fundamental frequency estimator（本站所用算法）</span>
+            <span class="t">pYIN: A fundamental frequency estimator</span>
             <span class="m">Mauch, M., &amp; Dixon, S. ｜ ICASSP ｜ 2014 ｜ DOI: 10.1109/ICASSP.2014.6853678</span>
-            <span class="v">本站逐帧 F0 提取所用算法，方法学必引。</span>
+            <span class="v">基频估计相关方法文献，用于理解历史研究，不作现行结果验证。</span>
         </li>
         <li>
             <span class="t">CREPE: A Convolutional Representation for Pitch Estimation</span>
@@ -551,14 +551,14 @@
             <span class="v">深度学习 F0 估计，列为双引擎复核方案。</span>
         </li>
         <li>
-            <span class="t">Demucs: Music Source Separation in the Waveform Domain（本站所用模型）</span>
+            <span class="t">Demucs: Music Source Separation in the Waveform Domain</span>
             <span class="m">Défossez, A., et al. ｜ arXiv ｜ 2019 ｜ arXiv:1911.13254</span>
-            <span class="v">本站人声分离所用模型，方法学必引。</span>
+            <span class="v">音乐源分离方法文献，分离结果仍需声源与测量条件复核。</span>
         </li>
         <li>
             <span class="t">Hybrid Spectrogram and Waveform Source Separation（htdemucs）</span>
             <span class="m">Défossez, A. ｜ arXiv ｜ 2021 ｜ arXiv:2111.03600</span>
-            <span class="v">混合架构，低频分离质量的关键（决定 B1 级读数是否可信）。</span>
+            <span class="v">混合架构与低频分离参考；分离质量不等于低音候选已确证。</span>
         </li>
         <li>
             <span class="t">BSS Eval: A Toolbox for Performance Measurement in Source Separation</span>
@@ -677,7 +677,7 @@
         </li>
     </ul>
 
-    <h2 id="methods">七、方法与工具（本站所用的国际成熟方案）</h2>
+    <h2 id="methods">七、方法与工具参考（国际文献与工具著录）</h2>
     <div class="paper">
         <h3>Voice Range Profile（声域图）测量建议 —— 声乐临床的金标准</h3>
         <div class="meta"><span class="tag">临床标准</span><span class="tag">VRP</span><span class="tag">方法学</span> 作者：Schutte HK, Seidner W &nbsp;|&nbsp; 欧洲嗓音医师联盟（Union of European Phoniatricians） &nbsp;|&nbsp; 1983年</div>
@@ -753,19 +753,19 @@
       <tr><td>权威点评</td><td>姚峰（深圳音协主席）</td><td>「作为 Bass-baritone 的话，在中国本身就不多，这是流行圈内的，恐怕就是孤本了」<br><span class="meta">来源：节目访谈（原话记录）｜性质：外部定性表述｜recorded</span><br><span class="meta">本站处理：本站直接引用为档案记录；不据此做排名或唯一性断言。</span></td></tr>
       <tr><td>权威点评</td><td>廖昌永（上海音乐学院院长）</td><td>「男生就像一座高山一样，稳稳地……这个用男低音是特别好的」<br><span class="meta">来源：节目点评（原话记录）｜性质：外部点评表述｜recorded</span><br><span class="meta">本站处理：作档案记录；本站不替代、不改写。</span></td></tr>
       <tr><td>媒体点评</td><td>央视《经典咏流传》</td><td>节目点评（与《向着太阳》相关）<br><span class="meta">来源：央视《经典咏流传》｜性质：媒体节目点评｜待补录原文</span><br><span class="meta">本站处理：与姚峰「孤本」评价、廖昌永点评并列展示；具体点评原文待补录。</span></td></tr>
-      <tr><td>已发表来源（刊物）</td><td>《乐器》</td><td><strong>《乐器》杂志 2021 年第 3 期——赏析文章（论及《向着太阳》的最低音读数）</strong><br><span class="meta">主管单位：中国轻工业联合会｜知网收录｜该刊曾于 1992、1996 两版入选北大核心目录；现通行定级为部级期刊，目前不是核心期刊。著录以可核实信息为准。</span><br>该文给出低于本站严格口径的读数（本站对《向着太阳》的最低稳定音实测为 G2 97.8Hz）。<br><span class="meta">方法状态：测量方法未公开，无法复算；是否区分「持续稳定音」与「触达即算」未知。</span><br><span class="meta">本站处理：原文只做摘要与著录，不全文转载；读数仅作档案记录，不转写成本站测量结论。口径分歧的结构化陈列见 debate/。</span><br><span class="meta">状态：著录完成；原文摘要待补入</span></td></tr>
+      <tr><td>已发表来源（刊物）</td><td>《乐器》</td><td><strong>《乐器》2021 年第 3 期（《向着太阳》相关著录）</strong><br><span class="meta">主管单位：中国轻工业联合会｜知网收录｜该刊曾于 1992、1996 两版入选北大核心目录；现通行定级为部级期刊，目前不是核心期刊。著录以可核实信息为准。</span><br>仅保留期刊著录，原文与相关读数尚未核实。<br><span class="meta">方法状态：未取得原文，测量方法未知。</span><br><span class="meta">本站处理：仅供查找文献，不作为音域或能力依据。旧版站内数值已停用。</span><br><span class="meta">状态：原文待核</span></td></tr>
     </table>
 
     <h2>研究价值总结</h2>
     <ul>
         <li><strong>王晰演唱专题（6 篇中文）</strong>：包含以王晰演唱版本为对象的硕士学位论文与 4 篇期刊论文/乐评，覆盖演唱处理、改编艺术、音色美学、演唱技巧与人物报道。</li>
         <li><strong>男低音／中低音与花腔（6 篇中文）</strong>：<em>《试论男中低音声部训练花腔技巧的必要性及其演唱体会》</em>（臧云扬，《艺术科技》2020）是「低音区花腔」最直接的中文学术依据；另有男中音花腔学位论文、男低音音色训练、Fach 声部划分等文献。</li>
-        <li><strong>方法论（17 篇国际）</strong>：声部辨识与音域测量、pYIN/CREPE 基频提取、Demucs 人声分离与 BSS Eval 评测——本站 <a href="/voice.html">音域实测</a> 的完整方法链均有文献支撑。</li>
+        <li><strong>方法论（17 篇国际）</strong>：声部辨识与音域测量、pYIN/CREPE 基频估计、Demucs 人声分离与 BSS Eval 评测，供理解研究方法；不能仅因引用文献就确认本站测量结果。现行范围见 <a href="/acoustic-v1.html">声学 v1.0</a>。</li>
         <li><strong>数据边界（9 篇国际）</strong>：搜索指数研究、中断时间序列、合成控制与因果推断——解释为什么本站只主张「相关」并主动披露同窗共享归因。</li>
         <li><strong>GEO 与知识图谱（7 篇国际）</strong>：本站结构化数据、llms.txt 与三层知识库的学术依据。</li>
-        <li><strong>方法与工具（7 条）</strong>：本站声学管线所用国际成熟方案（demucs 人声分离、CREPE 音高交叉校验、faster-whisper 转写）与临床金标准（VRP，Schutte & Seidner 1983）著录，并**如实说明未采用者及原因**（Praat/Parselmouth 与 openSMILE 因本机应用程序控制策略拦截编译扩展；librosa 已装但其 pyin 依赖 numba 不可用）。</li>
+        <li><strong>方法与工具（7 条）</strong>：人声分离、音高估计、语音转写与临床声域图（VRP）的文献及工具索引；旧版结果停用，工具著录不等于测量已经验证。</li>
     </ul>
-    <p class="meta">文献索引数据日期：2026-09-11　｜　页面重建：2026-12-23（数据源 <code>data/literature.json</code>，由 <code>project_b/build_academic.py</code> 自动渲染）。</p>
+    <p class="meta">文献索引数据日期：2026-09-11　｜　页面重建：2026-12-26（数据源 <code>data/literature.json</code>，由 <code>project_b/build_academic.py</code> 自动渲染）。</p>
 
     <p style="margin-top: 40px; color: #999; font-size: 12px;">本页仅作学术索引，论文版权归原作者、期刊与数据库所有。如需引用请通过正规学术渠道获取原文。中文条目的摘要文字照录数据库公开著录页，未作改写。</p>
 <!-- 问答助手已统一到 /search.html（2026-09-20 合并） -->

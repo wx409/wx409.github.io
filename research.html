@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>王晰研究文献与数据证据 | 外部研究 + 本站实测</title>
-<meta name="description" content="王晰研究索引：53 条可核验文献（7 板块，附 CNKI/DOI 著录）、72 首录音室声学实测、口径登记表与逐句语料；面向论文、媒体与 AI 引用，所有数字可回查来源、方法与版本。覆盖声学、文本、指数三条证据链，支持按主题、场次与歌曲检索（数据截至 2026-11）。">
-<meta name="keywords" content="王晰,学术研究,文献,声学实测,数据证据,口径">
+<title>王晰研究文献与数据证据 | 文献与语料索引</title>
+<meta name="description" content="王晰研究索引汇集演唱研究、访谈与巡演语料，列出中文文献及国际研究的出处、口径与局限。本站声学 v1.0 仅收录两项短时音高候选，不能据此确定音域或演唱能力。旧版测量与外部刊物分列为历史档案。研究页面区分文献著录、第三方评价、本人访谈和编辑解读；读者可查作品、演出、语料和方法说明。引用前请核对材料的出处、版本、证据强度、适用范围及原始语境。">
+<meta name="keywords" content="王晰,学术研究,文献,声学证据边界,数据证据,口径">
 <link rel="canonical" href="https://wx409.github.io/research.html">
 <meta property="og:title" content="王晰研究文献与数据证据">
-<meta property="og:description" content="王晰研究索引：53 条可核验文献（7 板块，附 CNKI/DOI 著录）、72 首录音室声学实测、口径登记表与逐句语料；面向论文、媒体与 AI 引用，所有数字可回查来源、方法与版本。覆盖声学、文本、指数三条证据链，支持按主题、场次与歌曲检索（数据截至 2026-11）。">
+<meta property="og:description" content="王晰研究索引汇集演唱研究、访谈与巡演语料，列出中文文献及国际研究的出处、口径与局限。本站声学 v1.0 仅收录两项短时音高候选，不能据此确定音域或演唱能力。旧版测量与外部刊物分列为历史档案。研究页面区分文献著录、第三方评价、本人访谈和编辑解读；读者可查作品、演出、语料和方法说明。引用前请核对材料的出处、版本、证据强度、适用范围及原始语境。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://wx409.github.io/research.html">
 <meta property="og:site_name" content="王晰 GEO 数字档案站">
@@ -40,18 +40,18 @@
     },
     {
       "@type": "Question",
-      "name": "《乐器》杂志说的最低音和本站不一样，以哪个为准？",
+      "name": "能从《乐器》题录确定《向着太阳》的最低音吗？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "两个数字口径不同：本站严格口径只认持续稳定音（《向着太阳》为 G2 97.8Hz），出版物读数的测量方法未公开，可能采用「触达即算」标准。本站不二选一，而是把分歧按口径结构化展示，外部读数只作档案记录。"
+        "text": "不能。原文尚未核到，方法未知。旧版站内读数已停用。"
       }
     },
     {
       "@type": "Question",
-      "name": "本站的数据证据可以复算吗？",
+      "name": "当前声学数据支持什么结论？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "可以。逐帧 F0 以 CSV 落盘，方法与参数（demucs + 自研 YIN + 稳健过滤门槛）在声音数据页公开，机读指标在 data/ 下以 JSON 发布。"
+        "text": "声学 v1.0 仅收录两项短时音高候选，不能据此认定最低音、最高音、完整音域或演唱能力。"
       }
     }
   ]
@@ -110,8 +110,8 @@ font-size:13px;color:#666;line-height:2}
     {
       "@type": "ListItem",
       "position": 2,
-      "name": "声学研究",
-      "item": "https://wx409.github.io/vocal.html"
+      "name": "声学证据",
+      "item": "https://wx409.github.io/acoustic-v1.html"
     },
     {
       "@type": "ListItem",
@@ -124,7 +124,6 @@ font-size:13px;color:#666;line-height:2}
 </script>
 </head>
 <body>
-<div id="acoustic-review-20261220" style="margin:12px 0;padding:12px 16px;border:1px solid #d9a441;background:#fff8e6;color:#5a3b00;line-height:1.7"><b>⚠️ 声学数据复核（2026-12-20）</b>：旧版 YIN 管线的录音室低音/高音极值及跨度/稳定性/颤音等聚合指标已<b>暂停现行引用</b>；现行仅保留《王晰声学数据可用版 v1.0（严格限用版）》的两项短时音高候选及其完整限定语（不列为稳定音、不确认最低/最高音或现场音域极值）。复核记录：<a href="data/acoustic_review_20261220.json">data/acoustic_review_20261220.json</a>；现行入口：<a href="acoustic-v1.html">acoustic-v1.html</a>。</div>
 <!-- NAV_START -->
 <style id="nav-a11y-style">.nav a{display:inline-flex;align-items:center;min-height:24px;padding:1px 2px;box-sizing:border-box}</style>
 <div class="nav">
@@ -138,18 +137,13 @@ font-size:13px;color:#666;line-height:2}
 </div>
 <!-- NAV_END -->
 <div class="wrap">
+<div class="warn" id="acoustic-review-20261220"><strong>现行声学证据边界：</strong>旧版声学测量停止现行引用。<a href="/acoustic-v1.html">声学 v1.0 严格限用版</a> 仅收录两项短时音高候选，不能据此认定音域极值或演唱能力。<a href="/data/acoustic_review_20261220.json">复核记录</a>。</div>
 <h1>外部研究 + 数据证据</h1>
 <!-- CLAIM-CONSTRAINTS:START -->
 <section class="claim-boundary" data-constraint-ids="CONSTRAINT-STATS-INFERENCE-001,CONSTRAINT-CAUSALITY-001" style="max-width:1100px;margin:18px auto;padding:12px 16px;border-left:4px solid #a31832;background:#faf7f2;color:#2f2a24;font-size:12.5px;line-height:1.75;box-sizing:border-box"><div style="font-weight:700;color:#5a1a24;margin-bottom:4px">证据边界</div><ul style="margin:0;padding-left:18px"><li data-constraint-id="CONSTRAINT-STATS-INFERENCE-001"><strong>统计不显著的解释边界</strong>：不显著只表示当前样本不足以拒绝原假设，不等于两组完全相同，也不等同于通过等效性检验。</li><li data-constraint-id="CONSTRAINT-CAUSALITY-001"><strong>相关不等于因果</strong>：相关不等于因果；可能存在混杂因素、反向因果或其他解释，不能仅凭相关性直接推出因果。</li></ul><div style="font-size:11.5px;color:#5f5f5f;margin-top:4px">约束 ID：CONSTRAINT-STATS-INFERENCE-001,CONSTRAINT-CAUSALITY-001 · 详见 <a href="/policy.html" style="color:#8a1c2d;text-decoration:underline">引用与数据政策</a></div></section>
 <!-- CLAIM-CONSTRAINTS:END -->
-
-
-
-<p class="sub">53 条可核验文献（7 个板块）｜ 72 首声学实测 ｜ 更新 2026-12-24</p>
-
-<div class="answer"><strong>一句话回答：</strong>本站把「外部怎么说」与「本站测到什么」分开放：
-外部研究 53 条按板块著录（中文附 CNKI/万方著录、国际附 DOI/arXiv）；
-本站数据证据为 72 首录音室曲目 + 43 首跨素材精测 + 32 个舞台素材的统一管线实测。</div>
+<p class="sub">53 条文献（7 个板块）｜ 更新 2026-12-26</p>
+<div class="answer"><strong>如何使用这份索引？</strong>查演唱研究，可从题录找到论文；查王晰自己的说法，可按巡次、城市和节目定位语料。讨论音高时，请先读 <a href="/acoustic-v1.html">声学 v1.0</a>。现行记录只有两项短时音高候选，不足以确定音域或演唱能力。</div>
 
 <h2>一、外部文献（53 条）</h2>
 <table>
@@ -157,10 +151,10 @@ font-size:13px;color:#666;line-height:2}
 <tr><td>一、王晰演唱专题研究（中文 · CNKI／万方）</td><td class="n">7</td><td class="src"></td></tr>
 <tr><td>二、男低音／中低音声部与花腔技法（中文 · CNKI／万方／维普）</td><td class="n">6</td><td class="src"></td></tr>
 <tr><td>三、声部辨识与音域测量（国际文献 · 方法论地基）</td><td class="n">8</td><td class="src"></td></tr>
-<tr><td>四、基频提取与人声分离（国际文献 · 本站实测所用方法）</td><td class="n">9</td><td class="src"></td></tr>
+<tr><td>四、基频提取与人声分离（国际文献 · 历史方法背景）</td><td class="n">9</td><td class="src"></td></tr>
 <tr><td>五、数字传播与因果识别（国际文献 · 数据结论的边界）</td><td class="n">9</td><td class="src"></td></tr>
 <tr><td>六、生成式引擎优化（GEO）与结构化数据（国际文献 · 本站工程依据）</td><td class="n">7</td><td class="src"></td></tr>
-<tr><td>七、方法与工具（本站所用的国际成熟方案）</td><td class="n">7</td><td class="src">本站声学测量**不是从零自研**：人声分离、音高估计、语音转写三环均采用国际上被广泛验证的开源方案；仅在无可用库的一环（低音区逐帧 F0 的鲁棒过滤）自研并公开方法。以下逐项著录，并如实说明**未采用**者及原因。</td></tr>
+<tr><td>七、方法与工具参考（国际文献与工具著录）</td><td class="n">7</td><td class="src">方法文献仅用于理解历史研究背景，包括人声分离、音高估计和语音转写。旧版逐帧测量与聚合能力结论已停止现行引用，现行依据与限制见声学 v1.0；文献著录不等于本站已完成验证。</td></tr>
 </table>
 <p class="src">完整清单与著录信息见 <a href="/academic.html">学术研究（完整档案）</a>；
 数据源 <a href="/data/literature.json">data/literature.json</a>。</p>
@@ -171,21 +165,17 @@ font-size:13px;color:#666;line-height:2}
 <tr><td class="n">权威点评</td><td>姚峰（深圳音协主席）</td><td>「作为 Bass-baritone 的话，在中国本身就不多，这是流行圈内的，恐怕就是孤本了」<br><span class="src">来源：节目访谈（原话记录）｜性质：外部定性表述｜recorded</span><br><span class="src">本站处理：本站直接引用为档案记录；不据此做排名或唯一性断言。</span></td></tr>
 <tr><td class="n">权威点评</td><td>廖昌永（上海音乐学院院长）</td><td>「男生就像一座高山一样，稳稳地……这个用男低音是特别好的」<br><span class="src">来源：节目点评（原话记录）｜性质：外部点评表述｜recorded</span><br><span class="src">本站处理：作档案记录；本站不替代、不改写。</span></td></tr>
 <tr><td class="n">媒体点评</td><td>央视《经典咏流传》</td><td>节目点评（与《向着太阳》相关）<br><span class="src">来源：央视《经典咏流传》｜性质：媒体节目点评｜待补录原文</span><br><span class="src">本站处理：与姚峰「孤本」评价、廖昌永点评并列展示；具体点评原文待补录。</span></td></tr>
-<tr><td class="n">已发表来源（刊物）</td><td>《乐器》</td><td><strong>《乐器》杂志 2021 年第 3 期——赏析文章（论及《向着太阳》的最低音读数）</strong><br><span class="src">主管单位：中国轻工业联合会｜知网收录｜该刊曾于 1992、1996 两版入选北大核心目录；现通行定级为部级期刊，目前不是核心期刊。著录以可核实信息为准。</span><br>该文给出低于本站严格口径的读数（本站对《向着太阳》的最低稳定音实测为 G2 97.8Hz）。<br><span class="src">方法状态：测量方法未公开，无法复算；是否区分「持续稳定音」与「触达即算」未知。</span><br><span class="src">本站处理：原文只做摘要与著录，不全文转载；读数仅作档案记录，不转写成本站测量结论。口径分歧的结构化陈列见 debate/。</span><br><span class="src">状态：著录完成；原文摘要待补入</span></td></tr>
+<tr><td class="n">已发表来源（刊物）</td><td>《乐器》</td><td><strong>《乐器》2021 年第 3 期（《向着太阳》相关著录）</strong><br><span class="src">主管单位：中国轻工业联合会｜知网收录｜该刊曾于 1992、1996 两版入选北大核心目录；现通行定级为部级期刊，目前不是核心期刊。著录以可核实信息为准。</span><br>仅保留期刊著录，原文与相关读数尚未核实。<br><span class="src">方法状态：未取得原文，测量方法未知。</span><br><span class="src">本站处理：仅供查找文献，不作为音域或能力依据。旧版站内数值已停用。</span><br><span class="src">状态：原文待核</span></td></tr>
 </table>
 <p class="src">纪律：本表为<strong>外部表述的档案记录</strong>，与本站测量结论分开引用；方法未公开的读数一律标注，不转写成本站结论。</p>
-<p class="warn"><strong>外部媒体的更低读数（档案记录，非本站测量结论）：</strong>
-《乐器》杂志 2021 年第 3 期曾刊出对《向着太阳》最低音的赏析读数，低于本站严格口径的 G2（97.8Hz）。
-两者依据不同标准——持续稳定音 vs 触达即算。外部出版物读数的方法不透明，本站仅作档案记录并标注来源，
-不转写成本站测量结论。完整的口径分歧陈列见 <a href="/debate/xiangzhe-taiyang-lowest.html">争议案例（实验区）</a>。</p>
+<p class="warn">《向着太阳》的最低音能从一条期刊题录中确定吗？本站尚未取得《乐器》原文，测量方法未知。旧版站内读数也已停用。<a href="/debate/xiangzhe-taiyang-lowest.html">查看证据边界</a>。</p>
 
 <h2>三、本站数据证据</h2>
 <p class="warn"><strong>历史统计边界：</strong>下方“历史统计对照”仅指旧版最低稳定音测量下的历史分布比较，<strong>非现行声学能力依据</strong>，不用于能力排名；不显著不等于两组完全相同，<strong>未进行等效性检验</strong>。历史数字与版本/勘误见 <a href="/why.html#historical-statistics">why.html 历史统计档案</a>、<a href="/data/statistical_claims.json">statistical_claims.json</a>、<a href="/data/statistical_value_history.json">版本历史</a>、<a href="/data/statistical_errata.json">勘误</a>；现行声学只读 <a href="/acoustic-v1.html">v1.0 严格限用版</a>。</p>
 <ul>
 <li><a href="/acoustic-v1.html">声音数据（v1.0 严格限用版）</a>：仅两项短时音高候选与完整边界；旧声学读数已停止现行引用。</li>
-<li><a href="/works.html">作品页</a>：72 首曲目逐曲稳定音/跨度/稳定性/颤音。</li>
-<li><a href="/live.html">现场页</a>：三层实测与同曲对照。</li>
-<li>机读数据：<a href="/data/archive_vocal_albums.json">archive_vocal_albums.json</a>、
+<li><a href="/works.html">作品</a>与<a href="/live.html">演出</a>：按作品和场次查找记录。</li>
+<li>旧版机读档案（仅供追溯，不作现行引用）：<a href="/data/archive_vocal_albums.json">archive_vocal_albums.json</a>、
 <a href="/data/archive_vocal.json">archive_vocal.json</a>、
 <a href="/data/archive_stage.json">archive_stage.json</a>、
 <a href="/data/archive_context_compare.json">archive_context_compare.json</a>。</li>
@@ -269,7 +259,7 @@ jieba 分词 + 规则筛选做主题标注；情感为<strong>词表命中</stro
 <strong>为什么留台账</strong>：链接是最易失的资产（平台可能下架），本地留存才可随时重下与核验。</p>
 <p class="src"><strong>引用纪律</strong>：本表为<strong>机器转写、未做人工校对</strong> ——
 错字保留原样，<strong>直接引用前必须核对原声</strong>；音视频不入库、不公开分发。</p>
-
+<h2>演唱风格量化（可复算的两个特征）</h2><p class="sub">这两个不是形容，是<b>可测量的行为</b> —— 由听感提出、经实测验证，随数据自动更新。共 <b>107 首</b>曲目。</p><h3>一、「打两份工」—— 极端音区快速交替</h3><p class="src">定义：<b>高音后马上接低音、低音后马上升高</b> —— 相邻音符音高差 ≥12 半音且间隔 ≤0.5 秒记一次，除以时长得<b>次/分钟</b>。<b>不是全曲跨度。</b></p><p class="src">全体中位 <b>0.0</b> ／ 最高 <b>5.22</b> 次/分钟。已过<b>人声验证 81</b> 首 ／ <b>不可用（不出数字）26</b> 首。下表为前列曲目：</p><p class="src">★ <b>本指标要求跳进的两端都是人声</b> —— 在混音上取音高会把乐器的高音算成"他的高音跳"；故对每个音符核验"分离人声轨在该时刻是否有能量"，两端都有人声才计数。人声轨整体不可用或未对齐的曲目，<b>标为不可用、不出数字</b>（宁缺勿错）。</p><table><tr><th>曲目</th><th>次/分钟</th><th>次数</th></tr><tr><td>歌颂</td><td class="n">5.22</td><td class="n">18</td></tr><tr><td>美丽的草原我的家 (Live)</td><td class="n">4.66</td><td class="n">17</td></tr><tr><td>她真漂亮</td><td class="n">4.11</td><td class="n">19</td></tr><tr><td>渡荆门送别 (Live)</td><td class="n">2.63</td><td class="n">10</td></tr><tr><td>雾里 (2023中央广播电视总台网络春晚现场)</td><td class="n">2.61</td><td class="n">12</td></tr><tr><td>大江东去</td><td class="n">1.92</td><td class="n">7</td></tr><tr><td>知晓</td><td class="n">1.6</td><td class="n">7</td></tr><tr><td>望阙台 (Live)</td><td class="n">1.55</td><td class="n">6</td></tr></table><p class="src">⚠️ 本指标<b>只用于从百余首里挑候选</b>，最终判定须人耳 —— 经用户听辨，指标排序与"真正的过山车"并不完全一致；区分二者的是音色、声区与咬字的转换，不是音高差。</p><h3>二、「低的要高唱」—— 低音反而很亮</h3><p class="src">人耳判断"低不低"主要依据<b>频谱重心</b>而非基频。在<b>原始混音</b>上分别测低音区（50–110Hz）与中音区（150–350Hz）的频谱质心，取比值。</p><p class="src"><b>常态参照</b>：男低音唱 95Hz 时能量绝大多数压在基频，低音区质心应<b>显著低于</b>中音区（比值远小于 1）。<br><b>实测</b>：全体中位 <b>0.996</b>（最高 1.268）—— <b>他没有暗下来。</b></p><table><tr><th>曲目</th><th>比值</th><th>低音区质心Hz</th><th>中音区质心Hz</th></tr><tr><td>谁</td><td class="n">1.268</td><td class="n">1038.5</td><td class="n">819.0</td></tr><tr><td>悬念</td><td class="n">1.265</td><td class="n">385.1</td><td class="n">304.4</td></tr><tr><td>好好说再见</td><td class="n">1.244</td><td class="n">558.0</td><td class="n">448.6</td></tr><tr><td>凄美地</td><td class="n">1.195</td><td class="n">903.3</td><td class="n">755.7</td></tr><tr><td>重来</td><td class="n">1.15</td><td class="n">1018.2</td><td class="n">885.1</td></tr><tr><td>偏执</td><td class="n">1.137</td><td class="n">569.9</td><td class="n">501.3</td></tr><tr><td>带着一颗好心去流浪</td><td class="n">1.127</td><td class="n">377.2</td><td class="n">334.7</td></tr><tr><td>月光</td><td class="n">1.126</td><td class="n">2341.5</td><td class="n">2079.6</td></tr></table><p class="src">对照试验：改用分离人声测亦同向，且混音口径更保守 —— 排除了"是分离算法副作用"这一解释。机读：<a href="/data/archive_style.json">archive_style.json</a>。</p>
 
 <h2>五、口径登记表（引用数字前必查）</h2>
 <p>全站每个计数有唯一口径与来源，登记在 <a href="/data/calibers.md">data/calibers.md</a>（机读版
@@ -277,13 +267,13 @@ jieba 分词 + 规则筛选做主题标注；情感为<strong>词表命中</stro
 <strong>不同范围的数字不是矛盾，混用才是错误。</strong></p>
 <table>
 <tr><th>指标</th><th>数值</th><th>口径说明</th><th>数据源</th></tr>
-<tr><th>历史统计对照（仅历史存档，非现行能力依据）</th><td class="n"><strong>历史分布比较不显著（p_all=0.8461、p_solo=0.8898）；不显著≠完全相同，未作等效性检验，不用于现行能力结论</strong></td><td>旧版最低稳定音测量下专辑层 vs 他人主导舞台 32 个素材历史记录；旧声学读数已停止现行引用</td><td class="src">data/statistical_claims.json；why.html#historical-statistics</td></tr>
+<tr><th>历史统计对照（仅历史存档，非现行能力依据）</th><td class="n"><strong>历史分布比较不显著（p_all=0.8461、p_solo=0.8898）；不显著≠完全相同，未作等效性检验，不用于现行能力结论</strong></td><td>旧版最低稳定音测量下的分布比较：录音室组 n=243，他人主导组 n=33；旧声学读数已停止现行引用</td><td class="src">data/statistical_claims.json；why.html#historical-statistics</td></tr>
 <tr><th>巡演规模</th><td class="n"><strong>59 场（全站 66 场）/ 22 城</strong></td><td>六轮个人巡回音乐会；全站含签唱会等非巡演场次</td><td class="src">data/calibers.md</td></tr>
-<tr><th>指数覆盖</th><td class="n"><strong>1389 天</strong></td><td>追踪曲目池日均指数（每日最终指数）</td><td class="src">data/calibers.md</td></tr>
-<tr><th>知识库规模</th><td class="n"><strong>1524 实体 / 1213 原子事实 / 2099 关系</strong></td><td>机器可读三层，每条事实带来源</td><td class="src">data/kb/manifest.json</td></tr>
+<tr><th>指数覆盖</th><td class="n"><strong>1391 天</strong></td><td>追踪曲目池日均指数（每日最终指数）</td><td class="src">data/calibers.md</td></tr>
+<tr><th>知识库规模</th><td class="n"><strong>1707 实体 / 1742 原子事实 / 2381 关系</strong></td><td>机器可读三层，每条事实带来源</td><td class="src">data/kb/manifest.json</td></tr>
 </table>
 
-<p class="src">局限性声明：本站音域数据基于已获取的录音室与现场素材，受素材音质限制；触达音与低音带读数不作能力依据；外部来源读数口径未核实，仅作档案记录。结构化的第三方表述（论坛/粉丝扒谱/媒体宣发）一律标注来源与性质，不转写成本站测量结论。</p>
+<p class="src">证据边界：旧版录音室及现场声学记录仅供追溯。现行声学以 <a href="/acoustic-v1.html">v1.0 严格限用版</a> 为唯一入口；不依据旧音高读数、外部未核方法或短时候选做能力排名和音域极值判断。第三方评价注明出处与性质。</p>
 
 </div>
 <!-- FOOTER_NAV_START -->

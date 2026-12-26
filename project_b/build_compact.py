@@ -33,7 +33,7 @@ from datetime import datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "project_b"))
-from stat_ref import p_all as _stats_pa, p_solo as _stats_ps, boundary as _stats_boundary
+from stat_ref import p_all as _stats_pa, p_solo as _stats_ps, boundary as _stats_boundary, load_claim as _stats_claim
 
 from build_nav import render_nav, render_footer  # noqa: E402  导航单一事实源
 from lib.city_names import norm_city as _norm_city  # noqa: E402  城市名唯一实现
@@ -420,7 +420,7 @@ def page(fn, title, desc, kw, ogtitle, blocks, ld):
 
 
 # ---------------------------------------------------------------- 公共区块
-def citable_table():
+def citable_table(historical_only=False):
     """可引用统计表（稳定音口径；触达音/低音带读数不进此表）。"""
     rows = [
         ("最低稳定音", f"{N_LOW_NOTE} {N_LOW_HZ}Hz", f"录音室曲目《{N_LOW_SONG}》（低于男低音标志音 Low C＝C2 65.4Hz）",
@@ -433,7 +433,7 @@ def citable_table():
         ("音符密度中位", f"{num(N_DENS,2)}/秒", "每秒可辨识音符数（演唱密度）", "data/archive_vocal_albums.json"),
         ("历史统计对照（仅历史存档，非现行能力依据）",
          f"历史分布比较不显著（p_all={_stats_pa()}、p_solo={_stats_ps()}）；不显著≠完全相同，未作等效性检验，不用于现行能力结论",
-         f"旧版最低稳定音测量下专辑层 vs 他人主导舞台 {STAGE_N} 个素材历史记录；旧声学读数已停止现行引用",
+         f"旧版最低稳定音测量下的分布比较：录音室组 n={_stats_claim()['groups']['A_self']['n']}，他人主导组 n={_stats_claim()['groups']['B_other']['n']}；旧声学读数已停止现行引用",
          "data/statistical_claims.json；why.html#historical-statistics"),
         ("巡演规模", f"{SHOWS_TOUR} 场（全站 {SHOWS_ALL} 场）/ {N_CITY} 城",
          "六轮个人巡回音乐会；全站含签唱会等非巡演场次", "data/calibers.md"),
@@ -441,6 +441,8 @@ def citable_table():
         ("知识库规模", f"{N_ENT} 实体 / {N_FACTS} 原子事实 / {N_REL} 关系", "机器可读三层，每条事实带来源",
          "data/kb/manifest.json"),
     ]
+    if historical_only:
+        rows = [row for row in rows if row[0].startswith(("历史统计对照", "巡演规模", "指数覆盖", "知识库规模"))]
     tr = "\n".join(
         f'<tr><th>{esc(k)}</th><td class="n"><strong>{esc(v)}</strong></td><td>{esc(n)}</td>'
         f'<td class="src">{esc(s)}</td></tr>' for k, v, n, s in rows)
@@ -1610,12 +1612,11 @@ def build_research():
         f'<td class="src">{esc(s.get("note") or "")}</td></tr>' for s in secs)
     lit_table = ('<table>\n<tr><th>板块</th><th>条目数</th><th>说明</th></tr>\n' + lrows + "\n</table>")
 
-    blocks = f"""<h1>外部研究 + 数据证据</h1>
-<p class="sub">{N_LIT} 条可核验文献（{N_LIT_SEC} 个板块）｜ {N_ALBUM_SONGS} 首声学实测 ｜ 更新 {UPDATED}</p>
-
-<div class="answer"><strong>一句话回答：</strong>本站把「外部怎么说」与「本站测到什么」分开放：
-外部研究 {N_LIT} 条按板块著录（中文附 CNKI/万方著录、国际附 DOI/arXiv）；
-本站数据证据为 {N_ALBUM_SONGS} 首录音室曲目 + {N_VOCAL} 首跨素材精测 + {STAGE_N} 个舞台素材的统一管线实测。</div>
+    lit_table = lit_table.replace("本站实测所用方法", "历史方法背景")
+    blocks = f"""<div class="warn" id="acoustic-review-20261220"><strong>现行声学证据边界：</strong>旧版声学测量停止现行引用。<a href="/acoustic-v1.html">声学 v1.0 严格限用版</a> 仅收录两项短时音高候选，不能据此认定音域极值或演唱能力。<a href="/data/acoustic_review_20261220.json">复核记录</a>。</div>
+<h1>外部研究 + 数据证据</h1>
+<p class="sub">{N_LIT} 条文献（{N_LIT_SEC} 个板块）｜ 更新 {UPDATED}</p>
+<div class="answer"><strong>如何使用这份索引？</strong>查演唱研究，可从题录找到论文；查王晰自己的说法，可按巡次、城市和节目定位语料。讨论音高时，请先读 <a href="/acoustic-v1.html">声学 v1.0</a>。现行记录只有两项短时音高候选，不足以确定音域或演唱能力。</div>
 
 <h2>一、外部文献（{N_LIT} 条）</h2>
 {lit_table}
@@ -1624,18 +1625,14 @@ def build_research():
 
 <h2>二、权威点评与已发表来源</h2>
 {_authority_block()}
-<p class="warn"><strong>外部媒体的更低读数（档案记录，非本站测量结论）：</strong>
-《乐器》杂志 2021 年第 3 期曾刊出对《向着太阳》最低音的赏析读数，低于本站严格口径的 G2（97.8Hz）。
-两者依据不同标准——持续稳定音 vs 触达即算。外部出版物读数的方法不透明，本站仅作档案记录并标注来源，
-不转写成本站测量结论。完整的口径分歧陈列见 <a href="/debate/xiangzhe-taiyang-lowest.html">争议案例（实验区）</a>。</p>
+<p class="warn">《向着太阳》的最低音能从一条期刊题录中确定吗？本站尚未取得《乐器》原文，测量方法未知。旧版站内读数也已停用。<a href="/debate/xiangzhe-taiyang-lowest.html">查看证据边界</a>。</p>
 
 <h2>三、本站数据证据</h2>
 <p class="warn"><strong>历史统计边界：</strong>下方“历史统计对照”仅指旧版最低稳定音测量下的历史分布比较，<strong>非现行声学能力依据</strong>，不用于能力排名；不显著不等于两组完全相同，<strong>未进行等效性检验</strong>。历史数字与版本/勘误见 <a href="/why.html#historical-statistics">why.html 历史统计档案</a>、<a href="/data/statistical_claims.json">statistical_claims.json</a>、<a href="/data/statistical_value_history.json">版本历史</a>、<a href="/data/statistical_errata.json">勘误</a>；现行声学只读 <a href="/acoustic-v1.html">v1.0 严格限用版</a>。</p>
 <ul>
 <li><a href="/acoustic-v1.html">声音数据（v1.0 严格限用版）</a>：仅两项短时音高候选与完整边界；旧声学读数已停止现行引用。</li>
-<li><a href="/works.html">作品页</a>：{N_ALBUM_SONGS} 首曲目逐曲稳定音/跨度/稳定性/颤音。</li>
-<li><a href="/live.html">现场页</a>：三层实测与同曲对照。</li>
-<li>机读数据：<a href="/data/archive_vocal_albums.json">archive_vocal_albums.json</a>、
+<li><a href="/works.html">作品</a>与<a href="/live.html">演出</a>：按作品和场次查找记录。</li>
+<li>旧版机读档案（仅供追溯，不作现行引用）：<a href="/data/archive_vocal_albums.json">archive_vocal_albums.json</a>、
 <a href="/data/archive_vocal.json">archive_vocal.json</a>、
 <a href="/data/archive_stage.json">archive_stage.json</a>、
 <a href="/data/archive_context_compare.json">archive_context_compare.json</a>。</li>
@@ -1650,9 +1647,9 @@ def build_research():
 <p>全站每个计数有唯一口径与来源，登记在 <a href="/data/calibers.md">data/calibers.md</a>（机读版
 <a href="/data/calibers.json">calibers.json</a>），当前 {len(CAL)} 项。
 <strong>不同范围的数字不是矛盾，混用才是错误。</strong></p>
-{citable_table()}
+{citable_table(historical_only=True)}
 
-{source_caveat()}
+<p class="src">证据边界：旧版录音室及现场声学记录仅供追溯。现行声学以 <a href="/acoustic-v1.html">v1.0 严格限用版</a> 为唯一入口；不依据旧音高读数、外部未核方法或短时候选做能力排名和音域极值判断。第三方评价注明出处与性质。</p>
 """
     ld = jsonld(
         {"@context": "https://schema.org", "@type": "CollectionPage",
@@ -1663,20 +1660,15 @@ def build_research():
             ("有研究王晰演唱的学术文献吗？",
              f"有。本站文献库收录 {N_LIT} 条可核验条目，其中「王晰演唱专题研究」板块含以王晰演唱版本为对象的"
              f"硕士学位论文等中文文献，附 CNKI/万方著录；国际条目附 DOI/arXiv。"),
-            ("《乐器》杂志说的最低音和本站不一样，以哪个为准？",
-             "两个数字口径不同：本站严格口径只认持续稳定音（《向着太阳》为 G2 97.8Hz），"
-             "出版物读数的测量方法未公开，可能采用「触达即算」标准。本站不二选一，"
-             "而是把分歧按口径结构化展示，外部读数只作档案记录。"),
-            ("本站的数据证据可以复算吗？",
-             "可以。逐帧 F0 以 CSV 落盘，方法与参数（demucs + 自研 YIN + 稳健过滤门槛）在声音数据页公开，"
-             "机读指标在 data/ 下以 JSON 发布。"),
+            ("能从《乐器》题录确定《向着太阳》的最低音吗？",
+             "不能。原文尚未核到，方法未知。旧版站内读数已停用。"),
+            ("当前声学数据支持什么结论？",
+             "声学 v1.0 仅收录两项短时音高候选，不能据此认定最低音、最高音、完整音域或演唱能力。"),
         ]))
     return page("research.html",
-                "王晰研究文献与数据证据 | 外部研究 + 本站实测",
-                f"王晰研究索引：{N_LIT} 条可核验文献（{N_LIT_SEC} 板块，附 CNKI/DOI 著录）、{N_ALBUM_SONGS} 首录音室声学实测、"
-                f"口径登记表与逐句语料；面向论文、媒体与 AI 引用，所有数字可回查来源、方法与版本。"
-                f"覆盖声学、文本、指数三条证据链，支持按主题、场次与歌曲检索（数据截至 2026-11）。",
-                "王晰,学术研究,文献,声学实测,数据证据,口径",
+                "王晰研究文献与数据证据 | 文献与语料索引",
+                "王晰研究索引汇集演唱研究、访谈与巡演语料，列出中文文献及国际研究的出处、口径与局限。本站声学 v1.0 仅收录两项短时音高候选，不能据此确定音域或演唱能力。旧版测量与外部刊物分列为历史档案。研究页面区分文献著录、第三方评价、本人访谈和编辑解读；读者可查作品、演出、语料和方法说明。引用前请核对材料的出处、版本、证据强度、适用范围及原始语境。",
+                "王晰,学术研究,文献,声学证据边界,数据证据,口径",
                 "王晰研究文献与数据证据",
                 blocks, ld)
 

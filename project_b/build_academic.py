@@ -72,15 +72,10 @@ def render_vocal_link(name: str) -> str:
 
     literature.json 里只写 vocal_link: "<曲名>"，数字一律现取现算。
     """
-    s = _vocal_song(name)
-    if not s or not s.get("lowest_note") or s.get("lowest_hz") is None:
+    if not name:
         return ""
-    note, hz = s["lowest_note"], float(s["lowest_hz"])
-    status = s.get("stable_status") or ""
-    tail = f"（复核状态：{esc(status)}）" if status else ""
-    return (f'<br><strong>与本站实测的关系：</strong>该曲在<a href="/voice.html">音域实测</a>中'
-            f'为人声分离实测曲目之一，最低稳定音 <b>{esc(note)}（{hz:.1f} Hz）</b>'
-            f'（稳定音口径：音符 ≥0.15s、HNR ≥5dB，极值音本身 ≥0.2s）{tail}。')
+    return (f'<br><strong>相关曲目：</strong>{esc(name)}。旧版声学读数只供历史追溯；'
+            '现行依据与限制见 <a href="/acoustic-v1.html">声学 v1.0 严格限用版</a>。')
 
 
 def render_jsonld(doc: dict) -> str:
@@ -348,7 +343,7 @@ def _academic_breadcrumb_ld() -> str:
         "@type": "BreadcrumbList",
         "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "首页", "item": f"{site}/"},
-            {"@type": "ListItem", "position": 2, "name": "声学研究", "item": f"{site}/vocal.html"},
+            {"@type": "ListItem", "position": 2, "name": "声学证据", "item": f"{site}/acoustic-v1.html"},
             {"@type": "ListItem", "position": 3, "name": "学术研究", "item": f"{site}/academic.html"},
         ],
     }

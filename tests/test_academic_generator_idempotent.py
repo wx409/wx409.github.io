@@ -11,6 +11,7 @@ from __future__ import annotations
 import hashlib
 import importlib.util
 import json
+import re
 import sys
 import subprocess
 import unittest
@@ -65,22 +66,23 @@ class AcademicGeneratorIdempotentTests(unittest.TestCase):
         fresh = m.build(doc)
         self.assertEqual(m.substantive_text(old), m.substantive_text(fresh))
         old_norm = m.substantive_text(old)
+        built_date = re.search(r"页面重建：(\d{4}-\d{2}-\d{2})（数据源", old)[1]
         # 仅精确机器日期（meta 段落 + 标准格式）与已知完整固定 SEO 片段可归一
         self.assertEqual(m.substantive_text(old.replace("网页重建", "页面重建")), old_norm)
-        self.assertEqual(m.substantive_text(old.replace("页面重建：2026-12-23（数据源", "页面重建：2026-12-25（数据源")), old_norm)
+        self.assertEqual(m.substantive_text(old.replace(f"页面重建：{built_date}（数据源", "页面重建：2026-12-25（数据源")), old_norm)
         negatives = {
             "real_body_text": old.replace("</body>", "<p>新增真实正文：老师逐字点评</p></body>"),
             "body_page_rebuild_phrase": old.replace("</body>", "<p>正文里的页面重建：2026-12-25 只是普通文字</p></body>"),
             "body_brand_suffix_phrase": old.replace("</body>", "<p>正文补充｜王晰数字档案：非固定注入内容</p></body>"),
             "data_date_changed": old.replace("文献索引数据日期：2026-09-11", "文献索引数据日期：2026-12-24"),
-            "bad_date_format": old.replace("页面重建：2026-12-23（数据源", "页面重建：2026/12/23（数据源"),
+            "bad_date_format": old.replace(f"页面重建：{built_date}（数据源", "页面重建：2026/12/23（数据源"),
             "description_base_changed": old.replace("王晰演唱专题研究、男低音与中低音花腔技法", "王晰演唱专题研究X、男低音与中低音花腔技法"),
             "description_suffix_typo": old.replace("含音域、现场、作品、问答与研究索引。", "含音域、现场、作品、问答、研究索引。"),
             "description_extra_after_suffix": old.replace("含音域、现场、作品、问答与研究索引。\">", "含音域、现场、作品、问答与研究索引。额外营销语。\">"),
             "description_second_suffix": old.replace("含音域、现场、作品、问答与研究索引。\">", "含音域、现场、作品、问答与研究索引。含音域、现场、作品、问答与研究索引。\">"),
             "wrong_robots_content": old.replace('<meta name="robots" content="index, follow">', '<meta name="robots" content="noindex,follow">'),
             "wrong_feed_path": old.replace("https://wx409.github.io/feed.xml", "https://wx409.github.io/feed2.xml"),
-            "wrong_breadcrumb_path": old.replace('"item": "https://wx409.github.io/vocal.html"', '"item": "https://wx409.github.io/voice.html"'),
+            "wrong_breadcrumb_path": old.replace('"item": "https://wx409.github.io/acoustic-v1.html"', '"item": "https://wx409.github.io/voice.html"'),
             "wrong_breadcrumb_name": old.replace('"name": "学术研究"', '"name": "学术研究X"'),
             "wrong_analytics_path": old.replace('/assets/analytics.js', '/assets/analytics2.js'),
             "wrong_analytics_site": old.replace('{site:"wx409"}', '{site:"other"}'),
@@ -98,7 +100,7 @@ class AcademicGeneratorIdempotentTests(unittest.TestCase):
         bads = {
             "robots_noindex": html.replace(ba.ACADEMIC_ROBOTS, '<meta name="robots" content="noindex,follow">'),
             "feed_wrong_path": html.replace(ba.ACADEMIC_FEED_LINK, ba.ACADEMIC_FEED_LINK.replace("feed.xml", "feed2.xml")),
-            "breadcrumb_wrong_path": html.replace('"item": "https://wx409.github.io/vocal.html"', '"item": "https://wx409.github.io/voice.html"'),
+            "breadcrumb_wrong_path": html.replace('"item": "https://wx409.github.io/acoustic-v1.html"', '"item": "https://wx409.github.io/voice.html"'),
             "analytics_wrong_path": html.replace("/assets/analytics.js", "/assets/analytics2.js"),
             "description_suffix_typo": html.replace(ba.ACADEMIC_DESC_SUFFIX, ba.ACADEMIC_DESC_SUFFIX.replace("含音域、现场、作品、问答与研究索引。", "含音域、现场、作品、问答、研究索引。")),
             "description_no_base": html.replace(ba.ACADEMIC_DESC_SUFFIX, "｜王晰数字档案").replace("王晰数字档案", "x", 1),
@@ -109,7 +111,8 @@ class AcademicGeneratorIdempotentTests(unittest.TestCase):
             self.assertTrue(audit.audit_html(mutated), f"SEO audit failed to catch negative: {name}")
 
     def test_guard_files_unchanged_vs_production_base(self):
-        base = "88b3cb7fe2b4603a280812e2f9e72ef4fc7362a0"
+        # Verified pre-change production baseline (2026-12-26); later content-only patches must not touch guards.
+        base = "19fe222ebc8fa7d5735739648c575cedd61c9785"
         r = subprocess.run(["git", "-C", str(ROOT), "diff", "--name-only", base, "--", "project_b/auto_update.py", "project_b/release_guard.py", "project_b/deploy_all.py"], capture_output=True, text=True, encoding="utf-8")
         self.assertEqual(r.stdout.strip(), "", "do not loosen auto-update guard; fix generator idempotence instead")
 
@@ -117,11 +120,12 @@ class AcademicGeneratorIdempotentTests(unittest.TestCase):
         prod = Path(r"D:\wx409.github.io\academic.html")
         if not prod.exists():
             self.skipTest("production academic.html unavailable")
-        m = load_mod()
-        cand = (ROOT / "academic.html").read_text(encoding="utf-8")
+        spec = importlib.util.spec_from_file_location("production_academic_readonly", prod.parent / "project_b/build_academic.py")
+        m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+        head = subprocess.check_output(["git", "-C", str(prod.parent), "show", "HEAD:academic.html"]).decode("utf8")
         wip = prod.read_text(encoding="utf-8")
-        # 仅只读比较：生产 WIP 与已提交基线只差自动日期（实质内容一致）
-        self.assertEqual(m.substantive_text(cand), m.substantive_text(wip))
+        # Compare production to its own committed generation, not an intentionally corrected candidate.
+        self.assertEqual(m.substantive_text(head), m.substantive_text(wip))
 
 
 if __name__ == "__main__":

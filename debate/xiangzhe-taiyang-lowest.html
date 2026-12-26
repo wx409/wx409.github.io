@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>《向着太阳》的最低音是多少？｜争议案例（实验区）</title>
+<title>《向着太阳》的最低音能确定吗？｜争议案例（实验区）</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="同一首歌，本站严格口径测到 G2（97.8Hz），《乐器》杂志给出更低的读数——哪个对？">
+<meta name="description" content="《乐器》2021 年第 3 期仅有著录，原文与测量方法待核。旧版本站读数已停用。">
 <link rel="canonical" href="https://wx409.github.io/debate/xiangzhe-taiyang-lowest.html">
 <script type="application/ld+json">
 {
@@ -14,34 +14,10 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "《向着太阳》的最低音到底是多少？",
+      "name": "《向着太阳》的最低音能确定吗？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "按本站稳定音口径（该音符本身 ≥0.2s、HNR ≥5dB，并经 CREPE 与原始混音谐波列复核），《向着太阳》的最低稳定音为 G2 97.8Hz。另有外部出版物给出更低读数，但其测量方法未公开，本站仅作档案记录，不并入本站结论。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "为什么本站的读数比《乐器》杂志的更高？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "因为口径不同：本站只计「持续稳定音」，要求该音本身达到时长与信噪门槛；出版物可能采用「触达即算」，只要录音里出现过就计入。两种口径各有用途，混用才会产生矛盾——本站的处理方式是把两个口径分开写。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "外部出版物的读数可以引用吗？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "可以，但必须连同出处与「测量方法未公开」一起引用，不能剥离成一句绝对结论。《乐器》杂志 2021 年第 3 期，主管单位为中国轻工业联合会；该刊现通行为部级期刊，1992、1996 两版曾入选北大核心目录，目前不是核心刊物。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "本站会不会因为出版物读数而修改结论？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "不会。本站的口径是公开、可复算的；外部读数的价值在于提供另一种标准下的记录，而不是替换本站口径。若要纳入，需先公开方法并通过本站的复核门槛。"
+        "text": "不能。声学 v1.0 仅保留两项短时音高候选，不能用于认定音域极值或演唱能力。《乐器》2021 年第 3 期仅有著录，原文与测量方法待核。旧版本站读数已停用。"
       }
     }
   ]
@@ -67,81 +43,41 @@ th{background:#faf6ee}
 a{color:var(--red)}
 footer.site-index{max-width:900px;margin:36px auto;padding:16px 18px;border-top:1px solid var(--line);font-size:13px;color:#666;line-height:2}
 </style>
-<link rel="alternate" type="application/atom+xml" title="王晰数字档案 Atom Feed" href="https://wx409.github.io/feed.xml">
 </head>
 <body>
 <!-- NAV_START -->
+<style id="nav-a11y-style">.nav a{display:inline-flex;align-items:center;min-height:24px;padding:1px 2px;box-sizing:border-box}</style>
 <div class="nav">
     <a href="/index.html">🏠 首页</a>
     <a href="/works.html">🎵 作品</a>
     <a href="/live.html">🎤 现场</a>
-    <a href="/vocal.html" style="color:#a8323d;">🎼 声音数据</a>
+    <a href="/acoustic-v1.html" style="color:#a8323d;">🎼 声学 v1.0</a>
     <a href="/history.html">📅 生涯</a>
     <a href="/research.html">📚 研究</a>
     <a href="/community.html">💬 参与</a>
 </div>
 <!-- NAV_END -->
 <div class="wrap">
-<h1>《向着太阳》的最低音是多少？</h1>
-<p class="sub">实验区（noindex）｜争议案例 1｜议题：同一首歌，本站严格口径测到 G2（97.8Hz），《乐器》杂志给出更低的读数——哪个对？</p>
-
-<div class="answer"><strong>一句话结论：</strong>两个数字不矛盾，矛盾只在口径混用——
-本站严格口径的最低稳定音是 <strong>G2 97.8Hz</strong>；
-外部出版物给出更低读数，但方法未公开，本站仅作档案记录。</div>
-
-<h2>一、证据陈列</h2>
-<h3>本站测量（可复算）</h3>
-<table>
-<tr><th>项目</th><th>值</th></tr>
-<tr><td>最低稳定音</td><td><strong>G2 97.8Hz</strong></td></tr>
-<tr><td>该音符时长 / HNR</td><td>0.26 s / 9.7 dB</td></tr>
-<tr><td>复核状态</td><td>已核验（人工复核）</td></tr>
-<tr><td>语境</td><td>央视/晚会语境</td></tr>
-<tr><td>方法</td><td>demucs 人声分离 → 自研 YIN 逐帧 F0 → 音符切分 → 稳健过滤（时长≥0.15s、HNR≥5dB、极值音本身≥0.2s）→ CREPE 交叉校验 + 原始混音谐波列判定</td></tr>
-</table>
-<p class="src">逐帧 F0 已落盘为 CSV，可复算；复核依据含 CREPE 交叉校验与原始混音谐波列判定。</p>
-
-<h3>外部出版物读数（档案记录）</h3>
-<table>
-<tr><th>项目</th><th>值</th></tr>
-<tr><td>来源</td><td>《乐器》杂志 2021 年第 3 期（赏析文章）</td></tr>
-<tr><td>刊物定级</td><td>主管单位：中国轻工业联合会；该刊 1992、1996 两版入选北大核心目录，现通行定级为部级期刊，目前不是核心刊物</td></tr>
-<tr><td>读数</td><td>低于本站严格口径的读数（出版物原文读数）</td></tr>
-<tr><td>方法状态</td><td><strong>测量方法未公开，无法复算；是否区分「持续稳定音」与「触达即算」未知</strong></td></tr>
-<tr><td>本站处理</td><td>仅作档案记录，不转写成本站测量结论</td></tr>
-</table>
-
-<h2>二、双方标准（三级读数制度的落地）</h2>
-<table>
-<tr><th>标准</th><th>定义</th><th>可用于</th></tr>
-<tr><td>稳定音（本站现行口径）</td><td>过复核门槛的最低音：该音符本身 ≥0.2s、HNR ≥5dB、强度达标，并经谐波列/CREPE 交叉校验</td><td>可作能力结论、可进标题与对外引用句</td></tr>
-<tr><td>触达即算（出版物可能采用）</td><td>只要在录音里出现过即可计入，不设持续时长与复核门槛</td><td>对外部读数而言是更宽的口径；本站不采用，但不否认其记录价值</td></tr>
-</table>
-
-<h2>三、四种立场（AI 角色模拟）</h2>
-<div class="card"><strong>声学工程师｜只认稳定音</strong><div class="src">（AI 角色模拟，仅基于上方已陈列证据发言，不虚构数据）</div><p>可复现性优先：一个读数若不能说明测量对象、时长与信噪条件，就无法被第二个人复算。本站给出的是可复算的 G2 97.8Hz；出版物读数没有公开方法，因此不能被当作同等证据强度。</p></div>
-<div class="card"><strong>声乐评论家｜触达音有表现价值</strong><div class="src">（AI 角色模拟，仅基于上方已陈列证据发言，不虚构数据）</div><p>「碰一下」和「能碰」都是信息：舞台表达里最低音往往是一个瞬间的着色，按纯稳定音口径会把这部分表现力切掉。对听众而言，最低音的心理冲击来自那一次触达。</p></div>
-<div class="card"><strong>文献考据派｜出版物可作外部记录</strong><div class="src">（AI 角色模拟，仅基于上方已陈列证据发言，不虚构数据）</div><p>已发表文本是可引用的历史记录，落款时间与刊物可核。但刊物未公开测量方法，引用时必须连同「方法未公开」一起写，不能剥离成一句「王晰唱到过某音」。</p></div>
-<div class="card"><strong>数据治理派｜两个数字不矛盾</strong><div class="src">（AI 角色模拟，仅基于上方已陈列证据发言，不虚构数据）</div><p>矛盾只发生在混用口径时。正确表述是「本站严格口径：稳定音 G2（97.8Hz）；另有外部出版物给出更低读数，方法未公开，本站仅作档案记录」。把两个口径分开写，数字就不冲突了。</p></div>
-
-<h2>四、结论区（读者按需引用）</h2>
-<div class="card"><strong>本站口径下的结论：</strong>按本站稳定音口径，《向着太阳》的最低稳定音为 G2 97.8Hz（人工复核通过）。</div>
-<div class="card"><strong>其他口径的表述方式：</strong>外部出版物给出更低的读数——引用时须并列写明出处与「方法未公开」。</div>
-<div class="warn">本站不把外部读数改写成自己的测量结论，也不因外部读数而修改严格口径结论。</div>
-<p class="src">本页为实验区（noindex），成熟后迁入可索引区；页面内所有外部读数均标注来源与方法状态，
-不转写成本站测量结论。第 7 节《乐器》著录信息以可核实信息为准，不写「核心刊物」。</p>
-</div>
+<h1>《向着太阳》的最低音能确定吗？</h1>
+<div class="answer">不能。声学 v1.0 仅保留两项短时音高候选，不能用于认定音域极值或演唱能力。</div>
+<h2>期刊能证明什么？</h2>
+<p>本站留有《乐器》2021 年第 3 期的<a href="/research.html">著录线索</a>，尚未取得原文。文章涉及哪一版录音、如何选取片段、如何判断声源，都有待查证。</p>
+<h2>为什么不再列出旧数值？</h2>
+<p>旧版站内测量已停止引用。没有原文和可核对的方法，不能比较两者，更不能根据单个片段推断一个人的音域。</p>
+<p><a href="/acoustic-v1.html">查阅声学 v1.0 的候选事件与限制</a> · <a href="/data/acoustic_usable_v1.json">机读依据</a></p></div>
 <!-- FOOTER_NAV_START -->
 <footer class="site-index" style="margin:40px auto;max-width:1100px;padding:18px 22px;border-top:1px solid #e5e5e5;font-size:13px;color:#666;line-height:2;">
-<strong style="color:#333;">🧭 全站索引</strong><span style="color:#999;font-size:12px;">（本区块由 project_b/build_nav.py 自动生成，保证每个页面都有入口、可被爬虫抓取）</span>
-<div style="margin-top:6px;"><b>主入口：</b><a href="/index.html" style="color:#c41e3a;text-decoration:none;">首页</a> · <a href="/works.html" style="color:#c41e3a;text-decoration:none;">作品</a> · <a href="/live.html" style="color:#c41e3a;text-decoration:none;">现场</a> · <a href="/vocal.html" style="color:#c41e3a;text-decoration:none;">声音数据</a> · <a href="/history.html" style="color:#c41e3a;text-decoration:none;">生涯</a> · <a href="/research.html" style="color:#c41e3a;text-decoration:none;">研究</a> · <a href="/community.html" style="color:#c41e3a;text-decoration:none;">参与</a></div>
-<div style="margin-top:6px;"><b>核心内容：</b><a href="/live-reviews.html" style="color:#c41e3a;text-decoration:none;">现场实录</a> · <a href="/discography.html" style="color:#c41e3a;text-decoration:none;">作品百科</a> · <a href="/songs.html" style="color:#c41e3a;text-decoration:none;">歌曲库</a> · <a href="/timeline.html" style="color:#c41e3a;text-decoration:none;">生涯时间轴</a> · <a href="/data-timeline.html" style="color:#c41e3a;text-decoration:none;">数据时间线</a> · <a href="/story.html" style="color:#c41e3a;text-decoration:none;">数据故事</a> · <a href="/stories/story-hui-guangzhou-2026.html" style="color:#c41e3a;text-decoration:none;">六巡广州站数据复盘</a> · <a href="/notifications.html" style="color:#c41e3a;text-decoration:none;">自动通知</a></div>
-<div style="margin-top:6px;"><b>数据：</b><a href="/dashboard/" style="color:#c41e3a;text-decoration:none;">数据大屏</a> · <a href="/map/" style="color:#c41e3a;text-decoration:none;">巡演地图</a> · <a href="/live/" style="color:#c41e3a;text-decoration:none;">演出详情目录</a> · <a href="/live/setlists.html" style="color:#c41e3a;text-decoration:none;">setlists.html</a> · <a href="/data/music-index.html" style="color:#c41e3a;text-decoration:none;">音乐数据周报</a> · <a href="/data/calibers.md" style="color:#c41e3a;text-decoration:none;">口径登记表（数字字典）</a> · <a href="/data/kb/kb_digest.md" style="color:#c41e3a;text-decoration:none;">知识库摘要</a></div>
-<div style="margin-top:6px;"><b>声学·内容：</b><a href="/voice.html" style="color:#c41e3a;text-decoration:none;">音域实测</a> · <a href="/skill.html" style="color:#c41e3a;text-decoration:none;">唱功实测</a> · <a href="/stage.html" style="color:#c41e3a;text-decoration:none;">现场音域实测</a> · <a href="/academic.html" style="color:#c41e3a;text-decoration:none;">学术研究</a> · <a href="/qa.html" style="color:#c41e3a;text-decoration:none;">问答库</a> · <a href="/jazz.html" style="color:#c41e3a;text-decoration:none;">爵士专题</a> · <a href="/gallery.html" style="color:#c41e3a;text-decoration:none;">视觉记录</a> · <a href="/city-guides.html" style="color:#c41e3a;text-decoration:none;">城市攻略</a> · <a href="/culture/index.html" style="color:#c41e3a;text-decoration:none;">文化足迹</a> · <a href="/tavern/" style="color:#c41e3a;text-decoration:none;">深夜小酒馆</a></div>
-<div style="margin-top:6px;"><b>关于与工具：</b><a href="/about.html" style="color:#c41e3a;text-decoration:none;">关于本站</a> · <a href="/submit.html" style="color:#c41e3a;text-decoration:none;">投稿</a> · <a href="/search.html" style="color:#c41e3a;text-decoration:none;">全站搜索</a> · <a href="/archive-index.html" style="color:#c41e3a;text-decoration:none;">🔒 完整档案索引</a> · <a href="/feed.xml" style="color:#c41e3a;text-decoration:none;">RSS 订阅</a> · <a href="/sitemap.xml" style="color:#c41e3a;text-decoration:none;">站点地图</a> · <a href="/llms.txt" style="color:#c41e3a;text-decoration:none;">AI 摘要（llms.txt）</a></div>
+<details class="site-index-fold"><summary style="cursor:pointer;color:#333;font-weight:700;font-size:13px;">🧭 全站索引 <span style="color:#5f5f5f;font-size:12px;font-weight:400;">（点开；由 project_b/build_nav.py 自动生成，每个页面都有入口、爬虫可抓取）</span></summary>
+<div style="margin-top:6px;">
+<div style="margin-top:6px;"><b>主入口：</b><a href="/index.html" style="color:#c41e3a;text-decoration:none;">首页（新版入口）</a> · <a href="/vnext/index.html" style="color:#c41e3a;text-decoration:none;">新版资料馆</a> · <a href="/legacy-home.html" style="color:#c41e3a;text-decoration:none;">旧版首页</a> · <a href="/works.html" style="color:#c41e3a;text-decoration:none;">作品</a> · <a href="/live.html" style="color:#c41e3a;text-decoration:none;">现场</a> · <a href="/acoustic-v1.html" style="color:#c41e3a;text-decoration:none;">声学 v1.0 严格限用版</a> · <a href="/history.html" style="color:#c41e3a;text-decoration:none;">生涯</a> · <a href="/research.html" style="color:#c41e3a;text-decoration:none;">研究</a> · <a href="/community.html" style="color:#c41e3a;text-decoration:none;">参与</a></div>
+<div style="margin-top:6px;"><b>核心内容：</b><a href="/live-reviews.html" style="color:#c41e3a;text-decoration:none;">现场实录</a> · <a href="/discography.html" style="color:#c41e3a;text-decoration:none;">作品百科</a> · <a href="/songs.html" style="color:#c41e3a;text-decoration:none;">歌曲库</a> · <a href="/works-registry.html" style="color:#c41e3a;text-decoration:none;">🧭 作品版本入口</a> · <a href="/dongyan.html" style="color:#c41e3a;text-decoration:none;">东演合作专区</a> · <a href="/timeline.html" style="color:#c41e3a;text-decoration:none;">生涯时间轴</a> · <a href="/data-timeline.html" style="color:#c41e3a;text-decoration:none;">数据时间线</a> · <a href="/story.html" style="color:#c41e3a;text-decoration:none;">数据故事</a> · <a href="/story-hui-guangzhou-2026.html" style="color:#c41e3a;text-decoration:none;">六巡广州站数据复盘</a> · <a href="/why.html" style="color:#c41e3a;text-decoration:none;">why.html</a> · <a href="/today.html" style="color:#c41e3a;text-decoration:none;">today.html</a> · <a href="/notifications.html" style="color:#c41e3a;text-decoration:none;">自动通知</a></div>
+<div style="margin-top:6px;"><b>数据：</b><a href="/dashboard/" style="color:#c41e3a;text-decoration:none;">数据大屏</a> · <a href="/dashboard/index-snapshot.html" style="color:#c41e3a;text-decoration:none;">index-snapshot.html</a> · <a href="/map/" style="color:#c41e3a;text-decoration:none;">巡演地图</a> · <a href="/live/" style="color:#c41e3a;text-decoration:none;">演出详情目录</a> · <a href="/live/setlists.html" style="color:#c41e3a;text-decoration:none;">setlists.html</a> · <a href="/data/music-index.html" style="color:#c41e3a;text-decoration:none;">音乐数据周报</a> · <a href="/data/calibers.md" style="color:#c41e3a;text-decoration:none;">口径登记表（数字字典）</a> · <a href="/data/kb/kb_digest.md" style="color:#c41e3a;text-decoration:none;">知识库摘要</a> · <a href="/index-by-song.html" style="color:#c41e3a;text-decoration:none;">按歌索引</a> · <a href="/index-by-event.html" style="color:#c41e3a;text-decoration:none;">按事件索引</a> · <a href="/index-by-question.html" style="color:#c41e3a;text-decoration:none;">按问题索引</a></div>
+<div style="margin-top:6px;"><b>场次故事：</b><a href="/stories.html" style="color:#c41e3a;text-decoration:none;">stories.html</a></div>
+<div style="margin-top:6px;"><b>来源与引用：</b><a href="/press.html" style="color:#c41e3a;text-decoration:none;">press.html</a> · <a href="/share/" style="color:#c41e3a;text-decoration:none;">share</a></div>
+<div style="margin-top:6px;"><b>声学·内容：</b><a href="/growth.html" style="color:#c41e3a;text-decoration:none;">同曲跨年成长线</a> · <a href="/topic-vibrato.html" style="color:#c41e3a;text-decoration:none;">🎻 颤音指纹专题</a> · <a href="/live-materials.html" style="color:#c41e3a;text-decoration:none;">live-materials.html</a> · <a href="/academic.html" style="color:#c41e3a;text-decoration:none;">学术研究</a> · <a href="/qa.html" style="color:#c41e3a;text-decoration:none;">问答库</a> · <a href="/jazz.html" style="color:#c41e3a;text-decoration:none;">爵士专题</a> · <a href="/gallery.html" style="color:#c41e3a;text-decoration:none;">视觉记录</a> · <a href="/city-guides.html" style="color:#c41e3a;text-decoration:none;">城市攻略</a> · <a href="/culture/index.html" style="color:#c41e3a;text-decoration:none;">文化足迹</a> · <a href="/singing.html" style="color:#c41e3a;text-decoration:none;">singing.html</a> · <a href="/singing-social.html" style="color:#c41e3a;text-decoration:none;">singing-social.html</a> · <a href="/tavern/" style="color:#c41e3a;text-decoration:none;">深夜小酒馆</a></div>
+<div style="margin-top:6px;"><b>关于与工具：</b><a href="/about.html" style="color:#c41e3a;text-decoration:none;">关于本站</a> · <a href="/policy.html" style="color:#c41e3a;text-decoration:none;">引用与数据政策</a> · <a href="/submit.html" style="color:#c41e3a;text-decoration:none;">投稿</a> · <a href="/search.html" style="color:#c41e3a;text-decoration:none;">🔎 查询与问答</a> · <a href="/archive-index.html" style="color:#c41e3a;text-decoration:none;">🔒 完整档案索引</a> · <a href="/使用说明-四件套.html" style="color:#c41e3a;text-decoration:none;">使用说明（四件套）</a> · <a href="/share/" style="color:#c41e3a;text-decoration:none;">share</a> · <a href="/insight.html" style="color:#c41e3a;text-decoration:none;">insight.html</a> · <a href="/feed.xml" style="color:#c41e3a;text-decoration:none;">RSS 订阅</a> · <a href="/sitemap.xml" style="color:#c41e3a;text-decoration:none;">站点地图</a> · <a href="/llms.txt" style="color:#c41e3a;text-decoration:none;">AI 摘要（llms.txt）</a></div>
+</div></details>
 </footer>
 <!-- FOOTER_NAV_END -->
-<script>window.__ANALYTICS__={site:"wx409"};</script>
-<script src="/assets/analytics.js" defer></script>
 </body>
 </html>
