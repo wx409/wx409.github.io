@@ -262,37 +262,8 @@ def _generate():
 
 
 def _git_push():
-    # 大屏生成器 23:55 末批末尾也会 git push dashboard/，可能与本脚本的
-    # git 操作短暂并发（index.lock / push 竞争），失败后重试一次以自愈。
-    for attempt in (1, 2):
-        try:
-            subprocess.run(
-                ['git', 'add', 'data/music-index.md', 'data/music-index.html'],
-                cwd=WEBSITE, check=True, capture_output=True, timeout=30,
-            )
-            ts = datetime.now().strftime('%m-%d %H:%M')
-            r = subprocess.run(
-                ['git', 'commit', '-m', f'自动更新: music-index 同步 dashboard ({ts})'],
-                cwd=WEBSITE, capture_output=True, timeout=30,
-            )
-            if r.returncode != 0:
-                print('[i] 无新变更，跳过 commit')
-                return
-            subprocess.run(
-                ['git', 'push', 'origin', 'main'],
-                cwd=WEBSITE, check=True, capture_output=True, timeout=60,
-            )
-            print('[OK] 已推送到 GitHub')
-            return
-        except FileNotFoundError:
-            print('[!] git 命令不可用，跳过推送')
-            return
-        except Exception as e:
-            if attempt == 1:
-                print(f'[重试] git 操作失败，8 秒后重试: {e}')
-                time.sleep(8)
-            else:
-                print(f'[!] git 推送失败: {e}')
+    from publish_owned import publish
+    return publish("music_index")
 
 
 def main(args):

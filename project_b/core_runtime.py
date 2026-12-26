@@ -96,6 +96,10 @@ today.html
 data/vocal_measurements.json
 data/index_backfill.json
 data/index_freshness.json
+data/bili_fill_report.json
+data/listener_hourly.jsonl
+data/listener_hourly_report.json
+data/listener_hourly_report.md
 """.split())
 
 def tracking_only(rel):
@@ -125,4 +129,10 @@ def require_clean():
             raise SystemExit('Unreviewed work present. Automatic publication blocked: '+row[3:])
 
 def stage_args():
-    return ["add","-u","--","."] + [":(exclude,literal)"+p for p in sorted(COLLECTOR_OUTPUTS)]
+    from publish_guard import core_allowlist
+    allowed = core_allowlist(ROOT) - COLLECTOR_OUTPUTS
+    raw = timed(["git","diff","--name-only","--no-renames","-z"],cwd=ROOT,capture_output=True,check=True).stdout
+    names = set(raw.decode("utf8").split(chr(0))) - {""} - COLLECTOR_OUTPUTS
+    if names - allowed:
+        raise SystemExit("Unreviewed generated paths: "+str(sorted(names-allowed)))
+    return ["add","-u","--"] + [":(literal)"+p for p in sorted(names)] + [":(exclude,literal)"+p for p in sorted(COLLECTOR_OUTPUTS)] if names else []

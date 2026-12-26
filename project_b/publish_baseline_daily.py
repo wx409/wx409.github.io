@@ -3,7 +3,7 @@
 调用链：
   E:\\wx\\论文素材_王晰作传\\基线口径\\compute_baseline_v1.py   （内部会同步 data/archive_baseline.json）
   project_b\\build_calibers.py                                （登记口径数字）
-  git add data/ dashboard/ → commit → push
+  仅发布基线及口径文件
 
 用法：python -X utf8 project_b/publish_baseline_daily.py [--no-push]
 """
@@ -13,7 +13,7 @@ import subprocess
 import sys
 import time
 
-ROOT = r"D:\wx409.github.io"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASELINE = r"E:\wx\论文素材_王晰作传\基线口径\compute_baseline_v1.py"
 PY = sys.executable
 
@@ -34,23 +34,11 @@ def main():
         print("！基线重算失败，放弃发布")
         return 1
 
-    run([PY, "-X", "utf8", os.path.join(ROOT, "project_b", "build_calibers.py")])
+    if run([PY, "-X", "utf8", os.path.join(ROOT, "project_b", "build_calibers.py")]):return 1
 
-    # 只提交数据与派生页，避免误带临时文件
-    subprocess.call(["git", "add", "data", "dashboard"], cwd=ROOT)
-    diff = subprocess.run(["git", "diff", "--cached", "--name-only"], cwd=ROOT,
-                          capture_output=True, text=True, encoding="utf-8", errors="ignore")
-    changed = [x for x in (diff.stdout or "").splitlines() if x.strip()]
-    if not changed:
-        print("无变化，跳过提交")
-        return 0
-    print("将提交 %d 个文件" % len(changed))
-    msg = "口径基线自动更新 (%s)" % time.strftime("%m-%d %H:%M")
-    subprocess.call(["git", "commit", "-m", msg], cwd=ROOT)
-    if not a.no_push:
-        rc2 = subprocess.call(["git", "push", "origin", "main"], cwd=ROOT)
-        print("推送退出码", rc2)
-    return 0
+    if a.no_push:return 0
+    from publish_owned import publish
+    return publish("baseline")
 
 
 if __name__ == "__main__":

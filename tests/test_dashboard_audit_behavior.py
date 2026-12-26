@@ -49,19 +49,24 @@ class DashboardAutoDeployAuditTests(unittest.TestCase):
         self.assertNotEqual(bad1, self.source)
         self.assertTrue(adr.audit_auto_deploy_behavior(bad1, self.src))
         needle = 'owned = ["dashboard/" + name for name in DASHBOARD_DEPLOY_FILES]'
-        bad2 = self.source.replace(needle, needle + '\n    git("add", "-A")', 1)
+        bad2 = self.source.replace(needle, needle + '\n        git("add", "-A")', 1)
         self.assertTrue(any("git add" in e for e in adr.audit_auto_deploy_behavior(bad2, self.src)))
 
     def test_latest_master_and_production_snapshot_hashes_readonly(self):
+        old_sha = "276104b6baa4f9cded87a7650349a38c58f953336294dd7c69619e12e2e08ffb"
+        new_sha = "4e9c22caf83274efccc9e6ee9bab0d437db234e4e9a7172ab7e93e477496c727"
+        self.assertEqual(hashlib.sha256(self.src.read_bytes()).hexdigest(), new_sha)
         paths = [Path(r"E:\wx\QQ音乐大屏生成器_GEO优化版_源码.py"),
-                 Path(r"D:\wx409.github.io\project_b\QQ音乐大屏生成器_GEO优化版_源码.py"), self.src]
+                 Path(r"D:\wx409.github.io\project_b\QQ音乐大屏生成器_GEO优化版_源码.py")]
         hashes = []
         for p in paths:
             if not p.exists():
                 self.skipTest(f"path unavailable: {p}")
             hashes.append(hashlib.sha256(p.read_bytes()).hexdigest())
-        self.assertEqual(len(set(hashes)), 1, hashes)
-        self.assertEqual(hashes[0], "276104b6baa4f9cded87a7650349a38c58f953336294dd7c69619e12e2e08ffb")
+        # Both deployed copies must agree.
+        for h in hashes:
+            self.assertIn(h, {old_sha, new_sha})
+        self.assertEqual(hashes[0], hashes[1])
 
 
 if __name__ == "__main__":

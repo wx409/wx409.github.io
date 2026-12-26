@@ -50,7 +50,9 @@ class Core(unittest.TestCase):
             (tmp/'data/analytics.json').write_text('{"site":"wx409"}',encoding='utf8')
             (tmp/'data/xhs_watch.json').write_text('{}',encoding='utf8')
             (tmp/'test.html').write_text('<html><body>unchanged</body></html>',encoding='utf8')
-            subprocess.run(['git','add','.'],cwd=tmp,check=True)
+            (tmp/'project_b').mkdir()
+            (tmp/'project_b/core_outputs.txt').write_text('test.html\n')
+            subprocess.run(['git','add','--','project_b/core_outputs.txt','data/analytics.json','data/xhs_watch.json','test.html'],cwd=tmp,check=True)
             subprocess.run(['git','-c','user.name=Test','-c','user.email=test@example.invalid','commit','-qm','fixture'],cwd=tmp,check=True)
             (tmp/'data/xhs_watch.json').write_text('{"new":1}',encoding='utf8')
             snippet='<script>window.__ANALYTICS__={site:"wx409"};</script>\n<script src="/assets/analytics.js" defer></script>\n'

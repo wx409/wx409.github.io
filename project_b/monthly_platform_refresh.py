@@ -29,18 +29,9 @@ def main() -> int:
     run([sys.executable, "-X", "utf8", str(ROOT / "project_b" / "build_songs_page.py")])
     run([sys.executable, "-X", "utf8", str(ROOT / "project_b" / "build_nav.py")])
     run([sys.executable, "-X", "utf8", str(ROOT / "project_b" / "audit_nav.py")])
-    files = ["data/platform_catalog.json", "data/platform_catalog_summary.json",
-             "data/qishui_seed_ids.json", "data/music_platforms.json", "songs.html"]
-    run(["git", "add", "--", *files])
-    r = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=ROOT)
-    if r.returncode == 0:
-        print("平台目录无变化，跳过提交")
-        return 0
-    run(["git", "commit", "-m", "data: 月度多平台曲目目录刷新"])
-    if not args.no_push:
-        run(["git", "pull", "--rebase", "--autostash", "origin", "main"])
-        run(["git", "push", "origin", "main"])
-    return 0
+    if args.no_push:return 0
+    from publish_owned import publish
+    return publish("monthly")
 
 
 if __name__ == "__main__":

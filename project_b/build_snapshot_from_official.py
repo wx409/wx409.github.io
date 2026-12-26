@@ -84,11 +84,11 @@ def render(rows,status):
         body.append("<tr>"+''.join(f"<td>{x}</td>" for x in (esc(r.get("song")),fmt(r.get("index")),fmt(r.get("rank")),fmt(r.get("yesterday_index")),fmt(r.get("listeners_now")),esc(r.get("platform_reported_time") or "—"),esc(f"{r.get('listeners_peak')}（{r.get('listeners_peak_day') or '日期待核'}）" if r.get("listeners_peak") is not None else "—"),esc(r.get("history") or "—")))+"</tr>")
     return ("<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>QQ音乐指数每日快照｜王晰数字档案</title><meta name='description' content='QQ音乐23:55终批采集表中有指数的曲目；23:58快照与次日00:10补核。'><link rel='canonical' href='https://wx409.github.io/dashboard/index-snapshot.html'><style>body{background:#0d1230;color:#dbe3f0;font:16px system-ui;margin:0}.wrap{max-width:1000px;padding:24px 16px;margin:auto}h1{color:white}a{color:#64c5eb}.sub{color:#a6b1c8}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:8px;border-bottom:1px solid #263654}th{color:#a6b1c8}</style></head><body><main class='wrap'><h1>QQ音乐指数 · 每日快照</h1><p class='sub'>"+desc+"</p><p>23:55终批采集，23:58读取，次日00:10补核。曲目时间为平台报告时间，不等于23:58实时观测。仅列平台有指数且本地曲目目录一致的记录，未公布指标显示「—」。</p><div class='scroll'><table><thead><tr><th>曲目</th><th>指数</th><th>全站排名</th><th>昨日指数</th><th>当前收听</th><th>平台时间</th><th>旧档案曲名归并收听峰值</th><th>历史成绩</th></tr></thead><tbody>"+("".join(body) or "<tr><td colspan='8'>暂无已核数据</td></tr>")+"</tbody></table></div><p class='sub'>指数为单一平台指标，不等于播放量或全网热度。旧档案峰值按曲名归并，非该版本实测峰值；缺少可靠记录留空。历史JSONL保留旧记录；缺少来源指纹的旧记录尚未按终批核验，不宜直接作逐日统计。<a href='/dashboard/'>返回数据大屏</a></p></main></body></html>").encode("utf8")
 def read_existing(root,rel):p=root/rel;return p.read_bytes() if p.exists() else b""
-def make(root,base,priv,day,now,stage):
+def make(root,base,priv,day,now,stage,*,record=True,capture=False):
     if not base.is_dir():raise ValueError("source_dir_missing")
     cat_doc=json.loads((root/"data/platform_catalog.json").read_text("utf-8-sig"))
     cat={str(x["platform_song_id"]):x["title"] for x in cat_doc["rows"] if x["platform"]=="qqmusic"}
-    old={k:read_existing(root,k) for k in PATHS}
+    old={k:(b"" if capture else read_existing(root,k)) for k in PATHS}
     rows=json.loads(old[PATHS[0]] or b"[]"); history=old[PATHS[1]]
     state=dict(schema="qq_terminal_snapshot/1",expected_data_day=str(day),processed_at=now.isoformat(timespec="seconds"),stage=stage,status="incomplete",reason="terminal_table_not_found")
     source=latest_source(base,day)
@@ -97,9 +97,10 @@ def make(root,base,priv,day,now,stage):
             observed,n,digest=rows_from(source,day,cat,now,stage)
             private_record=dict(data_day=str(day),source_file=source.name,source_sha256=digest,source_rows=n,observations=observed)
             p=priv/(str(day)+"_"+digest+".json")
-            if not p.exists():atomic(p,jbytes(private_record))
+            if not p.exists() and record:atomic(p,jbytes(private_record))
             else:
-                previous=json.loads(p.read_bytes());assert previous["source_sha256"]==digest and previous["source_rows"]==n
+                previous=json.loads(p.read_bytes())
+                if previous["source_sha256"]!=digest or previous["source_rows"]!=n:raise ValueError("capture_metadata")
             matched=[r for r in observed if r["identity_status"]=="catalog_match"]
             # The same MID repeated in a terminal sheet stays in private evidence; hold ambiguous duplicates.
             counts={r["mid"]:sum(x["mid"]==r["mid"] for x in matched) for r in matched}
@@ -120,7 +121,7 @@ def make(root,base,priv,day,now,stage):
             state["reason"]="source_read_failed:"+type(exc).__name__
     if state["status"]!="ok" and rows:state["last_good_data_day"]=rows[0].get("date") if rows[0].get("source_sha256") else None
     # Raw source and each run record are private, even on failure or duplicate.
-    atomic(priv/(now.strftime("%Y%m%d_%H%M%S")+"_"+stage.replace(":","")+"_"+uuid.uuid4().hex[:8]+".json"),jbytes(state))
+    if record:atomic(priv/(now.strftime("%Y%m%d_%H%M%S")+"_"+stage.replace(":","")+"_"+uuid.uuid4().hex[:8]+".json"),jbytes(state))
     new={PATHS[0]:jbytes(rows) if state["status"]=="ok" and (not old[PATHS[0]] or json.loads(old[PATHS[0]])!=rows) else old[PATHS[0]],PATHS[1]:history,PATHS[2]:jbytes(state),PATHS[3]:render(rows,state)}
     return old,new,state
 def replace_transaction(root,priv,old,new):
@@ -132,23 +133,21 @@ def replace_transaction(root,priv,old,new):
     atomic(backup/"manifest.json",jbytes([dict(path=k,exists=(root/k).exists(),sha=sha(old[k])) for k in changed]))
     done=[]
     try:
-        for k in changed:atomic(root/k,new[k]);done.append(k)
+        for k in changed:
+            if read_existing(root,k)!=old[k]:raise RuntimeError("concurrent_output_change")
+            atomic(root/k,new[k]);done.append(k)
         if any(read_existing(root,k)!=new[k] for k in changed):raise RuntimeError("output_hash")
     except Exception:
         for k in reversed(done):
+            if read_existing(root,k)!=new[k]:continue
             i=changed.index(k)
             if (backup/f"{i}.bak").exists():atomic(root/k,old[k])
             else:(root/k).unlink()
         raise
     return changed
 def git(root,*args):
-    p=subprocess.run(["git","-C",str(root),*args],check=True,capture_output=True,encoding="utf8",errors="replace")
+    p=subprocess.run(["git","-C",str(root),*args],check=True,timeout=45,capture_output=True,encoding="utf8",errors="replace")
     return p.stdout.strip()
-def safe_git_preflight(root):
-    if git(root,"diff","--cached","--name-only"):raise RuntimeError("staged_work_present")
-    if git(root,"status","--porcelain","--",*PATHS):raise RuntimeError("snapshot_targets_modified")
-    head=git(root,"rev-parse","HEAD")
-    if head!=git(root,"rev-parse","origin/main"):raise RuntimeError("git_not_synchronized")
 def dashboard_busy():
     # Known scheduled daemon is idle except during its own generation/collection windows.
     # Refuse while its latest actual log does not say it is waiting, or a separate rebuild exists.
@@ -178,39 +177,206 @@ def dashboard_busy():
             if current>target:return True
         except (OSError,IndexError):return True
     return False
+
+def queue_dir(priv):
+    return priv/"publish_pending_v1"
+
+
+def source_check(base, job):
+    day=dt.date.fromisoformat(job["day"])
+    src=latest_source(base,day)
+    if (not src or src.name!=job['file'] or sha(src.read_bytes())!=job['digest']
+            or src.stat().st_mtime_ns!=job['mtime_ns']):
+        raise RuntimeError('source_changed_or_missing')
+    return day
+
+
+def ticket(priv,base,state):
+    day=state["expected_data_day"]
+    digest=state["source_sha256"]
+    key=day+"_"+digest
+    rec=priv/(key+".json")
+    src=base/state["source_file"]
+    job=dict(day=day,digest=digest,file=src.name,mtime_ns=src.stat().st_mtime_ns,
+             capture=sha(rec.read_bytes()),processed=state["processed_at"],stage=state["stage"])
+    q=queue_dir(priv)/key/"request.json"
+    if not q.exists():
+        atomic(q,jbytes(job))
+    return q
+
+
+def check_history(old,day,job):
+    hist=[json.loads(x) for x in old[PATHS[1]].splitlines() if x.strip()]
+    ids={}
+    for row in hist:
+        oid=row.get("observation_id")
+        if not oid:
+            continue
+        if oid in ids or oid!=f"{row['date']}:{row['source_sha256']}:{row['source_row']}":
+            raise RuntimeError("history_identity")
+        ids[oid]=row
+    live=json.loads(old[PATHS[0]])
+    last=json.loads(old[PATHS[2]]).get("published_data_day")
+    if last and dt.date.fromisoformat(last)>day:
+        raise RuntimeError("newer_snapshot")
+    for row in live+list(ids.values()):
+        d=dt.date.fromisoformat(row['date'])
+        if d>day:
+            raise RuntimeError("newer_snapshot")
+        if d==day and row.get("source_sha256")!=job["digest"]:
+            raise RuntimeError("same_day_conflict")
+    return ids
+
+
+def deliver(root,base,priv,q):
+    from publish_guard import ensure_remote_main,push_checked
+    job=json.loads(q.read_bytes())
+    day=source_check(base,job)
+    if q.parent.name!=str(day)+"_"+job['digest']:
+        raise RuntimeError("ticket_key")
+    rec=priv/(q.parent.name+".json")
+    if sha(rec.read_bytes())!=job["capture"]:
+        raise RuntimeError("capture_changed")
+    if git(root,'symbolic-ref','HEAD')!='refs/heads/main':
+        raise RuntimeError('wrong_branch')
+    if git(root,'diff','--cached','--name-only'):
+        raise RuntimeError('staged_work_present')
+    dirty=git(root,'status','--porcelain','--',*PATHS,'data/platform_catalog.json')
+    if dirty:
+        names=[k for k in (*PATHS,'data/platform_catalog.json') if k in dirty]
+        raise RuntimeError("snapshot_targets_modified:"+",".join(names))
+    for name in PATHS:
+        p=root/name
+        if p.resolve()!=p.absolute() or p.stat().st_nlink!=1:
+            raise RuntimeError('unsafe_target')
+        git(root,'ls-files','--error-unmatch','--',name)
+    head=git(root,'rev-parse','HEAD')
+    for name in (*PATHS,'data/platform_catalog.json'):
+        if sp_blob(root,head,name).replace(b'\r\n',b'\n')!=read_existing(root,name).replace(b'\r\n',b'\n'):
+            raise RuntimeError('snapshot_targets_modified:'+name)
+    journal=q.parent/'commit.json'
+    if journal.exists():
+        info=json.loads(journal.read_bytes())
+        if head!=info['head'] or any(sha((root/k).read_bytes())!=info['hashes'][k] for k in PATHS):
+            raise RuntimeError('unconfirmed_local_commit')
+        remote=ensure_remote_main(root,{head,info['parent']})
+        if remote!=head:
+            push_checked(root,remote,head,PATHS)
+        return head
+    ensure_remote_main(root,{head})
+    if dashboard_busy():
+        raise RuntimeError('dashboard_writer_active')
+    old,new,state=make(root,base,priv,day,dt.datetime.fromisoformat(job['processed']),job['stage'],record=False)
+    if state.get('status')!='ok' or state['source_sha256']!=job['digest']:
+        raise RuntimeError('source_recheck_failed')
+    ids=check_history(old,day,job)
+    capture=json.loads(rec.read_bytes())
+    if capture['data_day']!=str(day) or capture['source_sha256']!=job['digest']:
+        raise RuntimeError("capture_identity")
+    current=json.loads(new[PATHS[0]])
+    observed={r['observation_id']:r for r in capture['observations']}
+    if len(observed)!=len(capture['observations']) or len(observed)!=state['observed_rows']:
+        raise RuntimeError('capture_count')
+    def stable(x):
+        return {k:v for k,v in x.items() if k not in ('stage','processed_at','listeners_peak','listeners_peak_day')}
+    if not current or len(current)!=state['eligible_rows']:
+        raise RuntimeError('eligible_count')
+    existing=0
+    for r in current:
+        oid=r['observation_id']
+        if r['date']!=str(day) or stable(r)!=stable(observed[oid]):
+            raise RuntimeError('observation_mismatch')
+        if oid in ids:
+            if stable(ids[oid])!=stable(r):
+                raise RuntimeError('history_conflict')
+            existing+=1
+    if len({r['observation_id'] for r in current})!=len(current):
+        raise RuntimeError("duplicate_current")
+    if existing:
+        status=json.loads(old[PATHS[2]])
+        if (existing!=len(current) or json.loads(old[PATHS[0]])!=current or
+                status.get('status')!='ok' or status.get('source_sha256')!=job['digest'] or
+                status.get('published_data_day')!=str(day)):
+            raise RuntimeError('partial_history')
+        if render(current,status).replace(b'\r\n',b'\n')!=old[PATHS[3]].replace(b'\r\n',b'\n'):
+            raise RuntimeError('existing_page_drift')
+        return head
+    if not new[PATHS[1]].startswith(old[PATHS[1]]) or new[PATHS[1]]==old[PATHS[1]]:
+        raise RuntimeError('history_not_appended')
+    check_history(new,day,job)
+    source_check(base,job)
+    ensure_remote_main(root,{head})
+    if git(root,'rev-parse','HEAD')!=head or git(root,'diff','--cached','--name-only'):
+        raise RuntimeError('concurrent_git')
+    changed=replace_transaction(root,priv,old,new)
+    if any(read_existing(root,k)!=new[k] for k in PATHS):
+        raise RuntimeError('concurrent_output_change')
+    git(root,'commit','--only','-m','data: verified QQ terminal index snapshot '+str(day),'--',*changed)
+    tip=git(root,'rev-parse','HEAD')
+    if git(root,'rev-parse','HEAD^')!=head or git(root,'status','--porcelain','--',*PATHS):
+        raise RuntimeError('unexpected_commit')
+    for k in PATHS:
+        blob=sp_blob(root,tip,k)
+        if blob.replace(b'\r\n',b'\n')!=new[k].replace(b'\r\n',b'\n'):
+            raise RuntimeError('commit_bytes')
+    atomic(journal,jbytes(dict(parent=head,head=tip,hashes={k:sha(new[k]) for k in PATHS})))
+    push_checked(root,head,tip,PATHS)
+    return tip
+
+
+def sp_blob(root,tip,name):
+    return subprocess.check_output(['git','-C',str(root),'show',tip+':'+name],timeout=30)
+
+
+def retry(root,base,priv):
+    from publish_lock import publish_lock,PublishLockBusy
+    tasks=sorted(q for q in queue_dir(priv).glob('*/request.json') if not (q.parent/'done.json').exists())
+    if not tasks:
+        return 0
+    def event(q,reason):
+        atomic(q.parent/('attempt_'+uuid.uuid4().hex+'.json'),jbytes(dict(at=dt.datetime.now().isoformat(),reason=reason)))
+        print('QQ pending',q.parent.name,reason,flush=True)
+    rc=0
+    try:
+        with publish_lock('qq-terminal',wait=0):
+            for q in tasks:
+                if (q.parent/'done.json').exists():
+                    continue
+                try:
+                    tip=deliver(root,base,priv,q)
+                    atomic(q.parent/'done.json',jbytes(dict(head=tip,at=dt.datetime.now().isoformat())))
+                    print('QQ verified',tip,flush=True)
+                except Exception as e:
+                    event(q,str(e)[:180] if type(e)==RuntimeError else type(e).__name__)
+                    rc=75
+    except PublishLockBusy:
+        for q in tasks:event(q,'publish_lock_busy')
+        return 75
+    return rc
+
 def main():
-    p=argparse.ArgumentParser();p.add_argument("--stage",choices=["2358","0010","repair"],required=True);p.add_argument("--day",type=dt.date.fromisoformat);p.add_argument("--root",type=Path,default=ROOT);p.add_argument("--source",type=Path,default=SOURCE);p.add_argument("--private",type=Path,default=PRIVATE);p.add_argument("--publish",action="store_true");p.add_argument("--fixture-now",type=dt.datetime.fromisoformat)
+    p=argparse.ArgumentParser();p.add_argument("--stage",choices=["2358","0010","repair","retry"],required=True);p.add_argument("--day",type=dt.date.fromisoformat);p.add_argument("--root",type=Path,default=ROOT);p.add_argument("--source",type=Path,default=SOURCE);p.add_argument("--private",type=Path,default=PRIVATE);p.add_argument("--publish",action="store_true");p.add_argument("--fixture-now",type=dt.datetime.fromisoformat)
     a=p.parse_args();now=a.fixture_now or dt.datetime.now()
     if a.publish and a.fixture_now:raise ValueError("fixture cannot publish")
     day=a.day or (now.date()-dt.timedelta(days=1) if a.stage=="0010" else now.date())
     if a.stage=="repair" and not a.day:raise ValueError("explicit repair day required")
     if a.stage!="repair" and a.day:raise ValueError("scheduled day cannot be overridden")
     if a.stage=="2358" and now.time()<dt.time(1):day-=dt.timedelta(days=1)
+    if a.stage=="retry":
+        if not a.publish or a.day:raise ValueError("retry requires --publish without day")
+        return retry(a.root,a.source,a.private)
     with lock(a.private):
-        old,new,state=make(a.root,a.source,a.private,day,now,a.stage)
+        old,new,state=make(a.root,a.source,a.private,day,now,a.stage,capture=(a.publish or a.stage=="2358"))
         print(json.dumps(state,ensure_ascii=False),flush=True)
-        if a.publish:
-            # In the evening first capture is private until the 23:55 dashboard rebuild has finished.
-            if a.stage=="2358":
-                print("23:58 actual observation retained privately; 00:10 reconciles and publishes.",flush=True)
-                return 0 if state["status"]=="ok" else 2
-            # Catch-up may overlap a dashboard build. Defer publication until it is idle.
-            for attempt in range(24):
-                try:
-                    safe_git_preflight(a.root)
-                    if dashboard_busy():raise RuntimeError("dashboard_writer_active")
-                    break
-                except RuntimeError:
-                    if attempt==23:raise
-                    time.sleep(10)
-            # Recompute from current HEAD/copy, preserving the immutable source and local event.
-            if any(read_existing(a.root,k)!=old[k] for k in PATHS):raise RuntimeError("outputs_changed_while_waiting")
-        changed=replace_transaction(a.root,a.private,old,new)
-        if a.publish and changed:
-            # only explicit reviewed paths, never stage other dirty work.
-            if git(a.root,"diff","--cached","--name-only"):raise RuntimeError("concurrent_staging")
-            for k in changed:git(a.root,"ls-files","--error-unmatch","--",k)
-            git(a.root,"commit","--only","-m","data: verified QQ terminal index snapshot","--",*changed)
-            git(a.root,"push","origin","main")
-        return 0 if state["status"]=="ok" else 2
+        if a.stage=="2358":
+            print("23:58 observation retained privately",flush=True)
+            return 0 if state["status"]=="ok" else 2
+        if not a.publish:
+            if a.root.resolve() in (ROOT.resolve(),Path(r"D:\wx409.github.io").resolve()):
+                raise RuntimeError("offline rendering requires separate --root")
+            replace_transaction(a.root,a.private,old,new)
+            return 0 if state["status"]=="ok" else 2
+        if state["status"]!="ok":return 2
+        ticket(a.private,a.source,state)
+    return retry(a.root,a.source,a.private)
 if __name__=="__main__":raise SystemExit(main())

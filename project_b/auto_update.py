@@ -23,6 +23,14 @@ import sys
 from pathlib import Path
 
 from core_runtime import single, timed, require_clean
+from publish_lock import publish_lock, PublishLockBusy
+from publish_guard import (
+    PublishGuardError,
+    dirty_dashboard_paths,
+    ensure_remote_main,
+    remote_main_sha,
+    validate_dashboard_fast_forward,
+)
 ROOT = Path(__file__).resolve().parent.parent
 LOGS = ROOT / "logs"
 
@@ -220,6 +228,12 @@ def notify_digest():
         log("本轮无新增，不写本地通知明细。")
 
 
+def check_constraints():
+    # Fail before collection or bulk regeneration. Keep the post-build audit.
+    timed([sys.executable, str(ROOT / "project_b" / "audit_claim_constraints.py"), "--check-only"],
+          cwd=ROOT, check=True, timeout=90)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--machine", choices=["laptop", "desktop"], default="laptop",
@@ -229,23 +243,37 @@ def main():
     ap.add_argument("--no-watchdog", action="store_true", help="跳过漏批看门狗（调试）")
     ap.add_argument("--no-index-refresh", action="store_true", help="跳过指数长表+基线刷新（调试）")
     args = ap.parse_args()
-    def check_constraints():
-        # Fail before collection or bulk regeneration. Keep the post-build audit.
-        timed([sys.executable, str(ROOT / "project_b" / "audit_claim_constraints.py"), "--check-only"],
-              cwd=ROOT, check=True, timeout=90)
     check_constraints()
     if args.no_push or os.environ.get("WX409_NO_PUSH")=="1":
         from release_guard import verify
         verify()
         print("Offline checks only. No collection, notifications or publication.")
         return
+    snapshot = ROOT/"project_b"/"build_snapshot_from_official.py"
+    if snapshot.is_file():
+        if not run([sys.executable,"-B",str(snapshot),"--stage","retry","--publish"]):
+            log("QQ snapshot still pending; see private attempts")
+    wait = float(os.environ.get("WX409_CORE_PUBLISH_LOCK_WAIT", "180"))
+    try:
+        with publish_lock("core:auto_update", wait=wait):
+            return _main_locked(args)
+    except PublishLockBusy as e:
+        alarm_on_failure("publish_lock", str(e))
+        raise SystemExit(f"Publish lock not acquired: {e}")
+
+
+def _main_locked(args):
     require_clean()
     os.environ['WX_CORE_PARENT'] = str(os.getpid())
     if timed(['git','rev-parse','--abbrev-ref','HEAD'],cwd=ROOT,capture_output=True,check=True).stdout.strip()!=b'main':
         raise SystemExit('Expected main')
-    base = timed(['git','rev-parse','HEAD'],cwd=ROOT,capture_output=True,check=True).stdout.strip()
-    if timed(['git','ls-remote','--exit-code','origin','refs/heads/main'],cwd=ROOT,capture_output=True,check=True,timeout=45).stdout.split()[0]!=base:
-        raise SystemExit('Local and remote main differ')
+    base = timed(['git','rev-parse','HEAD'],cwd=ROOT,capture_output=True,check=True).stdout.decode('ascii').strip()
+    try:
+        ensure_remote_main(ROOT, {base})
+    except PublishGuardError as e:
+        alarm_on_failure("remote_start", str(e))
+        raise SystemExit(f"Local and remote main differ: {e}")
+    initial_dirty_dashboard = dirty_dashboard_paths(ROOT)
 
     # 说明：已取消双机错峰（此前 laptop 周末/desktop 工作日互相跳过）。
     # 现在统一由笔记本每天自动更新 + push + IndexNow，无需换班。
@@ -301,8 +329,25 @@ def main():
     # 2. 构建（deploy_all 自带敏感文件扫描；内部已含 commit）
     check_constraints()
     log("-- deploy_all --")
-    if timed(['git','rev-parse','HEAD'],cwd=ROOT,capture_output=True,check=True).stdout.strip()!=base:
-        raise SystemExit('Concurrent commit during collection')
+    current = timed(['git','rev-parse','HEAD'],cwd=ROOT,capture_output=True,check=True).stdout.decode('ascii').strip()
+    accepted_head = base
+    if current != base:
+        try:
+            accepted = validate_dashboard_fast_forward(
+                ROOT, base, current, initial_dirty_paths=initial_dirty_dashboard)
+            ensure_remote_main(ROOT, {base, current})
+        except PublishGuardError as e:
+            alarm_on_failure("concurrent_commit", str(e))
+            raise SystemExit(f"Concurrent commit during collection: {e}")
+        accepted_head = current
+        log("-- 已接受合法 dashboard 白名单快进: %s..%s（%d commits）--" % (
+            base[:9], current[:9], len(accepted.get("commits") or [])))
+    else:
+        try:
+            ensure_remote_main(ROOT, {base})
+        except PublishGuardError as e:
+            alarm_on_failure("remote_changed", str(e))
+            raise SystemExit(f"Remote main changed during collection: {e}")
     ok = run([sys.executable, str(ROOT / "project_b" / "deploy_all.py"), "--no-push", "--no-notify"])
     if not ok:
         log("deploy_all 失败，终止发布")
@@ -313,19 +358,44 @@ def main():
     # 3. 检查是否有未推送的 commit（deploy_all 内部已 commit，
     #    工作区恒为空，不能用 git status 判断，改用 rev-list 对比远端）
     require_clean()
-    head = timed(['git','rev-parse','HEAD'],cwd=ROOT,capture_output=True,check=True).stdout.strip()
-    if head == base:
+    head = timed(['git','rev-parse','HEAD'],cwd=ROOT,capture_output=True,check=True).stdout.decode('ascii').strip()
+    if head == accepted_head:
+        if accepted_head == base:
+            return
+        # CORE had no new tracked changes, but a validated dashboard fast-forward
+        # happened during collection. Publish it only if the remote is still the
+        # original base or already that exact commit; never overwrite other remote work.
+        try:
+            remote_now = ensure_remote_main(ROOT, {base, accepted_head})
+        except PublishGuardError as e:
+            alarm_on_failure("remote_changed", str(e))
+            raise SystemExit(f"Remote main changed during collection: {e}")
+        if remote_now == base:
+            log("-- git push（仅合法 dashboard 快进）--")
+            from publish_guard import push_checked, DASHBOARD_ALLOWLIST
+            push_checked(ROOT, remote_now, head, DASHBOARD_ALLOWLIST)
         return
-    if timed(['git','rev-parse','HEAD^'],cwd=ROOT,capture_output=True,check=True).stdout.strip()!=base:
+    if timed(['git','rev-parse','HEAD^'],cwd=ROOT,capture_output=True,check=True).stdout.decode('ascii').strip() != accepted_head:
         raise SystemExit('Unexpected history')
     from release_guard import verify
     verify()
 
     # 4. 发布
+    try:
+        remote_before_push = ensure_remote_main(ROOT, {base, accepted_head})
+    except PublishGuardError as e:
+        alarm_on_failure("remote_changed", str(e))
+        raise SystemExit(f"Remote main changed during collection: {e}")
     log("-- git push --")
-    if not run(["git", "push", "origin", head.decode()+":refs/heads/main"]):
-        log("push 失败（网络/凭据？），请手动 push")
-        notify("⚠️ 自动更新失败：git push 未成功", "请手动执行 cd D:\\wx409.github.io && git push origin main")
+    from publish_guard import push_checked, DASHBOARD_ALLOWLIST, core_allowlist, _commit_changed_paths
+    allowed = core_allowlist(ROOT)
+    if any(path not in allowed for _,path in _commit_changed_paths(ROOT,head)):
+        raise SystemExit("unreviewed core output")
+    try:
+        push_checked(ROOT,remote_before_push,head,allowed | DASHBOARD_ALLOWLIST)
+    except Exception as exc:
+        log("push verification failed: "+str(exc))
+        alarm_on_failure("push_guard",type(exc).__name__)
         raise SystemExit(3)
     log("-- IndexNow 通知 --")
     run([sys.executable, str(ROOT / "project_b" / "deploy_all.py"), "--notify-only"])

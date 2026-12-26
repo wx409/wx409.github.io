@@ -68,7 +68,7 @@ DOWNLOAD_MAIN = r"E:\wx\download"                        # 23:51 终批 -> 保�
 DB_INCREMENT = r"E:\wx\指数数据库\增补数据库2025.2.22-"    # 23:51 终批 -> 保存位置②
 QUICK_DIR = r"E:\wx\指数vs"                              # 其他所有批次 -> 保存位置
 EDGE_EXE_PATH = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
-WEBSITE_REPO = r"D:\wx409.github.io"                      # GitHub Pages 本地仓库路径（自动推送目标）
+WEBSITE_REPO = os.environ.get("WX409_WEBSITE_REPO", r"D:\wx409.github.io")                      # GitHub Pages 本地仓库路径（自动推送目标）
 
 # 增量合并缓存：把 1600+ 个历史 Excel 的合并结果缓存为单文件，
 # 每批次只读取新增/变更的 2-4 个 Excel 增量合并，rebuild 从 ~19 分钟降到 ~1 分钟
@@ -6464,56 +6464,154 @@ def _staged_has(repo_dir, path_prefix):
 DASHBOARD_DEPLOY_FILES = ("dashboard_data.json", "dashboard_lite.json", "dashboard_summary.json", "dashboard_view.json", "index.html", "llms.txt", "echarts.min.js", "search_engine.js")
 
 
+PUBLISH_LOCK_RELATIVE = os.path.join("temp", "publish.lock")
+
+
+def _publish_lock_path():
+    override = os.environ.get("WX409_PUBLISH_LOCK_PATH")
+    if override:
+        return override
+    return os.path.join(WEBSITE_REPO, PUBLISH_LOCK_RELATIVE)
+
+
+def _try_publish_lock(owner):
+    """非阻塞获取与 CORE 共用的 OS 发布锁；锁忙返回 None（不等待、不复制、不提交）。"""
+    path = _publish_lock_path()
+    try:
+        parent = os.path.dirname(path)
+        if parent:
+            os.makedirs(parent, exist_ok=True)
+        f = open(path, "a+b")
+    except OSError:
+        return None
+    try:
+        f.seek(0)
+        if os.name == "nt":
+            import msvcrt
+            msvcrt.locking(f.fileno(), msvcrt.LK_NBLCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(f.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        f.close()
+        return None
+    try:
+        meta = json.dumps({"owner": owner, "pid": os.getpid(),
+                           "acquired_at": datetime.now().astimezone().isoformat(timespec="seconds")},
+                          ensure_ascii=False).encode("utf-8")
+        f.seek(0)
+        f.truncate(0)
+        f.write(meta)
+        f.flush()
+    except Exception:
+        pass
+    return f
+
+
+def _release_publish_lock(f):
+    if f is None:
+        return
+    try:
+        if os.name == "nt":
+            import msvcrt
+            f.seek(0)
+            msvcrt.locking(f.fileno(), msvcrt.LK_UNLCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(f.fileno(), fcntl.LOCK_UN)
+    except Exception:
+        pass
+    try:
+        f.close()
+    except Exception:
+        pass
+
+
 def auto_deploy(dashboard_dir):
-    """只发布本生成器拥有的文件；不暂存或覆盖其它 dashboard、快照、研究产物。"""
+    """只发布本生成器拥有的文件；不暂存或覆盖其它 dashboard、快照、研究产物。
+    与 CORE 共用 temp/publish.lock：CORE 持锁时仅延迟 git 复制/提交/推送，
+    本地采集与大屏生成已完成并保留，下一批自动追赶补交。"""
     import subprocess, shutil
     if not WEBSITE_REPO or not os.path.isdir(WEBSITE_REPO):
         logger.warning("自动部署跳过: 网站仓库路径未配置或不存在")
-        return
-    repo_dashboard = os.path.join(WEBSITE_REPO, "dashboard")
-    source_rel = "project_b/" + os.path.basename(__file__)
-    owned = ["dashboard/" + name for name in DASHBOARD_DEPLOY_FILES]
-    required = DASHBOARD_DEPLOY_FILES[:6]
+        return False
+    lock_file = _try_publish_lock("dashboard:auto_deploy")
+    if lock_file is None:
+        logger.info("自动部署延迟: 共享发布锁被占用（CORE 进行中）；本地生成已保留，下批自动追赶发布")
+        return False
     try:
-        def git(*args, **kwargs):
-            return subprocess.run(["git", *args], cwd=WEBSITE_REPO, check=True,
-                                  capture_output=True, timeout=kwargs.get("timeout", 30))
-        # Unrelated staged changes are never auto-committed. Abort before copying.
-        if git("diff", "--cached", "--name-only", "-z").stdout:
-            logger.warning("自动部署跳过: 暂存区存在待审改动")
-            return
-        if any(not os.path.isfile(os.path.join(dashboard_dir, n)) for n in required):
-            logger.warning("自动部署跳过: 生成文件不完整")
-            return
-        existing = [rel for rel in owned if os.path.isfile(os.path.join(dashboard_dir, os.path.basename(rel)))]
-        # Only tracked, explicitly owned paths are included in the commit.
-        paths = existing + [source_rel]
-        git("ls-files", "--error-unmatch", "--", *paths)
-        os.makedirs(repo_dashboard, exist_ok=True)
-        for rel in existing:
-            n = os.path.basename(rel)
-            if not _copy_with_retry(os.path.join(dashboard_dir, n), os.path.join(repo_dashboard, n)):
-                logger.warning("自动部署复制失败: %s", n)
-                return
-            os.utime(os.path.join(repo_dashboard, n), None)
-        _src_file = os.path.abspath(__file__)
-        _dst_file = os.path.join(WEBSITE_REPO, source_rel)
-        if os.path.normcase(_src_file) != os.path.normcase(os.path.abspath(_dst_file)):
-            shutil.copy2(_src_file, _dst_file)
-        changed = git("diff", "--name-only", "-z", "HEAD", "--", *paths).stdout
-        if not changed:
-            logger.info("自动部署: dashboard 与源码快照均无新变更，跳过 commit")
-            return
-        if git("diff", "--cached", "--name-only", "-z").stdout:
-            logger.warning("自动部署跳过: 复制期间出现待审改动")
-            return
-        ts = datetime.now().strftime("%m-%d %H:%M")
-        # --only pathspec limits commit even if another process stages unrelated files.
-        git("commit", "--only", "-m", f"自动部署: dashboard 白名单数据更新 ({ts})", "--", *paths)
-        git("push", "origin", "main", timeout=60)
-        logger.info("自动部署: git push 成功 -> https://wx409.github.io/dashboard/")
-    except (OSError, subprocess.SubprocessError) as e:
-        logger.warning("自动部署失败（采集数据保留）: %s", e)
+        repo_dashboard = os.path.join(WEBSITE_REPO, "dashboard")
+        source_rel = "project_b/" + os.path.basename(__file__)
+        owned = ["dashboard/" + name for name in DASHBOARD_DEPLOY_FILES]
+        required = DASHBOARD_DEPLOY_FILES[:6]
+        try:
+            def git(*args, **kwargs):
+                return subprocess.run(["git", *args], cwd=WEBSITE_REPO, check=True,
+                                      capture_output=True, timeout=kwargs.get("timeout", 30))
+            # Unrelated staged changes are never auto-committed. Abort before copying.
+            if git("diff", "--cached", "--name-only", "-z").stdout:
+                logger.warning("自动部署跳过: 暂存区存在待审改动")
+                return False
+            if any(not os.path.isfile(os.path.join(dashboard_dir, n)) for n in required):
+                logger.warning("自动部署跳过: 生成文件不完整")
+                return False
+            existing = [rel for rel in owned if os.path.isfile(os.path.join(dashboard_dir, os.path.basename(rel)))]
+            # Only tracked, explicitly owned paths are included in the commit.
+            paths = existing + [source_rel]
+            git("ls-files", "--error-unmatch", "--", *paths)
+            import sys
+            from pathlib import Path
+            repo = Path(WEBSITE_REPO).resolve()
+            sys.path.insert(0,str(repo/"project_b"))
+            from publish_guard import ensure_remote_main, push_checked
+            if git("symbolic-ref","HEAD").stdout.strip()!=b"refs/heads/main":
+                return False
+            parent = git("rev-parse","HEAD").stdout.decode().strip()
+            ensure_remote_main(repo,{parent})
+            if git("status","--porcelain","--",*paths).stdout:
+                logger.warning("dashboard target dirty; preserve existing bytes")
+                return False
+            # The installed generator is reviewed and upgraded separately, never copied back by a daemon.
+            if Path(__file__).read_bytes().replace(b"\r\n",b"\n") != (repo/source_rel).read_bytes().replace(b"\r\n",b"\n"):
+                logger.warning("generator mirror mismatch; review required")
+                return False
+            paths = existing
+            originals = {k:(repo/k).read_bytes() for k in paths}
+            sources = {k:Path(dashboard_dir)/Path(k).name for k in paths}
+            expected = {k:v.read_bytes() for k,v in sources.items()}
+            for rel in paths:
+                if (repo/rel).read_bytes()!=originals[rel] or (repo/rel).resolve()!=repo/rel:
+                    return False
+                if not _copy_with_retry(str(sources[rel]), str(repo/rel)):
+                    return False
+                os.utime(repo/rel,None)  # copy2 may preserve a same-size stale stat signature
+            if any((repo/k).read_bytes()!=expected[k] or sources[k].read_bytes()!=expected[k] for k in paths):
+                return False
+            changed = git("diff", "--name-only", "-z", "HEAD", "--", *paths).stdout
+            if not changed:
+                logger.info("自动部署: dashboard 与源码快照均无新变更，跳过 commit")
+                return False
+            if git("diff", "--cached", "--name-only", "-z").stdout:
+                logger.warning("自动部署跳过: 复制期间出现待审改动")
+                return False
+            ts = datetime.now().strftime("%m-%d %H:%M")
+            # --only pathspec limits commit even if another process stages unrelated files.
+            git("commit", "--only", "-m", f"自动部署: dashboard 白名单数据更新 ({ts})", "--", *paths)
+            tip=git("rev-parse","HEAD").stdout.decode().strip()
+            if git("rev-parse","HEAD^").stdout.decode().strip()!=parent:
+                return False
+            for rel in paths:
+                blob=git("show",tip+":"+rel).stdout
+                if blob.replace(b"\r\n",b"\n")!=expected[rel].replace(b"\r\n",b"\n"):
+                    return False
+            push_checked(repo,parent,tip,paths)
+            logger.info("自动部署: git push 成功 -> https://wx409.github.io/dashboard/")
+            return True
+        except (OSError, RuntimeError, subprocess.SubprocessError) as e:
+            logger.warning("自动部署失败（采集数据保留）: %s", e)
+            return False
+    finally:
+        _release_publish_lock(lock_file)
 
 
 # ============================================================

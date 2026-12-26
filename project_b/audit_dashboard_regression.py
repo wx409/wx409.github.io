@@ -115,9 +115,7 @@ def main() -> int:
         for err in audit_auto_deploy_behavior(t, p):
             fail(f"{label}自动部署保护行为不合格：{err}")
     if MASTER.exists() and SNAPSHOT.exists():
-        check(MASTER.read_bytes() == SNAPSHOT.read_bytes(),
-              "E盘母版与 project_b 快照字节不一致（先同步再发布）")
-
+        check(MASTER.read_bytes()==SNAPSHOT.read_bytes(),"E盘母版与 project_b 快照字节不一致（先同步再发布）")
     # 4) 平台脚本 / 公开数据 / 本地全量档案
     for name in ("collect_platform_catalog.py", "collect_platform_metrics.py",
                  "build_platform_metrics_changes.py", "daily_platform_metrics.py", "monthly_platform_refresh.py",
@@ -176,7 +174,7 @@ def audit_auto_deploy_behavior(source: str, src_path: Path) -> list[str]:
     - 静态 AST：DASHBOARD_DEPLOY_FILES 必须精确等于既有 8 个 owned 文件；auto_deploy 必须用
       `owned` / `paths`、`--only` 提交，不得把 analysis-board.html 纳入 deploy 列表或提交路径。
     - 动态隔离仓：在临时本地 git 仓库（本地 bare remote，不联网）真实调用从生成器 AST 提取的
-      auto_deploy，验证 `dashboard/analysis-board.html` 哨兵字节不变、提交清单仅 owned+source、
+      auto_deploy，验证 `dashboard/analysis-board.html` 哨兵字节不变、提交清单仅 owned、
       其他未暂存/已暂存 WIP 不被覆盖或夹带；临时目录与 bare remote 用完销毁，不触碰生产/E/daemon。
     """
     errs: list[str] = []
@@ -198,8 +196,10 @@ def audit_auto_deploy_behavior(source: str, src_path: Path) -> list[str]:
                     except Exception:
                         deploy_files = None
                     keep_nodes.append(node)
+                elif isinstance(tgt, ast.Name) and tgt.id == "PUBLISH_LOCK_RELATIVE":
+                    keep_nodes.append(node)
         elif isinstance(node, ast.FunctionDef):
-            if node.name in ("auto_deploy", "_copy_with_retry", "_staged_has"):
+            if node.name in ("auto_deploy", "_copy_with_retry", "_staged_has", "_try_publish_lock", "_release_publish_lock", "_publish_lock_path"):
                 keep_nodes.append(node)
                 if node.name == "auto_deploy":
                     auto_node = node
@@ -221,6 +221,11 @@ def audit_auto_deploy_behavior(source: str, src_path: Path) -> list[str]:
         errs.append("auto_deploy 不得 git add 其它 WIP")
     if '"--", *paths' not in fn_src and "'--', *paths" not in fn_src:
         errs.append("auto_deploy 未将 paths 作为提交 pathspec")
+    if "_try_publish_lock" in source:
+        if "_try_publish_lock(" not in fn_src or "_release_publish_lock(" not in fn_src:
+            errs.append("auto_deploy 使用发布锁但未在 try/finally 中成对获取/释放")
+        if "自动部署延迟" not in fn_src:
+            errs.append("auto_deploy 缺少锁忙延迟日志/分支")
     if errs:
         return errs
 
@@ -251,11 +256,11 @@ def audit_auto_deploy_behavior(source: str, src_path: Path) -> list[str]:
         (repo / "dashboard" / "analysis-board.html").write_text(sentinel, encoding="utf-8")
         (repo / "dashboard" / "other-wip.html").write_text(other_sentinel, encoding="utf-8")
         source_rel = "project_b/" + src_path.name
-        (repo / source_rel).write_text("old source snapshot\n", encoding="utf-8")
+        (repo / source_rel).write_bytes(src_path.read_bytes())
         for name in deploy_files:
             (repo / "dashboard" / name).write_text(f"old {name}\n", encoding="utf-8")
             (src_dash / name).write_text(f"new generated {name} {os.getpid()}\n", encoding="utf-8")
-        if git(repo, "add", "-A").returncode != 0 or git(repo, "commit", "-m", "init").returncode != 0:
+        if git(repo, "add", "--", source_rel, "dashboard/other-wip.html", "dashboard/analysis-board.html", *["dashboard/"+n for n in deploy_files]).returncode != 0 or git(repo, "commit", "-m", "init").returncode != 0:
             return ["临时仓库初始化提交失败"]
         git(repo, "remote", "add", "origin", str(bare))
         if git(repo, "push", "-u", "origin", "main").returncode != 0:
@@ -265,7 +270,8 @@ def audit_auto_deploy_behavior(source: str, src_path: Path) -> list[str]:
         git(repo, "add", "dashboard/other-wip.html")
         ns = {"__file__": str(src_path), "__name__": "audit_extracted_generator", "os": os, "re": re, "sys": sys,
               "shutil": shutil, "subprocess": subprocess, "datetime": datetime, "time": __import__("time"),
-              "logger": _Log(), "WEBSITE_REPO": str(repo)}
+              "json": json, "logger": _Log(), "WEBSITE_REPO": str(repo),
+              "PUBLISH_LOCK_RELATIVE": os.path.join("temp", "publish.lock")}
         mod = ast.Module(body=keep_nodes, type_ignores=[])
         ast.fix_missing_locations(mod)
         try:
@@ -277,9 +283,9 @@ def audit_auto_deploy_behavior(source: str, src_path: Path) -> list[str]:
             errs.append("预暂存无关 WIP 时 auto_deploy 改变了暂存区")
         if (repo / "dashboard" / "index.html").read_text(encoding="utf-8").startswith("new generated"):
             errs.append("存在预暂存无关 WIP 时 auto_deploy 仍复制了生成文件（应中止）")
-        git(repo, "reset", "HEAD", "--", "dashboard/other-wip.html")
-        git(repo, "checkout", "HEAD", "--", "dashboard/other-wip.html")
-        # 2) 正常路径：analysis-board 与其它 WIP 必须原样保留，只提交 owned + source_rel
+        git(repo,"commit","-qm","fixture: reviewed sentinel","--","dashboard/other-wip.html")
+        git(repo,"push","origin","main")
+        # Deployment must never include generator source.
         (repo / "dashboard" / "other-wip.html").write_text("unstaged other WIP untouched\n", encoding="utf-8")
         before_head = git(repo, "rev-parse", "HEAD").stdout.strip()
         ns["auto_deploy"](str(src_dash))
@@ -293,9 +299,9 @@ def audit_auto_deploy_behavior(source: str, src_path: Path) -> list[str]:
         if (repo / "dashboard" / "other-wip.html").read_text(encoding="utf-8") != "unstaged other WIP untouched\n":
             errs.append("auto_deploy 覆盖了未暂存的其它 WIP")
         committed = set(git(repo, "-c", "core.quotepath=false", "show", "--name-only", "--pretty=format:", "HEAD").stdout.splitlines()) - {""}
-        want = {"dashboard/" + n for n in deploy_files} | {source_rel}
+        want = {"dashboard/" + n for n in deploy_files}
         if committed != want:
-            errs.append(f"auto_deploy 提交清单不等于 owned+source：多={sorted(committed-want)} 少={sorted(want-committed)}")
+            errs.append(f"auto_deploy 提交清单不等于 owned：多={sorted(committed-want)} 少={sorted(want-committed)}")
         if any("analysis-board" in x for x in committed):
             errs.append("auto_deploy 提交清单包含 analysis-board.html")
         # 本地 remote 确实收到该提交

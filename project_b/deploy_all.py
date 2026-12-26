@@ -527,7 +527,10 @@ def main() -> None:
     if not git(["diff","--cached","--quiet"]):
         sys.exit(3)
     from core_runtime import stage_args
-    if not git(stage_args()):
+    exact = stage_args()
+    if not exact:
+        return
+    if not git(exact):
         sys.exit(3)
     if git(["diff","--cached","--quiet"]):
         print("No tracked changes")
@@ -560,6 +563,16 @@ def main() -> None:
 
 if __name__ == "__main__":
     from contextlib import nullcontext
+    from publish_lock import publish_lock, PublishLockBusy
     nested = os.environ.get("WX_CORE_PARENT") == str(os.getppid())
-    with (nullcontext() if nested else single("auto_update")), single("deploy_all"):
-        main()
+    if nested:
+        # auto_update already holds the shared publish lock for the whole CORE run.
+        with single("deploy_all"):
+            main()
+    else:
+        wait = float(os.environ.get("WX409_CORE_PUBLISH_LOCK_WAIT", "180"))
+        try:
+            with single("auto_update"), single("deploy_all"), publish_lock("core:deploy_all", wait=wait):
+                main()
+        except PublishLockBusy as e:
+            raise SystemExit(f"Publish lock not acquired: {e}")
