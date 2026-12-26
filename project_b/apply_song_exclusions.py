@@ -8,6 +8,7 @@
 from __future__ import annotations
 
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -21,6 +22,9 @@ TARGETS = [
     ROOT / 'dashboard' / 'dashboard_lite.json',
     ROOT / 'tavern' / 'songs_compact.json',
 ]
+# Offline/sandbox runs must never rewrite the E-side live dashboard copies.
+if os.environ.get("WX409_OFFLINE_GUARD") == "1":
+    TARGETS = [p for p in TARGETS if str(p).lower().startswith(str(ROOT).lower())]
 
 d = json.loads(EXCL.read_text(encoding='utf-8'))
 UIDS = {i['uid'] for i in d.get('items', []) if i.get('uid')}

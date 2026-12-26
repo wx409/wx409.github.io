@@ -25,6 +25,7 @@
 from __future__ import annotations
 import argparse
 import json
+import os
 import subprocess
 import sys
 import time
@@ -152,6 +153,8 @@ def alert(info: dict, dry: bool = False) -> bool:
 
 
 def rebuild_dashboard(timeout: int = 1800) -> dict:
+    if os.environ.get("WX409_OFFLINE_GUARD") == "1" or os.environ.get("WX409_SANDBOX_BUILD") == "1":
+        return {"ok": True, "skipped": "offline_sandbox_never_spawn_live_daemon_generator"}
     if not DASH_GEN.exists():
         return {"ok": False, "why": "生成器不存在（外部路径）"}
     t0 = time.time()

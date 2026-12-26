@@ -151,6 +151,8 @@ def main():
         "WX409_AUDIO_ASSETS_MD": str(ext / "audio_assets_ledger.md"),
         "WX409_TREND_DRAFTS_WEEKLY": str(ext / "trend_drafts_weekly"),
         "WX409_LANGUAGE_PROFILE_FULL": str(ext / "language_profile.json"),
+        "WX409_CONCLUSION_COPY_MD": str(ext / "conclusion_copy_v1.md"),
+        "WX409_HOOK_CANDIDATES_DIR": str(ext / "hook_candidates"),
         "TEMP": str(sb / "tmp"), "TMP": str(sb / "tmp"),
         "WX409_NO_PUSH": "1", "WX409_NO_GIT": "1",
     })
@@ -203,6 +205,8 @@ def main():
         "audio_assets_ledger_md": ext / "audio_assets_ledger.md",
         "trend_drafts_weekly": ext / "trend_drafts_weekly",
         "language_profile_json": ext / "language_profile.json",
+        "conclusion_copy_md": ext / "conclusion_copy_v1.md",
+        "hook_candidates_dir": ext / "hook_candidates",
     }
     result["sandbox_outputs"] = {
         "template_master_sha256": sha(sandbox_outputs["template_master"]),

@@ -8,6 +8,7 @@
 """
 from __future__ import annotations
 import json
+import os
 import re
 import statistics as st
 import sys
@@ -18,7 +19,7 @@ sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 SITE = Path(__file__).resolve().parents[1]
 D = SITE / "data"
 RAW = Path(r"E:\wx\论文素材_王晰作传\原始材料")
-OUT_MD = RAW / "结论成品_v1.md"
+OUT_MD = Path(os.environ.get("WX409_CONCLUSION_COPY_MD") or str(RAW / "结论成品_v1.md"))
 OUT_JS = D / "share" / "conclusion_copy.json"
 
 BANNED = ("炸裂", "绝了", "天花板", "孤本", "无人能及", "爆火", "引爆", "全网", "上热点", "封神", "顶流", "yyds")

@@ -15,6 +15,7 @@
 from __future__ import annotations
 import argparse
 import json
+import os
 import re
 import sys
 from collections import Counter
@@ -31,7 +32,7 @@ CORPUS = Path(r"E:\wx\wx_textmine_out\corpus.jsonl")
 TALK_SENT = D / "tour_talks_sentences.json"
 ENTRIES = D / "share" / "entries.json"
 OUT_JSON = D / "share" / "hook_candidates.json"
-OUT_MD = Path(r"E:\wx\论文素材_王晰作传\传播监测") / f"钩子候选_{date.today().isoformat()}.md"
+OUT_MD = Path(os.environ.get("WX409_HOOK_CANDIDATES_DIR") or r"E:\wx\论文素材_王晰作传\传播监测") / f"钩子候选_{date.today().isoformat()}.md"
 
 SENT = re.compile(r"[^。！？!?…\n]+[。！？!?…]?")
 FIRST = re.compile(r"(我|咱|自己)")

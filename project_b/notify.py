@@ -30,7 +30,7 @@ from email.mime.text import MIMEText
 from pathlib import Path
 
 CONFIG_PATH = r"E:\wx\私有工具\notify_config.json"
-LOCAL_JSON = Path(r"D:\wx409.github.io\data\notifications.json")
+LOCAL_JSON = Path(__file__).resolve().parent.parent / "data" / "notifications.json"
 _CONFIG = None
 
 # 2026-09-14：notifications.json 是**公开文件**（notifications.html 直接展示），
