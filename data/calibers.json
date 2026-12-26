@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-26 09:11",
+  "generated_at": "2026-12-27 00:21",
   "count": 93,
   "calibers": [
     {
       "id": "tracked_songs",
       "label": "追踪曲目池",
-      "value": 733,
+      "value": 726,
       "scope": "主动追踪并采集指数的曲目清单（池内）",
       "source": "dashboard/dashboard_data.json",
       "note": "站内绝大多数'热度'结论的样本范围；池逐年缩小，跨年比较须注意"
@@ -29,7 +29,7 @@
     {
       "id": "tracked_links",
       "label": "追踪链接数",
-      "value": 733,
+      "value": 726,
       "scope": "同一首歌的多个平台链接（一首歌可有多条链接）",
       "source": "dashboard/dashboard_data.json",
       "note": "与曲目数不同：链接是采集单位，曲目是分析单位"
@@ -37,7 +37,7 @@
     {
       "id": "entity_songs",
       "label": "关系图谱曲目",
-      "value": 427,
+      "value": 428,
       "scope": "至少有一条关系（现场/小酒馆/专辑）的曲目",
       "source": "entity_index.json",
       "note": "歌曲↔城市↔场馆↔逐字稿的聚合图谱节点数"
@@ -125,7 +125,7 @@
     {
       "id": "stage_claimable",
       "label": "历史现场层筛选素材",
-      "value": 921,
+      "value": 940,
       "scope": "历史旧管线筛选记录数（非现行，不作能力依据；现行见 data/acoustic_usable_v1.json）",
       "source": "data/archive_stage_tour.json → summary.n_claimable",
       "note": "legacy_derived_not_current：旧管线复核标签与计数仅供历史资料盘点，不代表现行声学证据、音域极值或演唱能力；现行仅见 data/acoustic_usable_v1.json（acoustic-v1.html），保留当次历史快照计数。"
@@ -277,10 +277,10 @@
     {
       "id": "index_days",
       "label": "指数数据覆盖天数",
-      "value": 1391,
+      "value": 1392,
       "scope": "站点图表所用指数长表的实际覆盖天数",
       "source": "本地资料 · music_index_long.csv（私有）",
-      "note": "已发布长表唯一日期；2022-12-31 至 2026-12-25；原始库文件覆盖 1271 天（少算补充来源 11 天）"
+      "note": "已发布长表唯一日期；2022-12-31 至 2026-12-26；原始库文件覆盖 1271 天（少算补充来源 11 天）"
     },
     {
       "id": "pairing_full_56",
@@ -357,7 +357,7 @@
     {
       "id": "stage_low_reviewed",
       "label": "巡演现场低音读数·谐波列复核通过条数",
-      "value": 853,
+      "value": 872,
       "scope": "archive_stage_tour.json 中复核状态为「谐波列复核通过」的素材条数",
       "source": "data\\archive_stage_tour.json",
       "note": "判据：原始混音 1f0–8f0 谐波列完整性 + 同场同刻多源一致；工具 音域分析\\轨迹\\低音复核_谐波列.py（判定表与纪要留在该目录，不上站点）"
@@ -733,16 +733,16 @@
     {
       "id": "listeners_peak_daily",
       "label": "收听峰值覆盖（曲目×日）",
-      "value": 2130,
-      "scope": "2286 个批次文件 / 152 天（本地指数批次库）",
+      "value": 2136,
+      "scope": "2300 个批次文件 / 152 天（本地指数批次库）",
       "source": "project_b/QQ音乐大屏生成器_GEO优化版_源码.py → dashboard_data.json",
       "note": "每日取当天全部批次的最大收听，并记录峰值出现时间（peak_at）；实测 18 点占 69%、18 点后合计 96%，其余 4% 出现在上午 8–13 点"
     },
     {
       "id": "long_table_listeners",
       "label": "指数长表·收听列（曲目×日）",
-      "value": 2025,
-      "scope": "151 天 / 40 首（music_index_long.csv 的 listeners 列）",
+      "value": 2027,
+      "scope": "152 天 / 40 首（music_index_long.csv 的 listeners 列）",
       "source": "本地资料 · 00_build_matrix.py（私有）",
       "note": "quick 批次取当日最高收听，日期用文件名当天（不回退）；index 列是昨日音乐指数（full 文件，日期回退一天），两列互补不互相覆盖"
     }
