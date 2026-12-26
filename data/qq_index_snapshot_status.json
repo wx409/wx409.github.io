@@ -1,17 +1,17 @@
 {
  "schema": "qq_terminal_snapshot/1",
- "expected_data_day": "2026-12-25",
- "processed_at": "2026-12-26T08:59:13",
+ "expected_data_day": "2026-12-26",
+ "processed_at": "2026-12-27T00:10:02",
  "stage": "0010",
  "status": "ok",
  "reason": null,
- "source_file": "2026.12.25.xlsx",
- "source_sha256": "33c5b065a3a00107ea4d21b3ff1ce1f6a6005a077db0a4159c26fb27b52d33bb",
- "source_written_at": "2026-12-25T23:55:44",
+ "source_file": "2026.12.26.xlsx",
+ "source_sha256": "9bb388cd9a9ddad4fa8fb215cf70ce0eac44418fa453b142a386a96b5f343bbe",
+ "source_written_at": "2026-12-26T23:55:45",
  "source_rows": 733,
  "observed_rows": 11,
  "eligible_rows": 11,
  "held_rows": 0,
- "published_data_day": "2026-12-25",
+ "published_data_day": "2026-12-26",
  "legacy_unverified_day_rows": 0
 }
