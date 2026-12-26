@@ -138,21 +138,32 @@ def reviewed_preexisting_wip(rel):
             doc = json.loads(raw.decode("utf8"))
             if isinstance(doc, dict) and doc.get("schema") == "wx409-preexisting-generated-wip/v1":
                 for e in doc.get("entries", []):
-                    p, h = e.get("path"), e.get("lf_sha256")
-                    if isinstance(p, str) and isinstance(h, str) and len(h) == 64:
-                        entries[p] = h
+                    p = e.get("path")
+                    if not isinstance(p, str):
+                        continue
+                    if e.get("match") == "raw":
+                        h = e.get("raw_sha256")
+                        if isinstance(h, str) and len(h) == 64:
+                            entries[p] = {"match": "raw", "sha": h}
+                    else:
+                        h = e.get("lf_sha256")
+                        if isinstance(h, str) and len(h) == 64:
+                            entries[p] = {"match": "lf", "sha": h}
         except Exception:
             entries = {}
         _PREWIP_CACHE = entries
-    expected = _PREWIP_CACHE.get(rel)
-    if not expected:
+    entry = _PREWIP_CACHE.get(rel)
+    if not entry:
         return False
     p = ROOT / rel
     try:
         if not p.is_file():
             return False
-        b = p.read_bytes().replace(b"\r\n", b"\n").replace(b"\r", b"\n")
-        return hashlib.sha256(b).hexdigest() == expected
+        raw_bytes = p.read_bytes()
+        if entry.get("match") == "raw":
+            return hashlib.sha256(raw_bytes).hexdigest() == entry["sha"]
+        b = raw_bytes.replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+        return hashlib.sha256(b).hexdigest() == entry["sha"]
     except Exception:
         return False
 

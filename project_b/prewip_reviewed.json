@@ -1,7 +1,7 @@
 {
   "schema": "wx409-preexisting-generated-wip/v1",
-  "reviewed_at": "2026-12-26T11:50:00+08:00",
-  "note": "Exact-byte approval ONLY for pre-existing generated WIP present when a CORE rerun starts. Not a general allowlist: any byte change fails closed and requires re-review. These six paths are all in project_b/core_outputs.txt, so the same CORE run can stage and commit them. COLLECTOR_OUTPUTS are excluded from CORE commits and preserved as-is.",
+  "reviewed_at": "2026-12-26T14:02:00+08:00",
+  "note": "Exact-byte approval ONLY for pre-existing generated WIP present when a CORE rerun starts. Text uses LF-normalised sha; binary/xlsx uses match=raw + raw_sha256. Not a general allowlist: any byte change fails closed and requires re-review. All entries are in project_b/core_outputs.txt so the same CORE run can stage and commit them; COLLECTOR_OUTPUTS are excluded and preserved.",
   "entries": [
     {
       "path": "analysis/CLAIMS.md",
@@ -10,7 +10,8 @@
       "head_lf_sha256": "7d7057a24b2acc67415bcfdde654ef79903677358b551df43b4f8a7b76e6720e",
       "source": "project_b/index_daily_all.py -> analysis/run_all.ps1 -> analysis/render_claims.py",
       "evidence": "09:10 index_daily_all log rc0; 09:13:54 mtime; CLAIMS header source raw_20261226_082733_55096.json sha256 a802d704a4ef… matches stats-v2; only generated timestamp/raw source/digest line changed (+1/-1)",
-      "reviewed_wip_diff": "+1/-1"
+      "reviewed_wip_diff": "+1/-1",
+      "match": "lf"
     },
     {
       "path": "dashboard/stats-v2.json",
@@ -19,7 +20,8 @@
       "head_lf_sha256": "9da5d776ba025ed0e3acae521368d2463c740cc3bd1055d0ee789b499861aab2",
       "source": "project_b/index_daily_all.py -> analysis/run_all.ps1 -> analysis/make_assets.py",
       "evidence": "09:13:54 mtime; source raw_20261226_082733_55096.json sha256 a802d704a4ef…; original table hash matches analysis/out/stats-v2.json per Dot evidence; only generated_at/source digest changed",
-      "reviewed_wip_diff": "+1/-1"
+      "reviewed_wip_diff": "+1/-1",
+      "match": "lf"
     },
     {
       "path": "data/archive_digest.json",
@@ -28,7 +30,8 @@
       "head_lf_sha256": "61cc0dd726d16f8cb8e7a67ef7a76be74c2500b71b2a9da2c13aa052b8a26486",
       "source": "index_daily_all -> 基线口径/generate_year_cards.py",
       "evidence": "09:10:06 mtime; log year_cards rc=0; diff only generated 2026-12-25 -> 2026-12-26; data_through remains 2026-12-25",
-      "reviewed_wip_diff": "+1/-1"
+      "reviewed_wip_diff": "+1/-1",
+      "match": "lf"
     },
     {
       "path": "data/calibers.json",
@@ -37,7 +40,8 @@
       "head_lf_sha256": "b2db497eefc8d0f3a4b8541e3044dfd29c10f71ac3bdcc33651f0f56fb42c488",
       "source": "project_b/index_daily_all.py -> project_b/build_calibers.py",
       "evidence": "09:11:42 mtime/log calibers rc0; diff only generated_at and listeners_peak_daily 2129->2130 / 2283->2286 batches /151->152 days",
-      "reviewed_wip_diff": "+3/-3"
+      "reviewed_wip_diff": "+3/-3",
+      "match": "lf"
     },
     {
       "path": "data/calibers.md",
@@ -46,16 +50,44 @@
       "head_lf_sha256": "4acc141b4dee83602934b6d84fc02037b23fedf60a9350da251ef74a645deb52",
       "source": "project_b/index_daily_all.py -> project_b/build_calibers.py",
       "evidence": "09:11:42 mtime; matches calibers.json generation; only generated time and corresponding listeners_peak_daily row changed",
-      "reviewed_wip_diff": "+2/-2"
+      "reviewed_wip_diff": "+2/-2",
+      "match": "lf"
     },
     {
       "path": "live/setlists.html",
-      "raw_sha256": "ef709902b8e88e042900f224960b728faadc7ad8f3d1f035d88b414b44f9d17c",
-      "lf_sha256": "0cbb7381017ef65890f4d288d4728fac09b23200177046f53fd8da280f01dc6a",
-      "head_lf_sha256": "5ac66a699603383956dce0cb368b36e3ca84a1cff64a4053dbe5027dd788b5b9",
-      "source": "project_b/build_setlists_page.py + project_b/build_nav.py + robots/footer injection (run_setlists_refresh 11:23)",
-      "evidence": "11:23:19 mtime; diff only robots meta, NAV_START/END block, FOOTER_NAV_START/END block and analytics lines;全站歌单内容段与HEAD一致；Dot独立证据内容段原始SHA一致，仅导航/robots/footer",
+      "raw_sha256": "61660f89c803a6d93e9763ee4beca665ab7b71e93d4afbe52fb76d251d065fd3",
+      "lf_sha256": "6182a90e666a41ca358187d414fc3bd2df50e78d0096bdfa1d073aa126d02a2b",
+      "match": "lf",
+      "source": "project_b/build_setlists_page.py + project_b/build_nav.py + robots/footer/analytics 注入（wx409_setlists_refresh 11:23 产物保留）",
+      "evidence": "mtime 13:57:09（生产保留工作副本）；对最新 HEAD 98f2b82e（已含研究候选 c266 的 live/setlists 限定语块）独立 diff：仅 robots meta、NAV_START/END 统一导航、FOOTER_NAV_START/END 全站索引、analytics 两行；歌单内容段与 HEAD 字节一致；Dot 证据既有导航/robots/footer/歌单整段保留，仅经验证的限定语块来自 c266。diff +27/-6；精确 LF SHA 见本记录。",
       "reviewed_wip_diff": "+27/-6"
+    },
+    {
+      "path": "data/archive_stage_tour.json",
+      "raw_sha256": "38b75d2314411bf07dfc5a32a2653380a2a2788691646db3afbb68445dfc35d6",
+      "lf_sha256": "b7fee0cb7449a9aeca3f83c4d764e39103670a5a26c447ab087627e03fc65917",
+      "match": "lf",
+      "source": "wx409_nightly_bulk_weekend → project_b/nightly_bulk_all.py → 每晚增量.py --limit 24 --video-limit 0 → 巡演现场层汇总",
+      "evidence": "temp/nightly_bulk.log：12:51:46 [OK] 巡演现场层汇总，[increment] rc=0；任务 LastRun 12/26 12:30 Result=0；WIP mtime 12:51:46；JSON 可解析：n_materials 1135→1159(+24)、n_songs 528→530、live_vs_studio_pairs 150→159；diff +1990/-1546 为真实夜间增量数据，非人工编辑。",
+      "reviewed_wip_diff": "+1990/-1546"
+    },
+    {
+      "path": "data/vocal_nightly_history.json",
+      "raw_sha256": "1a872ad4817507ab776651a667a3550ceb7e805169fed03688f8f6243b9a102b",
+      "lf_sha256": "b3e672e6a03899957ccf482e037e730b1a19d5ad9423dbfa2e6502d64769386c",
+      "match": "lf",
+      "source": "wx409_nightly_bulk_weekend → 每晚增量.py → project_b/build_nightly_report.py:14 PUB",
+      "evidence": "temp/nightly_bulk.log 12:58:34 [build_nightly_report.py] rc=0；WIP mtime 12:58:34；runs 30 条，新增 2026-12-26 运行记录；diff +107/-35；合法 JSON。",
+      "reviewed_wip_diff": "+107/-35"
+    },
+    {
+      "path": "data/最优音频清单.xlsx",
+      "raw_sha256": "0228f5256f418fdf8768b0564b1b9293a1ad90f38eaa26eb53fbc2b66c0a70e6",
+      "lf_sha256": "3a6909168593f82700299b6cc441074244bb0a3706d781b22dee22381c6e9b96",
+      "match": "raw",
+      "source": "wx409_nightly_bulk_weekend → project_b/nightly_bulk_all.py → project_b/bili_best_fetch.py --from-missing --top 6（rc=0 12:58:33）更新最优音频清单",
+      "evidence": "temp/nightly_bulk.log 12:58:33 [bili_best_fetch.py] rc=0，6/6 条高音质视频更新（BV1hJ411W7dS 等）；openpyxl 实读 sheet 最优音频 2787 行×16 列，仅 6 行（1128、2393-2397）级别列由 852x480 低码率更新为 1920x1080 高码率，行列数不变、合法 XLSX；二进制按 raw SHA256 精确比对；git log 显示历史由口径/自动更新链路提交，本轮加入 core_outputs 证据白名单。",
+      "reviewed_wip_diff": "binary 6 row updates"
     }
   ]
 }

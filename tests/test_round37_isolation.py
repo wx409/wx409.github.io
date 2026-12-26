@@ -109,14 +109,20 @@ class Round37IsolationTests(unittest.TestCase):
                     "versions.html", "vnext/topics/index.html",
                     "vnext/topics/low-voice-and-choice.html",
                     "vnext/topics/poetry-and-voice.html",
-                    "vnext/topics/voice-as-instrument.html"):
+                    "vnext/topics/voice-as-instrument.html", "data/最优音频清单.xlsx",
+                    "data/archive_stage_tour.json", "data/vocal_nightly_history.json"):
             self.assertIn(rel, outputs)
         doc = json.loads((ROOT / "project_b" / "prewip_reviewed.json").read_text("utf-8"))
         self.assertEqual(doc["schema"], "wx409-preexisting-generated-wip/v1")
-        self.assertEqual(len(doc["entries"]), 6)
+        self.assertEqual(len(doc["entries"]), 9)
         for e in doc["entries"]:
             self.assertIn(e["path"], outputs)
             self.assertRegex(e["lf_sha256"], r"^[0-9a-f]{64}$")
+            self.assertRegex(e["raw_sha256"], r"^[0-9a-f]{64}$")
+            if e["path"] == "data/最优音频清单.xlsx":
+                self.assertEqual(e.get("match"), "raw")
+            else:
+                self.assertIn(e.get("match", "lf"), ("lf",))
             self.assertNotRegex(json.dumps(e, ensure_ascii=False), r"[A-Za-z]:[\\/]")
 
     def test_external_redirects_and_safe_build_exclusions_present(self):
