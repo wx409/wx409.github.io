@@ -6,10 +6,12 @@
 """
 from __future__ import annotations
 
+import argparse
 import html
 import json
 import re
 from pathlib import Path
+from inject_fact_cards import render as render_fact_card, CSS as FACT_CARD_CSS, START as FACT_CARD_START, END as FACT_CARD_END
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "setlists.json"
@@ -30,6 +32,8 @@ def build_page(data: dict) -> str:
     by_tour = {}
     for d, v in sorted(setlists.items()):
         by_tour.setdefault(v.get("tour", ""), []).append((d, v))
+
+    tour_breakdown = f"巡演 {sum(len(by_tour.get(t, [])) for t in TOURS[:6])} + 签唱 {len(by_tour.get('签唱会', []))} + 其他 {len(setlists) - sum(len(by_tour.get(t, [])) for t in TOURS[:7])}"
 
     # 顶部导航（锚点）
     nav = []
@@ -65,7 +69,7 @@ def build_page(data: dict) -> str:
         "@context": "https://schema.org",
         "@type": "CollectionPage",
         "name": f"王晰全站有歌单场次（{len(setlists)}场）",
-        "description": f"王晰 2019-2026 全站 {len(setlists)} 场有歌单演出（巡演 59 + 签唱 5 + 其他 2），共 {total_songs} 首曲目，含现场备注。",
+        "description": f"王晰 2019-2026 全站 {len(setlists)} 场有歌单演出（{tour_breakdown}），共 {total_songs} 首曲目，含现场备注。",
         "url": f"{SITE}/live/setlists.html",
         "isPartOf": {"@type": "WebSite", "name": "王晰 GEO 资料站", "url": SITE},
     }
@@ -77,7 +81,7 @@ def build_page(data: dict) -> str:
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>全站有歌单场次（{len(setlists)}场 · {total_songs}首）| 王晰</title>
-<meta name="description" content="王晰 2019-2026 全站 {len(setlists)} 场有歌单演出（巡演 59 + 签唱 5 + 其他 2），共 {total_songs} 首曲目，每场含曲目顺序、现场备注与场馆。">
+<meta name="description" content="王晰 2019-2026 全站 {len(setlists)} 场有歌单演出（{tour_breakdown}），共 {total_songs} 首曲目，每场含曲目顺序、现场备注与场馆。">
 <link rel="canonical" href="{SITE}/live/setlists.html">
 <meta property="og:title" content="王晰全站有歌单场次（{len(setlists)}场）">
 <meta property="og:description" content="{len(setlists)} 场演出 · {total_songs} 首曲目 · 含现场备注。">
@@ -117,7 +121,7 @@ h3{{color:#444;margin:18px 0 8px;}}
 <a href="/search.html">🔍 全站搜索</a>
 </div>
 <h1>🎵 全站有歌单场次</h1>
-<p style="color:#666;font-size:14px;">2019-2026 全站 <strong>{len(setlists)}</strong> 场有歌单演出（巡演 59 + 签唱 5 + 其他 2），共 <strong>{total_songs}</strong> 首曲目（含现场备注）。数据来源：data/setlists.json（长表 + extra_setlists）。</p>
+<p style="color:#666;font-size:14px;">2019-2026 全站 <strong>{len(setlists)}</strong> 场有歌单演出（{tour_breakdown}），共 <strong>{total_songs}</strong> 首曲目（含现场备注）。数据来源：data/setlists.json（长表 + extra_setlists）。</p>
 <div class="tour-nav">{"" .join(nav)}</div>
 {newline.join(sections)}
 <p class="footnote">曲目与顺序以 data/setlists.json（长表 + extra_setlists）为准；备注含现场验证信息。
@@ -127,9 +131,50 @@ h3{{color:#444;margin:18px 0 8px;}}
 """
 
 
+def with_verified_fact_card(page: str, setlist_data: dict) -> str:
+    """Do not let the independently scheduled setlists renderer drop or stale the approved fact card."""
+    root = ROOT / "data"
+    cards = json.loads((root / "fact_cards.json").read_text(encoding="utf-8"))["cards"]
+    cards = [c for c in cards if c.get("key") == "setlists" and c.get("page") == "live/setlists.html"]
+    if len(cards) != 1:
+        raise ValueError("setlists fact card missing or duplicate; stop before writing")
+    card = cards[0]
+    index = json.loads((root / "songs_shows_index.json").read_text(encoding="utf-8"))
+    cal = {c["id"]: c["value"] for c in json.loads((root / "calibers.json").read_text(encoding="utf-8"))["calibers"]}
+    shows = setlist_data["setlists"]
+    tour_count = sum(x.get("tour") in TOURS[:6] for x in shows.values())
+    if len(shows) != index["show_count"] or len(shows) != cal["shows_all"] or tour_count != cal["shows_tour"]:
+        raise ValueError("setlists and index/calibers have drifted; refresh reviewed facts as a coherent bundle before publishing")
+    if (index["row_count"], index["song_count"]) != (cal["songs_shows_rows"], cal["songs_shows_songs"]):
+        raise ValueError("setlist index counts conflict with calibers; stop before writing")
+    dates = sorted({str(show["date"]) for song in index["songs"] for show in song.get("shows", []) if show.get("date")})
+    date_range = f"{dates[0]} 至 {dates[-1]}" if dates else "—"
+    values = {f["name"]:f for f in card["facts"]}
+    expected = {"全站有歌单场次":f"{len(shows)} 场（其中巡演 {tour_count} 场）",
+                "歌曲×场次索引规模":f"{index['row_count']} 条记录 / {index['song_count']} 首"}
+    if set(values) != set(expected) or any(values[k]["value"] != v or values[k]["date_range"] != date_range for k,v in expected.items()):
+        raise ValueError("reviewed setlists fact card no longer matches current index; stop before writing")
+    if FACT_CARD_START in page or FACT_CARD_END in page or 'id="fact-card-style"' in page:
+        raise ValueError("unexpected duplicate fact card in generated page")
+    if page.count("</head>") != 1 or page.count("</body>") != 1:
+        raise ValueError("missing unique setlists fact card anchors")
+    return page.replace("</head>",FACT_CARD_CSS+"\n</head>",1).replace("</body>",render_fact_card(card)+"\n</body>",1)
+
+
 def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--require-current-facts", action="store_true", help="scheduled standalone publication must have current validated fact card")
+    args = parser.parse_args()
     data = json.loads(DATA.read_text(encoding="utf-8"))
-    OUT.write_text(build_page(data), encoding="utf-8")
+    page = build_page(data)
+    try:
+        page = with_verified_fact_card(page, data)
+    except (ValueError, OSError, KeyError, TypeError) as exc:
+        if args.require_current_facts:
+            raise SystemExit(f"[FAIL] {exc}")
+        # The full CORE build generates fresh index/calibers/fact_cards later and audits before publication.
+        print(f"[fact-card pending full-build regeneration] {exc}")
+    OUT.write_text(page, encoding="utf-8")
     print(f"[OK] 已生成 -> {OUT}")
     print(f"  场次: {data['show_count']} | 曲目: {sum(len(v['songs']) for v in data['setlists'].values())}")
 
