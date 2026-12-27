@@ -1,29 +1,31 @@
-# wx409.github.io · 王晰 GEO 数字档案站
+# 低处的微光｜王晰人物资料馆 · Wang Xi / Elvis Wang Digital Archive
 
 **在线站点：https://wx409.github.io**
 
-围绕华语流行男低音歌手王晰的 AI 可读数字档案：从零挖掘素材、实测声学能力、把数据翻译给普通人，并让 AI 可引用。
+本馆是独立的非官方数字档案，围绕华语流行男低音歌手王晰（Wang Xi / Elvis Wang），整理作品、演出、访谈和有来源的听赏线索。从一首歌走向听得见、查得到、可纠错的艺术生涯记录。公开资料与编辑判断分开，来源及引用边界可查。
+
+Independent, unofficial reference archive for Chinese bass-voice pop singer Wang Xi (Elvis Wang), with concert setlists, discography, contextual sources and listening notes. See the source and correction policy before quoting.
 
 ## 先看这几页
 
-| 页面 | 回答的问题 |
+| 页面 | 内容 |
 |---|---|
-| [首页](https://wx409.github.io/) | 王晰是谁；30 秒电梯定义 |
-| [声音数据实测](https://wx409.github.io/vocal.html) | 他的音域到底多宽（72 首全量） |
-| [音域实测（逐曲）](https://wx409.github.io/voice.html) | B1 61.5Hz 是什么概念 |
-| [唱功实测](https://wx409.github.io/skill.html) | 低音/跨度/颤音/稳定性七维 |
-| [现场与巡演](https://wx409.github.io/live.html) | 王晰演唱会 59 场全记录 |
-| [作品与声学](https://wx409.github.io/works.html) | 专辑/曲目逐曲稳定音 |
-| [研究索引](https://wx409.github.io/research.html) | 文献、数据证据与口径 |
-| [问答库](https://wx409.github.io/qa.html) | 关于王晰的常见问题 |
-| [听众之声](https://wx409.github.io/voices.html) | 12.8 万条评论的主题与短引用 |
-| [现场实录](https://wx409.github.io/live-reviews.html) | 各站观众反馈 |
+| [首页](https://wx409.github.io/) | 低处的微光：人物资料馆正式入口 |
+| [作品](https://wx409.github.io/discography.html) | 发行作品、版本与官方渠道 |
+| [现场与巡演](https://wx409.github.io/vnext/career.html) | 进入六轮巡演的逐场记录 |
+| [完整歌单索引](https://wx409.github.io/live/setlists.html) | 66场有歌单活动：59场巡演、5场签唱会、2场其他活动；题录及现场备注须区分 |
+| [听赏栏目](https://wx409.github.io/listen.html) | 从具体作品着手，明确证据和未复听边界 |
+| [研究索引](https://wx409.github.io/research.html) | 文献与数据证据 |
+| [听众之声](https://wx409.github.io/voices.html) | 听众评论语料，不作专业共识 |
+| [现场实录](https://wx409.github.io/live-reviews.html) | 逐场反馈与出处索引 |
+| [声学 v1.0 严格限用版](https://wx409.github.io/acoustic-v1.html) | 两项短时音高候选事件；旧极值与聚合指标已撤回或冻结，不构成完整音域测定 |
+| [引用与数据政策](https://wx409.github.io/policy.html) | 口径、资料边界、纠错规则 |
 
 ## 数据与方法
 
 - 公开数据层：`data/`（音域、现场、指数基线、口径登记表、llms.txt）
 - 口径字典：`data/calibers.md`（引用任何数字前先查）
-- 声学方法：demucs 人声分离 → 自研 YIN 逐帧 F0 → 三级读数制度（稳定音/触达音/低音带）
+- 现行声学证据：torchcrepe 基于分离人声检测；仅收录两项短时候选，不确认最低/最高音、最高稳定音或现场音域极值。详见 [v1.0严格限用版](https://wx409.github.io/acoustic-v1.html) 与 `data/acoustic_usable_v1.json`；旧YIN管线仅历史，不作现行证据。
 - 站内搜索与问答：`/search.html`
 
 ## 更新方式
@@ -32,10 +34,10 @@
 - 每日 22:30：网易云/汽水平台官方互动快照（`project_b/daily_platform_metrics.py`）
 - 每月 1 日 10:25：四平台歌曲目录刷新（`project_b/monthly_platform_refresh.py`）
 - 大屏总览区：`#overviewMerged` 分 A QQ收听与当月榜单 / B 多平台曲库覆盖（不是热度）/ C 平台互动快照；展板 `dashboard/analysis-board.html` 为静态页并受 `auto_deploy` 保护
-- 本地全量档案：`E:\wx\index_records\平台数据档案\daily\YYYY-MM-DD.json/.csv`（全部采集行，非 Top10）；路径速查见 `docs/平台数据与看板_路径速查_20261219.md` 与 `AGENTS.md` §16–§17
+- 本地全量档案：全部采集行（非 Top10）；维护者路径速查见 `docs/平台数据与看板_路径速查_20261219.md` 与 `AGENTS.md` §16–§17
 - 回归审计：`project_b/audit_dashboard_regression.py` 已挂入 `deploy_all.py` 关键步骤， protects A/B/C layout / static board / generator protection / old caveat cleanup
 - 每次部署：导航/口径/结构化数据/线上核验自动跑
-- 运维命令：`操作中心.bat`（298 项，GBK 编码；Y 组含平台目录、每日/月度快照、百科抓取）
+- 运维命令：`操作中心.bat`（GBK 编码；Y 组含平台目录、每日/月度快照、百科抓取）
 
 ## 注意事项
 
