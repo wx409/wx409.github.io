@@ -64,33 +64,29 @@ def songs_for(match: str) -> list[str]:
     return out
 
 
-def nights_for(match: str) -> list[dict]:
-    """按夜歌单（data/show_setlists/*.json）：只取 show.name 含该项目关键字的文件。
-    **全部数字由文件派生，不写死**；供「按夜场次与歌单差异」小节使用。"""
+def nights_for(project: dict, root: Path = ROOT) -> list[dict]:
+    """仅确切沉响项目；现行分夜歌单编号及展开曲目，不消费旧 delta。"""
+    if not isinstance(project, dict) or project.get("id") != CHENXIANG_ID:
+        return []
     out = []
-    d = ROOT / "data" / "show_setlists"
-    if not d.exists():
-        return out
-    for f in sorted(d.glob("*.json")):
-        try:
-            j = json.loads(f.read_text(encoding="utf-8"))
-        except Exception:
-            continue
-        name = str((j.get("show") or {}).get("name", ""))
-        if match and match not in name:
-            continue
-        dl = j.get("delta_vs_first_show") or {}
-        added = [x.get("song") for x in (dl.get("added_compared_to_first_show")
-                                         or dl.get("added_confirmed") or []) if x.get("song")]
-        ps = dl.get("point_song_segment") or {}
-        out.append({"date": (j.get("show") or {}).get("date"),
-                    "segments": j.get("segments"), "songs": len(j.get("songs") or []),
-                    "added": added,
-                    "point_song": (ps.get("second_show_2026-10-10")
-                                   or (j.get("delta_vs_first_show") or {}).get("point_song")
-                                   or []),
-                    "no_removed": bool(dl.get("no_song_removed")),
-                    "file": f.name})
+    for day in ("2026-10-09", "2026-10-10"):
+        f = root / "data" / "show_setlists" / (day+"_北京.json")
+        j = json.loads(f.read_text(encoding="utf-8"))
+        seg = j["segment_list"]
+        flat = [song for item in seg for song in item["songs"]]
+        if j["show"]["date"] != day or "沉响与长歌" not in j["show"]["name"] or [x["no"] for x in seg] != list(range(1,len(seg)+1)) or len(seg)!=j["segments_no"] or len(flat)!=j["songs_n"] or len(set(flat))!=len(flat) or set(flat)!=set(j["songs"]):
+            raise ValueError("Review current separate concert registration before rendering")
+        points=[x["song"] for x in seg if x.get("note","").startswith("点歌 ")]
+        extra=j.get("has_encore_extra",[])
+        if len(points)!=4 or extra != ([] if day.endswith("09") else ["生日歌"]):
+            raise ValueError("Review current audience-request/extra registration")
+        composite=[x["songs"] for x in seg if len(x["songs"])>1]
+        out.append({"date":day,"segments":len(seg),"songs":len(flat),"titles":flat,"point_song":points,"extra":extra,"composite_count":len(composite),"composite_titles":sum(map(len,composite)),"file":f.name})
+    if out[0]["point_song"]==out[1]["point_song"]:
+        raise ValueError("Do not reuse audience requests between concerts")
+    a,b=out
+    b["only_second"]=[x for x in b["titles"] if x not in a["titles"]]
+    b["only_first"]=[x for x in a["titles"] if x not in b["titles"]]
     return out
 
 
@@ -99,30 +95,13 @@ def esc(s) -> str:
 
 
 def conversion_rows_for_project(project: dict, root: Path = ROOT) -> list[dict]:
-    """节目编号→实际歌曲换算式只属于《沉响与长歌》（精确 project id 门控）。
+    """编号与展开登记均从现行分夜歌单派生；其他项目一律无此口径。"""
+    return [{"date":r["date"],"primary":r["segments"],"total":r["songs"],
+             "with_encore":r["songs"]+len(r["extra"]) if r["extra"] else None,
+             "extra":r["extra"],
+             "conversion":f"{r['segments']} − {r['composite_count']} + {r['composite_titles']} = {r['songs']}"}
+            for r in nights_for(project,root)]
 
-    其他项目（《草原之夜》《长城长》，以及任何名称/字段相近的负例 fixture）
-    一律返回空，绝不把沉响的 23/28/29 等数字串到别的卡片。
-    """
-    if not isinstance(project, dict) or project.get("id") != CHENXIANG_ID:
-        return []
-    rows = []
-    for f in sorted((root / "data" / "show_setlists").glob("*.json")):
-        try:
-            j = json.loads(f.read_text(encoding="utf-8"))
-        except Exception:
-            continue
-        if "沉响" not in str((j.get("show") or {}).get("name", "")):
-            continue
-        rows.append({
-            "date": (j.get("show") or {}).get("date", f.stem),
-            "primary": j.get("songs_count_primary") or j.get("segments_no"),
-            "total": j.get("songs_count_total"),
-            "with_encore": j.get("songs_count_total_with_encore"),
-            "conversion": j.get("songs_count_conversion", ""),
-        })
-    rows.sort(key=lambda x: x["date"])
-    return rows
 
 
 parts: list[str] = []
@@ -131,7 +110,10 @@ for p in proj.get("projects", []):
     is_chenxiang = isinstance(p, dict) and p.get("id") == CHENXIANG_ID
     conv = ""
     sh = shows_for(p["match"])
+    nts = nights_for(p)
     sg = songs_for(p["match"])
+    if is_chenxiang:
+        sg = list(dict.fromkeys(x for row in nts for x in sorted(row["titles"])))
     cities = []
     for r in sh:
         c = (r.get("city") or "").strip()
@@ -149,11 +131,13 @@ for p in proj.get("projects", []):
             if _rows:
                 bits = []
                 for r in _rows:
-                    n = r["with_encore"] or r["total"]
-                    bits.append(f"{r['date']}：节目编号 <b>{r['primary']}</b>｜实际歌曲 <b>{n}</b> 首")
+                    line=f"{r['date']}：节目编号 <b>{r['primary']}</b>｜实际歌曲 <b>{r['total']}</b> 首（按歌单展开登记）"
+                    if r["extra"]:
+                        line+="；另列加唱《"+"、".join(esc(x) for x in r["extra"])+"》，含加唱的实际歌曲 <b>%d</b> 首"%r["with_encore"]
+                    bits.append(line)
                 conv = ("；".join(bits)
                         + "。换算式：" + (_rows[-1].get("conversion") or "")
-                        + "（旧文「19 段 / 26 曲」为早期口径，今以本行为准）")
+                        + "（旧文「19 段 / 26 曲」为早期口径，已作废；此为双人整场登记，不等同王晰个人实唱数）")
         except Exception as e:
             conv = f"（口径读取失败：{e}）"
     if not sg:
@@ -193,25 +177,23 @@ for p in proj.get("projects", []):
                                % (esc(c["role"]), esc(c["name"]), esc(c["highlight"]), esc(c["source"]))
                                for c in p["credits"]))
     if sg:
-        heading = "曲目（首场全场）" if is_chenxiang else "已登记曲目线索（非完整场次歌单）"
+        heading = "两晚登记曲目去重汇总（不含另列加唱）" if is_chenxiang else "已登记曲目线索（非完整场次歌单）"
         parts.append("<h3>%s</h3><p>%s</p>" % (heading, "".join('<span class="tag">%s</span>' % esc(s) for s in sg)))
-    nts = nights_for(p.get("match", ""))
     if nts:
         night_rows = []
         for n in nts:
-            extra = []
-            if n.get("added"):
-                extra.append("新增：" + "、".join(esc(x) for x in n["added"]))
-            if n.get("point_song"):
-                extra.append("点歌段：" + "、".join(esc(x) for x in n["point_song"]))
-            if n.get("no_removed"):
-                extra.append("无曲目被顶掉")
+            extra = ["点歌段："+"、".join(esc(x) for x in n["point_song"])]
+            if n["extra"]:
+                extra.append("另列加唱："+ "、".join(esc(x) for x in n["extra"]))
+            if n.get("only_second"):
+                extra.append("仅次晚歌单登记："+ "、".join(esc(x) for x in n["only_second"]))
+            if n.get("only_first"):
+                extra.append("仅首晚歌单登记："+ "、".join(esc(x) for x in n["only_first"]))
             night_rows.append("<tr><td>%s</td><td>%s</td><td>%s</td><td class=meta>%s</td></tr>"
-                        % (esc(n.get("date")), esc(n.get("segments") or "—"),
-                           esc(n.get("songs")), "；".join(extra) or esc(n.get("file"))))
+                        % (esc(n["date"]), esc(n["segments"]), esc(n["songs"]), "；".join(extra)))
         parts.append("<h3>按夜场次与歌单差异</h3>"
-                     "<table><tr><th>日期</th><th>段数</th><th>曲目数</th><th>与首场差异</th></tr>%s</table>"
-                     "<p class=meta>数据源：<code>data/show_setlists/*.json</code>（按夜独立歌单）｜"
+                     "<table><tr><th>日期</th><th>编号数</th><th>展开登记曲目数（另列加唱除外）</th><th>各晚点歌及登记差异</th></tr>%s</table>"
+                     "<p class=meta>数据源：<code>data/show_setlists/*.json</code>（按夜独立歌单；登记差集不能推断替换、取消或未唱）｜"
                      "★ 本页场次属「院团合作场次（东演）」，与个人巡演 59 场<b>分列</b>，不得混加</p>"
                      % "".join(night_rows))
     if sh:
@@ -266,7 +248,7 @@ html = """<!DOCTYPE html>
 <h1>东演合作专区<span class="badge">%(_org)s</span></h1>
 <p class="lead">%(orgnote)s</p>
 %(body)s
-<div class="box"><b>口径提醒</b>：本页收录的是王晰与院团合作的<b>单场 / 驻演项目</b>，<b>不计入</b>站点巡演口径「全站 64 场 = 巡演 59 + 签唱会 5」；巡演场次见 <a href="live/">演出详情目录</a> 与 <a href="map/">巡演地图</a>。</div>
+<div class="box"><b>口径提醒</b>：本页收录的是王晰与院团合作的<b>单场 / 驻演项目</b>，与个人巡演、签唱会等歌单活动登记<b>分列</b>，不同资料口径不直接相加；巡演场次见 <a href="live/">演出详情目录</a> 与 <a href="map/">巡演地图</a>。</div>
 <p class="meta">页面生成：%(today)s ｜ 数字全部由 <code>data/activity_master.json</code> 派生（不写死）｜ 定性内容维护于 <code>data/dongyan_projects.json</code></p>
 </main>
 <!-- FOOTER_NAV_START --><!-- FOOTER_NAV_END -->

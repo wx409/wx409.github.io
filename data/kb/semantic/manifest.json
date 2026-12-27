@@ -1,6 +1,6 @@
 {
  "schema": "kb-vectors/v2",
- "generated_at": "2026-12-27 09:55:08",
+ "generated_at": "2026-12-27 20:08:36",
  "model": "BAAI/bge-small-zh-v1.5",
  "dim": 512,
  "quant": "int8 scale=127",
@@ -31,9 +31,9 @@
  "content_hash_algorithm": "sha256(text)",
  "incremental_update": true,
  "rebuild_reason": "incremental",
- "reused_vectors": 5792,
- "encoded_vectors": 9,
- "removed_docs": 9,
+ "reused_vectors": 5799,
+ "encoded_vectors": 2,
+ "removed_docs": 0,
  "model_fingerprint": {
   "algorithm": "sha256-tree-v1",
   "model": "BAAI/bge-small-zh-v1.5",
@@ -57,20 +57,20 @@
  "index_files_sha256_algorithm": "sha256",
  "index_files": {
   "docs.json": {
-   "sha256": "15306852a1bd8996d260e5978d36454636b00a7d7c246039fc5ca5879fbd7756",
-   "bytes": 969395
+   "sha256": "941a57bd2b4cf9b482dcc82ce8ab08beec16b10ad747d658f0489bdd9bedc6e6",
+   "bytes": 969446
   },
   "doc_hashes.json": {
-   "sha256": "2d8959892807e78381e045fc5d618377d9383b75e969fc906283f17064ef09dc",
+   "sha256": "fee0d9e4174f19a0830683166af98b6b76419eb95ed4fe0ba17e2346931022b3",
    "bytes": 608747
   },
   "vectors.bin": {
-   "sha256": "aec6df89fa0a04485d480d51ba27414350ea8548e1a8d46d3675b74c24d37ece",
+   "sha256": "c16ec22c1a3dddaa691ee5a1f277559e1ac86fc0a9f10c0fe7801f2ea1de559b",
    "bytes": 2970112
   },
   "graph.json": {
-   "sha256": "157029bcd8e9ae24ee61a150f8a76f60c4add27e02b4d85b7593b85ae2537f07",
-   "bytes": 2041692
+   "sha256": "26f2f988a8c727bba9a59d5cde029ffd520d38db36884de3f887ac4f9871a27d",
+   "bytes": 2041717
   }
  },
  "validation": {
