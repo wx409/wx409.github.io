@@ -23,6 +23,7 @@ from datetime import datetime
 from pathlib import Path
 
 import pandas as pd
+from relative_setlist_positions import rules, place
 
 ROOT = Path(__file__).resolve().parent.parent
 LIVE = ROOT / "live"
@@ -160,6 +161,7 @@ def main() -> int:
         scene_notes[("2020-12-19", "南宁")] = (expected,)
     df = df[df["曲目"].notna() & (df["曲目"].astype(str).str.strip() != "")].copy()
     df["日期"] = pd.to_datetime(df["日期"]).dt.strftime("%Y-%m-%d")
+    positions = rules(ROOT)
     skip = existing_dates()
     made = skipped = 0
     for (date, scene, tour), g in df.groupby(["日期", "场次", "巡次"]):
@@ -175,6 +177,7 @@ def main() -> int:
             "note": str(r.get("备注") or "").strip(),
             "source": str(r.get("来源") or "").strip(),
         } for i, (_, r) in enumerate(g.iterrows())]
+        rows = place(rows, date, scene, positions, title="song", order="no")
         city = clean_city(scene)
         filename = f"t{NUM[lun]}-{city}-{date.replace('-', '')}.html"
         if date in skip and not skip[date].startswith("t"):

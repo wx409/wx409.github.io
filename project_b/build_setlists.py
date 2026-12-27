@@ -9,6 +9,7 @@ from datetime import datetime
 from pathlib import Path
 
 import pandas as pd
+from relative_setlist_positions import rules, place
 
 ROOT = Path(__file__).resolve().parent.parent
 LONG_TABLE = r"E:\wx\index_records\历次巡演歌单\王晰巡演歌单长表_单一事实源.xlsx"
@@ -192,6 +193,9 @@ def main():
             out["setlists"] = {k: setlists[k] for k in sorted(setlists)}
     except Exception as e:
         print(f"  [override] confirmed_show_overrides 读取失败: {e}")
+    positions = rules(ROOT)
+    for day, rec in setlists.items():
+        rec["songs"] = place(rec["songs"], day, rec["scene"], positions)
     for day, timeline in events.items():
         rec = setlists[day]
         assert sum(s["order"]==timeline[0]["after_order"] for s in rec["songs"])==1
