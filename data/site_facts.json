@@ -1,10 +1,11 @@
 {
- "generated_at": "2026-12-26 22:05",
+ "generated_at": "2026-12-27 17:10",
  "setlist_shows": 66,
  "tour_shows": 59,
  "other_shows": 7,
+ "other_shows_scope": "歌单收录的非个人巡演活动（含签唱会等），并非全部非巡演活动。",
  "tour_cities": 22,
- "setlist_songs": 1263,
+ "setlist_songs": 1260,
  "per_tour": {
   "一巡": 17,
   "二巡": 11,
@@ -13,12 +14,19 @@
   "五巡": 8,
   "六巡": 2
  },
+ "album_catalog_scope": "旧录音室声学素材目录 data/archive_vocal_albums.json 的登记规模；不代表全部发行专辑或作品，也不是现行已复核测量。",
  "album_songs": 72,
  "albums_total": 8,
- "lowest_note": "B1",
- "lowest_hz_published": 61.5,
- "span_median": 2.23,
- "span_max": 3.41,
+ "acoustic": {
+  "version": "1.0",
+  "current_source": "/data/acoustic_usable_v1.json",
+  "positioning": "有限范围可用：仅收录短时音高候选事件及证据边界，不构成完整音域测定，不确认最低音、最高音、最高稳定音或现场音域极值。",
+  "candidate_claim_ids": [
+   "V1-CAND-HIGH-F5",
+   "V1-TOUCH-B1-DUOTING"
+  ]
+ },
+ "acoustic_measurement_status": "legacy_derived_not_current",
  "measured_rows": 1423,
  "live_measured_rows": 1162,
  "live_measured_songs": 531

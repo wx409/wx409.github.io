@@ -177,7 +177,7 @@ def build_jsonld(st: dict, generated_at: str) -> str:
         note += f"；全站另有 {extra} 场签唱会等非巡演演出，合计 {st['total_shows']} 场。）" if extra else "。）"
         faq.append({
             "q": "王晰一共巡演了多少场？",
-            "a": f"王晰 2019-2026 年共完成 {len(st['tour_stats'])} 轮巡演、{total} 场，覆盖 {st['total_cities']} 个城市。" + note,
+            "a": f"王晰 2019-2026 年已有 {len(st['tour_stats'])} 轮巡演记录、累计 {total} 场，覆盖 {st['total_cities']} 个城市；第六巡仍在进行。" + note,
         })
 
     main_entity = [
@@ -283,7 +283,7 @@ def build_page(st: dict, jsonld: str) -> str:
         '<h2>🧭 巡演足迹</h2><p class="story-intro">六轮巡演，从 2019 到 2026——每轮的规模都在这里。'
         f'（口径：六轮巡演合计 {st["tour_shows"]} 场；另有签唱会等非巡演演出 '
         f'{st["total_shows"] - st["tour_shows"]} 场，全站合计 {st["total_shows"]} 场、{st["total_cities"]} 城、'
-        f'{st["total_songs"]} 首有现场记录的歌。线上大屏仅覆盖官宣窗口，故不含 2019-04-14 等早期场次。）</p>'
+        f'{st["total_songs"]} 个带现场记录的实体索引曲名。线上大屏仅覆盖官宣窗口，故不含 2019-04-14 等早期场次。）</p>'
         '<table><tr><th>轮次</th><th>主题</th><th>城市</th><th>场次</th></tr>'
         + "".join(rows) + "</table></section>"
     )
