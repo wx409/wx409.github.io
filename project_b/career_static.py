@@ -53,10 +53,11 @@ def render_tours(tours, manifest):
                        f'{(" · "+esc(flag)) if flag else ""}</h4><p class="career-stop-meta">歌手：王晰 · {esc(venue)}</p>'
                        f'<div class="career-stop-links">{direct}{index}</div>')
             if songs:
-                out.append(f'<details class="career-song-detail"><summary>展开本场歌单（{len(songs)} 条曲目） · 首条《{esc(s["opening"])}》 · 末条《{esc(s["closing"])}》</summary><ol class="song-list">')
+                first_prefix = "首曲待核 · " if s["first_listed_status"] == "首曲待核" else ""
+                out.append(f'<details class="career-song-detail"><summary>展开本场歌单（{len(songs)} 条曲目） · {first_prefix}歌单首条《{esc(s["first_listed"])}》 · 末条《{esc(s["last_listed"])}》</summary><ol class="song-list">')
                 for j,x in enumerate(songs):
                     order=x.get("order")
-                    if order is None: order=j+1
+                    if order in (0, None): order="待核"
                     note=esc(x.get("note"))
                     note_html='<span class="snote"> · '+note+'</span>' if note else ""
                     out.append(f'<li><span class="so">{esc(order)}</span><span><span class="sn">{esc(x["title"])}</span>'

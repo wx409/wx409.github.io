@@ -54,7 +54,7 @@ def build_page(data: dict) -> str:
             for s in v["songs"]:
                 note = f'<span class="s-note">{esc(s["note"])}</span>' if s.get("note") else ""
                 rows.append(
-                    f'<li><span class="s-order">{s["order"]}</span>'
+                    f'<li><span class="s-order">{esc("待核" if s["order"] in (0, None) else s["order"])}</span>'
                     f'<span class="s-title">{esc(s["title"])}</span>{note}</li>'
                 )
                 for event in v.get("events", []):
@@ -128,7 +128,7 @@ h3{{color:#444;margin:18px 0 8px;}}
 <p style="color:#666;font-size:14px;">2019-2026 全站 <strong>{len(setlists)}</strong> 场有歌单演出（{tour_breakdown}），共 <strong>{total_songs}</strong> 条曲目记录（含现场备注）。数据来源：data/setlists.json（长表 + extra_setlists）。</p>
 <div class="tour-nav">{"" .join(nav)}</div>
 {newline.join(sections)}
-<p class="footnote">曲目与顺序以 data/setlists.json（长表 + extra_setlists）为准；备注含现场验证信息。
+<p class="footnote">登记曲目与原序号来自 data/setlists.json（长表 + extra_setlists）；登记首末条不等于已核实的实际开场或末曲，序号空缺/0 显示“待核”；备注含现场验证信息。
 场次为本站合并口径；线上大屏仅覆盖官宣窗口，故不含 2019-04-14 等早期场次。生成时间 {esc(data["generated_at"])}。</p>
 </body>
 </html>

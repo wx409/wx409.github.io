@@ -170,7 +170,7 @@ def main() -> int:
         lun = m.group(1)
         g = g.sort_values("场次内序号")
         rows = [{
-            "no": r.get("场次内序号") or i + 1,
+            "no": "待核" if pd.isna(r.get("场次内序号")) or r.get("场次内序号") == 0 else r.get("场次内序号"),
             "song": str(r.get("曲目") or "").strip(),
             "note": str(r.get("备注") or "").strip(),
             "source": str(r.get("来源") or "").strip(),

@@ -455,9 +455,13 @@ def _build_payload(src: Source, c: Checks, mode: str, commit: str | None, fixtur
             for l in links:
                 if l["url"] not in seen:
                     seen.add(l["url"]); uniq.append(l)
+            # 登记首末条不是已核实的实际开场或结束；零序号和已标明的顺序冲突不作首曲推断。
+            first = songs[0] if songs else {}
+            first_pending = bool(first and (first.get("order") in (0, None)
+                or any("全场序号待复核" in x.get("note","") or "原开场标注待复核" in x.get("note","") for x in songs)))
             shows.append({
                 "id": f"{key}|{d}|{city}", "date": d, "city": city, "venue": s.get("venue") or "待补", "theme": s.get("theme") or "",
-                "type": kind, "song_count": len(songs), "opening": songs[0]["title"] if songs else "", "closing": songs[-1]["title"] if songs else "",
+                "type": kind, "song_count": len(songs), "first_listed": first.get("title", ""), "last_listed": songs[-1]["title"] if songs else "", "first_listed_status": "首曲待核" if first_pending else "歌单首条",
                 "note": city_notes.get((d, key, city), ""), "songs": songs, "events": s.get("events", []), "links": uniq[:5],
             })
         last_note = shows[-1]["note"] or ""

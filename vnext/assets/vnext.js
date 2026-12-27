@@ -206,8 +206,8 @@
       }).map(function (g) {
         var badge = g.status === '进行中' ? 'tag tag-red' : 'tag';
         var stops = g.shows.map(function (s) {
-          var songs = s.songs.map(function (x, i) { return '<li><span class="so">' + esc(String(x.order || (i + 1))) + '</span><span><span class="sn">' + esc(x.title) + '</span>' + (x.note ? ' <span class="snote">· ' + esc(x.note) + '</span>' : '') + '</span></li>'; }).join('');
-          return '<article class="tour-stop" id="stop-' + esc(s.date) + '"><div class="ts-main"><span class="ts-date">' + esc(s.date) + '</span><span class="ts-city">' + esc(s.city) + (s.note ? ' · ' + esc(s.note) : '') + '</span><span class="ts-venue">' + esc(s.venue) + '</span><span class="ts-meta">' + s.song_count + ' 首 · 开场《' + esc(s.opening) + '》</span></div>' + tourLinksHtml(s.links) + '<details><summary>本场歌单（' + s.song_count + ' 首） · 末首《' + esc(s.closing) + '》</summary><ol class="song-list">' + songs + '</ol></details></article>';
+          var songs = s.songs.map(function (x, i) { return '<li><span class="so">' + esc(String((x.order == null || x.order === 0) ? '待核' : x.order)) + '</span><span><span class="sn">' + esc(x.title) + '</span>' + (x.note ? ' <span class="snote">· ' + esc(x.note) + '</span>' : '') + '</span></li>'; }).join('');
+          return '<article class="tour-stop" id="stop-' + esc(s.date) + '"><div class="ts-main"><span class="ts-date">' + esc(s.date) + '</span><span class="ts-city">' + esc(s.city) + (s.note ? ' · ' + esc(s.note) : '') + '</span><span class="ts-venue">' + esc(s.venue) + '</span><span class="ts-meta">' + s.song_count + ' 条 · ' + (s.first_listed_status === '首曲待核' ? '首曲待核 · ' : '') + '歌单首条《' + esc(s.first_listed) + '》</span></div>' + tourLinksHtml(s.links) + '<details><summary>本场歌单（' + s.song_count + ' 条） · 末条《' + esc(s.last_listed) + '》</summary><ol class="song-list">' + songs + '</ol></details></article>';
         }).join('');
         return '<section class="tour-group" id="tour-' + esc(g.key) + '" data-group="' + esc(g.key) + '" data-type="' + esc(g.type) + '"><div class="tour-head"><div class="th-top"><span class="' + badge + '">' + esc(g.status) + '</span><span class="th-dates">' + esc(g.date_start) + ' → ' + esc(g.date_end) + '</span></div><h3>' + esc(g.title) + '</h3><div class="tour-stats"><span><b>' + g.count + '</b> 场</span><span><b>' + g.city_count + '</b> 城</span><span>主题：<b>' + esc(g.theme) + '</b></span></div><p class="th-note">' + esc(g.status_note) + '</p></div><div class="tour-stop-list">' + stops + '</div></section>';
       }).join('');
@@ -249,7 +249,7 @@
         items.push({ cat: '舞台', type: 'tour', title: g.title + '（' + g.date_start + ' → ' + g.date_end + '）', text: [g.status, g.status_note, g.theme, g.cities.join(' '), '共 ' + g.count + ' 场', '巡次 ' + g.key].join(' '), link: 'career.html#tour-' + g.key, badge: g.status === '进行中' ? '进行中' : 'setlist' });
         g.shows.forEach(function (s) {
           var songsText = s.songs.map(function (x) { return x.title; }).join(' ');
-          items.push({ cat: '舞台', type: 'show', title: s.date + ' · ' + s.city + ' · ' + s.venue, text: [g.key, g.title, s.note, s.theme, s.song_count + ' 首', '开场 ' + s.opening, '末首 ' + s.closing, songsText].join(' '), link: 'career.html#stop-' + s.date, badge: 'setlist' });
+          items.push({ cat: '舞台', type: 'show', title: s.date + ' · ' + s.city + ' · ' + s.venue, text: [g.key, g.title, s.note, s.theme, s.song_count + ' 条', s.first_listed_status, '歌单首条 ' + s.first_listed, '末条 ' + s.last_listed, songsText].join(' '), link: 'career.html#stop-' + s.date, badge: 'setlist' });
         });
       });
       (D.tours.otherStages || []).forEach(function (s) {
