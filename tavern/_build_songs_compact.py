@@ -1,9 +1,13 @@
 # -*- coding: utf-8 -*-
 """生成 tavern 页面的轻量歌曲表 songs_compact.json（从 dashboard_data.json 提取，保持与数据源同步）。"""
-import json, os
+import json, os, sys
+from pathlib import Path
 
 base = os.path.dirname(os.path.abspath(__file__))
-src = os.path.join(base, "..", "dashboard", "dashboard_data.json")
+root = Path(base).parent
+sys.path.insert(0, str(root / "project_b"))
+from operational_raw import raw_path, raw_and_project
+src = raw_path("dashboard", root)
 dst = os.path.join(base, "songs_compact.json")
 
 with open(src, "r", encoding="utf-8") as f:
@@ -30,7 +34,7 @@ out = {
     "count": len(songs),
     "songs": songs,
 }
-with open(dst, "w", encoding="utf-8") as f:
-    json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
+raw = json.dumps(out, ensure_ascii=False, separators=(",", ":")).encode("utf8")
+raw_and_project("compact", raw, root)
 
 print("songs_compact.json ->", len(songs), "songs")

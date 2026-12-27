@@ -18,7 +18,8 @@ import openpyxl
 import pandas as pd
 
 XLSX = r"E:\wx\收听人数（2026.7.24）.xlsx"
-COMPACT = r"D:\wx409.github.io\tavern\songs_compact.json"
+from operational_raw import raw_path
+COMPACT = str(raw_path("compact"))
 PODCAST = r"D:\wx409.github.io\data\podcast_mids.json"
 EXCLUDED = r"D:\wx409.github.io\data\excluded_songs.json"
 TPL = ("https://y.qq.com/m/client/music_index/index.html?ADTAG=cbshare"

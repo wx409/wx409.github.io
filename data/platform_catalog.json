@@ -9939,27 +9939,6 @@
   },
   {
    "platform": "qqmusic",
-   "platform_song_id": "001UX0Ui3fcELy",
-   "title": "王晰周深疑似要再度同框 小鬼隔空喊话薛之谦求合作",
-   "artists": "Q音速报/王晰/周深/Lil Ghost小鬼",
-   "album": "",
-   "release_date": null,
-   "duration_s": null,
-   "url": "https://y.qq.com/n/ryqq/songDetail/001UX0Ui3fcELy",
-   "source": "data/qq_singer_songs.json",
-   "fetched_at": "2026-12-18 18:52:56",
-   "version_tags": [],
-   "version_type": "studio",
-   "identity_status": "existing_site_catalog",
-   "match_source": "qq_mid",
-   "site_key": null,
-   "site_name": null,
-   "match_method": "",
-   "match_confidence": "unmatched",
-   "include_site": true
-  },
-  {
-   "platform": "qqmusic",
    "platform_song_id": "001WfVhl24yr7a",
    "title": "Autumn Leaves(2016我是歌手第四季第9期: 踢馆赛现场)",
    "artists": "王晰",
@@ -35341,5 +35320,7 @@
    "match_confidence": "high",
    "include_site": true
   }
- ]
+ ],
+ "presentation_scope": "public_catalog",
+ "aggregate_scope": "source_catalog"
 }

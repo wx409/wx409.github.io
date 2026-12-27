@@ -1745,13 +1745,6 @@
    "rank": null,
    "checked": "2026-12-02"
   },
-  "001UX0Ui3fcELy": {
-   "name": "王晰周深疑似要再度同框 小鬼隔空喊话薛之谦求合作",
-   "has_index": false,
-   "index": null,
-   "rank": null,
-   "checked": "2026-12-02"
-  },
   "001V5Y1P1zbZ0D": {
    "name": "无所谓\n王晰",
    "has_index": false,
@@ -5151,5 +5144,7 @@
  "catalog_size": 735,
  "with_index": 1,
  "outside_snapshot": [],
- "outside_known_list": []
+ "outside_known_list": [],
+ "presentation_scope": "public_catalog",
+ "aggregate_scope": "source_catalog"
 }

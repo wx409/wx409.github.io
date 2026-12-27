@@ -37,7 +37,8 @@ def main() -> int:
     reg = load(GRAPH / "song_registry.json", {})
     x = pd.read_excel(XLSX, sheet_name=0)
     x["mid"] = x["ngrid_链接"].astype(str).str.extract(r"[?&]mid=([0-9A-Za-z]+)")[0]
-    dash = load(ROOT / "dashboard" / "dashboard_data.json", {})
+    from operational_raw import read_raw
+    dash = read_raw("dashboard", ROOT)
 
     hard: list[str] = []
     warn: list[str] = []
@@ -100,7 +101,7 @@ def main() -> int:
           "黎明前的黑暗 preferred_reason 未写荣誉=6")
 
     # 告警：catalog scan
-    cat = load(DATA / "catalog_index_scan.json", {})
+    cat = read_raw("catalog_scan", ROOT)
     if cat.get("with_index") == 1 and not cat.get("self_check"):
         warn.append("catalog_index_scan: with_index=1 / 735，且 self_check 缺失；不能据此选 canonical mid")
 

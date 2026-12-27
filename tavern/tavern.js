@@ -83,12 +83,13 @@
     if (!tags.length) return false;
     return item.moods.some(function (m) { return tags.indexOf(m) >= 0; });
   }
-  function fetchJSON(url, timeout) {
+  function fetchJSON(url, timeout, noCache) {
     timeout = timeout || 8000;
     return new Promise(function (resolve, reject) {
       var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
       var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, timeout);
       var opt = { method: 'GET' };
+      if (noCache) opt.cache = 'no-store';
       if (ctrl) opt.signal = ctrl.signal;
       fetch(url, opt).then(function (r) {
         if (!r.ok) throw new Error('HTTP ' + r.status);
@@ -112,7 +113,6 @@
     this.base = options.base || './';
     this._assets = null;        // {lyrics, interview, golden, tavern}
     this._songPool = null;      // {list: [{name,...}], data: dashboard原始对象或compact}
-    this._songCacheKey = '__tavern_songs_v2__';
     this._assetsPromise = null;
     this._songsPromise = null;
     this._transcripts = null;   // 完整逐字稿 {EP01_P1: {text, theme, ...}, ...}
@@ -143,46 +143,28 @@
     return this._assetsPromise;
   };
 
-  /* 懒加载歌曲池：优先 dashboard_data.json（动态数据源），失败降级 songs_compact.json */
+  /* 先载入展示目录，再用同一身份键获取最新指标；无目录时不回退到未审数据。 */
   TavernKeeper.prototype.loadSongs = function () {
     var self = this;
     if (this._songsPromise) return this._songsPromise;
-
-    /* 1. 尝试本地缓存（sessionStorage，量大时自动放弃） */
-    try {
-      var cached = sessionStorage.getItem(this._songCacheKey);
-      if (cached) {
-        var obj = JSON.parse(cached);
-        this._songPool = obj;
-        this._songsPromise = Promise.resolve(obj);
-        return this._songsPromise;
-      }
-    } catch (e) { /* 忽略配额问题 */ }
-
-    var fromDashboard = fetchJSON('../dashboard/dashboard_data.json', 12000)
-      .then(function (data) {
-        var list = (data.song_index || []).map(function (s) {
-          return { uid: cleanMid(s.uid), name: s.name, attr: s.attr, release: s.release,
-                   latest: s.latest, mean30: s.mean30, peak: s.peak, lifecycle: s.lifecycle };
-        });
-        return { source: 'dashboard_data.json', version: data.timestamp || '', list: list };
-      });
-    var fromCompact = fetchJSON(this.base + 'songs_compact.json', 8000)
-      .then(function (data) { return { source: 'songs_compact.json', version: data.generated_at || '', list: (data.songs || []).map(function (x) {
-        return { uid: cleanMid(x.uid), name: x.name, attr: x.attr, release: x.release,
-                 latest: x.latest, mean30: x.mean30, peak: x.peak, lifecycle: x.lifecycle };
-      }) }; });
-
-    this._songsPromise = fromDashboard
-      .catch(function () { return fromCompact; })
-      .then(function (pool) {
-        self._songPool = pool;
-        /* 缓存：2MB 级别的数据尝试存入，失败无妨 */
-        try {
-          if (pool.list.length > 0) sessionStorage.setItem(self._songCacheKey, JSON.stringify(pool));
-        } catch (e) { /* 配额不足则跳过缓存 */ }
-        return pool;
-      });
+    function view(x) {
+      return { uid: cleanMid(x.uid), name: x.name, attr: x.attr, release: x.release,
+               latest: x.latest, mean30: x.mean30, peak: x.peak, lifecycle: x.lifecycle };
+    }
+    function key(uid, name) { return JSON.stringify([uid || '', name || '']); }
+    this._songsPromise = fetchJSON(this.base + 'songs_compact.json', 8000, true)
+      .then(function (compact) {
+        if (compact.schema !== 'song-display/v1' || !Array.isArray(compact.songs) ||
+            !Array.isArray(compact.dashboard_keys)) throw Error('展示目录暂不可用');
+        var fallback = { source: 'songs_compact.json', version: compact.generated_at || '',
+                         list: compact.songs.map(view) };
+        var allowed = new Set(compact.dashboard_keys.map(function (x) { return key(x[0], x[1]); }));
+        return fetchJSON('../dashboard/dashboard_data.json', 12000).then(function (data) {
+          if (!Array.isArray(data.song_index)) throw Error('歌曲指标暂不可用');
+          return { source: 'dashboard_data.json', version: data.timestamp || '',
+                   list: data.song_index.filter(function (x) { return allowed.has(key(x.uid,x.name)); }).map(view) };
+        }).catch(function () { return fallback; });
+      }).then(function (pool) { self._songPool = pool; return pool; });
     return this._songsPromise;
   };
 

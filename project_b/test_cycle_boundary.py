@@ -99,6 +99,25 @@ class Cycle(unittest.TestCase):
         self.assertNotIn("E:",f.read_text("utf8"))
         self.copy("dashboard/dashboard_data.json")
         base=cb.fingerprint(self.r)
-        subprocess.run([sys.executable,"-B",str(f)],check=True)
-        cb.unchanged(self.r,base)
+        # Private operational dependency is now explicit; preserve the original protected-file assertion.
+        import os
+        for n in ("operational_raw.py","public_song_display.py"):
+            self.copy("project_b/"+n)
+        with tempfile.TemporaryDirectory() as external:
+            private=Path(external)
+            env=dict(os.environ,WX409_OPERATIONAL_RAW_ROOT=str(private/"absent"))
+            failed=subprocess.run([sys.executable,"-B",str(f)],env=env,capture_output=True)
+            self.assertNotEqual(failed.returncode,0)
+            cb.unchanged(self.r,base)
+            raw=private/"raw";raw.mkdir()
+            pool={"count":1,"songs":[{"uid":"L:fixture-public-id","name":"fixture public song"}]}
+            (raw/"songs_compact.json").write_text(json.dumps(pool),encoding="utf8")
+            (raw/"dashboard_data.json").write_text(json.dumps({"song_index":pool["songs"]}),encoding="utf8")
+            receipt=private/"receipt.json";receipt.write_text("[]",encoding="utf8")
+            approval=private/"approval.json";approval.write_text(json.dumps({"schema":1,"private_originals":str(receipt),"material_records":[]}),encoding="utf8")
+            public=self.r/"tavern/songs_compact.json";public.parent.mkdir();public.write_text(json.dumps(pool),encoding="utf8")
+            env.update(WX409_OPERATIONAL_RAW_ROOT=str(raw),WX409_REGISTRY_REVIEW=str(approval))
+            subprocess.run([sys.executable,"-B",str(f)],env=env,check=True)
+            self.assertEqual(json.loads(public.read_text("utf8"))["songs"],pool["songs"])
+            cb.unchanged(self.r,base)
 if __name__=="__main__":unittest.main(verbosity=2)

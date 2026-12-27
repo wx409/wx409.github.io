@@ -7,8 +7,10 @@ import time
 import urllib.parse
 import urllib.request
 
-POOL = r"D:\wx409.github.io\tavern\songs_compact.json"
-OUT = r"D:\wx409.github.io\data\song_playable.json"
+from operational_raw import raw_path, raw_and_project
+POOL = raw_path("compact")
+raw_path("playable")
+OUT = str(raw_path("playable"))
 
 d = json.load(open(POOL, encoding="utf-8"))
 items = d["songs"] if isinstance(d, dict) and "songs" in d else d
@@ -45,7 +47,7 @@ for i, x in enumerate(items, 1):
         print("  %d/%d｜可播 %d｜不可 %d｜%.0fs" % (i, len(items), len(ok), len(fail), time.time() - t0), flush=True)
     time.sleep(0.12)
 
-json.dump({"generated_at": time.strftime("%Y-%m-%d %H:%M"),
-           "playable": ok, "unplayable": fail, "no_mid": skip},
-          open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+payload = {"generated_at": time.strftime("%Y-%m-%d %H:%M"),
+           "playable": ok, "unplayable": fail, "no_mid": skip}
+raw_and_project("playable", json.dumps(payload, ensure_ascii=False, indent=1).encode("utf8"))
 print("完成：可播 %d｜不可播 %d｜无 mid %d｜→ %s" % (len(ok), len(fail), skip, OUT))

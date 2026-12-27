@@ -98,7 +98,8 @@ def row(platform, sid, title, artists, album, url, source, release=None, duratio
     return r
 
 def collect_qq():
-    p = DATA / "qq_singer_songs.json"
+    from operational_raw import raw_path
+    p = raw_path("qq_catalog", ROOT)
     d = json.loads(p.read_text(encoding="utf-8"))
     rows = []
     for s in d.get("songs", []):
@@ -323,8 +324,13 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--skip-qishui", action="store_true")
     ap.add_argument("--qishui", action="store_true", help="尝试汽水种子 SSR（36 次请求）")
-    ap.add_argument("--out", default=str(DATA / "platform_catalog.json"))
+    ap.add_argument("--out", default=None, help="Optional private export outside website root")
     args = ap.parse_args()
+    from operational_raw import raw_path, raw_and_project
+    raw_path("platform_catalog", ROOT)
+    raw_path("qq_catalog", ROOT)
+    if args.out and Path(args.out).resolve().is_relative_to(ROOT.resolve()):
+        raise ValueError("Raw export must be outside website root")
     qq, qs = collect_qq()
     ne, ns = collect_netease()
     kg, ks = collect_kugou()
@@ -358,7 +364,11 @@ def main():
         "counts": counts,
         "rows": rows,
     }
-    Path(args.out).write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    raw_bytes = json.dumps(out, ensure_ascii=False, indent=1).encode("utf8")
+    if args.out:
+        Path(args.out).write_bytes(raw_bytes)
+    else:
+        raw_and_project("platform_catalog", raw_bytes, ROOT)
     summary = {"generated_at": NOW, "counts": counts, "stats": {"netease": ns, "kugou": ks, "qishui": qss}}
     (DATA / "platform_catalog_summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps({"counts": counts, "stats": summary["stats"]}, ensure_ascii=False, indent=2))

@@ -24,7 +24,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 REG = ROOT / "data" / "graph" / "song_registry.json"
-DASH = ROOT / "dashboard" / "dashboard_data.json"
+from operational_raw import raw_path
+DASH = raw_path("dashboard", ROOT)
 SS = ROOT / "data" / "songs_shows_index.json"
 OUT = ROOT / "works-registry.html"
 SITE = "https://wx409.github.io"

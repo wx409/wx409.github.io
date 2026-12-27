@@ -3,11 +3,14 @@ import json
 import re
 import time
 import urllib.request
+from operational_raw import raw_path, raw_and_project
+compact_source = raw_path("compact")
+raw_path("qq_catalog")
 
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120.0 Safari/537.36"
 CK = open(r"E:\wx\index_records\qqmusic.txt", encoding="utf-8", errors="ignore").read().strip()
 H = {"User-Agent": UA, "Referer": "https://y.qq.com/", "Cookie": CK, "Content-Type": "application/json"}
-OUT = r"D:\wx409.github.io\data\qq_singer_songs.json"
+OUT = str(raw_path("qq_catalog"))
 
 
 def search(page, num=60):
@@ -52,7 +55,7 @@ def norm(x):
     return re.sub(r"[\s《》()（）\-—·]", "", str(x or "")).lower()
 
 
-comp = json.load(open(r"D:\wx409.github.io\tavern\songs_compact.json", encoding="utf-8"))
+comp = json.load(open(compact_source, encoding="utf-8"))
 items = comp["songs"] if isinstance(comp, dict) and "songs" in comp else comp
 local_mids = {str(x.get("uid"))[2:] for x in items if str(x.get("uid", "")).startswith("L:")}
 audio = json.load(open(r"D:\wx409.github.io\data\tavern_audio.json", encoding="utf-8"))["items"]
@@ -66,7 +69,6 @@ print("本地都没有：%d 首（播客 %d / 歌 %d）" % (len(missing), len(po
 for s in real[:15]:
     print("   ", (s["name"] or "")[:38], "|", (s["album"] or "")[:18], s["mid"])
 
-json.dump({"query": "王晰", "count": len(songs), "songs": songs,
-           "missing_in_local": missing},
-          open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+payload = {"query": "王晰", "count": len(songs), "songs": songs, "missing_in_local": missing}
+raw_and_project("qq_catalog", json.dumps(payload, ensure_ascii=False, indent=1).encode("utf8"))
 print("\n→", OUT)

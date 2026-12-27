@@ -58,6 +58,9 @@ def publish(owner):
         git("ls-files","--error-unmatch","--",*OWNERS[owner])
         if hashes()!=expected:
             raise RuntimeError("writer overlap")
+        if owner in {"monthly","catalog_scan"}:
+            from operational_raw import require_current_projection
+            require_current_projection("platform_catalog" if owner=="monthly" else "catalog_scan", ROOT)
         if new:
             git("add","--",*new)
         changed = git("diff","--name-only","-z","HEAD","--",*paths).decode().strip("\0").split("\0")

@@ -18,6 +18,8 @@
   var songs = [];          // 合并后的歌曲档案
   var nameIndex = [];      // 歌名/别名索引
   var insights = [];       // 预计算洞察句
+  var reviewedSongKeys = null;
+  function displayKey(uid,name) { return JSON.stringify([uid || '',name || '']); }
   var pendingSpark = [];   // 等待 echarts 就绪后绘制的迷你图队列
 
   /* ---------------- 工具 ---------------- */
@@ -44,9 +46,12 @@
 
   /* ---------------- ① 构建歌曲档案（优先 song_index，兼容旧 detail_songs+rank_groups） ---------------- */
   function buildSongs() {
+    songs = []; nameIndex = [];
     var src = (D.song_index && D.song_index.length) ? D.song_index : null;
+    // A full dashboard fallback needs the reviewed presentation key set.
+    if (src && !reviewedSongKeys) return;
     if (src) {
-      songs = src.map(function (s) {
+      songs = src.filter(function (s) { return reviewedSongKeys.has(displayKey(s.uid,s.name)); }).map(function (s) {
         var rec = {
           uid: s.uid || '', name: s.name || '', attr: s.attr || '', release: s.release || '-',
           latest: s.latest, mean30: s.mean30, peak: s.peak,
@@ -89,7 +94,7 @@
       });
     }
     // 别名索引（历史 uid→名 映射）
-    Object.keys(D.hist_uid_names || {}).forEach(function (k) {
+    Object.keys(src ? {} : D.hist_uid_names || {}).forEach(function (k) {
       var n = D.hist_uid_names[k];
       if (n && nameIndex.indexOf(n) < 0) nameIndex.push(n);
     });
@@ -558,6 +563,17 @@
   }
 
   function init() {
+    D = getData();
+    if (D && D.song_index && D.song_index.length) {
+      fetch('../tavern/songs_compact.json',{cache:'no-store'}).then(function(r){
+        if (!r.ok) throw Error('展示目录暂不可用');return r.json();
+      }).then(function(x){
+        if (x.schema !== 'song-display/v1' || !Array.isArray(x.dashboard_keys)) throw Error('展示目录暂不可用');
+        reviewedSongKeys = new Set(x.dashboard_keys.map(function(k){return displayKey(k[0],k[1]);}));
+      }).catch(function(){reviewedSongKeys = null;}).then(initReady);
+    } else initReady();
+  }
+  function initReady() {
     D = getData();
     if (!D) {
       var box = document.getElementById('searchResults');

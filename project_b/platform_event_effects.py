@@ -86,7 +86,8 @@ def main() -> int:
     series = platform_series(daily)
     dashboard = json.loads((ROOT / "dashboard" / "dashboard_data.json").read_text(encoding="utf-8"))
     events = dashboard.get("tour_song_effects") or []
-    catalog = json.loads((DATA / "platform_catalog.json").read_text(encoding="utf-8"))
+    from operational_raw import read_raw
+    catalog = read_raw("platform_catalog", ROOT)
     # canon(title) -> [(platform, song_id)]
     by_title = {}
     for r in (catalog.get("rows") or []):

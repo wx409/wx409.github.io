@@ -3,7 +3,7 @@
 
 规则：
   program_like  = 含 (节目) / 系列标记（睡前故事与酒/王晰请回答/小酒馆/城市漫行/疯读小说）
-  material_like = 12 条已知宣传物料（原声/预告/拍摄/报道/扫楼/拾穗/回信/分享会/邀你/疑似/精选）
+  material_like = 已知宣传物料（原声/预告/拍摄/报道/扫楼/拾穗/回信/分享会/邀你/疑似/精选）
   节目但状态不是播客 → bug
   物料但状态不是宣传物料 → bug
   状态是播客/宣传物料但名称不像 → review
@@ -26,7 +26,7 @@ MATERIAL_EXACT = {
     "《酷狗TOP500热门精选》第五十一期", "《重游往昔》音乐分享会",
     "乐见大牌·前线君EP276：王晰 欢迎观看《男人三十》系列报道",
     "王晰x火箭少女101吴宣仪《偏执》15s预告", "王晰《不说》邀你听",
-    "王晰周深疑似要再度同框 小鬼隔空喊话薛之谦求合作", "王晰拾穗计划",
+    "王晰拾穗计划",
     "王晰的回信｜有些经历一定是可以感同身受的",
     '神仙低音王晰惊喜扫楼！限定”独宠”Q音的你',
 }
@@ -83,6 +83,9 @@ def main() -> int:
     out = {"program_like": prog_n, "podcast_status": pod_n,
            "material_like": mat_n, "material_status": mat_st_n,
            "bugs": len(bugs), "review": len(review), "rows": rows}
+    from public_song_display import read_review
+    from operational_raw import audit_projection
+    audit_projection(out, read_review(ROOT))
     (OUT / "program_status_audit.json").write_text(
         json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
     md = ["# 状态 vs 名称一致性", "",

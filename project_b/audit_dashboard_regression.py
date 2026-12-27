@@ -260,9 +260,28 @@ def audit_auto_deploy_behavior(source: str, src_path: Path) -> list[str]:
         (repo / "dashboard" / "other-wip.html").write_text(other_sentinel, encoding="utf-8")
         source_rel = "project_b/" + src_path.name
         (repo / source_rel).write_bytes(src_path.read_bytes())
+        # Private synthetic approval/receipt for the real projection code; never use production approval here.
+        for module in ("operational_raw.py","public_song_display.py"):
+            shutil.copy2(ROOT/"project_b"/module, repo/"project_b"/module)
+        import hashlib
+        def fp(x):return hashlib.sha256(json.dumps(x,ensure_ascii=False,sort_keys=True,separators=(",",":")).encode()).hexdigest()
+        synthetic_work={"work_id":"fixture:private","kind":"material"}
+        synthetic_version={"mid":"fixture-private-id","name":"fixture private item","work_id":"fixture:private","is_material":True}
+        receipt=tmp/"receipt.json";receipt.write_text(json.dumps([{"work":synthetic_work,"version":synthetic_version}]),encoding="utf8")
+        approval=tmp/"approval.json";approval.write_text(json.dumps({"schema":1,"private_originals":str(receipt),"material_records":[{"mid":synthetic_version["mid"],"work_id":synthetic_work["work_id"],"work_sha256":fp(synthetic_work),"version_sha256":fp(synthetic_version)}]}),encoding="utf8")
+        private_root=tmp/"private_raw";private_root.mkdir()
+        old_full={"timestamp":"old","total_songs":2,"song_index":[{"uid":"L:fixture-private-id","name":"fixture private item","latest":0},{"uid":"L:fixture-public-id","name":"fixture public song","latest":12}]}
+        new_full=dict(old_full,timestamp="new")
+        (private_root/"dashboard_data.json").write_text(json.dumps(old_full),encoding="utf8")
         for name in deploy_files:
-            (repo / "dashboard" / name).write_text(f"old {name}\n", encoding="utf-8")
-            (src_dash / name).write_text(f"new generated {name} {os.getpid()}\n", encoding="utf-8")
+            if name.endswith(".json"):
+                old=old_full if name=="dashboard_data.json" else {"fixture":"old","name":name}
+                new=new_full if name=="dashboard_data.json" else {"fixture":"new","name":name}
+                (repo/"dashboard"/name).write_text(json.dumps(old),encoding="utf8")
+                (src_dash/name).write_text(json.dumps(new),encoding="utf8")
+            else:
+                (repo / "dashboard" / name).write_text(f"old {name}\n", encoding="utf-8")
+                (src_dash / name).write_text(f"new generated {name} {os.getpid()}\n", encoding="utf-8")
         if git(repo, "add", "--", source_rel, "dashboard/other-wip.html", "dashboard/analysis-board.html", *["dashboard/"+n for n in deploy_files]).returncode != 0 or git(repo, "commit", "-m", "init").returncode != 0:
             return ["临时仓库初始化提交失败"]
         git(repo, "remote", "add", "origin", str(bare))
@@ -279,7 +298,17 @@ def audit_auto_deploy_behavior(source: str, src_path: Path) -> list[str]:
         ast.fix_missing_locations(mod)
         try:
             exec(compile(mod, str(src_path), "exec"), ns)
-            ns["auto_deploy"](str(src_dash))
+            def call(review):
+                saved={k:os.environ.get(k) for k in ("WX409_REGISTRY_REVIEW","WX409_OPERATIONAL_RAW_ROOT")}
+                try:
+                    os.environ["WX409_REGISTRY_REVIEW"]=str(review)
+                    os.environ["WX409_OPERATIONAL_RAW_ROOT"]=str(private_root)
+                    return ns["auto_deploy"](str(src_dash))
+                finally:
+                    for k,v in saved.items():
+                        if v is None:os.environ.pop(k,None)
+                        else:os.environ[k]=v
+            call(approval)
         except Exception as e:
             return [f"提取 auto_deploy 执行异常：{type(e).__name__}: {e}"]
         if git(repo, "diff", "--cached", "--name-only").stdout.strip() != "dashboard/other-wip.html":
@@ -291,8 +320,20 @@ def audit_auto_deploy_behavior(source: str, src_path: Path) -> list[str]:
         # Deployment must never include generator source.
         (repo / "dashboard" / "other-wip.html").write_text("unstaged other WIP untouched\n", encoding="utf-8")
         before_head = git(repo, "rev-parse", "HEAD").stdout.strip()
-        ns["auto_deploy"](str(src_dash))
+        before_owned={n:(repo/"dashboard"/n).read_bytes() for n in deploy_files}
+        old_private=(private_root/"dashboard_data.json").read_bytes()
+        call(tmp/"missing-review.json")
+        if git(repo,"rev-parse","HEAD").stdout.strip()!=before_head or any((repo/"dashboard"/n).read_bytes()!=b for n,b in before_owned.items()) or (private_root/"dashboard_data.json").read_bytes()!=old_private:
+            errs.append("缺少私有审批时 dashboard owner 未失败关闭")
+        call(approval)
         after_head = git(repo, "rev-parse", "HEAD").stdout.strip()
+        public=json.loads((repo/"dashboard/dashboard_data.json").read_bytes())
+        if public["song_index"] != new_full["song_index"][1:] or public["total_songs"]!=new_full["total_songs"]:
+            errs.append("公开 dashboard 投影改变非目标指标或未移出审核条目")
+        if (private_root/"dashboard_data.json").read_bytes()!=(src_dash/"dashboard_data.json").read_bytes():
+            errs.append("大屏私有原始未完整保留")
+        if any((repo/"dashboard"/n).read_bytes()!=(src_dash/n).read_bytes() for n in deploy_files if n!="dashboard_data.json"):
+            errs.append("大屏其它白名单文件未按原字节发布")
         if before_head == after_head:
             errs.append("正常路径 auto_deploy 未产生白名单提交")
         if (repo / "dashboard" / "analysis-board.html").read_text(encoding="utf-8") != sentinel:

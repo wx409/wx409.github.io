@@ -139,7 +139,8 @@ def main():
     ap.add_argument("--netease-sleep", type=float, default=0.2)
     ap.add_argument("--qishui-sleep", type=float, default=0.5)
     args = ap.parse_args()
-    cat = json.loads((DATA / "platform_catalog.json").read_text(encoding="utf-8"))
+    from operational_raw import read_raw
+    cat = read_raw("platform_catalog", ROOT)
     rows = cat.get("rows") or []
     ne = [r for r in rows if r.get("platform") == "netease" and r.get("include_site")]
     qs = [r for r in rows if r.get("platform") == "qishui" and r.get("include_site")]

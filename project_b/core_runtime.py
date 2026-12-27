@@ -184,6 +184,9 @@ def stage_args():
     names = set(raw.decode("utf8").split(chr(0))) - {""} - COLLECTOR_OUTPUTS
     from cycle_boundary import validate
     validate(ROOT, names)
+    if "tavern/songs_compact.json" in names:
+        from operational_raw import require_current_projection
+        require_current_projection("compact", ROOT)
     if names - allowed:
         raise SystemExit("Unreviewed generated paths: "+str(sorted(names-allowed)))
     return ["add","-u","--"] + [":(literal)"+p for p in sorted(names)] + [":(exclude,literal)"+p for p in sorted(COLLECTOR_OUTPUTS)] if names else []

@@ -19,7 +19,8 @@ sys.path.insert(0, str(ROOT / "project_b"))
 from song_names import canon  # noqa
 
 SET = ROOT / "data" / "setlists.json"
-DASH = ROOT / "dashboard" / "dashboard_data.json"
+from operational_raw import raw_path
+DASH = raw_path("dashboard", ROOT)
 OUT = ROOT / "data" / "song_show_index.json"
 MD = ROOT / "docs" / "交叉分析_曲目×指数×场次_2026-11-22.md"
 

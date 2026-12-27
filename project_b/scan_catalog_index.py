@@ -28,7 +28,8 @@ from pathlib import Path
 ROOT = Path(r"D:\wx409.github.io")
 sys.path.insert(0, str(ROOT / "project_b"))
 DATA = ROOT / "data"
-OUT_JSON = DATA / "catalog_index_scan.json"
+from operational_raw import raw_path, raw_and_project
+OUT_JSON = raw_path("catalog_scan", ROOT)
 OUT_MD = DATA / "catalog_index_scan.md"
 URL = "https://y.qq.com/m/client/music_index/index.html"
 UA_M = ("Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 "
@@ -144,12 +145,9 @@ def main() -> int:
         b = pw.chromium.launch(headless=True)
         ctx = b.new_context(user_agent=UA_M, viewport={"width": 390, "height": 844}, locale="zh-CN")
         page = ctx.new_page()
-        prev = {}
-        if OUT_JSON.exists():
-            try:
-                prev = json.loads(OUT_JSON.read_text(encoding="utf-8"))
-            except Exception:
-                prev = {}
+        prev = json.loads(OUT_JSON.read_text(encoding="utf-8"))
+        if not isinstance(prev.get("rows"), dict):
+            raise ValueError("Private catalog scan source requires review")
         last_mid = (prev.get("cursor") or "")
         keys = sorted(catalog)
         if last_mid and last_mid in keys:
@@ -219,19 +217,21 @@ def main() -> int:
         "outside_snapshot": outside,
         "outside_known_list": new_unknown,
     }
-    OUT_JSON.write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
+    raw_and_project("catalog_scan", json.dumps(payload, ensure_ascii=False, indent=1).encode("utf8"), ROOT)
+    display = json.loads((DATA / "catalog_index_scan.json").read_text("utf8"))
+    visible_outside = display["outside_snapshot"]
 
     lines = [f"# 全曲库指数扫描 · {payload['generated_at']}", "",
              f"- 曲库规模：**{len(results)}** 首",
              f"- 当轮有指数：**{len(hits)}** 首",
              f"- 不在今日快照里：**{len(outside)}** 首",
              f"- 且不在我们名单里：**{len(new_unknown)}** 首", ""]
-    if outside:
+    if visible_outside:
         lines += ["## 快照外但有指数（可补进快照）", "", "| 曲目 | mid | 指数 | 排名 |", "|---|---|---|---|"]
-        for x in sorted(outside, key=lambda y: -(y.get("index") or 0)):
+        for x in sorted(visible_outside, key=lambda y: -(y.get("index") or 0)):
             lines.append(f"| {x['name']} | {x['mid']} | {int(x['index'])} | {int(x['rank']) if x['rank'] else '—'} |")
     else:
-        lines += ["本轮没有发现名单外的有指数歌曲。"]
+        lines += ["当前目录中暂无可展示的名单外指数记录。"]
     OUT_MD.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"\n曲库 {len(results)} 首 ｜ 有指数 {len(hits)} ｜ 快照外 {len(outside)} ｜ 名单外 {len(new_unknown)}")
     print("写出", OUT_JSON.name, "/", OUT_MD.name)

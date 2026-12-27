@@ -6564,6 +6564,7 @@ def auto_deploy(dashboard_dir):
     if lock_file is None:
         logger.info("自动部署延迟: 共享发布锁被占用（CORE 进行中）；本地生成已保留，下批自动追赶发布")
         return False
+    projection_stage = None
     try:
         repo_dashboard = os.path.join(WEBSITE_REPO, "dashboard")
         source_rel = "project_b/" + os.path.basename(__file__)
@@ -6603,15 +6604,51 @@ def auto_deploy(dashboard_dir):
             paths = existing
             originals = {k:(repo/k).read_bytes() for k in paths}
             sources = {k:Path(dashboard_dir)/Path(k).name for k in paths}
+            # E keeps its full operational output. Only the already-owned public dashboard file is projected.
+            from operational_raw import project, encode, write_raw, raw_path, audit_projection, atomic, sha
+            from public_song_display import read_review
+            import tempfile
+            raw_path("dashboard", repo)
+            review = read_review(repo)
+            raw_source = sources["dashboard/dashboard_data.json"]
+            raw_bytes = raw_source.read_bytes()
+            public_bytes = encode("dashboard", project("dashboard", json.loads(raw_bytes), review))
+            for rel, src in sources.items():
+                if rel != "dashboard/dashboard_data.json" and src.suffix == ".json":
+                    audit_projection(json.loads(src.read_bytes()), review)
+                if src.suffix in (".html",".js",".txt"):
+                    text = src.read_text("utf-8-sig")
+                    if any(k in text or v in text for k,v in review.items()):
+                        raise ValueError("Dashboard public generated asset requires review")
+            projection_stage = tempfile.TemporaryDirectory(prefix="dashboard-public-", dir=dashboard_dir)
+            public_source = Path(projection_stage.name)/"dashboard_data.json"
+            public_source.write_bytes(public_bytes)
+            sources["dashboard/dashboard_data.json"] = public_source
             expected = {k:v.read_bytes() for k,v in sources.items()}
-            for rel in paths:
-                if (repo/rel).read_bytes()!=originals[rel] or (repo/rel).resolve()!=repo/rel:
-                    return False
-                if not _copy_with_retry(str(sources[rel]), str(repo/rel)):
-                    return False
-                os.utime(repo/rel,None)  # copy2 may preserve a same-size stale stat signature
-            if any((repo/k).read_bytes()!=expected[k] or sources[k].read_bytes()!=expected[k] for k in paths):
-                return False
+            attempted = []
+            try:
+                for rel in paths:
+                    if (repo/rel).read_bytes()!=originals[rel] or (repo/rel).resolve()!=repo/rel:
+                        raise RuntimeError("dashboard target changed before copy")
+                    attempted.append(rel)
+                    if not _copy_with_retry(str(sources[rel]), str(repo/rel)):
+                        raise RuntimeError("dashboard copy failed")
+                    os.utime(repo/rel,None)
+                if any((repo/k).read_bytes()!=expected[k] or sources[k].read_bytes()!=expected[k] for k in paths):
+                    raise RuntimeError("dashboard source or copy changed")
+                if raw_source.read_bytes() != raw_bytes:
+                    raise RuntimeError("Dashboard operational source changed")
+                # Keep private complete payload aligned with the local public owner generation.
+                write_raw("dashboard", raw_bytes, repo)
+            except Exception:
+                for rel in reversed(attempted):
+                    current = (repo/rel).read_bytes()
+                    if current == originals[rel]:
+                        continue
+                    if current != expected[rel]:
+                        raise RuntimeError("dashboard rollback requires review")
+                    atomic(repo/rel, originals[rel], sha(current))
+                raise
             changed = git("diff", "--name-only", "-z", "HEAD", "--", *paths).stdout
             if not changed:
                 logger.info("自动部署: dashboard 与源码快照均无新变更，跳过 commit")
@@ -6632,11 +6669,15 @@ def auto_deploy(dashboard_dir):
             push_checked(repo,parent,tip,paths)
             logger.info("自动部署: git push 成功 -> https://wx409.github.io/dashboard/")
             return True
-        except (OSError, RuntimeError, subprocess.SubprocessError) as e:
+        except (OSError, RuntimeError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as e:
             logger.warning("自动部署失败（采集数据保留）: %s", e)
             return False
     finally:
-        _release_publish_lock(lock_file)
+        try:
+            if projection_stage is not None:
+                projection_stage.cleanup()
+        finally:
+            _release_publish_lock(lock_file)
 
 
 # ============================================================

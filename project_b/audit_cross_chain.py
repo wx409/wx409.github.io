@@ -19,7 +19,8 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
-A = ROOT / "dashboard" / "dashboard_data.json"
+from operational_raw import raw_path
+A = raw_path("dashboard", ROOT)
 ACT_XLSX = Path(r"E:\wx\index_records\王晰演出活动.xlsx")
 import os
 LONG_XLSX = Path(os.environ.get("WX409_TOUR_XLSX", str(Path(r"E:\wx\index_records\历次巡演歌单\王晰巡演歌单长表_单一事实源.xlsx"))))

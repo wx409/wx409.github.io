@@ -17,7 +17,8 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DASH = ROOT / "dashboard" / "dashboard_data.json"
+from operational_raw import raw_path
+DASH = raw_path("dashboard", ROOT)
 LYRICS = ROOT / "tavern" / "lyrics_fragments.json"
 ENTITY = ROOT / "entity_index.json"
 SETLISTS = ROOT / "data" / "setlists.json"

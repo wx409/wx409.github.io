@@ -15,7 +15,8 @@ from pathlib import Path
 sys.stdout.reconfigure(encoding='utf-8')
 ROOT = Path(__file__).resolve().parent.parent
 EXCL = ROOT / 'data' / 'excluded_songs.json'
-TARGETS = [ROOT / 'tavern' / 'songs_compact.json']
+from operational_raw import raw_path, write_raw, refresh_public
+TARGETS = [raw_path('compact', ROOT)]
 
 d = json.loads(EXCL.read_text(encoding='utf-8'))
 UIDS = {i['uid'] for i in d.get('items', []) if i.get('uid')}
@@ -62,7 +63,8 @@ for p in TARGETS:
     obj = json.loads(p.read_text(encoding='utf-8'))
     new = walk(obj)
     if new != obj:
-        p.write_text(json.dumps(new, ensure_ascii=False, indent=1), encoding='utf-8')
+        write_raw('compact', json.dumps(new, ensure_ascii=False, indent=1).encode('utf8'), ROOT)
         total += 1
         print('已剔除:', p)
 print('处理文件', total, '个')
+refresh_public('compact', ROOT)
