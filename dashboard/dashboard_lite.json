@@ -1,6 +1,6 @@
 {
- "timestamp": "2026-12-27 22:01",
- "last_update": "2026-12-27 22:01",
+ "timestamp": "2026-12-27 23:57",
+ "last_update": "2026-12-27 23:57",
  "date_range": "2023-01-01 ~ 2026-12-27",
  "total": 322705,
  "complete_rate": 18.3,
@@ -208,15 +208,9 @@
   35.1,
   21.8,
   11.4,
-  7.3
+  7.4
  ],
  "top_songs": [
-  {
-   "name": "一生中最爱",
-   "trend": 41.9,
-   "score": 60,
-   "tag": "飙升"
-  },
   {
    "name": "重庆野玫瑰",
    "trend": 9.1,
@@ -224,20 +218,26 @@
    "tag": "上涨"
   },
   {
+   "name": "一生中最爱",
+   "trend": 41.8,
+   "score": 40,
+   "tag": "飙升"
+  },
+  {
    "name": "月弯弯",
-   "trend": -6.1,
+   "trend": -6.5,
    "score": 35,
    "tag": "上涨"
   },
   {
    "name": "哭砂",
-   "trend": -4.7,
+   "trend": -4.0,
    "score": 35,
    "tag": "上涨"
   },
   {
    "name": "黎明前的黑暗",
-   "trend": -9.0,
+   "trend": -9.4,
    "score": 35,
    "tag": "上涨"
   },
@@ -261,7 +261,7 @@
   },
   {
    "name": "火光",
-   "trend": 7.6,
+   "trend": 6.6,
    "score": 25,
    "tag": "活跃"
   }
@@ -270,64 +270,109 @@
   {
    "rank": 1,
    "song": "黎明前的黑暗",
-   "share_pct": 63.6,
-   "raw": 496.0,
-   "trend_pct": 59.5,
-   "trend_label": "up"
+   "share_pct": 55.6,
+   "raw": 250.0,
+   "trend_pct": -19.6,
+   "trend_label": "down"
   },
   {
    "rank": 2,
-   "song": "一生中最爱",
-   "share_pct": 10.3,
-   "raw": 80.0,
-   "trend_pct": 150.0,
-   "trend_label": "up"
-  },
-  {
-   "rank": 3,
    "song": "月弯弯",
-   "share_pct": 8.1,
-   "raw": 63.0,
-   "trend_pct": 70.3,
-   "trend_label": "up"
-  },
-  {
-   "rank": 4,
-   "song": "山楂树",
-   "share_pct": 5.5,
-   "raw": 43.0,
-   "trend_pct": 65.4,
-   "trend_label": "up"
-  },
-  {
-   "rank": 5,
-   "song": "在路上",
-   "share_pct": 4.6,
-   "raw": 36.0,
-   "trend_pct": 38.5,
-   "trend_label": "up"
-  },
-  {
-   "rank": 6,
-   "song": "哭砂",
-   "share_pct": 4.2,
-   "raw": 33.0,
+   "share_pct": 8.2,
+   "raw": 37.0,
    "trend_pct": 0.0,
    "trend_label": "flat"
   },
   {
-   "rank": 7,
-   "song": "亲密爱人",
-   "share_pct": 3.7,
+   "rank": 3,
+   "song": "一生中最爱",
+   "share_pct": 6.7,
+   "raw": 30.0,
+   "trend_pct": -6.2,
+   "trend_label": "down"
+  },
+  {
+   "rank": 4,
+   "song": "她真漂亮",
+   "share_pct": 6.4,
    "raw": 29.0,
-   "trend_pct": 81.2,
+   "trend_pct": null,
+   "trend_label": "new"
+  },
+  {
+   "rank": 5,
+   "song": "山楂树",
+   "share_pct": 5.8,
+   "raw": 26.0,
+   "trend_pct": 0.0,
+   "trend_label": "flat"
+  },
+  {
+   "rank": 6,
+   "song": "哭砂",
+   "share_pct": 4.7,
+   "raw": 21.0,
+   "trend_pct": -36.4,
+   "trend_label": "down"
+  },
+  {
+   "rank": 7,
+   "song": "在路上",
+   "share_pct": 4.0,
+   "raw": 18.0,
+   "trend_pct": -30.8,
+   "trend_label": "down"
+  },
+  {
+   "rank": 8,
+   "song": "Sound of Silence",
+   "share_pct": 3.8,
+   "raw": 17.0,
+   "trend_pct": 30.8,
    "trend_label": "up"
+  },
+  {
+   "rank": 9,
+   "song": "亲密爱人",
+   "share_pct": 3.1,
+   "raw": 14.0,
+   "trend_pct": -12.5,
+   "trend_label": "down"
+  },
+  {
+   "rank": 10,
+   "song": "火光",
+   "share_pct": 1.8,
+   "raw": 8.0,
+   "trend_pct": -55.6,
+   "trend_label": "down"
   }
  ],
- "daily_anomalies": [],
- "latest_anomaly": null,
+ "daily_anomalies": [
+  {
+   "song": "Sound of Silence",
+   "type": "📈 排名飙升",
+   "metric": "排名",
+   "change_pct": null,
+   "desc": "排名较昨日上升 3,594 位"
+  },
+  {
+   "song": "一生中最爱",
+   "type": "📈 排名飙升",
+   "metric": "排名",
+   "change_pct": null,
+   "desc": "排名较昨日上升 3,165 位"
+  }
+ ],
+ "latest_anomaly": {
+  "song": "Sound of Silence",
+  "type": "📈 排名飙升",
+  "metric": "排名",
+  "change_pct": null,
+  "desc": "排名较昨日上升 3,594 位"
+ },
  "weekend_workday": [
-  264.0,
+  263.0,
   289.0
  ],
  "tour_events": [
@@ -8721,7 +8766,7 @@
      "name": "黎明前的黑暗",
      "value": [
       -164.9,
-      38.99,
+      38.94,
       9.4,
       "上升期"
      ],
@@ -8730,19 +8775,19 @@
     {
      "name": "一生中最爱",
      "value": [
-      4194.3,
-      6.35,
-      7.9,
-      "上升期"
+      4272.8,
+      6.36,
+      7.8,
+      "经典沉淀期"
      ],
      "uid": "L:001aGOYZ4NJSv1"
     },
     {
      "name": "山楂树",
      "value": [
-      319.9,
-      5.7,
-      17.8,
+      364.3,
+      5.67,
+      17.7,
       "经典沉淀期"
      ],
      "uid": "L:004P06zD0JBO4K"
@@ -8751,7 +8796,7 @@
      "name": "节气歌",
      "value": [
       0,
-      4.2,
+      4.21,
       100,
       "上升期"
      ],
@@ -8760,7 +8805,7 @@
     {
      "name": "月弯弯",
      "value": [
-      281.8,
+      360.8,
       3.26,
       10.5,
       "上升期"
@@ -8770,9 +8815,9 @@
     {
      "name": "在路上",
      "value": [
-      1204.3,
-      2.72,
-      16.3,
+      1221.1,
+      2.7,
+      16.1,
       "经典沉淀期"
      ],
      "uid": "L:001sDK6v0Wg8mv"
@@ -8780,9 +8825,9 @@
     {
      "name": "哭砂",
      "value": [
-      265.2,
-      2.58,
-      13.1,
+      424.2,
+      2.61,
+      13.2,
       "上升期"
      ],
      "uid": "L:000yYD5z1lHBFG"
@@ -8791,7 +8836,7 @@
      "name": "游离",
      "value": [
       0,
-      2.49,
+      2.5,
       100,
       "上升期"
      ],
@@ -8801,7 +8846,7 @@
      "name": "再叙",
      "value": [
       -703.0,
-      2.47,
+      2.48,
       10.9,
       "上升期"
      ],
@@ -8810,8 +8855,8 @@
     {
      "name": "Sound of Silence",
      "value": [
-      -1429.2,
-      2.44,
+      -1300.6,
+      2.43,
       1.2,
       "经典沉淀期"
      ],
@@ -8821,26 +8866,16 @@
      "name": "Over the Rainbow",
      "value": [
       0,
-      2.18,
+      2.19,
       12.4,
       "经典沉淀期"
      ],
      "uid": "L:004PKj3f2DCVbz"
     },
     {
-     "name": "火光",
-     "value": [
-      664.6,
-      2.18,
-      77.5,
-      "稳定期"
-     ],
-     "uid": "L:0013nA7W2nTBBL"
-    },
-    {
      "name": "亲密爱人",
      "value": [
-      317.2,
+      450.2,
       2.18,
       5.8,
       "上升期"
@@ -8851,7 +8886,7 @@
      "name": "重庆野玫瑰",
      "value": [
       1513.1,
-      2.16,
+      2.17,
       9.4,
       "上升期"
      ],
@@ -8861,11 +8896,21 @@
      "name": "谁",
      "value": [
       -812.6,
-      2.16,
+      2.17,
       11.0,
       "经典沉淀期"
      ],
      "uid": "L:003CZT4V0twz41"
+    },
+    {
+     "name": "火光",
+     "value": [
+      751.3,
+      2.16,
+      76.8,
+      "稳定期"
+     ],
+     "uid": "L:0013nA7W2nTBBL"
     }
    ],
    "events": [],
@@ -8905,13 +8950,13 @@
   },
   {
    "date": "2026-12-26",
-   "avg_index": 331.1,
+   "avg_index": 332.5,
    "total_songs": 593,
    "complete": true
   },
   {
    "date": "2026-12-27",
-   "avg_index": null,
+   "avg_index": 342.9,
    "total_songs": 593,
    "complete": true
   }
