@@ -26,7 +26,7 @@ def baseline_counts(reg):
   if cur!=correct:changed.append({'work_id':k,'old':list(cur),'correct':list(correct)})
  return changed
 def occurrence(day,s):return (day,s['title'],s.get('order'),s.get('note') or '')
-def role_sensitive(note):return bool(re.search(r'观众|铁铁|粉丝|嘉宾|全场|合唱|独唱|伴唱|合声',note))
+def role_sensitive(note):return bool(re.search(r'观众|铁铁|粉丝|嘉宾|全场|合唱|对唱|独唱|伴唱|合声',note))
 def project(reg,sl,ix,review):
  require(review.get('schema')==1,'private approval missing/invalid');reg=copy.deepcopy(reg);oldwork=unique(reg['works'],'work_id');oldvers=unique(reg['versions'],'mid');oldtour=unique(reg['tour_songs'],'title');unique(reg['tour_songs'],'tour_song_id');legacy=baseline_counts(reg)
  shows=sl['setlists'];groups=Counter(row['tour'] for row in shows.values());require(sl['show_count']==len(shows)==ix['show_count'] and dict(groups)==ix['by_tour'],'show group/index mismatch')

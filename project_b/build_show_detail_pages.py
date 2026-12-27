@@ -59,7 +59,7 @@ def existing_dates() -> dict:
     return out
 
 
-def page_html(date: str, scene: str, tour: str, rows: list[dict], filename: str) -> str:
+def page_html(date: str, scene: str, tour: str, rows: list[dict], filename: str, scene_notes: tuple[str, ...] = ()) -> str:
     num = NUM.get(tour, 0)
     theme = THEME.get(tour, "")
     city = clean_city(scene)
@@ -79,6 +79,7 @@ def page_html(date: str, scene: str, tour: str, rows: list[dict], filename: str)
         tr.insert(15,"<tr data-event='interaction'><td colspan='3'>生日特别环节</td></tr>")
     setlist_table = ("<table><thead><tr><th class='n'>#</th><th>曲目</th><th>备注</th></tr></thead><tbody>"
                      + "".join(tr) + "</tbody></table>") if tr else "<p class='sub'>歌单待补。</p>"
+    scene_notes_html = "".join("<p data-event='scene-note' class='src'>场次备注："+esc(note)+"</p>" for note in scene_notes)
     sources = sorted({r["source"] for r in rows if r.get("source")})
     src = "、".join(sources) if sources else "本地巡演歌单长表"
     ld = {
@@ -135,7 +136,7 @@ a{{color:#c41e3a;text-decoration:none}}
 </div>
 <h2>完整歌单</h2>
 {setlist_table}
-<p class="src">歌单来源：{esc(src)}；口径：巡演歌单长表（单一事实源）。如发现错漏，以长表修订后重跑本页为准。</p>
+{scene_notes_html}<p class="src">歌单来源：{esc(src)}；口径：巡演歌单长表（单一事实源）。如发现错漏，以长表修订后重跑本页为准。</p>
 </body>
 </html>
 """
@@ -146,6 +147,17 @@ def main() -> int:
         print("长表不存在", SETLIST)
         return 1
     df = pd.read_excel(SETLIST, sheet_name="合并长表")
+    # 已核南宁场次备注：源表空曲目且原文与备注严格对应，不构成第21首或确定互动时序。
+    dates = pd.to_datetime(df["日期"], errors="coerce").dt.strftime("%Y-%m-%d")
+    target = df[(dates == "2020-12-19") & (df["场次"] == "南宁")]
+    scene_notes = {}
+    if not target.empty:
+        expected = "注：南宁站恰逢鼓手大为生日，全场合唱生日歌"
+        notes = target[target["曲目"].isna() & (target["备注"] == "场次备注；"+expected)
+                       & (target["数据层归一名"] == expected)]
+        if len(notes) != 1:
+            raise ValueError("南宁场次备注需核实，不能当作歌曲或遗漏")
+        scene_notes[("2020-12-19", "南宁")] = (expected,)
     df = df[df["曲目"].notna() & (df["曲目"].astype(str).str.strip() != "")].copy()
     df["日期"] = pd.to_datetime(df["日期"]).dt.strftime("%Y-%m-%d")
     skip = existing_dates()
@@ -168,7 +180,7 @@ def main() -> int:
         if date in skip and not skip[date].startswith("t"):
             skipped += 1  # 保护人工精修页
             continue
-        (LIVE / filename).write_text(page_html(date, scene, lun, rows, filename), encoding="utf-8")
+        (LIVE / filename).write_text(page_html(date, scene, lun, rows, filename, scene_notes.get((date, scene), ())), encoding="utf-8")
         made += 1
     print(f"生成 {made} 个单场详情页；跳过人工页 {skipped} 个 → {LIVE}")
     return 0
