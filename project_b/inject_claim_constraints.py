@@ -24,6 +24,24 @@ START = "<!-- CLAIM-CONSTRAINTS:START -->"
 END = "<!-- CLAIM-CONSTRAINTS:END -->"
 
 
+def render_block(cs: list[dict]) -> str:
+    ids = ",".join(c["id"] for c in cs)
+    items = "".join(
+        f'<li data-constraint-id="{html.escape(c["id"])}"><strong>{html.escape(c["title"])}</strong>：{html.escape(c["short_statement"])}</li>'
+        for c in cs
+    )
+    block = (
+        f'{START}\n<section class="claim-boundary" data-constraint-ids="{html.escape(ids)}" '
+        'style="max-width:1100px;margin:18px auto;padding:12px 16px;border-left:4px solid #a31832;background:#faf7f2;color:#2f2a24;font-size:12.5px;line-height:1.75;box-sizing:border-box">'
+        '<div style="font-weight:700;color:#5a1a24;margin-bottom:4px">证据边界</div>'
+        f'<ul style="margin:0;padding-left:18px">{items}</ul>'
+        f'<div style="font-size:11.5px;color:#5f5f5f;margin-top:4px">约束 ID：{html.escape(ids)} · 详见 <a href="/policy.html" style="color:#8a1c2d;text-decoration:underline">引用与数据政策</a></div>'
+        '</section>\n'
+        f'{END}'
+    )
+    return block
+
+
 def main() -> int:
     cdata = json.loads(DATA.read_text(encoding="utf-8"))
     pages: dict[str, list[dict]] = {}
@@ -41,20 +59,7 @@ def main() -> int:
         s = p.read_text(encoding="utf-8", errors="ignore")
         if "本页旧版声学数据已停止公开" in s:
             continue
-        ids = ",".join(c["id"] for c in cs)
-        items = "".join(
-            f'<li data-constraint-id="{html.escape(c["id"])}"><strong>{html.escape(c["title"])}</strong>：{html.escape(c["short_statement"])}</li>'
-            for c in cs
-        )
-        block = (
-            f'{START}\n<section class="claim-boundary" data-constraint-ids="{html.escape(ids)}" '
-            'style="max-width:1100px;margin:18px auto;padding:12px 16px;border-left:4px solid #a31832;background:#faf7f2;color:#2f2a24;font-size:12.5px;line-height:1.75;box-sizing:border-box">'
-            '<div style="font-weight:700;color:#5a1a24;margin-bottom:4px">证据边界</div>'
-            f'<ul style="margin:0;padding-left:18px">{items}</ul>'
-            f'<div style="font-size:11.5px;color:#5f5f5f;margin-top:4px">约束 ID：{html.escape(ids)} · 详见 <a href="/policy.html" style="color:#8a1c2d;text-decoration:underline">引用与数据政策</a></div>'
-            '</section>\n'
-            f'{END}'
-        )
+        block = render_block(cs)
         if START in s and END in s:
             a = s.index(START)
             b = s.index(END, a) + len(END)

@@ -11,6 +11,7 @@ import html
 import json
 import re
 from pathlib import Path
+from inject_claim_constraints import render_block as render_claim_boundary, START as CLAIM_START, END as CLAIM_END
 from inject_fact_cards import render as render_fact_card, CSS as FACT_CARD_CSS, START as FACT_CARD_START, END as FACT_CARD_END
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -131,6 +132,23 @@ h3{{color:#444;margin:18px 0 8px;}}
 """
 
 
+
+def with_claim_boundary(page: str, root: Path) -> str:
+    constraints = json.loads((root / "data" / "claim_constraints.json").read_text(encoding="utf-8"))["constraints"]
+    relevant = [c for c in constraints if "live/setlists.html" in (c.get("applies_to") or {}).get("page_urls", [])]
+    ids = {c["id"] for c in relevant}
+    if not {"CONSTRAINT-LIVE-COUNT-001", "CONSTRAINT-SETLIST-REPEAT-001"} <= ids:
+        raise ValueError("missing approved setlist claim boundaries; stop before writing")
+    if CLAIM_START in page or CLAIM_END in page:
+        if page.count(CLAIM_START) != 1 or page.count(CLAIM_END) != 1:
+            raise ValueError("duplicate or incomplete claim-boundary block")
+        pattern = re.escape(CLAIM_START) + r".*?" + re.escape(CLAIM_END)
+        return re.sub(pattern, lambda _: render_claim_boundary(relevant), page, count=1, flags=re.S)
+    anchor = re.search(r"<h1\b[^>]*>.*?</h1>", page, re.S)
+    if not anchor:
+        raise ValueError("missing h1 anchor for approved setlist claim boundaries")
+    return page[:anchor.end()] + "\n" + render_claim_boundary(relevant) + page[anchor.end():]
+
 def with_verified_fact_card(page: str, setlist_data: dict) -> str:
     """Do not let the independently scheduled setlists renderer drop or stale the approved fact card."""
     root = ROOT / "data"
@@ -166,7 +184,7 @@ def main() -> None:
     parser.add_argument("--require-current-facts", action="store_true", help="scheduled standalone publication must have current validated fact card")
     args = parser.parse_args()
     data = json.loads(DATA.read_text(encoding="utf-8"))
-    page = build_page(data)
+    page = with_claim_boundary(build_page(data), ROOT)
     try:
         page = with_verified_fact_card(page, data)
     except (ValueError, OSError, KeyError, TypeError) as exc:
