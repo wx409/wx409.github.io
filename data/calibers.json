@@ -229,7 +229,7 @@
     {
       "id": "kb_relations",
       "label": "知识库关系数",
-      "value": 2378,
+      "value": 2377,
       "scope": "实体间关系",
       "source": "data/kb/manifest.json",
       "note": ""
@@ -237,7 +237,7 @@
     {
       "id": "semantic_docs",
       "label": "语义索引文档数",
-      "value": 5801,
+      "value": 5800,
       "scope": "可语义检索的文档块",
       "source": "data/kb/semantic/manifest.json",
       "note": ""
@@ -261,7 +261,7 @@
     {
       "id": "setlist_rows",
       "label": "歌单曲目记录行",
-      "value": 1252,
+      "value": 1251,
       "scope": "长表曲目行（含串烧拆分行前的原始记录）",
       "source": "巡演歌单长表",
       "note": ""
@@ -453,7 +453,7 @@
     {
       "id": "songs_shows_rows",
       "label": "歌曲×场次索引记录数",
-      "value": 1260,
+      "value": 1259,
       "scope": "全站 66 场歌单展开：285 首歌曲 × 场次",
       "source": "data\\songs_shows_index.json",
       "note": "同场同题名只计一场，曲目记录按出现次数保留，含嘉宾与串烧；原「某歌在哪些演出唱过」289 条问答改形为此表"

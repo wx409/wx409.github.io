@@ -560,13 +560,6 @@
   "source_ref": "setlists.json"
  },
  {
-  "source": "song:再见我的爱（Goodbye My Love）",
-  "type": "performed_in",
-  "target": "show:2019-06-07-hangzhou",
-  "context": "第7首",
-  "source_ref": "setlists.json"
- },
- {
   "source": "song:我不再爱你",
   "type": "performed_in",
   "target": "show:2019-06-07-hangzhou",
@@ -4802,13 +4795,6 @@
   "source_ref": "setlists.json"
  },
  {
-  "source": "song:漫长的告别",
-  "type": "performed_in",
-  "target": "show:2021-01-10-wuhan",
-  "context": "第22首",
-  "source_ref": "setlists.json"
- },
- {
   "source": "show:2021-03-07-shanghai",
   "type": "held_at",
   "target": "venue:上海东方艺术中心",
@@ -8537,13 +8523,6 @@
   "type": "part_of",
   "target": "tour:四巡",
   "context": "肆益",
-  "source_ref": "setlists.json"
- },
- {
-  "source": "song:微醺23点08分",
-  "type": "performed_in",
-  "target": "show:2024-05-25-hangzhou",
-  "context": "第0首",
   "source_ref": "setlists.json"
  },
  {
@@ -16644,5 +16623,19 @@
   "target": "org:bilibili",
   "context": "B站饭制合集（原喜马拉雅已下架）",
   "source_ref": "voice_corpus.json"
+ },
+ {
+  "source": "song:漫长的告别",
+  "type": "performed_in",
+  "target": "show:2021-01-10-wuhan",
+  "context": "点歌演唱片段，确切序号待核",
+  "source_ref": "setlists.json"
+ },
+ {
+  "source": "song:夜半歌声",
+  "type": "performed_in",
+  "target": "show:2023-12-31-shanghai",
+  "context": "点歌演唱片段，确切序号待核",
+  "source_ref": "setlists.json"
  }
 ]

@@ -28,6 +28,7 @@ import sys
 from datetime import datetime
 from pathlib import Path
 from stat_ref import p_all as _stats_pa, p_solo as _stats_ps, boundary as _stats_boundary
+from setlist_source_review_guard import SetlistSourceReviewError
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -307,6 +308,8 @@ def collect() -> list[dict]:
     try:
         import pandas as pd
         df = pd.read_excel(DEFAULT_SETLIST, sheet_name="合并长表")
+        from setlist_source_review_guard import check as check_reviewed_source
+        check_reviewed_source(df)
         df = df[df["曲目"].notna() & (df["曲目"].astype(str).str.strip() != "")].copy()
         df["日期"] = pd.to_datetime(df["日期"]).dt.strftime("%Y-%m-%d")
         shows = df.groupby(["日期", "场次", "巡次"]).size().reset_index(name="n")
@@ -319,6 +322,8 @@ def collect() -> list[dict]:
         add("setlist_songs_unique", "歌单唯一曲目（数据层归一名）",
             int(df["数据层归一名"].fillna(df["曲目"]).astype(str).str.strip().nunique()),
             "长表去重后的曲目名", "巡演歌单长表", "")
+    except SetlistSourceReviewError:
+        raise
     except Exception as e:
         add("shows_tour", "六轮巡演场次", None, "长表不可读", str(e), "")
 

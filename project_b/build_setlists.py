@@ -80,6 +80,8 @@ def load_supplement_notes() -> dict:
 def main():
     # 1. 长表（唯一事实源）
     df = pd.read_excel(LONG_TABLE, sheet_name="合并长表")
+    from setlist_source_review_guard import check as check_reviewed_source
+    check_reviewed_source(df)
     events = {}
     for _, row in df[df["曲目"].isna()].iterrows():
         note = str(row["备注"])

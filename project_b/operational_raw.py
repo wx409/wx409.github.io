@@ -49,6 +49,9 @@ def project(kind,raw,keys,dashboard=None):
  out=copy.deepcopy(raw)
  if kind=='dashboard':
   out['song_index']=_list(raw['song_index'],keys,_uid,_name)
+  if out.get("tour_song_effects"):
+   from setlist_effect_revision_guard import mask_dashboard
+   out=mask_dashboard(out,ROOT)
  elif kind=='catalog_scan':
   rows=raw['rows'];require(isinstance(rows,dict),'invalid scan rows')
   out['rows']={k:copy.deepcopy(v) for k,v in rows.items() if not _match(str(k),v.get('name'),keys)}

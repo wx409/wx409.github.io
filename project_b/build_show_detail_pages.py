@@ -148,6 +148,8 @@ def main() -> int:
         print("长表不存在", SETLIST)
         return 1
     df = pd.read_excel(SETLIST, sheet_name="合并长表")
+    from setlist_source_review_guard import check as check_reviewed_source
+    check_reviewed_source(df)
     # 已核南宁场次备注：源表空曲目且原文与备注严格对应，不构成第21首或确定互动时序。
     dates = pd.to_datetime(df["日期"], errors="coerce").dt.strftime("%Y-%m-%d")
     target = df[(dates == "2020-12-19") & (df["场次"] == "南宁")]

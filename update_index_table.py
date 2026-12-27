@@ -10,6 +10,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
+sys.path.insert(0,str(ROOT / "project_b"))
+from setlist_effect_revision_guard import mask_event, NOTE as SETLIST_PENDING_NOTE
 TABLE_START = "<!-- LIVE_TABLE_START -->"
 TABLE_END = "<!-- LIVE_TABLE_END -->"
 
@@ -43,7 +45,10 @@ def build_effect_cell(effect: dict) -> str:
     """数据效应单元格：全站 / 歌单内（直接） / 歌单外（辐射带动）三段式，无数据留白"""
     if not effect:
         return "<td>—</td>"
+    effect = mask_event(effect, ROOT)
     parts = [f"全站{_fmt_pct(effect.get('total_uplift'))}"]
+    if effect.get("setlist_scope_status")=="pending_rebuild":
+        return f'<td title="{SETLIST_PENDING_NOTE}">{parts[0]} ｜ {SETLIST_PENDING_NOTE}</td>'
     setlist = effect.get("setlist_uplift")
     radiance = effect.get("radiance_uplift")
     if setlist is not None:

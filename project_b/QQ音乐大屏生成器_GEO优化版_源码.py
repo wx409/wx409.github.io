@@ -6624,6 +6624,15 @@ def auto_deploy(dashboard_dir):
             public_source = Path(projection_stage.name)/"dashboard_data.json"
             public_source.write_bytes(public_bytes)
             sources["dashboard/dashboard_data.json"] = public_source
+            # The primary dashboard view, compact assistant output and view-hash summary must
+            # share the same reviewed public effect scope. Stage only when a revision is pending.
+            public_payload = json.loads(public_bytes)
+            if "setlist_revision_scope" in public_payload:
+                from setlist_effect_revision_guard import project_dependents
+                sources.update(project_dependents(json.loads(raw_bytes), public_payload,
+                    sources["dashboard/dashboard_view.json"].read_bytes(),
+                    sources["dashboard/dashboard_lite.json"].read_bytes(), projection_stage.name, repo))
+
             expected = {k:v.read_bytes() for k,v in sources.items()}
             attempted = []
             try:

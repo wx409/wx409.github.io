@@ -70,8 +70,10 @@
           "has_data": true,
           "effect": {
             "total_uplift": 3.5,
-            "setlist_uplift": 18.5,
-            "radiance_uplift": -5.1
+            "setlist_uplift": null,
+            "radiance_uplift": null,
+            "scope_status": "pending_rebuild",
+            "scope_note": "该场歌单分组效应待按修订歌单重算"
           }
         },
         {

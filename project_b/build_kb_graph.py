@@ -22,6 +22,7 @@ from pathlib import Path
 import sys as _sys
 _sys.path.insert(0, str(Path(__file__).resolve().parent))
 from song_names import canon  # noqa: E402
+from kb_setlist_owned_relations import reconcile as reconcile_setlist_owned, context as setlist_context
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
@@ -122,7 +123,7 @@ def _protect_manifest():
     return load(p, {}) or {}
 
 
-def merge_with_existing(existing_doc, existing_facts, existing_rels, fresh_kb, protect=None):
+def merge_with_existing(existing_doc, existing_facts, existing_rels, fresh_kb, protect=None, reconcile_source=False):
     """受控增量合并：fresh base 只更新/补充，绝不删除既有实体/事实/关系或墓碑。
 
     - 保护名单（CAREER 已核实体/事实/墓碑及其稳定 ID）由 fresh base 跳过，原样保留。
@@ -296,6 +297,9 @@ def merge_with_existing(existing_doc, existing_facts, existing_rels, fresh_kb, p
         merged_f[rec] = copy.deepcopy(canon_f[fid])
 
     # ---------- relations ----------
+    # Explicit reviewed source-owned withdrawals only; preserve all alternate provenance.
+    if reconcile_source:
+        existing_rels = reconcile_setlist_owned(existing_rels, fresh_kb.relations)
     merged_r = copy.deepcopy(existing_rels)
     seen_r = {_rel_key(r) for r in merged_r if isinstance(r, dict)}
     for r in fresh_kb.relations:
@@ -414,7 +418,8 @@ def build(force: bool = False):
             if "2024-09-16" in sid and t=="月亮代表我的心" and "中场铁铁大合唱" in str(song.get("note")):
                 kb.rel("song:%s" % canon(t), "audience_chorus", sid, "中场观众合唱", "setlists.json")
                 continue
-            kb.rel("song:%s" % canon(t), "performed_in", sid, "第%s首" % song.get("order", "?"), "setlists.json")
+            owned = {"source": "song:%s" % canon(t), "type": "performed_in", "target": sid, "source_ref": "setlists.json"}
+            kb.rel(owned["source"], owned["type"], sid, setlist_context(owned, song.get("order", "?")), owned["source_ref"])
 
     # ---- 3) cities.json → 22城 show 事实（补 tour_num/live_url） ----
     cs = load(DATA / "cities.json", {}).get("cities", {})
@@ -558,7 +563,7 @@ def build(force: bool = False):
     out_rels = load(OUT / "relations.json", []) or []
     old_manifest = load(OUT / "manifest.json", {}) or {}
     try:
-        merged = merge_with_existing(out_doc, out_facts, out_rels, kb)
+        merged = merge_with_existing(out_doc, out_facts, out_rels, kb, reconcile_source=True)
     except KBMergeError as _e:
         print("[GUARD-FAIL-CLOSED] 受控增量合并拒绝写入：%s" % _e)
         raise SystemExit(1)

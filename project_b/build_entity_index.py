@@ -101,6 +101,8 @@ def load_dashboard() -> dict:
 def load_setlist_songs(path: str) -> list[dict]:
     """读取长表 → 歌曲×场次明细（歌曲↔城市↔日期 关系核心）"""
     df = pd.read_excel(path, sheet_name="合并长表")
+    from setlist_source_review_guard import check as check_reviewed_source
+    check_reviewed_source(df)
     df = df[df["曲目"].notna() & (df["曲目"].astype(str).str.strip() != "")]
     rows = []
     for _, r in df.iterrows():

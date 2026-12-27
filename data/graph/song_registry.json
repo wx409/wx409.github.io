@@ -50,8 +50,8 @@
   {
    "id": "songs_shows_index",
    "label": "歌曲×场次索引",
-   "rows": 1260,
-   "sha256": "67d630745bff9a54",
+   "rows": 1259,
+   "sha256": "6fd40e8dad0ec489",
    "as_of": "2026-12-27",
    "note": "按歌单题名和场次统计；同场重复另列",
    "hash_method": "canonical-json-sha256-prefix"
@@ -2671,7 +2671,7 @@
    "preferred_reason": "仅 song_archive，无 QQ mid",
    "preferred_warning": "",
    "tour_title_count": 1,
-   "tour_occurrences": 17,
+   "tour_occurrences": 16,
    "measured_rows": 0,
    "source_id": "song_archive"
   },
@@ -4079,7 +4079,7 @@
    "preferred_reason": "单版本",
    "preferred_warning": "",
    "tour_title_count": 1,
-   "tour_occurrences": 1,
+   "tour_occurrences": 2,
    "measured_rows": 2,
    "source_id": "xlsx_tracking"
   },
@@ -5201,7 +5201,7 @@
    "preferred_reason": "单版本",
    "preferred_warning": "",
    "tour_title_count": 1,
-   "tour_occurrences": 9,
+   "tour_occurrences": 8,
    "measured_rows": 5,
    "source_id": "xlsx_tracking"
   },
@@ -44522,7 +44522,7 @@
    "tour_song_id": "tour:011",
    "title": "再见我的爱（Goodbye My Love）",
    "canon": "再见我的爱（Goodbye My Love）",
-   "show_count": 17,
+   "show_count": 16,
    "candidate_mids": [],
    "mapping_status": "unresolved",
    "work_id": "work:再见我的爱（Goodbye My Love）",
@@ -44531,7 +44531,7 @@
     "work:再见我的爱（Goodbye My Love）"
    ],
    "work_mapping": "single",
-   "occurrences": 17
+   "occurrences": 16
   },
   {
    "tour_song_id": "tour:012",
@@ -45340,7 +45340,7 @@
    "tour_song_id": "tour:059",
    "title": "微醺23点08分",
    "canon": "微醺23点08分",
-   "show_count": 9,
+   "show_count": 8,
    "candidate_mids": [
     "004Dptfm4A1buD"
    ],
@@ -45351,7 +45351,7 @@
     "work:微醺23点08分"
    ],
    "work_mapping": "single",
-   "occurrences": 9
+   "occurrences": 8
   },
   {
    "tour_song_id": "tour:060",
@@ -47279,7 +47279,7 @@
    "tour_song_id": "tour:180",
    "title": "夜半歌声",
    "canon": "夜半歌声",
-   "show_count": 1,
+   "show_count": 2,
    "candidate_mids": [
     "001paUqV1RO5Fp"
    ],
@@ -47290,7 +47290,7 @@
     "work:夜半歌声"
    ],
    "work_mapping": "single",
-   "occurrences": 1
+   "occurrences": 2
   },
   {
    "tour_song_id": "tour:181",
@@ -69686,10 +69686,10 @@
   "scope": "歌单登记关联；同场重复保留，串烧关联仅按已有确认组成，非个人实际演唱次数。",
   "show_count": 66,
   "title_count": 285,
-  "occurrences": 1260,
-  "distinct_pairs": 1256,
+  "occurrences": 1259,
+  "distinct_pairs": 1255,
   "work_id_relations": 309,
-  "work_occurrence_relations": 1474,
+  "work_occurrence_relations": 1473,
   "recorded_roles": [
    {
     "date": "2024-09-16",

@@ -35,11 +35,11 @@
 | `live_songs` | 有现场记录的曲目 | **297** | 至少在一个场次歌单中出现过的曲目 | `entity_index.json` |
 | `kb_facts` | 知识库事实条数 | **1738** | 结构化事实 | `data/kb/manifest.json` |
 | `kb_entities` | 知识库实体数 | **1705** | 人/歌/专辑/演出/城市等实体 | `data/kb/manifest.json` |
-| `kb_relations` | 知识库关系数 | **2378** | 实体间关系 | `data/kb/manifest.json` |
-| `semantic_docs` | 语义索引文档数 | **5801** | 可语义检索的文档块 | `data/kb/semantic/manifest.json` |
+| `kb_relations` | 知识库关系数 | **2377** | 实体间关系 | `data/kb/manifest.json` |
+| `semantic_docs` | 语义索引文档数 | **5800** | 可语义检索的文档块 | `data/kb/semantic/manifest.json` |
 | `qa_pairs` | 问答对数量 | **110** | 可引用问答（GEO 资产） | `data/qa_bank.json` |
 | `shows_tour` | 六轮巡演场次 | **59** | 一巡~六巡的巡演场次（不含签唱会） | `巡演歌单长表（单一事实源）` |
-| `setlist_rows` | 歌单曲目记录行 | **1252** | 长表曲目行（含串烧拆分行前的原始记录） | `巡演歌单长表` |
+| `setlist_rows` | 歌单曲目记录行 | **1251** | 长表曲目行（含串烧拆分行前的原始记录） | `巡演歌单长表` |
 | `setlist_songs_unique` | 歌单唯一曲目（数据层归一名） | **282** | 长表去重后的曲目名 | `巡演歌单长表` |
 | `index_days` | 指数数据覆盖天数 | **1393** | 站点图表所用指数长表的实际覆盖天数 | `本地资料 · music_index_long.csv（私有）` |
 | `pairing_full_56` | 同曲配对（主口径·全量） | **150 组 / 中位 1.8 半音 / 36.7% 在 ±1 半音内** | 同一首歌 studio↔现场 的绝对半音差；**主口径＝全量、不做事后离群筛选** | `data/share/cards/card_pair_54.json#main_numbers` |
@@ -63,7 +63,7 @@
 | `dynamic_range_Ds2` | D#2 低音区动态范围（P95−P5） | **18.9** | 已过复核门槛的音级 D#2（）：pp -29.9 dBFS → mf -11.0 dBFS，n=75 次出现 / 32 曲 | `data\archive_dynamic_range.json#classes[]` |
 | `dynamic_range_E2` | E2 低音区动态范围（P95−P5） | **19.0** | 已过复核门槛的音级 E2（）：pp -32.4 dBFS → mf -13.4 dBFS，n=123 次出现 / 44 曲 | `data\archive_dynamic_range.json#classes[]` |
 | `analysis_queue_items` | 自动化分析管线队列条目数 | **2** | data/analysis_queue.json：新增分析对象（含横向对比候选歌手）的唯一入口 | `data\analysis_queue.json#items` |
-| `songs_shows_rows` | 歌曲×场次索引记录数 | **1260** | 全站 66 场歌单展开：285 首歌曲 × 场次 | `data\songs_shows_index.json` |
+| `songs_shows_rows` | 歌曲×场次索引记录数 | **1259** | 全站 66 场歌单展开：285 首歌曲 × 场次 | `data\songs_shows_index.json` |
 | `songs_shows_songs` | 歌曲×场次索引·歌曲数 | **285** | 同表口径：出现在已收录歌单中的不同歌曲数 | `data\songs_shows_index.json` |
 | `song_work_versions` | 公开登记版本数（mid） | **732** | 公开登记版本层：每个 mid 一条；平台监测源全量另计 | `data/graph/song_registry.json` |
 | `song_on_shelf` | 在架歌曲版本数 | **576** | xlsx 状态=在用（不含节目/宣传物料） | `data/graph/song_registry.json` |
