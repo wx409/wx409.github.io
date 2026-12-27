@@ -178,6 +178,19 @@ def main() -> int:
     except Exception as _e:
         print(f"[FAIL-CLOSED] CAREER 活动覆盖失败: {_e}")
         raise SystemExit(2)
+    # 以确切剧目/节目与登记证据修订活动分类；不改出演确认、日期、曲目和备注。
+    for r in rows:
+        title = r.get("title")
+        date = str(r.get("date") or "")
+        city = r.get("city")
+        if (title == "草原之夜——来自可克达拉的歌谣"
+                and date.startswith("2026-")
+                and city in {"北京", "南京", "伊宁", "乌鲁木齐", "苏州"}
+                and ("埋下记忆" in (r.get("songs") or [])
+                     or r.get("verification_status") == "confirmed_project_participation")):
+            r["kind"] = "歌舞剧"
+        elif (title, date) == ("央视频2022世界杯球迷梦之夜", "2022-11-26"):
+            r["kind"] = "综艺/电视"
     # 去重（同日期+同标题前 12 字）
     seen, uniq = set(), []
     for r in rows:

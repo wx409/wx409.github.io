@@ -50,7 +50,7 @@ def load_events():
     if not p.exists():
         raise SystemExit("缺 data/activity_master.json —— 先跑 build_activity_master.py")
     data = json.loads(p.read_text(encoding="utf-8"))
-    KIND_MAP = [("巡演", ["巡演", "音乐会"]), ("晚会", ["晚会", "典礼"]),
+    KIND_MAP = [("巡演", ["巡演", "音乐会"]), ("歌舞剧", ["歌舞剧"]), ("晚会", ["晚会", "典礼"]),
                 ("综艺", ["综艺", "电视"]), ("音乐剧", ["音乐剧", "话剧"])]
     ev = []
     for r in data["rows"]:
