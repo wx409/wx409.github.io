@@ -1,6 +1,6 @@
 {
- "timestamp": "2026-12-27 14:30",
- "last_update": "2026-12-27 14:30",
+ "timestamp": "2026-12-27 19:23",
+ "last_update": "2026-12-27 19:23",
  "date_range": "2023-01-01 ~ 2026-12-27",
  "total": 322705,
  "complete_rate": 18.3,
@@ -270,108 +270,46 @@
   {
    "rank": 1,
    "song": "黎明前的黑暗",
-   "share_pct": 56.6,
-   "raw": 311.0,
-   "trend_pct": 1.0,
-   "trend_label": "flat"
+   "share_pct": 64.9,
+   "raw": 485.0,
+   "trend_pct": 55.9,
+   "trend_label": "up"
   },
   {
    "rank": 2,
-   "song": "月弯弯",
-   "share_pct": 6.7,
-   "raw": 37.0,
-   "trend_pct": 42.3,
+   "song": "一生中最爱",
+   "share_pct": 13.3,
+   "raw": 99.0,
+   "trend_pct": 209.4,
    "trend_label": "up"
   },
   {
    "rank": 3,
-   "song": "哭砂",
-   "share_pct": 6.0,
-   "raw": 33.0,
-   "trend_pct": 73.7,
+   "song": "月弯弯",
+   "share_pct": 8.7,
+   "raw": 65.0,
+   "trend_pct": 75.7,
    "trend_label": "up"
   },
   {
    "rank": 4,
-   "song": "一生中最爱",
-   "share_pct": 5.8,
-   "raw": 32.0,
-   "trend_pct": -28.9,
-   "trend_label": "down"
+   "song": "山楂树",
+   "share_pct": 8.3,
+   "raw": 62.0,
+   "trend_pct": 138.5,
+   "trend_label": "up"
   },
   {
    "rank": 5,
-   "song": "在路上",
-   "share_pct": 4.7,
-   "raw": 26.0,
-   "trend_pct": -3.7,
-   "trend_label": "flat"
-  },
-  {
-   "rank": 6,
-   "song": "山楂树",
-   "share_pct": 4.7,
-   "raw": 26.0,
-   "trend_pct": 8.3,
-   "trend_label": "up"
-  },
-  {
-   "rank": 7,
-   "song": "谁",
-   "share_pct": 4.4,
-   "raw": 24.0,
+   "song": "哭砂",
+   "share_pct": 4.8,
+   "raw": 36.0,
    "trend_pct": 9.1,
    "trend_label": "up"
-  },
-  {
-   "rank": 8,
-   "song": "火光",
-   "share_pct": 3.3,
-   "raw": 18.0,
-   "trend_pct": 50.0,
-   "trend_label": "up"
-  },
-  {
-   "rank": 9,
-   "song": "亲密爱人",
-   "share_pct": 2.9,
-   "raw": 16.0,
-   "trend_pct": -23.8,
-   "trend_label": "down"
-  },
-  {
-   "rank": 10,
-   "song": "Sound of Silence",
-   "share_pct": 2.4,
-   "raw": 13.0,
-   "trend_pct": -27.8,
-   "trend_label": "down"
-  },
-  {
-   "rank": 11,
-   "song": "南屏晚钟",
-   "share_pct": 2.4,
-   "raw": 13.0,
-   "trend_pct": null,
-   "trend_label": "new"
   }
  ],
- "daily_anomalies": [
-  {
-   "song": "在路上",
-   "type": "📈 排名飙升",
-   "metric": "排名",
-   "change_pct": null,
-   "desc": "排名较昨日上升 4,143 位"
-  }
- ],
- "latest_anomaly": {
-  "song": "在路上",
-  "type": "📈 排名飙升",
-  "metric": "排名",
-  "change_pct": null,
-  "desc": "排名较昨日上升 4,143 位"
- },
+ "daily_anomalies": [],
+ "latest_anomaly": null,
  "weekend_workday": [
   264.0,
   289.0
@@ -8920,12 +8858,6 @@
  ],
  "recent_7days": [
   {
-   "date": "2026-12-20",
-   "avg_index": 566.4,
-   "total_songs": 594,
-   "complete": true
-  },
-  {
    "date": "2026-12-21",
    "avg_index": 384.9,
    "total_songs": 726,
@@ -8958,6 +8890,12 @@
   {
    "date": "2026-12-26",
    "avg_index": 331.1,
+   "total_songs": 593,
+   "complete": true
+  },
+  {
+   "date": "2026-12-27",
+   "avg_index": null,
    "total_songs": 593,
    "complete": true
   }
