@@ -4732,13 +4732,6 @@
   "source_ref": "setlists.json"
  },
  {
-  "source": "song:中场休息15分钟",
-  "type": "performed_in",
-  "target": "show:2021-01-10-wuhan",
-  "context": "第10首",
-  "source_ref": "setlists.json"
- },
- {
   "source": "song:雪孩子（滑雪歌）",
   "type": "performed_in",
   "target": "show:2021-01-10-wuhan",
@@ -8856,9 +8849,9 @@
  },
  {
   "source": "song:月亮代表我的心",
-  "type": "performed_in",
+  "type": "audience_chorus",
   "target": "show:2024-09-16-wuhan",
-  "context": "第0首",
+  "context": "中场观众合唱",
   "source_ref": "setlists.json"
  },
  {
@@ -9573,13 +9566,6 @@
   "type": "performed_in",
   "target": "show:2025-04-05-beijing",
   "context": "第15首",
-  "source_ref": "setlists.json"
- },
- {
-  "source": "song:生日特别环节",
-  "type": "performed_in",
-  "target": "show:2025-04-05-beijing",
-  "context": "第16首",
   "source_ref": "setlists.json"
  },
  {
@@ -10462,13 +10448,6 @@
   "type": "part_of",
   "target": "tour:六巡",
   "context": "回",
-  "source_ref": "setlists.json"
- },
- {
-  "source": "song:生日快乐",
-  "type": "performed_in",
-  "target": "show:2026-08-23-guangzhou",
-  "context": "第0首",
   "source_ref": "setlists.json"
  },
  {

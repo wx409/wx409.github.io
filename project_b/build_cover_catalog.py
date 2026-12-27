@@ -69,7 +69,7 @@ def main() -> int:
         n = norm(t)
         rows.append({
             "title": t,
-            "times": c["times"],
+            "occurrences": c["times"], "times": len(set(c["shows"])),
             "first": min(c["shows"]), "last": max(c["shows"]),
             "tours": sorted(x for x in c["tours"] if x),
             "cities": len(c.get("cities", ())),

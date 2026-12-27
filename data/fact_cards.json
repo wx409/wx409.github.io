@@ -1,6 +1,6 @@
 {
  "schema": "fact_card/v1",
- "generated_at": "2026-12-24 17:31:13",
+ "generated_at": "2026-12-26 17:20:00",
  "cards": [
   {
    "key": "history",
@@ -10,7 +10,7 @@
    "facts": [
     {
      "name": "已登记生涯节点",
-     "value": "60 条",
+     "value": "58 条",
      "caliber": "data/timeline.json 全量已登记节点（已核实的官方/公开资料节点；不是全部人生经历）",
      "date_range": "1985-04-09 至 2027-02-28",
      "source": "data/timeline.json",
@@ -27,7 +27,7 @@
      "limitation": "范围端点取决于当前已登记节点；新增/勘误节点会改变范围。"
     }
    ],
-   "updated_at": "2026-12-24"
+   "updated_at": "2026-12-26"
   },
   {
    "key": "setlists",
@@ -46,15 +46,15 @@
     },
     {
      "name": "歌曲×场次索引规模",
-     "value": "1263 条记录 / 287 首",
-     "caliber": "同一场次同一首歌只计 1 次；保留同场多次演唱的独立记录、嘉宾与串烧等语义",
+     "value": "1260 条记录 / 285 首",
+     "caliber": "同场同题名只计一场，曲目记录按出现次数保留，含嘉宾与串烧",
      "date_range": "2019-04-14 至 2026-08-23",
      "source": "data/songs_shows_index.json",
      "evidence_level": "站内结构化索引 · 场次歌单派生",
      "limitation": "记录包含同场两次演唱、嘉宾独唱/合唱、串烧等，不能只按曲名字符串判重；具体场次需回查原表与备注。"
     }
    ],
-   "updated_at": "2026-12-24"
+   "updated_at": "2026-12-26"
   },
   {
    "key": "vocal",
@@ -81,7 +81,7 @@
      "limitation": "短时事件不代表稳定音、音域极值或能力。"
     }
    ],
-   "updated_at": "2026-12-24"
+   "updated_at": "2026-12-26"
   }
  ]
 }

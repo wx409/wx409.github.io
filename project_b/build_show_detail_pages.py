@@ -73,6 +73,10 @@ def page_html(date: str, scene: str, tour: str, rows: list[dict], filename: str)
             f"<td class='note'>{esc(r['note'])}</td>"
             "</tr>"
         )
+    if date == "2021-01-10":
+        tr.insert(9,"<tr data-event='break'><td colspan='3'>中场休息15分钟</td></tr>")
+    if date == "2025-04-05":
+        tr.insert(15,"<tr data-event='interaction'><td colspan='3'>生日特别环节</td></tr>")
     setlist_table = ("<table><thead><tr><th class='n'>#</th><th>曲目</th><th>备注</th></tr></thead><tbody>"
                      + "".join(tr) + "</tbody></table>") if tr else "<p class='sub'>歌单待补。</p>"
     sources = sorted({r["source"] for r in rows if r.get("source")})
@@ -127,7 +131,7 @@ a{{color:#c41e3a;text-decoration:none}}
   <span><b>日期</b>：{esc(date)}</span>
   <span><b>城市</b>：{esc(city)}</span>
   <span><b>场次</b>：{esc(scene)}</span>
-  <span><b>曲目数</b>：{len(rows)} 首</span>
+  <span><b>曲目数</b>：{len(rows)} {("条（保留原序号）" if date in ("2021-01-10","2025-04-05") else "首")}</span>
 </div>
 <h2>完整歌单</h2>
 {setlist_table}

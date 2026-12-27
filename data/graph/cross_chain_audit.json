@@ -1,51 +1,51 @@
 {
-  "generated_at": "2026-12-16 08:13",
+  "generated_at": "2026-12-27 10:29",
   "summary": {
     "A": {
-      "detail_songs": 20,
-      "song_index": 1059,
-      "unique_uids": 1059,
-      "performance_events": 72,
-      "activity_rows": 216,
+      "detail_songs": 18,
+      "song_index": 1141,
+      "unique_uids": 1141,
+      "performance_events": 71,
+      "activity_rows": 215,
       "activity_dates": 208,
-      "long_rows": 1255,
+      "long_rows": 1252,
       "long_shows": 65
     },
     "B": {
-      "songs_meta": 707,
-      "activity_events": 470,
+      "songs_meta": 705,
+      "activity_events": 469,
       "activity_dates": 384,
       "setlist_shows": 66,
-      "setlist_rows": 1263,
+      "setlist_rows": 1260,
       "songs_shows_shows": 66,
-      "songs_shows_rows": 1263,
-      "songs_shows_work_id_single": 271,
+      "songs_shows_rows": 1260,
+      "songs_shows_work_id_single": 269,
       "songs_shows_work_id_multi": 3,
       "songs_shows_work_id_medley": 13,
       "songs_shows_work_id_unresolved": 0,
-      "tour_work_single": 271,
+      "tour_work_single": 269,
       "tour_work_multi": 3,
       "tour_work_medley": 13,
       "tour_work_unresolved": 0,
       "archive_not_in_tour": 149,
       "songs_meta_peak": {
-        "ok": 48,
-        "mismatch": 38,
-        "null": 184,
-        "unverifiable": 437
+        "null": 313,
+        "mismatch": 37,
+        "ok": 49,
+        "unverifiable": 306
       }
     },
     "C": {
-      "kb_songs": 712,
-      "kb_facts": 1730,
-      "kb_relations": 2375
+      "kb_songs": 710,
+      "kb_facts": 1738,
+      "kb_relations": 2378
     }
   },
   "coverage": [
     {
       "key": "activity_rows",
-      "A": 216,
-      "B": 470,
+      "A": 215,
+      "B": 469,
       "why": "A 只读王晰演出活动.xlsx；B 合并百科版 + 微博核对版"
     },
     {
@@ -56,8 +56,8 @@
     },
     {
       "key": "setlist_rows",
-      "A": 1255,
-      "B": 1263,
+      "A": 1252,
+      "B": 1260,
       "why": "B = 长表 + extra_setlists（2019-04-14 等）"
     },
     {
@@ -68,15 +68,15 @@
     },
     {
       "key": "performance_events",
-      "A": 72,
-      "B": 470,
+      "A": 71,
+      "B": 469,
       "why": "A 的 performance_events 只是大屏近期窗口，不是全量活动表"
     },
     {
       "key": "tour_mid_missing",
       "A": 0,
-      "B": 171,
-      "why": "171 个巡演标题无 xlsx mid（archive/live_only）；work 层 0 待解"
+      "B": 169,
+      "why": "169 个歌单题名未映射 xlsx mid；作品层待解 0"
     },
     {
       "key": "archive_not_in_tour",
@@ -87,22 +87,22 @@
     {
       "key": "songs_meta_no_mid",
       "A": 0,
-      "B": 305,
-      "why": "301/313 在 song_archive；无 mid 是 archive/live_only 作品的预期，不补"
+      "B": 304,
+      "why": "300/304 个无 mid 名称与 song_archive 同名，不据此绑定版本"
     }
   ],
   "granularity": [
     {
       "key": "identity",
-      "A": "1059 个 mid",
-      "B": "707 个名字",
-      "C": "712 个 song 实体",
+      "A": "1141 个 mid",
+      "B": "705 个名字",
+      "C": "710 个 song 实体",
       "why": "A 按 mid；B/C 按名字，天然多对一"
     },
     {
       "key": "curated_detail",
-      "A": "detail_songs=20",
-      "B": "songs_meta=707",
+      "A": "detail_songs=18",
+      "B": "songs_meta=705",
       "why": "大屏 detail_songs 是精选；B 是全量名字表"
     },
     {
@@ -122,7 +122,7 @@
   "pending": [
     {
       "kind": "peak_mismatch",
-      "count": 38,
+      "count": 37,
       "detail": "songs_meta 已停显；尚未 per-mid 重算"
     },
     {

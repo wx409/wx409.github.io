@@ -4,9 +4,10 @@
  "generator": "project_b/build_songs_shows.py",
  "scope": "全站 66 场（六轮巡演 59 + 签唱会 5 + 其他 2）歌单中的歌曲×场次",
  "show_count": 66,
- "song_count": 287,
- "row_count": 1263,
- "work_id_single": 271,
+ "song_count": 285,
+ "distinct_pairs": 1256,
+ "row_count": 1260,
+ "work_id_single": 269,
  "work_id_multi": 3,
  "work_id_medley": 13,
  "work_id_unresolved": 0,
@@ -21,200 +22,6 @@
   "其他": 2
  },
  "songs": [
-  {
-   "title": "Your Man",
-   "count": 20,
-   "shows": [
-    {
-     "date": "2019-06-07",
-     "city": "杭州",
-     "tour": "一巡",
-     "theme": "Cherish珍晰",
-     "venue": "杭州剧院",
-     "order": 6,
-     "note": "上半场固定，爵士风格"
-    },
-    {
-     "date": "2019-06-15",
-     "city": "武汉",
-     "tour": "一巡",
-     "theme": "Cherish珍晰",
-     "venue": "武汉剧院",
-     "order": 6,
-     "note": "上半场固定"
-    },
-    {
-     "date": "2019-07-20",
-     "city": "大连",
-     "tour": "一巡",
-     "theme": "Cherish珍晰",
-     "venue": "大连国际会议中心大剧院",
-     "order": 6,
-     "note": "上半场固定"
-    },
-    {
-     "date": "2019-07-28",
-     "city": "南京",
-     "tour": "一巡",
-     "theme": "Cherish珍晰",
-     "venue": "南京保利大剧院",
-     "order": 6,
-     "note": "上半场固定"
-    },
-    {
-     "date": "2019-08-04",
-     "city": "广州",
-     "tour": "一巡",
-     "theme": "Cherish珍晰",
-     "venue": "广东艺术剧院",
-     "order": 6,
-     "note": "上半场固定"
-    },
-    {
-     "date": "2019-08-16",
-     "city": "北京",
-     "tour": "一巡",
-     "theme": "Cherish珍晰",
-     "venue": "北京世纪剧院",
-     "order": 6,
-     "note": "上半场固定"
-    },
-    {
-     "date": "2019-09-08",
-     "city": "深圳",
-     "tour": "一巡",
-     "theme": "Cherish珍晰",
-     "venue": "深圳保利剧院",
-     "order": 6,
-     "note": "上半场固定"
-    },
-    {
-     "date": "2019-10-12",
-     "city": "南宁",
-     "tour": "一巡",
-     "theme": "Cherish珍晰",
-     "venue": "广西文化艺术中心",
-     "order": 6,
-     "note": "上半场固定"
-    },
-    {
-     "date": "2019-10-19",
-     "city": "重庆",
-     "tour": "一巡",
-     "theme": "Cherish珍晰",
-     "venue": "重庆国泰艺术中心（国泰大剧院）",
-     "order": 6,
-     "note": "上半场固定"
-    },
-    {
-     "date": "2019-11-03",
-     "city": "上海",
-     "tour": "一巡",
-     "theme": "Cherish珍晰",
-     "venue": "上海美琪大剧院",
-     "order": 6,
-     "note": "上半场固定"
-    },
-    {
-     "date": "2019-11-16",
-     "city": "海口",
-     "tour": "一巡",
-     "theme": "Cherish珍晰",
-     "venue": "海口国际会展中心东方环球大剧院",
-     "order": 6,
-     "note": "上半场固定"
-    },
-    {
-     "date": "2019-11-29",
-     "city": "珠海",
-     "tour": "一巡",
-     "theme": "Cherish珍晰",
-     "venue": "珠海大剧院·歌剧厅",
-     "order": 6,
-     "note": "上半场固定"
-    },
-    {
-     "date": "2019-12-01",
-     "city": "佛山",
-     "tour": "一巡",
-     "theme": "Cherish珍晰",
-     "venue": "佛山大剧院·大剧场",
-     "order": 6,
-     "note": "上半场固定"
-    },
-    {
-     "date": "2019-12-15",
-     "city": "长沙",
-     "tour": "一巡",
-     "theme": "Cherish珍晰",
-     "venue": "长沙梅溪湖国际文化艺术中心大剧院",
-     "order": 6,
-     "note": "上半场固定"
-    },
-    {
-     "date": "2019-12-21",
-     "city": "厦门",
-     "tour": "一巡",
-     "theme": "Cherish珍晰",
-     "venue": "厦门沧江剧院",
-     "order": 6,
-     "note": "上半场固定"
-    },
-    {
-     "date": "2019-12-28",
-     "city": "太原",
-     "tour": "一巡",
-     "theme": "Cherish珍晰",
-     "venue": "山西大剧院",
-     "order": 6,
-     "note": "上半场固定"
-    },
-    {
-     "date": "2020-01-02",
-     "city": "北京",
-     "tour": "一巡",
-     "theme": "Cherish珍晰",
-     "venue": "北京北展剧场",
-     "order": 6,
-     "note": "上半场固定"
-    },
-    {
-     "date": "2026-06-13",
-     "city": "重庆",
-     "tour": "六巡",
-     "theme": "回",
-     "venue": "重庆施光南大剧院",
-     "order": 15,
-     "note": "本场第15首；一巡珍晰固定；摇摆爵士；六巡swing新编；证据：B站 Apewinter BV15bJA6SEmK（\"swing起来！\"直拍）；剧院：重庆施光南大剧院"
-    },
-    {
-     "date": "2026-08-23",
-     "city": "广州",
-     "tour": "六巡",
-     "theme": "回",
-     "venue": "广东艺术剧院",
-     "order": 16,
-     "note": "网友总结：同一首歌现场唱了多遍，区分版次"
-    },
-    {
-     "date": "2026-08-23",
-     "city": "广州",
-     "tour": "六巡",
-     "theme": "回",
-     "venue": "广东艺术剧院",
-     "order": 17,
-     "note": "网友总结：同一首歌现场唱了多遍，区分版次"
-    }
-   ],
-   "work_id": "work:YourMan",
-   "work_ids": [
-    "work:YourMan"
-   ],
-   "work_match": "single",
-   "work_candidates": [
-    "work:YourMan"
-   ]
-  },
   {
    "title": "一生守候",
    "count": 20,
@@ -407,7 +214,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:一生守候"
-   ]
+   ],
+   "distinct_shows": 20
   },
   {
    "title": "心动",
@@ -601,7 +409,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:心动"
-   ]
+   ],
+   "distinct_shows": 20
   },
   {
    "title": "让她降落",
@@ -795,7 +604,203 @@
    "work_match": "single",
    "work_candidates": [
     "work:让她降落"
-   ]
+   ],
+   "distinct_shows": 20
+  },
+  {
+   "title": "Your Man",
+   "count": 20,
+   "shows": [
+    {
+     "date": "2019-06-07",
+     "city": "杭州",
+     "tour": "一巡",
+     "theme": "Cherish珍晰",
+     "venue": "杭州剧院",
+     "order": 6,
+     "note": "上半场固定，爵士风格"
+    },
+    {
+     "date": "2019-06-15",
+     "city": "武汉",
+     "tour": "一巡",
+     "theme": "Cherish珍晰",
+     "venue": "武汉剧院",
+     "order": 6,
+     "note": "上半场固定"
+    },
+    {
+     "date": "2019-07-20",
+     "city": "大连",
+     "tour": "一巡",
+     "theme": "Cherish珍晰",
+     "venue": "大连国际会议中心大剧院",
+     "order": 6,
+     "note": "上半场固定"
+    },
+    {
+     "date": "2019-07-28",
+     "city": "南京",
+     "tour": "一巡",
+     "theme": "Cherish珍晰",
+     "venue": "南京保利大剧院",
+     "order": 6,
+     "note": "上半场固定"
+    },
+    {
+     "date": "2019-08-04",
+     "city": "广州",
+     "tour": "一巡",
+     "theme": "Cherish珍晰",
+     "venue": "广东艺术剧院",
+     "order": 6,
+     "note": "上半场固定"
+    },
+    {
+     "date": "2019-08-16",
+     "city": "北京",
+     "tour": "一巡",
+     "theme": "Cherish珍晰",
+     "venue": "北京世纪剧院",
+     "order": 6,
+     "note": "上半场固定"
+    },
+    {
+     "date": "2019-09-08",
+     "city": "深圳",
+     "tour": "一巡",
+     "theme": "Cherish珍晰",
+     "venue": "深圳保利剧院",
+     "order": 6,
+     "note": "上半场固定"
+    },
+    {
+     "date": "2019-10-12",
+     "city": "南宁",
+     "tour": "一巡",
+     "theme": "Cherish珍晰",
+     "venue": "广西文化艺术中心",
+     "order": 6,
+     "note": "上半场固定"
+    },
+    {
+     "date": "2019-10-19",
+     "city": "重庆",
+     "tour": "一巡",
+     "theme": "Cherish珍晰",
+     "venue": "重庆国泰艺术中心（国泰大剧院）",
+     "order": 6,
+     "note": "上半场固定"
+    },
+    {
+     "date": "2019-11-03",
+     "city": "上海",
+     "tour": "一巡",
+     "theme": "Cherish珍晰",
+     "venue": "上海美琪大剧院",
+     "order": 6,
+     "note": "上半场固定"
+    },
+    {
+     "date": "2019-11-16",
+     "city": "海口",
+     "tour": "一巡",
+     "theme": "Cherish珍晰",
+     "venue": "海口国际会展中心东方环球大剧院",
+     "order": 6,
+     "note": "上半场固定"
+    },
+    {
+     "date": "2019-11-29",
+     "city": "珠海",
+     "tour": "一巡",
+     "theme": "Cherish珍晰",
+     "venue": "珠海大剧院·歌剧厅",
+     "order": 6,
+     "note": "上半场固定"
+    },
+    {
+     "date": "2019-12-01",
+     "city": "佛山",
+     "tour": "一巡",
+     "theme": "Cherish珍晰",
+     "venue": "佛山大剧院·大剧场",
+     "order": 6,
+     "note": "上半场固定"
+    },
+    {
+     "date": "2019-12-15",
+     "city": "长沙",
+     "tour": "一巡",
+     "theme": "Cherish珍晰",
+     "venue": "长沙梅溪湖国际文化艺术中心大剧院",
+     "order": 6,
+     "note": "上半场固定"
+    },
+    {
+     "date": "2019-12-21",
+     "city": "厦门",
+     "tour": "一巡",
+     "theme": "Cherish珍晰",
+     "venue": "厦门沧江剧院",
+     "order": 6,
+     "note": "上半场固定"
+    },
+    {
+     "date": "2019-12-28",
+     "city": "太原",
+     "tour": "一巡",
+     "theme": "Cherish珍晰",
+     "venue": "山西大剧院",
+     "order": 6,
+     "note": "上半场固定"
+    },
+    {
+     "date": "2020-01-02",
+     "city": "北京",
+     "tour": "一巡",
+     "theme": "Cherish珍晰",
+     "venue": "北京北展剧场",
+     "order": 6,
+     "note": "上半场固定"
+    },
+    {
+     "date": "2026-06-13",
+     "city": "重庆",
+     "tour": "六巡",
+     "theme": "回",
+     "venue": "重庆施光南大剧院",
+     "order": 15,
+     "note": "本场第15首；一巡珍晰固定；摇摆爵士；六巡swing新编；证据：B站 Apewinter BV15bJA6SEmK（\"swing起来！\"直拍）；剧院：重庆施光南大剧院"
+    },
+    {
+     "date": "2026-08-23",
+     "city": "广州",
+     "tour": "六巡",
+     "theme": "回",
+     "venue": "广东艺术剧院",
+     "order": 16,
+     "note": "网友总结：同一首歌现场唱了多遍，区分版次"
+    },
+    {
+     "date": "2026-08-23",
+     "city": "广州",
+     "tour": "六巡",
+     "theme": "回",
+     "venue": "广东艺术剧院",
+     "order": 17,
+     "note": "网友总结：同一首歌现场唱了多遍，区分版次"
+    }
+   ],
+   "work_id": "work:YourMan",
+   "work_ids": [
+    "work:YourMan"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:YourMan"
+   ],
+   "distinct_shows": 19
   },
   {
    "title": "云一定知道",
@@ -973,7 +978,8 @@
    "work_candidates": [
     "work:云一定知道",
     "work:云一定知道-Live"
-   ]
+   ],
+   "distinct_shows": 18
   },
   {
    "title": "晚风暖暖",
@@ -1149,7 +1155,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:晚风暖暖"
-   ]
+   ],
+   "distinct_shows": 18
   },
   {
    "title": "玛莲娜",
@@ -1325,7 +1332,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:玛莲娜"
-   ]
+   ],
+   "distinct_shows": 18
   },
   {
    "title": "谁",
@@ -1501,7 +1509,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:谁"
-   ]
+   ],
+   "distinct_shows": 18
   },
   {
    "title": "亲爱的中国，我的爱",
@@ -1670,7 +1679,8 @@
    "work_candidates": [
     "work:亲爱的中国我的爱",
     "work:亲爱的中国，我的爱"
-   ]
+   ],
+   "distinct_shows": 17
   },
   {
    "title": "你不要担心",
@@ -1837,7 +1847,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:你不要担心"
-   ]
+   ],
+   "distinct_shows": 17
   },
   {
    "title": "再见我的爱（Goodbye My Love）",
@@ -2004,7 +2015,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:再见我的爱（Goodbye My Love）"
-   ]
+   ],
+   "distinct_shows": 17
   },
   {
    "title": "我的太阳",
@@ -2171,7 +2183,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:我的太阳"
-   ]
+   ],
+   "distinct_shows": 17
   },
   {
    "title": "花样年华",
@@ -2338,7 +2351,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:花样年华"
-   ]
+   ],
+   "distinct_shows": 17
   },
   {
    "title": "贝加尔湖畔",
@@ -2505,7 +2519,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:贝加尔湖畔"
-   ]
+   ],
+   "distinct_shows": 17
   },
   {
    "title": "跟着你到天边",
@@ -2672,7 +2687,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:跟着你到天边"
-   ]
+   ],
+   "distinct_shows": 17
   },
   {
    "title": "分岔",
@@ -2812,7 +2828,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:分岔"
-   ]
+   ],
+   "distinct_shows": 14
   },
   {
    "title": "哑光",
@@ -2952,7 +2969,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:哑光"
-   ]
+   ],
+   "distinct_shows": 14
   },
   {
    "title": "惑许",
@@ -3092,7 +3110,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:惑许"
-   ]
+   ],
+   "distinct_shows": 14
   },
   {
    "title": "时空",
@@ -3232,7 +3251,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:时空"
-   ]
+   ],
+   "distinct_shows": 14
   },
   {
    "title": "雪地里寄不出的求救信",
@@ -3372,7 +3392,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:雪地里寄不出的求救信"
-   ]
+   ],
+   "distinct_shows": 14
   },
   {
    "title": "Besame Mucho",
@@ -3505,7 +3526,8 @@
    "work_candidates": [
     "work:Besame Mucho",
     "work:Bésame Mucho"
-   ]
+   ],
+   "distinct_shows": 13
   },
   {
    "title": "Close to You",
@@ -3636,7 +3658,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:Close to You"
-   ]
+   ],
+   "distinct_shows": 13
   },
   {
    "title": "像雾像雨又像风",
@@ -3767,7 +3790,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:像雾像雨又像风"
-   ]
+   ],
+   "distinct_shows": 13
   },
   {
    "title": "怂",
@@ -3898,7 +3922,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:怂"
-   ]
+   ],
+   "distinct_shows": 13
   },
   {
    "title": "月半弯",
@@ -4029,7 +4054,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:月半弯"
-   ]
+   ],
+   "distinct_shows": 13
   },
   {
    "title": "橄榄树",
@@ -4160,7 +4186,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:橄榄树"
-   ]
+   ],
+   "distinct_shows": 13
   },
   {
    "title": "玩笑",
@@ -4291,7 +4318,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:玩笑"
-   ]
+   ],
+   "distinct_shows": 13
   },
   {
    "title": "花儿为什么这样红",
@@ -4422,7 +4450,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:花儿为什么这样红"
-   ]
+   ],
+   "distinct_shows": 13
   },
   {
    "title": "City of Stars",
@@ -4544,7 +4573,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:City of Stars"
-   ]
+   ],
+   "distinct_shows": 12
   },
   {
    "title": "Moon River",
@@ -4666,7 +4696,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:Moon River"
-   ]
+   ],
+   "distinct_shows": 12
   },
   {
    "title": "哭砂",
@@ -4788,7 +4819,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:哭砂"
-   ]
+   ],
+   "distinct_shows": 12
   },
   {
    "title": "歌颂",
@@ -4910,7 +4942,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:歌颂"
-   ]
+   ],
+   "distinct_shows": 12
   },
   {
    "title": "爱你",
@@ -5032,7 +5065,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:爱你"
-   ]
+   ],
+   "distinct_shows": 12
   },
   {
    "title": "王牌就是我",
@@ -5154,7 +5188,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:王牌就是我"
-   ]
+   ],
+   "distinct_shows": 12
   },
   {
    "title": "突然想爱你+眼泪",
@@ -5276,7 +5311,8 @@
    "work_match": "medley",
    "work_candidates": [
     "work:眼泪"
-   ]
+   ],
+   "distinct_shows": 12
   },
   {
    "title": "这世界那么多人+暧昧+叶子+同类",
@@ -5404,7 +5440,8 @@
     "work:同类",
     "work:暧昧",
     "work:这世界那么多人"
-   ]
+   ],
+   "distinct_shows": 12
   },
   {
    "title": "送别",
@@ -5526,7 +5563,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:送别"
-   ]
+   ],
+   "distinct_shows": 12
   },
   {
    "title": "Come to Me",
@@ -5639,7 +5677,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:Come to Me"
-   ]
+   ],
+   "distinct_shows": 11
   },
   {
    "title": "Dear Friend",
@@ -5752,7 +5791,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:Dear friend"
-   ]
+   ],
+   "distinct_shows": 11
   },
   {
    "title": "You Needed Me",
@@ -5865,7 +5905,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:You Needed Me"
-   ]
+   ],
+   "distinct_shows": 11
   },
   {
    "title": "云一定知道+如果云知道",
@@ -5982,7 +6023,8 @@
     "work:云一定知道",
     "work:云一定知道-Live",
     "work:如果云知道"
-   ]
+   ],
+   "distinct_shows": 11
   },
   {
    "title": "别离的预感",
@@ -6095,7 +6137,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:别离的预感"
-   ]
+   ],
+   "distinct_shows": 11
   },
   {
    "title": "匆匆",
@@ -6208,7 +6251,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:匆匆"
-   ]
+   ],
+   "distinct_shows": 11
   },
   {
    "title": "后会无期",
@@ -6321,7 +6365,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:后会无期"
-   ]
+   ],
+   "distinct_shows": 11
   },
   {
    "title": "时光漫旅+慢慢地+从前慢+慢慢喜欢你",
@@ -6440,7 +6485,8 @@
     "work:慢慢喜欢你",
     "work:慢慢地",
     "work:时光漫旅"
-   ]
+   ],
+   "distinct_shows": 11
   },
   {
    "title": "爱情",
@@ -6553,7 +6599,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:爱情"
-   ]
+   ],
+   "distinct_shows": 11
   },
   {
    "title": "茕茕",
@@ -6666,7 +6713,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:茕茕"
-   ]
+   ],
+   "distinct_shows": 11
   },
   {
    "title": "追幸福的人",
@@ -6779,7 +6827,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:追幸福的人"
-   ]
+   ],
+   "distinct_shows": 11
   },
   {
    "title": "雪孩子（滑雪歌）",
@@ -6892,7 +6941,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:雪孩子（滑雪歌）"
-   ]
+   ],
+   "distinct_shows": 11
   },
   {
    "title": "高级动物",
@@ -7005,7 +7055,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:高级动物"
-   ]
+   ],
+   "distinct_shows": 11
   },
   {
    "title": "友谊地久天长",
@@ -7109,7 +7160,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:友谊地久天长"
-   ]
+   ],
+   "distinct_shows": 10
   },
   {
    "title": "小河",
@@ -7213,7 +7265,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:小河"
-   ]
+   ],
+   "distinct_shows": 10
   },
   {
    "title": "猫模狗样",
@@ -7317,7 +7370,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:猫模狗样"
-   ]
+   ],
+   "distinct_shows": 10
   },
   {
    "title": "也许",
@@ -7412,7 +7466,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:也许"
-   ]
+   ],
+   "distinct_shows": 9
   },
   {
    "title": "人世间",
@@ -7507,7 +7562,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:人世间"
-   ]
+   ],
+   "distinct_shows": 9
   },
   {
    "title": "嘎达梅林+海然海然",
@@ -7604,7 +7660,8 @@
    "work_candidates": [
     "work:嘎达梅林",
     "work:海然海然"
-   ]
+   ],
+   "distinct_shows": 9
   },
   {
    "title": "在路上",
@@ -7699,7 +7756,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:在路上"
-   ]
+   ],
+   "distinct_shows": 9
   },
   {
    "title": "崇拜",
@@ -7794,7 +7852,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:崇拜"
-   ]
+   ],
+   "distinct_shows": 9
   },
   {
    "title": "微醺23点08分",
@@ -7889,7 +7948,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:微醺23点08分"
-   ]
+   ],
+   "distinct_shows": 9
   },
   {
    "title": "悬念",
@@ -7984,7 +8044,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:悬念"
-   ]
+   ],
+   "distinct_shows": 9
   },
   {
    "title": "无尽的夜里",
@@ -8079,7 +8140,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:无尽的夜里"
-   ]
+   ],
+   "distinct_shows": 9
   },
   {
    "title": "明白",
@@ -8174,7 +8236,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:明白"
-   ]
+   ],
+   "distinct_shows": 9
   },
   {
    "title": "永不失联的爱",
@@ -8269,7 +8332,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:永不失联的爱"
-   ]
+   ],
+   "distinct_shows": 9
   },
   {
    "title": "甩了甩了",
@@ -8364,7 +8428,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:甩了甩了"
-   ]
+   ],
+   "distinct_shows": 9
   },
   {
    "title": "矜持＋难以抗拒你容颜+为你我受冷风吹+爱的箴言",
@@ -8465,7 +8530,8 @@
     "work:爱的箴言",
     "work:矜持",
     "work:难以抗拒你容颜"
-   ]
+   ],
+   "distinct_shows": 9
   },
   {
    "title": "祝我们随遇而安",
@@ -8560,7 +8626,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:祝我们随遇而安"
-   ]
+   ],
+   "distinct_shows": 9
   },
   {
    "title": "达尔文+駅",
@@ -8657,7 +8724,8 @@
    "work_candidates": [
     "work:达尔文",
     "work:駅"
-   ]
+   ],
+   "distinct_shows": 9
   },
   {
    "title": "迷雾",
@@ -8752,7 +8820,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:迷雾"
-   ]
+   ],
+   "distinct_shows": 9
   },
   {
    "title": "追梦人",
@@ -8847,7 +8916,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:追梦人"
-   ]
+   ],
+   "distinct_shows": 9
   },
   {
    "title": "雷美替胺",
@@ -8942,7 +9012,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:雷美替胺"
-   ]
+   ],
+   "distinct_shows": 9
   },
   {
    "title": "鹅毛信",
@@ -9037,7 +9108,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:鹅毛信"
-   ]
+   ],
+   "distinct_shows": 9
   },
   {
    "title": "My Oh My",
@@ -9123,7 +9195,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:My Oh My"
-   ]
+   ],
+   "distinct_shows": 8
   },
   {
    "title": "住口",
@@ -9209,7 +9282,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:住口"
-   ]
+   ],
+   "distinct_shows": 8
   },
   {
    "title": "勿扰",
@@ -9295,7 +9369,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:勿扰"
-   ]
+   ],
+   "distinct_shows": 8
   },
   {
    "title": "床前明月光",
@@ -9381,7 +9456,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:床前明月光"
-   ]
+   ],
+   "distinct_shows": 8
   },
   {
    "title": "我很好",
@@ -9467,7 +9543,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:我很好"
-   ]
+   ],
+   "distinct_shows": 8
   },
   {
    "title": "我真的受伤了+遗憾+从前的我+萱草花",
@@ -9559,7 +9636,8 @@
     "work:我真的受伤了",
     "work:萱草花",
     "work:遗憾"
-   ]
+   ],
+   "distinct_shows": 8
   },
   {
    "title": "暗潮涌动",
@@ -9645,7 +9723,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:暗潮涌动"
-   ]
+   ],
+   "distinct_shows": 8
   },
   {
    "title": "玫瑰人生（La Vie en Rose）",
@@ -9731,7 +9810,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:玫瑰人生（La Vie en Rose）"
-   ]
+   ],
+   "distinct_shows": 8
   },
   {
    "title": "钟爱一生",
@@ -9817,7 +9897,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:钟爱一生"
-   ]
+   ],
+   "distinct_shows": 8
   },
   {
    "title": "Westway+Wellerman",
@@ -9894,7 +9975,8 @@
    "work_match": "medley",
    "work_candidates": [
     "work:Westway+Wellerman"
-   ]
+   ],
+   "distinct_shows": 7
   },
   {
    "title": "倒叙",
@@ -9971,7 +10053,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:倒叙"
-   ]
+   ],
+   "distinct_shows": 7
   },
   {
    "title": "她来听我的演唱会",
@@ -10048,7 +10131,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:她来听我的演唱会"
-   ]
+   ],
+   "distinct_shows": 7
   },
   {
    "title": "Autumn Leaves",
@@ -10116,7 +10200,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:Autumn Leaves"
-   ]
+   ],
+   "distinct_shows": 6
   },
   {
    "title": "嘉宾曲目1",
@@ -10184,7 +10269,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:嘉宾曲目1"
-   ]
+   ],
+   "distinct_shows": 6
   },
   {
    "title": "嘉宾曲目2",
@@ -10252,7 +10338,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:嘉宾曲目2"
-   ]
+   ],
+   "distinct_shows": 6
   },
   {
    "title": "知晓",
@@ -10320,7 +10407,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:知晓"
-   ]
+   ],
+   "distinct_shows": 6
   },
   {
    "title": "你",
@@ -10379,7 +10467,59 @@
    "work_match": "single",
    "work_candidates": [
     "work:你"
-   ]
+   ],
+   "distinct_shows": 5
+  },
+  {
+   "title": "南屏晚钟",
+   "count": 4,
+   "shows": [
+    {
+     "date": "2019-07-28",
+     "city": "南京",
+     "tour": "一巡",
+     "theme": "Cherish珍晰",
+     "venue": "南京保利大剧院",
+     "order": 22,
+     "note": "点歌环节"
+    },
+    {
+     "date": "2019-08-16",
+     "city": "北京",
+     "tour": "一巡",
+     "theme": "Cherish珍晰",
+     "venue": "北京世纪剧院",
+     "order": 23,
+     "note": "点歌环节"
+    },
+    {
+     "date": "2019-12-28",
+     "city": "太原",
+     "tour": "一巡",
+     "theme": "Cherish珍晰",
+     "venue": "山西大剧院",
+     "order": 31,
+     "note": "点歌环节，与翟李朔天合唱"
+    },
+    {
+     "date": "2023-12-31",
+     "city": "上海",
+     "tour": "四巡",
+     "theme": "肆益",
+     "venue": "上海北外滩友邦大剧院",
+     "order": 0,
+     "note": "清唱；"
+    }
+   ],
+   "work_id": "work:南屏晚钟",
+   "work_ids": [
+    "work:南屏晚钟"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:南屏晚钟"
+   ],
+   "distinct_shows": 4
   },
   {
    "title": "嘉宾曲目",
@@ -10438,107 +10578,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:嘉宾曲目"
-   ]
-  },
-  {
-   "title": "南屏晚钟",
-   "count": 4,
-   "shows": [
-    {
-     "date": "2019-07-28",
-     "city": "南京",
-     "tour": "一巡",
-     "theme": "Cherish珍晰",
-     "venue": "南京保利大剧院",
-     "order": 22,
-     "note": "点歌环节"
-    },
-    {
-     "date": "2019-08-16",
-     "city": "北京",
-     "tour": "一巡",
-     "theme": "Cherish珍晰",
-     "venue": "北京世纪剧院",
-     "order": 23,
-     "note": "点歌环节"
-    },
-    {
-     "date": "2019-12-28",
-     "city": "太原",
-     "tour": "一巡",
-     "theme": "Cherish珍晰",
-     "venue": "山西大剧院",
-     "order": 31,
-     "note": "点歌环节，与翟李朔天合唱"
-    },
-    {
-     "date": "2023-12-31",
-     "city": "上海",
-     "tour": "四巡",
-     "theme": "肆益",
-     "venue": "上海北外滩友邦大剧院",
-     "order": 0,
-     "note": "清唱；"
-    }
    ],
-   "work_id": "work:南屏晚钟",
-   "work_ids": [
-    "work:南屏晚钟"
-   ],
-   "work_match": "single",
-   "work_candidates": [
-    "work:南屏晚钟"
-   ]
-  },
-  {
-   "title": "生日快乐",
-   "count": 4,
-   "shows": [
-    {
-     "date": "2019-12-28",
-     "city": "太原",
-     "tour": "一巡",
-     "theme": "Cherish珍晰",
-     "venue": "山西大剧院",
-     "order": 24,
-     "note": "点歌环节"
-    },
-    {
-     "date": "2025-11-21",
-     "city": "上海",
-     "tour": "五巡",
-     "theme": "吾",
-     "venue": "上海北外滩友邦大剧院",
-     "order": 18,
-     "note": "互动环节；"
-    },
-    {
-     "date": "2026-06-13",
-     "city": "重庆",
-     "tour": "六巡",
-     "theme": "回",
-     "venue": "重庆施光南大剧院",
-     "order": 16,
-     "note": "本场第16首；主站现场实录收录（live/hui-回-重庆-2026.html）；四巡北京首场/广州/武汉收官等场亦有生日歌互动传统；独立饭拍未见，依据站方实录，待二次核验"
-    },
-    {
-     "date": "2026-08-23",
-     "city": "广州",
-     "tour": "六巡",
-     "theme": "回",
-     "venue": "广东艺术剧院",
-     "order": 0,
-     "note": "互动环节"
-    }
-   ],
-   "work_id": "work:生日快乐",
-   "work_ids": [
-    "work:生日快乐"
-   ],
-   "work_match": "single",
-   "work_candidates": [
-    "work:生日快乐"
-   ]
+   "distinct_shows": 4
   },
   {
    "title": "Crystal Store",
@@ -10579,7 +10620,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:Crystal Store"
-   ]
+   ],
+   "distinct_shows": 3
   },
   {
    "title": "在水一方",
@@ -10620,7 +10662,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:在水一方"
-   ]
+   ],
+   "distinct_shows": 3
   },
   {
    "title": "夜来香",
@@ -10661,7 +10704,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:夜来香"
-   ]
+   ],
+   "distinct_shows": 3
   },
   {
    "title": "山楂树",
@@ -10702,7 +10746,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:山楂树"
-   ]
+   ],
+   "distinct_shows": 3
   },
   {
    "title": "往日时光",
@@ -10743,48 +10788,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:往日时光"
-   ]
-  },
-  {
-   "title": "情网",
-   "count": 3,
-   "shows": [
-    {
-     "date": "2026-06-13",
-     "city": "重庆",
-     "tour": "六巡",
-     "theme": "回",
-     "venue": "重庆施光南大剧院",
-     "order": 12,
-     "note": "本场第12首；张学友经典翻唱；六巡新加入固定曲；证据：粉丝现场披露单 + talk版下半场收录；剧院：重庆施光南大剧院"
-    },
-    {
-     "date": "2026-08-23",
-     "city": "广州",
-     "tour": "六巡",
-     "theme": "回",
-     "venue": "广东艺术剧院",
-     "order": 13,
-     "note": "张学友翻唱; 六巡固定"
-    },
-    {
-     "date": "2026-08-23",
-     "city": "广州",
-     "tour": "六巡",
-     "theme": "回",
-     "venue": "广东艺术剧院",
-     "order": 18,
-     "note": "网友总结：同一首歌现场唱了多遍，区分版次（情网第二遍）"
-    }
    ],
-   "work_id": "work:情网",
-   "work_ids": [
-    "work:情网"
-   ],
-   "work_match": "single",
-   "work_candidates": [
-    "work:情网"
-   ]
+   "distinct_shows": 3
   },
   {
    "title": "我要你",
@@ -10825,7 +10830,50 @@
    "work_match": "single",
    "work_candidates": [
     "work:我要你"
-   ]
+   ],
+   "distinct_shows": 3
+  },
+  {
+   "title": "生日快乐",
+   "count": 3,
+   "shows": [
+    {
+     "date": "2019-12-28",
+     "city": "太原",
+     "tour": "一巡",
+     "theme": "Cherish珍晰",
+     "venue": "山西大剧院",
+     "order": 24,
+     "note": "点歌环节"
+    },
+    {
+     "date": "2025-11-21",
+     "city": "上海",
+     "tour": "五巡",
+     "theme": "吾",
+     "venue": "上海北外滩友邦大剧院",
+     "order": 18,
+     "note": "互动环节；"
+    },
+    {
+     "date": "2026-06-13",
+     "city": "重庆",
+     "tour": "六巡",
+     "theme": "回",
+     "venue": "重庆施光南大剧院",
+     "order": 16,
+     "note": "本场第16首；主站现场实录收录（live/hui-回-重庆-2026.html）；四巡北京首场/广州/武汉收官等场亦有生日歌互动传统；独立饭拍未见，依据站方实录，待二次核验"
+    }
+   ],
+   "work_id": "work:生日快乐",
+   "work_ids": [
+    "work:生日快乐"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:生日快乐"
+   ],
+   "distinct_shows": 3
   },
   {
    "title": "生日快乐歌",
@@ -10866,7 +10914,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:生日快乐歌"
-   ]
+   ],
+   "distinct_shows": 3
   },
   {
    "title": "等一等昨天",
@@ -10907,7 +10956,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:等一等昨天"
-   ]
+   ],
+   "distinct_shows": 3
   },
   {
    "title": "Yesterday Once More",
@@ -10939,7 +10989,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:Yesterday Once More"
-   ]
+   ],
+   "distinct_shows": 2
   },
   {
    "title": "一生中最爱",
@@ -10971,7 +11022,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:一生中最爱"
-   ]
+   ],
+   "distinct_shows": 2
   },
   {
    "title": "光阴的故事",
@@ -11003,7 +11055,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:光阴的故事"
-   ]
+   ],
+   "distinct_shows": 2
   },
   {
    "title": "再回首",
@@ -11035,7 +11088,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:再回首"
-   ]
+   ],
+   "distinct_shows": 2
   },
   {
    "title": "再见我的爱人",
@@ -11067,7 +11121,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:再见，我的爱人"
-   ]
+   ],
+   "distinct_shows": 2
   },
   {
    "title": "叶塞尼亚",
@@ -11099,7 +11154,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:叶塞尼亚"
-   ]
+   ],
+   "distinct_shows": 2
   },
   {
    "title": "多听有益",
@@ -11131,7 +11187,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:多听有益"
-   ]
+   ],
+   "distinct_shows": 2
   },
   {
    "title": "夜色",
@@ -11163,7 +11220,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:夜色"
-   ]
+   ],
+   "distinct_shows": 2
   },
   {
    "title": "女人花+水中花",
@@ -11197,7 +11255,8 @@
    "work_candidates": [
     "work:女人花",
     "work:水中花"
-   ]
+   ],
+   "distinct_shows": 2
   },
   {
    "title": "小毛驴",
@@ -11229,7 +11288,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:小毛驴"
-   ]
+   ],
+   "distinct_shows": 2
   },
   {
    "title": "平凡又美好的晚上",
@@ -11242,7 +11302,7 @@
      "theme": "回",
      "venue": "重庆施光南大剧院",
      "order": 13,
-     "note": "本场第13首；待考出处；六巡新增固定曲目（疑似原创）；证据：粉丝现场披露单 + talk版下半场收录；剧院：重庆施光南大剧院"
+     "note": "本场第13首；中国青年报·中青在线《我的时代我的歌》企划，2022-10-10 MV上线；LINE MUSIC平台日期2022-09-29；证据：粉丝现场披露单 + talk版下半场收录；剧院：重庆施光南大剧院"
     },
     {
      "date": "2026-08-23",
@@ -11261,39 +11321,50 @@
    "work_match": "single",
    "work_candidates": [
     "work:平凡又美好的晚上"
-   ]
+   ],
+   "distinct_shows": 2
   },
   {
-   "title": "恋人",
-   "count": 2,
+   "title": "情网",
+   "count": 3,
    "shows": [
     {
-     "date": "2019-12-21",
-     "city": "厦门",
-     "tour": "一巡",
-     "theme": "Cherish珍晰",
-     "venue": "厦门沧江剧院",
-     "order": 23,
-     "note": "点歌环节"
+     "date": "2026-06-13",
+     "city": "重庆",
+     "tour": "六巡",
+     "theme": "回",
+     "venue": "重庆施光南大剧院",
+     "order": 12,
+     "note": "本场第12首；张学友经典翻唱；六巡新加入固定曲；证据：粉丝现场披露单 + talk版下半场收录；剧院：重庆施光南大剧院"
     },
     {
-     "date": "2019-12-21",
-     "city": "厦门",
-     "tour": "一巡",
-     "theme": "Cherish珍晰",
-     "venue": "厦门沧江剧院",
-     "order": 28,
-     "note": "点歌环节（原名「日文歌片段」，实为《恋人》）"
+     "date": "2026-08-23",
+     "city": "广州",
+     "tour": "六巡",
+     "theme": "回",
+     "venue": "广东艺术剧院",
+     "order": 13,
+     "note": "张学友翻唱; 六巡固定"
+    },
+    {
+     "date": "2026-08-23",
+     "city": "广州",
+     "tour": "六巡",
+     "theme": "回",
+     "venue": "广东艺术剧院",
+     "order": 18,
+     "note": "网友总结：同一首歌现场唱了多遍，区分版次（情网第二遍）"
     }
    ],
-   "work_id": "work:恋人",
+   "work_id": "work:情网",
    "work_ids": [
-    "work:恋人"
+    "work:情网"
    ],
    "work_match": "single",
    "work_candidates": [
-    "work:恋人"
-   ]
+    "work:情网"
+   ],
+   "distinct_shows": 2
   },
   {
    "title": "慢慢喜欢你",
@@ -11325,7 +11396,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:慢慢喜欢你"
-   ]
+   ],
+   "distinct_shows": 2
   },
   {
    "title": "我只在乎你",
@@ -11357,7 +11429,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:我只在乎你"
-   ]
+   ],
+   "distinct_shows": 2
   },
   {
    "title": "敖包相会",
@@ -11389,7 +11462,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:敖包相会"
-   ]
+   ],
+   "distinct_shows": 2
   },
   {
    "title": "明月千里寄相思",
@@ -11421,7 +11495,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:明月千里寄相思"
-   ]
+   ],
+   "distinct_shows": 2
   },
   {
    "title": "月亮代表我的心",
@@ -11453,7 +11528,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:月亮代表我的心"
-   ]
+   ],
+   "distinct_shows": 2
   },
   {
    "title": "月圆花好",
@@ -11485,7 +11561,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:月圆花好"
-   ]
+   ],
+   "distinct_shows": 2
   },
   {
    "title": "游离",
@@ -11517,7 +11594,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:游离"
-   ]
+   ],
+   "distinct_shows": 2
   },
   {
    "title": "漂洋过海来看你",
@@ -11549,7 +11627,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:漂洋过海来看你"
-   ]
+   ],
+   "distinct_shows": 2
   },
   {
    "title": "红豆",
@@ -11581,7 +11660,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:红豆"
-   ]
+   ],
+   "distinct_shows": 2
   },
   {
    "title": "美酒加咖啡",
@@ -11613,7 +11693,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:美酒加咖啡"
-   ]
+   ],
+   "distinct_shows": 2
   },
   {
    "title": "遇见",
@@ -11645,7 +11726,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:遇见"
-   ]
+   ],
+   "distinct_shows": 2
   },
   {
    "title": "重庆野玫瑰",
@@ -11677,7 +11759,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:重庆野玫瑰"
-   ]
+   ],
+   "distinct_shows": 2
   },
   {
    "title": "野狼disco",
@@ -11709,7 +11792,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:野狼disco"
-   ]
+   ],
+   "distinct_shows": 2
   },
   {
    "title": "静止了的夜晚",
@@ -11741,7 +11825,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:静止了的夜晚"
-   ]
+   ],
+   "distinct_shows": 2
   },
   {
    "title": "DI DA DI",
@@ -11764,7 +11849,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:DI DA DI"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "Don't Break My Heart",
@@ -11787,7 +11873,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:Don't Break My Heart"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "Fly Me to the Moon",
@@ -11810,7 +11897,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:Fly Me to the Moon"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "Love Me Tender",
@@ -11833,7 +11921,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:Love Me Tender"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "Nature Boy",
@@ -11856,7 +11945,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:Nature Boy"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "S'Wonderful",
@@ -11879,7 +11969,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:S'Wonderful"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "Yes or No",
@@ -11902,7 +11993,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:Yes or No"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "一帘幽梦",
@@ -11925,7 +12017,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:一帘幽梦"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "一江水",
@@ -11948,7 +12041,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:一江水"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "三个人的晚餐",
@@ -11971,7 +12065,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:三个人的晚餐"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "下沉",
@@ -11994,7 +12089,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:下沉"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "不需要结果",
@@ -12017,7 +12113,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:不需要结果"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "世界赠予我的",
@@ -12040,7 +12137,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:世界赠予我的"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "东方之珠",
@@ -12063,7 +12161,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:东方之珠"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "两只老虎",
@@ -12086,30 +12185,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:两只老虎"
-   ]
-  },
-  {
-   "title": "中场休息15分钟",
-   "count": 1,
-   "shows": [
-    {
-     "date": "2021-01-10",
-     "city": "武汉",
-     "tour": "二巡",
-     "theme": "2020-2021 个人巡回",
-     "venue": "武汉琴台大剧院",
-     "order": 10,
-     "note": "场次说明"
-    }
    ],
-   "work_id": "work:中场休息15分钟",
-   "work_ids": [
-    "work:中场休息15分钟"
-   ],
-   "work_match": "single",
-   "work_candidates": [
-    "work:中场休息15分钟"
-   ]
+   "distinct_shows": 1
   },
   {
    "title": "为爱痴狂",
@@ -12132,7 +12209,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:为爱痴狂"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "乌兰巴托的夜",
@@ -12155,7 +12233,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:乌兰巴托的夜"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "乌兰巴托的夜晚",
@@ -12178,7 +12257,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:乌兰巴托的夜晚"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "乡恋",
@@ -12201,7 +12281,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:乡恋"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "云与海",
@@ -12224,7 +12305,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:云与海"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "亲爱的小孩",
@@ -12247,7 +12329,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:亲爱的小孩"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "人说山西好风光",
@@ -12270,7 +12353,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:人说山西好风光"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "人间",
@@ -12293,7 +12377,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:人间"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "今夜无人入睡",
@@ -12316,7 +12401,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:今夜无人入睡"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "今宵多珍重",
@@ -12339,7 +12425,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:今宵多珍重"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "何日君再来",
@@ -12362,7 +12449,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:何日君再来"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "你快乐所以我快乐",
@@ -12385,7 +12473,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:你快乐所以我快乐"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "你怎么舍得我难过",
@@ -12408,7 +12497,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:你怎么舍得我难过"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "你的样子",
@@ -12431,7 +12521,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:你的样子"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "你眼里的星光",
@@ -12454,7 +12545,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:你眼里的星光"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "偿还",
@@ -12477,7 +12569,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:偿还"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "光之心",
@@ -12500,7 +12593,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:光之心"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "军港之夜",
@@ -12523,7 +12617,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:军港之夜"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "冬天里的一把火",
@@ -12546,7 +12641,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:冬天里的一把火"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "凄美地",
@@ -12569,7 +12665,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:凄美地"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "凡人歌",
@@ -12592,7 +12689,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:凡人歌"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "北国之春",
@@ -12615,7 +12713,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:北国之春"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "十年",
@@ -12638,7 +12737,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:十年"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "千万次的问",
@@ -12661,7 +12761,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:千万次的问"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "千言万语",
@@ -12684,7 +12785,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:千言万语"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "南海姑娘",
@@ -12707,7 +12809,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:南海姑娘"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "原来你也在这里",
@@ -12730,7 +12833,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:原来你也在这里"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "只要有你",
@@ -12753,7 +12857,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:只要有你"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "可爱的一朵玫瑰花",
@@ -12776,7 +12881,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:可爱的一朵玫瑰花"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "听海",
@@ -12799,7 +12905,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:听海"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "嘎达梅林",
@@ -12822,7 +12929,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:嘎达梅林"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "嘴巴嘟嘟",
@@ -12845,7 +12953,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:嘴巴嘟嘟"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "囚鸟",
@@ -12868,7 +12977,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:囚鸟"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "四季歌",
@@ -12891,7 +13001,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:四季歌"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "在梵高的星空下",
@@ -12914,7 +13025,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:在梵高的星空下"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "城里的月光",
@@ -12937,7 +13049,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:城里的月光"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "夜上海",
@@ -12960,7 +13073,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:夜上海"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "夜半歌声",
@@ -12983,7 +13097,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:夜半歌声"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "大地飞歌",
@@ -13006,7 +13121,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:大地飞歌"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "大海啊故乡",
@@ -13029,7 +13145,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:大海啊故乡"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "大眼睛",
@@ -13052,7 +13169,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:大眼睛"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "天边",
@@ -13075,7 +13193,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:天边"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "天黑黑",
@@ -13098,7 +13217,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:天黑黑"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "奉献",
@@ -13121,7 +13241,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:奉献"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "女人花",
@@ -13144,7 +13265,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:女人花"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "女儿情",
@@ -13167,7 +13289,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:女儿情"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "好久不见",
@@ -13190,7 +13313,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:好久不见"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "好好说再见",
@@ -13213,7 +13337,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:好好说再见"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "妈妈咪呀",
@@ -13236,7 +13361,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:妈妈咪呀"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "宝贝",
@@ -13259,7 +13385,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:宝贝"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "小星星",
@@ -13282,7 +13409,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:小星星"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "小燕子",
@@ -13305,7 +13433,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:小燕子"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "当爱已成往事",
@@ -13328,7 +13457,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:当爱已成往事"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "得不到的爱情",
@@ -13351,7 +13481,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:得不到的爱情"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "微风细雨",
@@ -13374,7 +13505,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:微风细雨"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "心有独钟",
@@ -13397,7 +13529,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:心有独钟"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "心脏",
@@ -13420,7 +13553,41 @@
    "work_match": "single",
    "work_candidates": [
     "work:心脏"
-   ]
+   ],
+   "distinct_shows": 1
+  },
+  {
+   "title": "恋人",
+   "count": 2,
+   "shows": [
+    {
+     "date": "2019-12-21",
+     "city": "厦门",
+     "tour": "一巡",
+     "theme": "Cherish珍晰",
+     "venue": "厦门沧江剧院",
+     "order": 23,
+     "note": "点歌环节"
+    },
+    {
+     "date": "2019-12-21",
+     "city": "厦门",
+     "tour": "一巡",
+     "theme": "Cherish珍晰",
+     "venue": "厦门沧江剧院",
+     "order": 28,
+     "note": "点歌环节（原名「日文歌片段」，实为《恋人》）"
+    }
+   ],
+   "work_id": "work:恋人",
+   "work_ids": [
+    "work:恋人"
+   ],
+   "work_match": "single",
+   "work_candidates": [
+    "work:恋人"
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "恋曲1990",
@@ -13443,7 +13610,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:恋曲1990"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "恋爱百分百",
@@ -13466,7 +13634,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:恋爱百分百"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "恭喜发财",
@@ -13489,7 +13658,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:恭喜发财"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "恰似你的温柔",
@@ -13512,7 +13682,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:恰似你的温柔"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "恼人的秋风",
@@ -13535,7 +13706,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:恼人的秋风"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "情人",
@@ -13558,7 +13730,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:情人"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "情歌",
@@ -13581,7 +13754,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:情歌"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "我",
@@ -13604,7 +13778,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:我"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "我不再爱你",
@@ -13627,7 +13802,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:我不再爱你"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "我变了我没变",
@@ -13650,7 +13826,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:我变了我没变"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "我可以抱你吗",
@@ -13673,7 +13850,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:我可以抱你吗"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "我和我的祖国",
@@ -13696,7 +13874,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:我和我的祖国"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "我曾用心爱着你",
@@ -13719,7 +13898,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:我曾用心爱着你"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "把悲伤留给自己",
@@ -13742,7 +13922,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:把悲伤留给自己"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "抗风桐",
@@ -13765,7 +13946,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:抗风桐"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "敕勒歌",
@@ -13788,7 +13970,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:敕勒歌"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "新不了情",
@@ -13811,7 +13994,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:新不了情"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "新年好",
@@ -13834,7 +14018,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:新年好"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "旋木",
@@ -13857,7 +14042,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:旋木"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "无与伦比的美丽",
@@ -13880,7 +14066,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:无与伦比的美丽"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "是你",
@@ -13903,7 +14090,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:是你"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "是否",
@@ -13926,7 +14114,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:是否"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "晚婚",
@@ -13949,7 +14138,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:晚婚"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "晚风",
@@ -13972,7 +14162,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:晚风"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "月弯弯",
@@ -13995,7 +14186,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:月弯弯"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "月牙湾",
@@ -14018,7 +14210,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:月牙湾"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "朋友别哭",
@@ -14041,7 +14234,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:朋友别哭"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "朝凤",
@@ -14064,7 +14258,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:朝凤"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "梦一场",
@@ -14087,7 +14282,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:梦一场"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "梦醒时分",
@@ -14110,7 +14306,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:梦醒时分"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "梦里水乡",
@@ -14133,7 +14330,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:梦里水乡"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "流着泪说分手",
@@ -14156,7 +14354,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:流着泪说分手"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "海然海然+嘎达梅林",
@@ -14181,7 +14380,8 @@
    "work_candidates": [
     "work:嘎达梅林",
     "work:海然海然"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "海阔天空",
@@ -14204,7 +14404,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:海阔天空"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "深夜酒馆",
@@ -14227,7 +14428,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:深夜酒馆"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "滚滚红尘",
@@ -14250,7 +14452,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:滚滚红尘"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "漫长的告别",
@@ -14273,7 +14476,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:漫长的告别"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "爆裂",
@@ -14296,7 +14500,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:爆裂"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "爱",
@@ -14319,7 +14524,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:爱"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "爱情转移",
@@ -14342,7 +14548,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:爱情转移"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "爱的代价",
@@ -14365,7 +14572,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:爱的代价"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "爱的箴言",
@@ -14388,7 +14596,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:爱的箴言"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "牵手",
@@ -14411,7 +14620,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:牵手"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "独角戏",
@@ -14434,30 +14644,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:独角戏"
-   ]
-  },
-  {
-   "title": "生日特别环节",
-   "count": 1,
-   "shows": [
-    {
-     "date": "2025-04-05",
-     "city": "北京",
-     "tour": "五巡",
-     "theme": "吾",
-     "venue": "北京二七剧场",
-     "order": 16,
-     "note": ""
-    }
    ],
-   "work_id": "work:生日特别环节",
-   "work_ids": [
-    "work:生日特别环节"
-   ],
-   "work_match": "single",
-   "work_candidates": [
-    "work:生日特别环节"
-   ]
+   "distinct_shows": 1
   },
   {
    "title": "痒",
@@ -14480,7 +14668,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:痒"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "白月光",
@@ -14503,7 +14692,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:白月光"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "白鸽",
@@ -14526,7 +14716,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:白鸽"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "直到世界的尽头",
@@ -14549,7 +14740,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:直到世界的尽头"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "真的爱你",
@@ -14572,7 +14764,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:真的爱你"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "着魔",
@@ -14595,7 +14788,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:着魔"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "矜持",
@@ -14618,7 +14812,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:矜持"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "离人",
@@ -14641,7 +14836,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:离人"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "竹蜻蜓",
@@ -14664,7 +14860,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:竹蜻蜓"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "红眼睛",
@@ -14687,7 +14884,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:红眼睛"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "约定",
@@ -14710,7 +14908,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:约定"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "给电影人的情书",
@@ -14733,7 +14932,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:给电影人的情书"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "给芒果唱生日快乐歌",
@@ -14756,7 +14956,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:给芒果唱生日快乐歌"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "美丽的草原我的家",
@@ -14779,7 +14980,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:美丽的草原我的家"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "翠湖寒",
@@ -14802,7 +15004,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:翠湖寒"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "耶利亚女郎",
@@ -14825,7 +15028,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:耶利亚女郎"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "自然醒",
@@ -14848,7 +15052,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:自然醒"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "至少还有你",
@@ -14871,7 +15076,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:至少还有你"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "船歌",
@@ -14894,7 +15100,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:船歌"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "茉莉花（图兰朵版+鲜花调版）",
@@ -14919,7 +15126,8 @@
    "work_candidates": [
     "work:茉莉花（图兰朵版",
     "work:鲜花调版）"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "莫斯科郊外的晚上",
@@ -14942,7 +15150,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:莫斯科郊外的晚上"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "葫芦娃",
@@ -14965,7 +15174,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:葫芦娃"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "虫儿飞",
@@ -14988,7 +15198,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:虫儿飞"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "袖手旁观",
@@ -15011,7 +15222,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:袖手旁观"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "被遗忘的时光",
@@ -15034,7 +15246,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:被遗忘的时光"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "让我欢喜让我忧",
@@ -15057,7 +15270,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:让我欢喜让我忧"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "读你",
@@ -15080,7 +15294,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:读你"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "走过咖啡屋",
@@ -15103,7 +15318,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:走过咖啡屋"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "路过人间",
@@ -15126,7 +15342,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:路过人间"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "达尔文+駅+车站",
@@ -15153,7 +15370,8 @@
     "work:车站",
     "work:达尔文",
     "work:駅"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "迷迭香",
@@ -15176,7 +15394,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:迷迭香"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "邂逅回忆",
@@ -15199,7 +15418,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:邂逅回忆"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "那些花儿",
@@ -15222,7 +15442,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:那些花儿"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "重游往昔",
@@ -15245,7 +15466,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:重游往昔"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "野百合也有春天",
@@ -15268,7 +15490,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:野百合也有春天"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "阿瓦尔古丽",
@@ -15291,7 +15514,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:阿瓦尔古丽"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "难忘今宵",
@@ -15314,7 +15538,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:难忘今宵"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "青藏高原",
@@ -15337,7 +15562,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:青藏高原"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "饮酒歌",
@@ -15360,7 +15586,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:饮酒歌"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "駅（车站日语版）",
@@ -15383,7 +15610,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:駅（车站日语版）"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "麋鹿王",
@@ -15406,7 +15634,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:麋鹿王"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "黄昏放牛",
@@ -15429,7 +15658,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:黄昏放牛"
-   ]
+   ],
+   "distinct_shows": 1
   },
   {
    "title": "黄昏放牛（第二遍）",
@@ -15452,7 +15682,8 @@
    "work_match": "single",
    "work_candidates": [
     "work:黄昏放牛（第二遍）"
-   ]
+   ],
+   "distinct_shows": 1
   }
  ]
 }

@@ -1,35 +1,35 @@
 {
- "generated_at": "2026-12-24T17:15:32",
+ "generated_at": "2026-12-26T17:11:21",
  "stat": {
-  "generated_at": "2026-12-24T17:15:31",
-  "songs_total": 287,
+  "generated_at": "2026-12-27 09:44",
+  "songs_total": 285,
   "own_released": 53,
-  "covers": 234,
-  "covers_with_index": 221,
+  "covers": 232,
+  "covers_with_index": 219,
   "covers_with_index_data": 25,
   "own_with_index_data": 47,
-  "no_index_data": 215,
+  "no_index_data": 213,
   "shows": 66,
   "years": "2019–2026",
   "tiers": {
    "看家曲（≥10 场）": 53,
-   "常演（5–9 场）": 36,
+   "常演（5–9 场）": 35,
    "偶演（2–4 场）": 37,
-   "一次性（1 场）": 161
+   "一次性（1 场）": 160
   },
   "medley": 13,
   "request": 0,
-  "covers_zero_repeat": 148
+  "covers_zero_repeat": 147
  },
  "fingerprint": {
   "tours": {
    "其他": 17,
    "一巡": 108,
    "签唱会": 23,
-   "二巡": 41,
+   "二巡": 40,
    "三巡": 50,
    "四巡": 52,
-   "五巡": 45,
+   "五巡": 44,
    "六巡": 18
   },
   "tour_order": [
@@ -45,19 +45,19 @@
     "from": "一巡",
     "to": "二巡",
     "prev_n": 108,
-    "cur_n": 41,
+    "cur_n": 40,
     "retained": 5,
     "retain_rate": 0.046,
-    "new": 36,
-    "new_rate": 0.878
+    "new": 35,
+    "new_rate": 0.875
    },
    {
     "from": "二巡",
     "to": "三巡",
-    "prev_n": 41,
+    "prev_n": 40,
     "cur_n": 50,
     "retained": 3,
-    "retain_rate": 0.073,
+    "retain_rate": 0.075,
     "new": 47,
     "new_rate": 0.94
    },
@@ -75,30 +75,30 @@
     "from": "四巡",
     "to": "五巡",
     "prev_n": 52,
-    "cur_n": 45,
+    "cur_n": 44,
     "retained": 1,
     "retain_rate": 0.019,
-    "new": 44,
-    "new_rate": 0.978
+    "new": 43,
+    "new_rate": 0.977
    },
    {
     "from": "五巡",
     "to": "六巡",
-    "prev_n": 45,
+    "prev_n": 44,
     "cur_n": 18,
     "retained": 1,
-    "retain_rate": 0.022,
+    "retain_rate": 0.023,
     "new": 17,
     "new_rate": 0.944
    }
   ],
   "tiers": {
    "看家曲（≥10 场）": 53,
-   "常演（5–9 场）": 36,
+   "常演（5–9 场）": 35,
    "偶演（2–4 场）": 37,
-   "一次性（1 场）": 161
+   "一次性（1 场）": 160
   },
-  "once_only": 161,
+  "once_only": 160,
   "home_songs": 53,
   "once_list": [
    "DI DA DI",
@@ -116,7 +116,6 @@
    "世界赠予我的",
    "东方之珠",
    "两只老虎",
-   "中场休息15分钟",
    "为爱痴狂",
    "乌兰巴托的夜",
    "乌兰巴托的夜晚",
@@ -160,11 +159,12 @@
    "大眼睛",
    "天边",
    "天黑黑",
-   "奉献"
+   "奉献",
+   "女人花"
   ]
  },
  "multi_version": {
-  "songs_with_3plus": 99,
+  "songs_with_3plus": 102,
   "rows": [
    {
     "song": "让她降落",
@@ -186,12 +186,12 @@
    },
    {
     "song": "一生守候",
-    "versions": 18,
-    "low_median": 78.3,
-    "low_iqr": 16.6,
+    "versions": 19,
+    "low_median": 78.2,
+    "low_iqr": 16.8,
     "low_range": 36.8,
-    "high_median": 459.1,
-    "low_cv": 0.12
+    "high_median": 394.8,
+    "low_cv": 0.1206
    },
    {
     "song": "像雾像雨又像风",
@@ -239,6 +239,15 @@
     "low_cv": 0.1344
    },
    {
+    "song": "情网",
+    "versions": 13,
+    "low_median": 78.0,
+    "low_iqr": 32.3,
+    "low_range": 37.6,
+    "high_median": 699.7,
+    "low_cv": 0.1739
+   },
+   {
     "song": "心动",
     "versions": 12,
     "low_median": 99.0,
@@ -246,15 +255,6 @@
     "low_range": 54.8,
     "high_median": 420.0,
     "low_cv": 0.1686
-   },
-   {
-    "song": "情网",
-    "versions": 12,
-    "low_median": 77.8,
-    "low_iqr": 32.8,
-    "low_range": 37.6,
-    "high_median": 695.5,
-    "low_cv": 0.1807
    },
    {
     "song": "再见我的爱人",
@@ -282,6 +282,15 @@
     "low_range": 5.4,
     "high_median": 519.4,
     "low_cv": 0.0224
+   },
+   {
+    "song": "亲爱的中国，我的爱",
+    "versions": 9,
+    "low_median": 93.6,
+    "low_iqr": 19.2,
+    "low_range": 38.9,
+    "high_median": 741.1,
+    "low_cv": 0.1491
    },
    {
     "song": "哭砂",
@@ -320,15 +329,6 @@
     "low_cv": 0.1179
    },
    {
-    "song": "亲爱的中国，我的爱",
-    "versions": 8,
-    "low_median": 92.2,
-    "low_iqr": 20.0,
-    "low_range": 38.9,
-    "high_median": 756.2,
-    "low_cv": 0.1549
-   },
-   {
     "song": "茕茕",
     "versions": 8,
     "low_median": 79.7,
@@ -336,6 +336,15 @@
     "low_range": 28.0,
     "high_median": 780.5,
     "low_cv": 0.1152
+   },
+   {
+    "song": "王牌就是我",
+    "versions": 8,
+    "low_median": 97.4,
+    "low_iqr": 40.6,
+    "low_range": 90.6,
+    "high_median": 531.6,
+    "low_cv": 0.2782
    },
    {
     "song": "我要你",
@@ -365,15 +374,6 @@
     "low_cv": 0.1109
    },
    {
-    "song": "王牌就是我",
-    "versions": 7,
-    "low_median": 97.1,
-    "low_iqr": 18.5,
-    "low_range": 76.0,
-    "high_median": 604.2,
-    "low_cv": 0.2307
-   },
-   {
     "song": "爱你",
     "versions": 7,
     "low_median": 97.9,
@@ -390,6 +390,15 @@
     "low_range": 22.2,
     "high_median": 349.7,
     "low_cv": 0.0752
+   },
+   {
+    "song": "云一定知道",
+    "versions": 6,
+    "low_median": 80.5,
+    "low_iqr": 11.9,
+    "low_range": 30.6,
+    "high_median": 556.0,
+    "low_cv": 0.1285
    },
    {
     "song": "Come to Me",
@@ -428,6 +437,15 @@
     "low_cv": 0.2203
    },
    {
+    "song": "在路上",
+    "versions": 6,
+    "low_median": 84.8,
+    "low_iqr": 23.9,
+    "low_range": 30.8,
+    "high_median": 809.0,
+    "low_cv": 0.1448
+   },
+   {
     "song": "Autumn Leaves",
     "versions": 6,
     "low_median": 75.5,
@@ -455,6 +473,15 @@
     "low_cv": 0.0981
    },
    {
+    "song": "亲密爱人",
+    "versions": 6,
+    "low_median": 82.6,
+    "low_iqr": 4.8,
+    "low_range": 13.9,
+    "high_median": 770.0,
+    "low_cv": 0.0539
+   },
+   {
     "song": "谁",
     "versions": 5,
     "low_median": 72.5,
@@ -473,6 +500,15 @@
     "low_cv": 0.2166
    },
    {
+    "song": "美酒加咖啡",
+    "versions": 5,
+    "low_median": 98.0,
+    "low_iqr": 31.8,
+    "low_range": 56.3,
+    "high_median": 482.0,
+    "low_cv": 0.1964
+   },
+   {
     "song": "匆匆",
     "versions": 5,
     "low_median": 105.0,
@@ -489,52 +525,16 @@
     "low_range": 21.7,
     "high_median": 730.8,
     "low_cv": 0.1335
-   },
-   {
-    "song": "哑光",
-    "versions": 5,
-    "low_median": 82.0,
-    "low_iqr": 8.2,
-    "low_range": 30.2,
-    "high_median": 499.4,
-    "low_cv": 0.1318
-   },
-   {
-    "song": "惑许",
-    "versions": 5,
-    "low_median": 91.0,
-    "low_iqr": 0.2,
-    "low_range": 24.4,
-    "high_median": 548.6,
-    "low_cv": 0.0925
-   },
-   {
-    "song": "玩笑",
-    "versions": 5,
-    "low_median": 89.0,
-    "low_iqr": 9.8,
-    "low_range": 22.1,
-    "high_median": 653.9,
-    "low_cv": 0.0849
-   },
-   {
-    "song": "袖手旁观",
-    "versions": 5,
-    "low_median": 112.2,
-    "low_iqr": 26.3,
-    "low_range": 30.8,
-    "high_median": 517.5,
-    "low_cv": 0.1354
    }
   ],
-  "low_cv_median": 0.1279,
+  "low_cv_median": 0.129,
   "note": "low_cv＝最低稳定音的版本间变异系数；越小＝各场越一致"
  },
  "register_adapt": {
-  "own_live_low_median": 88.1,
+  "own_live_low_median": 88.5,
   "cover_live_low_median": 86.7,
-  "own_n": 51,
-  "cover_n": 478,
+  "own_n": 52,
+  "cover_n": 479,
   "female_origin_covers": {
    "橄榄树": {
     "orig": "齐豫",
@@ -558,7 +558,7 @@
    },
    "亲密爱人": {
     "orig": "梅艳芳",
-    "live_low_median": 82.9
+    "live_low_median": 82.6
    },
    "月半弯": {
     "orig": "陈坤/张学友（男）",
@@ -578,7 +578,7 @@
    "with_index": 3
   },
   "中文流行": {
-   "songs": 258,
+   "songs": 256,
    "home_songs": 43,
    "with_index": 67
   },

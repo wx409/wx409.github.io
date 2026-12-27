@@ -1,44 +1,29 @@
 {
  "stat": {
-  "generated_at": "2026-12-24T17:15:31",
-  "songs_total": 287,
+  "generated_at": "2026-12-27 09:44",
+  "songs_total": 285,
   "own_released": 53,
-  "covers": 234,
-  "covers_with_index": 221,
+  "covers": 232,
+  "covers_with_index": 219,
   "covers_with_index_data": 25,
   "own_with_index_data": 47,
-  "no_index_data": 215,
+  "no_index_data": 213,
   "shows": 66,
   "years": "2019–2026",
   "tiers": {
    "看家曲（≥10 场）": 53,
-   "常演（5–9 场）": 36,
+   "常演（5–9 场）": 35,
    "偶演（2–4 场）": 37,
-   "一次性（1 场）": 161
+   "一次性（1 场）": 160
   },
   "medley": 13,
   "request": 0,
-  "covers_zero_repeat": 148
+  "covers_zero_repeat": 147
  },
  "songs": [
   {
-   "title": "Your Man",
-   "times": 20,
-   "first": "2019-06-07",
-   "last": "2026-08-23",
-   "tours": [
-    "一巡",
-    "六巡"
-   ],
-   "cities": 16,
-   "own": false,
-   "own_album": "",
-   "indexed": true,
-   "has_index_data": false,
-   "kind": "单曲"
-  },
-  {
    "title": "一生守候",
+   "occurrences": 20,
    "times": 20,
    "first": "2019-04-14",
    "last": "2026-08-23",
@@ -56,6 +41,7 @@
   },
   {
    "title": "心动",
+   "occurrences": 20,
    "times": 20,
    "first": "2019-06-07",
    "last": "2026-08-23",
@@ -73,6 +59,7 @@
   },
   {
    "title": "让她降落",
+   "occurrences": 20,
    "times": 20,
    "first": "2019-06-07",
    "last": "2026-08-23",
@@ -89,7 +76,25 @@
    "kind": "单曲"
   },
   {
+   "title": "Your Man",
+   "occurrences": 20,
+   "times": 19,
+   "first": "2019-06-07",
+   "last": "2026-08-23",
+   "tours": [
+    "一巡",
+    "六巡"
+   ],
+   "cities": 16,
+   "own": false,
+   "own_album": "",
+   "indexed": true,
+   "has_index_data": false,
+   "kind": "单曲"
+  },
+  {
    "title": "云一定知道",
+   "occurrences": 18,
    "times": 18,
    "first": "2019-06-07",
    "last": "2020-10-07",
@@ -106,6 +111,7 @@
   },
   {
    "title": "晚风暖暖",
+   "occurrences": 18,
    "times": 18,
    "first": "2019-04-14",
    "last": "2020-01-02",
@@ -122,6 +128,7 @@
   },
   {
    "title": "玛莲娜",
+   "occurrences": 18,
    "times": 18,
    "first": "2019-04-14",
    "last": "2020-01-02",
@@ -138,6 +145,7 @@
   },
   {
    "title": "谁",
+   "occurrences": 18,
    "times": 18,
    "first": "2019-04-14",
    "last": "2020-01-02",
@@ -154,6 +162,7 @@
   },
   {
    "title": "亲爱的中国，我的爱",
+   "occurrences": 17,
    "times": 17,
    "first": "2019-06-07",
    "last": "2020-01-02",
@@ -169,6 +178,7 @@
   },
   {
    "title": "你不要担心",
+   "occurrences": 17,
    "times": 17,
    "first": "2019-06-07",
    "last": "2020-01-02",
@@ -184,6 +194,7 @@
   },
   {
    "title": "再见我的爱（Goodbye My Love）",
+   "occurrences": 17,
    "times": 17,
    "first": "2019-06-07",
    "last": "2020-01-02",
@@ -199,6 +210,7 @@
   },
   {
    "title": "我的太阳",
+   "occurrences": 17,
    "times": 17,
    "first": "2019-06-07",
    "last": "2020-01-02",
@@ -214,6 +226,7 @@
   },
   {
    "title": "花样年华",
+   "occurrences": 17,
    "times": 17,
    "first": "2019-06-07",
    "last": "2020-01-02",
@@ -229,6 +242,7 @@
   },
   {
    "title": "贝加尔湖畔",
+   "occurrences": 17,
    "times": 17,
    "first": "2019-06-07",
    "last": "2020-01-02",
@@ -244,6 +258,7 @@
   },
   {
    "title": "跟着你到天边",
+   "occurrences": 17,
    "times": 17,
    "first": "2019-06-07",
    "last": "2020-01-02",
@@ -259,6 +274,7 @@
   },
   {
    "title": "分岔",
+   "occurrences": 14,
    "times": 14,
    "first": "2021-11-27",
    "last": "2023-06-23",
@@ -276,6 +292,7 @@
   },
   {
    "title": "哑光",
+   "occurrences": 14,
    "times": 14,
    "first": "2021-11-27",
    "last": "2023-06-23",
@@ -293,6 +310,7 @@
   },
   {
    "title": "惑许",
+   "occurrences": 14,
    "times": 14,
    "first": "2021-11-27",
    "last": "2023-06-23",
@@ -310,6 +328,7 @@
   },
   {
    "title": "时空",
+   "occurrences": 14,
    "times": 14,
    "first": "2021-11-27",
    "last": "2023-06-23",
@@ -327,6 +346,7 @@
   },
   {
    "title": "雪地里寄不出的求救信",
+   "occurrences": 14,
    "times": 14,
    "first": "2020-10-07",
    "last": "2023-04-09",
@@ -343,6 +363,7 @@
   },
   {
    "title": "Besame Mucho",
+   "occurrences": 13,
    "times": 13,
    "first": "2019-08-16",
    "last": "2026-08-23",
@@ -361,6 +382,7 @@
   },
   {
    "title": "Close to You",
+   "occurrences": 13,
    "times": 13,
    "first": "2021-12-04",
    "last": "2026-08-23",
@@ -377,6 +399,7 @@
   },
   {
    "title": "像雾像雨又像风",
+   "occurrences": 13,
    "times": 13,
    "first": "2020-11-14",
    "last": "2026-08-23",
@@ -393,6 +416,7 @@
   },
   {
    "title": "怂",
+   "occurrences": 13,
    "times": 13,
    "first": "2020-10-07",
    "last": "2021-04-11",
@@ -409,6 +433,7 @@
   },
   {
    "title": "月半弯",
+   "occurrences": 13,
    "times": 13,
    "first": "2021-12-04",
    "last": "2026-08-23",
@@ -425,6 +450,7 @@
   },
   {
    "title": "橄榄树",
+   "occurrences": 13,
    "times": 13,
    "first": "2021-12-04",
    "last": "2026-08-23",
@@ -441,6 +467,7 @@
   },
   {
    "title": "玩笑",
+   "occurrences": 13,
    "times": 13,
    "first": "2021-12-04",
    "last": "2023-06-23",
@@ -457,6 +484,7 @@
   },
   {
    "title": "花儿为什么这样红",
+   "occurrences": 13,
    "times": 13,
    "first": "2020-11-14",
    "last": "2026-08-23",
@@ -473,6 +501,7 @@
   },
   {
    "title": "City of Stars",
+   "occurrences": 12,
    "times": 12,
    "first": "2019-12-01",
    "last": "2021-04-11",
@@ -489,6 +518,7 @@
   },
   {
    "title": "Moon River",
+   "occurrences": 12,
    "times": 12,
    "first": "2021-12-04",
    "last": "2023-06-23",
@@ -504,6 +534,7 @@
   },
   {
    "title": "哭砂",
+   "occurrences": 12,
    "times": 12,
    "first": "2020-11-14",
    "last": "2026-04-10",
@@ -520,6 +551,7 @@
   },
   {
    "title": "歌颂",
+   "occurrences": 12,
    "times": 12,
    "first": "2020-10-17",
    "last": "2021-04-11",
@@ -536,6 +568,7 @@
   },
   {
    "title": "爱你",
+   "occurrences": 12,
    "times": 12,
    "first": "2021-12-04",
    "last": "2023-06-23",
@@ -551,6 +584,7 @@
   },
   {
    "title": "王牌就是我",
+   "occurrences": 12,
    "times": 12,
    "first": "2020-10-07",
    "last": "2021-04-11",
@@ -567,6 +601,7 @@
   },
   {
    "title": "突然想爱你+眼泪",
+   "occurrences": 12,
    "times": 12,
    "first": "2021-12-04",
    "last": "2023-06-23",
@@ -582,6 +617,7 @@
   },
   {
    "title": "这世界那么多人+暧昧+叶子+同类",
+   "occurrences": 12,
    "times": 12,
    "first": "2021-12-04",
    "last": "2023-06-23",
@@ -597,6 +633,7 @@
   },
   {
    "title": "送别",
+   "occurrences": 12,
    "times": 12,
    "first": "2021-12-04",
    "last": "2023-06-23",
@@ -612,6 +649,7 @@
   },
   {
    "title": "Come to Me",
+   "occurrences": 11,
    "times": 11,
    "first": "2019-10-12",
    "last": "2020-10-17",
@@ -628,6 +666,7 @@
   },
   {
    "title": "Dear Friend",
+   "occurrences": 11,
    "times": 11,
    "first": "2020-11-14",
    "last": "2021-04-11",
@@ -643,6 +682,7 @@
   },
   {
    "title": "You Needed Me",
+   "occurrences": 11,
    "times": 11,
    "first": "2021-12-04",
    "last": "2023-06-23",
@@ -658,6 +698,7 @@
   },
   {
    "title": "云一定知道+如果云知道",
+   "occurrences": 11,
    "times": 11,
    "first": "2020-11-14",
    "last": "2021-04-11",
@@ -673,6 +714,7 @@
   },
   {
    "title": "别离的预感",
+   "occurrences": 11,
    "times": 11,
    "first": "2020-11-14",
    "last": "2021-04-11",
@@ -688,6 +730,7 @@
   },
   {
    "title": "匆匆",
+   "occurrences": 11,
    "times": 11,
    "first": "2020-11-14",
    "last": "2021-04-11",
@@ -703,6 +746,7 @@
   },
   {
    "title": "后会无期",
+   "occurrences": 11,
    "times": 11,
    "first": "2020-11-14",
    "last": "2021-04-11",
@@ -718,6 +762,7 @@
   },
   {
    "title": "时光漫旅+慢慢地+从前慢+慢慢喜欢你",
+   "occurrences": 11,
    "times": 11,
    "first": "2020-11-14",
    "last": "2021-04-11",
@@ -733,6 +778,7 @@
   },
   {
    "title": "爱情",
+   "occurrences": 11,
    "times": 11,
    "first": "2020-11-14",
    "last": "2021-04-11",
@@ -748,6 +794,7 @@
   },
   {
    "title": "茕茕",
+   "occurrences": 11,
    "times": 11,
    "first": "2020-11-14",
    "last": "2021-04-11",
@@ -763,6 +810,7 @@
   },
   {
    "title": "追幸福的人",
+   "occurrences": 11,
    "times": 11,
    "first": "2020-11-14",
    "last": "2021-04-11",
@@ -778,6 +826,7 @@
   },
   {
    "title": "雪孩子（滑雪歌）",
+   "occurrences": 11,
    "times": 11,
    "first": "2020-11-14",
    "last": "2021-04-11",
@@ -793,6 +842,7 @@
   },
   {
    "title": "高级动物",
+   "occurrences": 11,
    "times": 11,
    "first": "2021-12-04",
    "last": "2023-06-23",
@@ -808,6 +858,7 @@
   },
   {
    "title": "友谊地久天长",
+   "occurrences": 10,
    "times": 10,
    "first": "2019-09-08",
    "last": "2024-09-16",
@@ -824,6 +875,7 @@
   },
   {
    "title": "小河",
+   "occurrences": 10,
    "times": 10,
    "first": "2023-04-09",
    "last": "2024-09-16",
@@ -840,6 +892,7 @@
   },
   {
    "title": "猫模狗样",
+   "occurrences": 10,
    "times": 10,
    "first": "2023-04-09",
    "last": "2024-09-16",
@@ -856,6 +909,7 @@
   },
   {
    "title": "也许",
+   "occurrences": 9,
    "times": 9,
    "first": "2023-11-12",
    "last": "2024-09-16",
@@ -871,6 +925,7 @@
   },
   {
    "title": "人世间",
+   "occurrences": 9,
    "times": 9,
    "first": "2023-11-12",
    "last": "2024-09-16",
@@ -886,6 +941,7 @@
   },
   {
    "title": "嘎达梅林+海然海然",
+   "occurrences": 9,
    "times": 9,
    "first": "2023-11-12",
    "last": "2024-09-16",
@@ -901,6 +957,7 @@
   },
   {
    "title": "在路上",
+   "occurrences": 9,
    "times": 9,
    "first": "2024-12-21",
    "last": "2026-04-10",
@@ -917,6 +974,7 @@
   },
   {
    "title": "崇拜",
+   "occurrences": 9,
    "times": 9,
    "first": "2023-11-12",
    "last": "2024-09-16",
@@ -932,6 +990,7 @@
   },
   {
    "title": "微醺23点08分",
+   "occurrences": 9,
    "times": 9,
    "first": "2023-11-12",
    "last": "2024-09-16",
@@ -947,6 +1006,7 @@
   },
   {
    "title": "悬念",
+   "occurrences": 9,
    "times": 9,
    "first": "2021-12-04",
    "last": "2023-06-23",
@@ -962,6 +1022,7 @@
   },
   {
    "title": "无尽的夜里",
+   "occurrences": 9,
    "times": 9,
    "first": "2024-12-21",
    "last": "2026-04-10",
@@ -978,6 +1039,7 @@
   },
   {
    "title": "明白",
+   "occurrences": 9,
    "times": 9,
    "first": "2024-12-21",
    "last": "2026-04-10",
@@ -994,6 +1056,7 @@
   },
   {
    "title": "永不失联的爱",
+   "occurrences": 9,
    "times": 9,
    "first": "2023-11-12",
    "last": "2024-09-16",
@@ -1009,6 +1072,7 @@
   },
   {
    "title": "甩了甩了",
+   "occurrences": 9,
    "times": 9,
    "first": "2023-11-12",
    "last": "2024-09-16",
@@ -1024,6 +1088,7 @@
   },
   {
    "title": "矜持＋难以抗拒你容颜+为你我受冷风吹+爱的箴言",
+   "occurrences": 9,
    "times": 9,
    "first": "2023-11-12",
    "last": "2024-09-16",
@@ -1039,6 +1104,7 @@
   },
   {
    "title": "祝我们随遇而安",
+   "occurrences": 9,
    "times": 9,
    "first": "2024-12-21",
    "last": "2026-04-10",
@@ -1055,6 +1121,7 @@
   },
   {
    "title": "达尔文+駅",
+   "occurrences": 9,
    "times": 9,
    "first": "2022-01-09",
    "last": "2023-06-23",
@@ -1070,6 +1137,7 @@
   },
   {
    "title": "迷雾",
+   "occurrences": 9,
    "times": 9,
    "first": "2023-11-12",
    "last": "2024-09-16",
@@ -1085,6 +1153,7 @@
   },
   {
    "title": "追梦人",
+   "occurrences": 9,
    "times": 9,
    "first": "2023-11-12",
    "last": "2024-09-16",
@@ -1100,6 +1169,7 @@
   },
   {
    "title": "雷美替胺",
+   "occurrences": 9,
    "times": 9,
    "first": "2024-12-21",
    "last": "2026-04-10",
@@ -1116,6 +1186,7 @@
   },
   {
    "title": "鹅毛信",
+   "occurrences": 9,
    "times": 9,
    "first": "2024-12-21",
    "last": "2026-04-10",
@@ -1132,6 +1203,7 @@
   },
   {
    "title": "My Oh My",
+   "occurrences": 8,
    "times": 8,
    "first": "2024-12-21",
    "last": "2026-04-10",
@@ -1147,6 +1219,7 @@
   },
   {
    "title": "住口",
+   "occurrences": 8,
    "times": 8,
    "first": "2024-12-21",
    "last": "2026-04-10",
@@ -1162,6 +1235,7 @@
   },
   {
    "title": "勿扰",
+   "occurrences": 8,
    "times": 8,
    "first": "2024-12-21",
    "last": "2026-04-10",
@@ -1177,6 +1251,7 @@
   },
   {
    "title": "床前明月光",
+   "occurrences": 8,
    "times": 8,
    "first": "2024-12-21",
    "last": "2026-04-10",
@@ -1192,6 +1267,7 @@
   },
   {
    "title": "我很好",
+   "occurrences": 8,
    "times": 8,
    "first": "2024-12-21",
    "last": "2026-04-10",
@@ -1207,6 +1283,7 @@
   },
   {
    "title": "我真的受伤了+遗憾+从前的我+萱草花",
+   "occurrences": 8,
    "times": 8,
    "first": "2024-12-21",
    "last": "2026-04-10",
@@ -1222,6 +1299,7 @@
   },
   {
    "title": "暗潮涌动",
+   "occurrences": 8,
    "times": 8,
    "first": "2024-12-21",
    "last": "2026-04-10",
@@ -1237,6 +1315,7 @@
   },
   {
    "title": "玫瑰人生（La Vie en Rose）",
+   "occurrences": 8,
    "times": 8,
    "first": "2024-12-21",
    "last": "2026-04-10",
@@ -1252,6 +1331,7 @@
   },
   {
    "title": "钟爱一生",
+   "occurrences": 8,
    "times": 8,
    "first": "2024-12-21",
    "last": "2026-04-10",
@@ -1267,6 +1347,7 @@
   },
   {
    "title": "Westway+Wellerman",
+   "occurrences": 7,
    "times": 7,
    "first": "2024-12-21",
    "last": "2026-01-31",
@@ -1282,6 +1363,7 @@
   },
   {
    "title": "倒叙",
+   "occurrences": 7,
    "times": 7,
    "first": "2021-12-18",
    "last": "2023-05-01",
@@ -1298,6 +1380,7 @@
   },
   {
    "title": "她来听我的演唱会",
+   "occurrences": 7,
    "times": 7,
    "first": "2019-08-04",
    "last": "2020-01-02",
@@ -1313,6 +1396,7 @@
   },
   {
    "title": "Autumn Leaves",
+   "occurrences": 6,
    "times": 6,
    "first": "2019-06-15",
    "last": "2026-08-23",
@@ -1329,6 +1413,7 @@
   },
   {
    "title": "嘉宾曲目1",
+   "occurrences": 6,
    "times": 6,
    "first": "2019-10-12",
    "last": "2019-12-21",
@@ -1344,6 +1429,7 @@
   },
   {
    "title": "嘉宾曲目2",
+   "occurrences": 6,
    "times": 6,
    "first": "2019-10-12",
    "last": "2019-12-21",
@@ -1359,6 +1445,7 @@
   },
   {
    "title": "知晓",
+   "occurrences": 6,
    "times": 6,
    "first": "2021-12-18",
    "last": "2023-05-20",
@@ -1375,6 +1462,7 @@
   },
   {
    "title": "你",
+   "occurrences": 5,
    "times": 5,
    "first": "2020-10-17",
    "last": "2023-04-09",
@@ -1390,22 +1478,8 @@
    "kind": "单曲"
   },
   {
-   "title": "嘉宾曲目",
-   "times": 5,
-   "first": "2019-08-04",
-   "last": "2020-01-02",
-   "tours": [
-    "一巡"
-   ],
-   "cities": 4,
-   "own": false,
-   "own_album": "",
-   "indexed": true,
-   "has_index_data": false,
-   "kind": "单曲"
-  },
-  {
    "title": "南屏晚钟",
+   "occurrences": 4,
    "times": 4,
    "first": "2019-07-28",
    "last": "2023-12-31",
@@ -1421,14 +1495,13 @@
    "kind": "单曲"
   },
   {
-   "title": "生日快乐",
+   "title": "嘉宾曲目",
+   "occurrences": 5,
    "times": 4,
-   "first": "2019-12-28",
-   "last": "2026-08-23",
+   "first": "2019-08-04",
+   "last": "2020-01-02",
    "tours": [
-    "一巡",
-    "五巡",
-    "六巡"
+    "一巡"
    ],
    "cities": 4,
    "own": false,
@@ -1439,6 +1512,7 @@
   },
   {
    "title": "Crystal Store",
+   "occurrences": 3,
    "times": 3,
    "first": "2023-12-10",
    "last": "2024-05-25",
@@ -1454,6 +1528,7 @@
   },
   {
    "title": "在水一方",
+   "occurrences": 3,
    "times": 3,
    "first": "2019-12-15",
    "last": "2022-07-17",
@@ -1471,6 +1546,7 @@
   },
   {
    "title": "夜来香",
+   "occurrences": 3,
    "times": 3,
    "first": "2019-08-16",
    "last": "2023-12-31",
@@ -1487,6 +1563,7 @@
   },
   {
    "title": "山楂树",
+   "occurrences": 3,
    "times": 3,
    "first": "2019-08-04",
    "last": "2019-12-21",
@@ -1502,6 +1579,7 @@
   },
   {
    "title": "往日时光",
+   "occurrences": 3,
    "times": 3,
    "first": "2019-07-28",
    "last": "2021-04-11",
@@ -1517,22 +1595,8 @@
    "kind": "单曲"
   },
   {
-   "title": "情网",
-   "times": 3,
-   "first": "2026-06-13",
-   "last": "2026-08-23",
-   "tours": [
-    "六巡"
-   ],
-   "cities": 2,
-   "own": false,
-   "own_album": "",
-   "indexed": true,
-   "has_index_data": false,
-   "kind": "单曲"
-  },
-  {
    "title": "我要你",
+   "occurrences": 3,
    "times": 3,
    "first": "2019-10-12",
    "last": "2023-05-20",
@@ -1548,7 +1612,26 @@
    "kind": "单曲"
   },
   {
+   "title": "生日快乐",
+   "occurrences": 3,
+   "times": 3,
+   "first": "2019-12-28",
+   "last": "2026-06-13",
+   "tours": [
+    "一巡",
+    "五巡",
+    "六巡"
+   ],
+   "cities": 3,
+   "own": false,
+   "own_album": "",
+   "indexed": true,
+   "has_index_data": false,
+   "kind": "单曲"
+  },
+  {
    "title": "生日快乐歌",
+   "occurrences": 3,
    "times": 3,
    "first": "2023-12-10",
    "last": "2025-05-24",
@@ -1565,6 +1648,7 @@
   },
   {
    "title": "等一等昨天",
+   "occurrences": 3,
    "times": 3,
    "first": "2020-10-17",
    "last": "2023-04-09",
@@ -1581,6 +1665,7 @@
   },
   {
    "title": "Yesterday Once More",
+   "occurrences": 2,
    "times": 2,
    "first": "2026-06-13",
    "last": "2026-08-23",
@@ -1596,6 +1681,7 @@
   },
   {
    "title": "一生中最爱",
+   "occurrences": 2,
    "times": 2,
    "first": "2022-09-17",
    "last": "2023-06-23",
@@ -1611,6 +1697,7 @@
   },
   {
    "title": "光阴的故事",
+   "occurrences": 2,
    "times": 2,
    "first": "2021-03-27",
    "last": "2022-04-09",
@@ -1627,6 +1714,7 @@
   },
   {
    "title": "再回首",
+   "occurrences": 2,
    "times": 2,
    "first": "2023-05-01",
    "last": "2024-05-25",
@@ -1643,6 +1731,7 @@
   },
   {
    "title": "再见我的爱人",
+   "occurrences": 2,
    "times": 2,
    "first": "2026-06-13",
    "last": "2026-08-23",
@@ -1658,6 +1747,7 @@
   },
   {
    "title": "叶塞尼亚",
+   "occurrences": 2,
    "times": 2,
    "first": "2019-07-28",
    "last": "2019-12-28",
@@ -1673,6 +1763,7 @@
   },
   {
    "title": "多听有益",
+   "occurrences": 2,
    "times": 2,
    "first": "2023-11-12",
    "last": "2024-05-25",
@@ -1688,6 +1779,7 @@
   },
   {
    "title": "夜色",
+   "occurrences": 2,
    "times": 2,
    "first": "2026-06-13",
    "last": "2026-08-23",
@@ -1703,6 +1795,7 @@
   },
   {
    "title": "女人花+水中花",
+   "occurrences": 2,
    "times": 2,
    "first": "2026-06-13",
    "last": "2026-08-23",
@@ -1718,6 +1811,7 @@
   },
   {
    "title": "小毛驴",
+   "occurrences": 2,
    "times": 2,
    "first": "2019-11-03",
    "last": "2020-01-02",
@@ -1733,6 +1827,7 @@
   },
   {
    "title": "平凡又美好的晚上",
+   "occurrences": 2,
    "times": 2,
    "first": "2026-06-13",
    "last": "2026-08-23",
@@ -1747,14 +1842,15 @@
    "kind": "单曲"
   },
   {
-   "title": "恋人",
+   "title": "情网",
+   "occurrences": 3,
    "times": 2,
-   "first": "2019-12-21",
-   "last": "2019-12-21",
+   "first": "2026-06-13",
+   "last": "2026-08-23",
    "tours": [
-    "一巡"
+    "六巡"
    ],
-   "cities": 1,
+   "cities": 2,
    "own": false,
    "own_album": "",
    "indexed": true,
@@ -1763,6 +1859,7 @@
   },
   {
    "title": "慢慢喜欢你",
+   "occurrences": 2,
    "times": 2,
    "first": "2019-08-16",
    "last": "2019-12-28",
@@ -1778,6 +1875,7 @@
   },
   {
    "title": "我只在乎你",
+   "occurrences": 2,
    "times": 2,
    "first": "2019-09-08",
    "last": "2020-01-02",
@@ -1793,6 +1891,7 @@
   },
   {
    "title": "敖包相会",
+   "occurrences": 2,
    "times": 2,
    "first": "2022-01-10",
    "last": "2022-07-17",
@@ -1808,6 +1907,7 @@
   },
   {
    "title": "明月千里寄相思",
+   "occurrences": 2,
    "times": 2,
    "first": "2021-04-11",
    "last": "2024-09-16",
@@ -1824,6 +1924,7 @@
   },
   {
    "title": "月亮代表我的心",
+   "occurrences": 2,
    "times": 2,
    "first": "2019-12-01",
    "last": "2024-09-16",
@@ -1840,6 +1941,7 @@
   },
   {
    "title": "月圆花好",
+   "occurrences": 2,
    "times": 2,
    "first": "2021-03-07",
    "last": "2021-03-08",
@@ -1855,6 +1957,7 @@
   },
   {
    "title": "游离",
+   "occurrences": 2,
    "times": 2,
    "first": "2021-11-27",
    "last": "2021-12-18",
@@ -1871,6 +1974,7 @@
   },
   {
    "title": "漂洋过海来看你",
+   "occurrences": 2,
    "times": 2,
    "first": "2021-03-27",
    "last": "2022-04-09",
@@ -1887,6 +1991,7 @@
   },
   {
    "title": "红豆",
+   "occurrences": 2,
    "times": 2,
    "first": "2021-03-07",
    "last": "2021-03-08",
@@ -1902,6 +2007,7 @@
   },
   {
    "title": "美酒加咖啡",
+   "occurrences": 2,
    "times": 2,
    "first": "2021-03-07",
    "last": "2021-03-08",
@@ -1917,6 +2023,7 @@
   },
   {
    "title": "遇见",
+   "occurrences": 2,
    "times": 2,
    "first": "2019-07-28",
    "last": "2024-03-30",
@@ -1933,6 +2040,7 @@
   },
   {
    "title": "重庆野玫瑰",
+   "occurrences": 2,
    "times": 2,
    "first": "2019-10-19",
    "last": "2021-12-18",
@@ -1949,6 +2057,7 @@
   },
   {
    "title": "野狼disco",
+   "occurrences": 2,
    "times": 2,
    "first": "2019-11-29",
    "last": "2019-12-21",
@@ -1964,6 +2073,7 @@
   },
   {
    "title": "静止了的夜晚",
+   "occurrences": 2,
    "times": 2,
    "first": "2019-04-14",
    "last": "2023-06-23",
@@ -1980,6 +2090,7 @@
   },
   {
    "title": "DI DA DI",
+   "occurrences": 1,
    "times": 1,
    "first": "2019-12-28",
    "last": "2019-12-28",
@@ -1995,6 +2106,7 @@
   },
   {
    "title": "Don't Break My Heart",
+   "occurrences": 1,
    "times": 1,
    "first": "2022-06-24",
    "last": "2022-06-24",
@@ -2010,6 +2122,7 @@
   },
   {
    "title": "Fly Me to the Moon",
+   "occurrences": 1,
    "times": 1,
    "first": "2024-09-16",
    "last": "2024-09-16",
@@ -2025,6 +2138,7 @@
   },
   {
    "title": "Love Me Tender",
+   "occurrences": 1,
    "times": 1,
    "first": "2024-03-30",
    "last": "2024-03-30",
@@ -2040,6 +2154,7 @@
   },
   {
    "title": "Nature Boy",
+   "occurrences": 1,
    "times": 1,
    "first": "2019-06-15",
    "last": "2019-06-15",
@@ -2055,6 +2170,7 @@
   },
   {
    "title": "S'Wonderful",
+   "occurrences": 1,
    "times": 1,
    "first": "2019-06-15",
    "last": "2019-06-15",
@@ -2070,6 +2186,7 @@
   },
   {
    "title": "Yes or No",
+   "occurrences": 1,
    "times": 1,
    "first": "2026-01-31",
    "last": "2026-01-31",
@@ -2085,6 +2202,7 @@
   },
   {
    "title": "一帘幽梦",
+   "occurrences": 1,
    "times": 1,
    "first": "2020-12-05",
    "last": "2020-12-05",
@@ -2100,6 +2218,7 @@
   },
   {
    "title": "一江水",
+   "occurrences": 1,
    "times": 1,
    "first": "2019-08-16",
    "last": "2019-08-16",
@@ -2115,6 +2234,7 @@
   },
   {
    "title": "三个人的晚餐",
+   "occurrences": 1,
    "times": 1,
    "first": "2023-12-10",
    "last": "2023-12-10",
@@ -2130,6 +2250,7 @@
   },
   {
    "title": "下沉",
+   "occurrences": 1,
    "times": 1,
    "first": "2019-08-16",
    "last": "2019-08-16",
@@ -2145,6 +2266,7 @@
   },
   {
    "title": "不需要结果",
+   "occurrences": 1,
    "times": 1,
    "first": "2023-04-09",
    "last": "2023-04-09",
@@ -2160,6 +2282,7 @@
   },
   {
    "title": "世界赠予我的",
+   "occurrences": 1,
    "times": 1,
    "first": "2025-04-05",
    "last": "2025-04-05",
@@ -2175,6 +2298,7 @@
   },
   {
    "title": "东方之珠",
+   "occurrences": 1,
    "times": 1,
    "first": "2019-11-29",
    "last": "2019-11-29",
@@ -2190,6 +2314,7 @@
   },
   {
    "title": "两只老虎",
+   "occurrences": 1,
    "times": 1,
    "first": "2019-06-07",
    "last": "2019-06-07",
@@ -2204,22 +2329,8 @@
    "kind": "单曲"
   },
   {
-   "title": "中场休息15分钟",
-   "times": 1,
-   "first": "2021-01-10",
-   "last": "2021-01-10",
-   "tours": [
-    "二巡"
-   ],
-   "cities": 1,
-   "own": false,
-   "own_album": "",
-   "indexed": true,
-   "has_index_data": false,
-   "kind": "单曲"
-  },
-  {
    "title": "为爱痴狂",
+   "occurrences": 1,
    "times": 1,
    "first": "2022-09-17",
    "last": "2022-09-17",
@@ -2235,6 +2346,7 @@
   },
   {
    "title": "乌兰巴托的夜",
+   "occurrences": 1,
    "times": 1,
    "first": "2019-08-04",
    "last": "2019-08-04",
@@ -2250,6 +2362,7 @@
   },
   {
    "title": "乌兰巴托的夜晚",
+   "occurrences": 1,
    "times": 1,
    "first": "2019-11-29",
    "last": "2019-11-29",
@@ -2265,6 +2378,7 @@
   },
   {
    "title": "乡恋",
+   "occurrences": 1,
    "times": 1,
    "first": "2019-12-28",
    "last": "2019-12-28",
@@ -2280,6 +2394,7 @@
   },
   {
    "title": "云与海",
+   "occurrences": 1,
    "times": 1,
    "first": "2021-04-11",
    "last": "2021-04-11",
@@ -2295,6 +2410,7 @@
   },
   {
    "title": "亲爱的小孩",
+   "occurrences": 1,
    "times": 1,
    "first": "2024-03-30",
    "last": "2024-03-30",
@@ -2310,6 +2426,7 @@
   },
   {
    "title": "人说山西好风光",
+   "occurrences": 1,
    "times": 1,
    "first": "2019-12-28",
    "last": "2019-12-28",
@@ -2325,6 +2442,7 @@
   },
   {
    "title": "人间",
+   "occurrences": 1,
    "times": 1,
    "first": "2019-12-21",
    "last": "2019-12-21",
@@ -2340,6 +2458,7 @@
   },
   {
    "title": "今夜无人入睡",
+   "occurrences": 1,
    "times": 1,
    "first": "2019-07-20",
    "last": "2019-07-20",
@@ -2355,6 +2474,7 @@
   },
   {
    "title": "今宵多珍重",
+   "occurrences": 1,
    "times": 1,
    "first": "2020-12-05",
    "last": "2020-12-05",
@@ -2370,6 +2490,7 @@
   },
   {
    "title": "何日君再来",
+   "occurrences": 1,
    "times": 1,
    "first": "2019-12-28",
    "last": "2019-12-28",
@@ -2385,6 +2506,7 @@
   },
   {
    "title": "你快乐所以我快乐",
+   "occurrences": 1,
    "times": 1,
    "first": "2025-05-24",
    "last": "2025-05-24",
@@ -2400,6 +2522,7 @@
   },
   {
    "title": "你怎么舍得我难过",
+   "occurrences": 1,
    "times": 1,
    "first": "2025-11-21",
    "last": "2025-11-21",
@@ -2415,6 +2538,7 @@
   },
   {
    "title": "你的样子",
+   "occurrences": 1,
    "times": 1,
    "first": "2023-05-01",
    "last": "2023-05-01",
@@ -2430,6 +2554,7 @@
   },
   {
    "title": "你眼里的星光",
+   "occurrences": 1,
    "times": 1,
    "first": "2019-12-28",
    "last": "2019-12-28",
@@ -2445,6 +2570,7 @@
   },
   {
    "title": "偿还",
+   "occurrences": 1,
    "times": 1,
    "first": "2020-11-21",
    "last": "2020-11-21",
@@ -2460,6 +2586,7 @@
   },
   {
    "title": "光之心",
+   "occurrences": 1,
    "times": 1,
    "first": "2019-12-15",
    "last": "2019-12-15",
@@ -2475,6 +2602,7 @@
   },
   {
    "title": "军港之夜",
+   "occurrences": 1,
    "times": 1,
    "first": "2019-07-20",
    "last": "2019-07-20",
@@ -2490,6 +2618,7 @@
   },
   {
    "title": "冬天里的一把火",
+   "occurrences": 1,
    "times": 1,
    "first": "2019-12-28",
    "last": "2019-12-28",
@@ -2505,6 +2634,7 @@
   },
   {
    "title": "凄美地",
+   "occurrences": 1,
    "times": 1,
    "first": "2023-06-23",
    "last": "2023-06-23",
@@ -2520,6 +2650,7 @@
   },
   {
    "title": "凡人歌",
+   "occurrences": 1,
    "times": 1,
    "first": "2020-11-21",
    "last": "2020-11-21",
@@ -2535,6 +2666,7 @@
   },
   {
    "title": "北国之春",
+   "occurrences": 1,
    "times": 1,
    "first": "2024-04-06",
    "last": "2024-04-06",
@@ -2550,6 +2682,7 @@
   },
   {
    "title": "十年",
+   "occurrences": 1,
    "times": 1,
    "first": "2026-04-10",
    "last": "2026-04-10",
@@ -2565,6 +2698,7 @@
   },
   {
    "title": "千万次的问",
+   "occurrences": 1,
    "times": 1,
    "first": "2024-08-16",
    "last": "2024-08-16",
@@ -2580,6 +2714,7 @@
   },
   {
    "title": "千言万语",
+   "occurrences": 1,
    "times": 1,
    "first": "2019-07-28",
    "last": "2019-07-28",
@@ -2595,6 +2730,7 @@
   },
   {
    "title": "南海姑娘",
+   "occurrences": 1,
    "times": 1,
    "first": "2019-11-16",
    "last": "2019-11-16",
@@ -2610,6 +2746,7 @@
   },
   {
    "title": "原来你也在这里",
+   "occurrences": 1,
    "times": 1,
    "first": "2025-01-01",
    "last": "2025-01-01",
@@ -2625,6 +2762,7 @@
   },
   {
    "title": "只要有你",
+   "occurrences": 1,
    "times": 1,
    "first": "2019-07-28",
    "last": "2019-07-28",
@@ -2640,6 +2778,7 @@
   },
   {
    "title": "可爱的一朵玫瑰花",
+   "occurrences": 1,
    "times": 1,
    "first": "2022-09-17",
    "last": "2022-09-17",
@@ -2655,6 +2794,7 @@
   },
   {
    "title": "听海",
+   "occurrences": 1,
    "times": 1,
    "first": "2023-12-31",
    "last": "2023-12-31",
@@ -2670,6 +2810,7 @@
   },
   {
    "title": "嘎达梅林",
+   "occurrences": 1,
    "times": 1,
    "first": "2022-07-17",
    "last": "2022-07-17",
@@ -2685,6 +2826,7 @@
   },
   {
    "title": "嘴巴嘟嘟",
+   "occurrences": 1,
    "times": 1,
    "first": "2019-12-15",
    "last": "2019-12-15",
@@ -2700,6 +2842,7 @@
   },
   {
    "title": "囚鸟",
+   "occurrences": 1,
    "times": 1,
    "first": "2025-05-24",
    "last": "2025-05-24",
@@ -2715,6 +2858,7 @@
   },
   {
    "title": "四季歌",
+   "occurrences": 1,
    "times": 1,
    "first": "2022-06-24",
    "last": "2022-06-24",
@@ -2730,6 +2874,7 @@
   },
   {
    "title": "在梵高的星空下",
+   "occurrences": 1,
    "times": 1,
    "first": "2019-08-16",
    "last": "2019-08-16",
@@ -2745,6 +2890,7 @@
   },
   {
    "title": "城里的月光",
+   "occurrences": 1,
    "times": 1,
    "first": "2024-09-16",
    "last": "2024-09-16",
@@ -2760,6 +2906,7 @@
   },
   {
    "title": "夜上海",
+   "occurrences": 1,
    "times": 1,
    "first": "2023-12-31",
    "last": "2023-12-31",
@@ -2775,6 +2922,7 @@
   },
   {
    "title": "夜半歌声",
+   "occurrences": 1,
    "times": 1,
    "first": "2019-09-08",
    "last": "2019-09-08",
@@ -2790,6 +2938,7 @@
   },
   {
    "title": "大地飞歌",
+   "occurrences": 1,
    "times": 1,
    "first": "2023-05-20",
    "last": "2023-05-20",
@@ -2805,6 +2954,7 @@
   },
   {
    "title": "大海啊故乡",
+   "occurrences": 1,
    "times": 1,
    "first": "2024-12-21",
    "last": "2024-12-21",
@@ -2820,6 +2970,7 @@
   },
   {
    "title": "大眼睛",
+   "occurrences": 1,
    "times": 1,
    "first": "2019-08-16",
    "last": "2019-08-16",
@@ -2835,6 +2986,7 @@
   },
   {
    "title": "天边",
+   "occurrences": 1,
    "times": 1,
    "first": "2020-11-21",
    "last": "2020-11-21",
@@ -2850,6 +3002,7 @@
   },
   {
    "title": "天黑黑",
+   "occurrences": 1,
    "times": 1,
    "first": "2025-04-05",
    "last": "2025-04-05",
@@ -2865,6 +3018,7 @@
   },
   {
    "title": "奉献",
+   "occurrences": 1,
    "times": 1,
    "first": "2026-01-31",
    "last": "2026-01-31",
@@ -2880,6 +3034,7 @@
   },
   {
    "title": "女人花",
+   "occurrences": 1,
    "times": 1,
    "first": "2020-12-19",
    "last": "2020-12-19",
@@ -2895,6 +3050,7 @@
   },
   {
    "title": "女儿情",
+   "occurrences": 1,
    "times": 1,
    "first": "2019-07-28",
    "last": "2019-07-28",
@@ -2910,6 +3066,7 @@
   },
   {
    "title": "好久不见",
+   "occurrences": 1,
    "times": 1,
    "first": "2025-11-21",
    "last": "2025-11-21",
@@ -2925,6 +3082,7 @@
   },
   {
    "title": "好好说再见",
+   "occurrences": 1,
    "times": 1,
    "first": "2019-08-16",
    "last": "2019-08-16",
@@ -2940,6 +3098,7 @@
   },
   {
    "title": "妈妈咪呀",
+   "occurrences": 1,
    "times": 1,
    "first": "2019-12-28",
    "last": "2019-12-28",
@@ -2955,6 +3114,7 @@
   },
   {
    "title": "宝贝",
+   "occurrences": 1,
    "times": 1,
    "first": "2019-10-19",
    "last": "2019-10-19",
@@ -2970,6 +3130,7 @@
   },
   {
    "title": "小星星",
+   "occurrences": 1,
    "times": 1,
    "first": "2019-12-15",
    "last": "2019-12-15",
@@ -2985,6 +3146,7 @@
   },
   {
    "title": "小燕子",
+   "occurrences": 1,
    "times": 1,
    "first": "2019-06-07",
    "last": "2019-06-07",
@@ -3000,6 +3162,7 @@
   },
   {
    "title": "当爱已成往事",
+   "occurrences": 1,
    "times": 1,
    "first": "2024-12-29",
    "last": "2024-12-29",
@@ -3015,6 +3178,7 @@
   },
   {
    "title": "得不到的爱情",
+   "occurrences": 1,
    "times": 1,
    "first": "2019-12-28",
    "last": "2019-12-28",
@@ -3030,6 +3194,7 @@
   },
   {
    "title": "微风细雨",
+   "occurrences": 1,
    "times": 1,
    "first": "2019-12-28",
    "last": "2019-12-28",
@@ -3045,6 +3210,7 @@
   },
   {
    "title": "心有独钟",
+   "occurrences": 1,
    "times": 1,
    "first": "2026-01-31",
    "last": "2026-01-31",
@@ -3060,6 +3226,7 @@
   },
   {
    "title": "心脏",
+   "occurrences": 1,
    "times": 1,
    "first": "2020-01-02",
    "last": "2020-01-02",
@@ -3074,7 +3241,24 @@
    "kind": "单曲"
   },
   {
+   "title": "恋人",
+   "occurrences": 2,
+   "times": 1,
+   "first": "2019-12-21",
+   "last": "2019-12-21",
+   "tours": [
+    "一巡"
+   ],
+   "cities": 1,
+   "own": false,
+   "own_album": "",
+   "indexed": true,
+   "has_index_data": false,
+   "kind": "单曲"
+  },
+  {
    "title": "恋曲1990",
+   "occurrences": 1,
    "times": 1,
    "first": "2024-12-29",
    "last": "2024-12-29",
@@ -3090,6 +3274,7 @@
   },
   {
    "title": "恋爱百分百",
+   "occurrences": 1,
    "times": 1,
    "first": "2019-12-28",
    "last": "2019-12-28",
@@ -3105,6 +3290,7 @@
   },
   {
    "title": "恭喜发财",
+   "occurrences": 1,
    "times": 1,
    "first": "2023-12-31",
    "last": "2023-12-31",
@@ -3120,6 +3306,7 @@
   },
   {
    "title": "恰似你的温柔",
+   "occurrences": 1,
    "times": 1,
    "first": "2019-12-28",
    "last": "2019-12-28",
@@ -3135,6 +3322,7 @@
   },
   {
    "title": "恼人的秋风",
+   "occurrences": 1,
    "times": 1,
    "first": "2019-12-28",
    "last": "2019-12-28",
@@ -3150,6 +3338,7 @@
   },
   {
    "title": "情人",
+   "occurrences": 1,
    "times": 1,
    "first": "2019-11-29",
    "last": "2019-11-29",
@@ -3165,6 +3354,7 @@
   },
   {
    "title": "情歌",
+   "occurrences": 1,
    "times": 1,
    "first": "2025-04-05",
    "last": "2025-04-05",
@@ -3180,6 +3370,7 @@
   },
   {
    "title": "我",
+   "occurrences": 1,
    "times": 1,
    "first": "2019-08-16",
    "last": "2019-08-16",
@@ -3195,6 +3386,7 @@
   },
   {
    "title": "我不再爱你",
+   "occurrences": 1,
    "times": 1,
    "first": "2019-06-07",
    "last": "2019-06-07",
@@ -3210,6 +3402,7 @@
   },
   {
    "title": "我变了我没变",
+   "occurrences": 1,
    "times": 1,
    "first": "2026-04-10",
    "last": "2026-04-10",
@@ -3225,6 +3418,7 @@
   },
   {
    "title": "我可以抱你吗",
+   "occurrences": 1,
    "times": 1,
    "first": "2022-06-24",
    "last": "2022-06-24",
@@ -3240,6 +3434,7 @@
   },
   {
    "title": "我和我的祖国",
+   "occurrences": 1,
    "times": 1,
    "first": "2019-08-16",
    "last": "2019-08-16",
@@ -3255,6 +3450,7 @@
   },
   {
    "title": "我曾用心爱着你",
+   "occurrences": 1,
    "times": 1,
    "first": "2024-05-25",
    "last": "2024-05-25",
@@ -3270,6 +3466,7 @@
   },
   {
    "title": "把悲伤留给自己",
+   "occurrences": 1,
    "times": 1,
    "first": "2023-12-31",
    "last": "2023-12-31",
@@ -3285,6 +3482,7 @@
   },
   {
    "title": "抗风桐",
+   "occurrences": 1,
    "times": 1,
    "first": "2019-11-16",
    "last": "2019-11-16",
@@ -3300,6 +3498,7 @@
   },
   {
    "title": "敕勒歌",
+   "occurrences": 1,
    "times": 1,
    "first": "2024-12-21",
    "last": "2024-12-21",
@@ -3315,6 +3514,7 @@
   },
   {
    "title": "新不了情",
+   "occurrences": 1,
    "times": 1,
    "first": "2024-03-30",
    "last": "2024-03-30",
@@ -3330,6 +3530,7 @@
   },
   {
    "title": "新年好",
+   "occurrences": 1,
    "times": 1,
    "first": "2023-12-31",
    "last": "2023-12-31",
@@ -3345,6 +3546,7 @@
   },
   {
    "title": "旋木",
+   "occurrences": 1,
    "times": 1,
    "first": "2022-07-17",
    "last": "2022-07-17",
@@ -3360,6 +3562,7 @@
   },
   {
    "title": "无与伦比的美丽",
+   "occurrences": 1,
    "times": 1,
    "first": "2023-06-23",
    "last": "2023-06-23",
@@ -3375,6 +3578,7 @@
   },
   {
    "title": "是你",
+   "occurrences": 1,
    "times": 1,
    "first": "2024-05-25",
    "last": "2024-05-25",
@@ -3390,6 +3594,7 @@
   },
   {
    "title": "是否",
+   "occurrences": 1,
    "times": 1,
    "first": "2024-12-29",
    "last": "2024-12-29",
@@ -3405,6 +3610,7 @@
   },
   {
    "title": "晚婚",
+   "occurrences": 1,
    "times": 1,
    "first": "2025-01-01",
    "last": "2025-01-01",
@@ -3420,6 +3626,7 @@
   },
   {
    "title": "晚风",
+   "occurrences": 1,
    "times": 1,
    "first": "2022-01-09",
    "last": "2022-01-09",
@@ -3435,6 +3642,7 @@
   },
   {
    "title": "月弯弯",
+   "occurrences": 1,
    "times": 1,
    "first": "2019-07-28",
    "last": "2019-07-28",
@@ -3450,6 +3658,7 @@
   },
   {
    "title": "月牙湾",
+   "occurrences": 1,
    "times": 1,
    "first": "2019-11-29",
    "last": "2019-11-29",
@@ -3465,6 +3674,7 @@
   },
   {
    "title": "朋友别哭",
+   "occurrences": 1,
    "times": 1,
    "first": "2022-07-17",
    "last": "2022-07-17",
@@ -3480,6 +3690,7 @@
   },
   {
    "title": "朝凤",
+   "occurrences": 1,
    "times": 1,
    "first": "2023-04-09",
    "last": "2023-04-09",
@@ -3495,6 +3706,7 @@
   },
   {
    "title": "梦一场",
+   "occurrences": 1,
    "times": 1,
    "first": "2024-08-16",
    "last": "2024-08-16",
@@ -3510,6 +3722,7 @@
   },
   {
    "title": "梦醒时分",
+   "occurrences": 1,
    "times": 1,
    "first": "2024-04-06",
    "last": "2024-04-06",
@@ -3525,6 +3738,7 @@
   },
   {
    "title": "梦里水乡",
+   "occurrences": 1,
    "times": 1,
    "first": "2025-01-01",
    "last": "2025-01-01",
@@ -3540,6 +3754,7 @@
   },
   {
    "title": "流着泪说分手",
+   "occurrences": 1,
    "times": 1,
    "first": "2019-07-28",
    "last": "2019-07-28",
@@ -3555,6 +3770,7 @@
   },
   {
    "title": "海然海然+嘎达梅林",
+   "occurrences": 1,
    "times": 1,
    "first": "2026-04-10",
    "last": "2026-04-10",
@@ -3570,6 +3786,7 @@
   },
   {
    "title": "海阔天空",
+   "occurrences": 1,
    "times": 1,
    "first": "2019-12-21",
    "last": "2019-12-21",
@@ -3585,6 +3802,7 @@
   },
   {
    "title": "深夜酒馆",
+   "occurrences": 1,
    "times": 1,
    "first": "2020-01-02",
    "last": "2020-01-02",
@@ -3600,6 +3818,7 @@
   },
   {
    "title": "滚滚红尘",
+   "occurrences": 1,
    "times": 1,
    "first": "2020-11-21",
    "last": "2020-11-21",
@@ -3615,6 +3834,7 @@
   },
   {
    "title": "漫长的告别",
+   "occurrences": 1,
    "times": 1,
    "first": "2021-01-10",
    "last": "2021-01-10",
@@ -3630,6 +3850,7 @@
   },
   {
    "title": "爆裂",
+   "occurrences": 1,
    "times": 1,
    "first": "2019-09-08",
    "last": "2019-09-08",
@@ -3645,6 +3866,7 @@
   },
   {
    "title": "爱",
+   "occurrences": 1,
    "times": 1,
    "first": "2024-05-25",
    "last": "2024-05-25",
@@ -3660,6 +3882,7 @@
   },
   {
    "title": "爱情转移",
+   "occurrences": 1,
    "times": 1,
    "first": "2025-05-24",
    "last": "2025-05-24",
@@ -3675,6 +3898,7 @@
   },
   {
    "title": "爱的代价",
+   "occurrences": 1,
    "times": 1,
    "first": "2019-08-04",
    "last": "2019-08-04",
@@ -3690,6 +3914,7 @@
   },
   {
    "title": "爱的箴言",
+   "occurrences": 1,
    "times": 1,
    "first": "2019-12-28",
    "last": "2019-12-28",
@@ -3705,6 +3930,7 @@
   },
   {
    "title": "牵手",
+   "occurrences": 1,
    "times": 1,
    "first": "2022-09-17",
    "last": "2022-09-17",
@@ -3720,6 +3946,7 @@
   },
   {
    "title": "独角戏",
+   "occurrences": 1,
    "times": 1,
    "first": "2022-01-09",
    "last": "2022-01-09",
@@ -3734,22 +3961,8 @@
    "kind": "单曲"
   },
   {
-   "title": "生日特别环节",
-   "times": 1,
-   "first": "2025-04-05",
-   "last": "2025-04-05",
-   "tours": [
-    "五巡"
-   ],
-   "cities": 1,
-   "own": false,
-   "own_album": "",
-   "indexed": true,
-   "has_index_data": false,
-   "kind": "单曲"
-  },
-  {
    "title": "痒",
+   "occurrences": 1,
    "times": 1,
    "first": "2019-12-21",
    "last": "2019-12-21",
@@ -3765,6 +3978,7 @@
   },
   {
    "title": "白月光",
+   "occurrences": 1,
    "times": 1,
    "first": "2019-12-01",
    "last": "2019-12-01",
@@ -3780,6 +3994,7 @@
   },
   {
    "title": "白鸽",
+   "occurrences": 1,
    "times": 1,
    "first": "2023-05-20",
    "last": "2023-05-20",
@@ -3795,6 +4010,7 @@
   },
   {
    "title": "直到世界的尽头",
+   "occurrences": 1,
    "times": 1,
    "first": "2019-12-21",
    "last": "2019-12-21",
@@ -3810,6 +4026,7 @@
   },
   {
    "title": "真的爱你",
+   "occurrences": 1,
    "times": 1,
    "first": "2019-08-04",
    "last": "2019-08-04",
@@ -3825,6 +4042,7 @@
   },
   {
    "title": "着魔",
+   "occurrences": 1,
    "times": 1,
    "first": "2024-04-06",
    "last": "2024-04-06",
@@ -3840,6 +4058,7 @@
   },
   {
    "title": "矜持",
+   "occurrences": 1,
    "times": 1,
    "first": "2019-08-04",
    "last": "2019-08-04",
@@ -3855,6 +4074,7 @@
   },
   {
    "title": "离人",
+   "occurrences": 1,
    "times": 1,
    "first": "2023-11-12",
    "last": "2023-11-12",
@@ -3870,6 +4090,7 @@
   },
   {
    "title": "竹蜻蜓",
+   "occurrences": 1,
    "times": 1,
    "first": "2019-12-15",
    "last": "2019-12-15",
@@ -3885,6 +4106,7 @@
   },
   {
    "title": "红眼睛",
+   "occurrences": 1,
    "times": 1,
    "first": "2020-01-02",
    "last": "2020-01-02",
@@ -3900,6 +4122,7 @@
   },
   {
    "title": "约定",
+   "occurrences": 1,
    "times": 1,
    "first": "2025-11-21",
    "last": "2025-11-21",
@@ -3915,6 +4138,7 @@
   },
   {
    "title": "给电影人的情书",
+   "occurrences": 1,
    "times": 1,
    "first": "2026-04-10",
    "last": "2026-04-10",
@@ -3930,6 +4154,7 @@
   },
   {
    "title": "给芒果唱生日快乐歌",
+   "occurrences": 1,
    "times": 1,
    "first": "2023-11-12",
    "last": "2023-11-12",
@@ -3945,6 +4170,7 @@
   },
   {
    "title": "美丽的草原我的家",
+   "occurrences": 1,
    "times": 1,
    "first": "2024-03-30",
    "last": "2024-03-30",
@@ -3960,6 +4186,7 @@
   },
   {
    "title": "翠湖寒",
+   "occurrences": 1,
    "times": 1,
    "first": "2024-03-30",
    "last": "2024-03-30",
@@ -3975,6 +4202,7 @@
   },
   {
    "title": "耶利亚女郎",
+   "occurrences": 1,
    "times": 1,
    "first": "2024-12-21",
    "last": "2024-12-21",
@@ -3990,6 +4218,7 @@
   },
   {
    "title": "自然醒",
+   "occurrences": 1,
    "times": 1,
    "first": "2019-06-07",
    "last": "2019-06-07",
@@ -4005,6 +4234,7 @@
   },
   {
    "title": "至少还有你",
+   "occurrences": 1,
    "times": 1,
    "first": "2019-04-14",
    "last": "2019-04-14",
@@ -4020,6 +4250,7 @@
   },
   {
    "title": "船歌",
+   "occurrences": 1,
    "times": 1,
    "first": "2019-04-14",
    "last": "2019-04-14",
@@ -4035,6 +4266,7 @@
   },
   {
    "title": "茉莉花（图兰朵版+鲜花调版）",
+   "occurrences": 1,
    "times": 1,
    "first": "2023-11-12",
    "last": "2023-11-12",
@@ -4050,6 +4282,7 @@
   },
   {
    "title": "莫斯科郊外的晚上",
+   "occurrences": 1,
    "times": 1,
    "first": "2022-01-09",
    "last": "2022-01-09",
@@ -4065,6 +4298,7 @@
   },
   {
    "title": "葫芦娃",
+   "occurrences": 1,
    "times": 1,
    "first": "2019-06-07",
    "last": "2019-06-07",
@@ -4080,6 +4314,7 @@
   },
   {
    "title": "虫儿飞",
+   "occurrences": 1,
    "times": 1,
    "first": "2022-01-10",
    "last": "2022-01-10",
@@ -4095,6 +4330,7 @@
   },
   {
    "title": "袖手旁观",
+   "occurrences": 1,
    "times": 1,
    "first": "2023-05-01",
    "last": "2023-05-01",
@@ -4110,6 +4346,7 @@
   },
   {
    "title": "被遗忘的时光",
+   "occurrences": 1,
    "times": 1,
    "first": "2019-12-15",
    "last": "2019-12-15",
@@ -4125,6 +4362,7 @@
   },
   {
    "title": "让我欢喜让我忧",
+   "occurrences": 1,
    "times": 1,
    "first": "2022-01-10",
    "last": "2022-01-10",
@@ -4140,6 +4378,7 @@
   },
   {
    "title": "读你",
+   "occurrences": 1,
    "times": 1,
    "first": "2023-12-10",
    "last": "2023-12-10",
@@ -4155,6 +4394,7 @@
   },
   {
    "title": "走过咖啡屋",
+   "occurrences": 1,
    "times": 1,
    "first": "2023-05-20",
    "last": "2023-05-20",
@@ -4170,6 +4410,7 @@
   },
   {
    "title": "路过人间",
+   "occurrences": 1,
    "times": 1,
    "first": "2021-03-27",
    "last": "2021-03-27",
@@ -4185,6 +4426,7 @@
   },
   {
    "title": "达尔文+駅+车站",
+   "occurrences": 1,
    "times": 1,
    "first": "2022-09-17",
    "last": "2022-09-17",
@@ -4200,6 +4442,7 @@
   },
   {
    "title": "迷迭香",
+   "occurrences": 1,
    "times": 1,
    "first": "2019-12-21",
    "last": "2019-12-21",
@@ -4215,6 +4458,7 @@
   },
   {
    "title": "邂逅回忆",
+   "occurrences": 1,
    "times": 1,
    "first": "2019-09-08",
    "last": "2019-09-08",
@@ -4230,6 +4474,7 @@
   },
   {
    "title": "那些花儿",
+   "occurrences": 1,
    "times": 1,
    "first": "2019-07-28",
    "last": "2019-07-28",
@@ -4245,6 +4490,7 @@
   },
   {
    "title": "重游往昔",
+   "occurrences": 1,
    "times": 1,
    "first": "2019-10-19",
    "last": "2019-10-19",
@@ -4260,6 +4506,7 @@
   },
   {
    "title": "野百合也有春天",
+   "occurrences": 1,
    "times": 1,
    "first": "2019-04-14",
    "last": "2019-04-14",
@@ -4275,6 +4522,7 @@
   },
   {
    "title": "阿瓦尔古丽",
+   "occurrences": 1,
    "times": 1,
    "first": "2023-12-10",
    "last": "2023-12-10",
@@ -4290,6 +4538,7 @@
   },
   {
    "title": "难忘今宵",
+   "occurrences": 1,
    "times": 1,
    "first": "2019-12-28",
    "last": "2019-12-28",
@@ -4305,6 +4554,7 @@
   },
   {
    "title": "青藏高原",
+   "occurrences": 1,
    "times": 1,
    "first": "2019-12-21",
    "last": "2019-12-21",
@@ -4320,6 +4570,7 @@
   },
   {
    "title": "饮酒歌",
+   "occurrences": 1,
    "times": 1,
    "first": "2019-07-20",
    "last": "2019-07-20",
@@ -4335,6 +4586,7 @@
   },
   {
    "title": "駅（车站日语版）",
+   "occurrences": 1,
    "times": 1,
    "first": "2021-12-04",
    "last": "2021-12-04",
@@ -4350,6 +4602,7 @@
   },
   {
    "title": "麋鹿王",
+   "occurrences": 1,
    "times": 1,
    "first": "2019-12-15",
    "last": "2019-12-15",
@@ -4365,6 +4618,7 @@
   },
   {
    "title": "黄昏放牛",
+   "occurrences": 1,
    "times": 1,
    "first": "2024-08-16",
    "last": "2024-08-16",
@@ -4380,6 +4634,7 @@
   },
   {
    "title": "黄昏放牛（第二遍）",
+   "occurrences": 1,
    "times": 1,
    "first": "2024-08-16",
    "last": "2024-08-16",

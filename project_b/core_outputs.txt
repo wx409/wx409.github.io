@@ -7,6 +7,7 @@ analysis/CLAIMS.md
 community.html
 danmaku.html
 dashboard/stats-v2.json
+data/最优音频清单.xlsx
 data/ai_citation_map.json
 data/album_release_verify.md
 data/album_verify_status.json
@@ -19,8 +20,8 @@ data/bili_danmaku_fan.json
 data/calibers.json
 data/calibers.md
 data/cities.json
-data/claim_constraints.json
 data/claim_constraints_audit.json
+data/claim_constraints.json
 data/comment_themes.json
 data/content_calendar.json
 data/cover_analysis.json
@@ -36,6 +37,8 @@ data/fact_registry.json
 data/fan_essays.json
 data/graph/program_status_audit.json
 data/graph/program_status_audit.md
+data/graph/song_registry_summary.md
+data/graph/song_registry.json
 data/hooks_pick.json
 data/hooks_pool.json
 data/kb/entities.json
@@ -43,6 +46,7 @@ data/kb/facts.json
 data/kb/kb_digest.md
 data/kb/manifest.json
 data/kb/relations.json
+data/kb/semantic/doc_hashes.json
 data/kb/semantic/docs.json
 data/kb/semantic/graph.json
 data/kb/semantic/manifest.json
@@ -52,6 +56,7 @@ data/live_material_ledger.md
 data/moments.json
 data/monthly_events.json
 data/music-index.html
+data/music-index.md
 data/pending_review.json
 data/praise_library_state.json
 data/qa_bank.json
@@ -73,6 +78,7 @@ data/share/rendered/card_long_tone.html
 data/share/rendered/card_low_baseline.html
 data/share/rendered/card_low_floor.html
 data/share/rendered/card_selfignite_latest.html
+data/share/rendered/card_tour_scale.html
 data/share/rendered/card_weekly_findings.html
 data/share/rendered/cut_templates.html
 data/share/rendered/facts_section.html
@@ -83,6 +89,7 @@ data/show_blocks/沉响与长歌_20261009.json
 data/site_search_index.json
 data/skill_cards.json
 data/songs_meta.json
+data/songs_shows_index.json
 data/statistical_claims.json
 data/text_profile.json
 data/topic_deepdives.json
@@ -91,7 +98,6 @@ data/verify_ledger.json
 data/vnext_build_manifest.json
 data/vocal_nightly_history.json
 data/voice_sources_status.json
-data/最优音频清单.xlsx
 dongyan.html
 entity_index.json
 feed.xml
@@ -99,10 +105,11 @@ growth.html
 history.html
 index.html
 insight.html
-listen/index.html
-listen/在路上.html
+legacy-home.html
 listen/多听有益.html
 listen/微醺23点08分.html
+listen/在路上.html
+listen/index.html
 live-intonation.html
 live-long-phrase.html
 live-materials.html
@@ -132,12 +139,13 @@ share/share-pick_16s_breath.html
 share/share-pick_low_superlative.html
 share/share-selfignite_latest.html
 share/share-tour_scale.html
-share/share-vibrato.html
 share/share-vibrato_8y.html
+share/share-vibrato.html
 share/share-weekly_findings.html
 share/share-woyaoni_selfignite.html
 singing-social.html
 singing.html
+sitemap.txt
 sitemap.xml
 skill.html
 songs-shows.html
@@ -170,6 +178,3 @@ voices.html
 why.html
 works-registry.html
 works.html
-data/music-index.md
-sitemap.txt
-legacy-home.html

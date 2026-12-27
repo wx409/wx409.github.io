@@ -140,19 +140,19 @@ def main() -> int:
         },
         {
             "id": "song_archive",
-            "label": "歌曲档案（748 行 / 720 唯一名；含巡演与无指数作品）",
+            "label": "歌曲档案（含巡演与无指数作品）",
             "rows": len(load(DATA / "song_archive.json", {}).get("songs", [])),
             "sha256": sha256(DATA / "song_archive.json"),
             "as_of": "2026-12-14",
-            "note": "xlsx 之外的作品层补充；只并入巡演标题实际引用到的 183 条 + 5 条 live_only",
+            "note": "平台表以外的巡演作品补充",
         },
         {
             "id": "songs_meta",
             "label": "站点歌曲元数据（按名字聚合）",
-            "rows": 713,
+            "rows": len(load(DATA / "songs_meta.json", {})["songs"]),
             "sha256": sha256(DATA / "songs_meta.json"),
             "as_of": "2026-12-07",
-            "note": "400 条有 mid（299 唯一），313 条无 mid；只作对照",
+            "note": "按名称聚合，平台标识仅用于对照",
         },
         {
             "id": "song_playable",
@@ -173,10 +173,10 @@ def main() -> int:
         {
             "id": "songs_shows_index",
             "label": "歌曲×场次索引",
-            "rows": 1263,
+            "rows": load(DATA / "songs_shows_index.json", {})["row_count"],
             "sha256": sha256(DATA / "songs_shows_index.json"),
             "as_of": "2026-12-12",
-            "note": "295 个标题 / 66 场；标题层，不是 mid 层",
+            "note": "按歌单题名和场次统计；同场重复另列",
         },
         {
             "id": "vocal_measurements",
@@ -469,7 +469,7 @@ def main() -> int:
                 "tour_song_id": f"tour:{i:03d}",
                 "title": title,
                 "canon": canon(title),
-                "show_count": int(s.get("count") or 0),
+                "show_count": int(s["distinct_shows"]), "occurrences": int(s["count"]),
                 "candidate_mids": mids,
                 "mapping_status": status,
                 "work_id": wid_one,
@@ -576,7 +576,7 @@ def main() -> int:
         for wid in t["work_ids"]:
             if wid in work_by_id:
                 work_by_id[wid]["tour_title_count"] += 1
-                work_by_id[wid]["tour_occurrences"] += int(t["show_count"] or 0)
+                work_by_id[wid]["tour_occurrences"] += int(t["occurrences"] or 0)
 
     # ---------- measured ----------
     vm = load(DATA / "vocal_measurements.json", {})
@@ -814,7 +814,7 @@ def main() -> int:
 
     caveats = [
         "catalog_index_scan 只有 1/735 命中，且 self_check 缺失；只作公开页快照，不能据此选 canonical mid。",
-        "songs_meta 713 条里 313 条无 mid；与 xlsx 仅 297 个 mid / 193 个基名重合。",
+        "平台标识交集见本版 summary，不以同名推定同版。",
         f"巡演 {len(tour_songs)} 个标题中 {summary['tour_unresolved']} 个无 xlsx mid（mid 层），但 work 层 "
         f"{summary['tour_work_unresolved']} 个待解：{summary['tour_work_single']} single / "
         f"{summary['tour_work_multi']} multi / {summary['tour_work_medley']} medley。",

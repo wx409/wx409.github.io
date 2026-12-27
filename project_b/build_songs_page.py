@@ -121,7 +121,7 @@ def build_page(meta: dict) -> str:
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>王晰歌曲库 | {len(songs)}首 · 歌词/专辑/演唱记录</title>
-<meta name="description" content="王晰歌曲库：{len(songs)} 首歌曲元数据（{n_lyrics} 首含歌词片段、{n_album} 首有专辑关联、{n_shows} 首有巡演演唱记录），支持搜索与页面内试听。">
+<meta name="description" content="王晰歌曲库：{len(songs)} 首歌曲元数据（{n_lyrics} 首含歌词片段、{n_album} 首有专辑关联、{n_shows} 首有现场歌单记录），支持搜索与页面内试听。">
 <link rel="canonical" href="{SITE}/songs.html">
 <meta property="og:title" content="王晰歌曲库 | {len(songs)}首">
 <meta property="og:description" content="歌词 / 专辑 / 巡演演唱记录 / 页面内试听。">
@@ -199,7 +199,7 @@ h1{{color:#1a1a1a;border-bottom:3px solid #c41e3a;padding-bottom:10px;}}
 <a href="search.html">🔍 全站搜索</a>
 </div>
 <h1>🎵 王晰歌曲库</h1>
-<p style="color:#666;font-size:14px;">共 <strong>{len(songs)}</strong> 首：{n_lyrics} 首含歌词片段 · {n_album} 首有专辑关联 · {n_shows} 首有巡演演唱记录。数据来源 <code>data/songs_meta.json</code>。</p>
+<p style="color:#666;font-size:14px;">共 <strong>{len(songs)}</strong> 首：{n_lyrics} 首含歌词片段 · {n_album} 首有专辑关联 · {n_shows} 首有现场歌单记录。数据来源 <code>data/songs_meta.json</code>。</p>
 <p id="platformSummary" style="color:#666;font-size:13px;">多平台曲目目录加载中…</p>
 <p style="font-size:14px;margin:6px 0 10px"><a href="works-registry.html" style="color:#c41e3a;font-weight:600">🧭 按作品查版本入口（preferred 版本 + 来源行）→</a></p>
 <div class="layout">
@@ -494,12 +494,15 @@ h1{{color:#1a1a1a;border-bottom:3px solid #c41e3a;padding-bottom:10px;}}
     }}
     var songObj = j.songs || {{}};
     Object.keys(songObj).forEach(function (k) {{ if (songObj[k]) songObj[k]._key = k; }});
+    var hiddenTitles = {json.dumps(sorted(_excluded),ensure_ascii=True)};
+    hiddenTitles.forEach(function(k) {{ delete songObj[k]; }});
     songs = Object.values(songObj);
     var byName = {{}};
     songs.forEach(function (s) {{ if (s.name) byName[norm(s.name)] = s; }});
     var tavern = [];
     if (t && t.items) {{
       t.items.forEach(function (it) {{
+        if (hiddenTitles.indexOf(it.name) >= 0) return;
         var key = norm(it.name);
         var exist = byName[key];
         if (exist) {{

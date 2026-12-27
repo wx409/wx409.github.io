@@ -47,14 +47,14 @@ def main() -> int:
     # A 的唯一数字源：song_index 的 per-mid peak；不使用 songs_meta
     a_idx = {x.get("uid"): x for x in (dash.get("song_index") or []) if isinstance(x, dict)}
     # songs_shows_index 的 work_id：把“版本入口”接到“全部现场”
-    shows_by_work = defaultdict(int)
+    shows_by_work = defaultdict(set)
     titles_by_work = defaultdict(list)
     try:
         ss = json.loads(SS.read_text(encoding="utf-8"))
         for s in ss.get("songs") or []:
             for wid in (s.get("work_ids") or ([s.get("work_id")] if s.get("work_id") else [])):
                 if wid:
-                    shows_by_work[wid] += int(s.get("count") or 0)
+                    shows_by_work[wid].update(r["date"] for r in s["shows"])
                     titles_by_work[wid].append(s.get("title"))
     except Exception:
         pass
@@ -88,7 +88,7 @@ def main() -> int:
         cards.append({
             "name": w.get("base_name"),
             "work_id": w.get("work_id"),
-            "shows": shows_by_work.get(w.get("work_id"), 0),
+            "shows": len(shows_by_work[w.get("work_id")]),
             "n": int(w.get("version_count") or 0),
             "mid": mid,
             "peak": peak if has_data else None,
@@ -114,7 +114,7 @@ def main() -> int:
         if not c["peak"]:
             source += "｜该版本暂无指数数据"
         variant = f'<div class="variant">{esc(c["variant"])}</div>' if c["variant"] else ""
-        shows = (f'<div class="shows"><a href="songs-shows.html">全部现场 {c["shows"]} 场 →</a></div>'
+        shows = (f'<div class="shows"><a href="songs-shows.html">歌单收录 {c["shows"]} 场 →</a></div>'
                  if c["shows"] else "")
         badge = f"{c['n']} 版" if c["n"] else "档案"
         card_html.append(

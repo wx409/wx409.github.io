@@ -113,8 +113,13 @@ def build_docs():
         add(f["id"], "fact", "%s %s %s %s %s" % (
             f.get("subject", ""), f.get("property", ""), f.get("value", ""),
             f.get("valid_from", ""), f.get("valid_to", "") or ""))
+    seen_edges = set()
     for r in rels[:4000]:
-        add("rel:%s" % r["source"] + r["target"], "relation", "%s %s %s %s" % (
+        edge = "rel:%s" % r["source"] + r["target"]
+        if edge in seen_edges and r.get("type")=="performed_in" and r.get("source_ref")=="setlists.json":
+            edge += ":" + r.get("context","")
+        seen_edges.add(edge)
+        add(edge, "relation", "%s %s %s %s" % (
             r.get("source", ""), r.get("type", ""), r.get("target", ""), r.get("context", "")))
     for i, q in enumerate(qa):
         add("qa:%d" % i, "qa", "%s %s" % (q.get("question", ""), q.get("answer", "")))

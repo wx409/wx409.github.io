@@ -57,6 +57,9 @@ def build_page(data: dict) -> str:
                     f'<li><span class="s-order">{s["order"]}</span>'
                     f'<span class="s-title">{esc(s["title"])}</span>{note}</li>'
                 )
+                for event in v.get("events", []):
+                    if event["after_order"] == s["order"]:
+                        rows.append(f'<li data-event="{esc(event["type"])}">{esc(event["label"])}（非曲目）</li>')
             venue = esc(v.get("venue") or "场馆待补")
             blocks.append(
                 f'<article class="show" id="show-{date}">'
@@ -70,7 +73,7 @@ def build_page(data: dict) -> str:
         "@context": "https://schema.org",
         "@type": "CollectionPage",
         "name": f"王晰全站有歌单场次（{len(setlists)}场）",
-        "description": f"王晰 2019-2026 全站 {len(setlists)} 场有歌单演出（{tour_breakdown}），共 {total_songs} 首曲目，含现场备注。",
+        "description": f"王晰 2019-2026 全站 {len(setlists)} 场有歌单演出（{tour_breakdown}），共 {total_songs} 条曲目记录，含现场备注。",
         "url": f"{SITE}/live/setlists.html",
         "isPartOf": {"@type": "WebSite", "name": "王晰 GEO 资料站", "url": SITE},
     }
@@ -81,11 +84,11 @@ def build_page(data: dict) -> str:
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>全站有歌单场次（{len(setlists)}场 · {total_songs}首）| 王晰</title>
-<meta name="description" content="王晰 2019-2026 全站 {len(setlists)} 场有歌单演出（{tour_breakdown}），共 {total_songs} 首曲目，每场含曲目顺序、现场备注与场馆。">
+<title>全站有歌单场次（{len(setlists)}场 · {total_songs}条）| 王晰</title>
+<meta name="description" content="王晰 2019-2026 全站 {len(setlists)} 场有歌单演出（{tour_breakdown}），共 {total_songs} 条曲目记录，每场含曲目顺序、现场备注与场馆。">
 <link rel="canonical" href="{SITE}/live/setlists.html">
 <meta property="og:title" content="王晰全站有歌单场次（{len(setlists)}场）">
-<meta property="og:description" content="{len(setlists)} 场演出 · {total_songs} 首曲目 · 含现场备注。">
+<meta property="og:description" content="{len(setlists)} 场演出 · {total_songs} 条曲目记录 · 含现场备注。">
 <meta property="og:url" content="{SITE}/live/setlists.html">
 <meta property="og:type" content="website">
 <script type="application/ld+json">
@@ -122,7 +125,7 @@ h3{{color:#444;margin:18px 0 8px;}}
 <a href="/search.html">🔍 全站搜索</a>
 </div>
 <h1>🎵 全站有歌单场次</h1>
-<p style="color:#666;font-size:14px;">2019-2026 全站 <strong>{len(setlists)}</strong> 场有歌单演出（{tour_breakdown}），共 <strong>{total_songs}</strong> 首曲目（含现场备注）。数据来源：data/setlists.json（长表 + extra_setlists）。</p>
+<p style="color:#666;font-size:14px;">2019-2026 全站 <strong>{len(setlists)}</strong> 场有歌单演出（{tour_breakdown}），共 <strong>{total_songs}</strong> 条曲目记录（含现场备注）。数据来源：data/setlists.json（长表 + extra_setlists）。</p>
 <div class="tour-nav">{"" .join(nav)}</div>
 {newline.join(sections)}
 <p class="footnote">曲目与顺序以 data/setlists.json（长表 + extra_setlists）为准；备注含现场验证信息。

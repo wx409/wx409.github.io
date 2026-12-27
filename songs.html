@@ -4,10 +4,10 @@
 <meta name="robots" content="index, follow">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>王晰歌曲库 | 701首 · 歌词/专辑/演唱记录</title>
-<meta name="description" content="王晰歌曲库：701 首歌曲元数据（43 首含歌词片段、291 首有专辑关联、299 首有巡演演唱记录），支持搜索与页面内试听。">
+<title>王晰歌曲库 | 699首 · 歌词/专辑/演唱记录</title>
+<meta name="description" content="王晰歌曲库：699 首歌曲元数据（43 首含歌词片段、291 首有专辑关联、297 首有现场歌单记录），支持搜索与页面内试听。">
 <link rel="canonical" href="https://wx409.github.io/songs.html">
-<meta property="og:title" content="王晰歌曲库 | 701首">
+<meta property="og:title" content="王晰歌曲库 | 699首">
 <meta property="og:description" content="歌词 / 专辑 / 巡演演唱记录 / 页面内试听。">
 <meta property="og:url" content="https://wx409.github.io/songs.html">
 <meta property="og:type" content="website">
@@ -16,7 +16,7 @@
   "@context": "https://schema.org",
   "@type": "MusicGroup",
   "name": "王晰 歌曲库",
-  "description": "王晰作品歌曲库：701 首歌曲元数据，含歌词片段、专辑、发行与巡演演唱记录。",
+  "description": "王晰作品歌曲库：699 首歌曲元数据，含歌词片段、专辑、发行与巡演演唱记录。",
   "url": "https://wx409.github.io/songs.html",
   "member": {
     "@type": "Person",
@@ -96,12 +96,12 @@ h1{color:#1a1a1a;border-bottom:3px solid #c41e3a;padding-bottom:10px;}
 </div>
 <!-- NAV_END -->
 <h1>🎵 王晰歌曲库</h1>
-<p style="color:#666;font-size:14px;">共 <strong>701</strong> 首：43 首含歌词片段 · 291 首有专辑关联 · 299 首有巡演演唱记录。数据来源 <code>data/songs_meta.json</code>。</p>
+<p style="color:#666;font-size:14px;">共 <strong>699</strong> 首：43 首含歌词片段 · 291 首有专辑关联 · 297 首有现场歌单记录。数据来源 <code>data/songs_meta.json</code>。</p>
 <p id="platformSummary" style="color:#666;font-size:13px;">多平台曲目目录加载中…</p>
 <p style="font-size:14px;margin:6px 0 10px"><a href="works-registry.html" style="color:#c41e3a;font-weight:600">🧭 按作品查版本入口（preferred 版本 + 来源行）→</a></p>
 <div class="layout">
 <div class="sidebar">
-<h3>🎧 曲库试听（701）</h3>
+<h3>🎧 曲库试听（699）</h3>
 <div id="sideList"></div>
 <p class="side-note">点击即播：自动探测 QQ音乐 → 网易云音乐，哪个能听用哪个；再点暂停。</p>
 </div>
@@ -110,7 +110,7 @@ h1{color:#1a1a1a;border-bottom:3px solid #c41e3a;padding-bottom:10px;}
 <input type="search" id="songSearch" placeholder="搜索歌曲 / 专辑 / 歌词…" autocomplete="off" aria-label="搜索歌曲库">
 </div>
 <div class="filter-bar">
-<button type="button" class="chip chip-all" id="chipAll">全部（701）</button>
+<button type="button" class="chip chip-all" id="chipAll">全部（699）</button>
 <button type="button" class="chip" id="chipPlayable">🎧 可试听（401）</button>
 <button type="button" class="chip" id="chipLyric">📝 有歌词（43）</button>
 <button type="button" class="chip" id="chipTavern">🍷 日木斤深夜小酒馆（131）</button>
@@ -391,12 +391,15 @@ h1{color:#1a1a1a;border-bottom:3px solid #c41e3a;padding-bottom:10px;}
     }
     var songObj = j.songs || {};
     Object.keys(songObj).forEach(function (k) { if (songObj[k]) songObj[k]._key = k; });
+    var hiddenTitles = ["\u4f60\u773c\u91cc\u7684\u661f\u5149", "\u5728\u6c34\u4e00\u65b9", "\u68a6\u4e00\u573a", "\u9082\u9005\u56de\u5fc6", "\u91ce\u72fcdisco", "\u9e8b\u9e7f\u738b"];
+    hiddenTitles.forEach(function(k) { delete songObj[k]; });
     songs = Object.values(songObj);
     var byName = {};
     songs.forEach(function (s) { if (s.name) byName[norm(s.name)] = s; });
     var tavern = [];
     if (t && t.items) {
       t.items.forEach(function (it) {
+        if (hiddenTitles.indexOf(it.name) >= 0) return;
         var key = norm(it.name);
         var exist = byName[key];
         if (exist) {

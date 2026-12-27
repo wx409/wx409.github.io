@@ -5,7 +5,7 @@
  "sources": {
   "menu_items": 271,
   "dispatch": 271,
-  "deploy_steps": 150,
+  "deploy_steps": 155,
   "scheduled_tasks": 61
  },
  "tasks": [
@@ -124,7 +124,7 @@
   {
    "script": "build_setlists.py",
    "in_deploy": true,
-   "deploy_desc": "歌单 data/setlists.json（全站 64 场 = 巡演 59 + 签唱会 5）",
+   "deploy_desc": "歌单 data/setlists.json（全站有歌单场次）",
    "critical": true,
    "menu": 24,
    "title": "歌单重建（长表＞setlists.json+页）",
@@ -186,8 +186,8 @@
   {
    "script": "build_kb_vectors.py",
    "in_deploy": true,
-   "deploy_desc": "知识库语义索引 data/kb/semantic/*（需sentence-transformers，缺依赖仅警告）",
-   "critical": false,
+   "deploy_desc": "知识库语义索引 data/kb/semantic/*（需sentence-transformers，缺依赖停止）",
+   "critical": true,
    "menu": 33,
    "title": "重建语义索引 (bge-small-zh)",
    "menu_label": "kb_vectors",
@@ -1031,7 +1031,7 @@
    "script": "integrate_voice_kb.py",
    "in_deploy": true,
    "deploy_desc": "声音素材并入知识库（voice_series/voice_episode + 事实关系）",
-   "critical": false,
+   "critical": true,
    "menu": 146,
    "title": "并入知识库（voice_series/voice_episode + 事实关系）",
    "menu_label": "media_kb",
@@ -3398,6 +3398,41 @@
    },
    "in_deploy": false,
    "path": "project_b/xhs_watch.py"
+  },
+  {
+   "script": "build_registry_setlist_projection.py",
+   "path": "project_b/build_registry_setlist_projection.py",
+   "in_deploy": true,
+   "critical": true,
+   "deploy_desc": "歌单关联与经审核作品登记投影（未知身份停止）"
+  },
+  {
+   "script": "build_setlist_search.py",
+   "path": "project_b/build_setlist_search.py",
+   "in_deploy": true,
+   "critical": true,
+   "deploy_desc": "歌单搜索索引（保留非歌单条目）"
+  },
+  {
+   "script": "build_sitemap_text.py",
+   "path": "project_b/build_sitemap_text.py",
+   "in_deploy": true,
+   "critical": true,
+   "deploy_desc": "sitemap.txt 兼容入口：由终态 XML 派生、仅合格 canonical HTML"
+  },
+  {
+   "script": "build_tour_scale_share.py",
+   "path": "project_b/build_tour_scale_share.py",
+   "in_deploy": true,
+   "critical": true,
+   "deploy_desc": "巡演与歌单档案事实卡（只重建三项非声学输出）"
+  },
+  {
+   "script": "finalize_vnext_sitemap.py",
+   "path": "project_b/finalize_vnext_sitemap.py",
+   "in_deploy": true,
+   "critical": true,
+   "deploy_desc": "终态 sitemap 与 VNext 清单一致性"
   }
  ],
  "path_policy": "历史任务登记条目、菜单号、部署标记与计划任务名保留；仓库内脚本使用仓库相对路径；本机外部/私有脚本与计划任务命令、参数、凭据不写入公开登记表，由本机私有配置/环境与系统 schtasks 提供。"

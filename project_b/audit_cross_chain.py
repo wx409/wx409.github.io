@@ -17,11 +17,12 @@ from pathlib import Path
 
 import pandas as pd
 
-ROOT = Path(r"D:\wx409.github.io")
+ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 A = ROOT / "dashboard" / "dashboard_data.json"
 ACT_XLSX = Path(r"E:\wx\index_records\王晰演出活动.xlsx")
-LONG_XLSX = Path(r"E:\wx\index_records\历次巡演歌单\王晰巡演歌单长表_单一事实源.xlsx")
+import os
+LONG_XLSX = Path(os.environ.get("WX409_TOUR_XLSX", str(Path(r"E:\wx\index_records\历次巡演歌单\王晰巡演歌单长表_单一事实源.xlsx"))))
 TRACK = Path(r"E:\wx\收听人数（2026.7.24）.xlsx")
 
 
@@ -87,6 +88,12 @@ def main() -> int:
         "C": {"kb_songs": c_songs, "kb_facts": c_kb.get("facts"), "kb_relations": c_kb.get("relations")},
     }
 
+    tours = b_reg["tour_songs"]
+    missing = sum(t["mapping_status"]=="unresolved" for t in tours)
+    unlinked = {v["name"] for v in b_meta["songs"].values() if not v.get("mid")}
+    archive = {v["name"] for v in jload(DATA / "song_archive.json", {})["songs"]}
+    if not tours or not archive or {t["title"] for t in tours}!={t["title"] for t in b_ss["songs"]} or missing!=b_reg["summary"]["tour_unresolved"]:
+        raise ValueError("stale registry or missing archive")
     coverage = [
         {"key": "activity_rows", "A": len(act), "B": b_act_n,
          "why": "A 只读王晰演出活动.xlsx；B 合并百科版 + 微博核对版"},
@@ -95,15 +102,15 @@ def main() -> int:
         {"key": "setlist_rows", "A": len(long), "B": b_set_rows,
          "why": "B = 长表 + extra_setlists（2019-04-14 等）"},
         {"key": "setlist_shows", "A": long_shows, "B": b_set_n,
-         "why": "B 合并口径 66；A 长表 65（不含 extra）"},
+         "why": f"B 合并口径 {b_set_n}；A 长表 {long_shows}（不含 extra）"},
         {"key": "performance_events", "A": a_perf, "B": b_act_n,
          "why": "A 的 performance_events 只是大屏近期窗口，不是全量活动表"},
-        {"key": "tour_mid_missing", "A": 0, "B": 171,
-         "why": "171 个巡演标题无 xlsx mid（archive/live_only）；work 层 0 待解"},
+        {"key": "tour_mid_missing", "A": 0, "B": missing,
+         "why": f"{missing} 个歌单题名未映射 xlsx mid；作品层待解 {b_ss['work_id_unresolved']}"},
         {"key": "archive_not_in_tour", "A": 0, "B": (b_reg.get("summary") or {}).get("archive_not_in_tour"),
          "why": "song_archive 有记录但未进任何歌单；暂不展示"},
-        {"key": "songs_meta_no_mid", "A": 0, "B": int((b_reg.get("summary") or {}).get("songs_meta_no_mid") or 0),
-         "why": "301/313 在 song_archive；无 mid 是 archive/live_only 作品的预期，不补"},
+        {"key": "songs_meta_no_mid", "A": 0, "B": len(unlinked),
+         "why": f"{len(archive & unlinked)}/{len(unlinked)} 个无 mid 名称与 song_archive 同名，不据此绑定版本"},
     ]
     granularity = [
         {"key": "identity", "A": f"{a_uids} 个 mid", "B": f"{b_names} 个名字",

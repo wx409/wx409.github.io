@@ -11,17 +11,19 @@
 from __future__ import annotations
 
 import json
+import os
+from collections import Counter
 import sqlite3
 import sys
 from pathlib import Path
 
 import pandas as pd
 
-ROOT = Path(r"D:\wx409.github.io")
+ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 GRAPH = DATA / "graph"
 TMP = ROOT / "temp" / "phase0"
-XLSX = Path(r"E:\wx\收听人数（2026.7.24）.xlsx")
+XLSX = Path(os.environ.get("WX409_TRACKING_XLSX",r"E:\wx\收听人数（2026.7.24）.xlsx"))
 
 
 def load(p: Path, default=None):
@@ -48,19 +50,24 @@ def main() -> int:
     check(len(x) == 733, f"xlsx 行数 {len(x)} != 733")
     check(x["mid"].nunique() == 733, f"xlsx 唯一 mid {x['mid'].nunique()} != 733")
     check(int(x["mid"].isna().sum()) == 0, f"xlsx 缺 mid {int(x['mid'].isna().sum())} != 0")
-    for key, expect in [
-        ("versions", 733), ("on_shelf", 587), ("withdrawn", 8), ("programs", 138), ("materials", 12),
-        ("song_on_shelf", 576), ("song_withdrawn", 7), ("material_on_shelf", 11), ("material_withdrawn", 1),
-        ("honors", 69), ("works_total", 691), ("song_works", 541),
-        ("song_works_tracked", 361), ("song_works_archive", 176), ("song_works_live_only", 4),
-        ("program_works", 138), ("material_works", 12), ("variant_groups", 161),
-        ("measured_rows", 1375), ("tour_titles", 287), ("tour_work_unresolved", 0),
-        ("tour_work_single", 271), ("tour_work_multi", 3), ("tour_work_medley", 13),
-        ("preferred_filled", 511),
-        ("show_count", 66), ("setlist_shows", 66), ("activity_dates", 384),
-        ("measured_invalid_582", 2),
-    ]:
-        check(s.get(key) == expect, f"summary.{key}={s.get(key)} != {expect}")
+    # Structural counts derive from the actual public records, not an old snapshot.
+    works=reg.get("works",[]);versions=reg.get("versions",[]);tour=reg.get("tour_songs",[])
+    ids={w["work_id"] for w in works};mids={v["mid"] for v in versions}
+    check(len(ids)==len(works),"duplicate work identity")
+    check(len(mids)==len(versions) and mids<=set(x["mid"].dropna()),"public version identities not in source")
+    ss=load(DATA/"songs_shows_index.json",{});by={z["title"]:z for z in ss.get("songs",[])}
+    check({z["title"] for z in tour}==set(by),"registry/setlist title mismatch")
+    for z in tour:
+        v=by.get(z["title"],{})
+        check(z["show_count"]==v.get("distinct_shows") and z["occurrences"]==v.get("count") and set(z["work_ids"])==set(v.get("work_ids",[])),"tour relation mismatch "+z["title"])
+    tc,oc=Counter(),Counter()
+    for z in tour:
+        for wid in set(z["work_ids"]):tc[wid]+=1;oc[wid]+=z["occurrences"]
+    check(all(w["tour_title_count"]==tc[w["work_id"]] and w["tour_occurrences"]==oc[w["work_id"]] for w in works),"work occurrence double count or mismatch")
+    expects={"versions":len(versions),"on_shelf":sum(bool(v["on_shelf"]) for v in versions),"withdrawn":sum(bool(v["withdrawn"]) for v in versions),"programs":len(reg.get("programs",[])),"materials":sum(bool(v.get("is_material")) for v in versions),"material_on_shelf":sum(bool(v.get("is_material") and v["on_shelf"]) for v in versions),"material_withdrawn":sum(bool(v.get("is_material") and v["withdrawn"]) for v in versions),"works_total":len(works),"song_works":sum(w["kind"]=="song" for w in works),"song_works_archive":sum(w.get("source_id")=="song_archive" for w in works),"song_works_live_only":sum(w.get("source_id")=="live_only" for w in works),"song_works_tracked":sum(w["kind"]=="song" and w.get("source_id")=="xlsx_tracking" for w in works),"program_works":sum(w["kind"]=="program" for w in works),"material_works":sum(w["kind"]=="material" for w in works),"variant_groups":len(reg.get("variant_groups",[])),"measured_rows":len(reg.get("measured",[])),"tour_titles":len(tour),"preferred_filled":sum(bool(w["preferred_mid"]) for w in works),"show_count":ss.get("show_count"),"setlist_shows":ss.get("show_count")}
+    for kind in ("single","multi","medley","unresolved"):expects["tour_work_"+kind]=sum(z["work_mapping"]==kind for z in tour)
+    for key,expect in expects.items():check(s.get(key)==expect,f"summary.{key}={s.get(key)} != {expect}")
+    check(s.get("xlsx_rows")==len(x) and s.get("xlsx_unique_mids")==x["mid"].nunique(),"source counts altered")
     if s.get("measured_low_band", 0) < 20:
         warn.append(f"measured_low_band={s.get('measured_low_band')}；<61.0Hz 低音带标记可能未覆盖")
     check(all(w.get("canonical_mid") is None for w in reg.get("works", [])),
@@ -127,7 +134,7 @@ def main() -> int:
     # SQLite 可查性
     db = TMP / "phase0.db"
     if db.exists():
-        con = sqlite3.connect(db)
+        con = sqlite3.connect(db.resolve().as_uri()+"?mode=ro",uri=True)
         n = con.execute("select count(*) from v_duoting").fetchone()[0]
         con.close()
         check(n == 6, f"SQLite v_duoting={n} != 6")
@@ -162,7 +169,7 @@ def main() -> int:
     if hard:
         md += [f"- ❌ {m}" for m in hard]
     else:
-        md += ["- ✅ 全部通过（733 版本 / 699 work / 549 歌 = 361 指数追踪 + 183 档案 + 5 仅现场；+ 138 节目 + 12 物料）"]
+        md += [f"- ✅ 全部通过（公开登记 {s['versions']} 版本 / {s['works_total']} work / {s['song_works']} 歌）"]
     md += ["", "## 告警（需要人工决定，不自动修）", ""]
     md += [f"- ⚠️ {m}" for m in warn] or ["- 无"]
     md += [

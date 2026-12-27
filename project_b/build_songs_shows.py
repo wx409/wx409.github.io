@@ -94,7 +94,9 @@ def build_index():
                 "order": s.get("order"),
                 "note": s.get("note") or "",
             })
-    items = sorted(songs.values(), key=lambda x: (-x["count"], x["title"]))
+    for item in songs.values():
+        item["distinct_shows"] = len({r["date"] for r in item["shows"]})
+    items = sorted(songs.values(), key=lambda x: (-x["distinct_shows"], x["title"]))
     by_tour = collections.Counter()
     for r in sl.values():
         by_tour[str(r.get("tour") or "其他")] += 1
@@ -108,6 +110,7 @@ def build_index():
             by_tour.get("签唱会", 0), by_tour.get("其他", 0)),
         "show_count": len(sl),
         "song_count": len(items),
+        "distinct_pairs": sum(x["distinct_shows"] for x in items),
         "row_count": sum(x["count"] for x in items),
         "work_id_single": sum(1 for x in items if x["work_match"] == "single"),
         "work_id_multi": sum(1 for x in items if x["work_match"] == "multi"),
@@ -129,7 +132,7 @@ def build_html(doc):
             for x in s["shows"])
         rows.append(
             f'<tr><td class="n">{i}</td><td><strong>{esc(s["title"])}</strong></td>'
-            f'<td class="n">{s["count"]}</td>'
+            f'<td class="n">{s["distinct_shows"]}</td><td class="n">{s["count"]}</td>'
             f'<td class="src">{esc(shows)}</td></tr>')
     tour_rows = "\n".join(
         f'<tr><td>{esc(k)}</td><td class="n">{v}</td></tr>' for k, v in doc["by_tour"].items())
@@ -149,11 +152,11 @@ def build_html(doc):
         "mainEntity": [
             {"@type": "Question", "name": "王晰在演出现场唱得最多的歌是哪几首？",
              "acceptedAnswer": {"@type": "Answer", "text":
-                 f"按全站 {doc['show_count']} 场歌单统计，演唱场次最多的依次是：" +
-                 "、".join(f'《{s["title"]}》{s["count"]} 场' for s in top[:8]) + "。"}},
+                 f"按全站 {doc['show_count']} 场歌单统计，歌单出现的场次最多的依次是：" +
+                 "、".join(f'《{s["title"]}》{s["distinct_shows"]} 场' for s in top[:8]) + "。"}},
             {"@type": "Question", "name": "这份歌曲×场次索引覆盖多少场演出？",
              "acceptedAnswer": {"@type": "Answer", "text":
-                 "覆盖%s，共 %d 首歌曲、%d 条「歌曲×场次」记录。数据源为 data/setlists.json。"
+                 "覆盖%s，共 %d 首歌曲、%d 条曲目记录（含同场重复）。数据源为 data/setlists.json。"
                  % (doc["scope"], doc["song_count"], doc["row_count"])}},
             {"@type": "Question", "name": "某首歌具体在哪几场唱过，怎么看？",
              "acceptedAnswer": {"@type": "Answer", "text":
@@ -163,10 +166,10 @@ def build_html(doc):
     }, ensure_ascii=False, indent=2)
 
     body = f'''<h1>王晰演出歌单索引（{doc["song_count"]} 首 × {doc["show_count"]} 场）</h1>
-<p class="sub">每首歌在哪些场次唱过 —— 共 {doc["row_count"]} 条「歌曲×场次」记录 ｜ 数据源 data/setlists.json（逐条可回溯）</p>
+<p class="sub">每首歌在哪些场次唱过 —— 共 {doc["row_count"]} 条曲目记录（含同场重复） ｜ 数据源 data/setlists.json（逐条可回溯）</p>
 
-<div class="answer"><strong>一句话回答：</strong>按全站 {doc["show_count"]} 场歌单统计，演唱场次最多的依次是
-{esc("、".join("《" + s["title"] + "》" + str(s["count"]) + " 场" for s in top[:5]))}。
+<div class="answer"><strong>一句话回答：</strong>按全站 {doc["show_count"]} 场歌单统计，歌单出现的场次最多的依次是
+{esc("、".join("《" + s["title"] + "》" + str(s["distinct_shows"]) + " 场" for s in top[:5]))}。
 完整索引见下方表格。</div>
 
 <h2>一、巡次分布（{doc["show_count"]} 场）</h2>
@@ -176,12 +179,12 @@ def build_html(doc):
 <p class="src">{esc(doc["scope"])}。「签唱会」为专辑签唱活动，非巡演场次。<br>
 场次口径为本站合并口径（长表 + 补充场次）；线上大屏仅覆盖官宣窗口，故不含 2019-04-14 等早期场次。</p>
 
-<h2>二、歌曲 × 场次全表（按演唱场次数排序）</h2>
+<h2>二、歌曲 × 场次全表（按出现的场次数排序）</h2>
 <table>
-<tr><th>#</th><th>歌曲</th><th>场次数</th><th>场次（日期 城市/巡次）</th></tr>
+<tr><th>#</th><th>歌曲</th><th>场次数</th><th>曲目记录数</th><th>场次（日期 城市/巡次）</th></tr>
 {chr(10).join(rows)}
 </table>
-<p class="src">口径：一场演出同一首歌只计 1 次；「场次数」= 该曲在全站 {doc["show_count"]} 场歌单中出现的场次数。
+<p class="src">口径：同场同题名只计一场，重复条目逐次保留；「场次数」= 该曲在全站 {doc["show_count"]} 场歌单中出现的场次数。
 机读数据见 <a href="/data/songs_shows_index.json">data/songs_shows_index.json</a>。</p>
 '''
     return ("<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"UTF-8\">\n"

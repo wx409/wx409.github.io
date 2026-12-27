@@ -95,7 +95,7 @@ def main() -> int:
                 {
                     "name": "歌曲×场次索引规模",
                     "value": f"{ss_rows} 条记录 / {ss_songs} 首",
-                    "caliber": "同一场次同一首歌只计 1 次；保留同场多次演唱的独立记录、嘉宾与串烧等语义",
+                    "caliber": "同场同题名只计一场，曲目记录按出现次数保留，含嘉宾与串烧",
                     "date_range": ss_range,
                     "source": "data/songs_shows_index.json",
                     "evidence_level": "站内结构化索引 · 场次歌单派生",

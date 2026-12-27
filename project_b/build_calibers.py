@@ -390,18 +390,17 @@ def collect() -> list[dict]:
     try:
         _sa = _load("data/songs_attribution.json") or {}
         _ex = _load("data/songs_page_exclusions.json") or {}
-        _n_all = _sa.get("total") or 0
-        _n_ex = len(_ex.get("excluded") or [])
-        add("songs_page_visible", "歌曲页可见曲目数", _n_all - _n_ex,
-            "songs.html 只渲染「王晰独唱/合唱」；他人独唱（用户确认或归属表剔除）不渲染，数据层保留",
-            "data/songs_attribution.json + data/songs_page_exclusions.json",
-            f"数据层 {_n_all} 首，页面剔除 {_n_ex} 首（他人独唱）；待核 "
-            f"{( _sa.get('class_counts') or {}).get('待核', 0)} 首保留并标记")
+        _n_all = len(sm["songs"])
+        _n_ex = len(set(_ex["excluded"]) & set(sm["songs"]))
+        add("songs_page_visible", "歌曲页基础目录数", _n_all - _n_ex,
+            "按歌曲元数据键排除已列他人独唱，小酒馆补充条目另计",
+            "data/songs_meta.json + data/songs_page_exclusions.json",
+            f"数据层 {_n_all} 首，页面剔除 {_n_ex} 首（他人独唱）")
         add("songs_page_excluded", "歌曲页剔除曲目数", _n_ex,
             "判为他人独唱、不在 songs.html 渲染的曲目数",
             "data/songs_page_exclusions.json", "；".join((_ex.get("excluded") or [])[:6]))
     except Exception as e:
-        add("songs_page_visible", "歌曲页可见曲目数", None, "口径读取失败", str(e), "")
+        add("songs_page_visible", "歌曲页基础目录数", None, "口径读取失败", str(e), "")
 
     # 点歌 4 首「音源唯一」口径（2026-10-17 用户定）
     try:
@@ -513,7 +512,7 @@ def collect() -> list[dict]:
         add("songs_shows_rows", "歌曲×场次索引记录数", ss.get("row_count"),
             '全站 %s 场歌单展开：%s 首歌曲 × 场次' % (ss.get("show_count"), ss.get("song_count")),
             "data\\songs_shows_index.json",
-            "一场演出同一首歌只计 1 次；原「某歌在哪些演出唱过」289 条问答改形为此表")
+            "同场同题名只计一场，曲目记录按出现次数保留，含嘉宾与串烧；原「某歌在哪些演出唱过」289 条问答改形为此表")
         add("songs_shows_songs", "歌曲×场次索引·歌曲数", ss.get("song_count"),
             "同表口径：出现在已收录歌单中的不同歌曲数",
             "data\\songs_shows_index.json", "")
@@ -524,9 +523,9 @@ def collect() -> list[dict]:
     try:
         _sr = _load("data/graph/song_registry.json") or {}
         _ss = _sr.get("summary") or {}
-        add("song_work_versions", "歌曲版本数（mid）", _ss.get("versions"),
-            "xlsx 全表，一个 mid 一条（含 8 条已下架）", "data/graph/song_registry.json",
-            "**733**；不是 713/748/659；与 work 数、追踪链接数不可混用")
+        add("song_work_versions", "公开登记版本数（mid）", _ss.get("versions"),
+            "公开登记版本层：每个 mid 一条；平台监测源全量另计", "data/graph/song_registry.json",
+            "公开登记版本与歌曲作品数、平台追踪链接总数不可混用")
         add("song_on_shelf", "在架歌曲版本数", _ss.get("song_on_shelf"),
             "xlsx 状态=在用（不含节目/宣传物料）", "data/graph/song_registry.json",
             "**576**；与 on_shelf 总数 587 不同（587 含 11 条在架宣传物料）")
@@ -535,25 +534,25 @@ def collect() -> list[dict]:
             "**7**；另有 1 条已下架宣传物料，withdrawn 总数 8")
         add("song_works", "歌曲作品数（全集）", _ss.get("song_works"),
             "xlsx ∪ 巡演引用的 song_archive ∪ live_only", "data/graph/song_registry.json",
-            "**541**；= 361 指数追踪 + 176 巡演档案 + 4 仅现场；另有 138 节目 + 12 物料 = 691 work")
+            "作品、巡演档案、节目及物料分列，见歌曲登记汇总")
         add("song_works_tracked", "有指数追踪的歌曲作品数", _ss.get("song_works_tracked"),
             "song_registry source=xlsx_tracking", "data/graph/song_registry.json",
             "**361**；是全集的子集")
         add("song_works_archive", "巡演档案补入歌曲作品数", _ss.get("song_works_archive"),
             "song_archive 中巡演标题实际引用的作品", "data/graph/song_registry.json",
-            "**176**；不含笔记/占位符")
+            "不含笔记/占位符")
         add("song_works_live_only", "仅现场/无 mid 歌曲作品数", _ss.get("song_works_live_only"),
             "巡演标题无 xlsx/archive 记录，建 live_only work", "data/graph/song_registry.json",
             "**4**（3 首单曲 + 1 个串烧段）")
         add("archive_only_full", "song_archive 中 xlsx 之外的作品数", _ss.get("archive_only_full"),
             "song_archive 唯一名 − xlsx 歌曲 work", "data/graph/song_registry.json",
-            "**325**；其中 176 已并入")
+            "未入平台表的作品另计")
         add("archive_not_in_tour", "archive 有记录但未进巡演的作品数", _ss.get("archive_not_in_tour"),
             "song_archive 中未出现在任何歌单的作品", "data/graph/song_registry.json",
             "**149**；暂不展示")
-        add("material_count", "宣传物料数", _ss.get("materials"),
-            "xlsx 状态=宣传物料", "data/graph/song_registry.json",
-            "**12**；不计入歌曲版本/作品")
+        add("material_count", "公开登记宣传物料数", _ss.get("materials"),
+            "公开作品登记中的宣传物料类", "data/graph/song_registry.json",
+            "宣传物料不计入歌曲作品数")
         add("song_honored", "有荣誉标记的版本数", _ss.get("honors"),
             "xlsx 荣誉 非空", "data/graph/song_registry.json", "**69**")
         add("program_count", "声音节目数", _ss.get("programs"),
@@ -562,12 +561,12 @@ def collect() -> list[dict]:
         _ssi = _load("data/songs_shows_index.json") or {}
         add("song_tour_songs", "歌曲×场次索引·标题数", _ssi.get("song_count"),
             "全站有歌单场次的曲目标题数；含 2019-04-14 新增 3 首", "data/songs_shows_index.json",
-            "**295**；旧 292 已作废（2019-04-14 新增《至少还有你》《船歌》《野百合也有春天》）")
+            "题名按现行歌曲×场次索引去重")
         add("song_variant_groups", "同名多 mid 组", _ss.get("variant_groups"),
             "xlsx 基名对应 >1 mid 的组数", "data/graph/song_registry.json",
             "**161**（在架 159）；不是 52")
     except Exception as e:
-        add("song_work_versions", "歌曲版本数（mid）", None, str(e), "", "")
+        add("song_work_versions", "公开登记版本数（mid）", None, str(e), "", "")
 
     # 爵士 / Bossa Nova 曲目线（2026-09-14 独立成页）
     try:

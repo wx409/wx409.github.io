@@ -458,7 +458,7 @@ def _build_payload(src: Source, c: Checks, mode: str, commit: str | None, fixtur
             shows.append({
                 "id": f"{key}|{d}|{city}", "date": d, "city": city, "venue": s.get("venue") or "待补", "theme": s.get("theme") or "",
                 "type": kind, "song_count": len(songs), "opening": songs[0]["title"] if songs else "", "closing": songs[-1]["title"] if songs else "",
-                "note": city_notes.get((d, key, city), ""), "songs": songs, "links": uniq[:5],
+                "note": city_notes.get((d, key, city), ""), "songs": songs, "events": s.get("events", []), "links": uniq[:5],
             })
         last_note = shows[-1]["note"] or ""
         closing_words = ("收官", "终章", "闭幕")

@@ -411,6 +411,9 @@ def build(force: bool = False):
             if not t:
                 continue
             kb.ent("song:%s" % canon(t), "song", t)
+            if "2024-09-16" in sid and t=="月亮代表我的心" and "中场铁铁大合唱" in str(song.get("note")):
+                kb.rel("song:%s" % canon(t), "audience_chorus", sid, "中场观众合唱", "setlists.json")
+                continue
             kb.rel("song:%s" % canon(t), "performed_in", sid, "第%s首" % song.get("order", "?"), "setlists.json")
 
     # ---- 3) cities.json → 22城 show 事实（补 tour_num/live_url） ----
@@ -446,9 +449,9 @@ def build(force: bool = False):
     for name, m in load(DATA / "songs_meta.json", {}).get("songs", {}).items():
         kb.ent("song:%s" % canon(name), "song", name, {"album": m.get("album")})
         if m.get("show_count"):
-            kb.fact("song:%s" % canon(name), "performed_count", m["show_count"], "", "", "songs_meta.json", 0.8)
+            kb.fact("song:%s" % canon(name), ("setlist_count" if name=="月亮代表我的心" else "performed_count"), m["show_count"], "", "", "songs_meta.json", 0.8)
         if m.get("cities"):
-            kb.fact("song:%s" % canon(name), "performed_cities", "、".join(m["cities"]), "", "", "songs_meta.json", 0.8)
+            kb.fact("song:%s" % canon(name), ("setlist_cities" if name=="月亮代表我的心" else "performed_cities"), "、".join(m["cities"]), "", "", "songs_meta.json", 0.8)
         if m.get("album"):
             kb.rel("song:%s" % canon(name), "belongs_to_album", "album:%s" % m["album"], "", "songs_meta.json")
 

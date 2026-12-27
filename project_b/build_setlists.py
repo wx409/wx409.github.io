@@ -65,6 +65,8 @@ def load_supplement_notes() -> dict:
                     title = str(r[title_col]).strip() if pd.notna(r[title_col]) else ""
                     d = norm_date(r[date_col])
                     note = str(r[note_col]).strip() if note_col and pd.notna(r[note_col]) else ""
+                    if d == "2026-08-23" and Path(f).name == "六巡曲目表_补全版.xlsx":
+                        continue  # 演前框架，仅留作历史
                     if title and d:
                         key = (d, title)
                         if key not in notes and note:
@@ -77,6 +79,16 @@ def load_supplement_notes() -> dict:
 def main():
     # 1. 长表（唯一事实源）
     df = pd.read_excel(LONG_TABLE, sheet_name="合并长表")
+    events = {}
+    for _, row in df[df["曲目"].isna()].iterrows():
+        note = str(row["备注"])
+        if note in ("场次说明；中场休息15分钟（原序9后）","互动环节；生日快乐（原序18后、19前）","活动环节；生日特别环节（原序15后、17前）"):
+            inter = note.startswith("场次说明")
+            key = norm_date(row["日期"])
+            if key != ("2021-01-10" if inter else "2025-04-05" if note.startswith("活动环节") else "2026-08-23") or key in events:
+                raise ValueError("unexpected timeline event")
+            events[key] = [{"type":"break" if inter else "interaction","after_order":9 if inter else 15 if key=="2025-04-05" else 18,"label":note.split("；")[1].split("（")[0]}]
+    if len(events)!=3: raise ValueError("expected three verified timeline events")
     df = df[df["曲目"].notna() & (df["曲目"].astype(str).str.strip() != "")]
     print(f"长表曲目行: {len(df)}")
 
@@ -180,6 +192,10 @@ def main():
             out["setlists"] = {k: setlists[k] for k in sorted(setlists)}
     except Exception as e:
         print(f"  [override] confirmed_show_overrides 读取失败: {e}")
+    for day, timeline in events.items():
+        rec = setlists[day]
+        assert sum(s["order"]==timeline[0]["after_order"] for s in rec["songs"])==1
+        rec["events"] = timeline
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
 
     # 6. 统计

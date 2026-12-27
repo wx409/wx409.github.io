@@ -61,6 +61,9 @@ def render_tours(tours, manifest):
                     note_html='<span class="snote"> · '+note+'</span>' if note else ""
                     out.append(f'<li><span class="so">{esc(order)}</span><span><span class="sn">{esc(x["title"])}</span>'
                                f'{note_html}</span></li>')
+                    for e in s.get("events", []):
+                        if e["after_order"] == order:
+                            out.append(f'<li data-event="{esc(e["type"])}">{esc(e["label"])}（非曲目）</li>')
                 out.append("</ol></details>")
             else: out.append('<p class="ts-empty">歌单资料待补</p>')
             if source_links: out.append(f'<details class="career-source-detail"><summary>公开来源索引</summary><div class="ts-links">{source_links}</div></details>')
