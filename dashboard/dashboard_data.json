@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-27 20:32",
+  "timestamp": "2026-12-27 21:01",
   "total": 322705,
   "success": 59105,
   "complete_rate": 18.3,
@@ -163405,8 +163405,8 @@
       "重庆野玫瑰"
     ],
     "values": [
-      161.3,
-      118.4,
+      160.5,
+      118.1,
       112.9
     ],
     "spring": [
@@ -171344,9 +171344,9 @@
     }
   ],
   "daily_listen_overview": {
-    "active_count": 6,
+    "active_count": 7,
     "total_tracked": 726,
-    "concentration_top3": 85.2,
+    "concentration_top3": 80.3,
     "as_of": "2026-12-27",
     "too_small": true,
     "sample_tier": "small",
@@ -171356,54 +171356,62 @@
     {
       "rank": 1,
       "song": "黎明前的黑暗",
-      "share_pct": 65.5,
-      "raw": 487.0,
-      "trend_pct": 56.6,
+      "share_pct": 62.9,
+      "raw": 475.0,
+      "trend_pct": 52.7,
       "trend_label": "up"
     },
     {
       "rank": 2,
       "song": "一生中最爱",
-      "share_pct": 12.0,
-      "raw": 89.0,
-      "trend_pct": 178.1,
+      "share_pct": 11.0,
+      "raw": 83.0,
+      "trend_pct": 159.4,
       "trend_label": "up"
     },
     {
       "rank": 3,
       "song": "月弯弯",
-      "share_pct": 7.8,
-      "raw": 58.0,
-      "trend_pct": 56.8,
+      "share_pct": 6.4,
+      "raw": 48.0,
+      "trend_pct": 29.7,
       "trend_label": "up"
     },
     {
       "rank": 4,
       "song": "山楂树",
-      "share_pct": 6.5,
-      "raw": 48.0,
-      "trend_pct": 84.6,
+      "share_pct": 6.0,
+      "raw": 45.0,
+      "trend_pct": 73.1,
       "trend_label": "up"
     },
     {
       "rank": 5,
-      "song": "哭砂",
-      "share_pct": 4.7,
-      "raw": 35.0,
-      "trend_pct": 6.1,
+      "song": "亲密爱人",
+      "share_pct": 4.9,
+      "raw": 37.0,
+      "trend_pct": 131.2,
       "trend_label": "up"
     },
     {
       "rank": 6,
-      "song": "亲密爱人",
-      "share_pct": 3.6,
-      "raw": 27.0,
-      "trend_pct": 68.8,
+      "song": "哭砂",
+      "share_pct": 4.5,
+      "raw": 34.0,
+      "trend_pct": 3.0,
+      "trend_label": "flat"
+    },
+    {
+      "rank": 7,
+      "song": "在路上",
+      "share_pct": 4.4,
+      "raw": 33.0,
+      "trend_pct": 26.9,
       "trend_label": "up"
     }
   ],
   "daily_new_today": [],
-  "last_update": "2026-12-27 20:32",
+  "last_update": "2026-12-27 21:01",
   "today_batches": 1392,
   "daily_new_records": 0,
   "recent_7days": [
@@ -171465,13 +171473,13 @@
       "pct": 0.0
     },
     "excel_files": {
-      "total": 5535,
-      "success": 5535,
+      "total": 5536,
+      "success": 5536,
       "failed": []
     },
     "link_registry": 10754,
     "intraday_merged": {
-      "before": 2427303,
+      "before": 2427903,
       "after": 333694
     },
     "index_calibration": {
@@ -171804,7 +171812,7 @@
     ]
   },
   "analysis": {
-    "generated_at": "2026-12-27 20:32",
+    "generated_at": "2026-12-27 21:01",
     "overview": "共 99 场活动 / 3180 个歌曲观测，正涨幅 1300（41%），显著带动≥20% 占 13%，平均 -0.7%、中位 -3.5%。",
     "morph_best": "晚会（平均 +13.0%）",
     "morph_worst": "签唱会（平均 -17.5%）",
