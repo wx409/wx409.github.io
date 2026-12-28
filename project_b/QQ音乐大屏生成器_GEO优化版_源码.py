@@ -415,12 +415,13 @@ def read_links(excel_path):
     return links
 
 # ==================== 文件名生成 ====================
-def get_output_filename(mode, run_time_str, batch_started_at=None):
+def get_output_filename(mode, run_time_str, batch_started_at=None, *, peak_only=False):
     # 跨午夜结束仍用批次开始日期。
     now = batch_started_at or datetime.now()
     date_str = now.strftime("%Y.%m.%d")
     if mode == "quick":
-        return f"{date_str}_{now.strftime('%H%M')}_quick.xlsx"
+        marker = "_peak" if peak_only and now.strftime("%H:%M") in MORNING_PEAK_SLOTS else ""
+        return f"{date_str}_{now.strftime('%H%M')}{marker}_quick.xlsx"
     else:
         if run_time_str == "23:55":
             return f"{date_str}.xlsx"
@@ -7194,19 +7195,25 @@ def rebuild_dashboard():
 # ============================================================
 # 第四部分：主采集流程 + 定时调度
 # ============================================================
-PEAK_ONLY_SLOTS = frozenset((
+MORNING_PEAK_SLOTS = frozenset(("08:05", "08:15", "08:25"))
+PEAK_ONLY_SLOTS = MORNING_PEAK_SLOTS | frozenset((
     "11:49", "11:59", "12:18", "13:09",
     "18:05", "18:15", "18:25", "18:39", "18:45", "18:55",
 ))
 
 
 def is_peak_file(filename):
-    m = re.fullmatch(r"\d{4}\.\d{2}\.\d{2}_(\d{2})(\d{2})_quick(?:_\d+)?\.xlsx", filename)
-    return bool(m and f"{m[1]}:{m[2]}" in PEAK_ONLY_SLOTS)
+    m = re.fullmatch(r"\d{4}\.\d{2}\.\d{2}_(\d{2})(\d{2})(_peak)?_quick(?:_\d+)?\.xlsx", filename)
+    if not m:
+        return False
+    slot = f"{m[1]}:{m[2]}"
+    # Old dawn archives stay ordinary; marker is required for new dawn batches.
+    return bool(m[3]) if slot in MORNING_PEAK_SLOTS else not m[3] and slot in PEAK_ONLY_SLOTS
 
 
 def main(mode="full", run_time_str="", batch_started_at=None, *, scheduled=False):
-    peak_only = scheduled and mode == "quick" and run_time_str in PEAK_ONLY_SLOTS
+    slot = run_time_str.zfill(5) if re.fullmatch(r"\d{1,2}:\d{2}", run_time_str) else run_time_str
+    peak_only = scheduled and mode == "quick" and slot in PEAK_ONLY_SLOTS
     batch_started_at = batch_started_at or datetime.now()
     if not HAS_DRISSION:
         logger.error("未安装 DrissionPage，无法执行浏览器监测。请运行: pip install DrissionPage")
@@ -7271,7 +7278,7 @@ def main(mode="full", run_time_str="", batch_started_at=None, *, scheduled=False
     col_order = [c for c in col_order if c in df_out.columns]
     df_out = df_out[col_order]
 
-    out_name = get_output_filename(mode, run_time_str, batch_started_at)
+    out_name = get_output_filename(mode, run_time_str, batch_started_at, peak_only=peak_only)
 
     # 归档路由：23:55 终批同时写入 download 与增补数据库；其余批次写入 指数vs
     if mode == "full" and run_time_str == "23:55":

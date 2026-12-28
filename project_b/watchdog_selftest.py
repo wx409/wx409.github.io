@@ -41,6 +41,10 @@ def test_schedule():
 def test_file_minutes():
     cases = {
         "2026.09.09_1921_quick.xlsx": 19 * 60 + 21,
+        "2026.12.29_0805_peak_quick.xlsx": 8 * 60 + 5,
+        "2026.12.29_0815_peak_quick_1.xlsx": 8 * 60 + 15,
+        "2026.12.29_0825_quick.xlsx": 8 * 60 + 25,
+        "2026.12.29_0805_peak_quick_bad.xlsx": None,
         "2026.09.09_2315.xlsx": 23 * 60 + 15,
         "2026.09.08.xlsx": None,
         "2026.09.09_1921_2.xlsx": 19 * 60 + 21,
@@ -54,6 +58,21 @@ def test_file_minutes():
             ok = False
     check("文件名时刻解析", ok, "；".join(detail))
 
+
+def test_peak_outputs():
+    old = w.QUICK_DIR,w.ADDON_DIR,w.DOWNLOAD_DIR
+    try:
+        with tempfile.TemporaryDirectory() as t:
+            w.QUICK_DIR=Path(t)
+            w.ADDON_DIR=Path(t)/"addon"
+            w.DOWNLOAD_DIR=Path(t)/"download"
+            for n in ("2026.12.29_0805_peak_quick.xlsx","2026.12.29_0815_peak_quick_1.xlsx","2026.12.29_0825_quick.xlsx","2026.12.29_2315.xlsx"):
+                (Path(t)/n).touch()
+            f=w.collect_day_outputs(dt.date(2026,12,29))
+            got={(r["min"],r["mode"]) for r in f}
+            check("晨峰值 marker、重试和普通同刻归档兼容",got=={(485,"quick"),(495,"quick"),(505,"quick"),(1395,"full")})
+    finally:
+        w.QUICK_DIR,w.ADDON_DIR,w.DOWNLOAD_DIR=old
 
 def test_matching():
     # 构造：8:05 无产出、8:15 与 8:25 各有产出（模拟"某批被跳过"的真实情形）
@@ -308,6 +327,7 @@ if __name__ == "__main__":
     print("[1] 调度表与文件名解析")
     test_schedule()
     test_file_minutes()
+    test_peak_outputs()
     print("[2] 批次匹配")
     test_matching()
     print("[3] 自愈分支")

@@ -174,7 +174,7 @@ def _mins(t_str: str) -> int:
 
 def _file_minutes(p: Path) -> int | None:
     """从文件名尾部 _HHMM[_c][_quick].xlsx 解析运行时刻（分钟）。"""
-    m = re.search(r"_(\d{4})(?:_\d+)?(?:_quick)?\.xlsx$", p.name)
+    m = re.search(r"_(\d{4})(?:_peak)?(?:_\d+)?(?:_quick(?:_\d+)?)?\.xlsx$", p.name)
     if not m:
         return None
     hhmm = int(m.group(1))
@@ -191,7 +191,7 @@ def collect_day_outputs(day: dt.date) -> list[dict]:
             if mins is None:
                 continue
             out.append({"path": p, "min": mins,
-                        "mode": "quick" if p.name.endswith("_quick.xlsx") else "full"})
+                        "mode": "quick" if re.search(r"_quick(?:_\d+)?\.xlsx$", p.name) else "full"})
     for d in (ADDON_DIR, DOWNLOAD_DIR):  # 23:55 日档案（无时刻后缀，视为 23:55）
         p = d / (stamp + ".xlsx")
         if p.exists():
