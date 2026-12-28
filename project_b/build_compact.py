@@ -1497,6 +1497,20 @@ def _history_early_artist_evidence(press):
     return ('<h3>早期专业评价</h3>\n<p>' + esc(x["related_conclusion"]) + '</p>\n<p class="src">' + esc(x["note"]) + ' <a href="' + esc(x["url"]) + '" rel="noopener nofollow" target="_blank">新浪娱乐 2011-09-14 报道</a></p>')
 
 
+def _history_education_html(registry):
+    rows = [r for r in registry.get("facts", []) if r.get("id") == "education"]
+    if len(rows) != 1:
+        return ""
+    r = rows[0]
+    sources = r.get("source_links")
+    if not isinstance(sources, list) or len(sources) != 2 or not r.get("value"):
+        return ""
+    if any(not isinstance(x, dict) or not x.get("label") or not str(x.get("url", "")).startswith("https://www.sycm.edu.cn/") for x in sources):
+        return ""
+    links = "；".join(f'<a href="{esc(x["url"])}" rel="noopener nofollow" target="_blank">{esc(x["label"])}</a>' for x in sources)
+    return '<h3 id="education-evidence">求学履历：院校公开材料</h3>\n<p>' + esc(r["value"]) + '</p>\n<p class="src">来源（同机构同文）：' + links + '</p>'
+
+
 def build_history():
     items = TIMELINE if isinstance(TIMELINE, list) else (TIMELINE.get("items") or [])
     rows = "\n".join(
@@ -1582,6 +1596,7 @@ def build_history():
 <h2>二、荣誉与社会身份</h2>
 <p class="sub">{honors_note}</p>
 {honors_table}
+{_history_education_html(jload("data/facts_registry.json", {}))}
 
 <h2>三、语录</h2>
 {qblock}
