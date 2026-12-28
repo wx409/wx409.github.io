@@ -324,6 +324,42 @@ def resolve_activity_pr_sources(pr, activity, *, historical_baseline=False):
     return resolved
 
 
+def resolve_timeline_pr_sources(pr, timeline, *, historical_baseline=False):
+    """Current timeline references must resolve by reviewed stable ID AND exact event identity."""
+    if not isinstance(timeline, list):
+        raise BuildError("PR timeline rows malformed")
+    historic_without_ids = historical_baseline and not any(row.get("kb_event_id") for row in timeline)
+    resolved = []
+    for item in pr.get("sources", []):
+        if item.get("data_url") != "https://wx409.github.io/data/timeline.json":
+            continue
+        sel = item.get("timeline_selector")
+        if not isinstance(sel, dict) or not {"kb_event_id", "date", "title"} <= set(sel) or set(sel) - {"kb_event_id", "date", "title", "historical_title"} or not all(isinstance(v, str) and v.strip() for v in sel.values()):
+            raise BuildError(f"PR timeline source lacks complete reviewed identity: {item.get('id')}")
+        if historic_without_ids:
+            matches = [i for i, row in enumerate(timeline) if row.get("date") == sel["date"] and row.get("title") == sel.get("historical_title", sel["title"])]
+            if not matches and item.get("id") == "time-junwenhui" and sel["kb_event_id"] == "event:t059" and sel["date"] == "2014":
+                # This award was not yet registered in the pinned historical fixture. Never point to an unrelated row.
+                item["pointer"] = None
+                item["pointer_status"] = "unavailable_in_pinned_historical_timeline"
+                resolved.append(item.get("id"))
+                continue
+        else:
+            ids = [i for i, row in enumerate(timeline) if row.get("kb_event_id") == sel["kb_event_id"]]
+            if len(ids) != 1:
+                raise BuildError(f"PR timeline stable ID missing or duplicate: {item.get('id')} ({len(ids)})")
+            matches = [i for i in ids if all(timeline[i].get(k) == sel[k] for k in ("date", "title"))]
+        if len(matches) != 1:
+            raise BuildError(f"PR timeline identity must resolve uniquely: {item.get('id')} ({len(matches)})")
+        pointer = f"/{matches[0]}"
+        if item.get("pointer") != pointer:
+            if not historical_baseline:
+                raise BuildError(f"PR timeline pointer no longer matches reviewed identity: {item.get('id')}; expected {pointer}")
+            item["pointer"] = pointer
+        resolved.append(item.get("id"))
+    return resolved
+
+
 def _build_payload(src: Source, c: Checks, mode: str, commit: str | None, fixture_dir: Path | None, tour_xlsx: Path, activity_xlsx: Path, out_root: Path) -> dict:
     # ---------------- reviewed public music topics (optional in historical baseline, required in production) ----------------
     topics_public = None
@@ -347,6 +383,8 @@ def _build_payload(src: Source, c: Checks, mode: str, commit: str | None, fixtur
     before_pr = json.dumps(pr, ensure_ascii=False, separators=(",", ":"))
     resolved_activity_ids = resolve_activity_pr_sources(pr, src.json("data/activity_master.json"), historical_baseline=(mode == "baseline"))
     c.add("PR activity citation identities reviewed and unique", len(resolved_activity_ids) == len(set(resolved_activity_ids)), resolved_activity_ids)
+    resolved_timeline_ids = resolve_timeline_pr_sources(pr, src.json("data/timeline.json"), historical_baseline=(mode == "baseline"))
+    c.add("PR timeline citation identities reviewed and unique", len(resolved_timeline_ids) == len(set(resolved_timeline_ids)), resolved_timeline_ids)
     if json.dumps(pr, ensure_ascii=False, separators=(",", ":")) != before_pr:
         pr_raw = (json.dumps(pr, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
     c.add("PR schema 1.0.0", pr.get("schema_version") == "1.0.0", pr.get("schema_version"))
