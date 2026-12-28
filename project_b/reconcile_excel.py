@@ -39,6 +39,7 @@ def parse(path: Path):
 
 def main():
     from openpyxl import load_workbook
+    from material_archive_roles import reviewed_archive_cells
     xlsx = ROOT / "data" / "最优音频清单.xlsx"
     wb = load_workbook(xlsx)
     ws = wb["最优音频"]
@@ -54,6 +55,9 @@ def main():
         if Path(tp).exists():
             have[tp] = row[0].row
         else:
+            # Preserve reviewed association and historical path even if media is temporarily absent.
+            if reviewed_archive_cells(tuple(c.value for c in row),idx):
+                continue
             stale.append(row[0].row)
     for r in sorted(stale, reverse=True):
         ws.delete_rows(r)

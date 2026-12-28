@@ -27,7 +27,6 @@
 | [BV1oS4y1F7Vz](https://www.bilibili.com/video/BV1oS4y1F7Vz?p=1) | 1 | 一巡 20190607 杭州 | [B站-After18丨Elvis王晰]yourman.flac | A(B站分P 107kbps) | 在用 |
 | [BV1yr4y1r7wN](https://www.bilibili.com/video/BV1yr4y1r7wN?p=11) | 11 | 一巡 20190607 杭州 | [B站-After18丨Elvis王晰]《云一定知道》Remix《如果云知道》. | A(B站分P 132kbps) | 在用 |
 | [BV1cE411f7Gs](https://www.bilibili.com/video/BV1cE411f7Gs?p=1) | 1 | 一巡 20190607 杭州 | [B站-After18丨Elvis王晰]一生守候Jazz.flac | A(B站分P 106kbps) | 在用 |
-| [BV1Q4411n78r](https://www.bilibili.com/video/BV1Q4411n78r?p=1) | 1 | 一巡 20190607 杭州 | [B站-雪兰沙漏]20190602 王晰《生日歌》+《两只老虎》乐华十周年家族演 | A(B站分P 50kbps) | 在用 |
 | [BV1wJ411L74m](https://www.bilibili.com/video/BV1wJ411L74m?p=1) | 1 | 一巡 20190607 杭州 | [B站-DanyLesinad]00005 贝加尔湖畔.flac | A(B站分P 167kbps) | 在用 |
 | [BV1Z441167Y9](https://www.bilibili.com/video/BV1Z441167Y9?p=1) | 1 | 一巡 20190607 杭州 | [B站-与子同醉]【王晰】《亲爱的中国，我的爱》【声动春城】20190825.f | A(B站分P 226kbps) | 在用 |
 | [BV1W4411N7nV](https://www.bilibili.com/video/BV1W4411N7nV?p=1) | 1 | 一巡 20190607 杭州 | [B站-账号已注销]0607杭州 花样年华 节选.flac | A(B站分P 159kbps) | 在用 |
@@ -622,6 +621,7 @@
 | [BV1YjYLzYEnC](https://www.bilibili.com/video/BV1YjYLzYEnC) |  | 签唱会 20250501 上海 | [B站-一只小陆____]【王晰】《在路上》4K字幕 _ 比赛顺利，莫斯科见 _ | A(B站 120kbps) | 在用 |
 | [BV1ti7a6SEjg](https://www.bilibili.com/video/BV1ti7a6SEjg) |  | 签唱会 20250501 上海 | [B站-一只小陆____]【王晰】《无尽的夜里》4K字幕 _ 《不说》签唱会 2 | A(B站 115kbps) | 在用 |
 | https://m.weibo.cn/detail/4361076181176188 |  | 非巡演 20190414 北京 | [微博-王晰歌友会]生日会_看完VCR后talk.flac | B(微博直拍) | 在用 |
+| [BV1Q4411n78r](https://www.bilibili.com/video/BV1Q4411n78r?p=1)（2019-06-02澳门乐华十周年家族演唱会；2019-06-03上传。原杭州目录仅为历史归档位置，不作6月7日杭州巡演独立证据。） | 1 | 非巡演 20190602 澳门 | [B站-雪兰沙漏]20190602 王晰《生日歌》+《两只老虎》乐华十周年家族演 | A(B站分P 50kbps) | 在用 |
 | https://mp.weixin.qq.com/s/bttNpDTOQ6A2bf8 |  | 非巡演 20250916 莫斯科 | [B站-up3]王晰老师在俄罗斯格涅辛音乐学院座谈的现场清唱民歌大放送纯享版20 | B(现场/微博直拍) | 在用 |
 
 ## 二、拉黑（混剪/跨场，禁止再入库）

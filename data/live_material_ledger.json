@@ -11,9 +11,10 @@
   "gap_songs": 58,
   "coverage_pct": 198.5,
   "status": {
-   "已完成": 606,
+   "已完成": 605,
    "候选": 8320,
-   "跳过-串烧需人工切分": 53
+   "跳过-串烧需人工切分": 53,
+   "误关联（留档）": 1
   }
  },
  "gap_songs": [
@@ -90682,20 +90683,22 @@
    "bv": "BV1wvJP6eE5M",
    "title": "王晰【情网】轻易就被你困在网中央【4k字幕】王晰回个人巡回音乐会重庆站20260613",
    "song": "你",
-   "tour": "六巡",
-   "city": "重庆",
-   "date": "2026-06-13",
+   "tour": "",
+   "city": "",
+   "date": "2026-06-14",
    "kind": "4K字幕",
    "fetched_at": "2026-06-14",
-   "audio": true,
-   "separated": true,
-   "has_f0": true,
-   "metrics": [
-    "低音",
-    "跨度"
-   ],
-   "grade": "实测",
-   "status": "已完成"
+   "audio": null,
+   "separated": false,
+   "has_f0": false,
+   "metrics": [],
+   "grade": "不作此曲证据",
+   "status": "误关联（留档）",
+   "association_status": "erroneous_candidate_song_match",
+   "eligible_as_performance_evidence": false,
+   "verified_song": "情网",
+   "date_role": "publication_date",
+   "association_note": "该检索名不对应本条素材的独立歌曲记录，不作《你》的演出或测量证据。对应已登记曲目为《情网》。"
   },
   {
    "bv": "BV1qt411e7Jb",
@@ -105013,17 +105016,26 @@
    "bv": "BV1Q4411n78r",
    "title": "20190602 王晰《生日歌》+《两只老虎》乐华十周年家族演唱会",
    "song": "两只老虎",
-   "tour": "",
-   "city": "",
-   "date": "2019-06-03",
+   "tour": "其他演出",
+   "city": "澳门",
+   "date": "2019-06-02",
    "kind": "其他",
-   "fetched_at": "2019-06-03",
+   "fetched_at": null,
    "audio": false,
    "separated": false,
    "has_f0": false,
    "metrics": [],
    "grade": "需人耳",
-   "status": "候选"
+   "status": "候选",
+   "date_role": "reviewed_performance_date",
+   "publication_date": "2019-06-03",
+   "archive_date": null,
+   "legacy_fetched_at": "2019-06-03",
+   "date_evidence_urls": [
+    "https://k.sina.cn/article_1985593262_7659bfae01900jdc8.html",
+    "https://yule.360.com/detail/526858"
+   ],
+   "identity_review_scope": "素材归场；非声学或完整演唱复核"
   },
   {
    "bv": "BV1Vb411h7bK",

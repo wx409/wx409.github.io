@@ -21,7 +21,9 @@ def load_roles(path):
 
 def resolve_live_role(row,pool,source,stage,roles):
     matches=[r for r in roles["records"] if r["bv"]==row.get("bv")]
-    if not matches:return row
+    if not matches:
+        from material_archive_roles import project_live
+        return project_live(row,pool,source,stage)
     if len(matches)!=1:raise ValueError("ambiguous reviewed BV")
     r=matches[0]
     if not (row.get("song")==r["song"] and row.get("title")==r["title"] and
@@ -45,14 +47,18 @@ def annotate_bili_version(row,roles):
 
 def date_cell_html(row):
     value=html.escape(row["date"])
+    if row.get("date_role")=="reviewed_performance_date":
+        return value + '<br><small>上传 '+html.escape(row['publication_date'])+'；归档日未核</small>'
     if row.get("date_role")=="performance_date":
         value += '<br><small>上传 '+html.escape(row["publication_date"])+'；原件归档 '+html.escape(row["fetched_at"])+'；仅素材归场，非声学复核</small>'
     return value
 
 def role_markdown(rows):
     a=[r for r in rows if r.get("date_role")=="performance_date"]
-    if not a:return []
-    return ["","## 已核素材日期角色（非声学复核）",""]+[f"- [{r['bv']}](https://www.bilibili.com/video/{r['bv']})：{r['song']}，{r['city']}演出 {r['date']}；上传 {r['publication_date']}；原件归档 {r['fetched_at']}。" for r in a]
+    b=[r for r in rows if r.get("date_role")=="reviewed_performance_date"]
+    extra=["","## 已核演出归场（上传及原件归档分开）",""]+[f"- [{r['bv']}](https://www.bilibili.com/video/{r['bv']})：{r['song']}，{r['city']}演出 {r['date']}；上传 {r['publication_date']}；原件归档日待核。" for r in b] if b else []
+    if not a:return extra
+    return extra + ["","## 已核素材日期角色（非声学复核）",""]+[f"- [{r['bv']}](https://www.bilibili.com/video/{r['bv']})：{r['song']}，{r['city']}演出 {r['date']}；上传 {r['publication_date']}；原件归档 {r['fetched_at']}。" for r in a]
 
 def conflict_markdown(rows):
     a=[r for r in rows if r.get("来源版本状态")=="来源版本待核"]

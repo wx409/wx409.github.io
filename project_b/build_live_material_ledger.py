@@ -62,6 +62,7 @@ def main() -> int:
     led = load(LEDGER, {}) or {}
     stage = load(STAGE, {}) or {}
     from material_date_roles import load_roles, resolve_live_role, date_cell_html, role_markdown
+    from material_identity_roles import project_ledger
     roles = load_roles(D / "material_source_date_roles.json")
     rows_out = stage.get("rows") or []
 
@@ -106,7 +107,7 @@ def main() -> int:
                 "grade": ("实测" if st else "待复核" if l else "需人耳"),
                 "status": status,
             }
-            rows.append(resolve_live_role(row_out, it, l, st, roles))
+            rows.append(project_ledger(resolve_live_role(row_out, it, l, st, roles), it, l, st))
 
     # 覆盖：候选按 (song) 计；已处理按 stage 行的 (song) 计
     cand_songs = {r["song"] for r in rows if r["song"]}
@@ -171,17 +172,19 @@ def main() -> int:
          "<p><label>巡次 <input id=\"f-tour\" placeholder=\"如 三巡\" size=\"8\"></label> "
          "<label>曲目 <input id=\"f-song\" placeholder=\"曲名\" size=\"10\"></label> "
          "<label>状态 <select id=\"f-status\"><option value=\"\">全部</option>"
-         "<option>已完成</option><option>跳过-串烧需人工切分</option><option>候选</option></select></label></p>",
+         "<option>已完成</option><option>跳过-串烧需人工切分</option><option>候选</option><option>误关联（留档）</option></select></label></p>",
          "<table id=\"tbl\"><thead><tr><th>BV</th><th>曲目</th><th>巡次</th><th>城市</th><th>日期</th>"
          "<th>来源类型</th><th>指标</th><th>等级</th><th>状态</th></tr></thead><tbody>"]
     shown = ([r for r in rows if r["status"] != "候选"]
              + [r for r in rows if r["status"] == "候选"][:800])
+    # Explicit reviewed role remains visible even beyond ordinary candidate cap.
+    shown += [r for r in rows if r.get("date_role") == "reviewed_performance_date" and r not in shown]
     for r in shown:
         c = color.get(r["status"], "#666")
         H.append(f"<tr data-tour=\"{html.escape(r['tour'])}\" data-song=\"{html.escape(r['song'])}\" "
                  f"data-status=\"{html.escape(r['status'])}\"><td>{html.escape(r['bv'])}</td>"
                  f"<td>{html.escape(r['song'])}</td><td>{html.escape(r['tour'])}</td>"
-                 f"<td>{html.escape(r['city'])}</td><td>{date_cell_html(r)}</td>"
+                 f"<td>{html.escape(r['city'])}</td><td>{date_cell_html(r)}{('（上传）' if r.get('date_role') == 'publication_date' else '')}</td>"
                  f"<td>{html.escape(r['kind'])}</td><td>{html.escape('/'.join(r['metrics']) or '—')}</td>"
                  f"<td>{html.escape(r['grade'])}</td>"
                  f"<td><span class=\"b\" style=\"background:{c}\">{html.escape(r['status'])}</span></td></tr>")

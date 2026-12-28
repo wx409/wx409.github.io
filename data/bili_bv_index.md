@@ -30,7 +30,6 @@
 | [BV1oS4y1F7Vz](https://www.bilibili.com/video/BV1oS4y1F7Vz) | 一巡 | 20190607 | 杭州 | A(B站分P 107kbps) | After18丨Elvis王晰 | 未下载 |
 | [BV1yr4y1r7wN](https://www.bilibili.com/video/BV1yr4y1r7wN) | 一巡 | 20190607 | 杭州 | A(B站分P 132kbps) | After18丨Elvis王晰 | 未下载 |
 | [BV1cE411f7Gs](https://www.bilibili.com/video/BV1cE411f7Gs) | 一巡 | 20190607 | 杭州 | A(B站分P 106kbps) | After18丨Elvis王晰 | 未下载 |
-| [BV1Q4411n78r](https://www.bilibili.com/video/BV1Q4411n78r) | 一巡 | 20190607 | 杭州 | A(B站分P 50kbps) | 雪兰沙漏 | 未下载 |
 | [BV1wJ411L74m](https://www.bilibili.com/video/BV1wJ411L74m) | 一巡 | 20190607 | 杭州 | A(B站分P 167kbps) | DanyLesinad | 未下载 |
 | [BV1Z441167Y9](https://www.bilibili.com/video/BV1Z441167Y9) | 一巡 | 20190607 | 杭州 | A(B站分P 226kbps) | 与子同醉 | 未下载 |
 | [BV1W4411N7nV](https://www.bilibili.com/video/BV1W4411N7nV) | 一巡 | 20190607 | 杭州 | A(B站分P 159kbps) | 账号已注销 | 未下载 |
@@ -715,6 +714,7 @@
 | [BV1fiVHz5EYM](https://www.bilibili.com/video/BV1fiVHz5EYM) | 签唱会 | 20250501 | 上海 | A(B站 112kbps) | 一只小陆____ | 未下载 |
 | [BV1YjYLzYEnC](https://www.bilibili.com/video/BV1YjYLzYEnC) | 签唱会 | 20250501 | 上海 | A(B站 120kbps) | 一只小陆____ | 未下载 |
 | [BV1ti7a6SEjg](https://www.bilibili.com/video/BV1ti7a6SEjg) | 签唱会 | 20250501 | 上海 | A(B站 115kbps) | 一只小陆____ | 未下载 |
+| [BV1Q4411n78r](https://www.bilibili.com/video/BV1Q4411n78r)（2019-06-02澳门乐华十周年家族演唱会；2019-06-03上传。原杭州目录仅为历史归档位置，不作6月7日杭州巡演独立证据。） | 非巡演 | 20190602 | 澳门 | A(B站分P 50kbps) | 雪兰沙漏 | 未下载 |
 
 ## 来源版本待核（不影响演出歌单）
 

@@ -165,6 +165,9 @@ def main():
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--no-copy", action="store_true", help="只出 Excel，不复制")
     args = ap.parse_args()
+    from material_archive_roles import contains_reviewed_archive
+    if not args.dry_run and contains_reviewed_archive(XLSX):
+        raise RuntimeError("现有清单含已核来源登记，不可整表重建；请使用独立候选或增量维护。--dry-run仍可查看计划。")
 
     shows = scan()
     plan, total_mb = [], 0.0

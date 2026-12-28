@@ -59,7 +59,7 @@ def private_markdown(runs):
         lines += ["## %s %s" % (r["date"], r["time"]), ""]
         lines.append("- 候选 %s 条；本次处理 **%s** 条" % (r["candidates"] if r["candidates"] is not None else "—", r["processed"]))
         if r["songs"]:
-            lines.append("- 曲目：" + "、".join("《%s》" % x["song"] for x in r["songs"]))
+            lines.append("- 曲目：" + "、".join(("《%s》（误关联留档，不作此曲证据）" if (x.get("song"),x.get("bv")) == ("你","BV1wvJP6eE5M") else "《%s》") % x["song"] for x in r["songs"]))
         if r["materials"] is not None:
             lines.append("- 现场层累计：**%d** 条素材" % r["materials"])
         if r["lowest"]:
@@ -71,6 +71,8 @@ def private_markdown(runs):
 
 def public_payload(runs, generated_at):
     doc = mark_nightly({"generated_at": generated_at, "runs": runs[-30:][::-1]})
+    from material_identity_roles import annotate_nightly
+    doc = annotate_nightly(doc)
     verify_nightly(doc)
     return doc
 

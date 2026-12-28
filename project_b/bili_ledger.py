@@ -24,6 +24,7 @@ LEADS = DATA / "用户线索.json"
 
 def main():
     from openpyxl import load_workbook
+    from material_archive_roles import project_index, index_note
     wb = load_workbook(XLSX)
     ws = wb["最优音频"]
     cols = [c.value for c in ws[1]]
@@ -48,6 +49,7 @@ def main():
                      "级别": r[idx["级别"]], "文件": r[idx["文件名"]],
                      "路径": r[idx["目标路径"]], "备注": (r[idx["备注"]] if "备注" in idx else "")})
 
+    rows = [project_index(x) for x in rows]
     black = []
     bl = DATA / "ingest_blacklist.json"
     if bl.exists():
@@ -64,7 +66,7 @@ def main():
     for x in sorted(rows, key=lambda y: (str(y["巡次"]), str(y["日期"]))):
         status = "已归档" if "已归档" in str(x["备注"] or "") else ("待核" if "待核" in str(x["备注"] or "") else "在用")
         link = f"[{x['BV']}](https://www.bilibili.com/video/{x['BV']}{'?p=' + x['page'] if x['page'] else ''})" if x["BV"] else (x["url"][:42] if x["url"] else "")
-        md.append(f"| {link} | {x['page']} | {x['巡次']} {x['日期']} {x['城市']} | {str(x['文件'])[:40]} | "
+        md.append(f"| {link}{index_note(x)} | {x['page']} | {x['巡次']} {x['日期']} {x['城市']} | {str(x['文件'])[:40]} | "
                   f"{str(x['级别'])[:22]} | {status} |")
 
     if black:
