@@ -13,6 +13,7 @@ import re
 from pathlib import Path
 from inject_claim_constraints import render_block as render_claim_boundary, START as CLAIM_START, END as CLAIM_END
 from inject_fact_cards import render as render_fact_card, CSS as FACT_CARD_CSS, START as FACT_CARD_START, END as FACT_CARD_END
+from build_nav import update_page as apply_site_navigation, NAV_START, NAV_END, FOOT_START, FOOT_END, ROBOTS_INDEX
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "setlists.json"
@@ -182,6 +183,15 @@ def with_verified_fact_card(page: str, setlist_data: dict) -> str:
     return page.replace("</head>",FACT_CARD_CSS+"\n</head>",1).replace("</body>",render_fact_card(card)+"\n</body>",1)
 
 
+def with_site_navigation(page: str) -> str:
+    """Reuse the shared nav/footer/robots renderer for this one independently scheduled page."""
+    page, _ = apply_site_navigation(OUT, page)
+    markers = (NAV_START, NAV_END, FOOT_START, FOOT_END, ROBOTS_INDEX, 'id="nav-a11y-style"')
+    if any(page.count(marker) != 1 for marker in markers):
+        raise ValueError("missing or duplicate shared setlists navigation structure; stop before writing")
+    return page
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--require-current-facts", action="store_true", help="scheduled standalone publication must have current validated fact card")
@@ -195,6 +205,7 @@ def main() -> None:
             raise SystemExit(f"[FAIL] {exc}")
         # The full CORE build generates fresh index/calibers/fact_cards later and audits before publication.
         print(f"[fact-card pending full-build regeneration] {exc}")
+    page = with_site_navigation(page)
     OUT.write_text(page, encoding="utf-8")
     print(f"[OK] 已生成 -> {OUT}")
     print(f"  场次: {data['show_count']} | 曲目: {sum(len(v['songs']) for v in data['setlists'].values())}")
