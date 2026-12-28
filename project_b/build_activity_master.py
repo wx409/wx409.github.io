@@ -67,6 +67,22 @@ def split_songs(s) -> list[str]:
     return sorted(set(out))
 
 
+def activity_song_fields(date, title, raw, note) -> dict:
+    # Three exact source triples, NOT a generic punctuation/split rewrite.
+    # CCTV 2018元宵: https://tv.cctv.com/2018/03/02/VIDEIw3TdVlJWFVuApjpwlz5180302.shtml
+    # 追光吧第二季首播: https://www.thepaper.cn/newsDetail_forward_15476703
+    # CCTV 2022五一: https://tv.cctv.com/2022/05/02/VIDEtv62qOMLns1OdijlBk0I220502.shtml
+    guards = {('2018-03-02', '2018央视元宵晚会', '别送我(与师鹏,皓天,塔斯肯)'): ('别送我', '王晰、师鹏、皓天、塔斯肯（合唱）'), ('2021-11-20', '东方卫视《追光吧！》第二季（全程参与）', '(综艺竞演曲目,逐期待补)'): (None, None), ('2022-05-01', '中国梦·劳动美2022五一心连心特别节目', '如愿(与檀健次,马佳)'): ('如愿', '王晰、檀健次、马佳（合唱）')}
+    normalized = str(raw).strip().replace("（", "(").replace("）", ")").replace("、", ",").replace("，", ",")
+    key = (date, title, normalized)
+    if key not in guards:
+        return {"songs": split_songs(raw)}
+    song, credit = guards[key]
+    if song is None:
+        return {"songs": [], "note": note + '｜节目级参与登记，具体曲目逐期待核；不代表未唱。'}
+    return {"songs": [song], "song_performers": {song: credit}, "songs_subject": [song]}
+
+
 ATTR_FILE = SITE / "data" / "performance_attribution.json"
 
 
@@ -136,7 +152,7 @@ def main() -> int:
                 "title": str(r.get("演出名称") or "").strip(),
                 "city": str(r.get("地点") or "").strip(),
                 "note": _note,
-                "songs": split_songs(r.get("演唱曲目")),
+                **activity_song_fields(d.strftime("%Y-%m-%d"), str(r.get("演出名称") or "").strip(), r.get("演唱曲目"), _note),
                 "source": "百科版", "status": _status}
         if _cancelled:
             _row["cancelled"] = True

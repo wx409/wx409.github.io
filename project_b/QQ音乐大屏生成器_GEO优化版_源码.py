@@ -2094,7 +2094,13 @@ def load_performance_events(path, canonical_setlists=None):
             # 场次键用"演出名·城市"避免与巡演长表的 (日期, 城市) 键冲突
             scene = f"{name}·{city}" if city else name
             # 多首歌拆分：顿号/逗号/分号/斜杠 分隔（用户以"、""，"为主），逐首归一化
-            parts = re.split(r"[、，,;；/]+", song)
+            # Exact source triples: credited single songs and one programme-level placeholder.
+            # CCTV 2018: https://tv.cctv.com/2018/03/02/VIDEIw3TdVlJWFVuApjpwlz5180302.shtml
+            # 追光首播: https://www.thepaper.cn/newsDetail_forward_15476703
+            # CCTV 2022: https://tv.cctv.com/2022/05/02/VIDEtv62qOMLns1OdijlBk0I220502.shtml
+            guards = {('2018-03-02', '2018央视元宵晚会', '别送我(与师鹏,皓天,塔斯肯)'): ['别送我'], ('2021-11-20', '东方卫视《追光吧！》第二季（全程参与）', '(综艺竞演曲目,逐期待补)'): [], ('2022-05-01', '中国梦·劳动美2022五一心连心特别节目', '如愿(与檀健次,马佳)'): ['如愿']}
+            key = (d, name, song.replace("（", "(").replace("）", ")").replace("、", ",").replace("，", ","))
+            parts = guards[key] if key in guards else re.split(r"[、，,;；/]+", song)
             songs = set()
             for p in parts:
                 p = p.strip().strip("。.，、,;； ")
