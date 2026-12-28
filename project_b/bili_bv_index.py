@@ -23,6 +23,8 @@ VID = Path(r"E:\wx\王晰巡演_视频源")
 
 def main():
     from openpyxl import load_workbook
+    from material_date_roles import load_roles, annotate_bili_version, conflict_markdown, bili_link_markdown
+    roles = load_roles(DATA / "material_source_date_roles.json")
     wb = load_workbook(XLSX)
     ws = wb["最优音频"]
     head = [c.value for c in ws[1]]
@@ -51,7 +53,7 @@ def main():
         if bv and not r[idx["BV"]].value:
             r[idx["BV"]].value = bv
             n += 1
-        rows.append({
+        row_out = {
             "BV": bv,
             "url": f"https://www.bilibili.com/video/{bv}" if bv else "",
             "UP": src.replace("B站-", ""),
@@ -59,7 +61,8 @@ def main():
             "音频文件": str(r[idx["目标路径"]].value or ""),
             "视频文件": vids.get(bv, ""),
             "级别": r[idx["级别"]].value,
-        })
+        }
+        rows.append(annotate_bili_version(row_out, roles))
     wb.save(XLSX)
     print(f"补齐 BV 列 {n} 行；B站 记录 {len(rows)} 条，其中已下载视频 {sum(1 for x in rows if x['视频文件'])} 条")
 
@@ -68,8 +71,9 @@ def main():
           "> 「视频文件」为空 = 当时只取了音频；需要视频时按 BV 重下即可（`bili_best_fetch.py --bv <BV> --video max`）", "",
           "| BV | 巡次 | 日期 | 城市 | 音轨级别 | UP | 视频文件 |", "|---|---|---|---|---|---|---|"]
     for x in sorted(rows, key=lambda y: (str(y["巡次"]), str(y["日期"]))):
-        md.append(f"| [{x['BV']}]({x['url']}) | {x['巡次'] or ''} | {x['日期'] or ''} | {x['城市'] or ''} | "
+        md.append(f"| {bili_link_markdown(x)} | {x['巡次'] or ''} | {x['日期'] or ''} | {x['城市'] or ''} | "
                   f"{x['级别'] or ''} | {x['UP']} | {'有' if x['视频文件'] else '未下载'} |")
+    md.extend(conflict_markdown(rows))
     (DATA / "bili_bv_index.md").write_text("\n".join(md), encoding="utf-8")
     (DATA / "bili_bv_index.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
     print("写出 data/bili_bv_index.md / .json")

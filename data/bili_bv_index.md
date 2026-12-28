@@ -145,7 +145,7 @@
 | [BV1tt411K7ne](https://www.bilibili.com/video/BV1tt411K7ne) | 一巡 | 20190804 | 广州 | A(B站 aac 314kbps / 视频5836kbps 1920x1080) | 开心不开心王晰说了算 | 未下载 |
 | [BV1w4411X7hM](https://www.bilibili.com/video/BV1w4411X7hM) | 一巡 | 20190804 | 广州 | A(B站 aac 315kbps / 视频4486kbps 1440x1080) | 开心不开心王晰说了算 | 未下载 |
 | [BV18t411M7CQ](https://www.bilibili.com/video/BV18t411M7CQ) | 一巡 | 20190804 | 广州 | A(B站 aac 317kbps / 视频3111kbps 1440x1080) | 开心不开心王晰说了算 | 未下载 |
-| [BV1Mt411j7Nk](https://www.bilibili.com/video/BV1Mt411j7Nk) | 一巡 | 20190804 | 广州 | A(B站 310kbps) | 开心不开心王晰说了算 | 未下载 |
+| [BV1Mt411j7Nk](https://www.bilibili.com/video/BV1Mt411j7Nk)（来源版本待核；不作本场独立证据） | 一巡 | 20190804 | 广州 | A(B站 310kbps) | 开心不开心王晰说了算 | 未下载 |
 | [BV1LJ411x7pK](https://www.bilibili.com/video/BV1LJ411x7pK) | 一巡 | 20190804 | 广州 | A(B站 313kbps) | 开心不开心王晰说了算 | 未下载 |
 | [BV17V411o7GY](https://www.bilibili.com/video/BV17V411o7GY) | 一巡 | 20190804 | 广州 | A(B站 316kbps) | 开心不开心王晰说了算 | 未下载 |
 | [BV1sJ411s7hj](https://www.bilibili.com/video/BV1sJ411s7hj) | 一巡 | 20190804 | 广州 | A(B站 313kbps) | 开心不开心王晰说了算 | 未下载 |
@@ -715,3 +715,7 @@
 | [BV1fiVHz5EYM](https://www.bilibili.com/video/BV1fiVHz5EYM) | 签唱会 | 20250501 | 上海 | A(B站 112kbps) | 一只小陆____ | 未下载 |
 | [BV1YjYLzYEnC](https://www.bilibili.com/video/BV1YjYLzYEnC) | 签唱会 | 20250501 | 上海 | A(B站 120kbps) | 一只小陆____ | 未下载 |
 | [BV1ti7a6SEjg](https://www.bilibili.com/video/BV1ti7a6SEjg) | 签唱会 | 20250501 | 上海 | A(B站 115kbps) | 一只小陆____ | 未下载 |
+
+## 来源版本待核（不影响演出歌单）
+
+- [BV1Mt411j7Nk](https://www.bilibili.com/video/BV1Mt411j7Nk)：广州 20190804，同BV上载早于关联广州演出，不能作为该场独立录制证据。未核文件是否复制/另源，不影响广州曲目歌单。

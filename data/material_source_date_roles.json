@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "scope": "仅素材日期与归场；不作声学数据或演出实际录音独立性复核。",
+  "records": [
+    {
+      "bv": "BV1Kt411c7Kd",
+      "song": "谁",
+      "title": "王晰 南京 谁",
+      "city": "南京",
+      "show_date": "2019-07-28",
+      "show_tour": "一巡",
+      "publication_date": "2019-07-30",
+      "downloaded_at": "2026-11-18 21:30",
+      "legacy_stage_tag": "南京20190730_BV1Kt411c7Kd",
+      "legacy_stage_date": "2019-07-30",
+      "legacy_stage_tour": "其他演出",
+      "evidence_urls": [
+        "https://yule.360.com/detail/548615"
+      ],
+      "evidence_scope": "当年演後报道＋现有下载元数据/BV/本地目录与用户歌单交叉；原视频描述未明确日。"
+    },
+    {
+      "bv": "BV1Mt411j7Nk",
+      "song": "你不要担心",
+      "title": "王晰大连你不要担心",
+      "city": "大连",
+      "show_date": "2019-07-20",
+      "show_tour": "一巡",
+      "publication_date": "2019-07-25",
+      "downloaded_at": "2026-12-19 12:30",
+      "legacy_stage_tag": "大连20190725_BV1Mt411j7Nk",
+      "legacy_stage_date": "2019-07-25",
+      "legacy_stage_tour": "其他演出",
+      "evidence_urls": [
+        "https://yule.360.com/detail/546729",
+        "https://ent.ifeng.com/c/7ocOfrsRdr4"
+      ],
+      "evidence_scope": "当年演後报道＋现有下载元数据/BV/本地目录与用户歌单交叉；原视频描述未明确日。"
+    }
+  ],
+  "conflicts": [
+    {
+      "bv": "BV1Mt411j7Nk",
+      "city": "广州",
+      "claimed_show_date": "2019-08-04",
+      "publication_date": "2019-07-25",
+      "status": "来源版本待核",
+      "eligible_as_independent_show_material": false,
+      "note": "同BV上载早于关联广州演出，不能作为该场独立录制证据。未核文件是否复制/另源，不影响广州曲目歌单。"
+    }
+  ]
+}

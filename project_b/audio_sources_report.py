@@ -108,11 +108,14 @@ def probe(path):
 
 
 def main():
+    from material_date_roles import load_roles, annotate_audio_filename, audio_filename_markdown
+    roles = load_roles(DATA / "material_source_date_roles.json")
     shows = defaultdict(lambda: {"tour": "", "city": "", "date8": "", "files": []})
     total = 0
     for name, root in SRC.items():
         n = 0
         for item in walk_audio(root):
+            item = annotate_audio_filename(item, roles)
             key = item["date8"] or item["rel"].split("\\")[0]
             sh = shows[key]
             sh["tour"] = sh["tour"] or item["tour"]
@@ -157,7 +160,7 @@ def main():
         lines.append("| 级别 | 来源 | 文件 | 大小 |")
         lines.append("|---|---|---|---|")
         for f in s["files"][:12]:
-            lines.append(f"| {f['tier']} | {f['src']} | `{f['file']}` | {f['size_mb']} MB |")
+            lines.append(f"| {f['tier']} | {f['src']} | `{f['file']}`{audio_filename_markdown(f)} | {f['size_mb']} MB |")
         if len(s["files"]) > 12:
             lines.append(f"| … | | 还有 {len(s['files']) - 12} 个文件，见 JSON | |")
         lines.append("")

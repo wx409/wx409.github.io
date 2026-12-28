@@ -61,6 +61,8 @@ def main() -> int:
     pool = load(POOL, {}) or {}
     led = load(LEDGER, {}) or {}
     stage = load(STAGE, {}) or {}
+    from material_date_roles import load_roles, resolve_live_role, date_cell_html, role_markdown
+    roles = load_roles(D / "material_source_date_roles.json")
     rows_out = stage.get("rows") or []
 
     # 现场层按 BV/标题索引
@@ -93,7 +95,7 @@ def main() -> int:
                     metrics.append("颤音")
                 if any(x.get("stability_cents_median") for x in st):
                     metrics.append("稳定性")
-            rows.append({
+            row_out = {
                 "bv": bv, "title": title, "song": song,
                 "tour": (st[0].get("tour") if st else "") or "",
                 "city": (st[0].get("city") if st else "") or "",
@@ -103,7 +105,8 @@ def main() -> int:
                 "has_f0": bool(st), "metrics": metrics,
                 "grade": ("实测" if st else "待复核" if l else "需人耳"),
                 "status": status,
-            })
+            }
+            rows.append(resolve_live_role(row_out, it, l, st, roles))
 
     # 覆盖：候选按 (song) 计；已处理按 stage 行的 (song) 计
     cand_songs = {r["song"] for r in rows if r["song"]}
@@ -137,6 +140,7 @@ def main() -> int:
     for r in rows[:400]:
         md.append(f"| {r['bv']} | {r['song']} | {r['tour']} | {r['city']} | {r['date']} | "
                   f"{r['kind']} | {'/'.join(r['metrics']) or '—'} | {r['grade']} | {r['status']} |")
+    md.extend(role_markdown(rows))
     OUT_MD.write_text("\n".join(md) + "\n", encoding="utf-8")
 
     # 站内页
@@ -177,7 +181,7 @@ def main() -> int:
         H.append(f"<tr data-tour=\"{html.escape(r['tour'])}\" data-song=\"{html.escape(r['song'])}\" "
                  f"data-status=\"{html.escape(r['status'])}\"><td>{html.escape(r['bv'])}</td>"
                  f"<td>{html.escape(r['song'])}</td><td>{html.escape(r['tour'])}</td>"
-                 f"<td>{html.escape(r['city'])}</td><td>{html.escape(r['date'])}</td>"
+                 f"<td>{html.escape(r['city'])}</td><td>{date_cell_html(r)}</td>"
                  f"<td>{html.escape(r['kind'])}</td><td>{html.escape('/'.join(r['metrics']) or '—')}</td>"
                  f"<td>{html.escape(r['grade'])}</td>"
                  f"<td><span class=\"b\" style=\"background:{c}\">{html.escape(r['status'])}</span></td></tr>")
