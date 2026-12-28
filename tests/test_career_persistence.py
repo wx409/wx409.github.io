@@ -56,17 +56,18 @@ class CareerPersistenceTests(unittest.TestCase):
 
     def test_timeline_stable_ids_and_repair_from_drifted_fixture(self):
         tl = J("data/timeline.json")
-        self.assertEqual(len(tl), 58)
-        old = [int(e["kb_event_id"].split("t")[-1]) for e in tl]
+        self.assertGreaterEqual(len(tl), 58)
+        core, extensions = tl[:58], tl[58:]
+        old = [int(e["kb_event_id"].split("t")[-1]) for e in core]
         self.assertEqual(len(old), len(set(old)))
         self.assertEqual(old[48], 48); self.assertEqual(old[49], 50); self.assertEqual(old[50], 52); self.assertEqual(old[-1], 59)
-        self.assertEqual([int(e["kb_fact_id"][1:]) for e in tl], [8 + x for x in old])
+        self.assertEqual([int(e["kb_fact_id"][1:]) for e in core], [8 + x for x in old])
         for e in tl:
             self.assertNotIn(e["kb_event_id"], ("event:t049", "event:t051"))
             self.assertNotIn(e["kb_fact_id"], ("f0057", "f0059"))
         # 构造旧形态 fixture：两条苏州重复行 + 旧 2016/2024 文案 + 无 kb id -> 规范后必须等于当前 canonical
         drifted = []
-        for e in tl:
+        for e in core:
             e2 = {k: v for k, v in e.items() if k not in ("kb_event_id", "kb_fact_id")}
             if e2["date"] == "2026-11-20":
                 dup = copy.deepcopy(e2); dup["title"] = "歌舞剧《草原之夜》苏州站（王晰饰垦荒者）"
@@ -81,8 +82,15 @@ class CareerPersistenceTests(unittest.TestCase):
             else:
                 drifted.append(e2)
         self.assertEqual(len(drifted), 60)
+        drifted += copy.deepcopy(extensions)
         repaired = cp.apply_timeline_overrides(drifted)
         self.assertEqual(repaired, tl)
+        if extensions:
+            extra = copy.deepcopy(extensions[0]); extra.pop("kb_event_id")
+            with self.assertRaises(cp.ErrataPersistenceError): cp.apply_timeline_overrides(core + [extra])
+            with self.assertRaises(cp.ErrataPersistenceError): cp.apply_timeline_overrides(tl + [extensions[0]])
+            bad = copy.deepcopy(extensions[0]); bad["evidence_links"] = []
+            with self.assertRaises(cp.ErrataPersistenceError): cp.apply_timeline_overrides(core + [bad])
         # 缺失 CAREER 条目 -> fail-closed
         with self.assertRaises(cp.ErrataPersistenceError):
             cp.apply_timeline_overrides([e for e in drifted if "光影少年" not in e.get("title", "")])

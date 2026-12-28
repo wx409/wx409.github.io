@@ -1,6 +1,6 @@
 {
  "generated_at": "2026-12-26 17:09",
- "entity_count": 1705,
+ "entity_count": 1706,
  "entities": {
   "album:B面图景": {
    "type": "album",
@@ -15863,6 +15863,15 @@
     "confidence": "高"
    },
    "src": "voice_corpus.json"
+  },
+  "event:career_liaochangyong_2012": {
+   "type": "event",
+   "name": "据王晰本人回忆，在海政文工团时经团长介绍，廖昌永成为其声乐道路上的重要老师",
+   "aliases": [],
+   "attrs": {
+    "date": "2012",
+    "type": "career"
+   }
   }
  }
 }

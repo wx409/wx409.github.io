@@ -1476,11 +1476,31 @@ def _style_block() -> str:
             f'排除了"是分离算法副作用"这一解释。'
             f'机读：<a href="/data/archive_style.json">archive_style.json</a>。</p>')
 
+def _history_timeline_row(x):
+    source = esc(x.get("source"))
+    suffix = ""
+    if x.get("reviewed_extension") is True:
+        links = x.get("evidence_links") or []
+        source += "<div class=\"src\">" + "；".join(f'<a href="{esc(a["url"])}" rel="noopener nofollow" target="_blank">{esc(a["label"])}</a>' for a in links) + "</div>"
+        suffix = f'<div class="src">{esc(x.get("note"))}</div>'
+    return (f'<tr><td class="n">{esc(x.get("date"))}</td><td>{esc(x.get("type"))}</td>'
+            f'<td>{esc(x.get("title"))}{suffix}</td><td class="src">{source}</td></tr>')
+
+
+def _history_early_artist_evidence(press):
+    hit = [x for x in (press.get("items") or []) if x.get("id") == "sina-goldenbell-liaochangyong-20110914"]
+    if not hit:
+        return ""
+    if len(hit) != 1 or hit[0].get("verified") is not True or hit[0].get("quotes") != []:
+        raise ValueError("early artist evidence ambiguous or not attributed paraphrase")
+    x = hit[0]
+    return ('<h3>早期专业评价</h3>\n<p>' + esc(x["related_conclusion"]) + '</p>\n<p class="src">' + esc(x["note"]) + ' <a href="' + esc(x["url"]) + '" rel="noopener nofollow" target="_blank">新浪娱乐 2011-09-14 报道</a></p>')
+
+
 def build_history():
     items = TIMELINE if isinstance(TIMELINE, list) else (TIMELINE.get("items") or [])
     rows = "\n".join(
-        f'<tr><td class="n">{esc(x.get("date"))}</td><td>{esc(x.get("type"))}</td>'
-        f'<td>{esc(x.get("title"))}</td><td class="src">{esc(x.get("source"))}</td></tr>'
+        _history_timeline_row(x)
         for x in sorted(items, key=lambda a: a.get("date", "")))
     tl_table = ('<table>\n<tr><th>时间</th><th>类型</th><th>事件</th><th>来源</th></tr>\n'
                 + rows + "\n</table>")
@@ -1557,6 +1577,7 @@ def build_history():
 
 <h2>一、生涯时间轴</h2>
 {tl_table}
+{_history_early_artist_evidence(jload("data/press.json", {}))}
 
 <h2>二、荣誉与社会身份</h2>
 <p class="sub">{honors_note}</p>

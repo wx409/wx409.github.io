@@ -8,7 +8,7 @@
 |---|---|
 | A | detail_songs 18 / song_index 1141 / unique mid 1141 / activity 215 行 208 日期 / long 1252 行 65 场 |
 | B | songs_meta 705 / activity 465 行 380 日期 / setlists 66 场 1260 行 / songs_shows 66 场 1260 行 |
-| C | songs 710 / facts 1738 / relations 2378 |
+| C | songs 710 / facts 1739 / relations 2378 |
 
 ## bug（必须修）
 

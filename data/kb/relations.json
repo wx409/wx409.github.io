@@ -16637,5 +16637,12 @@
   "target": "show:2023-12-31-shanghai",
   "context": "点歌演唱片段，确切序号待核",
   "source_ref": "setlists.json"
+ },
+ {
+  "source": "person:wangxi",
+  "type": "has_event",
+  "target": "event:career_liaochangyong_2012",
+  "context": "career",
+  "source_ref": "timeline.json"
  }
 ]

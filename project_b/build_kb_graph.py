@@ -388,6 +388,10 @@ def build(force: bool = False):
         conf = 0.95 if e.get("source") in ("公开资料", "官方") or e.get("stage") else 0.8
         kb.fact("person:wangxi", "career_%s" % e.get("type", "event"), e.get("title", ""),
                 e.get("date", ""), "", "timeline.json", conf, fid=e.get("kb_fact_id"))
+        if e.get("reviewed_extension") is True:
+            # Preserve all subsequent numeric fact IDs; the extension fact ID is explicitly named.
+            kb.facts[-1].update(source_url=e["source_url"], source_type="本人回忆及公开媒体证据", evidence_links=e["evidence_links"], evidence_note=e.get("note", ""))
+            kb.fact_n -= 1
         kb.rel("person:wangxi", "has_event", eid, e.get("type", ""), "timeline.json")
         # The separately sourced 2014 award keeps a stable fact ID (do not shift existing facts).
         if e.get("title") == "获第十届全军文艺汇演声乐表演个人一等奖" and e.get("date") == "2014":

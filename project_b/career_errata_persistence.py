@@ -103,10 +103,25 @@ def apply_timeline_overrides(timeline: list[dict], root: Path = ROOT) -> list[di
     replace_one("event:t057", lambda e: str(e.get("date", "")) == "2027-02-27" and "有故事的歌" in str(e.get("title", "")))
 
     # 3) stable kb ids for every entry; new/old rows may lack them. Existing valid ids preserved.
-    if len(tl) != 58:
-        raise ErrataPersistenceError(f"timeline expected 58 canonical entries, got {len(tl)}")
+    # Existing 58 canonical CAREER rows retain the exact historical positional ID policy.
+    # New reviewed entries are append-only and must carry explicit non-numeric stable IDs.
+    if len(tl) < 58:
+        raise ErrataPersistenceError(f"timeline missing canonical core: got {len(tl)}")
     seen = set()
+    seen_facts = set()
     for i, e in enumerate(tl):
+        if i >= 58:
+            eid, fid = e.get("kb_event_id", ""), e.get("kb_fact_id", "")
+            links = e.get("evidence_links")
+            if (e.get("reviewed_extension") is not True or not re.fullmatch(r"event:career_[a-z0-9_]+", eid) or not re.fullmatch(r"career:[a-z0-9_]+", fid)
+                or not re.fullmatch(r"\d{4}(?:-\d{2}(?:-\d{2})?)?", str(e.get("date", ""))) or not e.get("title") or not e.get("source")
+                or not isinstance(links, list) or not links or not all(isinstance(s, dict) and str(s.get("url", "")).startswith("https://") and s.get("label") and s.get("role") for s in links)
+                or e.get("source_url") != links[0]["url"]):
+                raise ErrataPersistenceError(f"invalid reviewed extension at index {i}")
+            if eid in seen or fid in seen_facts:
+                raise ErrataPersistenceError(f"duplicate reviewed extension identity at index {i}")
+            seen.add(eid); seen_facts.add(fid)
+            continue
         old = i if i <= 48 else (50 if i == 49 else i + 2)
         exp_e = "event:t%03d" % old
         exp_f = "f%04d" % (8 + old)
@@ -123,6 +138,9 @@ def apply_timeline_overrides(timeline: list[dict], root: Path = ROOT) -> list[di
         if e["kb_event_id"] in seen:
             raise ErrataPersistenceError(f"duplicate kb_event_id {e['kb_event_id']}")
         seen.add(e["kb_event_id"])
+        if e["kb_fact_id"] in seen_facts:
+            raise ErrataPersistenceError(f"duplicate kb_fact_id {e['kb_fact_id']}")
+        seen_facts.add(e["kb_fact_id"])
     return tl
 
 

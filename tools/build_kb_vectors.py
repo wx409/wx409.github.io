@@ -378,6 +378,32 @@ def build_graph(q, docs):
     return graph
 
 
+def stabilize_graph_ties(q, docs, graph, prior_graph=None):
+    """Prefer verified prior neighbours only when their current integer scores tie.
+
+    This does not preserve obsolete neighbours when scores genuinely change, and
+    does not alter top-k score sequences. New documents use the regular graph.
+    """
+    if not prior_graph:
+        return graph
+    import numpy as np
+    arr = np.asarray(q, dtype=np.int32)
+    idx = {d["id"]: i for i, d in enumerate(docs)}
+    for did, current in graph.items():
+        prev = prior_graph.get(did)
+        if not prev or prev == current:
+            continue
+        prior_rank = {k: i for i, k in enumerate(prev) if k in idx and k != did}
+        current_rank = {k: i for i, k in enumerate(current)}
+        union = list(dict.fromkeys([k for k in prev if k in idx and k != did] + current))
+        scores = {k: int(arr[idx[did]] @ arr[idx[k]]) for k in union}
+        ranked = sorted((k for k in union if scores[k] > 0), key=lambda k: (-scores[k], prior_rank.get(k, len(prev) + current_rank.get(k, len(current))), current_rank.get(k, len(current))))[:len(current)]
+        if [scores[k] for k in ranked] != [scores[k] for k in current]:
+            raise RuntimeError(f"semantic tie stabilization changed verified top-k score sequence: {did}")
+        graph[did] = ranked
+    return graph
+
+
 def _file_entry(data: bytes) -> dict:
     return {"sha256": hashlib.sha256(data).hexdigest(), "bytes": len(data)}
 
@@ -428,7 +454,7 @@ def load_old_state(sem_dir: Path, current_fingerprint: dict):
         if isinstance(e, RuntimeError):
             raise
         raise RuntimeError("旧语义索引完整性校验失败（%s）；拒绝复用，旧文件保持原样。" % e)
-    return {"docs": docs, "q": q, "hashes": old_hashes, "manifest": manifest}
+    return {"docs": docs, "q": q, "hashes": old_hashes, "manifest": manifest, "graph": graph}
 
 
 def write_atomic(sem_dir: Path, payload: dict[str, bytes]):
@@ -583,7 +609,7 @@ def main(argv=None, docs_override=None, model_override=None, sem_override=None, 
         rebuild_reason = "incremental"
     log("向量复用 %d，新编码/变更 %d，移除 %d（文档 %d，模式 %s）" % (reused, encoded, removed, len(docs), rebuild_reason))
     # 3) 图、doc_hashes、文件哈希、manifest 校验计数，全部通过才写盘
-    graph = build_graph(q, docs)
+    graph = stabilize_graph_ties(q, docs, build_graph(q, docs), old.get("graph") if old is not None else None)
     doc_hashes = {d["id"]: sha_text(d["text"]) for d in docs}
     types = {t: sum(1 for d in docs if d["type"] == t) for t in sorted(set(d["type"] for d in docs))}
     payload_base = {

@@ -1,24 +1,24 @@
 {
  "schema": "kb-vectors/v2",
- "generated_at": "2026-12-27 21:40:13",
+ "generated_at": "2026-12-28 21:17:20",
  "model": "BAAI/bge-small-zh-v1.5",
  "dim": 512,
  "quant": "int8 scale=127",
- "doc_count": 5800,
+ "doc_count": 5803,
  "topk": 8,
- "size_bytes": 2969600,
+ "size_bytes": 2971136,
  "types": {
   "album": 9,
   "city": 22,
-  "event": 58,
-  "fact": 1738,
+  "event": 59,
+  "fact": 1739,
   "media": 485,
   "merged_duplicate": 2,
   "org": 10,
   "person": 2,
   "qa": 110,
   "quote": 7,
-  "relation": 2247,
+  "relation": 2248,
   "show": 72,
   "song": 710,
   "tavern": 106,
@@ -31,9 +31,9 @@
  "content_hash_algorithm": "sha256(text)",
  "incremental_update": true,
  "rebuild_reason": "incremental",
- "reused_vectors": 5798,
+ "reused_vectors": 5801,
  "encoded_vectors": 2,
- "removed_docs": 2,
+ "removed_docs": 0,
  "model_fingerprint": {
   "algorithm": "sha256-tree-v1",
   "model": "BAAI/bge-small-zh-v1.5",
@@ -57,35 +57,35 @@
  "index_files_sha256_algorithm": "sha256",
  "index_files": {
   "docs.json": {
-   "sha256": "fc9e25f5229e8d86451c1a35acc445f0fbdef28f0941d598801914a863f11937",
-   "bytes": 969301
+   "sha256": "1ca416d472be78e3e14fbd51704d76a7d871798ba6704fdfa6c9f24fc69940bf",
+   "bytes": 969870
   },
   "doc_hashes.json": {
-   "sha256": "2f26f9c4f7c0863f36e574cfb8eea3f44d01cd4124bfa6fac4549220a1cf522e",
-   "bytes": 608602
+   "sha256": "3f16e5c62a9a6fd475761448997cc499042c38d175591584db4342c0cee316d6",
+   "bytes": 608931
   },
   "vectors.bin": {
-   "sha256": "648dc9158efb46cc35a31446753d3b54500f902319131f848fd36c7f0ac82aaa",
-   "bytes": 2969600
+   "sha256": "b34db8f07aa8f8ab13c78aca0bfffdbe0debe271a70460a7b0099946a53d2f36",
+   "bytes": 2971136
   },
   "graph.json": {
-   "sha256": "12341029def483a0eda5a5d6f17a82b09b9f7490b7f3213f9574b060c79fbafd",
-   "bytes": 2040685
+   "sha256": "18ffc2d64f185026fdad2082b2a8b2593500b3d9a6e5ee31d7e43770b470aa44",
+   "bytes": 2041669
   }
  },
  "validation": {
-  "doc_count": 5800,
-  "vector_rows": 5800,
+  "doc_count": 5803,
+  "vector_rows": 5803,
   "vector_dim": 512,
-  "vector_bytes": 2969600,
-  "doc_hashes_count": 5800,
+  "vector_bytes": 2971136,
+  "doc_hashes_count": 5803,
   "doc_hashes_match_docs": true,
   "text_hashes_verified": true,
-  "id_order_sha256": "749924ef850b258eaf5ccc386dbed2f604cbeeeec49877ba7b2e7e1bb4c68004",
-  "row_order_sha256": "749924ef850b258eaf5ccc386dbed2f604cbeeeec49877ba7b2e7e1bb4c68004",
+  "id_order_sha256": "8ada48d60d85ebbd8dea8e065f065bb4ec9d460f74156e857c6044ba3f160686",
+  "row_order_sha256": "8ada48d60d85ebbd8dea8e065f065bb4ec9d460f74156e857c6044ba3f160686",
   "row_order_verified": true,
-  "graph_nodes": 5800,
-  "graph_edges": 46400,
+  "graph_nodes": 5803,
+  "graph_edges": 46424,
   "graph_valid": true,
   "index_file_count": 4,
   "index_file_hashes_verified": true

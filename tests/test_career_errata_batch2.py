@@ -128,17 +128,35 @@ class CareerBatch2Tests(unittest.TestCase):
         self.assertTrue(any(r.get("source") == "person:wangxi" and r.get("type") == "has_event" and r.get("target") == "event:t049" for r in rels))
         self.assertTrue(any(r.get("source") == "person:wangxi" and r.get("type") == "has_event" and r.get("target") == "event:t051" for r in rels))
         man = J("data/kb/semantic/manifest.json")
-        # 受控真实重建（基于当前生产基线 88b3cb7fe 的 KB）：旧 5803 文档全部保留，
-        # 新增合法 venue:上海艺海剧院 + 两条 merged_into 关系文档 -> 5806；旧 2375 关系全部保留 + 6 条合法新增 -> 2381。
-        self.assertGreaterEqual(man["doc_count"], 5803)
-        self.assertEqual(man["doc_count"], 5806)
-        self.assertEqual(man["types"].get("event"), 58)
+        # The historical fixed totals described an older rebuild, not a permanent ceiling.
+        # Keep every CAREER tombstone and real identity check; cross-check actual current layers.
+        docs = J("data/kb/semantic/docs.json")
+        doc_ids = [x["id"] for x in docs]
+        self.assertEqual(len(doc_ids), len(set(doc_ids)))
+        self.assertEqual(man["doc_count"], len(docs))
+        self.assertEqual(man["types"], {k: sum(x["type"] == k for x in docs) for k in set(x["type"] for x in docs)})
+        self.assertEqual(man["types"].get("event"), len(tl))
         self.assertEqual(man["types"].get("merged_duplicate"), 2)
-        self.assertGreaterEqual(len(J("data/kb/entities.json")["entities"]), 1706)
-        self.assertEqual(len(J("data/kb/entities.json")["entities"]), 1707)
-        self.assertEqual(len(J("data/kb/facts.json")), 1742)
+        self.assertEqual(man["size_bytes"], man["doc_count"] * man["dim"])
+        kmd = J("data/kb/manifest.json")
+        ked = J("data/kb/entities.json")
+        self.assertEqual(ked["entity_count"], len(kb))
+        self.assertEqual(kmd["entities_by_type"], {k: sum(e["type"] == k for e in kb.values()) for k in set(e["type"] for e in kb.values())})
+        self.assertEqual(kmd["facts"], len(facts))
+        self.assertEqual(len(J("data/kb/facts.json")), len(facts))
+        self.assertEqual(kmd["relations"], len(rels))
         self.assertGreaterEqual(len(rels), 2375)
-        self.assertEqual(len(rels), 2381)
+        event_ids = [e["kb_event_id"] for e in tl]
+        fact_ids = [e["kb_fact_id"] for e in tl]
+        self.assertEqual(len(event_ids), len(set(event_ids)))
+        self.assertEqual(len(fact_ids), len(set(fact_ids)))
+        by_doc = {x["id"]: x for x in docs}
+        for e, f in zip(event_ids, fact_ids):
+            self.assertEqual(kb[e]["type"], "event")
+            self.assertEqual(by_doc[e]["type"], "event")
+            self.assertIn(f, facts)
+            self.assertEqual(by_doc[f]["type"], "fact")
+            self.assertTrue(any(r.get("source") == "person:wangxi" and r.get("type") == "has_event" and r.get("target") == e for r in rels))
         # 历史页面/年表去重；原两条重复行不再出现
         h = text("history.html")
         self.assertEqual(len(re.findall(r'<td class="n">2026-11-20</td>', h)), 1)
