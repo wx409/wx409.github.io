@@ -27,7 +27,7 @@
 · `canonical_mid` 只在「该 work 只有一个版本」时自动填；多版本一律留空，等人工判。
 · `catalog_index_scan.has_index` 只作「公开指数页快照」，不作 canonical 依据
   （该扫描 735 行只有 1 行有页，且没有 self_check）。
-· 场次口径按 2026-12-13 裁定：setlist_shows=66 = 59+5+2；activity_dates=384 独立。
+· 场次口径按 2026-12-13 裁定：setlist_shows=66 = 59+5+2；activity_dates 独立按当前活动登记日期计。
 """
 from __future__ import annotations
 
@@ -808,7 +808,7 @@ def main() -> int:
         "setlist_shows": show_count,
         "activity_dates": activity_dates,
         "show_breakdown": {"tour": tour_sum, "signing": signing, "other": other},
-        "scope_decision": "ruled 2026-12-13: setlist_shows=66 = 59 巡演 + 5 签唱 + 2 其他；activity_dates=384 独立",
+        "scope_decision": "ruled 2026-12-13: setlist_shows=66 = 59 巡演 + 5 签唱 + 2 其他；activity_dates 独立按当前活动登记日期计",
         "canonical_mid_policy": "canonical_mid 永久留空；每个 work 用 preferred_mid + preferred_reason；不用 has_index 自动选",
     }
 
@@ -818,7 +818,7 @@ def main() -> int:
         f"巡演 {len(tour_songs)} 个标题中 {summary['tour_unresolved']} 个无 xlsx mid（mid 层），但 work 层 "
         f"{summary['tour_work_unresolved']} 个待解：{summary['tour_work_single']} single / "
         f"{summary['tour_work_multi']} multi / {summary['tour_work_medley']} medley。",
-        "66 场 = 六轮巡演 59 + 签唱会 5 + 其他 2（2019-04-14 忆声有你生日见面会、2021-12-18 重庆新歌分享会）；activity_dates=384 独立。",
+        "66 场 = 六轮巡演 59 + 签唱会 5 + 其他 2（2019-04-14 忆声有你生日见面会、2021-12-18 重庆新歌分享会）；activity_dates 独立按当前活动登记日期计。",
         "002uuII942YBG0 在 xlsx 已下架，但 song_playable 仍标 playable：可播 ≠ 在架。",
         "songs_meta 含“第”214 条，但干净节目是 138 条（xlsx 状态=播客；原有 89 + 49 条(节目)状态修正）；214 含空格重复与非节目条目。",
         "歌曲编号 654 行为空、39 行 live、4 行 '-'，不能当 version_kind 主字段。",

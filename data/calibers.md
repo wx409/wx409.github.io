@@ -30,7 +30,7 @@
 | `shows_all` | 全站场次（旧名） | **66** | 六轮巡演 + 签唱会 + 其他有歌单演出 | `data/cities.json（长表派生）` |
 | `shows_setlists` | 有歌单记录的场次 | **66** | 至少有 1 条曲目记录的场次 | `data/setlists.json` |
 | `setlist_shows` | 有歌单的场次（新名，替代 shows_total） | **66** | 六轮巡演 59 + 签唱会 5 + 其他 2（2021-12-18 重庆新歌分享会、2019-04-14 忆声有你生日见面会） | `data/setlists.json` |
-| `activity_dates` | 全部公开活动日期 | **384** | activity_master 的去重日期数（含综艺/晚会/宣传等，不等于有歌单场次） | `data/activity_master.json` |
+| `activity_dates` | 全部公开活动日期 | **380** | activity_master 的去重活动登记日期（含综艺/晚会/其他历史登记；本次已核四条宣传关联另列，不等于已证实演出或有歌单场次） | `data/activity_master.json` |
 | `cities` | 巡演城市数 | **22** | 去重城市 | `data/cities.json` |
 | `live_songs` | 有现场记录的曲目 | **297** | 至少在一个场次歌单中出现过的曲目 | `entity_index.json` |
 | `kb_facts` | 知识库事实条数 | **1738** | 结构化事实 | `data/kb/manifest.json` |

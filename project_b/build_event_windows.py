@@ -50,6 +50,9 @@ def load_events():
     if not p.exists():
         raise SystemExit("缺 data/activity_master.json —— 先跑 build_activity_master.py")
     data = json.loads(p.read_text(encoding="utf-8"))
+    invalid = {("2025-05-26", "王晰六巡首场重庆站"), ("2026-04-11", "王晰六巡重庆站明日开演"), ("2026-04-27", "王晰六巡首场重庆站"), ("2026-06-12", "王晰六巡个人巡回音乐会")}
+    if any((r.get("date"), r.get("title")) in invalid for r in data["rows"]):
+        raise ValueError("活动源含已核四条宣传误归场，停止以历史错误行计算窗口")
     KIND_MAP = [("巡演", ["巡演", "音乐会"]), ("歌舞剧", ["歌舞剧"]), ("晚会", ["晚会", "典礼"]),
                 ("综艺", ["综艺", "电视"]), ("音乐剧", ["音乐剧", "话剧"])]
     ev = []
@@ -176,7 +179,7 @@ def main() -> int:
     L += ["", "## 四、边界", "",
           "- 只纳入窗口完整（事件后 N 天已过）且前后各有 ≥3 个指数点的样本",
           "- 指数源：权威全量源（`raw_archive\\raw_latest.xlsx`）；口径 `current_index`",
-          "- 事件清单：`setlists.json`（巡演/签唱）+ `timeline.json`（生涯事件）；综艺/晚会有日期者自动纳入", ""]
+          "- 事件清单：`activity_master.json` 活动登记；已核关联宣传证据不作为独立事件窗口。其他历史登记仍有证据限制。", ""]
     OUT_MD.write_text("\n".join(x for x in L if x != ""), encoding="utf-8")
 
     print(f"\n演出曲目：n={overall['n']}｜中位变化 {overall['median']:+.1f}｜上升占比 {overall['pos_share']}%｜p={overall['p_sign']}")

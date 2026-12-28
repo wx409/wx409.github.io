@@ -7,7 +7,7 @@
 | 链 | 关键规模 |
 |---|---|
 | A | detail_songs 18 / song_index 1141 / unique mid 1141 / activity 215 行 208 日期 / long 1252 行 65 场 |
-| B | songs_meta 705 / activity 469 行 384 日期 / setlists 66 场 1260 行 / songs_shows 66 场 1260 行 |
+| B | songs_meta 705 / activity 465 行 380 日期 / setlists 66 场 1260 行 / songs_shows 66 场 1260 行 |
 | C | songs 710 / facts 1738 / relations 2378 |
 
 ## bug（必须修）
@@ -22,11 +22,11 @@
 
 ## coverage（可接受）
 
-- activity_rows：A=215 / B=469｜A 只读王晰演出活动.xlsx；B 合并百科版 + 微博核对版
-- activity_dates：A=208 / B=384｜同上；B 日期池更大
+- activity_rows：A=215 / B=465｜A 只读王晰演出活动.xlsx；B 合并百科版 + 微博核对版
+- activity_dates：A=208 / B=380｜同上；B 日期池更大
 - setlist_rows：A=1252 / B=1260｜B = 长表 + extra_setlists（2019-04-14 等）
 - setlist_shows：A=65 / B=66｜B 合并口径 66；A 长表 65（不含 extra）
-- performance_events：A=71 / B=469｜A 的 performance_events 只是大屏近期窗口，不是全量活动表
+- performance_events：A=71 / B=465｜A 的 performance_events 只是大屏近期窗口，不是全量活动表
 - tour_mid_missing：A=0 / B=169｜169 个歌单题名未映射 xlsx mid；作品层待解 0
 - archive_not_in_tour：A=0 / B=149｜song_archive 有记录但未进任何歌单；暂不展示
 - songs_meta_no_mid：A=0 / B=304｜300/304 个无 mid 名称与 song_archive 同名，不据此绑定版本

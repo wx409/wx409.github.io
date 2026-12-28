@@ -224,7 +224,7 @@
    `data/calibers.json`（SSOT）派生；calibers 由 `build_calibers.py` 从数据计算。改数字 = 改数据源，不是改文本。
 2. **场次口径**：`shows_tour`(59) 与 `setlist_shows`(66 = 巡演 59 + 签唱会 5 + 其他 2) 必须成对出现；
    「其他 2」= 2019-04-14 忆声有你生日见面会、2021-12-18 重庆新歌分享会。
-   `activity_dates`(384) 是全部公开活动日期，**与 setlist_shows 严格分开，永不合用**。
+   `activity_dates` 以 `data/activity_master.json` 当前活动登记中去重日期实算（不含只作关联证据的宣传帖），**与 setlist_shows 严格分开，永不合用**。
    **禁止**再用「64 场」「65 场」当对外全站口径。
 3. **指数覆盖天数**：按 `E:\wx\wx_textmine_out\music_index_long.csv` 唯一日期派生（当前 1370，2022-12-31 至 2026-12-04）。
    若对外采用其他数字（如 1353），必须在 `calibers.json` 的 note 里写清剔除规则与来源，禁止口头改数。

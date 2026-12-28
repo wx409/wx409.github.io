@@ -261,16 +261,16 @@ def collect() -> list[dict]:
     add("setlist_shows", "有歌单的场次（新名，替代 shows_total）", _count(st, "show_count"),
         "六轮巡演 59 + 签唱会 5 + 其他 2（2021-12-18 重庆新歌分享会、2019-04-14 忆声有你生日见面会）",
         "data/setlists.json",
-        "**66**；与 activity_dates=384 严格分开，永不合用；线上大屏只覆盖官宣窗口，不含 2019-04-14 等早期场次")
+        "**66**；与 activity_dates（另计） 严格分开，永不合用；线上大屏只覆盖官宣窗口，不含 2019-04-14 等早期场次")
     try:
         _am = _load("data/activity_master.json") or {}
         _adates = len({r.get("date") for r in (_am.get("rows") or []) if r.get("date")})
     except Exception:
         _adates = None
     add("activity_dates", "全部公开活动日期", _adates,
-        "activity_master 的去重日期数（含综艺/晚会/宣传等，不等于有歌单场次）",
+        "activity_master 的去重活动登记日期（含综艺/晚会/其他历史登记；本次已核四条宣传关联另列，不等于已证实演出或有歌单场次）",
         "data/activity_master.json",
-        "**384**；与 setlist_shows=66 严格分开，永不合用")
+        f"**{_adates}**；与 setlist_shows=66 严格分开，永不合用")
     add("cities", "巡演城市数", _count(cj, "city_count"), "去重城市", "data/cities.json", "")
 
     # 现场曲目

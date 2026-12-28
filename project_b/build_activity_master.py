@@ -32,9 +32,9 @@ sys.path.insert(0, str(SITE / "project_b"))
 from song_names import canon  # noqa: E402
 
 A = os.environ.get("WX409_ACTIVITY_XLSX") or r"E:\wx\index_records\王晰演出活动.xlsx"
-B = r"E:\wx\index_records\长表已核对_20260903.xlsx"
+B = os.environ.get("WX409_ACTIVITY_WEIBO_XLSX") or r"E:\wx\index_records\长表已核对_20260903.xlsx"
 OUT_JSON = SITE / "data" / "activity_master.json"
-OUT_MD = Path(r"E:\wx\论文素材_王晰作传\活动总表_合并版.md")
+OUT_MD = Path(os.environ.get("WX409_ACTIVITY_MD") or r"E:\wx\论文素材_王晰作传\活动总表_合并版.md")
 
 # 分类：按「标题 + 备注」首个命中的桶。⚠️ 关键字必须够窄——曾用单字「节」，
 # 结果「点歌环节」把演唱会误判成「晚会/典礼」（2026-10-10 修）。节日类改成显式枚举。
@@ -159,7 +159,13 @@ def main() -> int:
         rows.append(_row)
     # ② 微博核对版
     df2 = pd.read_excel(B, sheet_name=0)
+    from activity_evidence_roles import review_roles, EVENT_ID
+    canonical = json.loads((SITE / "data/setlists.json").read_text(encoding="utf-8"))["setlists"]
+    reviews, linked_evidence = review_roles(B, df2, canonical)
     for _, r in df2.iterrows():
+        review = reviews.get(str(r.get("事件key")))
+        if review and review["证据角色"] == "promotion":
+            continue
         d = pd.to_datetime(r.get("事件日期"), errors="coerce")
         if pd.isna(d):
             continue
@@ -170,6 +176,8 @@ def main() -> int:
                      "songs": split_songs(r.get("提到歌曲")),
                      "evidence": str(r.get("佐证原文") or "")[:200],
                      "source": "微博核对版", "status": str(r.get("状态") or "")})
+        if review:
+            rows[-1].update(reviewed_event_id=EVENT_ID, source_publication_date=review["发帖日期"], source_evidence_ids=[x["source_id"] for x in linked_evidence])
     # 应用人工更正（日期-城市错配）
     try:
         corr = json.loads((Path(__file__).resolve().parent.parent / "data" / "activity_corrections.json")
@@ -236,6 +244,8 @@ def main() -> int:
                "song_event_counts": {k: len(v) for k, v in
                                      sorted(song_events.items(), key=lambda kv: -len(kv[1]))},
                "rows": uniq}
+    if linked_evidence:
+        payload.update(linked_event_evidence=linked_evidence, n_linked_event_evidence=len(linked_evidence), n_promotion_evidence=sum(x["role"] == "promotion" for x in linked_evidence), activity_scope="档案活动登记；已核重庆四条宣传证据另列，不作独立演出。其余历史活动不等于全部已证实演。")
     OUT_JSON.write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
 
     L = ["# 活动总表（合并版：百科 + 微博核对）", "",
@@ -264,6 +274,8 @@ def main() -> int:
           "- ② 微博核对版含「佐证原文」与状态（疑似长表缺失/歌单差异/基本一致）",
           "- ② 作者自述**粗糙且有错误、不含最新活动（《沉响与长歌》）** → 本表保留 status 字段以便复核",
           "- 曲目经 canon() 归一；同名不同歌的情况仍可能合并（待核）", ""]
+    if linked_evidence:
+        L += ["", "## 已核同一演出关联证据（不增加活动条数）", "", *[f"- {x['publication_date']}｜{x['scope']}｜[来源]({x['source_url']})｜关联 2026-06-13 重庆" for x in linked_evidence], ""]
     if os.environ.get("WX409_SKIP_EXTERNAL_WRITES") != "1":
         OUT_MD.write_text("\n".join(L), encoding="utf-8")
 

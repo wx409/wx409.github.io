@@ -13,8 +13,8 @@
     },
     "B": {
       "songs_meta": 705,
-      "activity_events": 469,
-      "activity_dates": 384,
+      "activity_events": 465,
+      "activity_dates": 380,
       "setlist_shows": 66,
       "setlist_rows": 1260,
       "songs_shows_shows": 66,
@@ -45,13 +45,13 @@
     {
       "key": "activity_rows",
       "A": 215,
-      "B": 469,
+      "B": 465,
       "why": "A 只读王晰演出活动.xlsx；B 合并百科版 + 微博核对版"
     },
     {
       "key": "activity_dates",
       "A": 208,
-      "B": 384,
+      "B": 380,
       "why": "同上；B 日期池更大"
     },
     {
@@ -69,7 +69,7 @@
     {
       "key": "performance_events",
       "A": 71,
-      "B": 469,
+      "B": 465,
       "why": "A 的 performance_events 只是大屏近期窗口，不是全量活动表"
     },
     {
