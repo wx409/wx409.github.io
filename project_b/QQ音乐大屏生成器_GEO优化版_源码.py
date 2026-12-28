@@ -603,6 +603,8 @@ def standardize_df(df, filename):
         v = df_std["listeners"]
         ok = df["状态"].eq("成功") & np.isfinite(v) & v.ge(0) & v.mod(1).eq(0)
         df_std.loc[~ok, "listeners"] = np.nan
+    if PEAK_GRADE_HEADER in df:
+        df_std["_peak_identity_grade"] = df[PEAK_GRADE_HEADER].fillna("identity_unknown")
     df_std["data_date"] = date_str
     df_std["song_name"] = df_std["song_name"].astype(str).str.strip()
     bad_names = {"歌曲名称", "歌曲名", "歌名", "曲名", "nan", "None", ""}
@@ -711,6 +713,177 @@ def assign_uids(df_all, mid2name, name2mids):
     logger.info(f"uid 展示名归并: {len(name_map)} 个身份, 共耗时 {time.time()-_t0:.1f}s")
     return df_all, name_map
 
+
+PEAK_RULEBOOK_PATH = r"E:\wx\peak_identity_rules.json"
+PEAK_GRADE_HEADER = "峰值身份核验"
+
+def load_peak_rulebook(path=None):
+    from pathlib import Path
+    p = Path(path or PEAK_RULEBOOK_PATH)
+    data = json.loads(p.read_text(encoding="utf-8-sig"))
+    if data.get("schema") != "wx409.monthly_peak_identity/1":
+        raise ValueError("monthly peak rulebook schema mismatch")
+    exclusions = data.get("historical_exclusions")
+    aliases = data.get("verified_aliases")
+    if not isinstance(exclusions, list) or not isinstance(aliases, dict):
+        raise ValueError("monthly peak rulebook structure invalid")
+    seen = set()
+    for x in exclusions:
+        if not (re.fullmatch(r"[0-9a-f]{64}", x.get("raw_sha256", "")) and
+                isinstance(x.get("row"), int) and x["row"] >= 2 and
+                re.fullmatch(r"L:[A-Za-z0-9]+", x.get("uid", "")) and
+                re.fullmatch(r"\d{4}-\d{2}-\d{2}", x.get("date", "")) and
+                isinstance(x.get("raw_name"), str) and x["raw_name"] and
+                isinstance(x.get("value"), (float,int)) and
+                np.isfinite(x["value"]) and x["value"] >= 0 and x["value"] % 1 == 0 and
+                isinstance(x.get("paths"), list) and x["paths"]):
+            raise ValueError("invalid exact monthly peak exclusion")
+        for path in x["paths"]:
+            key = (os.path.normcase(os.path.abspath(path)), x["row"])
+            if key in seen:
+                raise ValueError("duplicate monthly peak exclusion path/row")
+            seen.add(key)
+    for mid, entries in aliases.items():
+        if not re.fullmatch(r"[A-Za-z0-9]+", mid) or not isinstance(entries,list):
+            raise ValueError("invalid verified alias MID")
+        for x in entries:
+            if not isinstance(x,dict) or not isinstance(x.get("title"),str) or not x["title"].strip() or not isinstance(x.get("evidence"),str) or not x["evidence"].strip():
+                raise ValueError("alias lacks explicit title/evidence")
+    return data
+
+
+def peak_title_key(value):
+    import unicodedata
+    # Unicode normalization and case/space only; never strip version, language or live labels.
+    return re.sub(r"\s+","",unicodedata.normalize("NFKC",str(value)).casefold())
+
+
+def load_peak_title_registry(path, rulebook):
+    frame = pd.read_excel(path, header=0)
+    names = {}
+    for _,row in frame.iterrows():
+        if len(row)<4 or pd.isna(row.iloc[1]) or pd.isna(row.iloc[3]):
+            continue
+        mid=extract_mid(row.iloc[3])
+        title=str(row.iloc[1]).strip()
+        if mid and title and title not in ("歌曲名称","歌曲名","nan"):
+            names.setdefault(mid,set()).add(peak_title_key(title))
+            # User's link catalogue explicitly lists the second title for this SAME row/MID.
+            # No global (Live) stripping, translation or cross-MID name merge.
+            secondary=row.get("歌曲名称.1")
+            if pd.notna(secondary) and str(secondary).strip() and str(secondary).strip() not in ("歌曲名称","歌曲名","nan"):
+                names[mid].add(peak_title_key(secondary))
+    for mid, aliases in rulebook["verified_aliases"].items():
+        if mid not in names:
+            continue
+        for x in aliases:
+            names[mid].add(peak_title_key(x["title"]))
+    return names
+
+
+def grade_peak_sample(row, registry):
+    # Keep raw number, title and generic collection status. This is peak-only evidence metadata.
+    mid=extract_mid(row.get("链接"))
+    title=row.get("歌曲名称")
+    v=clean_numeric(row.get("当前收听人数"))
+    if row.get("状态")!="成功" or not np.isfinite(v) or v<0 or v%1:
+        return "invalid_sample"
+    if not mid or not title or mid not in registry:
+        return "identity_unknown"
+    if peak_title_key(title) not in registry[mid]:
+        return "title_conflict"
+    # Requested link + expected title agree; not an independent page-returned MID proof.
+    return "requested_mid_title_match"
+
+
+def verify_peak_original(path, rule):
+    import hashlib
+    from pathlib import Path
+    from openpyxl import load_workbook
+    p=Path(path)
+    if hashlib.sha256(p.read_bytes()).hexdigest()!=rule["raw_sha256"]:
+        raise ValueError("monthly peak evidence SHA drift: "+str(p))
+    day=verified_batch_date(str(p)) or parse_date_from_filename(p.name)
+    if day!=rule["date"]:
+        raise ValueError("monthly peak evidence date drift: "+str(p))
+    wb=load_workbook(p,read_only=True,data_only=True)
+    try:
+        if len(wb.worksheets)!=1:
+            raise ValueError("monthly peak evidence sheet drift")
+        ws=wb.worksheets[0]
+        header=next(ws.iter_rows(min_row=1,max_row=1,values_only=True))
+        if any(header.count(k)!=1 for k in ("链接","歌曲名称","当前收听人数","状态")):
+            raise ValueError("monthly peak evidence header drift")
+        vals=list(ws.iter_rows(min_row=rule["row"],max_row=rule["row"],values_only=True))
+        if len(vals)!=1:
+            raise ValueError("monthly peak evidence physical row absent")
+        row=dict(zip(header,vals[0]))
+        if ("L:"+str(extract_mid(row["链接"]))!=rule["uid"] or
+            row["歌曲名称"]!=rule["raw_name"] or
+            clean_numeric(row["当前收听人数"])!=rule["value"] or row["状态"]!="成功"):
+            raise ValueError("monthly peak evidence row drift: "+str(p))
+    finally:
+        wb.close()
+
+
+def build_monthly_peak_view(raw_frame, all_files, rulebook, month=None):
+    """Independent peak-only view from existing in-memory raw cache; never mutate general metrics."""
+    if raw_frame.empty:
+        return {"month":month,"peaks":{},"excluded_rows":0}
+    dates=pd.to_datetime(raw_frame["data_date"],errors="coerce")
+    m=month or dates.max().strftime("%Y-%m")
+    begin=pd.Timestamp(m+"-01");end=begin+pd.DateOffset(months=1)
+    cols=("uid","data_date","_src_path","song_name","listeners","_seq")
+    columns=[c for c in (*cols,"_peak_identity_grade") if c in raw_frame]
+    local=raw_frame.loc[dates.ge(begin)&dates.lt(end),columns].copy().reset_index(drop=True)
+    if local.empty:
+        return {"month":m,"peaks":{},"excluded_rows":0}
+    if "listeners" not in local:
+        local["listeners"]=np.nan
+    if any(c not in local for c in cols):
+        raise ValueError("monthly peak provenance unavailable")
+    numbers=pd.to_numeric(local["listeners"],errors="coerce")
+    eligible=numbers.notna() & np.isfinite(numbers) & numbers.ge(0) & numbers.mod(1).eq(0)
+    # Legacy archives had no grade; exact historic exclusions apply below. New graded rows
+    # with unknown, invalid or conflicting titles never enter this monthly peak view.
+    if "_peak_identity_grade" in local:
+        grade=local["_peak_identity_grade"]
+        eligible &= grade.isna() | grade.eq("requested_mid_title_match")
+    src=local["_src_path"]
+    paths=src.map({p:os.path.normcase(os.path.abspath(str(p))) for p in src.unique()})
+    selected={os.path.normcase(os.path.abspath(str(p))) for p in all_files}
+    excluded=0
+    for rule in rulebook["historical_exclusions"]:
+        if not rule["date"].startswith(m+"-"):
+            continue
+        for path in rule["paths"]:
+            key=os.path.normcase(os.path.abspath(path))
+            if key not in selected:
+                if paths.eq(key).any():
+                    raise ValueError("monthly peak source cache scope drift: "+path)
+                continue
+            verify_peak_original(path,rule)
+            match=(paths.eq(key)&local["uid"].eq(rule["uid"])&
+                   local["song_name"].eq(rule["raw_name"])&numbers.eq(rule["value"])&
+                   pd.to_datetime(local["data_date"]).eq(pd.Timestamp(rule["date"])))
+            if int(match.sum())!=1:
+                raise ValueError("monthly peak cache mapping is not unique: "+path)
+            eligible &= ~match
+            excluded += 1
+    view=local.loc[eligible,["uid","data_date","_seq"]].copy()
+    view["value"]=numbers.loc[eligible]
+    # Stable tie: earliest calendar date, earliest known scheduled batch; UID order for equal ranking.
+    view["_seq"]=pd.to_numeric(view["_seq"],errors="coerce").fillna(2400)
+    view=view.sort_values(["value","data_date","_seq","uid"],ascending=[False,True,True,True],kind="mergesort").drop_duplicates("uid")
+    peaks={}
+    for _,row in view.iterrows():
+        seq=int(row["_seq"]);day=pd.Timestamp(row["data_date"]).strftime("%Y-%m-%d")
+        known=0<=seq<=2359 and seq%100<60
+        label=("%s %02d:%02d"%(day,seq//100,seq%100)) if known else (day+" 日档（时刻未记录）")
+        peaks[row["uid"]]={"value":int(row["value"]),"peak_at":label}
+    return {"month":m,"peaks":peaks,"excluded_rows":excluded}
+
+
 def load_all_history(dirs, use_cache=True):
     # ---- 增量合并缓存：只读取新增/变更的 Excel，历史结果从缓存载入 ----
     cache_key = lambda p: f"{os.path.getsize(p)}:{os.path.getmtime(p)}"
@@ -814,6 +987,9 @@ def load_all_history(dirs, use_cache=True):
     df_all["mid"] = df_all["link"].map(extract_mid)
     mid2name, name2mids = build_link_registry(df_all)
     df_all, name_map = assign_uids(df_all, mid2name, name2mids)
+    monthly_peak = build_monthly_peak_view(df_all, all_files, load_peak_rulebook())
+    # Private derived metadata and exact exclusion scope affect only the monthly peak view.
+    df_all = df_all.drop(columns=["_peak_identity_grade"], errors="ignore")
 
     # 当日收听峰值：不再预设「18 点后」，改为比较当天全部批次，取最大值并记录出现在哪一批
     _eve_series = None
@@ -884,7 +1060,7 @@ def load_all_history(dirs, use_cache=True):
         logger.info(f"指数口径校准: {calibrated}/{len(df_all)} 行采用『昨日音乐指数』官方值（{calibrated / max(len(df_all),1) * 100:.1f}%），其余为当日终批音乐指数")
         LINEAGE["index_calibration"] = {"rows": int(calibrated), "total": int(len(df_all)),
                                         "pct": round(calibrated / max(len(df_all),1) * 100, 1)}
-    return df_all, {"mid2name": mid2name, "name_map": name_map}
+    return df_all, {"mid2name": mid2name, "name_map": name_map, "monthly_peak": monthly_peak}
 
 # ============================================================
 def extract_listener_from_dirs(scan_dirs, use_cache=True):
@@ -1590,7 +1766,7 @@ def compute_daily_listen(df_all, total_songs, min_active=5, top_n=500, min_displ
     }
 
 
-def compute_monthly(df_all, month=None):
+def compute_monthly(df_all, month=None, *, verified_peak=None):
     """当月（默认最新数据月）榜单：新上榜排行 + 指标排行（2026-09-01 新增 / 2026-09-08 口径修订）
     new_songs: 当月内逐日「昨日无指数/无记录、当日有指数」的歌曲，逐条列出（first_day=首次上榜日，
                days=当月「新上榜」事件次数（含回流段数）, chart_days=当月有指数天数（回流日也计入）,
@@ -1677,7 +1853,7 @@ def compute_monthly(df_all, month=None):
     # 当月收听峰值 Top（晚间口径）
     lpk_col = "listeners_eve" if "listeners_eve" in mdf.columns else ("listeners" if "listeners" in mdf.columns else None)
     top_lp = []
-    if lpk_col:
+    if lpk_col and verified_peak is None:
         _ix = mdf.groupby("uid")[lpk_col].idxmax().dropna()
         _cols = ["uid", lpk_col] + [c for c in ("listeners_eve_src", "data_date") if c in mdf.columns]
         lpk = mdf.loc[_ix, _cols].copy() if len(_ix) else mdf.iloc[0:0][_cols]
@@ -1694,6 +1870,13 @@ def compute_monthly(df_all, month=None):
                 "peak": int(r[lpk_col]),
                 "peak_at": (("%s %s" % (_day, _hhmm)).strip() if _day or _hhmm else None),
             })
+    if verified_peak is not None:
+        if verified_peak["month"] != m:
+            raise ValueError("verified monthly peak month mismatch")
+        allowed=set(mdf["uid"])
+        ranked=sorted(((u,v) for u,v in verified_peak["peaks"].items() if u in allowed and v["value"]>0),
+                      key=lambda pair:(-pair[1]["value"],pair[0]))[:15]
+        top_lp=[{"song":str(uid2disp.get(u,u)), "peak":v["value"], "peak_at":v["peak_at"]} for u,v in ranked]
     return {"month": m, "new_songs": new_songs, "top_index": top_idx, "top_listeners": top_lp}
 
 
@@ -4124,7 +4307,7 @@ setTimeout(function(){
         if (x.chart_days !== undefined && x.chart_days !== null && x.chart_days > 0) right += '<span style="color:#5bc2e7;margin-right:6px" title="本月有指数天数（含回流日）">本月上榜 ' + x.chart_days + ' 日</span>';
         if (x.peak_index !== undefined && x.peak_index !== null) right += '<span style="color:#e0b64f" title="首榜 ' + (x.first_day || '') + ' · 当月最高指数">峰值 ' + x.peak_index + '</span>';
         else if (!right && x.days) right = '<span style="color:#5bc2e7">' + x.days + '日</span>';
-        else if (!right) right = '<span style="color:#e0b64f">' + valFmt(x) + '</span>';
+        else if (!right) right = '<span style="color:#e0b64f" title="'+(x.peak_at ? '峰值采集批次：'+x.peak_at : '')+'">' + valFmt(x) + '</span>';
         return '<div style="display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px solid rgba(255,255,255,.04);font-size:12px">' +
           '<span style="color:#8c959f;width:22px">' + (i+1) + '</span>' +
           '<span style="color:#c8cce0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="' + x.song + ' 首榜' + (x.first_day || '') + '">' + x.song + '</span>' +
@@ -4135,7 +4318,7 @@ setTimeout(function(){
     mb.innerHTML =
       col('🆕 当月新上榜排行', mo.new_songs, function(x){ return x.first_day; }, '本月暂无「昨日无指数→当日出现」的新上榜歌', 99) +
       col('📈 当月日均指数 Top', mo.top_index, function(x){ return x.avg_index; }, '本月暂无指数数据') +
-      col('👥 当月收听峰值 Top', mo.top_listeners, function(x){ return x.peak; }, '本月暂无收听数据');
+      col('👥 当月收听峰值 Top', mo.top_listeners, function(x){ return x.peak; }, '本月暂无经核收听峰值');
   }
 })();
 // ===== 日报层：数据新鲜度条 + insight-meta + 微趋势图 + 异动警报 =====
@@ -7186,7 +7369,7 @@ def rebuild_dashboard():
     archive_frame.to_excel(latest_excel, index=False)
     logger.info(f"原始数据已本地归档: {raw_excel}（{len(archive_frame)} 行）")
 
-    payload["monthly"] = compute_monthly(df_all)
+    payload["monthly"] = compute_monthly(df_all, verified_peak=registry_info["monthly_peak"])
     result = generate_dashboard(payload, DASHBOARD_DIR)
     # 自动部署到网站（失败不影响采集，仅记录日志）
     auto_deploy(DASHBOARD_DIR)
@@ -7219,6 +7402,11 @@ def main(mode="full", run_time_str="", batch_started_at=None, *, scheduled=False
         logger.error("未安装 DrissionPage，无法执行浏览器监测。请运行: pip install DrissionPage")
         return
     links = read_links(EXCEL_INPUT)
+    try:
+        peak_registry=load_peak_title_registry(EXCEL_INPUT,load_peak_rulebook())
+    except Exception as e:
+        logger.warning("峰值身份登记不可用，原始采样仍照常留存，身份暂列未核: %s",e)
+        peak_registry={}
     total = len(links)
     if total == 0:
         return
@@ -7265,6 +7453,8 @@ def main(mode="full", run_time_str="", batch_started_at=None, *, scheduled=False
             if idx not in seen:
                 results.append({"序号":idx, "链接":url, "状态":"失败: 无返回，待复核"})
     results.sort(key=lambda x: x["序号"])
+    for result in results:
+        result[PEAK_GRADE_HEADER]=grade_peak_sample(result,peak_registry)
     df_out = pd.DataFrame(results)
 
     if mode == "quick":
@@ -7273,6 +7463,7 @@ def main(mode="full", run_time_str="", batch_started_at=None, *, scheduled=False
         col_order = ["序号", "歌曲名称", "演唱者", "昨日音乐指数", "较前一日",
                      "昨日全站排名", "较前一日1", "当前时间", "全站排名",
                      "音乐指数", "当前收听人数", "历史成绩", "链接", "状态"]
+    col_order.append(PEAK_GRADE_HEADER)
     if peak_only:
         df_out = df_out.reindex(columns=col_order)
     col_order = [c for c in col_order if c in df_out.columns]

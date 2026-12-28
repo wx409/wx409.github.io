@@ -9,9 +9,9 @@ import numpy as np
 SRC=next(Path(__file__).resolve().parent.glob("QQ音乐大屏*源码.py"))
 def functions(src):
     module=ast.parse(src)
-    names=set("is_peak_file get_output_filename main worker parse_date_from_filename clean_numeric clean_pct norm_name extract_mid detect_header_row match_song_col fuzzy_match_column guess_song_col_by_content standardize_df verified_batch_date apply_verified_batch_dates read_one_excel build_link_registry assign_uids load_all_history extract_listener_from_dirs compute_monthly".split())
+    names=set("is_peak_file get_output_filename main worker parse_date_from_filename clean_numeric clean_pct norm_name extract_mid detect_header_row match_song_col fuzzy_match_column guess_song_col_by_content standardize_df verified_batch_date apply_verified_batch_dates read_one_excel build_link_registry assign_uids load_all_history extract_listener_from_dirs compute_monthly peak_title_key grade_peak_sample build_monthly_peak_view verify_peak_original".split())
     module.body=[n for n in module.body if (isinstance(n,ast.FunctionDef) and n.name in names)
-        or (isinstance(n,ast.Assign) and getattr(n.targets[0],"id","") in {"SCHEDULE","NONSONG_PATTERN","PEAK_ONLY_SLOTS","MORNING_PEAK_SLOTS","_VERIFIED_BATCH_DATE","MERGE_CACHE_VERSION"})]
+        or (isinstance(n,ast.Assign) and getattr(n.targets[0],"id","") in {"SCHEDULE","NONSONG_PATTERN","PEAK_ONLY_SLOTS","MORNING_PEAK_SLOTS","PEAK_GRADE_HEADER","_VERIFIED_BATCH_DATE","MERGE_CACHE_VERSION"})]
     env=dict(globals(),random=Mock(uniform=lambda *args:0),LINEAGE={},logger=logging.getLogger("isolated"))
     exec(compile(module,str(SRC),"exec"),env)
     return env
@@ -30,7 +30,7 @@ class Peak(unittest.TestCase):
             DOWNLOAD_MAIN=t.name+"/dl",DB_INCREMENT=t.name+"/db",QUICK_DIR=str(self.q),
             MERGE_CACHE_PATH=t.name+"/cache",TAB_COUNT_QUICK=1,TAB_COUNT_FULL=1,init_browser=Mock,
             read_links=lambda _: [(i,"https://example.invalid/?mid=M%d"%i) for i in (1,2,3)],
-            scrape_one=scrape,rebuild_dashboard=self.rebuild)
+            scrape_one=scrape,rebuild_dashboard=self.rebuild,load_peak_rulebook=lambda:{"historical_exclusions":[],"verified_aliases":{}},load_peak_title_registry=lambda *_:{"M1":{"同名"},"M2":{"同名"},"M3":{"同名"}})
     def collect(self,slot,mode="quick",scheduled=True):
         self.e["main"](mode,slot,datetime.strptime("2026-12-26 "+slot,"%Y-%m-%d %H:%M"),scheduled=scheduled)
     def test_ten(self):
@@ -42,7 +42,7 @@ class Peak(unittest.TestCase):
             name="2026.12.26_"+slot.replace(":","")+"_quick.xlsx"
             self.assertTrue(self.e["is_peak_file"](name))
             self.assertTrue(self.e["is_peak_file"](name.replace(".xlsx","_1.xlsx")))
-            self.assertEqual(list(pd.read_excel(self.q/name)),["序号","歌曲名称","演唱者","当前时间","当前收听人数","链接","状态"])
+            self.assertEqual(list(pd.read_excel(self.q/name)),["序号","歌曲名称","演唱者","当前时间","当前收听人数","链接","状态","峰值身份核验"])
         self.rebuild.assert_not_called()
     def test_dawn_and_monthly_max(self):
         for slot,val in (("8:05",120),("8:15",100),("08:25",95),("13:09",60),("18:55",85),("20:30",90)):
@@ -63,8 +63,8 @@ class Peak(unittest.TestCase):
         self.e["main"]("quick","8:05",datetime(2026,12,27,8,5),scheduled=True)
         self.rows=[900,None,999]
         self.e["main"]("quick","8:05",datetime(2026,11,27,8,5),scheduled=True)
-        data,_=self.e["load_all_history"]([str(self.q)])
-        m=self.e["compute_monthly"](data,"2026-12")
+        data,reg=self.e["load_all_history"]([str(self.q)])
+        m=self.e["compute_monthly"](data,"2026-12",verified_peak=reg["monthly_peak"])
         self.assertEqual(m["top_listeners"][0]["peak"],130)
         self.assertEqual(m["top_listeners"][0]["peak_at"],"2026-12-26 08:05")
         self.assertEqual(m["top_index"],[])
