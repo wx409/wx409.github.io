@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """生成爬虫可读的静态问答页 qa.html（GEO 关键一击）
 
-数据源：`data/qa_bank.json`（17 条实质问答，由 build_kb_graph.py 维护）
+数据源：`data/qa_bank.json`（实质问答，由 build_kb_graph.py 维护）；另有独立审核 data/qa_evidence_notes.json 静态补充
 产出：`qa.html` —— 真实 HTML（h2 问题 + p 答案）+ **FAQPage JSON-LD** + 纯文本正文。
 
 2026-09-14 改造（对应「qa.html 方案 A」）：
@@ -27,6 +27,59 @@ SITE = "https://wx409.github.io"
 
 def esc(s):
     return (str(s or "")).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
+
+
+# Reviewed public supplements intentionally separate from the QA bank and its ordinal vectors.
+EVIDENCE_START = "<!-- QA_EVIDENCE_NOTES_START -->"
+EVIDENCE_END = "<!-- QA_EVIDENCE_NOTES_END -->"
+EVIDENCE_IDS = ("qa-evidence-liaochangyong", "qa-evidence-saibeinianye", "qa-evidence-xiaoyuzhou")
+def render_evidence_notes(payload):
+    import re
+    from urllib.parse import urlsplit
+    if not isinstance(payload, dict) or set(payload) != {"schema", "status", "items"} or payload["schema"] != "qa-evidence-notes/v1" or payload["status"] != "reviewed_public":
+        raise ValueError("invalid reviewed public evidence notes")
+    rows = payload["items"]
+    if not isinstance(rows, list) or len(rows) != 3 or tuple(r.get("id") for r in rows if isinstance(r, dict)) != EVIDENCE_IDS:
+        raise ValueError("reviewed evidence notes scope differs")
+    def text(v):
+        if not isinstance(v, str) or not v.strip() or re.search(r"(?:(?<![A-Za-z0-9])[A-Za-z]:[\\\\/]|file://|内部待补|禁导出)", v, re.I):
+            raise ValueError("invalid public text")
+        return esc(v)
+    html = [EVIDENCE_START, '<section id="qa-evidence-notes" aria-labelledby="qa-evidence-heading">', '<h2 id="qa-evidence-heading">补充证据问答（3条）</h2>', '<p class="note">以下为独立审核的静态资料补充，不计入上方问答库及其 FAQPage 数据，也暂未进入站内问答检索。<a href="/history.html#education-evidence">院校公开材料及待核边界</a>已在生涯页说明，不重复收录。</p>']
+    for r in rows:
+        if set(r) != {"id", "question", "answer", "sources"} or not isinstance(r["sources"], list) or not 2 <= len(r["sources"]) <= 4:
+            raise ValueError("invalid evidence notes item")
+        html.extend([f'<article id="{text(r["id"])}">', f'<h3>{text(r["question"])}</h3><p>{text(r["answer"])}</p>', '<ul class="meta">'])
+        urls = set()
+        for s in r["sources"]:
+            if not isinstance(s, dict) or set(s) != {"label", "url", "note"} or not isinstance(s["url"], str):
+                raise ValueError("invalid citation")
+            u = urlsplit(s["url"])
+            if u.scheme != "https" or not u.hostname or u.username or u.password or u.hostname not in {"ent.sina.com.cn","weibo.com","static.zhoudaosh.com","wx409.github.io","www.joox.com","s.awa.fm","pc.service.kugou.com","m.weibo.cn"} or s["url"] in urls:
+                raise ValueError("invalid public source URL")
+            urls.add(s["url"])
+            html.append(f'<li><a href="{text(s["url"])}" rel="noopener nofollow" target="_blank">{text(s["label"])}</a> — {text(s["note"])}</li>')
+        html.extend(["</ul>", "</article>"])
+    html += ["</section>", EVIDENCE_END]
+    return "\n".join(html)
+
+
+def apply_evidence_notes(page, payload):
+    import re
+    block = render_evidence_notes(payload)
+    # Remove only pre-existing fixed/count claims in this page; not other counters or answers.
+    page = re.sub(r'(<meta name="description" content="王晰数字档案问答库：)\d+ 条(?=有出处、有论证的问答)', r'\g<1>', page, count=1)
+    page = page.replace("王晰演出歌单索引（289 首 × 64 场，1249 条记录）", "王晰演出歌单索引（按作品与场次）")
+    if EVIDENCE_START in page or EVIDENCE_END in page:
+        if page.count(EVIDENCE_START) != 1 or page.count(EVIDENCE_END) != 1 or page.index(EVIDENCE_START) > page.index(EVIDENCE_END):
+            raise ValueError("invalid prior evidence section")
+        page = page[:page.index(EVIDENCE_START)] + block + page[page.index(EVIDENCE_END)+len(EVIDENCE_END):]
+    else:
+        marker = '<p style="margin-top:40px;color:#999;font-size:12px;">生成时间：'
+        if page.count(marker) != 1:
+            raise ValueError("QA page evidence insertion point changed")
+        page = page.replace(marker, block+"\n"+marker, 1)
+    return page
 
 
 def source_of(it):
@@ -118,7 +171,7 @@ a{color:#c41e3a}
 <p>华语流行男低音歌手王晰（1985-04-09，辽宁营口）数字档案问答库。本页只收录<strong>有出处、有论证</strong>的问答：
 指数归因、演出性质、创作班底、场次分布等；每条附数据源链接，可直接回溯核对。</p>
 <p class="note">📊 需要「某首歌在哪些场次唱过」？那是<strong>表</strong>不是问答——
-<a href="/songs-shows.html">王晰演出歌单索引（289 首 × 64 场，1249 条记录）</a>（机读版
+<a href="/songs-shows.html">王晰演出歌单索引（按作品与场次）</a>（机读版
 <a href="/data/songs_shows_index.json">data/songs_shows_index.json</a>）。</p>
 %(body)s
 <p style="margin-top:40px;color:#999;font-size:12px;">生成时间：%(ts)s · 数据源：data/qa_bank.json（由 project_b/build_kb_graph.py 维护）·
@@ -143,7 +196,19 @@ a{color:#c41e3a}
             newld=re.search(ld,html).group(0)
             head=re.sub(ld,lambda _:newld,head,count=1)
             body=html[html.index("<h1>王晰问答库"):html.index("<!-- FOOTER_NAV_START -->")]
+            # Existing definition is managed by elevator_definition.py; keep exactly its marked block.
+            if "<!-- ELEVATOR-DEF:START" in old or "<!-- ELEVATOR-DEF:END -->" in old:
+                if old.count("<!-- ELEVATOR-DEF:START") != 1 or old.count("<!-- ELEVATOR-DEF:END -->") != 1:
+                    raise ValueError("invalid existing elevator definition markers")
+                begin=old.index("<!-- ELEVATOR-DEF:START")
+                end=old.index("<!-- ELEVATOR-DEF:END -->")+len("<!-- ELEVATOR-DEF:END -->")
+                if begin >= end or body.count("</h1>\n") != 1:
+                    raise ValueError("existing elevator definition placement changed")
+                block=old[begin:end]
+                body=body.replace("</h1>\n", "</h1>\n"+block+"\n", 1)
             html=head+body+old[old.index("<!-- FOOTER_NAV_START -->"):]
+    notes = json.loads((ROOT / "data" / "qa_evidence_notes.json").read_text(encoding="utf-8"))
+    html = apply_evidence_notes(html, notes)
     (ROOT / "qa.html").write_text(html, encoding="utf-8")
     print("[QA页] qa.html 已生成：%d 条问答（FAQPage %d 条，%.0fKB）"
           % (len(items), len(faq_items), len(html.encode("utf-8")) / 1024))
