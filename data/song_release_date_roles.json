@@ -1,0 +1,233 @@
+{
+  "schema": "song-release-date-roles/v2",
+  "policy": "作品数字上线报道，不判全球首发、具体录音同一性、平台版本或指数分析时间；旧标量归档不改。",
+  "records": [
+    {
+      "work_id": "work:你是青山",
+      "title": "你是青山",
+      "context": "电视剧《绿水青山带笑颜》主题曲",
+      "artists": [
+        "王晰"
+      ],
+      "earlier": {
+        "date": "2020-03-18",
+        "label": "作品中国内地数字上线公告",
+        "sources": [
+          {
+            "label": "工作室当日已上线公告",
+            "url": "https://weibo.com/7215995153/Iz5fAByld",
+            "detail": "当地原帖，发布与实际上线明确，不判全球首发"
+          },
+          {
+            "label": "Apple HK单曲",
+            "url": "https://music.apple.com/hk/song/1503188696",
+            "detail": "平台目录或同期制作方稿，仅确认所示日期角色"
+          }
+        ]
+      },
+      "later": [],
+      "legacy": {
+        "date": "2020-03-18",
+        "label": "两母表原登记，与当日上线公告相符",
+        "role": "legacy_confirmed_digital"
+      },
+      "qa_anchor": {
+        "name": "你是青山",
+        "attr": "OST/单曲",
+        "legacy_lite_release": "-",
+        "lyricist": "嫩成",
+        "composer": "逄博"
+      }
+    },
+    {
+      "work_id": "work:如翡",
+      "title": "如翡",
+      "context": "网剧《有翡》插曲",
+      "artists": [
+        "王晰",
+        "赖美云"
+      ],
+      "earlier": {
+        "date": "2020-12-16",
+        "label": "作品中国内地数字上线公告",
+        "sources": [
+          {
+            "label": "工作室当日已上线公告",
+            "url": "https://weibo.com/7215995153/JyHnD0flx",
+            "detail": "当地原帖，发布与实际上线明确，不判全球首发"
+          },
+          {
+            "label": "JOOX MO原声带，王晰与赖美云；同期制作方稿",
+            "url": "https://www.joox.com/mo/album/dPKmAjJ%2BbJJE_%2BKhbdQD%2BQ%3D%3D",
+            "detail": "平台目录或同期制作方稿，仅确认所示日期角色"
+          },
+          {
+            "label": "制作方数字专辑发布稿",
+            "url": "https://k.sina.cn/article_6603460116_18998ce1400100s31r.html?from=ent&subch=music",
+            "detail": "平台目录或同期制作方稿，仅确认所示日期角色"
+          }
+        ]
+      },
+      "later": [],
+      "legacy": {
+        "date": "2020-12-16",
+        "label": "两母表原登记，与当日上线公告相符",
+        "role": "legacy_confirmed_digital"
+      },
+      "qa_anchor": {
+        "name": "如翡",
+        "attr": "OST/单曲",
+        "legacy_lite_release": "-",
+        "lyricist": "张靖怡",
+        "composer": "刘炫豆"
+      }
+    },
+    {
+      "work_id": "work:罗辑",
+      "title": "罗辑",
+      "context": "喜马拉雅广播剧《三体》第四季人物曲",
+      "artists": [
+        "王晰"
+      ],
+      "earlier": {
+        "date": "2021-02-03",
+        "label": "作品中国内地数字上线公告",
+        "sources": [
+          {
+            "label": "工作室当日已上线公告",
+            "url": "https://weibo.com/7215995153/K0cEq5Oby",
+            "detail": "当地原帖，发布与实际上线明确，不判全球首发"
+          },
+          {
+            "label": "Apple US 单曲",
+            "url": "https://music.apple.com/us/album/%E7%BD%97%E8%BE%91-single/1706151168",
+            "detail": "平台目录或同期制作方稿，仅确认所示日期角色"
+          }
+        ]
+      },
+      "later": [],
+      "legacy": {
+        "date": "2021-02-03",
+        "label": "两母表原登记，与当日上线公告相符",
+        "role": "legacy_confirmed_digital"
+      },
+      "qa_anchor": {
+        "name": "罗辑",
+        "attr": "OST/单曲",
+        "legacy_lite_release": "-",
+        "lyricist": null,
+        "composer": null
+      }
+    },
+    {
+      "work_id": "work:盲",
+      "title": "盲",
+      "context": "网剧《山河令》插曲",
+      "artists": [
+        "王晰"
+      ],
+      "earlier": {
+        "date": "2021-03-16",
+        "label": "作品中国内地数字上线公告",
+        "sources": [
+          {
+            "label": "工作室当日已上线公告",
+            "url": "https://weibo.com/7215995153/K6mslasZ5",
+            "detail": "当地原帖，发布与实际上线明确，不判全球首发"
+          }
+        ]
+      },
+      "later": [
+        {
+          "date": "2021-03-23",
+          "label": "JOOX HK剧集插曲目录（版本身份待进一步确认）",
+          "sources": [
+            {
+              "label": "JOOX HK剧集插曲目录（版本身份待进一步确认）",
+              "url": "https://www.joox.com/hk/single/sUbKX5ZR6J6GBofy4EYQLw%3D%3D",
+              "detail": "平台目录或同期制作方稿，仅确认所示日期角色"
+            }
+          ]
+        },
+        {
+          "date": "2021-06-17",
+          "label": "Apple US演唱会Live专辑，明确不同版本",
+          "sources": [
+            {
+              "label": "Apple US演唱会Live专辑，明确不同版本",
+              "url": "https://music.apple.com/us/album/%E6%AD%B8-live/1577672787?i=1577672792",
+              "detail": "平台目录或同期制作方稿，仅确认所示日期角色"
+            }
+          ]
+        }
+      ],
+      "legacy": {
+        "date": "2021-03-16",
+        "label": "两母表原登记，与当日上线公告相符",
+        "role": "legacy_confirmed_digital"
+      },
+      "qa_anchor": {
+        "name": "盲",
+        "attr": "OST/单曲",
+        "legacy_lite_release": "-",
+        "lyricist": null,
+        "composer": null
+      }
+    },
+    {
+      "work_id": "work:玫瑰",
+      "title": "玫瑰",
+      "context": "电视剧《以爱为营》插曲",
+      "artists": [
+        "王晰"
+      ],
+      "earlier": {
+        "date": "2023-11-06",
+        "label": "作品中国内地数字上线公告",
+        "sources": [
+          {
+            "label": "工作室当日已上线公告",
+            "url": "https://weibo.com/7215995153/Nrhq1gDka",
+            "detail": "当地原帖，发布与实际上线明确，不判全球首发"
+          }
+        ]
+      },
+      "later": [
+        {
+          "date": "2023-11-13",
+          "label": "Apple US原声带目录",
+          "sources": [
+            {
+              "label": "Apple US原声带目录",
+              "url": "https://music.apple.com/us/album/%E7%8E%AB%E7%91%B0/1716308753?i=1716308928",
+              "detail": "平台目录或同期制作方稿，仅确认所示日期角色"
+            }
+          ]
+        },
+        {
+          "date": "2023-11-13",
+          "label": "JOOX HK曲目目录",
+          "sources": [
+            {
+              "label": "JOOX HK曲目目录",
+              "url": "https://www.joox.com/hk/single/o0WhOrdyhyf3Vg9_7_zpQQ%3D%3D",
+              "detail": "平台目录或同期制作方稿，仅确认所示日期角色"
+            }
+          ]
+        }
+      ],
+      "legacy": {
+        "date": "2023-11-06",
+        "label": "两母表原登记，与当日上线公告相符",
+        "role": "legacy_confirmed_digital"
+      },
+      "qa_anchor": {
+        "name": "玫瑰",
+        "attr": "OST/单曲",
+        "legacy_lite_release": "-",
+        "lyricist": "拾一",
+        "composer": "刘嘉"
+      }
+    }
+  ]
+}

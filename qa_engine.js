@@ -254,6 +254,7 @@
         best = e; bestLen = nn.length;
       }
     }
+    if (!best && (q.trim() === "盲" || q.indexOf("《盲》") >= 0) && isWorkDateTarget(songIndex["盲"])) return songIndex["盲"];
     return best;
   }
 
@@ -393,6 +394,51 @@
       '<div style="margin-top:6px">' + rest + '</div></details></div></div>';
   }
 
+  // Reviewed work-level digital release dates; never amend recording-version scalar release.
+  var workDateNames = ['玫瑰','盲','罗辑','如翡','你是青山'];
+  var workDates = null, workDatePromise = null;
+  function isWorkDateTarget(e) {
+    return !!e && workDateNames.indexOf(e.name) >= 0 && e.attr === 'OST/单曲' && e.release === '-';
+  }
+  function validateWorkDates(doc) {
+    if (!doc || doc.schema !== 'song-release-date-roles/v2' || !Array.isArray(doc.records) || doc.records.length !== 5 && doc.records.length !== 8) return null;
+    var table = Object.create(null);
+    var reviewed=doc.records.filter(function(r){return r && workDateNames.indexOf(r.title)>=0;}); if(reviewed.length!==5)return null;
+    for (var i=0;i<reviewed.length;i++) {
+      var r=reviewed[i];
+      if (!r || workDateNames.indexOf(r.title)<0 || table[r.title] || r.work_id !== 'work:'+r.title || typeof r.context !== 'string' ||
+          !r.earlier || !/^\d{4}-\d{2}-\d{2}$/.test(r.earlier.date) ||
+          !r.earlier.sources || !r.earlier.sources.length || !/^https:\/\/weibo\.com\/7215995153\/[A-Za-z0-9]+$/.test(r.earlier.sources[0].url) ||
+          !Array.isArray(r.later) || !r.legacy || r.legacy.role!=='legacy_confirmed_digital' || r.legacy.date!==r.earlier.date || !r.qa_anchor || r.qa_anchor.name!==r.title || r.qa_anchor.attr!=='OST/单曲' || r.qa_anchor.legacy_lite_release!=='-') return null;
+      var obs=[r.earlier].concat(r.later);
+      for(var j=0;j<obs.length;j++) {
+        var o=obs[j]; if(!o||typeof o.label!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(o.date)||!Array.isArray(o.sources)||!o.sources.length)return null;
+        for(var k=0;k<o.sources.length;k++){var p=o.sources[k],url;
+        try {url=new URL(p.url);} catch (_) {return null;}
+        if(url.protocol!=='https:'||['music.apple.com','www.joox.com','k.sina.cn','weibo.com','www.mnw.cn'].indexOf(url.hostname)<0||typeof p.label!=='string')return null;}
+      }
+      table[r.title]=r;
+    }
+    return table;
+  }
+  function loadWorkDates() {
+    if(!workDatePromise) workDatePromise=fetch(INDEX_URL.replace('qa_bank.json','song_release_date_roles.json'),{cache:'no-store'})
+      .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+      .then(function(doc){workDates=validateWorkDates(doc);})
+      .catch(function(){workDates=null;});
+    return workDatePromise;
+  }
+  function renderWorkDate(e) {
+    if (!isWorkDateTarget(e) || !workDates || !workDates[e.name]) return '';
+    var r=workDates[e.name], o=r.earlier;
+    if((e.credits||{}).lyricist!==r.qa_anchor.lyricist && !(!(e.credits||{}).lyricist && r.qa_anchor.lyricist===null))return '';
+    if((e.credits||{}).composer!==r.qa_anchor.composer && !(!(e.credits||{}).composer && r.qa_anchor.composer===null))return '';
+    var html='<div class="qaw-src">作品数字上线（中国内地）：'+esc(o.date)+'；'+esc(r.context)+' · <a href="'+esc(o.sources[0].url)+'" rel="noopener noreferrer">工作室当日上线公告</a>';
+    o.sources.slice(1).forEach(function(p){html+='<br><a href="'+esc(p.url)+'" rel="noopener noreferrer">'+esc(p.label)+'</a>';});
+    r.later.forEach(function(p){html+='<br>'+esc(p.label)+'：'+esc(p.date);p.sources.forEach(function(s){html+=' · <a href="'+esc(s.url)+'" rel="noopener noreferrer">'+esc(s.label)+'</a>';});});
+    return html+'<br>作品级日期，不认定具体录音同一性、全球首发或指数分析起点。</div>';
+  }
+
   function songCard(e) {
     var lines = [];
     lines.push('<div class="qaw-card">');
@@ -411,6 +457,7 @@
       meta.push('演出城市：' + e.cities.slice(0, 12).join('、') + (e.cities.length > 12 ? ' 等' + e.cities.length + '城' : ''));
     }
     if (meta.length) lines.push('<div class="qaw-src">' + esc(meta.join(' · ')) + '</div>');
+    var reviewed = renderWorkDate(e); if (reviewed) lines.push(reviewed);
     lines.push('</div>');
     return lines.join('');
   }
@@ -574,6 +621,7 @@
       var song = songState === 'ready' ? findSong(q) : null;
       if (song) {
         result.innerHTML = songCard(song);
+        if (isWorkDateTarget(song)) loadWorkDates().then(function(){if(String(input.value||"").trim()===q) result.innerHTML=songCard(song);});
         return;
       }
       var person = songState === 'ready' ? findPerson(q) : null;

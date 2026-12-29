@@ -249,6 +249,36 @@ h1{{color:#1a1a1a;border-bottom:3px solid #c41e3a;padding-bottom:10px;}}
   var PLATFORM_MAP = {{}};
   function esc(s) {{ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }}
   function norm(s) {{ return String(s == null ? '' : s).replace(/[《》「」]/g,'').replace(/\\s+/g,'').toLowerCase(); }}
+  // Reviewed work-level release evidence. This is not the preferred recording/MID date.
+  var WORK_DATES = null;
+  var WORK_DATE_ALBUMS = {{'玫瑰':'以爱为营 电视剧原声带','盲':'山河令 网剧音乐原声大碟','罗辑':'罗辑','如翡':'有翡 电视剧原声带','你是青山':'绿水青山带笑颜 电视剧原声带'}};
+  function validWorkDate(v) {{
+    if(typeof v!=='string' || !/^\d{{4}}-\d{{2}}-\d{{2}}$/.test(v))return false;
+    var d=new Date(v+'T00:00:00Z');return !isNaN(d.getTime())&&d.toISOString().slice(0,10)===v;
+  }}
+  function validateWorkDateRows(doc) {{
+    if(!doc || doc.schema!=='song-release-date-roles/v2' || !Array.isArray(doc.records) || doc.records.length!==5)return null;
+    var seen=Object.create(null);
+    for(var i=0;i<doc.records.length;i++) {{
+      var r=doc.records[i], o=r&&r.earlier, a=r&&r.qa_anchor;
+      if(!r || !Object.prototype.hasOwnProperty.call(WORK_DATE_ALBUMS,r.title) || seen[r.title] ||
+         r.work_id!=='work:'+r.title || !a || a.name!==r.title || a.attr!=='OST/单曲' || a.legacy_lite_release!=='-' ||
+         !o || !validWorkDate(o.date) || !r.legacy || r.legacy.role!=='legacy_confirmed_digital' || r.legacy.date!==o.date ||
+         !Array.isArray(o.sources) || !o.sources.length || !o.sources[0] || !/^https:\/\/weibo\.com\/7215995153\/[A-Za-z0-9]+$/.test(o.sources[0].url))return null;
+      seen[r.title]={{date:o.date,url:o.sources[0].url}};
+    }}
+    return seen;
+  }}
+  function workDateHtml(s) {{
+    if(!WORK_DATES || !s || s._key!==s.name || s.release!=='-' ||
+       !Object.prototype.hasOwnProperty.call(WORK_DATE_ALBUMS,s.name) || s.album!==WORK_DATE_ALBUMS[s.name] || !WORK_DATES[s.name])return '';
+    var o=WORK_DATES[s.name];
+    return '<div class="song-meta" data-work-release-evidence="1">作品数字上线日（中国内地）：<time datetime="'+esc(o.date)+'">'+esc(o.date)+'</time> · <a href="'+esc(o.url)+'" rel="noopener noreferrer">工作室公告</a><br>不代表当前录音/MID的发行日</div>';
+  }}
+  function optionalWorkDateRows() {{
+    var timeout=new Promise(function(resolve){{setTimeout(function(){{resolve(null);}},800);}});
+    return Promise.race([fetch('data/song_release_date_roles.json',{{cache:'no-store'}}).then(function(r){{return r.ok?r.json():null;}}).catch(function(){{return null;}}),timeout]);
+  }}
   function platformName(p) {{ return PLATFORM_CN[p] || p; }}
   function platformFor(s) {{
     var key = (s && s._key) || norm(s && s.name);
@@ -383,7 +413,7 @@ h1{{color:#1a1a1a;border-bottom:3px solid #c41e3a;padding-bottom:10px;}}
     return '<div class="song-card" id="song-' + esc(s.name) + '">' +
       '<div class="song-head"><span class="song-name">《' + esc(s.name) + '》</span>' + play + '</div>' +
       (meta ? '<div class="song-meta">' + esc(meta) + tags + '</div>' : '<div class="song-meta">' + tags + '</div>') +
-      pLinks + credits + lyrics + essay + '</div>';
+      workDateHtml(s) + pLinks + credits + lyrics + essay + '</div>';
   }}
   function eva_norm(t) {{ return (t || '').replace(/[\\s\\W_]+/g, '').toLowerCase(); }}
   function applyFilter(list) {{
@@ -478,13 +508,15 @@ h1{{color:#1a1a1a;border-bottom:3px solid #c41e3a;padding-bottom:10px;}}
     fetch('data/tavern_audio.json', {{ cache: 'no-store' }}).then(function (r) {{ return r.json(); }}).catch(function () {{ return null; }}),
     fetch('data/essay_quotes.json', {{ cache: 'no-store' }}).then(function (r) {{ return r.json(); }}).catch(function () {{ return null; }}),
     fetch('data/platform_catalog.json', {{ cache: 'no-store' }}).then(function (r) {{ return r.json(); }}).catch(function () {{ return null; }}),
-    fetch('data/platform_metrics_latest.json', {{ cache: 'no-store' }}).then(function (r) {{ return r.json(); }}).catch(function () {{ return null; }})
+    fetch('data/platform_metrics_latest.json', {{ cache: 'no-store' }}).then(function (r) {{ return r.json(); }}).catch(function () {{ return null; }}),
+    optionalWorkDateRows()
   ]).then(function (res) {{
     var j = res[0];
     var t = res[1];
     var eq = res[2];
     var pd = res[3];
     var pm = res[4];
+    WORK_DATES = validateWorkDateRows(res[5]);
     if (eq && eq.items) {{
       eq.items.forEach(function (it) {{
         if (!it.song) return;
