@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-29 19:23",
+  "timestamp": "2026-12-29 20:32",
   "total": 323891,
   "success": 59126,
   "complete_rate": 18.3,
@@ -159560,8 +159560,8 @@
       "哭砂"
     ],
     "values": [
-      157.7,
-      113.3
+      157.6,
+      115.5
     ],
     "spring": [
       true,
@@ -167491,9 +167491,9 @@
     }
   ],
   "daily_listen_overview": {
-    "active_count": 7,
+    "active_count": 8,
     "total_tracked": 726,
-    "concentration_top3": 82.9,
+    "concentration_top3": 79.0,
     "as_of": "2026-12-29",
     "too_small": true,
     "sample_tier": "small",
@@ -167503,62 +167503,76 @@
     {
       "rank": 1,
       "song": "黎明前的黑暗",
-      "share_pct": 62.9,
-      "raw": 513.0,
-      "trend_pct": 107.7,
+      "share_pct": 60.8,
+      "raw": 528.0,
+      "trend_pct": 113.8,
       "trend_label": "up"
     },
     {
       "rank": 2,
       "song": "一生中最爱",
-      "share_pct": 13.1,
-      "raw": 107.0,
-      "trend_pct": 256.7,
+      "share_pct": 12.2,
+      "raw": 106.0,
+      "trend_pct": 253.3,
       "trend_label": "up"
     },
     {
       "rank": 3,
-      "song": "在路上",
-      "share_pct": 6.9,
-      "raw": 56.0,
-      "trend_pct": 300.0,
+      "song": "月弯弯",
+      "share_pct": 6.0,
+      "raw": 52.0,
+      "trend_pct": 85.7,
       "trend_label": "up"
     },
     {
       "rank": 4,
-      "song": "山楂树",
-      "share_pct": 6.1,
-      "raw": 50.0,
-      "trend_pct": 56.2,
+      "song": "在路上",
+      "share_pct": 5.0,
+      "raw": 43.0,
+      "trend_pct": 207.1,
       "trend_label": "up"
     },
     {
       "rank": 5,
-      "song": "月弯弯",
-      "share_pct": 5.4,
-      "raw": 44.0,
-      "trend_pct": 57.1,
+      "song": "山楂树",
+      "share_pct": 4.8,
+      "raw": 42.0,
+      "trend_pct": 31.2,
       "trend_label": "up"
     },
     {
       "rank": 6,
       "song": "哭砂",
-      "share_pct": 3.3,
-      "raw": 27.0,
-      "trend_pct": 58.8,
+      "share_pct": 4.3,
+      "raw": 37.0,
+      "trend_pct": 117.6,
       "trend_label": "up"
     },
     {
       "rank": 7,
+      "song": "滚滚长江东逝水",
+      "share_pct": 3.7,
+      "raw": 32.0,
+      "trend_pct": null,
+      "trend_label": "new"
+    },
+    {
+      "rank": 8,
       "song": "亲密爱人",
-      "share_pct": 2.2,
-      "raw": 18.0,
-      "trend_pct": 0.0,
-      "trend_label": "flat"
+      "share_pct": 3.2,
+      "raw": 28.0,
+      "trend_pct": 55.6,
+      "trend_label": "up"
     }
   ],
-  "daily_new_today": [],
-  "last_update": "2026-12-29 19:23",
+  "daily_new_today": [
+    {
+      "song": "滚滚长江东逝水",
+      "share_pct": 3.7,
+      "in_trend": true
+    }
+  ],
+  "last_update": "2026-12-29 20:32",
   "today_batches": 1394,
   "daily_new_records": 0,
   "recent_7days": [
@@ -167616,17 +167630,17 @@
   },
   "lineage": {
     "nonsong_filtered": {
-      "rows": 1862,
-      "pct": 0.1
+      "rows": 133,
+      "pct": 0.0
     },
     "excel_files": {
-      "total": 5574,
-      "success": 5574,
+      "total": 5575,
+      "success": 5575,
       "failed": []
     },
     "link_registry": 10754,
     "intraday_merged": {
-      "before": 2450703,
+      "before": 2451303,
       "after": 334894
     },
     "index_calibration": {
@@ -167962,6 +167976,11 @@
         "peak_at": "2026-12-10 18:39"
       },
       {
+        "song": "滚滚长江东逝水",
+        "peak": 32,
+        "peak_at": "2026-12-29 20:30"
+      },
+      {
         "song": "晚风暖暖",
         "peak": 31,
         "peak_at": "2026-12-02 18:39"
@@ -167975,16 +167994,11 @@
         "song": "南屏晚钟",
         "peak": 30,
         "peak_at": "2026-12-19 18:45"
-      },
-      {
-        "song": "一生守候",
-        "peak": 24,
-        "peak_at": "2026-12-01 21:00"
       }
     ]
   },
   "analysis": {
-    "generated_at": "2026-12-29 19:23",
+    "generated_at": "2026-12-29 20:32",
     "overview": "共 99 场活动 / 3180 个歌曲观测，正涨幅 1300（41%），显著带动≥20% 占 13%，平均 -0.7%、中位 -3.5%。",
     "morph_best": "晚会（平均 +13.0%）",
     "morph_worst": "签唱会（平均 -17.5%）",
