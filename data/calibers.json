@@ -237,7 +237,7 @@
     {
       "id": "semantic_docs",
       "label": "语义索引文档数",
-      "value": 5803,
+      "value": 5802,
       "scope": "可语义检索的文档块",
       "source": "data/kb/semantic/manifest.json",
       "note": ""
@@ -245,7 +245,7 @@
     {
       "id": "qa_pairs",
       "label": "问答对数量",
-      "value": 110,
+      "value": 109,
       "scope": "可引用问答（GEO 资产）",
       "source": "data/qa_bank.json",
       "note": ""

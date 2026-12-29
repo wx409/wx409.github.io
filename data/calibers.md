@@ -36,8 +36,8 @@
 | `kb_facts` | 知识库事实条数 | **1739** | 结构化事实 | `data/kb/manifest.json` |
 | `kb_entities` | 知识库实体数 | **1706** | 人/歌/专辑/演出/城市等实体 | `data/kb/manifest.json` |
 | `kb_relations` | 知识库关系数 | **2378** | 实体间关系 | `data/kb/manifest.json` |
-| `semantic_docs` | 语义索引文档数 | **5803** | 可语义检索的文档块 | `data/kb/semantic/manifest.json` |
-| `qa_pairs` | 问答对数量 | **110** | 可引用问答（GEO 资产） | `data/qa_bank.json` |
+| `semantic_docs` | 语义索引文档数 | **5802** | 可语义检索的文档块 | `data/kb/semantic/manifest.json` |
+| `qa_pairs` | 问答对数量 | **109** | 可引用问答（GEO 资产） | `data/qa_bank.json` |
 | `shows_tour` | 六轮巡演场次 | **59** | 一巡~六巡的巡演场次（不含签唱会） | `巡演歌单长表（单一事实源）` |
 | `setlist_rows` | 歌单曲目记录行 | **1251** | 长表曲目行（含串烧拆分行前的原始记录） | `巡演歌单长表` |
 | `setlist_songs_unique` | 歌单唯一曲目（数据层归一名） | **282** | 长表去重后的曲目名 | `巡演歌单长表` |

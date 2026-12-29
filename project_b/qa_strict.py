@@ -53,7 +53,21 @@ def dual_project_count_text(answer):
     if n!=1:raise ValueError("Review dual-project answer coda")
     return answer
 
+def remove_retired_qa(bank, spec):
+    # Editorial withdrawal: stable ID plus exact SHA-256 of the retired question.
+    # Do not remove other questions, including factual credited participation counts.
+    retired_id = "qa_006"
+    retired_question_hash = "1ab8e1382dfde676a19138e61161e1e1035acfce426cbc549008377befe8257a"
+    def matches(text):
+        return isinstance(text, str) and hashlib.sha256(text.encode("utf-8")).hexdigest() == retired_question_hash
+    if any(row.get("id") == retired_id and not matches(row.get("question")) for row in bank["items"]):
+        raise ValueError("retired QA id reused for a different question; review")
+    bank["items"] = [row for row in bank["items"] if not matches(row.get("question"))]
+    spec["items"] = [row for row in spec["items"] if not matches(row.get("q"))]
+
+
 def apply(bank,spec):
+    remove_retired_qa(bank, spec)
     policy=load(SOURCE[1:])
     claims={x["id"]:x for x in policy["allowed_claims"]}
     if policy["version"]!="1.0" or set(claims)!={"V1-TOUCH-B1-DUOTING","V1-CAND-HIGH-F5"}:
