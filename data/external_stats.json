@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-29 00:15",
+ "generated_at": "2026-12-30 00:15",
  "weibo": {
-  "followers": 5011179,
+  "followers": 5011133,
   "following": 487,
   "posts": 1948,
   "name": "王晰",
@@ -17,26 +17,26 @@
     "text": "传递真相，为史存证！#一起传递南京大屠杀真相##南京大屠杀惨案89周年#",
     "created": "Sat Dec 12 20:22:41 +0800 2026",
     "reposts": 24,
-    "comments": 3072,
+    "comments": 3073,
     "likes": 3312
    },
    {
     "text": "2月27日#有故事的歌音乐会#📍\n上海，等你来听！现场见！ ​​​",
     "created": "Thu Dec 10 14:33:51 +0800 2026",
-    "reposts": 5216,
-    "comments": 5230,
-    "likes": 6314
+    "reposts": 5217,
+    "comments": 5234,
+    "likes": 6317
    }
   ]
  },
  "bili": {
-  "followers": 27923,
+  "followers": 27921,
   "videos": [
    {
     "bvid": "BV1uT421D7ro",
     "title": "《哈尔滨一九四四》暗夜曲《夜》录音棚花絮",
     "date": "2024-05-13",
-    "view": 15503,
+    "view": 15506,
     "danmaku": 115,
     "like": 1076
    },
@@ -52,55 +52,55 @@
     "bvid": "BV1yc411X7PQ",
     "title": "四巡《甩啦甩啦》直拍",
     "date": "2023-11-13",
-    "view": 49267,
+    "view": 49268,
     "danmaku": 87,
     "like": 763
    }
   ]
  },
  "qq": {
-  "date": "2026-12-27",
-  "songs": 10,
+  "date": "2026-12-28",
+  "songs": 11,
   "snapshot_status": "ok",
-  "terminal_source_sha256": "85951dae4c1d574bcc2efcf136c901ea6e03dcacc688dc3d2cfe4a49a0e8682a",
-  "terminal_data_day": "2026-12-27",
-  "terms": 152,
+  "terminal_source_sha256": "946f5a01b626c9497b87c277e7b53c28513dbf7809c22bf3a831804a1cf5c648",
+  "terminal_data_day": "2026-12-28",
+  "terms": 157,
   "best_rank": 1,
   "top": [
    {
     "song": "黎明前的黑暗",
-    "index": 1947.0,
+    "index": 1861.0,
     "rank": null,
     "year": null,
     "album": null
    },
    {
     "song": "一生中最爱",
-    "index": 342.0,
-    "rank": 12867.0,
+    "index": 347.0,
+    "rank": 12711.0,
     "year": null,
     "album": null
    },
    {
     "song": "山楂树",
-    "index": 249.0,
-    "rank": 14059.0,
-    "year": null,
-    "album": null
-   },
-   {
-    "song": "哭砂",
-    "index": 183.0,
-    "rank": 15163.0,
+    "index": 247.0,
+    "rank": 15856.0,
     "year": null,
     "album": null
    },
    {
     "song": "月弯弯",
     "index": 164.0,
-    "rank": 15742.0,
+    "rank": 15741.0,
     "year": null,
     "album": null
+   },
+   {
+    "song": "晚风",
+    "index": 147.0,
+    "rank": 19640.0,
+    "year": "2014",
+    "album": "Low C的诱惑"
    }
   ],
   "best1": [
@@ -130,7 +130,7 @@
   "detail": [
    {
     "song": "黎明前的黑暗",
-    "index": 1947.0,
+    "index": 1861.0,
     "rank": null,
     "album": null,
     "release": null,
@@ -173,8 +173,8 @@
    },
    {
     "song": "一生中最爱",
-    "index": 342.0,
-    "rank": 12867.0,
+    "index": 347.0,
+    "rank": 12711.0,
     "album": null,
     "release": null,
     "year": null,
@@ -196,8 +196,8 @@
    },
    {
     "song": "山楂树",
-    "index": 249.0,
-    "rank": 14059.0,
+    "index": 247.0,
+    "rank": 15856.0,
     "album": null,
     "release": null,
     "year": null,
@@ -213,9 +213,39 @@
     "long_tail": false
    },
    {
+    "song": "月弯弯",
+    "index": 164.0,
+    "rank": 15741.0,
+    "album": null,
+    "release": null,
+    "year": null,
+    "boards": [
+     {
+      "board": "流行指数榜",
+      "terms": 7,
+      "best": 34
+     }
+    ],
+    "terms": 7,
+    "best_rank": 34,
+    "long_tail": false
+   },
+   {
+    "song": "晚风",
+    "index": 147.0,
+    "rank": 19640.0,
+    "album": "Low C的诱惑",
+    "release": "2014",
+    "year": "2014",
+    "boards": [],
+    "terms": 0,
+    "best_rank": null,
+    "long_tail": false
+   },
+   {
     "song": "哭砂",
-    "index": 183.0,
-    "rank": 15163.0,
+    "index": 142.0,
+    "rank": 15717.0,
     "album": null,
     "release": null,
     "year": null,
@@ -256,27 +286,32 @@
     "long_tail": true
    },
    {
-    "song": "月弯弯",
-    "index": 164.0,
-    "rank": 15742.0,
-    "album": null,
-    "release": null,
-    "year": null,
+    "song": "在路上",
+    "index": 117.0,
+    "rank": 16423.0,
+    "album": "不说",
+    "release": "2024-12",
+    "year": "2024",
     "boards": [
      {
-      "board": "流行指数榜",
-      "terms": 7,
-      "best": 34
+      "board": "当期排名63",
+      "terms": 4,
+      "best": 53
+     },
+     {
+      "board": "当期排名68",
+      "terms": 4,
+      "best": 31
      }
     ],
-    "terms": 7,
-    "best_rank": 34,
+    "terms": 8,
+    "best_rank": 31,
     "long_tail": false
    },
    {
     "song": "亲密爱人",
-    "index": 121.0,
-    "rank": 17346.0,
+    "index": 113.0,
+    "rank": 16313.0,
     "album": null,
     "release": null,
     "year": null,
@@ -287,8 +322,8 @@
    },
    {
     "song": "Sound of Silence",
-    "index": 108.0,
-    "rank": 17283.0,
+    "index": 111.0,
+    "rank": 16394.0,
     "album": null,
     "release": null,
     "year": null,
@@ -304,44 +339,9 @@
     "long_tail": false
    },
    {
-    "song": "在路上",
-    "index": 107.0,
-    "rank": 18709.0,
-    "album": "不说",
-    "release": "2024-12",
-    "year": "2024",
-    "boards": [
-     {
-      "board": "当期排名68",
-      "terms": 4,
-      "best": 31
-     },
-     {
-      "board": "当期排名63",
-      "terms": 4,
-      "best": 53
-     }
-    ],
-    "terms": 8,
-    "best_rank": 31,
-    "long_tail": false
-   },
-   {
-    "song": "火光",
-    "index": 105.0,
-    "rank": 19247.0,
-    "album": "火光",
-    "release": "2026-10",
-    "year": "2026",
-    "boards": [],
-    "terms": 0,
-    "best_rank": null,
-    "long_tail": false
-   },
-   {
     "song": "她真漂亮",
-    "index": 103.0,
-    "rank": 17346.0,
+    "index": 106.0,
+    "rank": 17613.0,
     "album": null,
     "release": null,
     "year": null,
@@ -354,6 +354,24 @@
     ],
     "terms": 7,
     "best_rank": 75,
+    "long_tail": false
+   },
+   {
+    "song": "谁",
+    "index": 100.0,
+    "rank": 18579.0,
+    "album": null,
+    "release": null,
+    "year": null,
+    "boards": [
+     {
+      "board": "流行指数榜",
+      "terms": 5,
+      "best": 42
+     }
+    ],
+    "terms": 5,
+    "best_rank": 42,
     "long_tail": false
    }
   ]
