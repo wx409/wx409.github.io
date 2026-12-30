@@ -1,6 +1,6 @@
 {
- "timestamp": "2026-12-30 19:23",
- "last_update": "2026-12-30 19:23",
+ "timestamp": "2026-12-30 22:01",
+ "last_update": "2026-12-30 22:01",
  "date_range": "2023-01-01 ~ 2026-12-30",
  "total": 325192,
  "complete_rate": 18.2,
@@ -246,72 +246,64 @@
   {
    "rank": 1,
    "song": "黎明前的黑暗",
-   "share_pct": 64.4,
-   "raw": 320.0,
-   "trend_pct": 29.6,
+   "share_pct": 65.9,
+   "raw": 494.0,
+   "trend_pct": 54.4,
    "trend_label": "up"
   },
   {
    "rank": 2,
    "song": "一生中最爱",
-   "share_pct": 7.8,
-   "raw": 39.0,
-   "trend_pct": 30.0,
+   "share_pct": 7.9,
+   "raw": 59.0,
+   "trend_pct": 51.3,
    "trend_label": "up"
   },
   {
    "rank": 3,
-   "song": "月弯弯",
-   "share_pct": 5.4,
-   "raw": 27.0,
-   "trend_pct": -3.6,
-   "trend_label": "flat"
+   "song": "山楂树",
+   "share_pct": 6.5,
+   "raw": 49.0,
+   "trend_pct": 81.5,
+   "trend_label": "up"
   },
   {
    "rank": 4,
-   "song": "山楂树",
-   "share_pct": 5.4,
-   "raw": 27.0,
-   "trend_pct": -15.6,
-   "trend_label": "down"
+   "song": "月弯弯",
+   "share_pct": 4.9,
+   "raw": 37.0,
+   "trend_pct": 37.0,
+   "trend_label": "up"
   },
   {
    "rank": 5,
-   "song": "Sound of Silence",
-   "share_pct": 4.4,
-   "raw": 22.0,
-   "trend_pct": 37.5,
+   "song": "哭砂",
+   "share_pct": 4.3,
+   "raw": 32.0,
+   "trend_pct": 128.6,
    "trend_label": "up"
   },
   {
    "rank": 6,
-   "song": "在路上",
-   "share_pct": 3.6,
-   "raw": 18.0,
-   "trend_pct": 28.6,
+   "song": "亲密爱人",
+   "share_pct": 4.1,
+   "raw": 31.0,
+   "trend_pct": 93.8,
    "trend_label": "up"
   },
   {
    "rank": 7,
-   "song": "亲密爱人",
-   "share_pct": 3.2,
-   "raw": 16.0,
-   "trend_pct": -11.1,
-   "trend_label": "down"
+   "song": "在路上",
+   "share_pct": 3.9,
+   "raw": 29.0,
+   "trend_pct": 61.1,
+   "trend_label": "up"
   },
   {
    "rank": 8,
-   "song": "哭砂",
-   "share_pct": 2.8,
-   "raw": 14.0,
-   "trend_pct": -17.6,
-   "trend_label": "down"
-  },
-  {
-   "rank": 9,
-   "song": "滚滚长江东逝水",
-   "share_pct": 2.8,
-   "raw": 14.0,
+   "song": "晚风暖暖",
+   "share_pct": 2.5,
+   "raw": 19.0,
    "trend_pct": null,
    "trend_label": "new"
   }
@@ -8866,12 +8858,6 @@
  ],
  "recent_7days": [
   {
-   "date": "2026-12-23",
-   "avg_index": 262.2,
-   "total_songs": 639,
-   "complete": true
-  },
-  {
    "date": "2026-12-24",
    "avg_index": 372.3,
    "total_songs": 596,
@@ -8904,6 +8890,12 @@
   {
    "date": "2026-12-29",
    "avg_index": 386.4,
+   "total_songs": 593,
+   "complete": true
+  },
+  {
+   "date": "2026-12-30",
+   "avg_index": null,
    "total_songs": 593,
    "complete": true
   }
