@@ -1,6 +1,6 @@
 {
- "timestamp": "2026-12-30 22:01",
- "last_update": "2026-12-30 22:01",
+ "timestamp": "2026-12-30 23:17",
+ "last_update": "2026-12-30 23:17",
  "date_range": "2023-01-01 ~ 2026-12-30",
  "total": 325192,
  "complete_rate": 18.2,
@@ -219,19 +219,13 @@
   },
   {
    "name": "一生中最爱",
-   "trend": 46.3,
+   "trend": 46.5,
    "score": 40,
    "tag": "飙升"
   },
   {
-   "name": "月弯弯",
-   "trend": -6.9,
-   "score": 35,
-   "tag": "上涨"
-  },
-  {
-   "name": "山楂树",
-   "trend": -1.6,
+   "name": "在路上",
+   "trend": -16.8,
    "score": 35,
    "tag": "上涨"
   },
@@ -246,64 +240,80 @@
   {
    "rank": 1,
    "song": "黎明前的黑暗",
-   "share_pct": 65.9,
-   "raw": 494.0,
-   "trend_pct": 54.4,
+   "share_pct": 63.5,
+   "raw": 365.0,
+   "trend_pct": 14.1,
    "trend_label": "up"
   },
   {
    "rank": 2,
    "song": "一生中最爱",
-   "share_pct": 7.9,
-   "raw": 59.0,
-   "trend_pct": 51.3,
+   "share_pct": 8.3,
+   "raw": 48.0,
+   "trend_pct": 23.1,
    "trend_label": "up"
   },
   {
    "rank": 3,
-   "song": "山楂树",
-   "share_pct": 6.5,
-   "raw": 49.0,
-   "trend_pct": 81.5,
+   "song": "月弯弯",
+   "share_pct": 5.7,
+   "raw": 33.0,
+   "trend_pct": 22.2,
    "trend_label": "up"
   },
   {
    "rank": 4,
-   "song": "月弯弯",
-   "share_pct": 4.9,
-   "raw": 37.0,
-   "trend_pct": 37.0,
+   "song": "山楂树",
+   "share_pct": 5.4,
+   "raw": 31.0,
+   "trend_pct": 14.8,
    "trend_label": "up"
   },
   {
    "rank": 5,
-   "song": "哭砂",
-   "share_pct": 4.3,
-   "raw": 32.0,
-   "trend_pct": 128.6,
+   "song": "亲密爱人",
+   "share_pct": 3.8,
+   "raw": 22.0,
+   "trend_pct": 37.5,
    "trend_label": "up"
   },
   {
    "rank": 6,
-   "song": "亲密爱人",
-   "share_pct": 4.1,
-   "raw": 31.0,
-   "trend_pct": 93.8,
+   "song": "哭砂",
+   "share_pct": 3.5,
+   "raw": 20.0,
+   "trend_pct": 42.9,
    "trend_label": "up"
   },
   {
    "rank": 7,
    "song": "在路上",
-   "share_pct": 3.9,
-   "raw": 29.0,
-   "trend_pct": 61.1,
+   "share_pct": 3.5,
+   "raw": 20.0,
+   "trend_pct": 11.1,
    "trend_label": "up"
   },
   {
    "rank": 8,
+   "song": "滚滚长江东逝水",
+   "share_pct": 2.8,
+   "raw": 16.0,
+   "trend_pct": 14.3,
+   "trend_label": "up"
+  },
+  {
+   "rank": 9,
+   "song": "谁",
+   "share_pct": 2.8,
+   "raw": 16.0,
+   "trend_pct": null,
+   "trend_label": "new"
+  },
+  {
+   "rank": 10,
    "song": "晚风暖暖",
-   "share_pct": 2.5,
-   "raw": 19.0,
+   "share_pct": 0.7,
+   "raw": 4.0,
    "trend_pct": null,
    "trend_label": "new"
   }
@@ -312,7 +322,7 @@
  "latest_anomaly": null,
  "weekend_workday": [
   276.0,
-  277.0
+  276.0
  ],
  "tour_events": [
   [
@@ -8704,8 +8714,8 @@
     {
      "name": "黎明前的黑暗",
      "value": [
-      -162.2,
-      37.09,
+      -162.9,
+      37.05,
       9.3,
       "经典沉淀期"
      ],
@@ -8714,8 +8724,8 @@
     {
      "name": "一生中最爱",
      "value": [
-      4430.6,
-      6.18,
+      4451.6,
+      6.2,
       7.9,
       "经典沉淀期"
      ],
@@ -8724,10 +8734,10 @@
     {
      "name": "山楂树",
      "value": [
-      285.8,
-      5.34,
-      17.4,
-      "上升期"
+      222.8,
+      5.29,
+      17.2,
+      "经典沉淀期"
      ],
      "uid": "L:004P06zD0JBO4K"
     },
@@ -8735,7 +8745,7 @@
      "name": "节气歌",
      "value": [
       0,
-      4.04,
+      4.06,
       100,
       "上升期"
      ],
@@ -8744,48 +8754,48 @@
     {
      "name": "月弯弯",
      "value": [
-      512.0,
-      3.12,
-      10.5,
-      "上升期"
+      495.9,
+      3.11,
+      10.4,
+      "经典沉淀期"
      ],
      "uid": "L:0004SGwr3j7Yrv"
     },
     {
      "name": "在路上",
      "value": [
-      1423.2,
+      1422.5,
       2.56,
       15.9,
-      "稳定期"
+      "上升期"
      ],
      "uid": "L:001sDK6v0Wg8mv"
-    },
-    {
-     "name": "哭砂",
-     "value": [
-      605.5,
-      2.51,
-      13.2,
-      "经典沉淀期"
-     ],
-     "uid": "L:000yYD5z1lHBFG"
     },
     {
      "name": "晚风",
      "value": [
       0,
-      2.5,
+      2.51,
       100,
       "上升期"
      ],
      "uid": "L:0023hJC31cYQE6"
     },
     {
+     "name": "哭砂",
+     "value": [
+      561.2,
+      2.51,
+      13.1,
+      "经典沉淀期"
+     ],
+     "uid": "L:000yYD5z1lHBFG"
+    },
+    {
      "name": "游离",
      "value": [
       0,
-      2.4,
+      2.41,
       100,
       "上升期"
      ],
@@ -8795,7 +8805,7 @@
      "name": "再叙",
      "value": [
       -703.0,
-      2.38,
+      2.39,
       10.9,
       "上升期"
      ],
@@ -8812,24 +8822,24 @@
      "uid": "L:002IH14J0DBK7e"
     },
     {
-     "name": "亲密爱人",
-     "value": [
-      771.5,
-      2.1,
-      5.8,
-      "经典沉淀期"
-     ],
-     "uid": "L:002WvSxf1vcrEo"
-    },
-    {
      "name": "Over the Rainbow",
      "value": [
       0,
-      2.1,
+      2.11,
       12.4,
       "经典沉淀期"
      ],
      "uid": "L:004PKj3f2DCVbz"
+    },
+    {
+     "name": "亲密爱人",
+     "value": [
+      763.8,
+      2.11,
+      5.8,
+      "经典沉淀期"
+     ],
+     "uid": "L:002WvSxf1vcrEo"
     },
     {
      "name": "重庆野玫瑰",
@@ -8889,13 +8899,13 @@
   },
   {
    "date": "2026-12-29",
-   "avg_index": 386.4,
+   "avg_index": 390.0,
    "total_songs": 593,
    "complete": true
   },
   {
    "date": "2026-12-30",
-   "avg_index": null,
+   "avg_index": 332.9,
    "total_songs": 593,
    "complete": true
   }
