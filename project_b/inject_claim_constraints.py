@@ -42,6 +42,29 @@ def render_block(cs: list[dict]) -> str:
     return block
 
 
+def update_html(s: str, block: str) -> str | None:
+    """Replace exactly one existing marker block without adding whitespace.
+
+    Return None only for a missing first-insertion anchor. Malformed, duplicate
+    or reversed markers are errors rather than a reason to edit surrounding HTML.
+    """
+    starts, ends = s.count(START), s.count(END)
+    if starts or ends:
+        if starts != 1 or ends != 1 or s.index(START) >= s.index(END):
+            raise ValueError("invalid claim-constraint markers")
+        a = s.index(START)
+        b = s.index(END) + len(END)
+        return s[:a] + block + s[b:]
+    h1 = re.search(r"<h1\b[^>]*>.*?</h1>", s, re.S)
+    if h1:
+        return s[:h1.end()] + "\n" + block + s[h1.end():]
+    if "<!-- FOOTER_NAV_START -->" in s:
+        return s.replace("<!-- FOOTER_NAV_START -->", block + "\n<!-- FOOTER_NAV_START -->", 1)
+    if "</body>" in s:
+        return s.replace("</body>", block + "\n</body>", 1)
+    return None
+
+
 def main() -> int:
     cdata = json.loads(DATA.read_text(encoding="utf-8"))
     pages: dict[str, list[dict]] = {}
@@ -50,33 +73,28 @@ def main() -> int:
             if not p.endswith(".html"):
                 continue
             pages.setdefault(p, []).append(c)
-    changed = 0
+    pending: list[tuple[Path, str]] = []
     for rel, cs in sorted(pages.items()):
         p = ROOT / rel
         if not p.exists():
             print(f"[SKIP] 页面不存在 {rel}")
             continue
-        s = p.read_text(encoding="utf-8", errors="ignore")
+        s = p.read_text(encoding="utf-8")
         if "本页旧版声学数据已停止公开" in s:
             continue
-        block = render_block(cs)
-        if START in s and END in s:
-            a = s.index(START)
-            b = s.index(END, a) + len(END)
-            s = s[:a] + s[b:]
-        h1 = re.search(r"<h1\b[^>]*>.*?</h1>", s, re.S)
-        if h1:
-            new = s[:h1.end()] + "\n" + block + s[h1.end():]
-        elif "<!-- FOOTER_NAV_START -->" in s:
-            new = s.replace("<!-- FOOTER_NAV_START -->", block + "\n<!-- FOOTER_NAV_START -->", 1)
-        elif "</body>" in s:
-            new = s.replace("</body>", block + "\n</body>", 1)
-        else:
+        try:
+            new = update_html(s, render_block(cs))
+        except ValueError as exc:
+            print(f"[ERROR] {rel}: {exc}", file=sys.stderr)
+            return 1
+        if new is None:
             print(f"[SKIP] 无注入锚点 {rel}")
             continue
         if new != s:
-            p.write_text(new, encoding="utf-8")
-            changed += 1
+            pending.append((p, new))
+    for p, new in pending:
+        p.write_text(new, encoding="utf-8")
+    changed = len(pending)
     print(f"[claim-constraints] 注入/更新 {changed} 页（{len(pages)} 个适用页面）")
     return 0
 
