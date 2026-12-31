@@ -11,7 +11,7 @@ def functions(src):
     module=ast.parse(src)
     names=set("is_peak_file get_output_filename main worker parse_date_from_filename clean_numeric clean_pct norm_name extract_mid detect_header_row match_song_col fuzzy_match_column guess_song_col_by_content standardize_df verified_batch_date apply_verified_batch_dates read_one_excel build_link_registry assign_uids load_all_history extract_listener_from_dirs compute_monthly peak_title_key grade_peak_sample build_monthly_peak_view verify_peak_original".split())
     module.body=[n for n in module.body if (isinstance(n,ast.FunctionDef) and n.name in names)
-        or (isinstance(n,ast.Assign) and getattr(n.targets[0],"id","") in {"SCHEDULE","NONSONG_PATTERN","PEAK_ONLY_SLOTS","MORNING_PEAK_SLOTS","PEAK_GRADE_HEADER","_VERIFIED_BATCH_DATE","MERGE_CACHE_VERSION"})]
+        or (isinstance(n,ast.Assign) and getattr(n.targets[0],"id","") in {"SCHEDULE","NONSONG_PATTERN","PEAK_ONLY_SLOTS","MORNING_PEAK_SLOTS","LATE_PEAK_SLOTS","PEAK_MARKER_SLOTS","PEAK_GRADE_HEADER","_VERIFIED_BATCH_DATE","MERGE_CACHE_VERSION"})]
     env=dict(globals(),random=Mock(uniform=lambda *args:0),LINEAGE={},logger=logging.getLogger("isolated"))
     exec(compile(module,str(SRC),"exec"),env)
     return env
@@ -35,7 +35,7 @@ class Peak(unittest.TestCase):
         self.e["main"](mode,slot,datetime.strptime("2026-12-26 "+slot,"%Y-%m-%d %H:%M"),scheduled=scheduled)
     def test_ten(self):
         slots="11:49 11:59 12:18 13:09 18:05 18:15 18:25 18:39 18:45 18:55".split()
-        self.assertEqual(set(slots)|{"08:05","08:15","08:25"},self.e["PEAK_ONLY_SLOTS"])
+        self.assertEqual(set(slots)|{"08:05","08:15","08:25","19:21","20:30","21:00"},self.e["PEAK_ONLY_SLOTS"])
         for slot in slots:
             self.assertIn((slot,"quick"),self.e["SCHEDULE"])
             self.collect(slot)
@@ -54,11 +54,11 @@ class Peak(unittest.TestCase):
             self.assertTrue(self.e["is_peak_file"](name.replace(".xlsx","_1.xlsx")))
             self.assertFalse(self.e["is_peak_file"](name.replace("_peak","")))
         self.assertFalse(self.e["is_peak_file"]("2026.12.26_2000_peak_quick.xlsx"))
-        self.assertEqual(self.rebuild.call_count,1)
+        self.assertEqual(self.rebuild.call_count,0)
         # Previous ordinary dawn archives and a manual run retain old names and scope.
         self.rows=[130,None,None];self.collect("8:05",scheduled=False)
         self.assertTrue((self.q/"2026.12.26_0805_quick.xlsx").is_file())
-        self.assertEqual(self.rebuild.call_count,2)
+        self.assertEqual(self.rebuild.call_count,1)
         self.rows=[110,None,999]
         self.e["main"]("quick","8:05",datetime(2026,12,27,8,5),scheduled=True)
         self.rows=[900,None,999]
@@ -76,12 +76,12 @@ class Peak(unittest.TestCase):
         df=self.e["extract_listener_from_dirs"]([str(self.q)],False)
         self.assertEqual(dict(zip(df.uid,df.peak_listeners)),{"L:M1":56})
     def test_others(self):
-        for slot in "18:06 18:35 19:21 20:30 21:00 21:30 23:58 00:10".split():
+        for slot in "18:06 18:35 21:30 23:58 00:10".split():
             self.collect(slot)
             self.assertFalse(self.e["is_peak_file"]("2026.12.26_"+slot.replace(":","")+"_quick.xlsx"))
         self.collect("18:05",scheduled=False)
         for slot in ("18:05","23:15","23:55"):self.collect(slot,"full")
-        self.assertEqual(self.rebuild.call_count,12)
+        self.assertEqual(self.rebuild.call_count,9)
         self.assertTrue((self.r/"db/2026.12.26.xlsx").exists())
     def test_max(self):
         for slot,val in [("18:05",15),("18:15",33),("18:15",12),("18:25",None)]:
@@ -112,6 +112,36 @@ class Peak(unittest.TestCase):
         self.assertTrue(f.is_file())
         self.assertEqual(pd.read_excel(f)["当前时间"].iloc[0],"18:32")
         self.rebuild.assert_not_called()
+    def test_late_peak_scope_and_final_merge(self):
+        sentinel=self.r/"official_snapshot.json"
+        sentinel.write_bytes(b"unchanged official snapshot")
+        self.rows=[2,None,None]
+        self.collect("19:21",scheduled=False)
+        self.rebuild.assert_called_once()
+        self.rebuild.reset_mock()
+        for slot, value in (("19:21",31),("20:30",76),("21:00",45)):
+            self.rows=[value,None,9999]
+            self.collect(slot)
+            name="2026.12.26_"+slot.replace(":","")+"_peak_quick.xlsx"
+            self.assertTrue((self.q/name).exists())
+            self.assertTrue(self.e["is_peak_file"](name))
+            self.assertFalse(self.e["is_peak_file"](name.replace("_peak","")))
+        self.rebuild.assert_not_called()
+        self.assertEqual(sentinel.read_bytes(),b"unchanged official snapshot")
+        self.rows=[10,None,None]
+        self.collect("21:30")
+        self.rebuild.assert_called_once()
+        self.collect("23:15","full")
+        self.collect("23:55","full")
+        self.assertEqual(self.rebuild.call_count,3)
+        self.assertTrue((self.r/"db/2026.12.26.xlsx").exists())
+        self.assertTrue((self.r/"dl/2026.12.26.xlsx").exists())
+        frame,reg=self.e["load_all_history"]([str(self.q),str(self.r/"db")])
+        m=self.e["compute_monthly"](frame,"2026-12",verified_peak=reg["monthly_peak"])
+        self.assertEqual(m["top_listeners"][0]["peak"],76)
+        self.assertEqual(m["top_listeners"][0]["peak_at"],"2026-12-26 20:30")
+        self.assertEqual(self.e["extract_listener_from_dirs"]([str(self.q),str(self.r/"db")],False).loc[lambda z:z.uid=="L:M1","peak_listeners"].max(),76)
+        self.assertEqual(sentinel.read_bytes(),b"unchanged official snapshot")
     def test_worker_missing(self):
         self.e["worker"]=lambda *args:None
         self.collect("18:25")

@@ -420,7 +420,7 @@ def get_output_filename(mode, run_time_str, batch_started_at=None, *, peak_only=
     now = batch_started_at or datetime.now()
     date_str = now.strftime("%Y.%m.%d")
     if mode == "quick":
-        marker = "_peak" if peak_only and now.strftime("%H:%M") in MORNING_PEAK_SLOTS else ""
+        marker = "_peak" if peak_only and now.strftime("%H:%M") in PEAK_MARKER_SLOTS else ""
         return f"{date_str}_{now.strftime('%H%M')}{marker}_quick.xlsx"
     else:
         if run_time_str == "23:55":
@@ -7385,7 +7385,9 @@ def rebuild_dashboard():
 # 第四部分：主采集流程 + 定时调度
 # ============================================================
 MORNING_PEAK_SLOTS = frozenset(("08:05", "08:15", "08:25"))
-PEAK_ONLY_SLOTS = MORNING_PEAK_SLOTS | frozenset((
+LATE_PEAK_SLOTS = frozenset(("19:21", "20:30", "21:00"))
+PEAK_MARKER_SLOTS = MORNING_PEAK_SLOTS | LATE_PEAK_SLOTS
+PEAK_ONLY_SLOTS = PEAK_MARKER_SLOTS | frozenset((
     "11:49", "11:59", "12:18", "13:09",
     "18:05", "18:15", "18:25", "18:39", "18:45", "18:55",
 ))
@@ -7396,8 +7398,8 @@ def is_peak_file(filename):
     if not m:
         return False
     slot = f"{m[1]}:{m[2]}"
-    # Old dawn archives stay ordinary; marker is required for new dawn batches.
-    return bool(m[3]) if slot in MORNING_PEAK_SLOTS else not m[3] and slot in PEAK_ONLY_SLOTS
+    # Existing ordinary morning and late-evening archives stay ordinary; explicit marker required.
+    return bool(m[3]) if slot in PEAK_MARKER_SLOTS else not m[3] and slot in PEAK_ONLY_SLOTS
 
 
 def main(mode="full", run_time_str="", batch_started_at=None, *, scheduled=False):
