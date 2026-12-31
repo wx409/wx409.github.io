@@ -1,6 +1,6 @@
 {
- "timestamp": "2026-12-31 13:24",
- "last_update": "2026-12-31 13:24",
+ "timestamp": "2026-12-31 21:32",
+ "last_update": "2026-12-31 21:32",
  "date_range": "2023-01-01 ~ 2026-12-31",
  "total": 325785,
  "complete_rate": 18.2,
@@ -208,7 +208,7 @@
   34.5,
   21.5,
   11.2,
-  8.2
+  8.3
  ],
  "top_songs": [
   {
@@ -240,82 +240,66 @@
   {
    "rank": 1,
    "song": "黎明前的黑暗",
-   "share_pct": 62.1,
-   "raw": 262.0,
-   "trend_pct": -18.1,
-   "trend_label": "down"
+   "share_pct": 63.5,
+   "raw": 483.0,
+   "trend_pct": 84.4,
+   "trend_label": "up"
   },
   {
    "rank": 2,
    "song": "一生中最爱",
-   "share_pct": 10.0,
-   "raw": 42.0,
-   "trend_pct": 7.7,
+   "share_pct": 12.4,
+   "raw": 94.0,
+   "trend_pct": 123.8,
    "trend_label": "up"
   },
   {
    "rank": 3,
-   "song": "山楂树",
+   "song": "月弯弯",
    "share_pct": 6.2,
-   "raw": 26.0,
-   "trend_pct": -3.7,
-   "trend_label": "flat"
+   "raw": 47.0,
+   "trend_pct": 147.4,
+   "trend_label": "up"
   },
   {
    "rank": 4,
-   "song": "月弯弯",
-   "share_pct": 4.5,
-   "raw": 19.0,
-   "trend_pct": -29.6,
-   "trend_label": "down"
+   "song": "山楂树",
+   "share_pct": 4.7,
+   "raw": 36.0,
+   "trend_pct": 38.5,
+   "trend_label": "up"
   },
   {
    "rank": 5,
    "song": "哭砂",
-   "share_pct": 3.3,
-   "raw": 14.0,
-   "trend_pct": 0.0,
-   "trend_label": "flat"
+   "share_pct": 4.6,
+   "raw": 35.0,
+   "trend_pct": 150.0,
+   "trend_label": "up"
   },
   {
    "rank": 6,
    "song": "在路上",
-   "share_pct": 3.3,
-   "raw": 14.0,
-   "trend_pct": -22.2,
-   "trend_label": "down"
+   "share_pct": 4.1,
+   "raw": 31.0,
+   "trend_pct": 121.4,
+   "trend_label": "up"
   },
   {
    "rank": 7,
-   "song": "滚滚长江东逝水",
-   "share_pct": 2.8,
-   "raw": 12.0,
-   "trend_pct": -14.3,
-   "trend_label": "down"
+   "song": "亲密爱人",
+   "share_pct": 2.6,
+   "raw": 20.0,
+   "trend_pct": 66.7,
+   "trend_label": "up"
   },
   {
    "rank": 8,
-   "song": "亲密爱人",
-   "share_pct": 2.8,
-   "raw": 12.0,
-   "trend_pct": -25.0,
-   "trend_label": "down"
-  },
-  {
-   "rank": 9,
    "song": "谁",
-   "share_pct": 2.8,
-   "raw": 12.0,
-   "trend_pct": null,
-   "trend_label": "new"
-  },
-  {
-   "rank": 10,
-   "song": "晚风暖暖",
-   "share_pct": 2.1,
-   "raw": 9.0,
-   "trend_pct": null,
-   "trend_label": "new"
+   "share_pct": 2.0,
+   "raw": 15.0,
+   "trend_pct": 25.0,
+   "trend_label": "up"
   }
  ],
  "daily_anomalies": [],
@@ -8868,12 +8852,6 @@
  ],
  "recent_7days": [
   {
-   "date": "2026-12-24",
-   "avg_index": 372.3,
-   "total_songs": 596,
-   "complete": true
-  },
-  {
    "date": "2026-12-25",
    "avg_index": 373.2,
    "total_songs": 593,
@@ -8906,6 +8884,12 @@
   {
    "date": "2026-12-30",
    "avg_index": 338.8,
+   "total_songs": 593,
+   "complete": true
+  },
+  {
+   "date": "2026-12-31",
+   "avg_index": null,
    "total_songs": 593,
    "complete": true
   }
