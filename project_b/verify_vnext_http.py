@@ -73,10 +73,16 @@ def main():
         routes = {"/": "低处的微光｜王晰人物资料馆", "/index.html": "低处的微光｜王晰人物资料馆", "/vnext/index.html": "低处的微光｜王晰人物资料馆",
                   "/vnext/works.html": "作品与声音", "/vnext/work-g007.html": "G007", "/vnext/career.html": "舞台与岁月", "/vnext/people.html": "众人眼中的王晰",
                   "/vnext/research.html": "研究室", "/vnext/search.html": "档案检索", "/vnext/old-url-map.html": "旧 URL", "/vnext/archive-index.html": "旧索引"}
+        if (ROOT / "data/vnext/news_archive.json").is_file():
+            routes["/vnext/news.html"] = "新闻与采访档案"
+        news_enabled = "/vnext/news.html" in routes
         for path, needle in routes.items():
             st, hdr, body = get(base + path)
             txt = body.decode("utf-8", "replace")
             chk(f"HTTP 200 {path}", st == 200 and needle in txt and len(body) > 3000, f"{st} {len(body)}")
+        if news_enabled:
+            news_text = get(base + "/vnext/news.html")[2].decode("utf-8")
+            chk("news canonical/static links without JS", 'rel="canonical" href="https://wx409.github.io/vnext/news.html"' in news_text and 'class="news-card"' in news_text and 'class="news-controls" id="news-controls" hidden' in news_text and "<video" not in news_text)
         # root is the new entry (not old)
         st, _, body = get(base + "/")
         root = body.decode("utf-8", "replace")
@@ -120,6 +126,10 @@ def main():
         llms = get(base + "/llms.txt")[2].decode("utf-8", "replace")
         chk("llms has generated VNext section, no machine path", "<!-- VNEXT-LLMS:START -->" in llms and "https://wx409.github.io/vnext/career.html" in llms and "E:\\\\wx" not in llms and llms.count("<!-- VNEXT-LLMS:START -->") == 1)
 
+        if news_enabled:
+            chk("news sitemap/llms exactly once", locs.count("https://wx409.github.io/vnext/news.html") == 1 and llms.count("https://wx409.github.io/vnext/news.html") == 1)
+            st_txt, _, text_sm = get(base + "/sitemap.txt")
+            chk("news text sitemap exactly once", st_txt == 200 and text_sm.decode("utf-8").splitlines().count("https://wx409.github.io/vnext/news.html") == 1)
         # public product scan on built site root
         import sys
         sys.path.insert(0, str(ROOT / "project_b"))
@@ -166,6 +176,29 @@ def main():
             chk("new museum search no VNext schedule item", page.locator('#searchResults a[href*="career.html#schedule"]').count() == 0)
             page.fill("#searchInput", "微光之名"); page.wait_for_timeout(220)
             chk("new museum search finds work", "微光之名" in page.locator("#searchResults").inner_text() and "找到" in page.locator("#searchStatus").inner_text())
+            if news_enabled:
+                page.locator('a[href="news.html"]').first.click(); page.wait_for_load_state("load")
+                cards = page.locator(".news-card")
+                visible_news = page.locator(".news-card:visible")
+                clear = page.locator('#news-controls button[type="reset"]')
+                n_news = cards.count()
+                chk("desktop news static cards and initial filter state", page.url.endswith("/vnext/news.html") and n_news > 0 and visible_news.count() == n_news and clear.is_disabled() and page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"), n_news)
+                first_title = cards.first.locator("h3 a").inner_text().removesuffix(" ↗")
+                page.locator("#news-query").fill(first_title)
+                chk("desktop news keyword filter", visible_news.count() >= 1 and visible_news.count() <= n_news)
+                year_value = cards.first.get_attribute("data-year")
+                page.locator("#news-year").select_option(year_value)
+                chk("desktop news keyword/year AND", visible_news.count() >= 1 and all(r.get_attribute("data-year")==year_value for r in visible_news.all()))
+                page.locator("#news-query").fill("__no_news_match_98731__")
+                chk("desktop news zero results", visible_news.count() == 0 and page.locator("#news-empty").is_visible())
+                clear.click()
+                page.wait_for_function('document.querySelector(\"#news-controls button[type=reset]\").disabled')
+                chk("desktop news reset", visible_news.count() == n_news and clear.is_disabled())
+                nj = browser.new_context(java_script_enabled=False)
+                np = nj.new_page()
+                np.goto(base + "/vnext/news.html", wait_until="load")
+                chk("news no-JS fallback retains all source links", np.locator(".news-card:visible").count() == n_news and np.locator(".news-card h3 a").count() == n_news and not np.locator("#news-controls").is_visible())
+                nj.close()
             # G007 constraints in new museum
             page.goto(base + "/vnext/work-g007.html", wait_until="load"); page.wait_for_timeout(400)
             gbody = page.locator("body").inner_text()
@@ -198,6 +231,13 @@ def main():
             m.fill("#searchInput", "苏州"); m.wait_for_timeout(200)
             # no fake Suzhou in real data; expect empty or generic status, not error
             chk("mobile search responsive/no overflow", m.evaluate("document.documentElement.scrollWidth<=innerWidth+1"))
+            if news_enabled:
+                m.goto(base + "/vnext/news.html", wait_until="load")
+                chk("mobile news 390px responsive", m.evaluate("document.documentElement.scrollWidth<=innerWidth+1") and m.locator("#news-controls").is_visible() and m.locator(".news-card:visible").count() > 0)
+                tag = m.locator('#news-controls input[type="checkbox"]').first
+                tag_value = tag.get_attribute("value")
+                tag.check()
+                chk("mobile news tag filter", m.locator(".news-card:visible").count() > 0 and all(tag_value in card.locator(".news-tags li").all_text_contents() for card in m.locator(".news-card:visible").all()))
             mnon = [x for x in mbad if not x[1].endswith("/favicon.ico")]
             chk("mobile browser no console/page errors or broken resources (ignoring browser default favicon.ico)", not merrs and not mnon, f"errs={merrs[:2]} bad={mnon[:3]}")
             browser.close()

@@ -9,7 +9,7 @@ Checks:
   - old full-feature pages remain at root; manifest counts agree with the built JS payload
 """
 from __future__ import annotations
-import argparse, json, re, sys
+import argparse, hashlib, json, re, sys
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
@@ -19,6 +19,7 @@ sys.path.insert(0, str(HERE))
 import vnext_public  # noqa: E402
 import sitemap_policy  # noqa: E402
 import vnext_topics  # noqa: E402
+import vnext_news  # noqa: E402
 
 PAGES = ["index.html", "works.html", "work-g007.html", "career.html", "people.html", "research.html", "search.html", "old-url-map.html", "archive-index.html"]
 LEGACY_FULL = ["works.html", "live.html", "history.html", "research.html", "community.html", "songs.html", "songs-shows.html", "live/setlists.html", "live-reviews.html", "stories.html", "qa.html", "press.html", "archive-index.html", "dashboard/index.html", "map/index.html"]
@@ -140,6 +141,38 @@ def main() -> int:
         except Exception as e:
             bad(f"public music topics validation failed: {e}")
 
+    # Reviewed public news archive: data, exact rendered bytes, and visible discovery links.
+    news_data = None
+    news_raw = None
+    news_rows = None
+    news_page = root / vnext_news.OUT_REL
+    news_seed = root / vnext_news.PUBLIC_REL
+    if news_page.exists() != news_seed.exists():
+        bad("public news archive page/seed mismatch")
+    if news_seed.exists():
+        try:
+            news_raw = news_seed.read_bytes()
+            news_data = json.loads(news_raw.decode("utf-8"))
+            news_rows = vnext_news.validate(news_data)
+            if not news_rows:
+                bad("empty public news archive")
+            expected_news = vnext_news.render_outputs(news_data)[vnext_news.OUT_REL]
+            if not news_page.exists() or news_page.read_bytes().replace(b"\r\n", b"\n") != expected_news:
+                bad("news archive HTML differs from reviewed seed")
+            for rel, href in [("index.html", "vnext/news.html"), ("vnext/index.html", "news.html"), ("vnext/people.html", "news.html"), ("vnext/search.html", "news.html")]:
+                entry = root / rel
+                if not entry.exists() or f'href="{href}"' not in entry.read_text("utf-8"):
+                    bad(f"{rel} missing visible news archive link")
+            sm_now = root / "sitemap.xml"
+            locs_now = re.findall(r"<loc>(.*?)</loc>", sm_now.read_text("utf-8")) if sm_now.exists() else []
+            if locs_now.count(vnext_news.CANONICAL) != 1:
+                bad("news canonical must occur once in sitemap.xml")
+            ll_now = root / "llms.txt"
+            if not ll_now.exists() or ll_now.read_text("utf-8").count(vnext_news.CANONICAL) != 1:
+                bad("news canonical must occur once in llms.txt")
+        except Exception as e:
+            bad(f"public news archive validation failed: {e}")
+
     # sitemap / robots / llms
     sm_p = root / "sitemap.xml"
     if not sm_p.exists():
@@ -231,6 +264,16 @@ def main() -> int:
                     bad(f"manifest count {k}={mc.get(k)} != payload {s.get(k)}")
             if man.get("files") and not any(f["path"] == "index.html" for f in man["files"]):
                 bad("manifest missing root index.html")
+            if news_rows:
+                expected_meta = {"data_path": vnext_news.PUBLIC_REL, "data_sha256": hashlib.sha256(news_raw.replace(b"\r\n", b"\n")).hexdigest(), "items": len(news_rows), "pages": [vnext_news.OUT_REL]}
+                if man.get("news") != expected_meta:
+                    bad("manifest news metadata mismatch")
+                news_entries = [f for f in man.get("files", []) if f.get("path") == vnext_news.OUT_REL]
+                nb = news_page.read_bytes().replace(b"\r\n", b"\n") if news_page.exists() else b""
+                if news_entries != [{"path": vnext_news.OUT_REL, "bytes": len(nb), "sha256": hashlib.sha256(nb).hexdigest()}]:
+                    bad("manifest news HTML hash/size mismatch")
+            elif man.get("mode") == "production" or man.get("news"):
+                bad("enabled news archive missing or invalid")
             if topics_public:
                 mp = man.get("topics") or {}
                 if mp.get("data_path") != vnext_topics.PUBLIC_TOPICS_REL or mp.get("stats") != topics_stats:

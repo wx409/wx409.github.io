@@ -68,7 +68,7 @@ def collect_vnext_product(root: Path) -> list[Path]:
     vdir = root / "vnext"
     if vdir.exists():
         out += sorted(p for p in vdir.rglob("*") if p.is_file())
-    for rel in ("data/vnext_build_manifest.json", "data/vnext/music_topics.json", "sitemap.xml", "llms.txt", "robots.txt"):
+    for rel in ("data/vnext_build_manifest.json", "data/vnext/music_topics.json", "data/vnext/news_archive.json", "sitemap.xml", "llms.txt", "robots.txt"):
         p = root / rel
         if p.exists():
             out.append(p)
@@ -100,7 +100,7 @@ def scan_product(root: Path) -> dict:
         forbid = not rel.endswith("vnext_build_manifest.json")
         for pr in scan_text(text, forbidden_embeds=forbid):
             problems.append({"path": rel, "problem": pr})
-    return {"ok": not problems, "files_scanned": scanned, "binary_files": binaries, "problems": problems, "checked_globs": ["index.html", "vnext/**", "data/vnext_build_manifest.json", "sitemap.xml", "llms.txt", "robots.txt"]}
+    return {"ok": not problems, "files_scanned": scanned, "binary_files": binaries, "problems": problems, "checked_globs": ["index.html", "vnext/**", "data/vnext_build_manifest.json", "data/vnext/music_topics.json", "data/vnext/news_archive.json", "sitemap.xml", "llms.txt", "robots.txt"]}
 
 
 if __name__ == "__main__":

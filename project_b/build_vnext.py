@@ -30,6 +30,7 @@ sys.path.insert(0, str(HERE))
 import vnext_public  # noqa: E402
 import sitemap_policy  # noqa: E402
 import vnext_topics  # noqa: E402
+import vnext_news  # noqa: E402
 import career_static  # noqa: E402
 
 TEMPLATES = HERE / "vnext_templates"
@@ -377,6 +378,26 @@ def _build_payload(src: Source, c: Checks, mode: str, commit: str | None, fixtur
         except Exception as e:
             raise BuildError(f"公开专题数据校验失败: {e}")
         c.add("公开专题数据符合已批准专题/段数/来源/节目契约", topics_stats == vnext_topics.approved_stats(), topics_stats)
+    # ---------------- reviewed public news archive ----------------
+    # Production is enabled by this source version; historical pinned baseline may predate the archive.
+    news_doc = news_raw = news_rows = None
+    try:
+        news_raw = src.raw(vnext_news.PUBLIC_REL)
+    except BuildError:
+        if mode == "production":
+            raise
+    if news_raw is not None:
+        try:
+            news_doc = json.loads(news_raw.decode("utf-8"))
+            news_rows = vnext_news.validate(news_doc)
+            if not news_rows:
+                raise BuildError("empty public news archive")
+            problems = vnext_public.scan_text(news_raw.decode("utf-8"))
+            if problems:
+                raise BuildError(f"public news source scan failed: {problems[:3]}")
+        except Exception as e:
+            raise BuildError(f"公开新闻档案校验失败: {e}") from e
+    c.add("reviewed public news archive required in production", mode != "production" or bool(news_rows), len(news_rows or []))
     # ---------------- public relation snapshot ----------------
     pr_raw = src.raw("data/vnext/public_relations.json").replace(b"\r\n", b"\n").replace(b"\r", b"\n")
     pr = src.json("data/vnext/public_relations.json")
@@ -666,6 +687,12 @@ def _build_payload(src: Source, c: Checks, mode: str, commit: str | None, fixtur
         "N_SONGS": n_songs, "N_TIMELINE": n_timeline, "TOUR_SPLIT": tour_split, "STATUS_PREDICATE": status_predicate, "STATUS_DETAIL": status_detail, "STATUS_SENTENCE": status_sentence,
         "SUMMARY_LONG": summary_long, "SUMMARY_FORMULA": summary_formula, "SEARCH_SUMMARY": search_summary, "ROOT_DESCRIPTION": root_description,
         "RELEASES_HTML": "".join(release_rows), "TOUR_OVERVIEW_HTML": "",
+        "NEWS_ROOT_CARD_HTML": '<a class="root-entry-card" href="vnext/news.html"><small>新闻与采访</small><b>公开来源 · 时间档案</b><span>按发表日期倒序，支持年份、类型与主题标签筛选。</span></a>' if news_rows else "",
+        "NEWS_HOME_LINK_HTML": '<a class="btn btn-line" href="news.html">新闻与采访档案 <span class="arr">→</span></a>' if news_rows else "",
+        "NEWS_PEOPLE_LINK_HTML": '<p><a href="news.html">全部公开新闻与采访（按发表日倒序） →</a></p>' if news_rows else "",
+        "NEWS_SEARCH_LINK_HTML": '<section class="section" aria-label="新闻与采访专题检索"><div class="wrap"><h2>新闻与采访档案</h2><p>新闻、采访及机构发布独立索引，可按关键词、发表年份、来源类型与标签筛选。</p><a href="news.html">进入新闻与采访档案 →</a></div></section>' if news_rows else "",
+        "NEWS_LLMS_LINES": f"- 新闻与采访档案（已读公开来源，按发表日期倒序；来源归属与评价边界分列）：{vnext_news.CANONICAL}" if news_rows else "",
+        "NEWS_SITEMAP_URLS": [vnext_news.CANONICAL] if news_rows else [],
         "TOPICS_NAV_HTML": '<a href="topics/index.html">音乐专题</a>' if topics_public else "",
         "TOPICS_MOBILE_HTML": '<a href="topics/index.html"><small>06</small>音乐专题</a>' if topics_public else "",
         "TOPICS_FOOT_HTML": '<a href="topics/index.html">音乐专题</a>' if topics_public else "",
@@ -736,6 +763,8 @@ def _build_payload(src: Source, c: Checks, mode: str, commit: str | None, fixtur
         except Exception as e:
             raise BuildError(f"公开专题页面校验失败: {e}")
         out.update(topic_outputs)
+    if news_rows:
+        out.update(vnext_news.render_outputs(news_doc))
     # Root entry
     root_html = render_template(TEMPLATES / "root_index.html", toks)
     root_ld = {"@context": "https://schema.org", "@graph": [
@@ -778,6 +807,7 @@ def _build_payload(src: Source, c: Checks, mode: str, commit: str | None, fixtur
         "topics": ({"data_path": vnext_topics.PUBLIC_TOPICS_REL, "data_sha256": sha(topics_raw.replace(b"\r\n", b"\n")),
                     "stats": topics_stats, "pages": ["vnext/topics/index.html"] + [f'vnext/topics/{t["id"]}.html' for t in topics_public["topics"]]}
                    if topics_public else None),
+        "news": ({"data_path": vnext_news.PUBLIC_REL, "data_sha256": sha(news_raw.replace(b"\r\n", b"\n")), "items": len(news_rows), "pages": [vnext_news.OUT_REL]} if news_rows else None),
         "note": "仅列相对路径；公开包不含机器路径、私有账号、未授权图片或音视频。失败时本文件与所有产物保持上一有效版本。",
     }
     out["data/vnext_build_manifest.json"] = (json.dumps(manifest, ensure_ascii=False, indent=1) + "\n").encode("utf-8")
@@ -851,6 +881,8 @@ def _updated_sitemap(out_root: Path, toks: dict, data_date: str) -> bytes:
         add(f"https://wx409.github.io/vnext/{name}", "0.9" if name in ("index.html", "career.html") else "0.8", "weekly" if name in ("index.html", "career.html", "search.html") else "monthly")
     for loc in toks.get("TOPIC_SITEMAP_URLS", []):
         add(loc, "0.8", "weekly" if loc.endswith("/index.html") else "monthly")
+    for loc in toks.get("NEWS_SITEMAP_URLS", []):
+        add(loc, "0.8", "weekly")
     if (out_root / "legacy-home.html").exists():
         add("https://wx409.github.io/legacy-home.html", "0.6", "monthly")
     try:
@@ -888,6 +920,7 @@ def _updated_llms(out_root: Path, toks: dict) -> bytes:
         f"- 根首页（新版入口）：https://wx409.github.io/",
         "- 新版资料馆入口：https://wx409.github.io/vnext/index.html",
         *([toks["TOPICS_LLMS_LINES"]] if toks.get("TOPICS_LLMS_LINES") else []),
+        *([toks["NEWS_LLMS_LINES"]] if toks.get("NEWS_LLMS_LINES") else []),
         "- 作品与声音：https://wx409.github.io/vnext/works.html",
         "- 舞台与岁月 / 一至六巡展陈：https://wx409.github.io/vnext/career.html",
         "- G007 作品样板：https://wx409.github.io/vnext/work-g007.html",
