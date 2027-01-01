@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18 18:52:56",
+  "generated_at": "2027-01-01 10:25:00",
   "counts": {
     "qqmusic": {
       "rows": 699,
@@ -8,21 +8,21 @@
       "extras": 227
     },
     "netease": {
-      "rows": 253,
-      "site_matched": 166,
-      "include_site": 239,
-      "extras": 73
+      "rows": 256,
+      "site_matched": 170,
+      "include_site": 241,
+      "extras": 71
     },
     "kugou": {
-      "rows": 432,
+      "rows": 431,
       "site_matched": 211,
-      "include_site": 432,
-      "extras": 221
+      "include_site": 431,
+      "extras": 220
     },
     "qishui": {
-      "rows": 36,
-      "site_matched": 29,
-      "include_site": 36,
+      "rows": 29,
+      "site_matched": 22,
+      "include_site": 29,
       "extras": 7
     }
   },
@@ -31,34 +31,63 @@
       "requests": 8,
       "errors": [],
       "total_reported": [
-        226,
-        226,
-        286,
-        286,
-        226,
+        228,
+        228,
+        288,
+        288,
+        228,
         300,
         102,
         300
       ],
-      "unique": 253
+      "unique": 256
     },
     "kugou": {
       "requests": 10,
       "errors": [],
-      "total_reported": 479,
+      "total_reported": 478,
       "pages": 9,
       "unique": 417,
       "mobile": {
         "requests": 16,
         "errors": [],
-        "total_reported": 480,
-        "unique": 431
+        "total_reported": 479,
+        "unique": 429
       }
     },
     "qishui": {
-      "requests": 36,
-      "verified": 36,
-      "errors": []
+      "requests": 29,
+      "verified": 29,
+      "errors": [
+        {
+          "id": "7665651752759085073",
+          "error": "HTTPError: HTTP Error 404: Not Found"
+        },
+        {
+          "id": "7075256482027030564",
+          "error": "HTTPError: HTTP Error 404: Not Found"
+        },
+        {
+          "id": "6842625104883484685",
+          "error": "HTTPError: HTTP Error 404: Not Found"
+        },
+        {
+          "id": "7451474502973917200",
+          "error": "HTTPError: HTTP Error 404: Not Found"
+        },
+        {
+          "id": "7451474475860838417",
+          "error": "HTTPError: HTTP Error 404: Not Found"
+        },
+        {
+          "id": "7485274111577475088",
+          "error": "HTTPError: HTTP Error 404: Not Found"
+        },
+        {
+          "id": "7075257226788603941",
+          "error": "HTTPError: HTTP Error 404: Not Found"
+        }
+      ]
     }
   }
 }
