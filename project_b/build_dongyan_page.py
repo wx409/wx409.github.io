@@ -104,14 +104,75 @@ def conversion_rows_for_project(project: dict, root: Path = ROOT) -> list[dict]:
 
 
 
+def wall_rows(project):
+    import hashlib
+    from collections import defaultdict
+    issues, accepted = [], []
+    try:
+        obj = json.loads((D / "activity_credits.json").read_text(encoding="utf-8-sig"))
+    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+        return [], ["登记文件不可读 " + type(exc).__name__]
+    if (not isinstance(obj, dict) or obj.get("work") != project["title"]
+            or obj.get("schema") != "activity_credits/v1"
+            or not isinstance(obj.get("performances"), list)):
+        return [], ["剧目或登记结构不符"]
+    groups = defaultdict(lambda: ([], []))
+    for side, entries in enumerate((rows, obj["performances"])):
+        for x in entries:
+            if not side and (not isinstance(x, dict) or project["match"] not in str(x.get("title"))):
+                continue
+            if not isinstance(x, dict):
+                return [], ["登记项无法辨认"]
+            day, city = x.get("date"), x.get("city")
+            try:
+                if date.fromisoformat(day).isoformat() != day or not isinstance(city,str) or not city.strip():
+                    raise ValueError
+            except (TypeError, ValueError):
+                issues.append("日期或城市无效")
+                continue
+            groups[day,city.strip()][side].append(x)
+    if not groups:
+        issues.append("缺少场次登记")
+    for (day,city),(aa,bb) in sorted(groups.items()):
+        label = day+" "+city
+        if len(aa)!=1 or len(bb)!=1:
+            issues.append(label+"（重复或缺少配对）")
+            continue
+        a,b = aa[0],bb[0]
+        venue,kind = b.get("venue"),b.get("registration")
+        key = json.dumps([a,venue,kind],sort_keys=True,ensure_ascii=False)
+        pin = b.get("reviewed_pair_sha256")
+        paired = (pin == hashlib.sha256(key.encode()).hexdigest() if pin is not None
+                  else a.get("venue")==venue)
+        if (not paired or not isinstance(venue,str) or not venue.strip()
+                or a.get("title") not in (project["title"],project["match"])
+                or kind not in ("history","plan") or a.get("registration",kind)!=kind
+                or not isinstance(b.get("note",""),str)
+                or (kind=="history" and ("计划" in b.get("note","") or day>TODAY))
+                or any(w in str(a.get("status")) for w in ("取消","延期","未演"))):
+            issues.append(label+"（场馆、状态或登记依据待核）")
+            continue
+        note = "计划登记，王晰实际参演待核" if kind=="plan" else b.get("note") or "历史登记"
+        accepted.append(dict(b,note=note))
+    return accepted,issues
+
+
 parts: list[str] = []
 jsonld_events = []
 for p in proj.get("projects", []):
     is_chenxiang = isinstance(p, dict) and p.get("id") == CHENXIANG_ID
     conv = ""
-    sh = shows_for(p["match"])
+    wall = p.get("id") == "changcheng-chang-2026"
+    sh = [] if wall else shows_for(p["match"])
+    if wall:
+        reg, issues = wall_rows(p)
+        if issues:
+            print("[dongyan] Changcheng pending:",len(issues))
+            p = dict(p,venue="场馆与排期待复核",facts=[],sources=["活动表与剧目登记待交叉核定"])
+        history = [r for r in reg if r["registration"] == "history"]
+        plans = [r for r in reg if r["registration"] == "plan"]
     nts = nights_for(p)
-    sg = songs_for(p["match"])
+    sg = [] if wall else songs_for(p["match"])
     if is_chenxiang:
         sg = list(dict.fromkeys(x for row in nts for x in sorted(row["titles"])))
     cities = []
@@ -154,6 +215,8 @@ for p in proj.get("projects", []):
                       % (len(sh), _date_part, _city_part))
     else:
         count_html = "共 <b>%d</b> 场%s%s" % (len(sh), _date_part, _city_part)
+    if wall:
+        count_html = "历史登记 <b>%d</b> 场，计划登记 <b>%d</b> 场（计划场个人参演待核）" % (len(history), len(plans))
     parts.append('<table><tr><th>王晰的角色</th><td><span class="badge role">%s</span></td></tr>'
                  '<tr><th>主要场馆</th><td>%s</td></tr>'
                  '<tr><th>场次</th><td>%s</td></tr>'
@@ -161,7 +224,7 @@ for p in proj.get("projects", []):
                  % (esc(p.get("role", "")), esc(p.get("venue", "")), count_html, song_cell))
     parts.append('<p class="lead">%s</p>' % esc(p.get("summary", "")))
     facts = list(p.get("facts") or [])
-    if sh:
+    if sh and not wall:
         if p.get("id") == "caoyuan-zhiye-2026":
             facts = ["公开演出表登记 %d 场（%s，%s），场次由 `data/activity_master.json` 派生、非手写；王晰个人出演场次范围待核，不推断其出演全部场次"
                      % (len(sh), span, "、".join(cities))] + facts
@@ -196,7 +259,18 @@ for p in proj.get("projects", []):
                      "<p class=meta>数据源：<code>data/show_setlists/*.json</code>（按夜独立歌单；登记差集不能推断替换、取消或未唱）｜"
                      "★ 本页场次属「院团合作场次（东演）」，与个人巡演 59 场<b>分列</b>，不得混加</p>"
                      % "".join(night_rows))
-    if sh:
+    if wall:
+        parts.append("<h3>演出记录与计划</h3><table><tr><th>日期</th><th>城市</th><th>登记说明</th></tr>%s</table>"
+                     % "".join("<tr><td>%s</td><td>%s</td><td>%s</td></tr>"
+                               % (esc(r["date"]), esc(r["city"]), esc(r["note"])) for r in reg))
+        if issues:
+            parts.append('<div class="pending">登记异常，待人工核定（不计入历史或计划）'+esc("、".join(issues))+'</div>')
+        for r in history:
+            jsonld_events.append({"@type":"Event", "name":p["title"],
+                                  "startDate":r["date"], "endDate":r["date"],
+                                  "location":{"@type":"Place","name":r["venue"],"address":r["city"]},
+                                  "performer":{"@type":"Person","name":"王晰"}})
+    elif sh:
         parts.append("<h3>场次表</h3><table><tr><th>日期</th><th>城市</th><th>曲目数</th><th>出处</th></tr>%s</table>"
                      % "".join("<tr><td>%s</td><td>%s</td><td>%d</td><td class=meta>%s</td></tr>"
                                % (esc(r.get("date")), esc(r.get("city")), len(r.get("songs") or []), esc(r.get("status") or r.get("source") or ""))
@@ -206,6 +280,8 @@ for p in proj.get("projects", []):
                               "location": {"@type": "Place", "name": p.get("venue", ""), "address": "、".join(cities)},
                               "performer": {"@type": "Person", "name": "王晰"}})
     ev = next((e for e in events if p["match"] in (e.get("title") or "")), None)
+    if wall and (not history or issues):
+        ev = None
     if ev and ev.get("milestones"):
         ms = ev["milestones"]
         parts.append('<h3>数据窗口（里程碑前后指数）</h3><table><tr><th>里程碑</th><th>日期</th><th>窗口统计</th></tr>%s</table>'

@@ -1,20 +1,4 @@
-#!/usr/bin/env python3
-# -*- coding: utf-8 -*-
-"""scan_catalog_index.py —— 每月一次：王晰全曲库 → 逐首查指数（兜底找名单外的歌）
-
-为什么需要：
-  日常快照只用我们名单（songs_meta / 官方表）里的歌，
-  可能漏掉「不在名单里、但 QQ 给了指数」的歌（合唱版、Live 版、OST 等）。
-
-做法：
-  1 用 QQ 搜索接口 (music.search.SearchCgiService / DoSearchForQQMusicMobile) 翻页拉「王晰」相关歌曲
-  2 过滤演唱者含「王晰」，得到全曲库 mids
-  3 逐首打开指数页（Playwright 渲染）判断是否有指数
-  4 与 data/qq_index_live.json 对比，标出「名单外有指数」的歌
-输出：
-  data/catalog_index_scan.json   全量扫描结果（含 last_checked）
-  data/catalog_index_scan.md     人读报告（重点：名单外有指数）
-"""
+"""R306 known MID scan. Install only after separate approval."""
 from __future__ import annotations
 
 import argparse
@@ -26,11 +10,7 @@ from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(r"D:\wx409.github.io")
-sys.path.insert(0, str(ROOT / "project_b"))
 DATA = ROOT / "data"
-from operational_raw import raw_path, raw_and_project
-OUT_JSON = raw_path("catalog_scan", ROOT)
-OUT_MD = DATA / "catalog_index_scan.md"
 URL = "https://y.qq.com/m/client/music_index/index.html"
 UA_M = ("Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 "
         "(KHTML, like Gecko) Version/16.0 Mobile/15E148 Safari/604.1")
@@ -83,23 +63,133 @@ def parse_index(page) -> dict | None:
                 try:
                     return float(v)
                 except Exception:
-                    return None
+                    return math.nan
         return None
     idx = after("音乐指数")
     if idx is None:
         return None
-    return {"index": idx, "rank": after("全站排名"),
-            "yesterday_index": after("昨日指数")}
+    rank=after("全站排名")
+    return {"index":idx,"rank":rank if observation(rank) in ("positive","zero") else None, "yesterday_index":after("昨日指数")}
 
+
+import math
+from collections import Counter
+from urllib.parse import urlsplit, parse_qs
+
+def observation(v, error=False):
+    if error:
+        return 'read_error'
+    if v is None:
+        return 'missing'
+    if type(v) not in (float, int) or (type(v) is float and not math.isfinite(v)) or v < 0:
+        return 'invalid'
+    return 'positive' if v > 0 else 'zero'
+
+def reference(links=(), error=None):
+    ids = set()
+    n = bad = 0
+    for link in links:
+        n += 1
+        try:
+            vals = parse_qs(urlsplit(str(link)).query, keep_blank_values=True).get('mid', [])
+        except ValueError:
+            vals = []
+        if len(vals) != 1 or not re.fullmatch('[a-zA-Z0-9]{14}', vals[0]):
+            bad += 1
+        else:
+            ids.add(vals[0])
+    return ids, dict(reference_rows=n if not error else None, unparsed=bad if not error else None,
+        duplicates=n-bad-len(ids) if not error else None, reference_error=error,
+        reference_parse_complete=bool(ids) and not error and not bad)
+
+def quality(ref, results, catalog, day, start, end, errors=()):
+    ids, meta = ref
+    eligible = ids.intersection(results)
+    dates = sorted({str(x.get('checked') or '') for x in results.values()})
+    states = {m:v.get('observation_state') or observation(v.get('index')) for m,v in results.items()}
+    hits = sum(states[m]=='positive' for m in eligible)
+    complete = meta['reference_parse_complete'] and eligible == ids
+    scope = bool(catalog) and not errors and set(results)==set(catalog)
+    try:
+        same = bool(day and datetime.fromisoformat(day).date().isoformat()==day
+                    and start[:10]==end[:10]==day and start<=end and dates==[day])
+    except (TypeError,ValueError):
+        same = False
+    comparable = complete and same
+    valid = comparable and hits*10 >= 9*len(ids)
+    reasons = []
+    if not meta['reference_parse_complete']: reasons.append('reference_invalid')
+    if eligible != ids: reasons.append('partial_reference')
+    if not same: reasons.append('cross_date_or_unknown')
+    if comparable and not valid: reasons.append('insufficient_hits')
+    if not scope: reasons.append('partial_or_uncertain_catalog')
+    counts = dict(Counter(states.values()))
+    clean = not any(counts.get(k) for k in ('read_error','invalid'))
+    if not clean: reasons.append('observation_errors')
+    return dict(**meta, official=len(ids) if not meta['reference_error'] else None, hit=hits if ids else None,
+        eligible=len(eligible), reference_complete=complete, comparable=comparable, valid=valid,
+        catalog_complete=scope, catalog_expected=len(catalog), scanned=len(results),
+        coverage_usable=valid and scope and clean, source_errors=list(errors),
+        observations=counts, reason=','.join(reasons) or 'passed', official_date=day,
+        started=start, finished=end, checked_dates=dates)
+
+def snapshot(raw):
+    try:
+        rows = json.loads(raw)
+        if not isinstance(rows,list) or not rows or not all(
+            isinstance(r,dict) and isinstance(r.get('mid'),str)
+            and re.fullmatch('[A-Za-z0-9]{14}',r['mid']) for r in rows):
+            return None
+        return {r['mid'] for r in rows}
+    except (ValueError,TypeError):
+        return None
+
+def classify(results, snap, known, q):
+    hits = [{'mid':m,**v} for m,v in results.items()
+            if observation(v.get('index'), v.get('observation_state')=='read_error')=='positive']
+    outside = [v for v in hits if v['mid'] not in snap] if snap else []
+    q['outside_snapshot_valid'] = bool(snap)
+    q['outside_known_valid'] = bool(snap and known and not q['source_errors'])
+    unknown = [v for v in outside if v['mid'] not in known] if q['outside_known_valid'] else []
+    return hits,outside,unknown
+
+def report(p, visible):
+    q=p['self_check']
+    lines=[f"# 已知 MID 指数扫描 · {p['generated_at']}",'',
+        f"合并库存 {p['catalog_size']}，本轮尝试 {q['scanned']}，本轮汇集 {q['catalog_expected']}。",
+        f"参考非空行 {q['reference_rows']}，去重 MID {q['official']}，重复 {q['duplicates']}，无法解析 {q['unparsed']}，读取错误 {q['reference_error']}。",
+        f"参考覆盖完整 {q['reference_complete']}，参考可比 {q['comparable']}，命中 {q['hit']}/{q['official']}，自检通过 {q['valid']}。",
+        f"本轮范围完整 {q['catalog_complete']}，范围质检可用 {q['coverage_usable']}，原因 {q['reason']}。",
+        f"参考日 {q['official_date']}，检查日 {q['checked_dates']}，输入异常 {q['source_errors']}。",
+        f"观测分类 {q['observations']}（positive 有限正值，zero 零，missing 未读出，invalid 异常，read_error 读取失败）。",
+        "只涉及本轮已汇集 MID。未观测到不能判定没有指数，不推断名单外为零，不影响官方终批。"]
+    lines.append("合并源范围与公开显示范围不同。范围完整仅指尝试遍历本轮汇集的键，不证明全部读数有效。")
+    if "cross_date_or_unknown" in q["reason"]:
+        lines.append("跨日或日期不匹配、未知，参考不可比较。")
+    if not q['coverage_usable']: lines.append('**本轮范围质检未通过或不可比较。**')
+    if not q['outside_snapshot_valid']: lines.append('快照不可比较，快照外与名单外均未知。')
+    else:
+        lines.append('快照外可见正值观测（待核，不代表新增）')
+        for v in visible:
+            lines.append(f"- {v.get('name','')} {v['mid']} 指数 {v.get('index')} 排名 {v.get('rank')}")
+        if not visible: lines.append('无可展示记录。')
+        if not q['outside_known_valid']: lines.append('名单外未知。')
+    return '\n\n'.join(lines).replace('None','未知')
 
 def main() -> int:
+    sys.path.insert(0,str(ROOT / "project_b"))
+    from operational_raw import raw_path, raw_and_project
+    OUT_JSON=raw_path("catalog_scan",ROOT)
+    OUT_MD=DATA/"catalog_index_scan.md"
+    errors=[]
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--max", type=int, default=400, help="本轮最多扫描多少首（月度分批）")
     ap.add_argument("--timeout", type=int, default=6000)
     args = ap.parse_args()
+    started = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
-    print("1) 汇总已知 mid 全集（songs_meta + raw L: uid + 官方日表）")
+    print("1) 汇总已知 MID（songs_meta + raw L: uid + 快照）")
     catalog: dict[str, str] = {}
     try:
         meta = json.loads((DATA / "songs_meta.json").read_text(encoding="utf-8"))["songs"]
@@ -108,7 +198,7 @@ def main() -> int:
             if m:
                 catalog.setdefault(m, v.get("name") or "")
     except Exception:
-        pass
+        errors.append('songs_meta')
     try:
         sys.path.insert(0, str(ROOT / "project_b"))
         import index_source as IX
@@ -119,16 +209,22 @@ def main() -> int:
             if m:
                 catalog.setdefault(m, str(r["song_name"]))
     except Exception as e:
+        errors.append('raw')
         print("   raw 读取失败:", str(e)[:60])
+    snap=None
     try:
-        for x in json.loads((DATA / "qq_index_live.json").read_text(encoding="utf-8")):
-            if x.get("mid"):
+        raw_snap=(DATA / "qq_index_live.json").read_text(encoding="utf-8")
+        snap=snapshot(raw_snap)
+        if snap is None:
+            errors.append("invalid_snapshot")
+        for x in json.loads(raw_snap):
+            if isinstance(x,dict) and isinstance(x.get("mid"),str) and x["mid"].strip():
                 catalog.setdefault(x["mid"], x.get("song") or "")
     except Exception:
-        pass
+        errors.append('snapshot_catalog')
     print(f"   已知 mid {len(catalog)} 个")
 
-    # 已知名单（songs_meta + raw）
+    # 保持既有名单比较口径，仅 songs_meta
     known = set()
     try:
         meta = json.loads((DATA / "songs_meta.json").read_text(encoding="utf-8"))["songs"]
@@ -137,7 +233,7 @@ def main() -> int:
             if m:
                 known.add(m)
     except Exception:
-        pass
+        errors.append('known_meta')
 
     from playwright.sync_api import sync_playwright
     results = {}
@@ -159,59 +255,50 @@ def main() -> int:
         items = [(m, catalog[m]) for m in keys]
         print(f"   本轮扫描 {len(items)} 个（游标 {last_mid or '起点'}）")
         for i, (mid, name) in enumerate(items, 1):
+            failed=False
             try:
                 page.goto(f"{URL}?mid={mid}&type={mid}", wait_until="domcontentloaded", timeout=45000)
                 page.wait_for_timeout(args.timeout)
                 rec = parse_index(page)
             except Exception:
                 rec = None
-            results[mid] = {"name": name, "has_index": rec is not None,
-                            "index": (rec or {}).get("index"), "rank": (rec or {}).get("rank"),
-                            "checked": datetime.now().strftime("%Y-%m-%d")}
+                failed=True
+            state=observation((rec or {}).get("index"),failed)
+            results[mid]={"name":name,"has_index":state=="positive","observation_state":state,
+                      "index":rec["index"] if state in ("positive","zero") else None,
+                      "rank":(rec or {}).get("rank"),"checked":datetime.now().strftime("%Y-%m-%d")}
             if i % 20 == 0:
                 print(f"   已查 {i}/{len(items)}")
         b.close()
 
-    # 自检：官方日表里 15 首有指数的歌，本轮应至少命中 90%，否则判定本轮扫描无效（页面加载慢导致假阴性）
-    official = set()
+    ref=reference(error="missing_reference")
+    official_date = None
     try:
         XLSX_DIR = Path(r"E:\wx\指数数据库\增补数据库2025.2.22-")
         import re as _re
         files = sorted([p for p in XLSX_DIR.glob("*.xlsx") if _re.match(r"^\d{4}\.\d{2}\.\d{2}\.xlsx$", p.name)])
         if files:
+            official_date = files[-1].stem.replace(".", "-")
             import pandas as _pd
             _df = _pd.read_excel(files[-1])
-            for _l in _df[_df["音乐指数"].notna()]["链接"].astype(str):
-                m = _re.search(r"mid=([0-9A-Za-z]+)", _l)
-                if m:
-                    official.add(m.group(1))
+            ref=reference(_df.loc[_df["音乐指数"].notna(),"链接"].tolist())
     except Exception as e:
-        print("自检读取官方表失败:", str(e)[:60])
-    hit = sum(1 for m in official if (results.get(m) or {}).get("has_index"))
-    print(f"自检：官方表 {len(official)} 首有指数，本轮命中 {hit}")
-    if official and hit < len(official) * 0.9:
-        print("⚠ 命中率不足 90%，本轮扫描视为无效（多为超时假阴性），建议加大 --timeout 重跑")
-
-    snap = []
-    try:
-        snap = json.loads((DATA / "qq_index_live.json").read_text(encoding="utf-8"))
-    except Exception:
-        pass
-    snap_mids = {x.get("mid") for x in snap}
-
-    hits = [{"mid": m, **v} for m, v in results.items() if v["has_index"]]
-    outside = [x for x in hits if x["mid"] not in snap_mids]
-    new_unknown = [x for x in outside if x["mid"] not in known]
-
+        ref=reference(error=type(e).__name__)
+    finished=datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    q=quality(ref,results,catalog,official_date,started,finished,errors)
+    q["nonstandard_source_keys"]=sum(not re.fullmatch("[A-Za-z0-9]{14}",m) for m in catalog)
+    q["outside_known_scope"]="songs_meta"
+    hits,outside,new_unknown=classify(results,snap,known,q)
+    print("本轮质量",q)
     merged = {}
     if prev is not None and isinstance(prev, dict):
         merged.update(prev.get("rows") or {})
     merged.update(results)
     payload = {
-        "generated_at": datetime.now().strftime("%Y-%m-%d %H:%M"),
+        "generated_at": finished[:16],
         "cursor": (items[-1][0] if items else ""),
         "rows": merged,
-        "self_check": {"official": len(official), "hit": hit, "valid": bool(official and hit >= len(official) * 0.9)},
+        "self_check": q,
         "catalog_size": len(merged),
         "with_index": len(hits),
         "outside_snapshot": outside,
@@ -221,22 +308,12 @@ def main() -> int:
     display = json.loads((DATA / "catalog_index_scan.json").read_text("utf8"))
     visible_outside = display["outside_snapshot"]
 
-    lines = [f"# 全曲库指数扫描 · {payload['generated_at']}", "",
-             f"- 曲库规模：**{len(results)}** 首",
-             f"- 当轮有指数：**{len(hits)}** 首",
-             f"- 不在今日快照里：**{len(outside)}** 首",
-             f"- 且不在我们名单里：**{len(new_unknown)}** 首", ""]
-    if visible_outside:
-        lines += ["## 快照外但有指数（可补进快照）", "", "| 曲目 | mid | 指数 | 排名 |", "|---|---|---|---|"]
-        for x in sorted(visible_outside, key=lambda y: -(y.get("index") or 0)):
-            lines.append(f"| {x['name']} | {x['mid']} | {int(x['index'])} | {int(x['rank']) if x['rank'] else '—'} |")
-    else:
-        lines += ["当前目录中暂无可展示的名单外指数记录。"]
-    OUT_MD.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    print(f"\n曲库 {len(results)} 首 ｜ 有指数 {len(hits)} ｜ 快照外 {len(outside)} ｜ 名单外 {len(new_unknown)}")
-    print("写出", OUT_JSON.name, "/", OUT_MD.name)
+    OUT_MD.write_text(report(payload,visible_outside),encoding="utf8")
+    print("检查",len(results),"正值",len(hits),"快照外",len(outside) if q['outside_snapshot_valid'] else '未知',
+          "名单外",len(new_unknown) if q['outside_known_valid'] else '未知')
     return 0
 
-
-if __name__ == "__main__":
+if __name__=="__main__":
+    if Path(__file__).resolve() != ROOT / "project_b" / "scan_catalog_index.py":
+        raise SystemExit("Review copy. Run test_r306.py only.")
     raise SystemExit(main())
