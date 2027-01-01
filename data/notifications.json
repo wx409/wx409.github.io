@@ -1,93 +1,6 @@
 {
- "updated_at": "2027-01-01 00:15:01",
+ "updated_at": "2027-01-01 09:02:38",
  "items": [
-  {
-   "time": "2026-11-05 14:00:04",
-   "title": "⚠️ 大屏采集漏批：2026-11-05",
-   "content": "应当完成但缺产出的批次：\n缺 11:49 quick\n缺 11:59 quick\n缺 12:18 quick\n\n守护进程判定：True（进程存在（CIM命令行匹配=在(匹配 1 个)；pythonw计数=在(pythonw 2 个)；tasklist=在(命中)）；日志 46.4 分钟前）\n处置：alert-only \n要立刻把它补回来（不必等下个计划批次）：\n  python project_b\\run_batch_now.py --mode full   （或操作中心 109）\n排查：（本机日志） / logs\\watchdog_20261105.log",
-   "category": "运维告警"
-  },
-  {
-   "time": "2026-11-05 21:00:29",
-   "title": "🎵 网易云新歌 · 为你而唱 (开场秀)",
-   "content": "专辑/单曲：我是歌手第四季 歌王之战\n已写入候选清单，后续自动补歌词/班底。",
-   "category": "网易云新歌",
-   "source": "网易云"
-  },
-  {
-   "time": "2026-11-05 21:00:29",
-   "title": "📣 王晰 - 知乎",
-   "content": "2017年11月27日&ensp;&#0183;&ensp;王晰，1985年4月9日出生于辽宁省营口市，中国内地流行乐男低音歌手，毕业于辽宁艺术职业学院流行演唱专业， …\n链接：https://www.zhihu.com/topic/20039893/intro",
-   "category": "全网动态",
-   "source": "Bing聚合",
-   "url": "https://www.zhihu.com/topic/20039893/intro"
-  },
-  {
-   "time": "2026-11-05 21:00:29",
-   "title": "自动更新聚合完成",
-   "content": "本轮新增：QQ 0 首 / 网易云 1 首 / 全网动态 1 条",
-   "category": "汇总",
-   "source": "auto_update"
-  },
-  {
-   "time": "2026-11-05 22:00:06",
-   "title": "🔄 大屏 daemon 已被看门狗拉起",
-   "content": "检测到 daemon 不在运行，已用 pythonw 拉起（PID 22608）。此前 dashboard_data.json 距上次更新 17.1 分钟。",
-   "category": "通知"
-  },
-  {
-   "time": "2026-11-06 00:10:15",
-   "title": "指数缺日已自动补齐：2026-11-05",
-   "content": "原缺 2026-11-05；补录后长表末日期 2026-11-05（rc=1）",
-   "category": "通知"
-  },
-  {
-   "time": "2026-11-06 08:46:36",
-   "title": "网页访谈自动采集",
-   "content": "本轮新抓 3 篇，已抽句入池（见 phrases.html）",
-   "category": "通知"
-  },
-  {
-   "time": "2026-11-06 11:11:02",
-   "title": "⚠ 大屏数据超过 120 分钟未更新",
-   "content": "daemon 进程在（PID [11756]），但 dashboard_data.json 已 121.9 分钟未更新。可能正在全量采集（约 4 分钟）或卡住，请查看 （本机日志）。",
-   "category": "通知"
-  },
-  {
-   "time": "2026-11-06 14:00:27",
-   "title": "📣 王晰生涯时间轴 | 已核验节点与语录",
-   "content": "2026年9月13日&ensp;&#0183;&ensp;王晰生涯时间轴（47 条已核验节点）：出生、赛事、获奖、专辑与巡演里程碑，每条附来源；另含语录档案。\n链接：https://wx409.github.io/history.html",
-   "category": "全网动态",
-   "source": "Bing聚合",
-   "url": "https://wx409.github.io/history.html"
-  },
-  {
-   "time": "2026-11-06 14:00:27",
-   "title": "自动更新聚合完成",
-   "content": "本轮新增：QQ 0 首 / 网易云 0 首 / 全网动态 1 条",
-   "category": "汇总",
-   "source": "auto_update"
-  },
-  {
-   "time": "2026-11-06 16:11:02",
-   "title": "⚠ 大屏数据超过 120 分钟未更新",
-   "content": "daemon 进程在（PID [11756]），但 dashboard_data.json 已 122.0 分钟未更新。可能正在全量采集（约 4 分钟）或卡住，请查看 （本机日志）。",
-   "category": "通知"
-  },
-  {
-   "time": "2026-11-06 17:01:03",
-   "title": "⚠ 大屏数据超过 120 分钟未更新",
-   "content": "daemon 进程在（PID [11756, 16832]），但 dashboard_data.json 已 172.0 分钟未更新。可能正在全量采集（约 4 分钟）或卡住，请查看 （本机日志）。",
-   "category": "通知"
-  },
-  {
-   "time": "2026-11-06 21:00:32",
-   "title": "📣 中国低音响彻国际！那个用低音炮“统一”审美的男人，要开 ...",
-   "content": "2025年11月3日&ensp;&#0183;&ensp;在剧院的声场环境作用下，王晰醇厚的低音更显其成熟与性感，也能让观众更为近距离、沉浸地感受王晰的低音中所 …\n链接：https://www.sohu.com/a/950494911_121124743",
-   "category": "全网动态",
-   "source": "Bing聚合",
-   "url": "https://www.sohu.com/a/950494911_121124743"
-  },
   {
    "time": "2026-11-06 21:00:32",
    "title": "📣 如何评价王晰？ - 知乎",
@@ -13532,6 +13445,88 @@
    "time": "2027-01-01 00:15:01",
    "title": "指数关注：《在路上》指数更新：133 分 ↓10，排名 17419",
    "content": "《在路上》指数更新：133 分 ↓10，排名 17419",
+   "category": "通知"
+  },
+  {
+   "time": "2027-01-01 00:16:22",
+   "title": "热点雷达：命中 1 条（王晰相关）",
+   "content": "<p><b>微博 · 第24</b>：李昀锐情歌王子发力了<br><span style='color:#666'>王晰演唱/原唱《情歌》；站内可查歌曲页与现场记录。</span><br><a href='https://s.weibo.com/weibo?q=%E6%9D%8E%E6%98%80%E9%94%90%E6%83%85%E6%AD%8C%E7%8E%8B%E5%AD%90%E5%8F%91%E5%8A%9B%E4%BA%86'>查看热点</a></p><p style='color:#888'>规则：热词含「王晰」或桥接词（音乐剧/男低音/OST/央视/新疆/苏州…）；只提醒，不自动发。</p>",
+   "category": "热点雷达",
+   "source": "trend_watch"
+  },
+  {
+   "time": "2027-01-01 00:26:23",
+   "title": "热点雷达：命中 3 条（王晰相关）",
+   "content": "<p><b>微博 · 第18</b>：李昀锐情歌王子发力了<br><span style='color:#666'>王晰演唱/原唱《情歌》；站内可查歌曲页与现场记录。</span><br><a href='https://s.weibo.com/weibo?q=%E6%9D%8E%E6%98%80%E9%94%90%E6%83%85%E6%AD%8C%E7%8E%8B%E5%AD%90%E5%8F%91%E5%8A%9B%E4%BA%86'>查看热点</a></p><p><b>B站 · 第2</b>：B站跨年晚会<br><span style='color:#666'>王晰晚会记录见时间轴；2026-11-16 CMG媒体之夜深圳。</span><br><a href='https://search.bilibili.com/all?keyword=B%E7%AB%99%E8%B7%A8%E5%B9%B4%E6%99%9A%E4%BC%9A'>查看热点</a></p><p><b>B站 · 第11</b>：听到友谊地久天长才算跨年<br><span style='color:#666'>王晰演唱/原唱《友谊地久天长》；站内可查歌曲页与现场记录。</span><br><a href='https://search.bilibili.com/all?keyword=%E5%90%AC%E5%88%B0%E5%8F%8B%E8%B0%8A%E5%9C%B0%E4%B9%85%E5%A4%A9%E9%95%BF%E6%89%8D%E7%AE%97%E8%B7%A8%E5%B9%B4'>查看热点</a></p><p style='color:#888'>规则：热词含「王晰」或桥接词（音乐剧/男低音/OST/央视/新疆/苏州…）；只提醒，不自动发。</p>",
+   "category": "热点雷达",
+   "source": "trend_watch"
+  },
+  {
+   "time": "2027-01-01 00:36:20",
+   "title": "热点雷达：命中 1 条（王晰相关）",
+   "content": "<p><b>B站 · 第6</b>：听到友谊地久天长才算跨年<br><span style='color:#666'>王晰演唱/原唱《友谊地久天长》；站内可查歌曲页与现场记录。</span><br><a href='https://search.bilibili.com/all?keyword=%E5%90%AC%E5%88%B0%E5%8F%8B%E8%B0%8A%E5%9C%B0%E4%B9%85%E5%A4%A9%E9%95%BF%E6%89%8D%E7%AE%97%E8%B7%A8%E5%B9%B4'>查看热点</a></p><p style='color:#888'>规则：热词含「王晰」或桥接词（音乐剧/男低音/OST/央视/新疆/苏州…）；只提醒，不自动发。</p>",
+   "category": "热点雷达",
+   "source": "trend_watch"
+  },
+  {
+   "time": "2027-01-01 02:21:02",
+   "title": "⚠ 大屏数据超过 120 分钟未更新",
+   "content": "daemon 进程在（PID [9032]），但 dashboard_data.json 已 126.2 分钟未更新。可能正在全量采集（约 4 分钟）或卡住，请查看 （本机日志）。",
+   "category": "通知"
+  },
+  {
+   "time": "2027-01-01 02:56:11",
+   "title": "热点雷达：命中 1 条（王晰相关）",
+   "content": "<p><b>微博 · 第43</b>：贝儿首场跨年晚会造型<br><span style='color:#666'>王晰晚会记录见时间轴；2026-11-16 CMG媒体之夜深圳。</span><br><a href='https://s.weibo.com/weibo?q=%E8%B4%9D%E5%84%BF%E9%A6%96%E5%9C%BA%E8%B7%A8%E5%B9%B4%E6%99%9A%E4%BC%9A%E9%80%A0%E5%9E%8B'>查看热点</a></p><p style='color:#888'>规则：热词含「王晰」或桥接词（音乐剧/男低音/OST/央视/新疆/苏州…）；只提醒，不自动发。</p>",
+   "category": "热点雷达",
+   "source": "trend_watch"
+  },
+  {
+   "time": "2027-01-01 03:01:02",
+   "title": "⚠ 大屏数据超过 120 分钟未更新",
+   "content": "daemon 进程在（PID [9032]），但 dashboard_data.json 已 166.2 分钟未更新。可能正在全量采集（约 4 分钟）或卡住，请查看 （本机日志）。",
+   "category": "通知"
+  },
+  {
+   "time": "2027-01-01 04:01:02",
+   "title": "⚠ 大屏数据超过 120 分钟未更新",
+   "content": "daemon 进程在（PID [9032]），但 dashboard_data.json 已 226.2 分钟未更新。可能正在全量采集（约 4 分钟）或卡住，请查看 （本机日志）。",
+   "category": "通知"
+  },
+  {
+   "time": "2027-01-01 05:01:02",
+   "title": "⚠ 大屏数据超过 120 分钟未更新",
+   "content": "daemon 进程在（PID [9032]），但 dashboard_data.json 已 286.2 分钟未更新。可能正在全量采集（约 4 分钟）或卡住，请查看 （本机日志）。",
+   "category": "通知"
+  },
+  {
+   "time": "2027-01-01 06:01:02",
+   "title": "⚠ 大屏数据超过 120 分钟未更新",
+   "content": "daemon 进程在（PID [9032]），但 dashboard_data.json 已 346.2 分钟未更新。可能正在全量采集（约 4 分钟）或卡住，请查看 （本机日志）。",
+   "category": "通知"
+  },
+  {
+   "time": "2027-01-01 07:01:02",
+   "title": "⚠ 大屏数据超过 120 分钟未更新",
+   "content": "daemon 进程在（PID [9032]），但 dashboard_data.json 已 406.2 分钟未更新。可能正在全量采集（约 4 分钟）或卡住，请查看 （本机日志）。",
+   "category": "通知"
+  },
+  {
+   "time": "2027-01-01 08:01:02",
+   "title": "⚠ 大屏数据超过 120 分钟未更新",
+   "content": "daemon 进程在（PID [9032]），但 dashboard_data.json 已 466.2 分钟未更新。可能正在全量采集（约 4 分钟）或卡住，请查看 （本机日志）。",
+   "category": "通知"
+  },
+  {
+   "time": "2027-01-01 09:01:02",
+   "title": "⚠ 大屏数据超过 120 分钟未更新",
+   "content": "daemon 进程在（PID [9032]），但 dashboard_data.json 已 526.2 分钟未更新。可能正在全量采集（约 4 分钟）或卡住，请查看 （本机日志）。",
+   "category": "通知"
+  },
+  {
+   "time": "2027-01-01 09:02:38",
+   "title": "AI 可见性变化",
+   "content": "新命中 3 题：王晰 音乐指数 数据 变化 / 王晰 气息 HNR 嗓音 数据 / 王晰 数据 档案 网站。来源均为 github.com/wx409/wx409.github.io（第1位），另有 agentwebmap llms 镜像。上轮 0/20。详情：analysis/citeprobe/LATEST.md",
    "category": "通知"
   }
  ],
