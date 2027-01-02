@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2027-01-01 23:20",
+ "generated_at": "2027-01-02 23:20",
  "note": "声学测量统一长表：一行 = 一首歌 × 一个版本。旧 4 套 JSON 仍是页面视图，本表供跨版本查询与统计",
  "layers": {
   "studio_album": "录音室专辑（QQ音乐 320k）",
@@ -10,30 +10,30 @@
   "tour_live": "王晰主导巡演现场"
  },
  "counts": {
-  "total": 1446,
+  "total": 1471,
   "by_layer": {
    "studio_album": 72,
    "precision": 51,
-   "tour_live": 1185,
+   "tour_live": 1210,
    "stage_other": 32,
    "single": 106
   },
   "by_verify": {
    "未复核": 221,
-   "人耳确认（听辨）": 85,
+   "人耳确认（听辨）": 86,
    "已取证": 8,
    "已核验": 7,
    "触达级 归属未定（人声/低音乐器）· 不作稳定音": 1,
    "已测": 3,
-   "谐波列复核通过": 905,
+   "谐波列复核通过": 924,
    "双引擎一致": 9,
    "待复核（legacy 短读，未过 CREPE）": 7,
    "谐波列复核通过（全曲口径对账）": 3,
    "待复核": 1,
-   "待复核（谐波列待判）": 195,
+   "待复核（谐波列待判）": 200,
    "谐波列复核通过（同刻三源）": 1
   },
-  "songs": 665
+  "songs": 666
  },
  "rows": [
   {
@@ -12614,6 +12614,41 @@
    }
   },
   {
+   "id": "tour_live|夜半歌声|上海20231231_BV17SLP6JE4j",
+   "song": "夜半歌声",
+   "version": "上海20231231_BV17SLP6JE4j",
+   "layer": "tour_live",
+   "tour": "四巡",
+   "city": "上海",
+   "date": "2023-12-31",
+   "source_ref": "BV17SLP6JE4j",
+   "measure_route": "场次音频实测",
+   "metrics": {
+    "low_note": "D2",
+    "low_hz": 72.8,
+    "high_note": "B3",
+    "high_hz": 244.1,
+    "span_octaves": 1.74,
+    "stability_cents": 7.7,
+    "intonation_cents": 28.9,
+    "vibrato_hz": 4.66,
+    "vibrato_cents": 86.0,
+    "density_per_s": 0.99,
+    "hnr_db": 0.8,
+    "duration_s": 117.4
+   },
+   "verify": {
+    "state": "谐波列复核通过",
+    "engines": {},
+    "raw_state": ""
+   },
+   "provenance": {
+    "measured_by": "场次音频实测",
+    "legacy": "archive_stage_tour.json",
+    "bandwidth_kbps": 61
+   }
+  },
+  {
    "id": "tour_live|有点小害羞的应援观后感|四巡上海生日20240406_p29_有点小害羞的应援观后感",
    "song": "有点小害羞的应援观后感",
    "version": "四巡上海生日20240406_p29_有点小害羞的应援观后感",
@@ -12646,6 +12681,41 @@
     "measured_by": "场次音频实测",
     "legacy": "archive_stage_tour.json",
     "bandwidth_kbps": null
+   }
+  },
+  {
+   "id": "tour_live|夜半歌声|上海20231231_BV1LV411X73Y",
+   "song": "夜半歌声",
+   "version": "上海20231231_BV1LV411X73Y",
+   "layer": "tour_live",
+   "tour": "四巡",
+   "city": "上海",
+   "date": "2023-12-31",
+   "source_ref": "BV1LV411X73Y",
+   "measure_route": "场次音频实测",
+   "metrics": {
+    "low_note": "D2",
+    "low_hz": 72.9,
+    "high_note": "D4",
+    "high_hz": 290.4,
+    "span_octaves": 1.99,
+    "stability_cents": 9.6,
+    "intonation_cents": 24.0,
+    "vibrato_hz": 5.07,
+    "vibrato_cents": 85.0,
+    "density_per_s": 1.44,
+    "hnr_db": 3.7,
+    "duration_s": 114.3
+   },
+   "verify": {
+    "state": "谐波列复核通过",
+    "engines": {},
+    "raw_state": ""
+   },
+   "provenance": {
+    "measured_by": "场次音频实测",
+    "legacy": "archive_stage_tour.json",
+    "bandwidth_kbps": 129
    }
   },
   {
@@ -23449,6 +23519,41 @@
    }
   },
   {
+   "id": "tour_live|鹅毛信|未知20260318_BV1KfwiziEde",
+   "song": "鹅毛信",
+   "version": "未知20260318_BV1KfwiziEde",
+   "layer": "tour_live",
+   "tour": "其他演出",
+   "city": "",
+   "date": "2026-03-18",
+   "source_ref": "BV1KfwiziEde",
+   "measure_route": "场次音频实测",
+   "metrics": {
+    "low_note": "C2",
+    "low_hz": 65.4,
+    "high_note": "F4",
+    "high_hz": 348.4,
+    "span_octaves": 2.41,
+    "stability_cents": 7.0,
+    "intonation_cents": 10.3,
+    "vibrato_hz": 4.79,
+    "vibrato_cents": 71.0,
+    "density_per_s": 1.43,
+    "hnr_db": 6.3,
+    "duration_s": 211.6
+   },
+   "verify": {
+    "state": "待复核（谐波列待判）",
+    "engines": {},
+    "raw_state": ""
+   },
+   "provenance": {
+    "measured_by": "场次音频实测",
+    "legacy": "archive_stage_tour.json",
+    "bandwidth_kbps": 53
+   }
+  },
+  {
    "id": "tour_live|后会无期3.7手机渣画质|二巡上海2021_全程_p10_后会无期3.7手机渣画质",
    "song": "后会无期3.7手机渣画质",
    "version": "二巡上海2021_全程_p10_后会无期3.7手机渣画质",
@@ -26023,6 +26128,41 @@
     "measured_by": "场次音频实测",
     "legacy": "archive_stage_tour.json",
     "bandwidth_kbps": 309
+   }
+  },
+  {
+   "id": "tour_live|平凡又美好的晚上|未知20260203_BV1smFLziEft",
+   "song": "平凡又美好的晚上",
+   "version": "未知20260203_BV1smFLziEft",
+   "layer": "tour_live",
+   "tour": "其他演出",
+   "city": "",
+   "date": "2026-02-03",
+   "source_ref": "BV1smFLziEft",
+   "measure_route": "场次音频实测",
+   "metrics": {
+    "low_note": "D2",
+    "low_hz": 72.4,
+    "high_note": "C4",
+    "high_hz": 261.7,
+    "span_octaves": 1.85,
+    "stability_cents": 8.9,
+    "intonation_cents": 14.8,
+    "vibrato_hz": 5.07,
+    "vibrato_cents": 104.0,
+    "density_per_s": 2.36,
+    "hnr_db": 8.9,
+    "duration_s": 285.7
+   },
+   "verify": {
+    "state": "谐波列复核通过",
+    "engines": {},
+    "raw_state": ""
+   },
+   "provenance": {
+    "measured_by": "场次音频实测",
+    "legacy": "archive_stage_tour.json",
+    "bandwidth_kbps": 208
    }
   },
   {
@@ -28679,6 +28819,41 @@
    }
   },
   {
+   "id": "tour_live|一生守候|杭州20190708_BV1T4411F7Ty",
+   "song": "一生守候",
+   "version": "杭州20190708_BV1T4411F7Ty",
+   "layer": "tour_live",
+   "tour": "其他演出",
+   "city": "杭州",
+   "date": "2019-07-08",
+   "source_ref": "BV1T4411F7Ty",
+   "measure_route": "场次音频实测",
+   "metrics": {
+    "low_note": "D#2",
+    "low_hz": 76.9,
+    "high_note": "C4",
+    "high_hz": 258.9,
+    "span_octaves": 1.75,
+    "stability_cents": 7.6,
+    "intonation_cents": 24.4,
+    "vibrato_hz": 4.79,
+    "vibrato_cents": 75.0,
+    "density_per_s": 1.41,
+    "hnr_db": 5.9,
+    "duration_s": 145.5
+   },
+   "verify": {
+    "state": "谐波列复核通过",
+    "engines": {},
+    "raw_state": ""
+   },
+   "provenance": {
+    "measured_by": "场次音频实测",
+    "legacy": "archive_stage_tour.json",
+    "bandwidth_kbps": 312
+   }
+  },
+  {
    "id": "tour_live|南屏晚钟|未知20190111_BV1ct411W71U",
    "song": "南屏晚钟",
    "version": "未知20190111_BV1ct411W71U",
@@ -30210,6 +30385,41 @@
    }
   },
   {
+   "id": "tour_live|牵手|未知20260819_BV1D88J6EERW",
+   "song": "牵手",
+   "version": "未知20260819_BV1D88J6EERW",
+   "layer": "tour_live",
+   "tour": "其他演出",
+   "city": "",
+   "date": "2026-08-19",
+   "source_ref": "BV1D88J6EERW",
+   "measure_route": "场次音频实测",
+   "metrics": {
+    "low_note": "E2",
+    "low_hz": 80.3,
+    "high_note": "A#5",
+    "high_hz": 947.8,
+    "span_octaves": 3.56,
+    "stability_cents": 6.1,
+    "intonation_cents": 6.7,
+    "vibrato_hz": 5.13,
+    "vibrato_cents": 66.0,
+    "density_per_s": 1.62,
+    "hnr_db": 7.7,
+    "duration_s": 323.2
+   },
+   "verify": {
+    "state": "谐波列复核通过",
+    "engines": {},
+    "raw_state": ""
+   },
+   "provenance": {
+    "measured_by": "场次音频实测",
+    "legacy": "archive_stage_tour.json",
+    "bandwidth_kbps": 163
+   }
+  },
+  {
    "id": "tour_live|平凡又美好的晚上|六巡广州微博_5_平凡又美好的晚上",
    "song": "平凡又美好的晚上",
    "version": "六巡广州微博_5_平凡又美好的晚上",
@@ -30277,6 +30487,41 @@
     "measured_by": "场次音频实测",
     "legacy": "archive_stage_tour.json",
     "bandwidth_kbps": 130
+   }
+  },
+  {
+   "id": "tour_live|小河|未知20250421_BV1LpLgzGEJA",
+   "song": "小河",
+   "version": "未知20250421_BV1LpLgzGEJA",
+   "layer": "tour_live",
+   "tour": "其他演出",
+   "city": "",
+   "date": "2025-04-21",
+   "source_ref": "BV1LpLgzGEJA",
+   "measure_route": "场次音频实测",
+   "metrics": {
+    "low_note": "E2",
+    "low_hz": 80.4,
+    "high_note": "A5",
+    "high_hz": 899.8,
+    "span_octaves": 3.48,
+    "stability_cents": 7.6,
+    "intonation_cents": 20.3,
+    "vibrato_hz": 5.07,
+    "vibrato_cents": 82.0,
+    "density_per_s": 1.93,
+    "hnr_db": 5.6,
+    "duration_s": 236.7
+   },
+   "verify": {
+    "state": "谐波列复核通过",
+    "engines": {},
+    "raw_state": ""
+   },
+   "provenance": {
+    "measured_by": "场次音频实测",
+    "legacy": "archive_stage_tour.json",
+    "bandwidth_kbps": 197
    }
   },
   {
@@ -31041,6 +31286,41 @@
     "measured_by": "场次音频实测",
     "legacy": "archive_stage_tour.json",
     "bandwidth_kbps": 65
+   }
+  },
+  {
+   "id": "tour_live|祝我们随遇而安|未知20250408_BV1JLdHYBEcS",
+   "song": "祝我们随遇而安",
+   "version": "未知20250408_BV1JLdHYBEcS",
+   "layer": "tour_live",
+   "tour": "其他演出",
+   "city": "",
+   "date": "2025-04-08",
+   "source_ref": "BV1JLdHYBEcS",
+   "measure_route": "场次音频实测",
+   "metrics": {
+    "low_note": "E2",
+    "low_hz": 81.8,
+    "high_note": "D5",
+    "high_hz": 580.2,
+    "span_octaves": 2.83,
+    "stability_cents": 5.6,
+    "intonation_cents": 20.8,
+    "vibrato_hz": 4.79,
+    "vibrato_cents": 70.0,
+    "density_per_s": 2.09,
+    "hnr_db": 5.8,
+    "duration_s": 258.3
+   },
+   "verify": {
+    "state": "谐波列复核通过",
+    "engines": {},
+    "raw_state": ""
+   },
+   "provenance": {
+    "measured_by": "场次音频实测",
+    "legacy": "archive_stage_tour.json",
+    "bandwidth_kbps": 197
    }
   },
   {
@@ -32018,6 +32298,41 @@
    }
   },
   {
+   "id": "tour_live|You Needed Me|未知20260109_BV1qFrMBSEFx",
+   "song": "You Needed Me",
+   "version": "未知20260109_BV1qFrMBSEFx",
+   "layer": "tour_live",
+   "tour": "其他演出",
+   "city": "",
+   "date": "2026-01-09",
+   "source_ref": "BV1qFrMBSEFx",
+   "measure_route": "场次音频实测",
+   "metrics": {
+    "low_note": "E2",
+    "low_hz": 83.7,
+    "high_note": "B4",
+    "high_hz": 491.0,
+    "span_octaves": 3.55,
+    "stability_cents": 5.7,
+    "intonation_cents": 16.5,
+    "vibrato_hz": 4.79,
+    "vibrato_cents": 70.0,
+    "density_per_s": 1.67,
+    "hnr_db": 4.9,
+    "duration_s": 220.2
+   },
+   "verify": {
+    "state": "待复核（谐波列待判）",
+    "engines": {},
+    "raw_state": ""
+   },
+   "provenance": {
+    "measured_by": "场次音频实测",
+    "legacy": "archive_stage_tour.json",
+    "bandwidth_kbps": 179
+   }
+  },
+  {
    "id": "tour_live|You Needed Me|09_You Needed Me",
    "song": "You Needed Me",
    "version": "09_You Needed Me",
@@ -32184,6 +32499,41 @@
    }
   },
   {
+   "id": "tour_live|鹅毛信|未知20251207_BV1YtmABmE9N",
+   "song": "鹅毛信",
+   "version": "未知20251207_BV1YtmABmE9N",
+   "layer": "tour_live",
+   "tour": "其他演出",
+   "city": "",
+   "date": "2025-12-07",
+   "source_ref": "BV1YtmABmE9N",
+   "measure_route": "场次音频实测",
+   "metrics": {
+    "low_note": "E2",
+    "low_hz": 84.1,
+    "high_note": "C#5",
+    "high_hz": 551.7,
+    "span_octaves": 2.71,
+    "stability_cents": 7.7,
+    "intonation_cents": 19.6,
+    "vibrato_hz": 4.53,
+    "vibrato_cents": 70.0,
+    "density_per_s": 1.3,
+    "hnr_db": 6.6,
+    "duration_s": 216.4
+   },
+   "verify": {
+    "state": "谐波列复核通过",
+    "engines": {},
+    "raw_state": ""
+   },
+   "provenance": {
+    "measured_by": "场次音频实测",
+    "legacy": "archive_stage_tour.json",
+    "bandwidth_kbps": 185
+   }
+  },
+  {
    "id": "tour_live|小河|未知20230926_BV1aw411Y7Qv",
    "song": "小河",
    "version": "未知20230926_BV1aw411Y7Qv",
@@ -32286,6 +32636,41 @@
     "measured_by": "场次音频实测",
     "legacy": "archive_stage_tour.json",
     "bandwidth_kbps": 108
+   }
+  },
+  {
+   "id": "tour_live|让她降落|未知20260826_BV1q7hj69EFN",
+   "song": "让她降落",
+   "version": "未知20260826_BV1q7hj69EFN",
+   "layer": "tour_live",
+   "tour": "其他演出",
+   "city": "",
+   "date": "2026-08-26",
+   "source_ref": "BV1q7hj69EFN",
+   "measure_route": "场次音频实测",
+   "metrics": {
+    "low_note": "E2",
+    "low_hz": 84.4,
+    "high_note": "B4",
+    "high_hz": 501.5,
+    "span_octaves": 2.57,
+    "stability_cents": 6.0,
+    "intonation_cents": 20.5,
+    "vibrato_hz": 5.07,
+    "vibrato_cents": 80.0,
+    "density_per_s": 2.02,
+    "hnr_db": 6.0,
+    "duration_s": 246.4
+   },
+   "verify": {
+    "state": "谐波列复核通过",
+    "engines": {},
+    "raw_state": ""
+   },
+   "provenance": {
+    "measured_by": "场次音频实测",
+    "legacy": "archive_stage_tour.json",
+    "bandwidth_kbps": 66
    }
   },
   {
@@ -32455,6 +32840,41 @@
     "measured_by": "场次音频实测",
     "legacy": "archive_stage_tour.json",
     "bandwidth_kbps": 130
+   }
+  },
+  {
+   "id": "tour_live|猫模狗样|未知20240418_BV13H4y1T7dG",
+   "song": "猫模狗样",
+   "version": "未知20240418_BV13H4y1T7dG",
+   "layer": "tour_live",
+   "tour": "其他演出",
+   "city": "",
+   "date": "2024-04-18",
+   "source_ref": "BV13H4y1T7dG",
+   "measure_route": "场次音频实测",
+   "metrics": {
+    "low_note": "F2",
+    "low_hz": 85.0,
+    "high_note": "G5",
+    "high_hz": 770.2,
+    "span_octaves": 3.18,
+    "stability_cents": 6.3,
+    "intonation_cents": 19.8,
+    "vibrato_hz": 4.79,
+    "vibrato_cents": 82.0,
+    "density_per_s": 1.97,
+    "hnr_db": 5.9,
+    "duration_s": 225.7
+   },
+   "verify": {
+    "state": "谐波列复核通过",
+    "engines": {},
+    "raw_state": ""
+   },
+   "provenance": {
+    "measured_by": "场次音频实测",
+    "legacy": "archive_stage_tour.json",
+    "bandwidth_kbps": 212
    }
   },
   {
@@ -33295,6 +33715,41 @@
    }
   },
   {
+   "id": "tour_live|微醺23点08分|未知20230204_BV1KR4y1z7bc",
+   "song": "微醺23点08分",
+   "version": "未知20230204_BV1KR4y1z7bc",
+   "layer": "tour_live",
+   "tour": "其他演出",
+   "city": "",
+   "date": "2023-02-04",
+   "source_ref": "BV1KR4y1z7bc",
+   "measure_route": "场次音频实测",
+   "metrics": {
+    "low_note": "F2",
+    "low_hz": 86.4,
+    "high_note": "C4",
+    "high_hz": 261.7,
+    "span_octaves": 1.6,
+    "stability_cents": 6.3,
+    "intonation_cents": 7.7,
+    "vibrato_hz": 5.07,
+    "vibrato_cents": 59.0,
+    "density_per_s": 1.96,
+    "hnr_db": 4.4,
+    "duration_s": 194.0
+   },
+   "verify": {
+    "state": "谐波列复核通过",
+    "engines": {},
+    "raw_state": ""
+   },
+   "provenance": {
+    "measured_by": "场次音频实测",
+    "legacy": "archive_stage_tour.json",
+    "bandwidth_kbps": 234
+   }
+  },
+  {
    "id": "tour_live|你3.7手机制渣画质|二巡上海2021_全程_p40_你3.7手机制渣画质",
    "song": "你3.7手机制渣画质",
    "version": "二巡上海2021_全程_p40_你3.7手机制渣画质",
@@ -33782,6 +34237,41 @@
    }
   },
   {
+   "id": "tour_live|小河|上海20260503_BV1qbRCBRET3",
+   "song": "小河",
+   "version": "上海20260503_BV1qbRCBRET3",
+   "layer": "tour_live",
+   "tour": "其他演出",
+   "city": "上海",
+   "date": "2026-05-03",
+   "source_ref": "BV1qbRCBRET3",
+   "measure_route": "场次音频实测",
+   "metrics": {
+    "low_note": "F2",
+    "low_hz": 87.1,
+    "high_note": "F#4",
+    "high_hz": 373.0,
+    "span_octaves": 2.1,
+    "stability_cents": 7.0,
+    "intonation_cents": 25.7,
+    "vibrato_hz": 5.07,
+    "vibrato_cents": 92.0,
+    "density_per_s": 1.96,
+    "hnr_db": 4.2,
+    "duration_s": 229.6
+   },
+   "verify": {
+    "state": "谐波列复核通过",
+    "engines": {},
+    "raw_state": ""
+   },
+   "provenance": {
+    "measured_by": "场次音频实测",
+    "legacy": "archive_stage_tour.json",
+    "bandwidth_kbps": 107
+   }
+  },
+  {
    "id": "tour_live|钟爱一生|【王晰】五巡首场杭州 全部歌曲 自录202412__P19_钟爱一生",
    "song": "钟爱一生",
    "version": "【王晰】五巡首场杭州 全部歌曲 自录202412__P19_钟爱一生",
@@ -34199,6 +34689,41 @@
     "measured_by": "场次音频实测",
     "legacy": "archive_stage_tour.json",
     "bandwidth_kbps": 110
+   }
+  },
+  {
+   "id": "tour_live|是你|未知20260524_BV1ZVGJ6EEBJ",
+   "song": "是你",
+   "version": "未知20260524_BV1ZVGJ6EEBJ",
+   "layer": "tour_live",
+   "tour": "其他演出",
+   "city": "",
+   "date": "2026-05-24",
+   "source_ref": "BV1ZVGJ6EEBJ",
+   "measure_route": "场次音频实测",
+   "metrics": {
+    "low_note": "F2",
+    "low_hz": 87.7,
+    "high_note": "A#4",
+    "high_hz": 455.0,
+    "span_octaves": 2.37,
+    "stability_cents": 7.1,
+    "intonation_cents": 20.1,
+    "vibrato_hz": 4.96,
+    "vibrato_cents": 84.0,
+    "density_per_s": 1.97,
+    "hnr_db": 9.9,
+    "duration_s": 269.0
+   },
+   "verify": {
+    "state": "待复核（谐波列待判）",
+    "engines": {},
+    "raw_state": ""
+   },
+   "provenance": {
+    "measured_by": "场次音频实测",
+    "legacy": "archive_stage_tour.json",
+    "bandwidth_kbps": 189
    }
   },
   {
@@ -35972,6 +36497,41 @@
    }
   },
   {
+   "id": "tour_live|小毛驴|北京20220217_BV1B34y1C77S",
+   "song": "小毛驴",
+   "version": "北京20220217_BV1B34y1C77S",
+   "layer": "tour_live",
+   "tour": "其他演出",
+   "city": "北京",
+   "date": "2022-02-17",
+   "source_ref": "BV1B34y1C77S",
+   "measure_route": "场次音频实测",
+   "metrics": {
+    "low_note": "F#2",
+    "low_hz": 91.1,
+    "high_note": "G#5",
+    "high_hz": 836.4,
+    "span_octaves": 3.2,
+    "stability_cents": 6.1,
+    "intonation_cents": 22.3,
+    "vibrato_hz": 4.15,
+    "vibrato_cents": 57.0,
+    "density_per_s": 0.97,
+    "hnr_db": 1.2,
+    "duration_s": 112.9
+   },
+   "verify": {
+    "state": "谐波列复核通过",
+    "engines": {},
+    "raw_state": ""
+   },
+   "provenance": {
+    "measured_by": "场次音频实测",
+    "legacy": "archive_stage_tour.json",
+    "bandwidth_kbps": 329
+   }
+  },
+  {
    "id": "tour_live|惑许|未知20220222_BV1AL4y1g7fB",
    "song": "惑许",
    "version": "未知20220222_BV1AL4y1g7fB",
@@ -36074,6 +36634,41 @@
     "measured_by": "场次音频实测",
     "legacy": "archive_stage_tour.json",
     "bandwidth_kbps": null
+   }
+  },
+  {
+   "id": "tour_live|听海|未知20260523_BV1euGL6vEDf",
+   "song": "听海",
+   "version": "未知20260523_BV1euGL6vEDf",
+   "layer": "tour_live",
+   "tour": "其他演出",
+   "city": "",
+   "date": "2026-05-23",
+   "source_ref": "BV1euGL6vEDf",
+   "measure_route": "场次音频实测",
+   "metrics": {
+    "low_note": "F#2",
+    "low_hz": 91.2,
+    "high_note": "A5",
+    "high_hz": 882.9,
+    "span_octaves": 3.28,
+    "stability_cents": 9.2,
+    "intonation_cents": 23.7,
+    "vibrato_hz": 4.79,
+    "vibrato_cents": 85.0,
+    "density_per_s": 1.64,
+    "hnr_db": 5.9,
+    "duration_s": 242.2
+   },
+   "verify": {
+    "state": "谐波列复核通过",
+    "engines": {},
+    "raw_state": ""
+   },
+   "provenance": {
+    "measured_by": "场次音频实测",
+    "legacy": "archive_stage_tour.json",
+    "bandwidth_kbps": 128
    }
   },
   {
@@ -36421,6 +37016,41 @@
     "measured_by": "场次音频实测",
     "legacy": "archive_stage_tour.json",
     "bandwidth_kbps": 223
+   }
+  },
+  {
+   "id": "tour_live|凄美地|未知20230816_BV1Xh4y1Q7V1",
+   "song": "凄美地",
+   "version": "未知20230816_BV1Xh4y1Q7V1",
+   "layer": "tour_live",
+   "tour": "其他演出",
+   "city": "",
+   "date": "2023-08-16",
+   "source_ref": "BV1Xh4y1Q7V1",
+   "measure_route": "场次音频实测",
+   "metrics": {
+    "low_note": "F#2",
+    "low_hz": 92.6,
+    "high_note": "E5",
+    "high_hz": 647.2,
+    "span_octaves": 2.81,
+    "stability_cents": 4.6,
+    "intonation_cents": 6.6,
+    "vibrato_hz": 5.07,
+    "vibrato_cents": 59.0,
+    "density_per_s": 1.63,
+    "hnr_db": 3.7,
+    "duration_s": 125.3
+   },
+   "verify": {
+    "state": "谐波列复核通过",
+    "engines": {},
+    "raw_state": ""
+   },
+   "provenance": {
+    "measured_by": "场次音频实测",
+    "legacy": "archive_stage_tour.json",
+    "bandwidth_kbps": 238
    }
   },
   {
@@ -36879,6 +37509,41 @@
    }
   },
   {
+   "id": "tour_live|月亮代表我的心|佛山20191208_BV1vJ411v7Rr",
+   "song": "月亮代表我的心",
+   "version": "佛山20191208_BV1vJ411v7Rr",
+   "layer": "tour_live",
+   "tour": "其他演出",
+   "city": "佛山",
+   "date": "2019-12-08",
+   "source_ref": "BV1vJ411v7Rr",
+   "measure_route": "场次音频实测",
+   "metrics": {
+    "low_note": "F#2",
+    "low_hz": 93.7,
+    "high_note": "A5",
+    "high_hz": 869.8,
+    "span_octaves": 3.22,
+    "stability_cents": 6.8,
+    "intonation_cents": 17.8,
+    "vibrato_hz": 4.68,
+    "vibrato_cents": 73.0,
+    "density_per_s": 1.28,
+    "hnr_db": 3.5,
+    "duration_s": 228.5
+   },
+   "verify": {
+    "state": "谐波列复核通过",
+    "engines": {},
+    "raw_state": ""
+   },
+   "provenance": {
+    "measured_by": "场次音频实测",
+    "legacy": "archive_stage_tour.json",
+    "bandwidth_kbps": 313
+   }
+  },
+  {
    "id": "tour_live|谁|南京20190730_BV1Kt411c7Kd",
    "song": "谁",
    "version": "南京20190730_BV1Kt411c7Kd",
@@ -37121,6 +37786,41 @@
     "measured_by": "场次音频实测",
     "legacy": "archive_stage_tour.json",
     "bandwidth_kbps": 313
+   }
+  },
+  {
+   "id": "tour_live|谁|未知20260119_BV1eakMBQEQj",
+   "song": "谁",
+   "version": "未知20260119_BV1eakMBQEQj",
+   "layer": "tour_live",
+   "tour": "其他演出",
+   "city": "",
+   "date": "2026-01-19",
+   "source_ref": "BV1eakMBQEQj",
+   "measure_route": "场次音频实测",
+   "metrics": {
+    "low_note": "F#2",
+    "low_hz": 94.4,
+    "high_note": "F#5",
+    "high_hz": 723.6,
+    "span_octaves": 2.94,
+    "stability_cents": 8.3,
+    "intonation_cents": 21.7,
+    "vibrato_hz": 4.79,
+    "vibrato_cents": 81.0,
+    "density_per_s": 1.49,
+    "hnr_db": 7.2,
+    "duration_s": 261.4
+   },
+   "verify": {
+    "state": "人耳确认（听辨）",
+    "engines": {},
+    "raw_state": ""
+   },
+   "provenance": {
+    "measured_by": "场次音频实测",
+    "legacy": "archive_stage_tour.json",
+    "bandwidth_kbps": 209
    }
   },
   {
@@ -41276,6 +41976,41 @@
    }
   },
   {
+   "id": "tour_live|世界赠予我的|未知20250406_BV1GVdwYMENo",
+   "song": "世界赠予我的",
+   "version": "未知20250406_BV1GVdwYMENo",
+   "layer": "tour_live",
+   "tour": "其他演出",
+   "city": "",
+   "date": "2025-04-06",
+   "source_ref": "BV1GVdwYMENo",
+   "measure_route": "场次音频实测",
+   "metrics": {
+    "low_note": "A2",
+    "low_hz": 109.3,
+    "high_note": "D4",
+    "high_hz": 295.1,
+    "span_octaves": 1.43,
+    "stability_cents": 8.1,
+    "intonation_cents": 18.9,
+    "vibrato_hz": 5.07,
+    "vibrato_cents": 71.0,
+    "density_per_s": 1.32,
+    "hnr_db": 5.3,
+    "duration_s": 113.3
+   },
+   "verify": {
+    "state": "谐波列复核通过",
+    "engines": {},
+    "raw_state": ""
+   },
+   "provenance": {
+    "measured_by": "场次音频实测",
+    "legacy": "archive_stage_tour.json",
+    "bandwidth_kbps": 119
+   }
+  },
+  {
    "id": "tour_live|Come to Me|北京20211103_BV1dU4y1u7vu",
    "song": "Come to Me",
    "version": "北京20211103_BV1dU4y1u7vu",
@@ -42935,6 +43670,41 @@
    }
   },
   {
+   "id": "tour_live|爱的箴言|未标巡20261228_BV17D2pz8ENP",
+   "song": "爱的箴言",
+   "version": "未标巡20261228_BV17D2pz8ENP",
+   "layer": "tour_live",
+   "tour": "其他演出",
+   "city": "",
+   "date": "2026-12-28",
+   "source_ref": "BV17D2pz8ENP",
+   "measure_route": "场次音频实测",
+   "metrics": {
+    "low_note": "A#2",
+    "low_hz": 119.2,
+    "high_note": "A3",
+    "high_hz": 221.2,
+    "span_octaves": 0.89,
+    "stability_cents": 10.4,
+    "intonation_cents": 25.6,
+    "vibrato_hz": 5.07,
+    "vibrato_cents": 101.0,
+    "density_per_s": 1.88,
+    "hnr_db": 10.3,
+    "duration_s": 134.7
+   },
+   "verify": {
+    "state": "谐波列复核通过",
+    "engines": {},
+    "raw_state": ""
+   },
+   "provenance": {
+    "measured_by": "场次音频实测",
+    "legacy": "archive_stage_tour.json",
+    "bandwidth_kbps": null
+   }
+  },
+  {
    "id": "tour_live|我的太阳|武汉20200331_BV16e411x7es",
    "song": "我的太阳",
    "version": "武汉20200331_BV16e411x7es",
@@ -44006,6 +44776,41 @@
    }
   },
   {
+   "id": "tour_live|青藏高原|厦门20200223_BV1Gj411f7ww",
+   "song": "青藏高原",
+   "version": "厦门20200223_BV1Gj411f7ww",
+   "layer": "tour_live",
+   "tour": "其他演出",
+   "city": "厦门",
+   "date": "2020-02-23",
+   "source_ref": "BV1Gj411f7ww",
+   "measure_route": "场次音频实测",
+   "metrics": {
+    "low_note": "C3",
+    "low_hz": 129.2,
+    "high_note": "D5",
+    "high_hz": 597.2,
+    "span_octaves": 2.21,
+    "stability_cents": 5.0,
+    "intonation_cents": 19.1,
+    "vibrato_hz": 4.97,
+    "vibrato_cents": 69.0,
+    "density_per_s": 1.66,
+    "hnr_db": 4.0,
+    "duration_s": 91.7
+   },
+   "verify": {
+    "state": "谐波列复核通过",
+    "engines": {},
+    "raw_state": ""
+   },
+   "provenance": {
+    "measured_by": "场次音频实测",
+    "legacy": "archive_stage_tour.json",
+    "bandwidth_kbps": 133
+   }
+  },
+  {
    "id": "tour_live|签售|王晰B面图景杭州签售自录存档 20211127___P07_签售",
    "song": "签售",
    "version": "王晰B面图景杭州签售自录存档 20211127___P07_签售",
@@ -44587,6 +45392,41 @@
    }
   },
   {
+   "id": "tour_live|鹅毛信|未知20241228_BV1Ht6WYVECz",
+   "song": "鹅毛信",
+   "version": "未知20241228_BV1Ht6WYVECz",
+   "layer": "tour_live",
+   "tour": "其他演出",
+   "city": "",
+   "date": "2024-12-28",
+   "source_ref": "BV1Ht6WYVECz",
+   "measure_route": "场次音频实测",
+   "metrics": {
+    "low_note": "D#3",
+    "low_hz": 155.0,
+    "high_note": "F4",
+    "high_hz": 348.4,
+    "span_octaves": 1.17,
+    "stability_cents": 5.4,
+    "intonation_cents": 7.6,
+    "vibrato_hz": 4.46,
+    "vibrato_cents": 56.0,
+    "density_per_s": 1.45,
+    "hnr_db": 15.2,
+    "duration_s": 36.6
+   },
+   "verify": {
+    "state": "待复核（谐波列待判）",
+    "engines": {},
+    "raw_state": ""
+   },
+   "provenance": {
+    "measured_by": "场次音频实测",
+    "legacy": "archive_stage_tour.json",
+    "bandwidth_kbps": 100
+   }
+  },
+  {
    "id": "tour_live|真的爱你|广州20190806_BV1et411K7Cn",
    "song": "真的爱你",
    "version": "广州20190806_BV1et411K7Cn",
@@ -44679,6 +45519,41 @@
    },
    "verify": {
     "state": "谐波列复核通过",
+    "engines": {},
+    "raw_state": ""
+   },
+   "provenance": {
+    "measured_by": "场次音频实测",
+    "legacy": "archive_stage_tour.json",
+    "bandwidth_kbps": null
+   }
+  },
+  {
+   "id": "tour_live|4k|未标巡20261231_BV1nD2szMEKh",
+   "song": "4k",
+   "version": "未标巡20261231_BV1nD2szMEKh",
+   "layer": "tour_live",
+   "tour": "其他演出",
+   "city": "",
+   "date": "2026-12-31",
+   "source_ref": "BV1nD2szMEKh",
+   "measure_route": "场次音频实测",
+   "metrics": {
+    "low_note": "E3",
+    "low_hz": 164.5,
+    "high_note": "D5",
+    "high_hz": 588.3,
+    "span_octaves": 1.84,
+    "stability_cents": 2.1,
+    "intonation_cents": 5.0,
+    "vibrato_hz": 5.38,
+    "vibrato_cents": 29.0,
+    "density_per_s": 0.65,
+    "hnr_db": 0.3,
+    "duration_s": 275.9
+   },
+   "verify": {
+    "state": "待复核（谐波列待判）",
     "engines": {},
     "raw_state": ""
    },
